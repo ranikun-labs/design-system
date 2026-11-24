@@ -1,54 +1,84 @@
 # Ranikun Labs Design System
 
 Ranikun Labs 제품이 함께 쓰는 **디자인 계약의 정본 저장소**입니다.
-현재 정본은 **Ranikun Labs Design Foundation v1.0.0** (`VERSION`, 2026-11-24 Owner 확정)입니다.
+현재 정본은 **Ranikun Labs Design Foundation v1.0.0**입니다(`VERSION`, 2026-11-24 Owner 확정).
 
-> 이 README와 `products.md`를 뺀 모든 파일은 `ranikun-ds-v1.0.0.zip`
-> (SHA-256 `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`)의 원본 구조와 내용을 그대로 옮긴 것입니다.
-> 파일 확인: `sha256sum -c MANIFEST.sha256 --quiet` (215개 파일)
+- **정본 위치 결정:** 이 저장소를 Git 정본 위치로 정한 것은 Owner 결정입니다.
+  - 근거: Jira RPL-148, CreateRequestId `DS-CREATE-20261124-01`, Owner 승인 2026-11-24
+  - 원본에서 이 결정은 Owner 결정 항목으로 남아 있었습니다(`docs/10-followups.md` FD-4, `AI_START_HERE.md` §9).
+- **원본 보존:** 아래 등록용 관리 파일을 뺀 모든 파일은 `ranikun-ds-v1.0.0.zip`의 원본 구조와 내용을 그대로 옮긴 것입니다.
+  - ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
+  - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet` (215개 파일)
+- **등록용 관리 파일 (원본 밖):** `README.md`, `products.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`
 
 AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 읽으세요.**
 
 ## 정본 범위
 
-| 영역 | 위치 |
-|---|---|
-| 토큰 (DTCG Format 2025.10, v1.0.0 동결) | `tokens/*.tokens.json`, `tokens/README.md` |
-| Foundation · Guidelines | `docs/02-foundation.md`, `docs/04-guidelines.md` |
-| Component · Interaction Spec | `docs/05-specs.md` |
-| Pattern | `docs/02-foundation.md` §8 (정보 배치 패턴), §10.5 (Composition Patterns) |
-| 대표 화면 · Preview | `preview/` (`ds.css`, `tokens.css`, `screens/`), `images/` |
-| QA 체크리스트 · 검증 도구 | `docs/06-qa-checklist.md`, `verification/` |
-| AI 진입 문서 | `AI_START_HERE.md` |
+| 영역 | 위치 | 비고 |
+|---|---|---|
+| 토큰 (v1.0.0 동결) | `tokens/*.tokens.json`, `tokens/README.md` | DTCG Format 2025.10. 세부 형식은 규격 원문과 대조하지 않았습니다(`tokens/README.md` "형식 주의") |
+| Foundation · Guidelines | `docs/02-foundation.md`, `docs/04-guidelines.md` | |
+| Component · Interaction Spec | `docs/05-specs.md` | 아래 10개 컴포넌트는 아직 `docs/05`로 옮기지 않았습니다(FD-1): Badge, BottomSheet, Card, Choice, Field, InfoRow, ListItem, Navigation, Notice, StateViews. 지금은 비규범 참고 자료인 `reference/canvas-v1.1/`에만 있습니다 |
+| Pattern | `docs/02-foundation.md` §8 (정보 배치 패턴), §10.5 (Composition Patterns) | |
+| 대표 화면 · Preview | `preview/` (`ds.css`, `tokens.css`, `screens/`), `images/` | 규범 시안과 비규범 비교안의 구분은 `AI_START_HERE.md` §4를 따릅니다 |
+| QA 체크리스트 · 검증 도구 | `docs/06-qa-checklist.md`, `verification/` | |
+| AI 진입 문서 | `AI_START_HERE.md` | |
 
-규범 문서와 이력 문서의 구분, 충돌 우선순위, 규범 화면 목록은 `AI_START_HERE.md` §2~§4가 기준입니다.
+`AI_START_HERE.md`의 다음 절이 기준입니다.
+- §2: 규범 문서와 이력 문서의 구분
+- §3: 충돌 우선순위
+- §4: 화면 구분
+
 변경 이력은 `CHANGELOG.md`에 있습니다.
 
 ## 책임 분리
 
+아래 표는 Jira RPL-148 설명의 "책임 분리" 표에서 가져왔습니다. 원본 ZIP에는 없는 정보입니다.
+
 | 저장소 | 책임 |
 |---|---|
-| **design-system** (이 저장소) | 디자인 계약 정본 (토큰, 규범 문서, 명세, 대표 화면, QA·검증 도구) |
-| react-product-foundation | React 구현 (공통 컴포넌트) |
-| oh-my-ai | AI 작업 흐름 |
-| 각 제품 저장소 (finance-harness-fe, carelog-fe 등) | 제품 화면 |
+| **design-system** (이 저장소) | 토큰 값과 의미, 컴포넌트 규범, 디자인 QA, 버전 이력 |
+| react-product-foundation | 검증된 React 공통 UI 코드와 재사용 경계 |
+| oh-my-ai | 개발 작업 흐름, Skill, Runtime Adapter, 검증 증거 연결 |
+| ai-instructions | AI 지시문 진입 문서 |
+| 제품 (finance-harness-fe, carelog-fe 등) | 제품 요구, 업무 의미, 화면 동작. 이 정본은 소비만 합니다 |
 
-이 저장소는 코드 구현과 제품 화면을 갖지 않습니다. 구현 저장소는 여기서 값을 받아 가고, 값을 따로 고치지 않습니다.
-제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
+- 이 저장소는 코드 구현과 제품 화면을 갖지 않습니다. 정본을 복제하지 말고 링크로 참조하세요.
+- 제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
+- **미결정:** RPL-148 표는 `AI_START_HERE` 같은 AI 진입 문서를 ai-instructions의 책임으로 둡니다. 그런데 v1.0.0 원본에는 `AI_START_HERE.md`가 들어 있습니다. 둘의 관계는 Owner 결정 사항입니다(`products.md` 참고).
 
 ## 소비 방식 (현재)
 
-- **임시 방식:** 현재는 Finance 원본(`finance-harness-fe` dev `7dd9590`)을 복사해서 씁니다.
-- **Drift 검사:** 복사본과 이 정본의 차이(Drift)를 검사해서 확인합니다.
+- **임시 방식:** 제품이 이 정본의 값을 자기 코드에 수작업으로 옮겨 씁니다.
+- **기준 구현:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
+  - finance-harness-fe PR #49의 병합 커밋입니다(2026-11-24).
+  - `src/styles/globals.css`가 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)" 값을 담고 있습니다.
+- **Drift 검사: 아직 구현하지 않았습니다(계획).**
+  - 복사본과 정본의 차이를 자동으로 검사하는 도구가 이 저장소에도, finance-harness-fe `7dd9590`에도 없습니다.
+  - 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
 - **패키지 배포는 아직 하지 않습니다.** npm 패키지 같은 배포 경로는 정해지지 않았습니다.
 
 제품별 적용 버전과 알려진 제한은 [`products.md`](products.md)에 적습니다.
 
+## 게시본(캔버스) 링크
+
+- 원본 문서 4곳에 Claude 캔버스(Design System 게시본) 링크가 있습니다. 원본이므로 링크는 수정하지 않았습니다.
+  - `handoff/APPLY_RESULT_v1.0.0.md:5`
+  - `handoff/archive/SOL_REVIEW_before-rc1.md:89`
+  - `prompts/sonnet-apply.md:7`
+  - `verification/canvas-apply/HAIKU_CANVAS_CHECK_v1.0.0.md:4`
+- **공유 범위:** 원본 기록(`handoff/archive/SOL_REVIEW_before-rc1.md:117`)에는 이 캔버스가 "링크가 있는 사람 누구나 읽기 가능"으로 표시됐다고 적혀 있습니다. 2026-11-24 등록 세션에서 다시 조회했을 때도 "shared with anyone with the link"였습니다.
+- 이 상태는 아래 내부 전용 정책과 맞지 않습니다. Owner가 캔버스의 Share 설정에서 공유 범위를 제한해야 합니다.
+
 ## 검증 도구 실행 시 주의
 
-`verification/run-gate.sh`, `verification/fault-inject.sh`는 원본에 포함된 스크립트입니다.
-정본 등록 때는 실행하지 않았습니다. 실행은 내용을 확인한 뒤 각자 환경에서 하세요.
+- `verification/run-gate.sh`, `verification/fault-inject.sh`는 원본에 포함된 스크립트입니다.
+- 정본 등록 세션에서는 실행하지 않았습니다(NOT_RUN).
+- 실행하려면 내용을 확인한 뒤 각자 환경에서 하세요.
 
 ## 라이선스
 
-원본 묶음에 라이선스 파일이 없습니다. 라이선스는 Owner가 정합니다. 정해지기 전에는 Ranikun Labs 내부에서만 씁니다.
+- **자체 자산:** 이 저장소의 Ranikun Labs 자체 디자인 자산은 **Ranikun Labs 내부 전용 비공개 자산**입니다. **외부 재배포 권리는 부여하지 않습니다.** 외부 공개, 재배포, 제3자 제공은 Owner 승인 없이 할 수 없습니다. 자세한 내용은 [`LICENSE`](LICENSE)에 있습니다.
+- **서드파티 자산:** 각 자산의 공식 라이선스를 따릅니다. 예: `preview/PretendardVariable.woff2`는 SIL Open Font License 1.1입니다. 목록과 고지는 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 있습니다.
+- 원본 묶음 자체에는 라이선스 파일이 없습니다. 위 고지 파일은 원본 밖에 추가했습니다.
