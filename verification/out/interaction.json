@@ -1,0 +1,96 @@
+{
+ "script": "interaction-test.js",
+ "counts": {
+  "PASS": 172,
+  "FAIL": 0,
+  "ERROR": 0,
+  "NOT_RUN": 0,
+  "MISSING": 0
+ },
+ "failures": [],
+ "not_run": [],
+ "x3b": {
+  "fin-start-light.html": {
+   "targets": 8,
+   "selectorMatches": 8,
+   "checkedPoints": 16,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "fin-result-d-light.html": {
+   "targets": 7,
+   "selectorMatches": 7,
+   "checkedPoints": 14,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "fin-result-d6-light.html": {
+   "targets": 11,
+   "selectorMatches": 11,
+   "checkedPoints": 22,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "fin-result-d6q-light.html": {
+   "targets": 11,
+   "selectorMatches": 11,
+   "checkedPoints": 22,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "fin-journal-d-light.html": {
+   "targets": 5,
+   "selectorMatches": 5,
+   "checkedPoints": 10,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "fin-journal-d-empty-light.html": {
+   "targets": 5,
+   "selectorMatches": 5,
+   "checkedPoints": 10,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "care-customer-d-light.html": {
+   "targets": 9,
+   "selectorMatches": 9,
+   "checkedPoints": 18,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "care-event-light.html": {
+   "targets": 7,
+   "selectorMatches": 7,
+   "checkedPoints": 14,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  },
+  "care-list-light.html": {
+   "targets": 11,
+   "selectorMatches": 11,
+   "checkedPoints": 22,
+   "skippedPoints": 0,
+   "small": 0,
+   "overlaps": 0,
+   "blocked": 0
+  }
+ },
+ "exit": 0
+}

@@ -1,0 +1,41 @@
+{
+ "script": "qa_static.py",
+ "counts": {
+  "PASS": 96,
+  "FAIL": 0,
+  "ERROR": 0,
+  "NOT_RUN": 0,
+  "MISSING": 0
+ },
+ "failures": [],
+ "report": {
+  "normative": 16,
+  "reference": 7,
+  "strong_report_only": {
+   "care-customer-carelogA-light.html": 1,
+   "care-customer-d-dark.html": 0,
+   "care-customer-d-light.html": 0,
+   "care-customer-dark.html": 1,
+   "care-customer-desktop-light.html": 0,
+   "care-customer-light.html": 1,
+   "care-event-dark.html": 1,
+   "care-event-light.html": 1,
+   "care-list-dark.html": 0,
+   "care-list-light.html": 0,
+   "fin-journal-d-dark.html": 0,
+   "fin-journal-d-empty-dark.html": 0,
+   "fin-journal-d-empty-light.html": 0,
+   "fin-journal-d-light.html": 0,
+   "fin-journal-desktop-light.html": 0,
+   "fin-result-d-dark.html": 1,
+   "fin-result-d-light.html": 1,
+   "fin-result-d6-light.html": 1,
+   "fin-result-d6q-light.html": 1,
+   "fin-result-dark.html": 1,
+   "fin-result-light.html": 1,
+   "fin-start-dark.html": 1,
+   "fin-start-light.html": 1
+  }
+ },
+ "exit": 0
+}

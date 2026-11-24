@@ -1,0 +1,20 @@
+{
+ "fin-journal-desktop-light-1360": {
+  "sw": 1360,
+  "W": 1360,
+  "h": 1493,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ },
+ "care-customer-desktop-light-1360": {
+  "sw": 1360,
+  "W": 1360,
+  "h": 860,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ }
+}

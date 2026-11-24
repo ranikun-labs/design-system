@@ -1,0 +1,18 @@
+# Fault injection
+
+각 케이스는 저장소 복사본(mktemp -d)에서 변형 후 그 복사본의 run-gate.sh를 돌린 결과야. 실제 트리는 바뀌지 않아. 케이스 5는 누락 파일이 check(필수 화면 없음)와 qa_static에서 FAIL, interaction에서 MISSING으로 잡히는지 봐. 케이스 8은 실행 예외가 ERROR(exit 2)로 잡히는지, 케이스 9는 Opus 리뷰에서 찾은 칩 글자 잘림이 X9로 잡히는지, 케이스 10은 v1.0.0 토큰 값이 바뀌면 고정 기준선(값 지문)으로 잡히는지 봐.
+
+| # | case | expected exit | expected class | actual exit | classes fired | gate behaviour |
+|---|---|---|---|---|---|---|
+| 1 | typography: ds.css에 '.ds button { font: inherit; }' 추가 | 1 | interaction:FAIL:X8 | 1 | interaction:FAIL | PASS |
+| 2 | touch: .btn--small::after 규칙 삭제 | 1 | interaction:FAIL:X3b | 1 | interaction:FAIL | PASS |
+| 3 | static: fin-start-light에 두 번째 t-page-title h1 추가 | 1 | qa_static:FAIL:t-page-title | 1 | qa_static:FAIL | PASS |
+| 4 | assertion: fin-result-d-light 칩 라벨 '함께 남기기' -> '남김' | 1 | interaction:FAIL: | 1 | check:FAIL, interaction:FAIL | PASS |
+| 5 | missing input: fin-result-d-dark.html 삭제 | 1 | check:FAIL:required | 1 | check:FAIL, qa_static:FAIL, interaction:MISSING | PASS |
+| 6 | result missing: SKIP_QA=1 | 3 | qa_static:MISSING | 3 | qa_static:MISSING(result file) | PASS |
+| 7 | normal: 수정 없는 복사본 | 0 | - | 0 | (none) | PASS |
+| 8 | exception: literal-exceptions.json을 깨진 JSON으로 | 2 | check:ERROR | 2 | check:ERROR | PASS |
+| 9 | clipping (rc2 리뷰 추가): .select-chip의 flex-shrink: 0 삭제 | 1 | interaction:FAIL:X9 | 1 | interaction:FAIL | PASS |
+| 10 | token value (v1.0.0 추가): foundation 첫 hex 값 변경 | 1 | check:FAIL:tokens.values | 1 | check:FAIL | PASS |
+
+Result: 10/10 cases behaved as expected.

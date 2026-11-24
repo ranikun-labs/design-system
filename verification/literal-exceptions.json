@@ -1,0 +1,117 @@
+{
+ "_source": "docs/04-guidelines.md §5 (스케일 밖 값 예외 목록). where: any | ds.css | screens:style-block | screens:style-attr. selector는 ds.css 선택자에 대한 정규식.",
+ "exceptions": [
+  {
+   "value": "1px",
+   "where": "any",
+   "reason": "머리카락 선(구분선, 입력 테두리), .sr 1px 가림 박스. docs/04 §5"
+  },
+  {
+   "value": "2px",
+   "where": "any",
+   "reason": "포커스 링, 타임라인 선, 탭 아이콘·라벨 간격, 레일 모서리. docs/04 §5"
+  },
+  {
+   "value": "3px",
+   "where": "any",
+   "reason": "상태 레일(size.rail), Carelog 계약 유지. docs/04 §5"
+  },
+  {
+   "pattern": "^(393|1360|220|360|720|852|860)px$",
+   "where": "any",
+   "reason": "미리보기 프레임·사이드 내비·2-pane 열 폭·읽기 폭·최소 높이(레이아웃 폭, FE Host 결정). docs/04 §5"
+  },
+  {
+   "pattern": "^(10|20)px$",
+   "where": "ds.css",
+   "selector": "tl-node|tl-item|\\.check",
+   "reason": "타임라인 점, 체크 표시 원(아이콘 박스). docs/04 §5"
+  },
+  {
+   "pattern": "^(12|16)px$",
+   "where": "ds.css",
+   "selector": "^\\.tab$",
+   "reason": "탭 라벨 12 / 줄높이 16 고정(하한값). docs/04 §5"
+  },
+  {
+   "pattern": "^(16|24)px$",
+   "where": "ds.css",
+   "selector": "^\\.input$",
+   "reason": "입력 글자 16(iOS 확대 방지), 줄높이 24. docs/04 §5"
+  },
+  {
+   "value": "112px",
+   "where": "ds.css",
+   "selector": "\\.input\\.area",
+   "reason": "여러 줄 입력 최소 높이. docs/04 §5"
+  },
+  {
+   "value": "56px",
+   "where": "ds.css",
+   "selector": "\\.appbar",
+   "reason": "앱바 높이(플랫폼 관례). docs/04 §5"
+  },
+  {
+   "value": "52px",
+   "where": "ds.css",
+   "selector": "^\\.tab$",
+   "reason": "탭 높이. docs/04 §5"
+  },
+  {
+   "value": "0px",
+   "where": "ds.css",
+   "selector": "footer-action|tabbar",
+   "reason": "env(safe-area-inset-bottom, 0px) 폴백, 브라우저 문법. docs/04 §5"
+  },
+  {
+   "value": "22px",
+   "where": "ds.css",
+   "selector": "\\.checkbox \\.box",
+   "reason": "Checkbox 상자(아이콘 박스). docs/04 §5"
+  },
+  {
+   "value": "-4px",
+   "where": "ds.css",
+   "selector": "select-chip::after|btn--small::after",
+   "reason": "투명 터치 확장 4px(시각 36 -> 조작 44). docs/04 §5"
+  },
+  {
+   "value": "96px",
+   "where": "ds.css",
+   "selector": "html:has\\(\\.footer-action\\)",
+   "reason": "고정 하단 화면의 scroll-padding-bottom(2.4.11). docs/04 §5"
+  },
+  {
+   "pattern": "^(12|16)px$",
+   "where": "ds.css",
+   "selector": "^\\.anno$",
+   "reason": ".anno 검수 메모 12/16(제품 UI 아님, FE 미구현). docs/04 §5"
+  },
+  {
+   "pattern": "^(360|720)px$",
+   "where": "screens:style-attr",
+   "reason": "2-pane 열 폭(레이아웃 폭). docs/04 §5"
+  }
+ ],
+ "known_debt": [
+  {
+   "value": "-8px",
+   "where": "screens:style-attr",
+   "reason": "후속: Finance 전체 디자인에서 ds.css로 공통화",
+   "note": "텍스트/작은 버튼의 시각 정렬용 음수 마진 (margin-right/left:-8px)"
+  },
+  {
+   "value": "4px",
+   "where": "screens:style-attr",
+   "reason": "후속: Finance 전체 디자인에서 ds.css로 공통화",
+   "note": "padding:0 4px 인라인 보정"
+  },
+  {
+   "pattern": "^(9|18|6|5|1\\.5|-2|16|24|20)px$",
+   "where": "ds.css",
+   "selector": "tl-item|tl-node|qlist|\\.check|checkbox",
+   "reason": "후속: docs/04 §5 예외 표에 아이콘·마크 박스 내부 치수를 명시",
+   "note": "ds.css 안의 아이콘·마크 박스 내부 치수. §5 표에 개별 명시 없음 (표는 10px,20px,22px만)"
+  }
+ ]
+}
