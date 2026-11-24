@@ -48,6 +48,6 @@
 
 ## Owner 결정이 남은 항목
 
-- **Registry:** RPL-148 설명은 Primary Repository를 `aixion1506/design-system`(Public)로 적고 있습니다. 실제 등록은 `ranikun-labs/design-system`(Private)에 했습니다. Registry에 어떻게 반영할지 결정이 필요합니다.
+- **Registry:** RPL-148 설명은 Primary Repository를 개인 계정 아래의 Public 저장소로 적고 있습니다. 실제 등록은 `ranikun-labs/design-system`(Private)에 했습니다. Registry에 어떻게 반영할지 결정이 필요합니다.
 - **AI 진입 문서 소유:** RPL-148 책임 분리 표는 AI 지시문 진입 문서를 ai-instructions의 책임으로 둡니다. 그런데 v1.0.0 원본에는 `AI_START_HERE.md`가 들어 있습니다. 둘의 관계를 정해야 합니다.
 - **캔버스 공유 범위 제한:** 게시본 캔버스의 공유 범위를 제한해야 합니다.

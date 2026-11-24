@@ -51,9 +51,11 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 ## 소비 방식 (현재)
 
 - **임시 방식:** 제품이 이 정본의 값을 자기 코드에 수작업으로 옮겨 씁니다.
-- **기준 구현:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
+- **현재 적용 사례:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
   - finance-harness-fe PR #49의 병합 커밋입니다(2026-11-24).
-  - `src/styles/globals.css`가 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)" 값을 담고 있습니다.
+  - 이 커밋은 등록 지시에서 Owner가 소비 방식의 기준으로 지정했습니다.
+  - `src/styles/globals.css` 머리 주석에 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있습니다.
+  - 이 저장소의 토큰 값과 하나씩 대조하지는 않았습니다(NOT_RUN).
 - **Drift 검사: 아직 구현하지 않았습니다(계획).**
   - 복사본과 정본의 차이를 자동으로 검사하는 도구가 이 저장소에도, finance-harness-fe `7dd9590`에도 없습니다.
   - 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
