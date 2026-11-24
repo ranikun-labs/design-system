@@ -1,0 +1,193 @@
+# 02 Foundation 구조 · 해석 규칙 · 공통 문법
+
+상태: v1.0.0 (Owner 확정, 2026-11-24). 게시본 v1.1을 대체해. Owner 결정 D1~D3을 제약으로 따랐어. Carelog 값은 여전히 미래 마이그레이션 후보야(LOCK 미변경).
+
+## 1. 계층과 파일
+
+| 계층 | 파일 (`tokens/`) | 담는 것 | 바뀌는 축 |
+|---|---|---|---|
+| Primitive | `foundation.tokens.json` | `palette.*`(gray, gray-dark, blue, cyan, teal, green, orange, red, purple, indigo, ink, black-alpha), `space.*`, `radius.*`, `size.*`, `font.*`, `shadow.overlay-*` | 없음 |
+| Semantic · Color Mode | `semantic.light.tokens.json`, `semantic.dark.tokens.json` | `color.bg`, `color.surface.*`, `color.text.*`, `color.line.*`, `color.status.*`, `color.scrim`, `shadow.overlay` | 모드 |
+| Brand | `brand.<product>.<mode>.tokens.json` (finance, carelog-a, carelog-b × light, dark) | `color.brand.strong / deep / subtle / on-strong`, `color.focus` | 제품 × 모드 |
+| Density | `density.comfortable.tokens.json`, `density.compact.tokens.json` | `typography.<role>`(9개 역할), `layout.*`(여백·간격·컨트롤 높이·행 높이) | 밀도 |
+| Radius · Layer | `foundation`의 `radius.*`, `shadow.*` | 반경 6개, 그림자는 Overlay만 | 없음 (D3: 밀도와 분리) |
+
+규칙:
+- 컴포넌트는 **Semantic·Brand·Density 토큰만** 읽어. `palette.*`를 직접 쓰지 않아.
+- `color.status.*`는 `palette.blue/cyan/teal`을 참조하지 않아(D3). Carelog '예정' 레일도 `status.info`야.
+- 같은 이름이 두 계층에 있으면 뒤에 해석한 쪽이 이겨. 이름은 계층 사이에 겹치지 않게 설계했어.
+- Density는 정보량과 간격만 바꿔. 반응형(화면 크기 배치), 반경, 터치 영역(`size.touch-min` 44)은 바꾸지 않아.
+
+## 2. 해석 규칙 (Resolver 문서, 엔진 아님)
+
+해석 순서는 `foundation → semantic.<mode> → brand.<product>.<mode> → density.<density>`야. 지원 조합은 4개로 제한해(D2).
+
+| # | 조합 | mode | product | density | 상태 |
+|---|---|---|---|---|---|
+| 1 | Finance Light Comfortable | light | finance | comfortable | 설계 완료, Finance 우선 적용 대상 |
+| 2 | Finance Dark Comfortable | dark | finance | comfortable | 설계 완료 |
+| 3 | Carelog Light Compact | light | carelog-b (비교: carelog-a) | compact | **미래 마이그레이션 후보**(Teal·Compact·카드16/컨트롤10). 라이브 Carelog LOCK(card 12, control 8, 웜 배경, 가로 1100) 변경 아님 |
+| 4 | Carelog Dark Compact | dark | carelog-b (비교: carelog-a) | compact | 설계 대상(다크 브랜드 값은 신규 후보) |
+
+- 지원하지 않는 조합(Finance Compact, Carelog Comfortable)은 만들지 않아. 사용자 밀도 전환 기능도 없어.
+- Carelog 3·4의 미확정 값이 1·2를 막지 않아. 1·2는 `brand.finance.*` 파일만 있으면 해석이 끝나.
+- 미리보기에서는 `data-product`, `data-mode`, `data-density` 세 속성으로 같은 순서를 재현했어(`preview/tokens.css`, 수작업 매핑이며 변환 도구 아님).
+- DTCG Resolver 2025.10의 `sets`·`modifiers` 형식으로 옮기는 건 후속이야. 형식 원문은 이 세션에서 확인하지 못했어(NOT_VERIFIABLE).
+
+## 3. 네이밍 규칙: 분류.속성.수식어.상태
+
+- 형식은 `분류.속성[.수식어][.상태]`야. 예: `color.text.secondary`, `color.status.danger.fg`, `color.brand.on-strong`, `typography.section-title`, `layout.card-padding`.
+- 분류는 color, typography, layout, space, radius, size, font, shadow, palette로 정해져 있어.
+- 이름은 쓰임(역할)을 말하고, 값(16px)이나 크기 이름(lg)은 쓰지 않아. 예외는 `space.16`, `font.size.15` 같은 Primitive 눈금이야. 크기 순서가 의미이기 때문이야.
+- 상태 수식어는 `hover / pressed / disabled / selected` 중에서 붙여. 지금은 hover·pressed 토큰을 만들지 않았어: 터치 우선이고, 값은 대표 화면에서 필요가 생기면 추가해.
+- CSS 변수는 점을 하이픈으로 바꿔: `color.text.secondary` → `--color-text-secondary`.
+- v1에서 이름이 바뀐 것: `primary` → `brand.strong`, `primary-deep` → `brand.deep`, `primary-bg` → `brand.subtle`, `error` → `status.danger`, `surface-subtle`/`surface-sunken` → `surface.inset`/`surface.control`, `text-primary` → `text.strong`, `text.body` 신설. 전체 대응표는 `08-change-inventory.md` §1.
+
+## 4. 레이어 (Surface)
+
+| 역할 | 토큰 | 원칙 | 합리적 예외 |
+|---|---|---|---|
+| 페이지 바탕 | `color.bg.page` | 모든 화면의 바탕. 페이지 머리(제목·메타)는 카드 없이 이 위에 둬 | |
+| 카드 | `color.surface.card` | 의미 있는 묶음 하나에 카드 하나. 테두리·그림자 없음 | 데스크톱 목록의 선택 행은 `brand.subtle` 면 |
+| 카드 안 안내 영역 | `color.surface.inset` | 카드 안 보조 정보(다음 판단 규칙, 정책 안내). **유일하게 허용되는 중첩** | Light에서는 페이지 바탕과 같은 색이야. 그래서 카드 밖에 두면 보이지 않아(제작 피드백 반영). 카드 밖 안내는 면 없이 `t-label` + `t-meta`로 |
+| 컨트롤 면 | `color.surface.control` | 중립 버튼, 중립 상태 라벨 | |
+| 오버레이 | `color.surface.overlay` + `shadow.overlay` + `color.scrim` | 모달, 바텀시트. 그림자는 여기만 | |
+| 카드 안 카드 | 금지 | | |
+
+## 5. 제한된 스케일
+
+- **간격**: 4, 8, 12, 16, 20, 24, 32, 40, 48. 역할은 아래와 같아.
+
+| 역할 | Comfortable | Compact | 관계 |
+|---|---|---|---|
+| 페이지 좌우 여백 | 16 | 16 | 밀도와 무관 |
+| 섹션 사이 | 40 | 32 | 가장 큼: 독립 그룹은 멀리 |
+| 섹션 제목 → 카드 | 12 | 8 | 제목은 자기 카드에 붙음 |
+| 카드 패딩 | 20 | 16 | |
+| 카드 안 그룹 사이 | 20 | 16 | 패딩과 같게 해 카드 리듬을 맞춤 |
+| 관련 항목 사이 | 8 | 8 | 가장 작음: 관련 정보는 가깝게 |
+| 주·보조 행동 사이 | 8 | 8 | |
+
+- **글자 크기**: 12, 13, 14, 15, 16, 18, 20, 22, 24 (9단계). 12가 하한이야. 하한은 제품 품질 기준이지 WCAG 필수 수치가 아니야.
+- **스케일 밖 값**은 예외 사유를 `04-guidelines.md` §5에 기록해(1px 구분선, 아이콘 박스, 미리보기 프레임 폭 등).
+- 기계적으로 같은 값을 쓰지 않았어: Compact의 제목 간격 8은 촘촘한 업무 화면에서 제목과 카드가 한 덩어리로 보이게 하려고 고른 값이야.
+
+## 6. 타이포 역할
+
+크기, 굵기, 색, 줄높이를 함께 정해. 화면당 `key-value`는 1개까지만 써.
+
+| 역할 | Comfortable | Compact | 굵기 | 색 | 쓰는 곳 |
+|---|---|---|---|---|---|
+| page-title | 24/32 | 22/30 | 700 | text.strong | 화면의 가장 중요한 문장. 기록 상세에서는 내가 내린 판단 |
+| section-title | 18/26 | 18/26 | 700 | text.strong | 카드 밖 섹션 제목 (Carelog LOCK title 18과 같음) |
+| content-title | 16/24 | 15/22 | 600 | text.strong | 카드·행의 제목, 버튼 글자 |
+| key-value | 22/30 | 20/28 | 700 | text.strong | 화면에서 하나뿐인 핵심 수치 |
+| reading | 16/27 | 15/24 | 400 | text.strong | 사용자가 직접 쓴 긴 글 중 **화면의 목적인 글**(판단 이유). 부가 메모는 body |
+| body | 15/24 | 14/21 | 400 | text.body | 일반 본문 |
+| supporting | 14/20 | 13/19 | 400 | text.secondary | 보조 설명 |
+| meta | 13/18 | 12/17 | 400 | text.tertiary | 날짜, 출처, 기준일, 개수 |
+| label | 13/18 | 12/17 | 600 | text.secondary | 카드 안 소제목, 라벨-값의 라벨 |
+
+## 7. 행동 위계와 강조 (Action Emphasis) · Delta 갱신
+
+행동의 **의미**(무엇을 하는가)와 **시각 강도**(얼마나 눈에 띄는가)를 따로 정해. 위험 행동은 강도가 낮아도 의미가 사라지면 안 돼.
+
+| 강도 | 클래스 | 언제 | 화면당 |
+|---|---|---|---|
+| Strong | `btn--strong` | 그 화면에서 **가장 중요한 행동이 분명히 하나**이고, 사용자가 그 행동을 하러 이 화면에 왔을 때. 예: 검토 시작, 판단 기록 쓰기, 기록 완료, 기록 저장 | 0~1개 |
+| Subtle | `btn--subtle` | 주 행동이지만 화면의 목적이 읽기·확인에 더 가까울 때, 또는 같은 무게의 선택지가 둘 이상일 때. 예: 복기하기, 일정 추가, 학습 기록 쓰기 | 보통 1~2개 |
+| Neutral | `btn--neutral` | 보조 행동, 필터 | |
+| Text | `btn--text`, `btn--text-neutral` | 수정·숨기기·더보기·추가·다시 검토하기 | |
+
+- **강도는 화면 종류가 아니라 행동의 중요도로 정해 (원칙, 절대 규칙 아님).** 아래 세 질문에 모두 "예"면 Strong, 아니면 Subtle 이하야.
+  1. 이 행동이 화면에서 가장 중요한 하나인가?
+  2. 사용자가 이 행동을 하려고 이 화면에 왔는가? (읽으러 온 게 아니라)
+  3. 같은 화면에서 자주 반복해 보더라도 이 강조가 피로보다 도움이 큰가?
+- **예시(고정 계약 아님):** 입력·결과·업무 처리 화면은 보통 Strong(검토 시작, 판단 기록 쓰기, 기록 완료). 목록과 반복해서 읽는 상세 화면은 보통 Subtle(복기하기, 일정 추가). 단, 상세 화면이라도 그날 꼭 끝내야 하는 행동이 하나뿐이면 Strong이 맞을 수 있어(예: 정리 필요 상태 일정의 "기록 완료").
+- **위험 행동:** 숨기기·취소 처리·삭제는 화면에서는 `btn--text-neutral`이나 `btn--danger-text`로 낮춰도 돼. 대신 세 가지를 반드시 지켜. (1) 라벨이 결과를 말해("숨기기", "취소 처리"). (2) 확정은 항상 확인 모달에서 `btn--danger-strong`으로 해. (3) 모달 문구가 되돌릴 수 있는지를 말해.
+- **Strong 예외:** 확인 모달의 확정 버튼은 화면 Strong 수에 넣지 않아.
+- **고정 하단:** Strong 1개, 1줄까지만 둬. 두 번째 선택지는 내용 카드 안에 Subtle로 둬.
+- **상태:** Loading은 라벨 유지 + 스피너 + 클릭 막기. Disabled는 `surface.control` + `text.disabled`이고, 이유는 옆 `t-meta`로 써. Focus는 2px `color.focus`, offset 2.
+
+## 8. 정보 배치 패턴 (기존 12개 재사용)
+
+| 패턴 | 사용 | 회피 | 예외 |
+|---|---|---|---|
+| 페이지 머리 | 화면당 1개. 메타 → 제목 → 보조 한 줄 | 카드에 넣기 | 목록 화면은 보조 줄 생략 |
+| 섹션 제목 + 카드 | 독립 그룹마다 | 제목만 있고 카드 없는 섹션, 카드만 있는 섹션 남발 | 첫 입력 카드처럼 화면 머리가 제목 역할을 하면 섹션 제목 생략 |
+| 라벨-값 | 짧은 값은 `kv-row`(값 오른쪽 정렬), 긴 값은 `kv-stack` | 고정 폭 라벨 열(한국어 라벨이 끊김) | |
+| 핵심 수치 | `key-value` 1개 + 메타 | 여러 수치 동시 강조 | |
+| 상태 + 다음 행동 | 상태 라벨(텍스트) + 한 문장 + 행동 | 색만으로 상태 표시 | |
+| 목록 + 상세 | 폰: 새 화면 + 복귀 위치 유지. 데스크톱: 목록 \| 상세 2-pane | 데스크톱에서 폰 카드 늘리기 | |
+| 기록 흐름 | 타임라인(원래 기록 → 새 복기, 방문 기록) | 원본 수정처럼 보이는 표현 | |
+| 보조 안내 | 카드 안 `inset` 또는 섹션 끝 `t-meta` 한 줄 | 아이콘 + 색 면 + 테두리 중립 안내 | 위험·오류는 상태색 라벨 + 문장 |
+| 입력·검증·오류 | 필드 아래 오류 문장(무슨 일 / 왜 / 다음 행동) | 토스트만으로 오류 알림 | |
+| 빈·로딩·실패·재시도·충돌 | 입력 보존 문장 + 재시도 | 입력 지우기, 자동 덮어쓰기 | |
+
+## 9. Density와 Responsive
+
+| | Density | Responsive |
+|---|---|---|
+| 무엇 | 정보량, 글자 크기, 간격, 컨트롤 높이 | 화면 크기별 배치(1단, 레일, 2-pane) |
+| 축 | 제품에 고정(Finance Comfortable, Carelog Compact) | 화면 폭 |
+| 바꾸지 않는 것 | 반경, 터치 영역 44, 색 | 토큰 값 |
+| 구간 | | **공통 기본 권고일 뿐이야.** 0~767 하단 탭, 768~1099 좁은 레일, 1100 이상 사이드 내비 + 필요할 때만 2-pane. **제품 Host와 기존 계약이 우선해(rc2, Sol MAJOR-03):** Finance Tablet Portrait의 상단 내비게이션 등 Finance 기존 Host 배치를 보존해. Carelog의 "가로 1100 이상에서만 2단"은 LOCK이라 그대로야. 폭 기준 전환은 Owner 결정 대기 |
+| 320 CSS px | | 모든 폰 화면이 가로 스크롤 없이 표시됨(Reflow 1.4.10, 재현 환경 검증) |
+
+## 10. 표현 강도 규칙: B·C 통합 (Delta, Owner 방향 확정)
+
+B와 C는 두 시스템이 아니라 **같은 토큰·컴포넌트로 만드는 두 가지 표현 강도**야. 전용 테마, 토큰, 컴포넌트는 따로 두지 않아.
+
+- **용어(rc2, Fable M3):** 제품 정본 용어를 따라 "판단 기록", "학습 노트"를 써. "학습 기록"은 쓰지 않아.
+- **기본 표현 Calm(B):** 차분한 그룹, 섹션 제목 + 카드, 라벨-값, 연한 버튼이나 중립 버튼
+- **강조 표현 Emphasis(C):** 핵심 콘텐츠와 중요한 행동에만 씀. 큰 제목, 읽기용 글, 핵심 수치, Strong 버튼, 타임라인
+
+화면 단위로 고정하지 않아. 같은 화면 안에서도 영역마다 중요도로 정해.
+
+### 10.1 Content Hierarchy: 영역마다 셋 중 하나
+
+| 단계 | 판단 기준 | 표현 | 화면당 |
+|---|---|---|---|
+| Key (C) | 이 화면에 온 이유, 또는 사용자가 직접 쓴 판단·결과 | 페이지 머리 문장(`t-page-title`), 읽기용 글(`t-reading`), 핵심 수치(`t-key-value`), Key Block(카드 맨 위 + 상태 라벨 + 주 행동) | 1~2 영역 |
+| Standard (B) | 판단에 필요한 일반 정보 | 섹션 제목 + 카드, `kv-row`·`kv-stack`, `t-body` | 나머지 |
+| Supporting (B) | 출처, 시각, 정책, 저장 규칙 | `t-meta`, 카드 안 `inset` | 섹션당 1문장 |
+
+- **K1에서 세는 것(영역 단위, 안에 겹친 요소는 한 영역):** `t-page-title` 1개, `t-reading` 블록, Key Block 패턴(`.key-block`, 안의 `t-key-value` 포함), 블록 밖 `t-key-value`, 함께 남길 항목 고르기 구역(Select Chip 묶음). **세지 않는 것:** 버튼(행동은 §7로 따로 정해), 메타·라벨, 상태 라벨, inset.
+- 큰 제목(`t-page-title`)은 화면에 하나만 써.
+- 핵심 수치는 하나 이하로 써.
+- 같은 화면에 Key가 둘이면, 둘째는 Key Block으로만 표현하고 큰 글씨를 쓰지 않아.
+
+### 10.2 Surface Hierarchy
+
+- 페이지 머리는 바탕 위에 둬. 머리 안에는 작은 보조 행동 하나(Neutral·Text small)를 둘 수 있어. 예: "AI에게 물어보기", 관찰한 토스 화면의 "영수증 보기".
+- Standard 그룹은 카드로 둬.
+- Supporting은 카드 안 `inset`이나 메타로 둬.
+- 기록 흐름(원래 기록 → 복기, 방문 기록)에만 타임라인을 써. 일반 목록은 `list-row`야.
+- 선택 상태는 `brand.subtle` 면으로 표시해. 테두리나 그림자를 쓰지 않아.
+
+### 10.3 Visual Rhythm
+
+§5 간격 역할 그대로야. Key 영역은 섹션 간격을 늘리지 않아. 강조는 크기·굵기·위치로만 해.
+
+### 10.4 체크 3종 구분 (Finding 3)
+
+| 의미 | 컴포넌트 | 모양 | 상호작용 | 접근성 |
+|---|---|---|---|---|
+| 지금 바꿀 수 있는 켜기·끄기 (검토 시작의 "내가 확인할 것", 결과의 "당시 검토 맥락도 함께 남기기") | `.checkbox` (button role=checkbox) | 22px 각진 상자, 체크하면 `brand.strong` 채움 | 누르거나 Space로 켜고 끔 | `aria-checked` |
+| 완료된 검토 상태 (결과 화면, 저장된 맥락) | Status Display (`.check` + `.mark`). **Choice가 아니라 Status / Indicator 계열** | 원 안의 체크(`status.neutral.bg` = `surface.control` 별칭), 미확인은 빈 원 + "아직 확인하지 않았어요" | 없음 (읽기 전용) | 컨트롤 아님. 상태를 텍스트로 씀 |
+| 기록에 함께 남길 사실 고르기 | `.select-chip` (button aria-pressed). 4개 이상이면 `.select-chip--quiet` | 알약 모양. **라벨은 항상 "함께 남기기"**. 켜짐은 체크 아이콘 + Subtle 면(quiet는 꺼짐이 텍스트 강도) | 누르거나 Space·Enter로 켜고 끔. 요약 문장이 바로 바뀜. 맥락 포함을 끄면 `aria-disabled` + 이유 문장 연결 | `aria-pressed`, `aria-labelledby`(라벨 + 사실 문장), 비활성 이유는 `aria-describedby`, 요약은 `aria-live="polite"` |
+
+### 10.5 Composition Patterns
+
+| 화면 유형 | 기본 | Key로 강조하는 것 | 주 행동 강도 |
+|---|---|---|---|
+| 목록 (Finance 저널, Carelog 고객 목록) | B: 작은 머리, 검색, 칩, 행 | 없음 (상태 라벨만) | 추가: 머리 오른쪽 Subtle 작은 버튼. Strong 없음 |
+| 기록 상세 (저널 상세) | B: 맥락·근거 카드 | 내 판단 문장(머리), 내가 쓴 이유(reading). 복기 흐름(타임라인)은 Key로 세지 않는 제품 특화 구조 | 복기하기: Subtle, **복기 섹션 맨 위**. 1건 이상이면 복기 목록보다 위, 0건이면 섹션 첫 카드 안에서 빈 상태 문장 바로 다음(빈 상태 패턴: 무슨 상태인지 → 행동) |
+| 입력 (검토 시작) | B: 이어쓰기·최근 기록 | 질문 입력 | 검토 시작: Strong |
+| 결과 (검토 결과) | B: 확인할 것·사실·해석·모르는 것을 같은 무게로 | 원래 질문(머리), 판단 기록에 함께 남길 사실 고르기 | "판단 기록 남기기": Strong (하단 고정). "학습 노트로 남기기": Subtle, **별도 카드**(검토 맥락이 붙지 않는 독립 초안). 사실 선택과 맥락 포함은 **판단 기록에만** 적용돼. 여기서 고르고 작성 화면에서 최종 확인·수정, 실제로 남는 건 기록을 저장할 때. CTA 문구는 정본 그대로이고 "쓰기"로 바꾸는 안은 Owner 결정 후보야 |
+| 업무 상세 (고객 상세) | B: 메모, 방문 타임라인 | 다음 일정(Key Block: 시각 key-value + 상태 + 주 행동) | 일정 추가: Subtle (다음 일정 블록 안) |
+| 업무 처리 (일정 상세) | B: 일정 정보 라벨-값 | 상태 + 해야 할 일 | 기록 완료: Strong (하단 고정) |
+| Key Block 패턴 | 컴포넌트가 아니라 **패턴**이야: 카드 맨 위에 상태 라벨 + 핵심 정보(key-value 또는 content-title) + 주 행동을 묶는 배치. `.key-block`은 간격만 정하는 보조 클래스야 | | |
+| 설정 | B 전부 | 없음 | Strong 없음 (저장 시점이 있을 때만 Strong) |
+
+Light와 Dark에 같은 규칙을 적용해. 모드마다 다른 것은 토큰 값뿐이야.

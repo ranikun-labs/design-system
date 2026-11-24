@@ -1,0 +1,20 @@
+{
+ "script": "check.py",
+ "counts": {
+  "PASS": 104,
+  "FAIL": 0,
+  "ERROR": 0,
+  "NOT_RUN": 0,
+  "MISSING": 0,
+  "WARN": 1
+ },
+ "failures": [],
+ "warnings": [
+  {
+   "check": "literal scan: known_debt (inline style corrections)",
+   "class": "WARN",
+   "detail": "45 occurrences, 후속: Finance 전체 디자인에서 ds.css로 공통화"
+  }
+ ],
+ "exit": 0
+}

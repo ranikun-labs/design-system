@@ -1,0 +1,64 @@
+{
+ "version": "v1.0.0",
+ "files": {
+  "tokens/brand.carelog-a.dark.tokens.json": {
+   "sha256": "7017110f8c3f80c097f4432d8a9a2ce88f7617bca6cd51307d6e0f31e62e636c",
+   "value_fingerprint": "ff864b1f41f047aa316dafd4c84666cb6039ca6111db599ec6314d3b7269235f",
+   "rc2_sha256": "37cbda1a6028476c7bdc47cb2ba62ea61feb62faad48d1e18e58e1f9948dab32"
+  },
+  "tokens/brand.carelog-a.light.tokens.json": {
+   "sha256": "3757bf5ea40b6bb9cac390b0ae587bbe7e3e877178989f9056871b0d8dacb556",
+   "value_fingerprint": "01e1e31928272ad092511580133f82b38de3317960704a8bc8d613a97bd74736",
+   "rc2_sha256": "6a5f49812e5588122e0312414a2a9445903b85a6d9cc70b495cc76768660dea9"
+  },
+  "tokens/brand.carelog-b.dark.tokens.json": {
+   "sha256": "1a2baebcdc9f5d5db45733b3aca8fd39ada2267d2d99b40a98d315e80c1292b7",
+   "value_fingerprint": "e3a51db828e020f6e49abce4e8af1463a699024d262efe65a8bd18254dad4066",
+   "rc2_sha256": "61de4d6099701d20840d6a770d477a3e500b037c6cea654b44f7e5d0a0d9ca3c"
+  },
+  "tokens/brand.carelog-b.light.tokens.json": {
+   "sha256": "d29020fdfa19e9b57c980e64a3e5a45ff41ff0097110ac762aa0a1451ccd8848",
+   "value_fingerprint": "03eea0db6e8778187bb6d0c8e853596daab42753731ba7ff63b03a5ca73042bc",
+   "rc2_sha256": "ccdd19c60fc65f9659b3e20e092a130ade24054831ed705caab653ae2d786443"
+  },
+  "tokens/brand.finance.dark.tokens.json": {
+   "sha256": "bf3114b02743d62b1d2e1d1289a243bf75282cdf570a9e1aa314a58dc18f1267",
+   "value_fingerprint": "3ee6f6af3a6a7ff8bf301c841123959b28e032fb71c38429b3e8d5b4cc48e67b",
+   "rc2_sha256": "f8277142706610e8f84fea716044abec03cb621026eb5c30fce89d8aad2168e0"
+  },
+  "tokens/brand.finance.light.tokens.json": {
+   "sha256": "abac0fa286784cbbe69c10719ec281cc7a03fdc954dafa21914154ebf394c325",
+   "value_fingerprint": "616c31228290d88905b2f66ac7af7478e6032524096a70dd65e3c9380e9b997b",
+   "rc2_sha256": "cf413cfa13184435422a471a0e1ea03276f1d90864eac1fdb40d1712cb585b65"
+  },
+  "tokens/density.comfortable.tokens.json": {
+   "sha256": "fa3ef4700f68922b6dd29af76c73da570be62e38731a48c418b6ca62f3d07257",
+   "value_fingerprint": "d26763aa76a2e4c4714982141fd412831d15510dd4c760005afb90eabf60e993",
+   "rc2_sha256": "2577389c167f91330b46cb5790fd99dc7908a207ba1c0a2eda77ffc636ec770f"
+  },
+  "tokens/density.compact.tokens.json": {
+   "sha256": "1f1a001f4b6d0657c13f30814455a378be3ea6a33ef3d4d5e234f79cd967fb0b",
+   "value_fingerprint": "42f9a915a1213485ff5da9bd590e0e4d6730c0e2665d5d2289b11a714d0b571e",
+   "rc2_sha256": "510dcfe3e8e6786b9bcd9b0255286a90a19ac55878cd909ead142e986f70f624"
+  },
+  "tokens/foundation.tokens.json": {
+   "sha256": "08273259ea8265a749d1da468c6336be513a476ff483232a7404a467b1ac3e6c",
+   "value_fingerprint": "49b6e2fbcb7bf3ab0c69636aebc046e1545482000426b809f00214ed60070ad3",
+   "rc2_sha256": "b7f01676124b437f476cf6105ee1075bfc096ba077a9aca6532740ecdc9d063e"
+  },
+  "tokens/semantic.dark.tokens.json": {
+   "sha256": "b7533009a4f62f02d646017540fe8015ebb3589a8cb4f2b7c1c096136b0a0df2",
+   "value_fingerprint": "dda28741c18640090b9e131e6f13d3ffd2a519119f022530ee4ab41cdcea524d",
+   "rc2_sha256": "a9fcadc6962213dd9c358bd4ff04bc299c06e4cec6a419e017feed0c05e9a05e"
+  },
+  "tokens/semantic.light.tokens.json": {
+   "sha256": "e072c0536cbe9d0d9149f04381724ff06777d51244015b2c5136074e2eae1032",
+   "value_fingerprint": "4a533e9070ed0d064dcff5a1422a2bcde223e253ccf2abb512a853c5fe0ca2c4",
+   "rc2_sha256": "a470f4c26b257602a90d0739f992f863fc6b5baba51f1d8a310a5bf95eeea12f"
+  },
+  "tokens/README.md": {
+   "sha256": "598627623ec089cba887ea28e709f80c9da2b8de48fd992f89ab9af52a50fd06",
+   "rc2_sha256": "0d5c26c3ddc4ff86dc40eaedd0f72aa7cb09209380017927a7e087603a47a8e4"
+  }
+ }
+}

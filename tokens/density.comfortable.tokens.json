@@ -1,0 +1,150 @@
+{
+ "$description": "Density · comfortable. Information amount and spacing only; not responsive, not radius, never shrinks touch targets. · Ranikun Labs Design Foundation v1.0.0 (2026-11-24). Status: approved v1 (Owner, after independent Delta Review PASS). Format: DTCG 2025.10; format conformance checked by independent review (Sol, 942/942 resolved tokens).",
+ "typography": {
+  "$type": "typography",
+  "page-title": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.24}",
+    "fontWeight": "{font.weight.bold}",
+    "lineHeight": 1.333,
+    "letterSpacing": {
+     "value": -0.48,
+     "unit": "px"
+    }
+   },
+   "$description": "24/32px, weight 700, tracking -0.48px (= -0.02em of 24px; DTCG dimension allows px/rem only, so the em design value is stored in px)."
+  },
+  "section-title": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.18}",
+    "fontWeight": "{font.weight.bold}",
+    "lineHeight": 1.444,
+    "letterSpacing": {
+     "value": -0.18,
+     "unit": "px"
+    }
+   },
+   "$description": "18/26px, weight 700, tracking -0.18px (= -0.01em of 18px; DTCG dimension allows px/rem only, so the em design value is stored in px)."
+  },
+  "content-title": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.16}",
+    "fontWeight": "{font.weight.semibold}",
+    "lineHeight": 1.5,
+    "letterSpacing": {
+     "value": 0,
+     "unit": "px"
+    }
+   },
+   "$description": "16/24px, weight 600, tracking 0."
+  },
+  "key-value": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.22}",
+    "fontWeight": "{font.weight.bold}",
+    "lineHeight": 1.364,
+    "letterSpacing": {
+     "value": -0.22,
+     "unit": "px"
+    }
+   },
+   "$description": "22/30px, weight 700, tracking -0.22px (= -0.01em of 22px; DTCG dimension allows px/rem only, so the em design value is stored in px)."
+  },
+  "body": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.15}",
+    "fontWeight": "{font.weight.regular}",
+    "lineHeight": 1.6,
+    "letterSpacing": {
+     "value": 0,
+     "unit": "px"
+    }
+   },
+   "$description": "15/24px, weight 400, tracking 0."
+  },
+  "reading": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.16}",
+    "fontWeight": "{font.weight.regular}",
+    "lineHeight": 1.688,
+    "letterSpacing": {
+     "value": 0,
+     "unit": "px"
+    }
+   },
+   "$description": "16/27px, weight 400, tracking 0."
+  },
+  "supporting": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.14}",
+    "fontWeight": "{font.weight.regular}",
+    "lineHeight": 1.429,
+    "letterSpacing": {
+     "value": 0,
+     "unit": "px"
+    }
+   },
+   "$description": "14/20px, weight 400, tracking 0."
+  },
+  "meta": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.13}",
+    "fontWeight": "{font.weight.regular}",
+    "lineHeight": 1.385,
+    "letterSpacing": {
+     "value": 0,
+     "unit": "px"
+    }
+   },
+   "$description": "13/18px, weight 400, tracking 0."
+  },
+  "label": {
+   "$value": {
+    "fontFamily": "{font.family.sans}",
+    "fontSize": "{font.size.13}",
+    "fontWeight": "{font.weight.semibold}",
+    "lineHeight": 1.385,
+    "letterSpacing": {
+     "value": 0,
+     "unit": "px"
+    }
+   },
+   "$description": "13/18px, weight 600, tracking 0."
+  }
+ },
+ "layout": {
+  "$type": "dimension",
+  "page-gutter": {
+   "$value": "{space.16}"
+  },
+  "section-gap": {
+   "$value": "{space.40}"
+  },
+  "title-gap": {
+   "$value": "{space.12}"
+  },
+  "card-padding": {
+   "$value": "{space.20}"
+  },
+  "group-gap": {
+   "$value": "{space.20}"
+  },
+  "item-gap": {
+   "$value": "{space.8}"
+  },
+  "control-height": {
+   "$value": "{size.control-comfortable}"
+  },
+  "list-row-min": {
+   "$value": "{size.row-comfortable}"
+  }
+ }
+}

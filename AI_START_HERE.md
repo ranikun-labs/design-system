@@ -1,0 +1,97 @@
+# AI_START_HERE: Ranikun Labs Design Foundation v1.0.0
+
+AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문서 하나만 먼저 읽어.** 여기 적힌 순서와 우선순위를 따르면 돼.
+
+## 1. 버전 확인
+
+- `VERSION` = `v1.0.0`. Owner가 2026-11-24에 확정했어(Fable Delta Review PASS. Sol Delta Review는 Owner 결정으로 생략).
+- `MANIFEST.sha256`으로 파일을 확인해: `sha256sum -c MANIFEST.sha256 --quiet`. 불일치가 있으면 작업하지 말고 보고해.
+- rc1(ZIP `4df91a3a…d24fe`)과 rc2(ZIP `63957ec4…5e61c1`)는 따로 보존돼 있어. 이전 버전 파일을 고치지 마.
+- 게시본(Design System 캔버스, 버전 `1795520200-aa00`)은 v1.0.0을 적용한 판이야(`handoff/APPLY_RESULT_v1.0.0.md`). 적용 전 판(v1.1)은 캔버스 버전 기록에 남아 있어. 캔버스와 이 묶음이 다르면 이 묶음(토큰 JSON·`docs/`)이 우선해.
+
+## 2. 읽는 순서 (규범 문서)
+
+| 순서 | 파일 | 무엇 |
+|---|---|---|
+| 1 | `tokens/*.tokens.json` + `tokens/README.md` | 값의 정본(DTCG 2025.10). **v1.0.0 동결.** 바꾸려면 근거와 영향부터 Owner에게. 기준선 `verification/tokens-baseline.json` |
+| 2 | `docs/02-foundation.md` | 계층, 해석 순서, 네이밍, 레이어, 스케일, 타이포 역할, §7 행동 강도(세 질문), §10 표현 강도(B·C) |
+| 3 | `docs/05-specs.md` | Button, Modal, Checkbox·Status Display·Select Chip, 기록 흐름(§3b), Guest 복귀(§3c), 초안 충돌(§4), Carelog 상태·시간(§5) |
+| 4 | `docs/04-guidelines.md` | 문구·용어, 날짜·숫자, 반응형(권고), 리터럴 예외 |
+| 5 | `docs/06-qa-checklist.md` | 39항목. 자동 판정과 사람 판정 구분 |
+| 6 | `preview/ds.css`, `preview/tokens.css` | 미리보기 구현(수작업 매핑, FE 코드가 아님) |
+
+이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`.
+
+## 3. 충돌 우선순위
+
+1. **제품 기능 계약 정본**(아래 §5 SHA). 디자인 문서와 다르면 계약이 이겨. 차이는 보고만 해.
+2. **제품 Host와 기존 LOCK.** Finance Tablet Portrait 상단 내비, Carelog DESIGN_SPRINT_FINAL_LOCK(카드 12, 컨트롤 8, 웜 배경, 가로 1100 이상 2단).
+3. 토큰 파일(값)
+4. `docs/02` > `docs/05` > `docs/04` > `docs/06`
+5. v1.0.0 규범 화면(§4)
+6. 이전 비교안, 참고 시안, 캔버스 v1.1 문서
+
+## 4. 화면 구분
+
+| 구분 | 파일 (`preview/screens/`) | 쓰는 법 |
+|---|---|---|
+| **v1.0.0 규범 시안** | `fin-start-*`, `fin-result-d-*`(사실 4개 이상이면 `fin-result-d6q-light` 패턴), `fin-journal-d-*`, `fin-journal-d-empty-*`, `care-list-*`, `care-customer-d-*`, `care-event-*` | 새 화면의 기준 |
+| 이전 비교안 | `fin-result-{light,dark}`, `care-customer-{light,dark}`, `care-customer-carelogA-light`, `preview/candidates/*`, `fin-result-d6-light` | 비교용. 따라 만들지 마 |
+| **비규범 데스크톱 참고** | `fin-journal-desktop-light`, `care-customer-desktop-light` | rc1 규칙 이전 구성. 따라 만들지 마 |
+| 후속 제작 대상 (없음) | 판단 기록 작성, 학습 노트 상세·편집, 온보딩, 로그인·Guest 복귀, 설정, 숨긴 기록 | `docs/10-followups.md` |
+
+화면 안의 `.anno`("검수 메모")는 시안 주석이야. **제품 UI로 구현하지 마.**
+
+## 5. 제품 계약 정본 (기준 SHA)
+
+| 저장소 | SHA | 쓰는 곳 |
+|---|---|---|
+| finance-harness-docs | `855053fa9c1782a9f557f734a0a11918e5a9320b` | Finance UX 계약(용어 "판단 기록"·"학습 노트", CTA "판단 기록 남기기"·"학습 노트로 남기기", Decision Context, Guest 복귀) |
+| finance-harness-fe | `db97f7f370276c036c8f3eea57c1b6a73bb12006` | 현재 Finance UI 문자열·DTO(Decision Context 필드 없음) |
+| carelog-fe | `c4d67d4986fb0fabcf2014e73753b19f4ce0334d` | Carelog LOCK, CustomerEvent 시간 의미 |
+| react-product-foundation | `0b821ea1a19ebe43218e074622551cf529e7f99d` | React 공통 컴포넌트(이관 단계) |
+
+계약 내용은 독립 검수자(Fable·Sol)의 인용을 기준으로 반영했고, Fable Delta Review가 위 세 저장소(docs·fe·carelog-fe)와 대조해 일치를 확인했어. carelog-fe는 Architect 세션도 직접 대조했어. 구현 전에는 원문을 다시 확인하고, 이후 커밋과의 차이(Drift)를 구분해.
+
+## 6. 새 화면을 만드는 절차
+
+1. 제품 계약 정본에서 그 화면의 기능·용어·상태를 확인해.
+2. `docs/02` §10.5에서 화면 유형을 골라: 목록 / 기록 상세 / 입력 / 결과 / 업무 상세 / 업무 처리 / 설정.
+3. Key 영역을 1~2개 정해(§10.1). 나머지는 차분하게(B) 둬.
+4. 주 행동의 강도를 세 질문으로 정해(§7). Strong은 0~1개이고, 이유를 화면 README에 한 줄로 적어.
+5. **기존 토큰·컴포넌트·패턴만 써.** 새 색·글자 크기·간격·컴포넌트는 만들지 마.
+6. Light·Dark, 320·375·393을 렌더해 확인해.
+7. `bash verification/run-gate.sh`를 실행하고 exit 0을 확인해.
+8. 독립 검수를 받아.
+
+## 7. 새 요소를 공통에 올리는 기준
+
+- 기존 요소로 표현할 수 없다는 이유를 적고, 화면 안 인라인 보정으로 먼저 해결해. 이 보정은 `verification/literal-exceptions.json`의 `known_debt`에 기록돼.
+- **두 제품 이상에서 같은 역할·동작이 확인되면** 보강 후보로 올려.
+- 독립 검수 → Owner 승인 → 토큰·`ds.css`·명세·QA를 함께 갱신해.
+- 토큰 이름 변경은 major 변경이야.
+
+## 8. 검증 실행
+
+```
+bash verification/run-gate.sh        # 전체 게이트. exit 0만 PASS
+bash verification/fault-inject.sh    # 게이트가 실패를 잡는지 확인(임시 복사본에서)
+```
+
+- 결과는 `verification/out/*.json`, `verification/gate-summary.md`에 남아.
+- 결과 종류: PASS / FAIL / ERROR / NOT_RUN / MISSING. 필수 항목이 하나라도 PASS가 아니면 전체 FAIL이야.
+- 자동 판정이 안 되는 항목(시각 품질, Strong의 타당성, 문구의 자연스러움)은 사람 또는 독립 검수자가 판정해.
+
+## 9. 승인 경계 (하지 마, Owner 결정)
+
+- 토큰 값·이름 변경, Carelog LOCK 변경, CTA 문구를 "쓰기"로 바꾸기
+- 서버 초안 영속 저장, 질문 원문 저장, Privacy, API·DB, Decision Context 영속화 구현
+- "AI에게 물어보기" 계약 여부, 초안 교체 시점, 데스크톱 최종 제작 범위
+- Git 정본 위치 결정, 게시본(캔버스) 교체, Figma·FE·BE 변경
+
+## 10. 알려진 미검증
+
+- 스크린리더, 실기기, 200% 확대, 색각
+- 작성 화면 흐름(5~7단계), Guest 복귀 흐름
+- 실제 Figma 이관과 React 빌드
+- 캔버스가 생성하는 tokens.css로의 렌더(이 묶음은 수작업 매핑으로 검증)

@@ -1,0 +1,28 @@
+{
+ "$description": "Brand · carelog-a · light. Only these 5 tokens change between products. · Ranikun Labs Design Foundation v1.0.0 (2026-11-24). Status: approved v1 (Owner, after independent Delta Review PASS). Format: DTCG 2025.10; format conformance checked by independent review (Sol, 942/942 resolved tokens).",
+ "color": {
+  "$type": "color",
+  "brand": {
+   "strong": {
+    "$value": "{palette.cyan.500}",
+    "$description": "Fill of the single strong action; links; timeline 'now' node."
+   },
+   "deep": {
+    "$value": "{palette.cyan.600}",
+    "$description": "Brand text on brand.subtle and on surface; text buttons."
+   },
+   "subtle": {
+    "$value": "{palette.cyan.50}",
+    "$description": "Subtle action fill, selected row."
+   },
+   "on-strong": {
+    "$value": "{palette.gray.0}",
+    "$description": "Text/icon on brand.strong."
+   }
+  },
+  "focus": {
+   "$value": "{color.brand.strong}",
+   "$description": "Focus ring 2px + 2px offset."
+  }
+ }
+}

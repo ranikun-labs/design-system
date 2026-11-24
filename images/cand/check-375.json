@@ -1,0 +1,56 @@
+{
+ "journal-A-375": {
+  "sw": 375,
+  "W": 375,
+  "h": 1702,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ },
+ "journal-B-375": {
+  "sw": 375,
+  "W": 375,
+  "h": 1613,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ },
+ "journal-C-375": {
+  "sw": 375,
+  "W": 375,
+  "h": 1471,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ },
+ "journal-A-dark-375": {
+  "sw": 375,
+  "W": 375,
+  "h": 1702,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ },
+ "journal-B-dark-375": {
+  "sw": 375,
+  "W": 375,
+  "h": 1613,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ },
+ "journal-C-dark-375": {
+  "sw": 375,
+  "W": 375,
+  "h": 1471,
+  "fails": [],
+  "small": [],
+  "errs": [],
+  "font": true
+ }
+}

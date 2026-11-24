@@ -1,0 +1,1475 @@
+{
+  "kind": "상호작용",
+  "viewport": {
+    "width": 393,
+    "height": 852
+  },
+  "results": [
+    {
+      "file": "fin-result-d-light.html",
+      "step": "b1",
+      "name": "initial pressed = [T,F]",
+      "result": "PASS",
+      "observed": "[true,false]",
+      "expected": "[true,false]"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "b2",
+      "name": "initial #ctx aria-checked=true",
+      "result": "PASS",
+      "observed": "aria-checked=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "b3",
+      "name": "initial summary \"사실 1개를 판단 기록에 함께 남겨요\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.사실 1개를 판단 기록에 함께 남겨요: 매출이 ",
+      "expected": "contains 사실 1개"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "b4",
+      "name": "rendered summary contains context line + \"검토 전체는 기록에 남지 않아요\" (JS-rendered, initial)",
+      "result": "PASS",
+      "observed": "석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록 작성 화면에서 다시 확인하고 고칠 수 있어요.",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "a2",
+      "name": "AX name (CDP, from aria-labelledby) of every chip contains \"함께 남기기\" + fact text",
+      "result": "PASS",
+      "observed": "names with label=3/2; sample=\"함께 남기기 매출이 3개 분기 연속 늘었어요.\"",
+      "expected": "2 chips matched"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "c1",
+      "name": "click unpressed chip-2 -> pressed true, count +1",
+      "result": "PASS",
+      "observed": "pressed=true count=2",
+      "expected": "pressed true, count 2"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "c2",
+      "name": "focused chip-1 + Space -> aria-pressed false",
+      "result": "PASS",
+      "observed": "aria-pressed=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "c3",
+      "name": "same chip-1 + Enter -> aria-pressed true",
+      "result": "PASS",
+      "observed": "aria-pressed=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "d1",
+      "name": "unpress all -> summary \"함께 남길 사실을 고르지 않았어요.\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.함께 남길 사실을 고르지 않았어요.해석과 모르는",
+      "expected": "contains 고르지 않았어요"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "e1",
+      "name": "click #ctx -> aria-checked=false",
+      "result": "PASS",
+      "observed": "aria-checked=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "e2",
+      "name": "every chip aria-disabled=true, no disabled attr, aria-describedby=ctx-off-reason",
+      "result": "PASS",
+      "observed": "[[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"]]",
+      "expected": "all [true,false,ctx-off-reason]"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "e3",
+      "name": "#ctx-off-reason visible with exact text",
+      "result": "PASS",
+      "observed": "visible=true text=\"검토 맥락을 판단 기록에 함께 남겨야 사실을 고를 수 있어요.\"",
+      "expected": "visible, exact text"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "e4",
+      "name": "summary contains \"검토 맥락 없이 내가 쓴 판단 이유만 남아요.\" and third line",
+      "result": "PASS",
+      "observed": "검토 맥락 없이 내가 쓴 판단 이유만 남아요.해석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "e5",
+      "name": "click chip while ctx off -> aria-pressed unchanged",
+      "result": "PASS",
+      "observed": "[true,false]",
+      "expected": "[true,false]"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "e6",
+      "name": "chip-1 reachable via Tab while ctx off (aria-disabled, not disabled)",
+      "result": "PASS",
+      "observed": "reached=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "f1",
+      "name": "click #ctx again -> aria-checked=true, aria-disabled and describedby removed",
+      "result": "PASS",
+      "observed": "[[null,null],[null,null]]",
+      "expected": "all [null,null]"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "f2",
+      "name": "#ctx-off-reason hidden again",
+      "result": "PASS",
+      "observed": "hidden=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "f3",
+      "name": "previous selection restored",
+      "result": "PASS",
+      "observed": "[true,false]",
+      "expected": "[true,false]"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "g1",
+      "name": "summary never contains \"저장\" (9 states observed)",
+      "result": "PASS",
+      "observed": "states with 저장=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "g2",
+      "name": "#ctx-summary aria-live=polite",
+      "result": "PASS",
+      "observed": "aria-live=polite",
+      "expected": "polite"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "a1",
+      "name": "every chip visible label exactly \"함께 남기기\" in all 9 states",
+      "result": "PASS",
+      "observed": "states with mismatch=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "h1",
+      "name": "Tab reaches all 2 chips and #ctx",
+      "result": "PASS",
+      "observed": "focused=7",
+      "expected": "all present"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "h2",
+      "name": "focused elements (outside footer) not intersecting .footer-action box",
+      "result": "PASS",
+      "observed": "footer position=sticky top=780.0 focusables=7 intersections=0",
+      "expected": "0 intersections"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "b1",
+      "name": "initial pressed = [T,F]",
+      "result": "PASS",
+      "observed": "[true,false]",
+      "expected": "[true,false]"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "b2",
+      "name": "initial #ctx aria-checked=true",
+      "result": "PASS",
+      "observed": "aria-checked=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "b3",
+      "name": "initial summary \"사실 1개를 판단 기록에 함께 남겨요\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.사실 1개를 판단 기록에 함께 남겨요: 매출이 ",
+      "expected": "contains 사실 1개"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "b4",
+      "name": "rendered summary contains context line + \"검토 전체는 기록에 남지 않아요\" (JS-rendered, initial)",
+      "result": "PASS",
+      "observed": "석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록 작성 화면에서 다시 확인하고 고칠 수 있어요.",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "a2",
+      "name": "AX name (CDP, from aria-labelledby) of every chip contains \"함께 남기기\" + fact text",
+      "result": "PASS",
+      "observed": "names with label=3/2; sample=\"함께 남기기 매출이 3개 분기 연속 늘었어요.\"",
+      "expected": "2 chips matched"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "c1",
+      "name": "click unpressed chip-2 -> pressed true, count +1",
+      "result": "PASS",
+      "observed": "pressed=true count=2",
+      "expected": "pressed true, count 2"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "c2",
+      "name": "focused chip-1 + Space -> aria-pressed false",
+      "result": "PASS",
+      "observed": "aria-pressed=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "c3",
+      "name": "same chip-1 + Enter -> aria-pressed true",
+      "result": "PASS",
+      "observed": "aria-pressed=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "d1",
+      "name": "unpress all -> summary \"함께 남길 사실을 고르지 않았어요.\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.함께 남길 사실을 고르지 않았어요.해석과 모르는",
+      "expected": "contains 고르지 않았어요"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "e1",
+      "name": "click #ctx -> aria-checked=false",
+      "result": "PASS",
+      "observed": "aria-checked=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "e2",
+      "name": "every chip aria-disabled=true, no disabled attr, aria-describedby=ctx-off-reason",
+      "result": "PASS",
+      "observed": "[[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"]]",
+      "expected": "all [true,false,ctx-off-reason]"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "e3",
+      "name": "#ctx-off-reason visible with exact text",
+      "result": "PASS",
+      "observed": "visible=true text=\"검토 맥락을 판단 기록에 함께 남겨야 사실을 고를 수 있어요.\"",
+      "expected": "visible, exact text"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "e4",
+      "name": "summary contains \"검토 맥락 없이 내가 쓴 판단 이유만 남아요.\" and third line",
+      "result": "PASS",
+      "observed": "검토 맥락 없이 내가 쓴 판단 이유만 남아요.해석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "e5",
+      "name": "click chip while ctx off -> aria-pressed unchanged",
+      "result": "PASS",
+      "observed": "[true,false]",
+      "expected": "[true,false]"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "e6",
+      "name": "chip-1 reachable via Tab while ctx off (aria-disabled, not disabled)",
+      "result": "PASS",
+      "observed": "reached=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "f1",
+      "name": "click #ctx again -> aria-checked=true, aria-disabled and describedby removed",
+      "result": "PASS",
+      "observed": "[[null,null],[null,null]]",
+      "expected": "all [null,null]"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "f2",
+      "name": "#ctx-off-reason hidden again",
+      "result": "PASS",
+      "observed": "hidden=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "f3",
+      "name": "previous selection restored",
+      "result": "PASS",
+      "observed": "[true,false]",
+      "expected": "[true,false]"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "g1",
+      "name": "summary never contains \"저장\" (9 states observed)",
+      "result": "PASS",
+      "observed": "states with 저장=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "g2",
+      "name": "#ctx-summary aria-live=polite",
+      "result": "PASS",
+      "observed": "aria-live=polite",
+      "expected": "polite"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "a1",
+      "name": "every chip visible label exactly \"함께 남기기\" in all 9 states",
+      "result": "PASS",
+      "observed": "states with mismatch=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "h1",
+      "name": "Tab reaches all 2 chips and #ctx",
+      "result": "PASS",
+      "observed": "focused=7",
+      "expected": "all present"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "h2",
+      "name": "focused elements (outside footer) not intersecting .footer-action box",
+      "result": "PASS",
+      "observed": "footer position=sticky top=780.0 focusables=7 intersections=0",
+      "expected": "0 intersections"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "b1",
+      "name": "initial pressed = [T,F,T,F,F,F]",
+      "result": "PASS",
+      "observed": "[true,false,true,false,false,false]",
+      "expected": "[true,false,true,false,false,false]"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "b2",
+      "name": "initial #ctx aria-checked=true",
+      "result": "PASS",
+      "observed": "aria-checked=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "b3",
+      "name": "initial summary \"사실 2개를 판단 기록에 함께 남겨요\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.사실 2개를 판단 기록에 함께 남겨요: 매출이 ",
+      "expected": "contains 사실 2개"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "b4",
+      "name": "rendered summary contains context line + \"검토 전체는 기록에 남지 않아요\" (JS-rendered, initial)",
+      "result": "PASS",
+      "observed": "석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록 작성 화면에서 다시 확인하고 고칠 수 있어요.",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "a2",
+      "name": "AX name (CDP, from aria-labelledby) of every chip contains \"함께 남기기\" + fact text",
+      "result": "PASS",
+      "observed": "names with label=7/6; sample=\"함께 남기기 매출이 3개 분기 연속 늘었어요.\"",
+      "expected": "6 chips matched"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "c1",
+      "name": "click unpressed chip-2 -> pressed true, count +1",
+      "result": "PASS",
+      "observed": "pressed=true count=3",
+      "expected": "pressed true, count 3"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "c2",
+      "name": "focused chip-1 + Space -> aria-pressed false",
+      "result": "PASS",
+      "observed": "aria-pressed=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "c3",
+      "name": "same chip-1 + Enter -> aria-pressed true",
+      "result": "PASS",
+      "observed": "aria-pressed=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "d1",
+      "name": "unpress all -> summary \"함께 남길 사실을 고르지 않았어요.\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.함께 남길 사실을 고르지 않았어요.해석과 모르는",
+      "expected": "contains 고르지 않았어요"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "e1",
+      "name": "click #ctx -> aria-checked=false",
+      "result": "PASS",
+      "observed": "aria-checked=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "e2",
+      "name": "every chip aria-disabled=true, no disabled attr, aria-describedby=ctx-off-reason",
+      "result": "PASS",
+      "observed": "[[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"]]",
+      "expected": "all [true,false,ctx-off-reason]"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "e3",
+      "name": "#ctx-off-reason visible with exact text",
+      "result": "PASS",
+      "observed": "visible=true text=\"검토 맥락을 판단 기록에 함께 남겨야 사실을 고를 수 있어요.\"",
+      "expected": "visible, exact text"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "e4",
+      "name": "summary contains \"검토 맥락 없이 내가 쓴 판단 이유만 남아요.\" and third line",
+      "result": "PASS",
+      "observed": "검토 맥락 없이 내가 쓴 판단 이유만 남아요.해석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "e5",
+      "name": "click chip while ctx off -> aria-pressed unchanged",
+      "result": "PASS",
+      "observed": "[true,false,false,false,false,false]",
+      "expected": "[true,false,false,false,false,false]"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "e6",
+      "name": "chip-1 reachable via Tab while ctx off (aria-disabled, not disabled)",
+      "result": "PASS",
+      "observed": "reached=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "f1",
+      "name": "click #ctx again -> aria-checked=true, aria-disabled and describedby removed",
+      "result": "PASS",
+      "observed": "[[null,null],[null,null],[null,null],[null,null],[null,null],[null,null]]",
+      "expected": "all [null,null]"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "f2",
+      "name": "#ctx-off-reason hidden again",
+      "result": "PASS",
+      "observed": "hidden=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "f3",
+      "name": "previous selection restored",
+      "result": "PASS",
+      "observed": "[true,false,false,false,false,false]",
+      "expected": "[true,false,false,false,false,false]"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "g1",
+      "name": "summary never contains \"저장\" (9 states observed)",
+      "result": "PASS",
+      "observed": "states with 저장=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "g2",
+      "name": "#ctx-summary aria-live=polite",
+      "result": "PASS",
+      "observed": "aria-live=polite",
+      "expected": "polite"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "a1",
+      "name": "every chip visible label exactly \"함께 남기기\" in all 9 states",
+      "result": "PASS",
+      "observed": "states with mismatch=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "h1",
+      "name": "Tab reaches all 6 chips and #ctx",
+      "result": "PASS",
+      "observed": "focused=11",
+      "expected": "all present"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "h2",
+      "name": "focused elements (outside footer) not intersecting .footer-action box",
+      "result": "PASS",
+      "observed": "footer position=sticky top=780.0 focusables=11 intersections=0",
+      "expected": "0 intersections"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "b1",
+      "name": "initial pressed = [T,F,T,F,F,F]",
+      "result": "PASS",
+      "observed": "[true,false,true,false,false,false]",
+      "expected": "[true,false,true,false,false,false]"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "b2",
+      "name": "initial #ctx aria-checked=true",
+      "result": "PASS",
+      "observed": "aria-checked=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "b3",
+      "name": "initial summary \"사실 2개를 판단 기록에 함께 남겨요\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.사실 2개를 판단 기록에 함께 남겨요: 매출이 ",
+      "expected": "contains 사실 2개"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "b4",
+      "name": "rendered summary contains context line + \"검토 전체는 기록에 남지 않아요\" (JS-rendered, initial)",
+      "result": "PASS",
+      "observed": "석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록 작성 화면에서 다시 확인하고 고칠 수 있어요.",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "a2",
+      "name": "AX name (CDP, from aria-labelledby) of every chip contains \"함께 남기기\" + fact text",
+      "result": "PASS",
+      "observed": "names with label=7/6; sample=\"함께 남기기 매출이 3개 분기 연속 늘었어요.\"",
+      "expected": "6 chips matched"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "c1",
+      "name": "click unpressed chip-2 -> pressed true, count +1",
+      "result": "PASS",
+      "observed": "pressed=true count=3",
+      "expected": "pressed true, count 3"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "c2",
+      "name": "focused chip-1 + Space -> aria-pressed false",
+      "result": "PASS",
+      "observed": "aria-pressed=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "c3",
+      "name": "same chip-1 + Enter -> aria-pressed true",
+      "result": "PASS",
+      "observed": "aria-pressed=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "d1",
+      "name": "unpress all -> summary \"함께 남길 사실을 고르지 않았어요.\"",
+      "result": "PASS",
+      "observed": "원래 질문, 체크리스트 문구와 버전, 확인 상태(3개 중 2개), 기록 시점은 항상 함께 남아요.함께 남길 사실을 고르지 않았어요.해석과 모르는",
+      "expected": "contains 고르지 않았어요"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "e1",
+      "name": "click #ctx -> aria-checked=false",
+      "result": "PASS",
+      "observed": "aria-checked=false",
+      "expected": "false"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "e2",
+      "name": "every chip aria-disabled=true, no disabled attr, aria-describedby=ctx-off-reason",
+      "result": "PASS",
+      "observed": "[[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"],[\"true\",false,\"ctx-off-reason\"]]",
+      "expected": "all [true,false,ctx-off-reason]"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "e3",
+      "name": "#ctx-off-reason visible with exact text",
+      "result": "PASS",
+      "observed": "visible=true text=\"검토 맥락을 판단 기록에 함께 남겨야 사실을 고를 수 있어요.\"",
+      "expected": "visible, exact text"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "e4",
+      "name": "summary contains \"검토 맥락 없이 내가 쓴 판단 이유만 남아요.\" and third line",
+      "result": "PASS",
+      "observed": "검토 맥락 없이 내가 쓴 판단 이유만 남아요.해석과 모르는 것, 검토 전체는 기록에 남지 않아요. 판단 기록",
+      "expected": "contains"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "e5",
+      "name": "click chip while ctx off -> aria-pressed unchanged",
+      "result": "PASS",
+      "observed": "[true,false,false,false,false,false]",
+      "expected": "[true,false,false,false,false,false]"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "e6",
+      "name": "chip-1 reachable via Tab while ctx off (aria-disabled, not disabled)",
+      "result": "PASS",
+      "observed": "reached=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "f1",
+      "name": "click #ctx again -> aria-checked=true, aria-disabled and describedby removed",
+      "result": "PASS",
+      "observed": "[[null,null],[null,null],[null,null],[null,null],[null,null],[null,null]]",
+      "expected": "all [null,null]"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "f2",
+      "name": "#ctx-off-reason hidden again",
+      "result": "PASS",
+      "observed": "hidden=true",
+      "expected": "true"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "f3",
+      "name": "previous selection restored",
+      "result": "PASS",
+      "observed": "[true,false,false,false,false,false]",
+      "expected": "[true,false,false,false,false,false]"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "g1",
+      "name": "summary never contains \"저장\" (9 states observed)",
+      "result": "PASS",
+      "observed": "states with 저장=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "g2",
+      "name": "#ctx-summary aria-live=polite",
+      "result": "PASS",
+      "observed": "aria-live=polite",
+      "expected": "polite"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "a1",
+      "name": "every chip visible label exactly \"함께 남기기\" in all 9 states",
+      "result": "PASS",
+      "observed": "states with mismatch=0",
+      "expected": "0"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "h1",
+      "name": "Tab reaches all 6 chips and #ctx",
+      "result": "PASS",
+      "observed": "focused=11",
+      "expected": "all present"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "h2",
+      "name": "focused elements (outside footer) not intersecting .footer-action box",
+      "result": "PASS",
+      "observed": "footer position=sticky top=780.0 focusables=11 intersections=0",
+      "expected": "0 intersections"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .btn default computed 16px/600/24px (2 elements)",
+      "result": "PASS",
+      "observed": "2/2 match",
+      "expected": "16px/600/24px"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .btn--text computed 16px/600/24px (1 elements)",
+      "result": "PASS",
+      "observed": "1/1 match",
+      "expected": "16px/600/24px"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .select-chip computed 14px/600/20px (2 elements)",
+      "result": "PASS",
+      "observed": "2/2 match",
+      "expected": "14px/600/20px"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .btn default computed 16px/600/24px (1 elements)",
+      "result": "PASS",
+      "observed": "1/1 match",
+      "expected": "16px/600/24px"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .btn--text computed 16px/600/24px (2 elements)",
+      "result": "PASS",
+      "observed": "2/2 match",
+      "expected": "16px/600/24px"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .btn--small computed 14px/600/20px (1 elements)",
+      "result": "PASS",
+      "observed": "1/1 match",
+      "expected": "14px/600/20px"
+    },
+    {
+      "file": "fin-start-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .btn default computed 16px/600/24px (3 elements)",
+      "result": "PASS",
+      "observed": "3/3 match",
+      "expected": "16px/600/24px"
+    },
+    {
+      "file": "fin-start-light.html",
+      "step": "X8",
+      "name": "X8 comfortable .btn--small computed 14px/600/20px (1 elements)",
+      "result": "PASS",
+      "observed": "1/1 match",
+      "expected": "14px/600/20px"
+    },
+    {
+      "file": "care-list-light.html",
+      "step": "X8",
+      "name": "X8 compact .btn--small computed 13px/600/19px (4 elements)",
+      "result": "PASS",
+      "observed": "4/4 match",
+      "expected": "13px/600/19px"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X8",
+      "name": "X8 compact .btn default computed 15px/600/22px (1 elements)",
+      "result": "PASS",
+      "observed": "1/1 match",
+      "expected": "15px/600/22px"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X8",
+      "name": "X8 compact .btn--text computed 15px/600/22px (1 elements)",
+      "result": "PASS",
+      "observed": "1/1 match",
+      "expected": "15px/600/22px"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X8",
+      "name": "X8 compact .btn--small computed 13px/600/19px (3 elements)",
+      "result": "PASS",
+      "observed": "3/3 match",
+      "expected": "13px/600/19px"
+    },
+    {
+      "file": "care-event-light.html",
+      "step": "X8",
+      "name": "X8 compact .btn default computed 15px/600/22px (3 elements)",
+      "result": "PASS",
+      "observed": "3/3 match",
+      "expected": "15px/600/22px"
+    },
+    {
+      "file": "care-event-light.html",
+      "step": "X8",
+      "name": "X8 compact .btn--small computed 13px/600/19px (2 elements)",
+      "result": "PASS",
+      "observed": "2/2 match",
+      "expected": "13px/600/19px"
+    },
+    {
+      "file": "(all X8 pages)",
+      "step": "X8-coverage",
+      "name": "X8 coverage comfortable .btn default: PASS on >=1 normative page",
+      "result": "PASS",
+      "observed": "3 page(s) PASS",
+      "expected": ">=1"
+    },
+    {
+      "file": "(all X8 pages)",
+      "step": "X8-coverage",
+      "name": "X8 coverage comfortable .btn--text: PASS on >=1 normative page",
+      "result": "PASS",
+      "observed": "2 page(s) PASS",
+      "expected": ">=1"
+    },
+    {
+      "file": "(all X8 pages)",
+      "step": "X8-coverage",
+      "name": "X8 coverage comfortable .btn--small: PASS on >=1 normative page",
+      "result": "PASS",
+      "observed": "2 page(s) PASS",
+      "expected": ">=1"
+    },
+    {
+      "file": "(all X8 pages)",
+      "step": "X8-coverage",
+      "name": "X8 coverage comfortable .select-chip: PASS on >=1 normative page",
+      "result": "PASS",
+      "observed": "1 page(s) PASS",
+      "expected": ">=1"
+    },
+    {
+      "file": "(all X8 pages)",
+      "step": "X8-coverage",
+      "name": "X8 coverage compact .btn default: PASS on >=1 normative page",
+      "result": "PASS",
+      "observed": "2 page(s) PASS",
+      "expected": ">=1"
+    },
+    {
+      "file": "(all X8 pages)",
+      "step": "X8-coverage",
+      "name": "X8 coverage compact .btn--text: PASS on >=1 normative page",
+      "result": "PASS",
+      "observed": "1 page(s) PASS",
+      "expected": ">=1"
+    },
+    {
+      "file": "(all X8 pages)",
+      "step": "X8-coverage",
+      "name": "X8 coverage compact .btn--small: PASS on >=1 normative page",
+      "result": "PASS",
+      "observed": "3 page(s) PASS",
+      "expected": ">=1"
+    },
+    {
+      "file": "fin-start-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (7 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-start-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (7 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (8 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (8 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-empty-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-empty-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-customer-d-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-event-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-event-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-list-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (11 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-list-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (11 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (12 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @320 (12 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-start-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (7 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-start-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (7 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (8 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (8 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-empty-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-journal-d-empty-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (5 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-customer-d-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-event-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-event-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (10 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-list-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (11 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "care-list-dark.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (11 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (12 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "X9",
+      "name": "X9 control labels not clipped @393 (12 controls)",
+      "result": "PASS",
+      "observed": "none clipped",
+      "expected": "scrollWidth <= clientWidth + 1"
+    },
+    {
+      "file": "fin-start-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 8 targets",
+      "result": "PASS",
+      "observed": "8 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "fin-start-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (16 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "fin-start-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 7 targets",
+      "result": "PASS",
+      "observed": "7 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (14 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "fin-result-d-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 11 targets",
+      "result": "PASS",
+      "observed": "11 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (22 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "fin-result-d6-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 11 targets",
+      "result": "PASS",
+      "observed": "11 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (22 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "fin-result-d6q-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 5 targets",
+      "result": "PASS",
+      "observed": "5 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (10 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "fin-journal-d-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "fin-journal-d-empty-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 5 targets",
+      "result": "PASS",
+      "observed": "5 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "fin-journal-d-empty-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (10 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "fin-journal-d-empty-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 9 targets",
+      "result": "PASS",
+      "observed": "9 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (18 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "care-customer-d-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "care-event-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 7 targets",
+      "result": "PASS",
+      "observed": "7 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "care-event-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (14 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "care-event-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    },
+    {
+      "file": "care-list-light.html",
+      "step": "X3b-size",
+      "name": "X3b hit area >=44x44 for 11 targets",
+      "result": "PASS",
+      "observed": "11 targets ok",
+      "expected": "all >=44x44"
+    },
+    {
+      "file": "care-list-light.html",
+      "step": "X3b-point",
+      "name": "X3b elementFromPoint at hit top+1 / bottom-1 (22 points, 0 skipped offscreen)",
+      "result": "PASS",
+      "observed": "all points hit the target",
+      "expected": "target or descendant"
+    },
+    {
+      "file": "care-list-light.html",
+      "step": "X3b-overlap",
+      "name": "X3b no two hit rects overlap (touching allowed)",
+      "result": "PASS",
+      "observed": "no overlaps",
+      "expected": "0 overlaps"
+    }
+  ],
+  "extra": {
+    "fin-result-d-light.html": {
+      "tabSeq": [
+        "button \"뒤로\"",
+        "button \"다시 검토하기\"",
+        "button[chip-1] \"함께 남기기\"",
+        "button[chip-2] \"함께 남기기\"",
+        "button[ctx] \"검토 맥락도 판단 기록에 함께 남기기\"",
+        "button \"학습 노트로 남기기\"",
+        "button \"판단 기록 남기기\""
+      ],
+      "footer": {
+        "position": "sticky",
+        "top": 780,
+        "bottom": 852,
+        "left": 0,
+        "right": 393,
+        "spb": "96px"
+      },
+      "overlaps": []
+    },
+    "fin-result-d-dark.html": {
+      "tabSeq": [
+        "button \"뒤로\"",
+        "button \"다시 검토하기\"",
+        "button[chip-1] \"함께 남기기\"",
+        "button[chip-2] \"함께 남기기\"",
+        "button[ctx] \"검토 맥락도 판단 기록에 함께 남기기\"",
+        "button \"학습 노트로 남기기\"",
+        "button \"판단 기록 남기기\""
+      ],
+      "footer": {
+        "position": "sticky",
+        "top": 780,
+        "bottom": 852,
+        "left": 0,
+        "right": 393,
+        "spb": "96px"
+      },
+      "overlaps": []
+    },
+    "fin-result-d6-light.html": {
+      "tabSeq": [
+        "button \"뒤로\"",
+        "button \"다시 검토하기\"",
+        "button[chip-1] \"함께 남기기\"",
+        "button[chip-2] \"함께 남기기\"",
+        "button[chip-3] \"함께 남기기\"",
+        "button[chip-4] \"함께 남기기\"",
+        "button[chip-5] \"함께 남기기\"",
+        "button[chip-6] \"함께 남기기\"",
+        "button[ctx] \"검토 맥락도 판단 기록에 함께 남기기\"",
+        "button \"학습 노트로 남기기\"",
+        "button \"판단 기록 남기기\""
+      ],
+      "footer": {
+        "position": "sticky",
+        "top": 780,
+        "bottom": 852,
+        "left": 0,
+        "right": 393,
+        "spb": "96px"
+      },
+      "overlaps": []
+    },
+    "fin-result-d6q-light.html": {
+      "tabSeq": [
+        "button \"뒤로\"",
+        "button \"다시 검토하기\"",
+        "button[chip-1] \"함께 남기기\"",
+        "button[chip-2] \"함께 남기기\"",
+        "button[chip-3] \"함께 남기기\"",
+        "button[chip-4] \"함께 남기기\"",
+        "button[chip-5] \"함께 남기기\"",
+        "button[chip-6] \"함께 남기기\"",
+        "button[ctx] \"검토 맥락도 판단 기록에 함께 남기기\"",
+        "button \"학습 노트로 남기기\"",
+        "button \"판단 기록 남기기\""
+      ],
+      "footer": {
+        "position": "sticky",
+        "top": 780,
+        "bottom": 852,
+        "left": 0,
+        "right": 393,
+        "spb": "96px"
+      },
+      "overlaps": []
+    }
+  }
+}

@@ -1,0 +1,21 @@
+TASK1 neutral alias check: PASS (18 lines)
+TASK1 combos: [('finance/light/comfortable', 79, 0, 0, 0), ('finance/dark/comfortable', 79, 0, 0, 0), ('carelog-b/light/compact', 79, 0, 0, 0), ('carelog-b/dark/compact', 79, 0, 0, 0), ('carelog-a/light/compact (cmp)', 79, 0, 0, 0), ('carelog-a/dark/compact (cmp)', 79, 0, 0, 0)]
+TASK1 resolution errors: 0
+TASK1 DTCG->CSS missing: 0
+TASK1 CSS-only vars: []
+TASK1 DTCG no-CSS count: 96
+TASK1 written verification/token-compare.md
+TASK1b weight/tracking checks: 108; FAIL: 0
+TASK1b letterSpacing nodes: 18; em/non-px hits: 0
+TASK2 pairs: 35 x 6 combos = 210 checks; FAIL count = 0
+TASK3 literals: total 142 EXCEPTION 97 KNOWN_DEBT 45 UNLISTED 0
+TASK3 written verification/literal-values.md
+TASK4 files scanned: 29
+TASK4 visible hits: 0
+TASK4 raw hits: 0
+CONTRACT tally: PASS 48 / 48
+CHECK SUMMARY {"PASS": 104, "FAIL": 0, "ERROR": 0, "NOT_RUN": 0, "MISSING": 0, "WARN": 1} exit 0
+normative 16 reference 7 failures 0
+QA_STATIC SUMMARY {"PASS": 96, "FAIL": 0, "ERROR": 0, "NOT_RUN": 0, "MISSING": 0} exit 0
+INTERACTION SUMMARY {"PASS":172,"FAIL":0,"ERROR":0,"NOT_RUN":0,"MISSING":0} exit 0
+GATE exit 0 (check=0 qa_static=0 interaction=0)

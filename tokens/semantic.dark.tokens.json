@@ -1,0 +1,134 @@
+{
+ "$description": "Semantic colors · mode dark. Shared by every product; never references brand. · Ranikun Labs Design Foundation v1.0.0 (2026-11-24). Status: approved v1 (Owner, after independent Delta Review PASS). Format: DTCG 2025.10; format conformance checked by independent review (Sol, 942/942 resolved tokens).",
+ "color": {
+  "$type": "color",
+  "bg": {
+   "page": {
+    "$value": "{palette.gray-dark.0}",
+    "$description": "Page background behind cards."
+   }
+  },
+  "surface": {
+   "card": {
+    "$value": "{palette.gray-dark.50}",
+    "$description": "Card, sheet, input fill."
+   },
+   "inset": {
+    "$value": "{palette.gray-dark.100}",
+    "$description": "Secondary info area inside a card (the only allowed nesting)."
+   },
+   "control": {
+    "$value": "{palette.gray-dark.150}",
+    "$description": "Neutral button fill, status-neutral fill, skeleton."
+   },
+   "overlay": {
+    "$value": "{palette.gray-dark.100}",
+    "$description": "Modal and bottom sheet."
+   }
+  },
+  "scrim": {
+   "$value": "{palette.black-alpha.64}"
+  },
+  "text": {
+   "strong": {
+    "$value": "{palette.gray-dark.900}",
+    "$description": "Titles, key values, user's own text."
+   },
+   "body": {
+    "$value": "{palette.gray-dark.800}",
+    "$description": "Body text."
+   },
+   "secondary": {
+    "$value": "{palette.gray-dark.700}",
+    "$description": "Supporting text, labels."
+   },
+   "tertiary": {
+    "$value": "{palette.gray-dark.600}",
+    "$description": "Metadata. 4.5:1 on page, card, inset."
+   },
+   "disabled": {
+    "$value": "{palette.gray-dark.400}",
+    "$description": "Disabled controls only (WCAG 1.4.3 exception)."
+   }
+  },
+  "line": {
+   "divider": {
+    "$value": "{palette.gray-dark.150}",
+    "$description": "Hairline between rows inside a card. Decorative."
+   },
+   "border": {
+    "$value": "{palette.gray-dark.300}",
+    "$description": "Optional outline. Decorative."
+   },
+   "control": {
+    "$value": "{palette.gray-dark.500}",
+    "$description": "Input, checkbox, radio boundary. 3:1."
+   }
+  },
+  "status": {
+   "$description": "Independent of brand (D3). Always paired with text; color only supports.",
+   "success": {
+    "fg": {
+     "$value": "{palette.green.dark-fg}"
+    },
+    "bg": {
+     "$value": "{palette.green.dark-bg}"
+    }
+   },
+   "warning": {
+    "fg": {
+     "$value": "{palette.orange.dark-fg}"
+    },
+    "bg": {
+     "$value": "{palette.orange.dark-bg}"
+    }
+   },
+   "danger": {
+    "fg": {
+     "$value": "{palette.red.dark-fg}"
+    },
+    "bg": {
+     "$value": "{palette.red.dark-bg}"
+    },
+    "solid": {
+     "$value": "{palette.red.dark-solid}"
+    },
+    "on-solid": {
+     "$value": "{palette.red.dark-on-solid}"
+    }
+   },
+   "conflict": {
+    "fg": {
+     "$value": "{palette.purple.dark-fg}"
+    },
+    "bg": {
+     "$value": "{palette.purple.dark-bg}"
+    }
+   },
+   "info": {
+    "fg": {
+     "$value": "{palette.indigo.dark-fg}"
+    },
+    "bg": {
+     "$value": "{palette.indigo.dark-bg}"
+    }
+   },
+   "neutral": {
+    "fg": {
+     "$value": "{color.text.secondary}",
+     "$description": "Neutral status text (e.g. 취소됨, 기록됨). Alias of the semantic text token, not a new color."
+    },
+    "bg": {
+     "$value": "{color.surface.control}",
+     "$description": "Neutral status fill and the checked mark of Status Display. Alias of the semantic control surface."
+    }
+   }
+  }
+ },
+ "shadow": {
+  "$type": "shadow",
+  "overlay": {
+   "$value": "{shadow.overlay-dark}"
+  }
+ }
+}
