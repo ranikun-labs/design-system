@@ -50,14 +50,19 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 ## 소비 방식 (현재)
 
 - **임시 방식:** 제품이 이 정본의 값을 자기 코드에 수작업으로 옮겨 씁니다.
-- **현재 적용 사례:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
+- **임시 참조 구현:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
   - finance-harness-fe PR #49의 병합 커밋입니다(2026-11-24).
   - 이 커밋은 임시 참조 구현으로 쓰입니다. 근거: Owner의 정본 등록 지시(2026-11-24), carelog-fe dev `963f173`의 `docs/design/carelog/README.md` "interim reference implementation is the Finance FE at `origin/dev` `7dd9590`".
   - `src/styles/globals.css` 머리 주석에 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있습니다.
   - 이 저장소의 토큰 값과 하나씩 대조하지는 않았습니다(NOT_RUN).
-- **Drift 검사: 아직 구현하지 않았습니다(계획).**
-  - 복사본과 정본의 차이를 자동으로 검사하는 도구가 이 저장소에도, finance-harness-fe `7dd9590`에도 없습니다.
-  - 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
+- **Drift 검사 현황 (2026-11-24 읽기 전용 확인):**
+  - **이 정본 대비 Drift 검사: 없음(계획).** 이 저장소의 토큰·문서와 제품 코드를 비교하는 도구는 이 저장소에도, 제품 저장소에도 없습니다. 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
+  - **제품 간 복사본 Drift 시험: carelog-fe에만 있음.** carelog-fe dev `963f173`에는 Finance FE 복사본을 지키는 시험이 있습니다.
+    - 시험 파일: `src/components/ui/design-foundation-drift.test.ts`
+    - 기준 파일: 저장소 루트의 `design-foundation.lock.json`. 상류는 finance-harness-fe `origin/dev` `7dd9590`, foundationVersion `1.0.0`입니다.
+    - 범위: `src/components/ui`의 공통 UI 컴포넌트 7개입니다. 5개(card, section-header, info-row, select-chip, error-state)는 본문이 상류와 같아야 합니다(verbatim). 2개(button, badge)는 로컬 패치 목록과 함께 고정합니다(derived).
+    - 이 시험은 Finance 복사본과 비교합니다. 이 정본의 토큰 값이나 `globals.css`의 토큰 값은 비교하지 않습니다.
+    - CI 실행 결과는 이 등록 세션에서 확인하지 않았습니다(NOT_VERIFIED).
 - **패키지 배포는 아직 하지 않습니다.** npm 패키지 같은 배포 경로는 정해지지 않았습니다.
 
 제품별 적용 버전과 알려진 제한은 [`products.md`](products.md)에 적습니다.
