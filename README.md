@@ -34,26 +34,25 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 ## 책임 분리
 
-아래 표는 Jira RPL-148 설명의 "책임 분리" 표에서 가져왔습니다. 원본 ZIP에는 없는 정보입니다.
+아래 표는 Jira RPL-148 설명의 "책임 분리" 표(2026-11-24 Owner 지시로 갱신된 판)에서 가져왔습니다. 원본 ZIP에는 없는 정보입니다.
 
 | 저장소 | 책임 |
 |---|---|
-| **design-system** (이 저장소) | 토큰 값과 의미, 컴포넌트 규범, 디자인 QA, 버전 이력 |
+| **design-system** (이 저장소) | 토큰 값과 의미, 컴포넌트 규범, 디자인 QA, 버전 이력, `AI_START_HERE.md`(디자인 계약 정본) |
 | react-product-foundation | 검증된 React 공통 UI 코드와 재사용 경계 |
 | oh-my-ai | 개발 작업 흐름, Skill, Runtime Adapter, 검증 증거 연결 |
-| ai-instructions | AI 지시문 진입 문서 |
+| ai-instructions | 개인 정책과 AI 지시문. 디자인 계약은 이 저장소의 `AI_START_HERE.md`를 링크로만 참조합니다(복제 금지) |
 | 제품 (finance-harness-fe, carelog-fe 등) | 제품 요구, 업무 의미, 화면 동작. 이 정본은 소비만 합니다 |
 
 - 이 저장소는 코드 구현과 제품 화면을 갖지 않습니다. 정본을 복제하지 말고 링크로 참조하세요.
 - 제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
-- **미결정:** RPL-148 표는 `AI_START_HERE` 같은 AI 진입 문서를 ai-instructions의 책임으로 둡니다. 그런데 v1.0.0 원본에는 `AI_START_HERE.md`가 들어 있습니다. 둘의 관계는 Owner 결정 사항입니다(`products.md` 참고).
 
 ## 소비 방식 (현재)
 
 - **임시 방식:** 제품이 이 정본의 값을 자기 코드에 수작업으로 옮겨 씁니다.
 - **현재 적용 사례:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
   - finance-harness-fe PR #49의 병합 커밋입니다(2026-11-24).
-  - 이 커밋은 등록 지시에서 Owner가 소비 방식의 기준으로 지정했습니다.
+  - 이 커밋은 임시 참조 구현으로 쓰입니다. 근거: Owner의 정본 등록 지시(2026-11-24), carelog-fe dev `963f173`의 `docs/design/carelog/README.md` "interim reference implementation is the Finance FE at `origin/dev` `7dd9590`".
   - `src/styles/globals.css` 머리 주석에 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있습니다.
   - 이 저장소의 토큰 값과 하나씩 대조하지는 않았습니다(NOT_RUN).
 - **Drift 검사: 아직 구현하지 않았습니다(계획).**
@@ -70,8 +69,9 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
   - `handoff/archive/SOL_REVIEW_before-rc1.md:89`
   - `prompts/sonnet-apply.md:7`
   - `verification/canvas-apply/HAIKU_CANVAS_CHECK_v1.0.0.md:4`
-- **공유 범위:** 원본 기록(`handoff/archive/SOL_REVIEW_before-rc1.md:117`)에는 이 캔버스가 "링크가 있는 사람 누구나 읽기 가능"으로 표시됐다고 적혀 있습니다. 2026-11-24 등록 세션에서 다시 조회했을 때도 "shared with anyone with the link"였습니다.
-- 이 상태는 아래 내부 전용 정책과 맞지 않습니다. Owner가 캔버스의 Share 설정에서 공유 범위를 제한해야 합니다.
+- **공유 범위:** 원본 기록(`handoff/archive/SOL_REVIEW_before-rc1.md:117`)에는 이 캔버스가 "링크가 있는 사람 누구나 읽기 가능"으로 표시됐다고 적혀 있습니다. 2026-11-24 등록 세션의 첫 조회에서도 "shared with anyone with the link"였습니다.
+- 이후 Owner가 공유 범위를 변경했습니다. 2026-11-24 등록 세션에서 다시 조회한 결과는 **private**(소유자 전용)입니다. 아래 내부 전용 정책과 맞습니다.
+- 앞으로 공유 범위를 넓히려면 Owner 승인이 필요합니다.
 
 ## 검증 도구 실행 시 주의
 
