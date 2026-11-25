@@ -33,7 +33,7 @@ pnpm add @ranikun-labs/react-ui
 Tailwind v4는 소스 파일을 스캔해 클래스를 생성합니다. `node_modules` 안의 패키지는 자동 스캔 대상이 아니므로, 전역 CSS에 한 줄을 추가해 패키지 결과물을 스캔 대상에 넣습니다.
 
 - `@tailwindcss/vite`는 번들의 모듈 그래프에서도 클래스를 찾기 때문에, Vite **빌드**에서는 이 한 줄 없이도 패키지 클래스가 생기는 경우가 있습니다(PR #4 독립 검수에서 확인).
-- 그래도 이 한 줄을 넣으세요. PostCSS·CLI 같은 Vite 밖의 빌드와 개발 서버에서 클래스 생성을 보장하는 것은 이 한 줄입니다. 효과는 `check-source.mjs`가 Vite 없이 검증합니다(아래 "검증").
+- 그래도 이 한 줄을 넣으세요. PostCSS·CLI 같은 Vite 밖의 빌드에서 클래스 생성을 보장하는 것은 이 한 줄이고, 효과는 `check-source.mjs`가 Vite 없이 검증합니다(아래 "검증"). Vite 개발 서버에서의 동작은 확인하지 않았습니다(NOT_RUN).
 
 ```css
 @import 'tailwindcss';

@@ -52,6 +52,8 @@ const compile = (name) => {
   return readFileSync(output, 'utf8');
 };
 
+// Keep in sync with the package: when a component adds Foundation classes, add them here
+// (and their token definitions above). Not derived automatically from dist/.
 const packageClasses = [
   'rounded-card',
   'rounded-inset',
