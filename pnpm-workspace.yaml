@@ -1,6 +1,6 @@
 packages:
   - packages/react-ui
-  - packages/react-ui/fixtures/consumer
+  - fixtures/*
 
 # pnpm 11 blocks dependency build scripts until each is listed here.
 # esbuild is tsup's bundler; it needs its postinstall to place the platform binary.

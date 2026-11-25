@@ -1,0 +1,30 @@
+{
+  "name": "react-ui-consumer-react-next",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Regression guard: consumer on a DIFFERENT React than @ranikun-labs/react-ui's devDependency. Fails if the package stops resolving the consumer's React (e.g. injected removed).",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@ranikun-labs/react-ui": "workspace:*",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "dependenciesMeta": {
+    "@ranikun-labs/react-ui": {
+      "injected": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.2",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "jsdom": "29.1.1",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10"
+  }
+}

@@ -1,59 +1,124 @@
-# 게시 인계 자료 (아직 게시하지 않음)
+# 게시 준비 (아직 게시하지 않음)
 
-`@ranikun-labs/react-ui`를 GitHub Packages(Private)로 게시하는 데 필요한 것과, 제품이 소비하는 절차를 정리합니다.
+`@ranikun-labs/react-ui`를 GitHub Packages(Private)로 게시하고, 제품이 설치해 쓰기까지 필요한 것을 정리합니다.
 
 - **현재 상태:** 게시하지 않았습니다. `package.json`은 `private: true`입니다.
-- **승인 경계:** 실제 publish, 태그 생성, 레지스트리 설정 변경은 별도 Owner 승인이 필요합니다. S1 범위가 아닙니다.
-- 아래 내용은 **실행하지 않았습니다.** 모두 NOT_RUN입니다.
+- **승인 경계:** 아래는 모두 별도 Owner 승인이 필요합니다. 이 문서 작성 시점(2026-11-25)의 승인 범위에 들어 있지 않습니다.
+  - `private: true` 제거
+  - 실제 publish
+  - 태그 생성
+  - 레지스트리·조직 설정 변경
+- 표기:
+  - **[직접 확인]** 이 저장소에서 실제로 실행해 확인한 것
+  - **[메인 확인]** 메인 Orchestrator 세션이 공식 문서로 확인한 것. 이 Writer 세션은 원문을 열지 못했습니다(`docs.github.com` 미해석)
+  - **[NOT_RUN]** 아직 실행하지 않은 것
 
-## 1. 먼저 확인해야 할 것 (NOT_VERIFIED)
+## 1. 패키지 이름과 scope 규칙
 
-| 항목 | 확인 방법 | 현재 상태 |
+| 항목 | 내용 | 근거 |
 |---|---|---|
-| scope가 소유자 이름과 같아야 하는 제약 | GitHub Packages npm 레지스트리 공식 문서 원문 | **NOT_VERIFIED.** 이 세션에서 `docs.github.com`을 열지 못했습니다 |
-| Private 패키지 설치에 필요한 토큰 종류와 권한 | 같은 문서 | NOT_VERIFIED |
-| 조직의 패키지 생성·공개 범위 정책 | GitHub 조직 설정 | NOT_RUN |
-| 조직 과금·용량 | GitHub 조직 설정 | NOT_RUN |
+| 이름 | **`@ranikun-labs/react-ui`** (Owner 확정, 2026-11-25) | Owner 결정 |
+| scope 규칙 | GitHub Packages의 npm 패키지는 scope가 소유자(조직) 이름이어야 합니다. 소유자 `ranikun-labs` → scope `@ranikun-labs` | [메인 확인] GitHub 문서 "Working with the npm registry" |
+| 레지스트리 | `https://npm.pkg.github.com` | [메인 확인] 같은 문서. `package.json`의 `publishConfig.registry`에 이미 있음 [직접 확인] |
+| 저장소 연결 | `package.json`의 `repository`(`url`, `directory: packages/react-ui`)로 이 저장소에 연결 | `package.json`에 있음 [직접 확인]. 연결 동작 자체는 [NOT_RUN] |
+| 최초 공개 범위 | 조직 패키지는 처음 게시될 때 Private으로 만들어집니다 | [메인 확인] |
 
-패키지 이름 `@ranikun-labs/react-ui`는 Owner 확인(2026-11-25)에 따른 후보입니다. 위 첫 줄을 원문으로 확인한 뒤 확정하세요.
+게시 승인 때 공식 문서 원문을 직접 다시 확인하세요. 문서 경로: `docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry`.
 
-## 2. 게시 전에 바꿔야 할 것
+## 2. 게시본 내용 [직접 확인]
 
-1. `package.json`에서 `"private": true`를 지웁니다.
-2. 버전 정책을 정합니다. 지금은 `0.1.0`입니다. Foundation 버전(v1.0.0)과 패키지 버전은 다른 축이므로, 대응 규칙을 `CHANGELOG`에 적으세요.
-3. 게시 설정은 이미 들어 있습니다.
-   - `publishConfig.registry`: `https://npm.pkg.github.com`
-   - `repository.url`과 `repository.directory`: 패키지를 저장소에 연결합니다.
-   - `files`: `dist`, `source.css`, `LICENSE`만 포함합니다.
-4. `dist/`는 `.gitignore` 대상이라 저장소에 없습니다. `prepack` 스크립트가 pack·publish 직전에 `tsup`으로 다시 빌드하므로 빈 패키지가 올라가지 않습니다.
-5. 패키지는 ESM 전용입니다. 소비자의 TypeScript `moduleResolution`은 `bundler` 또는 `nodenext`여야 합니다.
+`pnpm --filter @ranikun-labs/react-ui pack` 결과입니다.
 
-## 3. 게시에 필요한 권한 (실행 전 확인)
+- 포함 파일: `dist/index.js`, `dist/index.d.ts`, `dist/index.js.map`, `source.css`, `LICENSE`, `README.md`, `package.json`
+- `prepack`이 `tsup`으로 빌드하므로, `dist/`가 비어 있는 상태로 게시되지 않습니다.
+- ESM 전용입니다. 소비자 TypeScript `moduleResolution`은 `bundler` 또는 `nodenext`여야 합니다.
+- sourcemap(`index.js.map`)에 원본 소스가 들어갑니다. 비밀값은 없습니다(검사함). Private 패키지라 유지하지만, 공개 범위를 넓힐 때는 다시 판단하세요.
+- 같은 tarball을 저장소 밖 프로젝트에 설치해 검증하는 `pnpm verify:pack`이 CI에서 돕니다. React 19.2.8과 19.3.1 두 경우를 봅니다.
 
-- 게시하는 주체(사람 또는 CI)가 `ranikun-labs/design-system`에 **쓰기 권한**을 가져야 합니다.
-- 토큰에 패키지 쓰기 권한이 필요합니다. GitHub Actions에서 게시한다면 워크플로에 `permissions: packages: write`와 `contents: read`를 줍니다.
-- 이 세션은 태그 push 권한이 없습니다(이전에 HTTP 403으로 거부됨). 릴리스 태그를 쓰는 게시 흐름이라면 그 권한도 함께 확인해야 합니다.
+## 3. 게시 권한
 
-## 4. 제품이 소비하는 절차 (Private 패키지)
+| 주체 | 필요한 것 | 비고 |
+|---|---|---|
+| 게시를 실행하는 사람 | `ranikun-labs/design-system` 쓰기 권한, 패키지 쓰기 권한이 있는 토큰 | 개인 토큰은 로컬에서만 쓰고 저장소에 넣지 않습니다 |
+| GitHub Actions에서 게시 | 워크플로 `permissions: packages: write`, `contents: read`. 인증은 `GITHUB_TOKEN` | [메인 확인] `GITHUB_TOKEN`으로 같은 저장소에 연결된 패키지 게시 가능. 게시 워크플로는 아직 없습니다 [NOT_RUN] |
 
-Private 패키지는 설치할 때도 인증이 필요합니다. 각 제품 저장소와 각 CI에 아래가 있어야 합니다.
+- 게시 워크플로를 만든다면 지금의 검증 워크플로(`.github/workflows/react-ui.yml`)와 **분리**하세요. 검증 워크플로는 `contents: read`만 가지며 secret을 쓰지 않습니다.
+- 게시 트리거는 사람이 승인하는 방식(수동 실행 또는 보호된 환경의 승인)을 권장합니다. PR이나 push가 자동으로 게시하지 않게 합니다.
+- 이 세션은 태그 push 권한이 없습니다(이전에 HTTP 403). 태그로 게시를 트리거하려면 그 권한도 별도로 정해야 합니다.
 
-1. 제품 저장소의 `.npmrc`에 scope별 레지스트리를 지정합니다.
-   ```
-   @ranikun-labs:registry=https://npm.pkg.github.com
-   //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-   ```
-   토큰 값을 파일에 직접 적지 말고 환경 변수로 넘기세요.
-2. 개발자 로컬과 CI에 패키지 읽기 권한이 있는 토큰을 환경 변수로 둡니다.
-3. **Cloudflare 등 배포 환경에서도 같은 인증이 필요합니다.** 빌드 머신이 Private 레지스트리에 접근하지 못하면 설치 단계에서 실패합니다. 이 경로는 확인하지 않았습니다(NOT_RUN).
-4. 제품의 전역 CSS에 한 줄을 추가합니다.
+## 4. 소비 저장소의 읽기 권한
+
+Private 패키지는 설치할 때도 권한이 필요합니다.
+
+- 패키지 설정에서 **소비 저장소에 읽기 권한**을 줍니다. 대상은 `finance-harness-fe`, `carelog-fe`, `react-product-foundation`, 그 밖에 쓸 저장소입니다.
+- 각 소비 저장소의 GitHub Actions는 그 권한이 있으면 자기 `GITHUB_TOKEN`(`packages: read`)으로 설치할 수 있습니다 [메인 확인]. 실제 동작은 [NOT_RUN]입니다.
+- 권한을 받지 않은 저장소에서는 설치가 401/404로 실패합니다. 정상 동작입니다.
+
+## 5. 설치 인증 (로컬·CI·Cloudflare)
+
+모든 환경이 같은 방식을 씁니다. scope 레지스트리 지정과 토큰은 환경 변수로 넣습니다.
+
+```
+# 소비 저장소의 .npmrc (커밋함 — 토큰 값은 들어가지 않음)
+@ranikun-labs:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+| 환경 | 토큰 | 넣는 곳 |
+|---|---|---|
+| 개발자 로컬 | 패키지 읽기 권한만 있는 개인 토큰 | 셸 환경 변수 `NODE_AUTH_TOKEN`. 파일에 쓰지 않습니다 |
+| GitHub Actions(소비 저장소) | 워크플로 `GITHUB_TOKEN`, `permissions: packages: read` | `env: NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` (설치 단계에만) |
+| Cloudflare 빌드 | 패키지 읽기 전용 토큰 | Cloudflare 프로젝트의 **암호화된** 빌드 환경 변수 `NODE_AUTH_TOKEN` |
+
+- **Cloudflare:** 빌드 머신이 Private 레지스트리에 접근하지 못하면 설치 단계에서 실패합니다. 이 경로는 아직 확인하지 않았습니다 [NOT_RUN]. 첫 이관 PR에서 미리보기 빌드로 확인하세요.
+
+## 6. Secret 보호
+
+- 토큰은 **읽기 전용, 최소 범위, 만료 기한 있음**으로 만듭니다. 게시용 쓰기 토큰과 설치용 읽기 토큰을 같은 것으로 쓰지 않습니다.
+- `.npmrc`에는 `${NODE_AUTH_TOKEN}` 자리표시자만 두고 값을 넣지 않습니다. 토큰 값이 든 `.npmrc`는 커밋하지 않습니다.
+- CI에서 토큰을 설치 단계에만 주고, 빌드·시험 단계에는 넘기지 않습니다.
+- `pull_request_target`으로 외부 코드를 secret과 함께 실행하지 않습니다.
+- 토큰이 노출되면 즉시 폐기하고 새로 만든 뒤, 쓰는 곳(로컬·CI·Cloudflare)을 모두 바꿉니다.
+
+## 7. 버전 관리와 Rollback
+
+- **버전 규칙(제안):** SemVer를 따릅니다.
+  - 컴포넌트 API를 깨는 변경(prop 이름·제거, export 제거) → major
+  - 새 컴포넌트나 새 prop → minor
+  - 내부 수정 → patch
+  - 첫 게시 전까지는 `0.x`로 두고, 두 제품이 실제로 쓰기 시작하면 `1.0.0`을 검토합니다.
+- **Foundation 버전과는 다른 축입니다.** 디자인 계약(v1.0.0)과 패키지 버전을 혼동하지 않도록, 패키지 CHANGELOG에 "기준 Foundation 버전"을 함께 적습니다.
+- **제품은 정확한 버전으로 고정합니다**(예: `"@ranikun-labs/react-ui": "0.1.0"`, `^` 없이). 공통 UI 변경이 제품에 자동으로 들어가지 않게 하고, 올릴 때마다 시각·기능 회귀를 확인하기 위해서입니다.
+- **Rollback 절차:**
+  1. 문제가 생긴 제품은 이전 버전 번호로 되돌리는 PR을 올립니다. lockfile까지 함께 바꿉니다. 이게 기본 대응입니다.
+  2. 잘못된 버전은 지우기보다 **새 patch 버전**으로 고쳐 게시합니다. 게시한 버전을 지우면 그 버전을 고정한 다른 제품의 설치가 깨집니다.
+  3. 게시본 삭제는 보안 문제(예: 비밀값 포함)일 때만 Owner 승인 후 합니다.
+
+## 8. 제품 설치와 회귀 검증 방법
+
+이관은 Fable F3 주요 Finding 해소 이후, 제품마다 별도 PR로 합니다.
+
+1. 제품에 `.npmrc`(5절)와 정확한 버전을 추가하고 설치합니다.
+2. 전역 CSS에 한 줄을 추가합니다.
    ```css
    @import '@ranikun-labs/react-ui/source.css';
    ```
-5. 제품의 기존 `src/components/ui/card.tsx`와 `cn`을 패키지 것으로 바꿉니다. 이 이관은 Fable F3 주요 Finding 해소 이후에 진행합니다.
+3. 제품의 `src/components/ui/card.tsx`와 `cn`을 패키지 import로 바꿉니다. **토큰 정의(`--radius-card` 등)는 제품에 그대로 둡니다.**
+4. 회귀 검증:
+   - **기능:** 제품의 기존 시험 전체와, 패키지에서 가져온 `card.test.tsx` 기준을 통과해야 합니다.
+   - **React 한 벌:** `pnpm why react`가 1 version이어야 합니다. 제품 번들에 React가 한 벌인지도 확인합니다. 이 저장소의 `fixtures/react-ui-consumer/scripts/check-bundle.mjs` 방식을 그대로 쓸 수 있습니다.
+   - **스타일:** 빌드 CSS에 패키지 클래스(`.rounded-card`, `.type-content-title` 등)가 생성되는지 확인합니다.
+   - **시각:** 바꾸기 전과 후의 주요 화면을 같은 폭(320·375·393·768·1024·1280)과 Light/Dark로 캡처해 비교합니다. 실브라우저 픽셀 비교는 이 저장소에서 아직 하지 않았습니다 [NOT_RUN].
+5. **Carelog:** `carelog-fe`의 `src/components/ui/design-foundation-drift.test.ts`와 `design-foundation.lock.json`은 Finance 복사본을 고정합니다. `card.tsx`를 패키지 import로 바꾸면 lock의 `verbatim` 항목이 깨지므로, 같은 PR에서 lock을 갱신하거나 그 항목을 패키지 기준으로 바꿉니다.
+6. **`cn` 토큰 목록:** 제품 `globals.css`에 반경이나 `type-*` 역할을 추가하면, 패키지 `src/lib/cn.ts`의 목록도 함께 늘려야 합니다. 아직 자동 검사가 없습니다.
 
-## 5. 이관할 때 주의할 점
+## 9. 게시 직전 점검표
 
-- **Carelog의 Drift 시험:** `carelog-fe`에는 Finance 복사본을 고정하는 `src/components/ui/design-foundation-drift.test.ts`와 `design-foundation.lock.json`이 있습니다. `card.tsx`를 패키지 import로 바꾸면 lock의 `verbatim` 항목이 깨집니다. 이관 PR에서 lock을 함께 갱신해야 합니다.
-- **토큰 정의는 제품에 남깁니다.** 패키지는 CSS 변수를 참조만 합니다. 제품에서 `--radius-card` 같은 정의를 지우면 안 됩니다.
-- **`cn`의 토큰 목록:** 제품 `globals.css`에 반경이나 `type-*` 역할을 추가하면 `src/lib/cn.ts`의 목록도 같이 늘려야 합니다. 지금은 사람이 맞춰야 하고, 자동 검사가 없습니다.
+- [ ] 1절 공식 문서 원문을 직접 확인
+- [ ] `private: true` 제거와 게시를 Owner가 승인
+- [ ] 버전 번호와 CHANGELOG(기준 Foundation 버전 포함)
+- [ ] main의 `React UI`·`Manifest integrity` CI 통과
+- [ ] `pnpm verify:pack` 통과
+- [ ] 소비 저장소 읽기 권한 설정(4절)
+- [ ] 게시 워크플로 또는 수동 게시 절차와 권한(3절)
+- [ ] 첫 소비 제품의 Cloudflare 설치 인증 확인(5절)

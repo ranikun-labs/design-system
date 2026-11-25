@@ -103,9 +103,9 @@ esbuild로 직접 측정했습니다(react·clsx·tailwind-merge는 external).
 
 ## 패키지 이름
 
-- 후보: **`@ranikun-labs/react-ui`** (Owner 확인, 2026-11-25). 최종 확정은 게시 승인 때입니다.
-- 근거: GitHub Packages(npm)는 scope가 저장소 소유자 이름과 같아야 합니다. 소유자가 `ranikun-labs`이므로 개념명 `@ranikun/ui`는 그대로 쓸 수 없습니다.
-- **검증 상태: NOT_VERIFIED.** 이 세션에서 GitHub 공식 문서 원문을 열지 못했습니다(네트워크 차단). 게시 승인 전에 원문으로 확인해야 합니다. 자세한 내용은 `PUBLISHING.md`를 보세요.
+- **확정: `@ranikun-labs/react-ui`** (Owner 확정, 2026-11-25).
+- 근거: GitHub Packages(npm)는 패키지 scope가 저장소 소유자(조직) 이름이어야 합니다. 소유자가 `ranikun-labs`이므로 개념명 `@ranikun/ui`는 쓸 수 없습니다.
+- 확인 출처: GitHub 공식 문서 "Working with the npm registry"(`docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry`)를 메인 Orchestrator 세션이 확인했습니다. **이 Writer 세션은 원문을 직접 열지 못했습니다**(네트워크에서 `docs.github.com` 미해석). 자세한 내용은 [`PUBLISHING.md`](PUBLISHING.md).
 
 ## 실제 설치 버전 (2026-11-25, `pnpm-lock.yaml` 기준)
 
@@ -126,32 +126,68 @@ esbuild로 직접 측정했습니다(react·clsx·tailwind-merge는 external).
 
 `tsup`은 제품에 없는 빌드 도구라 제품과 대조할 기준이 없습니다.
 
-## 개발
+- `react-ui-consumer-react-next` fixture만 React·react-dom **19.3.1**을 씁니다(불일치 회귀 시험용). 그래서 workspace 전체의 `pnpm why react`는 19.2.8과 19.3.1 두 버전을 보여 줍니다. 각 프로젝트 안에서는 한 벌입니다.
+- 패키지의 선언은 범위입니다: `clsx ^2.1.1`, `tailwind-merge ^3.6.0`, peer `react`·`react-dom`·`@types/react` `^19.2.0`(`@types/react`는 선택). 제품이 같은 범위를 쓰므로 중복 설치 없이 제품 쪽 버전으로 모입니다. 위 표는 이 저장소 lockfile이 실제로 고른 버전입니다.
+
+## 개발과 검증
 
 ```bash
-pnpm --filter @ranikun-labs/react-ui build      # tsup: ESM + d.ts
-pnpm --filter @ranikun-labs/react-ui typecheck
-pnpm --filter @ranikun-labs/react-ui test       # vitest
-pnpm verify:consumer                            # 소비 fixture 타입검사·시험·빌드·번들 검사
+pnpm build                    # tsup: ESM + d.ts
+pnpm typecheck
+pnpm test                     # 단위 시험(vitest)
+pnpm verify:consumer          # workspace 소비자: 타입검사·시험·빌드·번들 검사
+pnpm verify:react-mismatch    # 앱 React ≠ 패키지 devDependency React일 때 한 벌인지
+pnpm verify:pack              # pnpm pack tarball을 저장소 밖 프로젝트에 설치해 검증
+pnpm verify:manifest          # v1.0.0 원본 무결성(sha256sum -c MANIFEST.sha256)
 ```
 
-- `prepack`이 `tsup`을 실행합니다. 빌드를 잊고 pack·publish해도 `dist/`가 비지 않습니다.
-- **React 한 벌 보장 (근본 원인과 대책).** workspace에서 소비 fixture가 패키지를 그냥 링크하면, 패키지의 `import 'react/jsx-runtime'`이 패키지 **자기 위치**(`packages/react-ui/node_modules`, 즉 devDependency의 React)에서 해석됩니다. 버전이 같으면 pnpm store의 같은 경로로 모여 우연히 한 벌이 되지만, 다르면 React가 두 벌 번들됩니다. 실제로 앱을 19.3.1로 바꿨을 때 `react@19.2.8`과 `react@19.3.1`이 함께 들어가고, 패키지 쪽 Hook이 `Invalid hook call`로 실패했습니다.
-  - 대책: fixture가 패키지를 pnpm `dependenciesMeta.injected`로 설치합니다. 버전이 다르면 pnpm이 패키지 복사본을 만들고 peer(`react`)를 **소비자의 React**로 연결합니다. 실제 게시본을 설치할 때와 같은 해석입니다. 버전이 같으면 pnpm 기본값(`dedupeInjectedDeps`)에 따라 링크를 그대로 씁니다.
-  - 루트 `pnpm-workspace.yaml`의 `syncInjectedDepsAfterScripts: [build]`가 패키지 빌드 뒤 복사본을 다시 맞춥니다.
-  - 버전 숫자 맞추기, 전역 overrides, Vite `resolve.dedupe` 같은 강제 dedupe는 쓰지 않았습니다. 원인을 가리기 때문입니다.
-  - 검증: `pnpm verify:consumer`가 ① 패키지 위치와 앱 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime` 실경로 비교, ② 패키지 쪽 React로 호출한 `useContext`가 앱의 Context 값을 읽는지, ③ `renderToString` SSR, ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지와 패키지 `dist`에 React 구현이 없는지(`scripts/check-bundle.mjs`)를 확인합니다.
-  - 앱 React를 19.3.1로 바꾼 상태에서도 injected 설치면 모두 통과하고, injected를 끄면 ①②④가 실패하는 것을 확인했습니다.
-- **게시본과 같은 설치 경로(pack) 실증.** `pnpm pack`으로 만든 tarball을 **저장소 밖** 빈 프로젝트에 `file:` 의존성으로 설치하고, 위 fixture의 소스·시험·검사 스크립트를 그대로 돌렸습니다.
-  ```bash
-  pnpm --filter @ranikun-labs/react-ui pack --pack-destination <밖의 폴더>
-  # 밖의 폴더에 fixtures/consumer의 src·scripts·index.html·tsconfig.json·vite.config.ts를 복사하고
-  # package.json의 "@ranikun-labs/react-ui"를 "file:<tarball 경로>"로 바꾼 뒤
-  pnpm install && pnpm typecheck && pnpm test && pnpm build && pnpm check:bundle
-  ```
-  - 설치된 패키지 안에는 `node_modules`가 없습니다. React는 peer로 소비자 것만 해석됩니다.
-  - 앱 React 19.2.8과 19.3.1 두 경우 모두 React 한 벌이고, 패키지 쪽 Hook이 앱 Context를 읽습니다.
+같은 단계가 CI에서 돕니다(아래 "CI").
 
-- 소비 실증은 `fixtures/consumer/`에 있습니다. Vite + Tailwind v4로 실제 설치·렌더·빌드를 확인합니다.
+- `prepack`이 `tsup`을 실행합니다. 빌드를 잊고 pack·publish해도 `dist/`가 비지 않습니다.
 - `tsconfig.json`의 `ignoreDeprecations: "6.0"`은 tsup의 d.ts 작업이 `baseUrl`을 주입하는데 TypeScript 6이 이를 deprecated로 막기 때문입니다(TS5101). tsup이 고치면 지웁니다.
 - pnpm 11은 의존성 빌드 스크립트를 기본 차단합니다. 루트 `pnpm-workspace.yaml`의 `allowBuilds`에 `esbuild`(tsup의 번들러)를 열어 뒀습니다.
+
+### 소비자 fixture
+
+| 위치 | 앱 React | 하는 일 |
+|---|---|---|
+| `fixtures/react-ui-consumer/` | 19.2.8 (제품과 같음) | 실제 앱처럼 설치·렌더·SSR·빌드하고 번들을 검사합니다. pack 검증도 이 소스를 씁니다 |
+| `fixtures/react-ui-consumer-react-next/` | 19.3.1 (일부러 다름) | 패키지가 **자기 devDependency React가 아니라 앱 React**를 쓰는지 확인하는 회귀 시험입니다 |
+
+fixture는 패키지 폴더 밖(`fixtures/`)에 있습니다. 패키지 폴더 안에 두면 fixture가 패키지의 devDependency(`tsup` 등)까지 해석해, 의존성 선언 누락을 가릴 수 있기 때문입니다.
+
+### React 한 벌 보장 (근본 원인과 대책)
+
+- **원인.** workspace에서 패키지를 링크로 설치하면, 패키지의 `import 'react/jsx-runtime'`이 패키지 **자기 위치**(`packages/react-ui/node_modules`, 즉 devDependency의 React)에서 해석됩니다.
+  - 버전이 같으면 pnpm store의 같은 경로로 모여 우연히 한 벌이 됩니다.
+  - 버전이 다르면 React가 두 벌 번들되고, 패키지 쪽 Hook이 `Invalid hook call`로 실패합니다(앱 19.3.1로 재현).
+- **대책.** 소비 fixture가 패키지를 pnpm `dependenciesMeta.injected`로 설치합니다. 버전이 다르면 pnpm이 패키지 복사본을 만들고 peer(`react`)를 **소비자의 React**로 연결합니다. 이 점(peer 해석)은 게시본 설치와 같습니다.
+  - 버전이 같으면 pnpm 기본값(`dedupeInjectedDeps`)에 따라 복사본 없이 링크를 씁니다. 그래서 `react-ui-consumer`(19.2.8)는 링크 경로를 검사하고, injected 복사본 경로는 `react-ui-consumer-react-next`(19.3.1)가 검사합니다.
+  - 루트 `syncInjectedDepsAfterScripts: [build]`는 **pnpm으로 `build` 스크립트를 실행할 때만**(`pnpm build`, `pnpm --filter @ranikun-labs/react-ui build`) 복사본을 다시 맞춥니다. `tsup`을 직접 실행하거나 watch 모드로 돌리면 복사본이 낡은 채로 남습니다.
+  - 버전 숫자 맞추기, 전역 overrides, Vite `resolve.dedupe` 같은 강제 dedupe는 쓰지 않았습니다. 원인을 가리기 때문입니다.
+- **검증.**
+  - ① 패키지 위치와 앱 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime` 실경로 비교
+  - ② 패키지 쪽 React로 호출한 `useContext`가 앱 Context 값을 읽는지
+  - ③ `renderToString` SSR(동작 확인용. 중복 검출 시험은 아님)
+  - ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지, 패키지 `dist`에 React 구현이 없는지, Tailwind가 패키지 클래스를 생성했는지(`fixtures/react-ui-consumer/scripts/check-bundle.mjs`, pnpm 전용)
+  - `react-ui-consumer-react-next`에서 injected를 지우면 ①②가 실패하는 것을 확인했습니다. 이 fixture는 "앱 React와 패키지 devDependency React가 서로 다르다"는 전제도 시험하므로, 두 버전이 우연히 같아져도 조용히 무력해지지 않습니다.
+
+### pack 검증 (게시본과 같은 설치 경로)
+
+`pnpm verify:pack`(`scripts/verify-pack.mjs`)이 다음을 자동으로 합니다.
+
+1. `pnpm pack`으로 tarball을 만듭니다.
+2. OS 임시 폴더(저장소 밖)에 React 버전별 빈 소비 프로젝트를 만들고, `fixtures/react-ui-consumer`의 소스·시험·검사 스크립트를 복사합니다. tarball은 `file:`로 설치합니다.
+3. 설치된 패키지 안에 `node_modules`가 없는지 확인하고, 타입검사·시험·빌드·번들 검사를 실행합니다.
+
+- 기본 React 버전은 19.2.8과 19.3.1입니다(`VERIFY_PACK_REACT=…`로 변경). `VERIFY_PACK_KEEP=1`이면 임시 폴더를 남깁니다.
+- 임시 프로젝트에는 lockfile이 없어 전이 의존성은 실행 시점의 최신으로 설치됩니다. 직접 의존성은 정확한 버전으로 고정합니다.
+
+### CI
+
+| 워크플로 | 언제 | 무엇 |
+|---|---|---|
+| `.github/workflows/manifest-integrity.yml` | 모든 PR, main push (경로 필터 없음) | `sha256sum -c MANIFEST.sha256` |
+| `.github/workflows/react-ui.yml` | `packages/**`, `fixtures/**`, `scripts/**`, 루트 `package.json`·`pnpm-lock.yaml`·`pnpm-workspace.yaml`, 워크플로 자신이 바뀔 때 | 고정 lockfile 설치 → typecheck → test → `verify:consumer` → `verify:react-mismatch` → `verify:pack` |
+
+react-product-foundation의 PR 검증 패턴을 따릅니다. 외부 Action은 커밋 SHA로 고정(태그는 주석), `permissions: contents: read`, `persist-credentials: false`, secret·배포·publish 없음, `pull_request_target` 미사용, `concurrency` 취소, `timeout-minutes`.

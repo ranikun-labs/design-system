@@ -1,5 +1,5 @@
 {
-  "name": "react-ui-consumer-fixture",
+  "name": "react-ui-consumer",
   "version": "0.0.0",
   "private": true,
   "description": "Minimal Vite + Tailwind v4 consumer proving install, class detection, render and build of @ranikun-labs/react-ui.",
