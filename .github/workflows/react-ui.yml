@@ -57,6 +57,8 @@ jobs:
         run: pnpm run test
       - name: Workspace consumer (typecheck, test, build, bundle check)
         run: pnpm run verify:consumer
+      - name: Bundle check regression (copy counting by package root)
+        run: pnpm run verify:bundle-check
       - name: React version mismatch regression (injected install)
         run: pnpm run verify:react-mismatch
       - name: Pack verification (tarball installed outside the repo)
