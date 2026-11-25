@@ -26,6 +26,8 @@ pnpm add @ranikun-labs/react-ui
 
 `react`와 `react-dom`은 peerDependency(`^19.2.0`)입니다. 제품이 이미 가진 React를 그대로 씁니다. 패키지는 React를 번들에 넣지 않습니다.
 
+**ESM 전용입니다.** `exports`에 `require` 조건이 없고 최상위 `main`·`types`도 없습니다. TypeScript `moduleResolution`은 `bundler` 또는 `nodenext`여야 합니다. 두 제품은 모두 `bundler`라 그대로 쓸 수 있습니다. `node10` 해석이나 CommonJS `require`로는 쓸 수 없습니다.
+
 ### 2. CSS 한 줄 추가 (Tailwind v4)
 
 Tailwind v4는 소스를 스캔해 클래스를 생성합니다. `node_modules` 안의 패키지는 기본 스캔 대상이 아니므로, 전역 CSS에 한 줄을 추가해야 패키지가 쓰는 클래스가 생성됩니다.
@@ -56,15 +58,20 @@ import { Card, CardContent, CardHeader, CardTitle, cn } from '@ranikun-labs/reac
 `cn`은 shadcn과 같은 `twMerge(clsx(...))`이지만, **Foundation 토큰 클래스를 등록한** tailwind-merge를 씁니다. 등록하지 않으면 tailwind-merge가 `rounded-card`를 모르는 클래스로 보고, 호출부의 `className` 덮어쓰기가 무시됩니다.
 
 - **반경 그룹:** `rounded-badge|control|inset|card|sheet`가 서로, 그리고 기본 반경(`rounded-none`, `rounded-xl` …)과 충돌 해소됩니다.
-- **타이포 역할 그룹:** `type-*` 9개를 한 그룹으로 묶습니다. 뒤에 온 역할이 이깁니다. 역할은 앞선 `text-sm`·`leading-5`·`font-bold`·`tracking-tight`를 지웁니다. 역할 **뒤에** 온 `font-semibold` 같은 보정은 남습니다.
+- **타이포 역할 그룹:** `type-*` 9개는 서로 대체합니다(뒤에 온 역할이 이김). 역할은 앞선 `text-sm`·`leading-5`·`font-bold`를 지웁니다.
+  - `letter-spacing`을 정의하는 역할은 `page-title`, `section-title`, `key-value` 3개뿐입니다(두 제품 `globals.css` 동일). 이 3개만 앞선 `tracking-*`을 지웁니다. 나머지 6개는 자간을 정하지 않으므로 앞선 `tracking-*`을 남깁니다.
+  - 역할 **뒤에** 온 `font-semibold`·`tracking-*` 같은 보정은 남습니다. 색(`text-*`)과 글꼴(`font-sans`)은 역할이 지우지 않습니다.
+  - variant가 다르면 서로 지우지 않습니다(`type-body md:type-meta`).
 
 ```ts
 cn('rounded-card', 'rounded-inset');            // 'rounded-inset'
 cn('type-content-title', 'type-supporting');    // 'type-supporting'
 cn('type-body', 'font-semibold');               // 'type-body font-semibold'
+cn('tracking-tight', 'type-body');              // 'tracking-tight type-body'
+cn('tracking-tight', 'type-page-title');        // 'type-page-title'
 ```
 
-목록은 `src/lib/cn.ts`의 `FOUNDATION_RADII`와 `FOUNDATION_TYPE_ROLES`에 있고, 둘 다 export합니다. 제품의 `globals.css`와 같게 유지해야 합니다.
+목록은 `src/lib/cn.ts`의 `FOUNDATION_RADII`, `FOUNDATION_TYPE_ROLES`(= `FOUNDATION_TRACKED_TYPE_ROLES` + `FOUNDATION_UNTRACKED_TYPE_ROLES`)에 있고 모두 export합니다. 제품의 `globals.css`와 같게 유지해야 합니다.
 
 > 제품이 `type-*`라는 이름을 쓰는 이유도 같은 문제입니다. `text-*`로 두면 tailwind-merge가 색으로 취급해 `text-foreground`와 서로 지웁니다(`globals.css` 주석).
 
@@ -79,6 +86,20 @@ cn('type-body', 'font-semibold');               // 'type-body font-semibold'
 - `card.test.tsx`도 두 제품이 같고, 그 시험을 그대로 가져왔습니다(시각·동작 회귀 가드).
 
 **이번에 넣지 않은 것:** `section-header`, `info-row`, `select-chip`, `error-state`, `text-field`, `field-message`, `notice`. `Button`과 `Badge`는 제품별 수정본이 있어 동일 컴포넌트로 취급하지 않습니다.
+
+**`class-variance-authority`는 아직 의존성에 넣지 않았습니다.** S1 코드는 CVA를 쓰지 않으므로, 넣으면 소비자에게 불필요한 의존성이 생깁니다. variant가 있는 컴포넌트(`Button`, `Badge` 등)를 옮길 때 추가합니다.
+
+## 번들 크기 (tree shaking)
+
+esbuild로 직접 측정했습니다(react·clsx·tailwind-merge는 external).
+
+| import | 결과 |
+|---|---|
+| `cn`만 | Card 계열 6개 모두 빠짐(`data-slot` 0건) |
+| `Card`만 | `Card`만 남고 `CardHeader`~`CardFooter`는 빠짐 |
+
+- 컴포넌트 단위로 빠집니다. `sideEffects`가 CSS만 표시하기 때문입니다.
+- 토큰 목록(`FOUNDATION_RADII`, `FOUNDATION_*_TYPE_ROLES`)은 **`cn`을 쓰면 항상 포함됩니다.** 모듈 최상위의 `extendTailwindMerge`가 이 목록을 쓰고, 모든 컴포넌트가 `cn`을 쓰기 때문입니다.
 
 ## 패키지 이름
 
@@ -95,12 +116,13 @@ cn('type-body', 'font-semibold');               // 'type-body font-semibold'
 | Node / pnpm | 22.23.5 / 11.15.1 |
 | react, react-dom | 19.2.8 (peer `^19.2.0`) |
 | typescript | 6.0.3 |
-| tailwind-merge, clsx, class-variance-authority | 3.6.0, 2.1.1, 0.7.1 |
+| tailwind-merge, clsx | 3.6.0, 2.1.1 |
 | tsup (esbuild) | 8.5.1 (0.27.7) |
 | vitest, jsdom | 4.1.10, 29.1.1 |
 | @testing-library/react, /jest-dom | 16.3.2, 7.0.0 |
 | @types/react, /react-dom | 19.2.17, 19.2.3 |
 | 소비 fixture: tailwindcss, @tailwindcss/vite, vite, @vitejs/plugin-react | 4.3.3, 4.3.3, 8.1.5, 6.0.4 |
+| 소비 fixture: @types/node | 22.20.1 |
 
 `tsup`은 제품에 없는 빌드 도구라 제품과 대조할 기준이 없습니다.
 
@@ -110,8 +132,11 @@ cn('type-body', 'font-semibold');               // 'type-body font-semibold'
 pnpm --filter @ranikun-labs/react-ui build      # tsup: ESM + d.ts
 pnpm --filter @ranikun-labs/react-ui typecheck
 pnpm --filter @ranikun-labs/react-ui test       # vitest
-pnpm verify:consumer                            # 최소 소비 프로젝트 빌드
+pnpm verify:consumer                            # 소비 fixture 타입검사·시험·빌드
 ```
+
+- `prepack`이 `tsup`을 실행합니다. 빌드를 잊고 pack·publish해도 `dist/`가 비지 않습니다.
+- 소비 fixture의 React 시험은 패키지 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime`의 실제 경로가 앱과 같은지 비교합니다. 일부러 앱의 React를 19.3.1로 바꾸면 이 시험이 실패하는 것을 확인했습니다. workspace에서는 패키지가 자기 devDependency의 React를 보므로, 두 쪽 버전을 같게 유지해야 합니다.
 
 - 소비 실증은 `fixtures/consumer/`에 있습니다. Vite + Tailwind v4로 실제 설치·렌더·빌드를 확인합니다.
 - `tsconfig.json`의 `ignoreDeprecations: "6.0"`은 tsup의 d.ts 작업이 `baseUrl`을 주입하는데 TypeScript 6이 이를 deprecated로 막기 때문입니다(TS5101). tsup이 고치면 지웁니다.

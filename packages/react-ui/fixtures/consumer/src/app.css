@@ -16,6 +16,7 @@
 }
 
 :root {
+  --page: #f2f4f6;
   --card: #ffffff;
   --card-foreground: #191f28;
   --inset: #f2f4f6;
@@ -23,6 +24,7 @@
 }
 
 @theme inline {
+  --color-page: var(--page);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-inset: var(--inset);

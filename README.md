@@ -41,7 +41,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 | 저장소 | 책임 |
 |---|---|
 | **design-system** (이 저장소) | 토큰 값과 의미, 컴포넌트 규범, 디자인 QA, 버전 이력, `AI_START_HERE.md`(디자인 계약 정본), 공통 React UI 구현체(`packages/react-ui`) |
-| react-product-foundation | React 개발 표준과 Starter Template. 폐기하거나 이 저장소로 흡수하지 않습니다 |
+| react-product-foundation | React 개발 표준과 Starter Template. 폐기하거나 이 저장소로 흡수하지 않습니다(Owner 직접 지시, 2026-11-25 S1 승인) |
 | oh-my-ai | 개발 작업 흐름, Skill, Runtime Adapter, 검증 증거 연결 |
 | ai-instructions | 개인 정책과 AI 지시문. 디자인 계약은 이 저장소의 `AI_START_HERE.md`를 링크로만 참조합니다(복제 금지) |
 | 제품 (finance-harness-fe, carelog-fe 등) | 제품 요구, 업무 의미, 화면 동작. 이 정본은 소비만 합니다 |
@@ -49,6 +49,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 - 이 저장소는 제품 화면을 갖지 않습니다. 인증, API Client, 상태 관리, 도메인 로직, 인프라 설정도 소유하지 않습니다.
 - 디자인 계약 정본은 복제하지 말고 링크로 참조하세요.
 - 공통 React UI는 `packages/react-ui`에 있습니다(S1: `Card`, `cn`). 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
+- 차이 기록: v1.0.0 원본 `AI_START_HERE.md` §5는 react-product-foundation을 "React 공통 컴포넌트(이관 단계)"로 적고 있습니다. 2026-11-25 Owner 지시로 공통 React UI 구현은 이 저장소의 `packages/react-ui`가 맡고, react-product-foundation은 개발 표준·Starter Template을 맡습니다. 원본은 고치지 않았습니다.
 - 제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
 
 ## 소비 방식 (현재)

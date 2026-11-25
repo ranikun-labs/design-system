@@ -10,6 +10,6 @@
     "build": "pnpm --filter @ranikun-labs/react-ui build",
     "typecheck": "pnpm --filter @ranikun-labs/react-ui typecheck",
     "test": "pnpm --filter @ranikun-labs/react-ui test",
-    "verify:consumer": "pnpm --filter @ranikun-labs/react-ui build && pnpm --filter react-ui-consumer-fixture build"
+    "verify:consumer": "pnpm --filter @ranikun-labs/react-ui build && pnpm --filter react-ui-consumer-fixture typecheck && pnpm --filter react-ui-consumer-fixture test && pnpm --filter react-ui-consumer-fixture build"
   }
 }

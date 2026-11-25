@@ -25,7 +25,8 @@
    - `publishConfig.registry`: `https://npm.pkg.github.com`
    - `repository.url`과 `repository.directory`: 패키지를 저장소에 연결합니다.
    - `files`: `dist`, `source.css`, `LICENSE`만 포함합니다.
-4. 게시 전에 `pnpm --filter @ranikun-labs/react-ui build`를 실행해 `dist/`를 만들어야 합니다. `dist/`는 `.gitignore` 대상이라 저장소에 없습니다.
+4. `dist/`는 `.gitignore` 대상이라 저장소에 없습니다. `prepack` 스크립트가 pack·publish 직전에 `tsup`으로 다시 빌드하므로 빈 패키지가 올라가지 않습니다.
+5. 패키지는 ESM 전용입니다. 소비자의 TypeScript `moduleResolution`은 `bundler` 또는 `nodenext`여야 합니다.
 
 ## 3. 게시에 필요한 권한 (실행 전 확인)
 
