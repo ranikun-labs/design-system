@@ -124,7 +124,7 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 3. 제품의 `src/components/ui/card.tsx`와 `cn`을 패키지 import로 바꿉니다. **토큰 정의(`--radius-card` 등)는 제품에 그대로 둡니다.**
 4. 회귀 검증:
    - **기능:** 제품의 기존 시험 전체와, 패키지에서 가져온 `card.test.tsx` 기준을 통과해야 합니다.
-   - **React 한 벌:** `pnpm why react`가 1 version이어야 합니다. 제품 번들에 React가 한 벌인지도 확인합니다. 이 저장소의 `fixtures/react-ui-consumer/scripts/check-bundle.mjs` 방식을 그대로 쓸 수 있습니다.
+   - **React 한 벌:** `pnpm why react`가 1 version이어야 합니다. 제품 번들에 React가 한 벌인지도 확인합니다. 이 저장소의 `fixtures/react-ui-consumer/scripts/check-bundle.mjs` 방식을 그대로 쓸 수 있습니다. 복사본은 번들 모듈 id가 가리키는 패키지 루트 경로 기준으로 셉니다. 같은 버전이 두 경로에 있으면 두 벌로 셉니다. 실제 빌드 검증은 Vite 8·pnpm 기준이고, 다른 설치 방식과 Rollup 기반 id 형태는 합성 id 시험으로만 확인했습니다.
    - **스타일:** 화면에서 패키지 컴포넌트가 토큰대로 보이는지 확인합니다(반경·색·타이포). Vite 빌드 CSS에 클래스가 있다는 것만으로는 `source.css` 한 줄의 효과를 증명하지 못합니다(`@tailwindcss/vite`가 모듈 그래프에서도 클래스를 찾음). `source.css` 자체의 효과는 이 저장소의 `check-source.mjs`가 CI에서 검증합니다.
    - **시각:** 바꾸기 전과 후의 주요 화면을 같은 폭(320·375·393·768·1024·1280)과 Light/Dark로 캡처해 비교합니다. 실브라우저 픽셀 비교는 이 저장소에서 아직 하지 않았습니다 [NOT_RUN].
 5. **Carelog:** `carelog-fe`의 `src/components/ui/design-foundation-drift.test.ts`와 `design-foundation.lock.json`은 Finance 복사본을 고정합니다. `card.tsx`를 패키지 import로 바꾸면 lock의 `verbatim` 항목이 깨지므로, 같은 PR에서 lock을 갱신하거나 그 항목을 패키지 기준으로 바꿉니다.

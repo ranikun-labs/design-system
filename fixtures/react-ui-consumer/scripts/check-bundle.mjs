@@ -3,28 +3,26 @@
 // from the consumer project's directory (it reads ./dist/modules.json, emitted by the
 // module-manifest plugin in vite.config.ts).
 //
-// pnpm only: copies are identified by the pnpm store segment
-// `.pnpm/<name>@<version>.../node_modules/<name>/`. Under npm/yarn or a hoisted layout
-// this finds 0 copies and FAILS (it never passes by mistake).
+// Copies are identified by the package root path named in each module id, not by version or
+// by the pnpm store layout (see react-copies.mjs). Real-build verification covers Vite 8 +
+// pnpm; other install layouts and Rollup-style ids are covered by synthetic-id tests only.
+// 0 copies FAILS: it never passes by mistake.
+// CHECK_BUNDLE_MODULES=<file> reads a module list other than ./dist/modules.json (tests only).
 import { readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, sep } from 'node:path';
+import { findPackageCopies } from './react-copies.mjs';
 
 const cwd = process.cwd();
-const ids = JSON.parse(readFileSync(join(cwd, 'dist/modules.json'), 'utf8'));
+const modulesPath = process.env.CHECK_BUNDLE_MODULES || join(cwd, 'dist/modules.json');
+const ids = JSON.parse(readFileSync(modulesPath, 'utf8'));
 const failures = [];
 
 // 1. React copies in the bundle.
-const copiesOf = (name) =>
-  new Set(
-    ids
-      .map((id) => id.match(new RegExp(`\\.pnpm/(${name}@[^/]+)/node_modules/${name}/`)))
-      .filter(Boolean)
-      .map((m) => m[1]),
-  );
 for (const name of ['react', 'react-dom']) {
-  const copies = [...copiesOf(name)];
-  console.log(`${name}: ${copies.length} copy -> ${copies.join(', ') || '(none)'}`);
+  const copies = findPackageCopies(ids, name);
+  const label = copies.map((c) => `${c.version ?? '?'} at ${c.root}`);
+  console.log(`${name}: ${copies.length} copy -> ${label.join('; ') || '(none)'}`);
   if (copies.length !== 1) failures.push(`${name} bundled ${copies.length} times`);
 }
 
