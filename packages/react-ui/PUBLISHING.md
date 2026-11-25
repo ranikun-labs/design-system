@@ -67,26 +67,37 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
   - 공개 저장소에 비공개 패키지 접근을 주면 **포크로 노출될 수 있습니다.**
 - 세 소비 저장소(finance-harness-fe, carelog-fe, react-product-foundation)는 모두 **공개**입니다. 따라서 "소비 저장소에 읽기 권한을 준다"는 것은 Owner 결정 전까지 계획이 아닙니다.
 - 포크 PR을 막는 설정은 **완료된 보안 검증이 아닙니다.** 공개 저장소에서 포크 PR이 패키지를 읽을 수 있는지는 확인하지 않았습니다 [NOT_VERIFIED].
-- 권한이 없는 설치는 실패합니다. 리허설에서 잘못된 토큰은 레지스트리가 401로 거부했습니다 [직접 확인, 12절]. 토큰이 없으면 pnpm은 `.npmrc`를 무시하고 공개 npm 레지스트리로 요청합니다 [직접 확인, 12절].
+- 권한이 없는 설치는 실패합니다. 리허설에서 잘못된 토큰은 레지스트리가 401로 거부했고, 토큰 변수가 없을 때도 인증 없는 요청이 401로 거부되었습니다 [직접 확인, 12.2 a]. 권한이 있는 저장소의 설치는 확인하지 않았습니다 [NOT_RUN].
 
 ## 5. 설치 인증 (로컬·CI·Cloudflare)
 
-모든 환경이 같은 방식을 씁니다. scope 레지스트리 지정과 토큰은 환경 변수로 넣습니다.
+토큰은 **사용자 수준 `.npmrc`**에 둡니다. 프로젝트(저장소) `.npmrc`에는 레지스트리 줄만 둡니다.
+
+이유 [직접 확인, 리허설 실행]: pnpm 11.15.1은 **프로젝트 `.npmrc`의 인증 항목에서 환경 변수를 치환하지 않고 무시합니다.** 경고 문구는 "Ignored project-level auth setting ... environment variables are not expanded in registry credentials that come from a project .npmrc"입니다. 그래서 인증 줄을 프로젝트 `.npmrc`에 두면 토큰이 전송되지 않습니다.
 
 ```
-# 소비 저장소의 .npmrc (커밋함 — 토큰 값은 들어가지 않음)
+# 소비 저장소의 .npmrc (커밋함 — 레지스트리 줄만, 토큰 없음)
 @ranikun-labs:registry=https://npm.pkg.github.com
+```
+
+```
+# 사용자 수준 ~/.npmrc (커밋하지 않음 — 환경 변수 참조만, 값은 쓰지 않음)
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-| 환경 | 토큰 | 넣는 곳 |
-|---|---|---|
-| 개발자 로컬 | 패키지 읽기 권한만 있는 개인 토큰 | 셸 환경 변수 `NODE_AUTH_TOKEN`. 파일에 쓰지 않습니다 |
-| GitHub Actions(소비 저장소) | 워크플로 `GITHUB_TOKEN`, `permissions: packages: read` | `env: NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` (설치 단계에만) |
-| Cloudflare 빌드 | 패키지 읽기 전용 토큰 | Cloudflare 프로젝트의 **암호화된** 빌드 환경 변수 `NODE_AUTH_TOKEN` |
+| 환경 | 토큰 | 넣는 곳 | 상태 |
+|---|---|---|---|
+| 개발자 로컬 | 패키지 읽기 권한만 있는 개인 토큰 | 셸 환경 변수 `NODE_AUTH_TOKEN`, 사용자 `~/.npmrc`의 위 줄 | [NOT_RUN] |
+| GitHub Actions(소비 저장소) | 워크플로 `GITHUB_TOKEN`, `permissions: packages: read` | 설치 단계에서만 `NODE_AUTH_TOKEN` 주입, 사용자 설정 파일을 만드는 단계 필요 | [NOT_RUN] |
+| Cloudflare 빌드 | 패키지 읽기 전용 토큰 | 암호화된 빌드 환경 변수 `NODE_AUTH_TOKEN`, 빌드 중 사용자 `.npmrc` 작성 | [NOT_RUN] |
 
-- **Cloudflare:** 빌드 머신이 Private 레지스트리에 접근하지 못하면 설치 단계에서 실패합니다. 이 경로는 아직 확인하지 않았습니다 [NOT_RUN]. 첫 이관 PR에서 미리보기 빌드로 확인하세요.
-- **pnpm 동작 [직접 확인, 리허설 a1]:** `NODE_AUTH_TOKEN`이 없으면 pnpm은 `.npmrc` 전체를 읽지 못해 경고(`Failed to replace env in config: ${NODE_AUTH_TOKEN}`)를 내고, scope 레지스트리 설정을 쓰지 않은 채 `registry.npmjs.org`로 요청합니다(404). 즉 토큰 누락은 "인증 실패"가 아니라 "잘못된 레지스트리 404"로 보입니다. 원인을 찾을 때 이 점을 기억하세요.
+- **게시 워크플로(`react-ui-publish.yml`)의 설정 파일:** `setup-node`의 `registry-url`이 어떤 파일을 쓰는지(사용자 수준인지) 이 세션에서 확인하지 않았습니다 [NOT_VERIFIED]. 게시 단계에서 인증이 실패하면 이 점부터 봅니다.
+- **Cloudflare:** 빌드 머신이 Private 레지스트리에 접근하지 못하면 설치 단계에서 실패합니다. 빌드가 사용자 `.npmrc`를 어떻게 만드는지 확인하지 않았습니다 [NOT_RUN]. 첫 이관 PR에서 미리보기 빌드로 확인하세요.
+- **pnpm 동작 [직접 확인, 리허설 12.2]:**
+  1. 프로젝트 `.npmrc`의 `${NODE_AUTH_TOKEN}` 인증 줄은 무시됩니다(위 경고). 인증 헤더 없이 요청이 나갑니다.
+  2. 토큰 변수가 없으면 `Failed to replace env in config: ${NODE_AUTH_TOKEN}` 경고가 나고, 인증 없는 요청이 레지스트리에서 401로 거부됩니다(리허설 a1).
+  3. 리허설 첫 실행에서는 프로젝트 `.npmrc`가 그 줄 때문에 통째로 무효가 되어 공개 npm 레지스트리(404)로 요청했습니다. 이후 레이아웃을 바꿔 위 1·2의 동작을 확인했습니다.
+  - 인증 실패처럼 보이지 않을 때는 pnpm의 경고 줄(`Ignored`, `Failed to replace`)을 먼저 봅니다.
 
 ## 6. Secret 보호
 
@@ -174,7 +185,7 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 - CI는 `permissions: contents: read`, `pnpm install --frozen-lockfile`입니다.
 
 **모든 제품 공통 단계** (경로 결정 후):
-1. `.npmrc` 추가 (5절 형식). 토큰 값은 쓰지 않습니다.
+1. `.npmrc`에 레지스트리 줄만 추가합니다. 토큰은 5절의 사용자 수준 설정에 둡니다.
 2. `"@ranikun-labs/react-ui": "0.1.0"` (정확히 고정, `^` 없음).
 3. 전역 CSS에 `@import '@ranikun-labs/react-ui/source.css';` 한 줄 (Tailwind import 다음).
 4. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude`에 `'@ranikun-labs/react-ui@0.1.0'` 추가. 리허설에서 이 항목을 넣고 설치가 성공했습니다(12절 c).
@@ -220,9 +231,28 @@ exit code: 0
 
 ### 12.2 로컬 레지스트리 리허설 (`pnpm run verify:publish-rehearsal`, 실제 게시 없음)
 
-구성: 127.0.0.1의 임시 레지스트리가 `@ranikun-labs/react-ui`만 제공하고 모든 요청에 `Authorization: Bearer`를 요구합니다. 임시 소비자는 `"@ranikun-labs/react-ui": "0.1.0"`을 정확히 고정하고, `.npmrc`에서 scope만 이 레지스트리로 보냅니다. 토큰은 환경 변수로만 전달하고 값은 파일에 쓰지 않습니다. 리허설 레지스트리는 패키지 manifest의 `private`을 빼고 제공합니다(실제 게시라면 레지스트리가 private 패키지를 거부하므로 그 상태를 흉내 낸 것입니다). 이 차이가 결과에 미치는 영향은 확인하지 않았습니다.
+구성: 127.0.0.1의 임시 레지스트리가 `@ranikun-labs/react-ui`만 제공하고 모든 요청에 `Authorization: Bearer`를 요구합니다. 임시 소비자는 `"@ranikun-labs/react-ui": "0.1.0"`을 정확히 고정합니다. 프로젝트 `.npmrc`에는 scope 레지스트리 줄만 두고, 토큰은 임시 사용자 설정(`NPM_CONFIG_USERCONFIG`)에 환경 변수 참조로만 둡니다(5절과 같은 구조). 토큰 값은 파일에 쓰지 않습니다. 설치는 비동기로 실행합니다. 같은 프로세스가 레지스트리를 서비스하므로 동기 실행이면 레지스트리가 응답하지 못합니다(리허설 작성 중 확인). 리허설 레지스트리는 패키지 manifest의 `private`을 빼고 제공합니다(실제 게시라면 레지스트리가 private 패키지를 거부하므로 그 상태를 흉내 낸 것입니다). 이 차이가 결과에 미치는 영향은 확인하지 않았습니다.
 
-{{REHEARSAL_RESULTS}}
+리허설 실행 결과 [직접 확인, `pnpm run verify:publish-rehearsal`, 로그 발췌 원문]:
+
+```
+[PASS] a. no/invalid token fails: a1 (unset) exit=1, registry requests from a1: 1 (none); a2 (wrong) exit=1, registry saw auth=wrong 1 time(s). a1 failure reason: //127.0.0.1:45021/:_authToken=[hidden] | @ranikun-labs:registry=http://127.0.0.1:45021/
+[PASS] b. dummy token install succeeds, Authorization sent: with dummy token and exclusion: exit=0; authorized requests: /@ranikun-labs/react-ui, /@ranikun-labs/react-ui/-/react-ui-0.1.0.tgz. Without exclusion (run b): exit=0 (installed)
+[PASS] c. minimumReleaseAge observed, exclusion installs: pnpm 11.15.1 did NOT block 0.1.0 without the exclusion (packument time = now; install exit 0). Exclusion entry '@ranikun-labs/react-ui@0.1.0' was not needed in this run. Exclusion run: exit 0.
+[PASS] d. consumer typecheck/test/build/check:bundle/check:source: run typecheck: exit=0; run test: exit=0; run build: exit=0; run check:bundle: exit=0; run check:source: exit=0
+[PASS] e. lockfile records tarball + integrity, no token in consumer dir: lock integrity (sha512-nG0mfG968LH5o...) recorded=true; tarball URL in lock=false (informational); token string found in: nothing (grep over consumer dir incl. node_modules, grep exit 1). Lock entry:   '@ranikun-labs/react-ui@0.1.0': |     resolution: {integrity: sha512-nG0mfG968LH5o75rnKBuG3J82QauiA3ZS3OTY4jqJWkbSAY3QllJ5Cl/1UhpnSnTDRGh1I9Mu97pfU4r/OYxkQ==} |     peerDependencies: |       '@types/react': ^19.2.0 |       react: ^19.2.0 |       react-dom: ^19.2.0
+```
+
+추가 관찰:
+
+- a1 (토큰 변수 없음): 레지스트리가 `auth=none` 요청을 받아 401로 거부했습니다. 경고 `Failed to replace env in config: ${NODE_AUTH_TOKEN}`가 함께 나왔습니다.
+- a2 (잘못된 토큰): 레지스트리가 `auth=wrong`을 받아 401로 거부했습니다.
+- b·c: pnpm 11.15.1은 minimumReleaseAge로 **막지 않았습니다**(packument `time` = 지금). 그래서 예외 항목이 이 실행에서는 필요하지 않았습니다. 예외 항목 `'@ranikun-labs/react-ui@0.1.0'`은 방어용으로 문서에 남기되, 실제 필요성은 다른 시점·설정에서 다시 확인해야 합니다.
+- d: 소비자 typecheck·test·build·check:bundle·check:source 모두 exit 0.
+- e: lockfile에 integrity(`sha512-nG0mfG…`)가 기록되었습니다. 패키지 항목에는 tarball URL이 없습니다(pnpm은 표준 레이아웃 URL을 기록하지 않음, 관찰). 토큰 문자열은 소비자 디렉터리(`node_modules` 포함) 어디에도 없습니다.
+
+리허설 레지스트리는 실제 GitHub Packages가 아닙니다. 따라서 **실제 인증 경로(GitHub Packages의 토큰 검사)는 확인하지 않았습니다** [NOT_RUN].
+
 
 ### 12.3 실행 환경별 상태
 
