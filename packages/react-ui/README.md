@@ -132,11 +132,16 @@ esbuild로 직접 측정했습니다(react·clsx·tailwind-merge는 external).
 pnpm --filter @ranikun-labs/react-ui build      # tsup: ESM + d.ts
 pnpm --filter @ranikun-labs/react-ui typecheck
 pnpm --filter @ranikun-labs/react-ui test       # vitest
-pnpm verify:consumer                            # 소비 fixture 타입검사·시험·빌드
+pnpm verify:consumer                            # 소비 fixture 타입검사·시험·빌드·번들 검사
 ```
 
 - `prepack`이 `tsup`을 실행합니다. 빌드를 잊고 pack·publish해도 `dist/`가 비지 않습니다.
-- 소비 fixture의 React 시험은 패키지 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime`의 실제 경로가 앱과 같은지 비교합니다. 일부러 앱의 React를 19.3.1로 바꾸면 이 시험이 실패하는 것을 확인했습니다. workspace에서는 패키지가 자기 devDependency의 React를 보므로, 두 쪽 버전을 같게 유지해야 합니다.
+- **React 한 벌 보장 (근본 원인과 대책).** workspace에서 소비 fixture가 패키지를 그냥 링크하면, 패키지의 `import 'react/jsx-runtime'`이 패키지 **자기 위치**(`packages/react-ui/node_modules`, 즉 devDependency의 React)에서 해석됩니다. 버전이 같으면 pnpm store의 같은 경로로 모여 우연히 한 벌이 되지만, 다르면 React가 두 벌 번들됩니다. 실제로 앱을 19.3.1로 바꿨을 때 `react@19.2.8`과 `react@19.3.1`이 함께 들어가고, 패키지 쪽 Hook이 `Invalid hook call`로 실패했습니다.
+  - 대책: fixture가 패키지를 pnpm `dependenciesMeta.injected`로 설치합니다. 버전이 다르면 pnpm이 패키지 복사본을 만들고 peer(`react`)를 **소비자의 React**로 연결합니다. 실제 게시본을 설치할 때와 같은 해석입니다. 버전이 같으면 pnpm 기본값(`dedupeInjectedDeps`)에 따라 링크를 그대로 씁니다.
+  - 루트 `pnpm-workspace.yaml`의 `syncInjectedDepsAfterScripts: [build]`가 패키지 빌드 뒤 복사본을 다시 맞춥니다.
+  - 버전 숫자 맞추기, 전역 overrides, Vite `resolve.dedupe` 같은 강제 dedupe는 쓰지 않았습니다. 원인을 가리기 때문입니다.
+  - 검증: `pnpm verify:consumer`가 ① 패키지 위치와 앱 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime` 실경로 비교, ② 패키지 쪽 React로 호출한 `useContext`가 앱의 Context 값을 읽는지, ③ `renderToString` SSR, ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지와 패키지 `dist`에 React 구현이 없는지(`scripts/check-bundle.mjs`)를 확인합니다.
+  - 앱 React를 19.3.1로 바꾼 상태에서도 injected 설치면 모두 통과하고, injected를 끄면 ①②④가 실패하는 것을 확인했습니다.
 
 - 소비 실증은 `fixtures/consumer/`에 있습니다. Vite + Tailwind v4로 실제 설치·렌더·빌드를 확인합니다.
 - `tsconfig.json`의 `ignoreDeprecations: "6.0"`은 tsup의 d.ts 작업이 `baseUrl`을 주입하는데 TypeScript 6이 이를 deprecated로 막기 때문입니다(TS5101). tsup이 고치면 지웁니다.

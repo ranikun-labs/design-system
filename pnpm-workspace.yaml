@@ -7,6 +7,11 @@ packages:
 allowBuilds:
   esbuild: true
 
+# The consumer fixture installs the package as an injected copy (see its package.json
+# dependenciesMeta) so peers resolve like a real install. Re-sync that copy after `build`.
+syncInjectedDepsAfterScripts:
+  - build
+
 # Same exclusions as finance-harness-fe / carelog-fe (pnpm 11 minimumReleaseAge).
 minimumReleaseAgeExclude:
   - '@vitejs/plugin-react@6.0.4'
