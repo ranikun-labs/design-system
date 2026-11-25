@@ -61,3 +61,5 @@ jobs:
         run: pnpm run verify:react-mismatch
       - name: Pack verification (tarball installed outside the repo)
         run: pnpm run verify:pack
+      - name: Publish rehearsal (local registry on 127.0.0.1, no secrets, nothing published)
+        run: pnpm run verify:publish-rehearsal

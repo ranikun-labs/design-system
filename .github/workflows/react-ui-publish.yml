@@ -1,0 +1,86 @@
+name: React UI publish
+
+# 수동 실행 전용(workflow_dispatch). PR·push로는 절대 실행되지 않는다.
+# 기본값 dry_run=true: pnpm publish --dry-run만 한다(업로드 없음).
+# 실제 게시(dry_run=false)는 main 브랜치 + 보호된 환경 react-ui-publish의 Owner 승인 후에만 된다.
+# 현재 package.json은 private: true다. 이 상태에서 pnpm publish(--dry-run 포함)는 오류 없이
+# "There are no new packages that should be published"를 출력하고 exit 0으로 끝난다(로컬 확인).
+# 즉 dry run은 게시 가능성을 증명하지 않는다. 실제 게시를 막는 것은 Guard 단계다.
+# 이 워크플로는 아직 한 번도 실행하지 않았다(NOT_RUN). 절차는 packages/react-ui/PUBLISHING.md 12절.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true: pnpm publish --dry-run (업로드 없음). false: 실제 게시(Owner 승인 후에만)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: react-ui-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: react-ui-publish
+    permissions:
+      contents: read
+      packages: write
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          version: 11.15.1
+          run_install: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.1
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@ranikun-labs'
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Unit tests
+        run: pnpm run test
+      - name: Workspace consumer
+        run: pnpm run verify:consumer
+      - name: React version mismatch regression
+        run: pnpm run verify:react-mismatch
+      - name: Pack verification
+        run: pnpm run verify:pack
+      - name: Guard - private flag must be removed only for a real publish
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          private=$(node -p "require('./packages/react-ui/package.json').private === true")
+          version=$(node -p "require('./packages/react-ui/package.json').version")
+          echo "dry_run=${DRY_RUN} version=${version} private=${private}"
+          if [ "$DRY_RUN" != "true" ] && [ "$private" = "true" ]; then
+            echo "::error::Owner 승인 후 private 해제 필요: packages/react-ui/package.json의 \"private\": true를 제거하는 변경이 main에 머지돼야 실제 게시할 수 있습니다. 게시를 중단합니다."
+            exit 1
+          fi
+      - name: Publish (dry run or real, depending on input)
+        # 토큰은 이 단계에만 준다. 설치·검증 단계에는 주지 않는다.
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            pnpm --filter @ranikun-labs/react-ui publish --dry-run --no-git-checks
+          else
+            pnpm --filter @ranikun-labs/react-ui publish --no-git-checks
+          fi

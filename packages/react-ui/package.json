@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "source.css",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
