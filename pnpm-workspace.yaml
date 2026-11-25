@@ -3,8 +3,11 @@ packages:
   - fixtures/*
 
 # pnpm 11 blocks dependency build scripts until each is listed here.
-# esbuild is tsup's bundler; it needs its postinstall to place the platform binary.
+# - esbuild: tsup's bundler; its postinstall places the platform binary. Allowed.
+# - @parcel/watcher: pulled in by @tailwindcss/cli, used only by --watch (not used here);
+#   ships prebuilt binaries and its install script is a node-gyp fallback. Not allowed.
 allowBuilds:
+  '@parcel/watcher': false
   esbuild: true
 
 # The consumer fixture installs the package as an injected copy (see its package.json

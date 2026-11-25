@@ -30,14 +30,17 @@ pnpm add @ranikun-labs/react-ui
 
 ### 2. CSS 한 줄 추가 (Tailwind v4)
 
-Tailwind v4는 소스를 스캔해 클래스를 생성합니다. `node_modules` 안의 패키지는 기본 스캔 대상이 아니므로, 전역 CSS에 한 줄을 추가해야 패키지가 쓰는 클래스가 생성됩니다.
+Tailwind v4는 소스 파일을 스캔해 클래스를 생성합니다. `node_modules` 안의 패키지는 자동 스캔 대상이 아니므로, 전역 CSS에 한 줄을 추가해 패키지 결과물을 스캔 대상에 넣습니다.
+
+- `@tailwindcss/vite`는 번들의 모듈 그래프에서도 클래스를 찾기 때문에, Vite **빌드**에서는 이 한 줄 없이도 패키지 클래스가 생기는 경우가 있습니다(PR #4 독립 검수에서 확인).
+- 그래도 이 한 줄을 넣으세요. PostCSS·CLI 같은 Vite 밖의 빌드와 개발 서버에서 클래스 생성을 보장하는 것은 이 한 줄입니다. 효과는 `check-source.mjs`가 Vite 없이 검증합니다(아래 "검증").
 
 ```css
 @import 'tailwindcss';
 @import '@ranikun-labs/react-ui/source.css'; /* 이 한 줄 */
 ```
 
-`source.css`는 `@source "./dist";` 하나뿐입니다. 스타일도, 토큰 정의도 들어 있지 않습니다.
+`source.css`는 `@source "./dist/*.js";` 하나뿐입니다. 스타일도, 토큰 정의도 들어 있지 않습니다. `.js`만 스캔하므로 `index.d.ts` 주석에 나오는 클래스 이름은 생성되지 않습니다.
 
 ### 3. 토큰은 제품이 정의
 
@@ -135,7 +138,7 @@ esbuild로 직접 측정했습니다(react·clsx·tailwind-merge는 external).
 pnpm build                    # tsup: ESM + d.ts
 pnpm typecheck
 pnpm test                     # 단위 시험(vitest)
-pnpm verify:consumer          # workspace 소비자: 타입검사·시험·빌드·번들 검사
+pnpm verify:consumer          # workspace 소비자: 타입검사·시험·빌드·번들 검사·source.css 검사
 pnpm verify:react-mismatch    # 앱 React ≠ 패키지 devDependency React일 때 한 벌인지
 pnpm verify:pack              # pnpm pack tarball을 저장소 밖 프로젝트에 설치해 검증
 pnpm verify:manifest          # v1.0.0 원본 무결성(sha256sum -c MANIFEST.sha256)
@@ -169,7 +172,9 @@ fixture는 패키지 폴더 밖(`fixtures/`)에 있습니다. 패키지 폴더 �
   - ① 패키지 위치와 앱 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime` 실경로 비교
   - ② 패키지 쪽 React로 호출한 `useContext`가 앱 Context 값을 읽는지
   - ③ `renderToString` SSR(동작 확인용. 중복 검출 시험은 아님)
-  - ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지, 패키지 `dist`에 React 구현이 없는지, Tailwind가 패키지 클래스를 생성했는지(`fixtures/react-ui-consumer/scripts/check-bundle.mjs`, pnpm 전용)
+  - ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지, 패키지 `dist`에 React 구현이 없는지(`fixtures/react-ui-consumer/scripts/check-bundle.mjs`, pnpm 전용)
+  - ⑤ `source.css`의 효과(`fixtures/react-ui-consumer/scripts/check-source.mjs`): Tailwind CLI로 자동 소스 탐지를 끈 채(`source(none)`) CSS를 컴파일합니다. `source.css`를 import하면 패키지 클래스 8개가 모두 생성되고, import하지 않으면 0개여야 합니다(음성 대조). `index.d.ts` 주석에만 있는 클래스(`rounded-none` 등)는 생성되지 않아야 합니다. `@source`를 `./dist`로 넓히거나 지우면 실패하는 것을 확인했습니다.
+  - Vite 빌드 CSS로 클래스 생성을 확인하지 않는 이유: `@tailwindcss/vite`가 모듈 그래프에서도 클래스를 찾아, `source.css` 없이도 통과하기 때문입니다.
   - `react-ui-consumer-react-next`에서 injected를 지우면 ①②가 실패하는 것을 확인했습니다. 이 fixture는 "앱 React와 패키지 devDependency React가 서로 다르다"는 전제도 시험하므로, 두 버전이 우연히 같아져도 조용히 무력해지지 않습니다.
 
 ### pack 검증 (게시본과 같은 설치 경로)
@@ -178,7 +183,7 @@ fixture는 패키지 폴더 밖(`fixtures/`)에 있습니다. 패키지 폴더 �
 
 1. `pnpm pack`으로 tarball을 만듭니다.
 2. OS 임시 폴더(저장소 밖)에 React 버전별 빈 소비 프로젝트를 만들고, `fixtures/react-ui-consumer`의 소스·시험·검사 스크립트를 복사합니다. tarball은 `file:`로 설치합니다.
-3. 설치된 패키지 안에 `node_modules`가 없는지 확인하고, 타입검사·시험·빌드·번들 검사를 실행합니다.
+3. 타입검사·시험·빌드·번들 검사·`source.css` 검사를 실행합니다.
 
 - 기본 React 버전은 19.2.8과 19.3.1입니다(`VERIFY_PACK_REACT=…`로 변경). `VERIFY_PACK_KEEP=1`이면 임시 폴더를 남깁니다.
 - 임시 프로젝트에는 lockfile이 없어 전이 의존성은 실행 시점의 최신으로 설치됩니다. 직접 의존성은 정확한 버전으로 고정합니다.

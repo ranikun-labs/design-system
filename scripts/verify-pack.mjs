@@ -3,13 +3,13 @@
 // 1. `pnpm pack` the package (its `prepack` builds dist/).
 // 2. For each React version, create a throwaway consumer OUTSIDE the repo (os tmpdir),
 //    copied from fixtures/react-ui-consumer, depending on the tarball via `file:`.
-// 3. Run install, typecheck, test, build and the bundle check there.
+// 3. Run install, typecheck, test, build, the bundle check and the Tailwind source check there.
 //
 // Default React versions: the products' version and a different one, so a duplicate
 // React would show up. Override with VERIFY_PACK_REACT=19.2.8,19.3.1. Set
 // VERIFY_PACK_KEEP=1 to keep the temp dir for inspection.
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,7 +25,8 @@ const pnpm = (args, cwd) => {
     : ['pnpm', []];
   console.log(`\n$ pnpm ${args.join(' ')}   (in ${cwd})`);
   const r = spawnSync(cmd, [...pre, ...args], { cwd, stdio: 'inherit', env: { ...process.env, CI: 'true' } });
-  if (r.status !== 0) throw new Error(`pnpm ${args.join(' ')} failed in ${cwd}`);
+  if (r.error) throw new Error(`could not run pnpm ${args.join(' ')} in ${cwd}: ${r.error.message}`);
+  if (r.status !== 0) throw new Error(`pnpm ${args.join(' ')} failed in ${cwd} (exit ${r.status})`);
 };
 
 const tmp = mkdtempSync(join(tmpdir(), 'react-ui-pack-'));
@@ -48,21 +49,27 @@ try {
     pkg.dependencies['react-dom'] = version;
     delete pkg.dependenciesMeta; // a registry-style install needs no workspace setting
     writeFileSync(join(dir, 'package.json'), `${JSON.stringify(pkg, null, 2)}\n`);
-    // Standalone project: same pnpm 11 release-age exclusions as the workspace root.
+    // Standalone project: same pnpm 11 build-script policy and release-age exclusions as the
+    // workspace root (pnpm-workspace.yaml).
     writeFileSync(
       join(dir, 'pnpm-workspace.yaml'),
-      "minimumReleaseAgeExclude:\n  - '@vitejs/plugin-react@6.0.4'\n  - react-dom@19.2.8\n  - react@19.2.8\n",
+      [
+        'allowBuilds:',
+        "  '@parcel/watcher': false",
+        'minimumReleaseAgeExclude:',
+        "  - '@vitejs/plugin-react@6.0.4'",
+        '  - react-dom@19.2.8',
+        '  - react@19.2.8',
+        '',
+      ].join('\n'),
     );
 
     pnpm(['install'], dir);
-    const installed = join(dir, 'node_modules/@ranikun-labs/react-ui');
-    if (existsSync(join(installed, 'node_modules'))) {
-      throw new Error('installed package carries its own node_modules (React could be duplicated)');
-    }
     pnpm(['run', 'typecheck'], dir);
     pnpm(['run', 'test'], dir);
     pnpm(['run', 'build'], dir);
     pnpm(['run', 'check:bundle'], dir);
+    pnpm(['run', 'check:source'], dir);
     results.push(version);
   }
   console.log(`\nPASS: pack tarball ${tarball} verified with React ${results.join(', ')}`);

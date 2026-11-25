@@ -10,7 +10,7 @@
     "build": "pnpm --filter @ranikun-labs/react-ui build",
     "typecheck": "pnpm --filter @ranikun-labs/react-ui typecheck",
     "test": "pnpm --filter @ranikun-labs/react-ui test",
-    "verify:consumer": "pnpm --filter @ranikun-labs/react-ui build && pnpm --filter react-ui-consumer typecheck && pnpm --filter react-ui-consumer test && pnpm --filter react-ui-consumer build && pnpm --filter react-ui-consumer check:bundle",
+    "verify:consumer": "pnpm --filter @ranikun-labs/react-ui build && pnpm --filter react-ui-consumer typecheck && pnpm --filter react-ui-consumer test && pnpm --filter react-ui-consumer build && pnpm --filter react-ui-consumer check:bundle && pnpm --filter react-ui-consumer check:source",
     "verify:react-mismatch": "pnpm --filter @ranikun-labs/react-ui build && pnpm --filter react-ui-consumer-react-next typecheck && pnpm --filter react-ui-consumer-react-next test",
     "verify:pack": "node scripts/verify-pack.mjs",
     "verify:manifest": "sha256sum -c MANIFEST.sha256 --quiet"
