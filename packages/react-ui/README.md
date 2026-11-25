@@ -142,6 +142,15 @@ pnpm verify:consumer                            # 소비 fixture 타입검사·�
   - 버전 숫자 맞추기, 전역 overrides, Vite `resolve.dedupe` 같은 강제 dedupe는 쓰지 않았습니다. 원인을 가리기 때문입니다.
   - 검증: `pnpm verify:consumer`가 ① 패키지 위치와 앱 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime` 실경로 비교, ② 패키지 쪽 React로 호출한 `useContext`가 앱의 Context 값을 읽는지, ③ `renderToString` SSR, ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지와 패키지 `dist`에 React 구현이 없는지(`scripts/check-bundle.mjs`)를 확인합니다.
   - 앱 React를 19.3.1로 바꾼 상태에서도 injected 설치면 모두 통과하고, injected를 끄면 ①②④가 실패하는 것을 확인했습니다.
+- **게시본과 같은 설치 경로(pack) 실증.** `pnpm pack`으로 만든 tarball을 **저장소 밖** 빈 프로젝트에 `file:` 의존성으로 설치하고, 위 fixture의 소스·시험·검사 스크립트를 그대로 돌렸습니다.
+  ```bash
+  pnpm --filter @ranikun-labs/react-ui pack --pack-destination <밖의 폴더>
+  # 밖의 폴더에 fixtures/consumer의 src·scripts·index.html·tsconfig.json·vite.config.ts를 복사하고
+  # package.json의 "@ranikun-labs/react-ui"를 "file:<tarball 경로>"로 바꾼 뒤
+  pnpm install && pnpm typecheck && pnpm test && pnpm build && pnpm check:bundle
+  ```
+  - 설치된 패키지 안에는 `node_modules`가 없습니다. React는 peer로 소비자 것만 해석됩니다.
+  - 앱 React 19.2.8과 19.3.1 두 경우 모두 React 한 벌이고, 패키지 쪽 Hook이 앱 Context를 읽습니다.
 
 - 소비 실증은 `fixtures/consumer/`에 있습니다. Vite + Tailwind v4로 실제 설치·렌더·빌드를 확인합니다.
 - `tsconfig.json`의 `ignoreDeprecations: "6.0"`은 tsup의 d.ts 작업이 `baseUrl`을 주입하는데 TypeScript 6이 이를 deprecated로 막기 때문입니다(TS5101). tsup이 고치면 지웁니다.

@@ -1,6 +1,3 @@
-import { writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
@@ -19,7 +16,12 @@ function moduleManifest(): Plugin {
       for (const chunk of Object.values(bundle)) {
         if (chunk.type === 'chunk') for (const id of chunk.moduleIds) ids.add(id);
       }
-      writeFileSync(resolve(__dirname, 'dist/modules.json'), JSON.stringify([...ids].sort(), null, 2));
+      // Emitted as a build asset so it also works on a clean build (no dist/ yet).
+      this.emitFile({
+        type: 'asset',
+        fileName: 'modules.json',
+        source: JSON.stringify([...ids].sort(), null, 2),
+      });
     },
   };
 }
