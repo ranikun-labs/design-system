@@ -11,10 +11,13 @@
   - 실제 publish
   - 태그 생성
   - 레지스트리·조직 설정 변경
-- 표기:
-  - **[직접 확인]** 이 저장소에서 실제로 실행해 확인한 것
+- 표기 (문서 전체에서 같은 뜻):
+  - **[직접 확인]** 이 저장소 또는 이 세션에서 실제로 실행해 확인한 것
+  - **[기존 보고]** 오케스트레이터가 수집했거나 앞선 보고에 있는 사실. 이 세션에서 다시 실행하지 않음
+  - **[Owner 제공]** Owner가 제공한 사실. 원문을 이 세션에서 열지 못함
   - **[메인 확인]** 메인 Orchestrator 세션이 공식 문서로 확인한 것. 이 Writer 세션은 원문을 열지 못했습니다(`docs.github.com` 미해석)
   - **[NOT_RUN]** 아직 실행하지 않은 것
+  - **NOT_VERIFIED** 근거가 이 세션에 없어 확인하지 않은 것
 
 ## 1. 패키지 이름과 scope 규칙
 
@@ -61,7 +64,7 @@
 
 Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 경로로 주는지는 Owner가 정합니다. 비교와 권장안은 10절, 결정 목록은 13절입니다.
 
-- **공식 문서 사실 [Owner 제공, 원문 미확인 NOT_VERIFIED]:** 이 세션은 `docs.github.com`을 열 수 없어 원문을 확인하지 못했습니다. Owner가 제공한 내용은 다음과 같습니다.
+- **공식 문서 사실 [Owner 제공] (원문 미확인, NOT_VERIFIED):** 이 세션은 `docs.github.com`을 열 수 없어 원문을 확인하지 못했습니다. Owner가 제공한 내용은 다음과 같습니다.
   - GitHub Packages의 npm 레지스트리는 **공개 패키지도 인증을 요구합니다.**
   - 패키지를 한 번 **공개하면 다시 비공개로 되돌릴 수 없습니다.**
   - 공개 저장소에 비공개 패키지 접근을 주면 **포크로 노출될 수 있습니다.**
@@ -88,15 +91,16 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 | 환경 | 토큰 | 넣는 곳 | 상태 |
 |---|---|---|---|
 | 개발자 로컬 | 패키지 읽기 권한만 있는 개인 토큰 | 셸 환경 변수 `NODE_AUTH_TOKEN`, 사용자 `~/.npmrc`의 위 줄 | [NOT_RUN] |
-| GitHub Actions(소비 저장소) | 워크플로 `GITHUB_TOKEN`, `permissions: packages: read` | 설치 단계에서만 `NODE_AUTH_TOKEN` 주입, 사용자 설정 파일을 만드는 단계 필요 | [NOT_RUN] |
+| GitHub Actions(소비 저장소) | 워크플로 `GITHUB_TOKEN`, `permissions: packages: read` | `setup-node`의 `registry-url`이 사용자 설정 파일을 만듦(고정 SHA 사용). 설치 단계에서만 `NODE_AUTH_TOKEN` 주입 | [NOT_RUN] (형식은 기존 보고) |
 | Cloudflare 빌드 | 패키지 읽기 전용 토큰 | 암호화된 빌드 환경 변수 `NODE_AUTH_TOKEN`, 빌드 중 사용자 `.npmrc` 작성 | [NOT_RUN] |
 
-- **게시 워크플로(`react-ui-publish.yml`)의 설정 파일:** `setup-node`의 `registry-url`이 어떤 파일을 쓰는지(사용자 수준인지) 이 세션에서 확인하지 않았습니다 [NOT_VERIFIED]. 게시 단계에서 인증이 실패하면 이 점부터 봅니다.
+- **Actions의 설정 파일 (n2):** `setup-node`(고정 SHA `49933ea`)의 `registry-url`은 `$RUNNER_TEMP/.npmrc`에 `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}`과 scope 레지스트리 줄을 쓰고, `NPM_CONFIG_USERCONFIG`로 그 파일을 가리킵니다. 즉 사용자 수준 설정이며, 이 형식이면 pnpm 11에서도 인증이 동작합니다 [기존 보고: 리뷰어가 setup-node 소스를 읽고 같은 형식을 로컬에서 재현]. 실제 GitHub Packages에서의 인증은 [NOT_VERIFIED]입니다. `setup-node`는 이후 단계에 placeholder `NODE_AUTH_TOKEN`을 export하므로, 게시 단계는 `secrets.GITHUB_TOKEN`으로 덮어씁니다.
 - **Cloudflare:** 빌드 머신이 Private 레지스트리에 접근하지 못하면 설치 단계에서 실패합니다. 빌드가 사용자 `.npmrc`를 어떻게 만드는지 확인하지 않았습니다 [NOT_RUN]. 첫 이관 PR에서 미리보기 빌드로 확인하세요.
-- **pnpm 동작 [직접 확인, 리허설 12.2]:**
-  1. 프로젝트 `.npmrc`의 `${NODE_AUTH_TOKEN}` 인증 줄은 무시됩니다(위 경고). 인증 헤더 없이 요청이 나갑니다.
-  2. 토큰 변수가 없으면 `Failed to replace env in config: ${NODE_AUTH_TOKEN}` 경고가 나고, 인증 없는 요청이 레지스트리에서 401로 거부됩니다(리허설 a1).
-  3. 리허설 첫 실행에서는 프로젝트 `.npmrc`가 그 줄 때문에 통째로 무효가 되어 공개 npm 레지스트리(404)로 요청했습니다. 이후 레이아웃을 바꿔 위 1·2의 동작을 확인했습니다.
+- **pnpm 동작 (n1) [직접 확인, 리허설 12.2; 버전 의존성은 기존 보고]:**
+  1. 프로젝트 `.npmrc`의 `${NODE_AUTH_TOKEN}` 인증 줄은 **pnpm 11.15.1에서 무시됩니다**(위 경고, 직접 확인). 인증 헤더 없이 요청이 나갑니다.
+  2. 같은 줄의 동작은 pnpm 버전에 따라 다릅니다. 리뷰어는 전역 pnpm 10.28.0에서는 환경 변수를 확장해 토큰을 실제로 보냈다고 관찰했습니다 [기존 보고]. 그래서 제품과 이 저장소의 `packageManager: pnpm@11.15.1` 고정이 중요합니다.
+  3. 토큰 변수가 없으면 `Failed to replace env in config: ${NODE_AUTH_TOKEN}` 경고가 나고, 인증 없는 요청이 레지스트리에서 401로 거부됩니다(리허설 a1).
+  4. 리허설 첫 실행에서는 `.npmrc` 전체가 무효가 되어 공개 npm 404가 나온 것처럼 보였습니다. 그 뒤 레이아웃을 바꿔 재현하지 못했습니다. scope 레지스트리 줄은 유지됩니다 [직접 확인].
   - 인증 실패처럼 보이지 않을 때는 pnpm의 경고 줄(`Ignored`, `Failed to replace`)을 먼저 봅니다.
 
 ## 6. Secret 보호
@@ -120,7 +124,7 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
   1. 문제가 생긴 제품은 이전 버전 번호로 되돌리는 PR을 올립니다. lockfile까지 함께 바꿉니다. 이게 기본 대응입니다.
   2. 잘못된 버전은 지우기보다 **새 patch 버전**으로 고쳐 게시합니다. 게시한 버전을 지우면 그 버전을 고정한 다른 제품의 설치가 깨집니다.
   3. 게시본 삭제는 보안 문제(예: 비밀값 포함)일 때만 Owner 승인 후 합니다.
-- **워크플로와의 대조:** `react-ui-publish.yml`에는 삭제 단계가 없습니다. 같은 버전을 다시 게시하는 경로도 없습니다. 수정은 새 patch 버전을 `packages/react-ui/package.json`에 올린 뒤 같은 워크플로로 게시합니다. 같은 버전 재게시 거부는 npm 계열 공통 동작으로 보지만, GitHub Packages에서는 확인하지 않았습니다 [NOT_RUN].
+- **워크플로와의 대조:** `react-ui-publish.yml`에는 삭제 단계가 없습니다. 같은 버전을 다시 게시하는 경로도 없습니다(사전 검사가 막음). 수정은 새 patch 버전을 `packages/react-ui/package.json`에 올린 뒤 같은 워크플로로 게시합니다. 이미 있는 버전은 pnpm이 조용히 넘어가므로(12.1), 워크플로의 사전 검사가 재게시를 막습니다. 레지스트리 자체의 거부 동작은 GitHub Packages에서 확인하지 않았습니다 [NOT_VERIFIED].
 - 삭제가 필요하면 Owner가 패키지 설정에서 직접 합니다. 이 절차는 그 경로를 다루지 않습니다.
 
 ## 8. 제품 설치와 회귀 검증 방법
@@ -143,20 +147,21 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 
 ## 9. 게시 직전 점검표
 
-게시는 아래가 모두 끝난 뒤의 마지막 단계입니다. 현재 상태를 칸 옆에 적었습니다.
+게시는 아래가 모두 끝난 뒤의 마지막 단계입니다. 칸 옆에 현재 상태를 적었습니다.
 
-- [x] 패키지 검증 게이트 통과: typecheck, test, `verify:consumer`, `verify:react-mismatch`, `verify:pack`, `verify:publish-rehearsal`, `verify:manifest` [직접 확인, 결과는 리포트 참조]
+- [x] 패키지 검증 게이트: typecheck, test, `verify:consumer`, `verify:bundle-check`, `verify:react-mismatch`, `verify:pack`, `verify:publish-rehearsal`, `verify:manifest` [직접 확인]
 - [x] tarball 감사(2절) [직접 확인]
 - [x] CHANGELOG 0.1.0 (기준 Foundation v1.0.0) 작성, 패키지에 포함 [직접 확인]
-- [ ] 1절 공식 문서 원문 확인 — NOT_VERIFIED (이 세션에서 열 수 없음)
-- [ ] 라이선스 명확화 문장 결정 (2절, 13절 3번) — Owner
-- [ ] 패키지 가시성 Private 유지 확인 (잠금 (b)) — Owner 결정 B로 Private 유지 [결정 기록]
+- [ ] 4절 공식 문서 사실 원문 확인 — NOT_VERIFIED (이 세션에서 열 수 없음) [Owner 제공]
+- [ ] 라이선스 명확화 문장 결정 (2절, 13절) — Owner
+- [x] 패키지 가시성 Private 유지 (잠금 (b)) — Owner 결정 B [Owner 제공]
 - [ ] `private: true` 제거 승인 (잠금 (a)) — Owner, 별도 PR
-- [ ] 소비 경로 결정 (10절) — Owner
-- [ ] `react-ui-publish` environment와 required reviewers 생성 — Owner (설정 변경, 이 작업에서 하지 않음) [NOT_RUN]
+- [ ] 소비 경로 결정 (10절, Actions 설치 포함) — Owner
+- [ ] 환경 `react-ui-publish` 생성, required reviewers, deployment branch `main`만 (12.1) — Owner, 워크플로 실행 전 [NOT_RUN]
 - [ ] main의 `React UI`·`Manifest integrity` CI 통과 — 머지 후 확인 [NOT_RUN]
-- [ ] 게시 워크플로 dry run 성공 (private 해제 후에만 가능, 12절) [NOT_RUN]
-- [ ] 소비 저장소 설치 인증 설정 (4·11절) — Owner 결정 후 [NOT_RUN]
+- [ ] 게시 워크플로 dry run 성공 — private 상태에서도 exit 0이므로 성공은 게시 가능성을 뜻하지 않음 (12.1) [NOT_RUN]
+- [ ] 사전·사후 버전 검사가 GitHub Packages에서 동작 확인 (12.1) [NOT_RUN]
+- [ ] 소비 저장소 설치 인증 설정 (4·5·11절) — Owner 결정 후 [NOT_RUN]
 - [ ] 첫 소비 제품의 Cloudflare 설치 인증 확인 (5절) [NOT_RUN]
 
 ## 10. 소비 경로 비교와 권장안
@@ -165,18 +170,18 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 
 | 대안 | 방법 | 결과와 비용 | 판단 |
 |---|---|---|---|
-| **1. 제품 저장소 공개 유지, 신뢰 경로에서만 설치** | 개발자 로컬: 읽기 전용 PAT을 환경 변수로. GitHub Actions: 보호 브랜치 push와 같은 저장소 PR에서만, 환경 secret의 읽기 토큰으로. 제품 저장소에 패키지 접근 권한은 주지 않음. Cloudflare DEV 빌드: 암호화 빌드 변수 | 공개 PR의 CI는 패키지를 설치할 수 없습니다. 외부 기여자는 패키지를 쓰는 제품을 빌드할 수 없습니다. 신뢰하지 않는 브랜치의 미리보기 빌드에는 토큰을 주면 안 됩니다. `pull_request_target`은 쓰지 않습니다 | **현재 권장 (가장 비용이 적음).** 대신 패키지를 import하는 제품의 공개 PR 검증은 패키지 없이는 돌 수 없습니다 |
-| **2. 제품 저장소를 비공개로 전환 후 패키지 읽기 권한** | Owner가 저장소 가시성을 Private으로 바꾼 뒤, 그 저장소에 패키지 읽기 권한을 줍니다. `packages: read`의 `GITHUB_TOKEN`으로 설치하므로 PAT이 필요 없습니다 | 공개 PR CI가 정상 동작합니다. 포크 노출 문제가 대부분 사라집니다. 비용: 비공개 저장소의 Actions 분 사용량, 공개 노출 상실 | 공개 PR 검증이 필요하면 이 경로. Owner 게이트 |
+| **1. 제품 저장소 공개 유지, 신뢰 경로에서만 설치** | 개발자 로컬: 읽기 전용 PAT을 환경 변수로. GitHub Actions: 보호 브랜치 push와 같은 저장소 PR에서만, 환경 secret의 읽기 토큰으로(이 Actions 부분도 Owner HOLD 대상). 제품 저장소에 패키지 접근 권한은 주지 않음. Cloudflare DEV 빌드: 암호화 빌드 변수 | 공개 PR의 CI는 패키지를 설치할 수 없습니다. 외부 기여자는 패키지를 쓰는 제품을 빌드할 수 없습니다. 신뢰하지 않는 브랜치의 미리보기 빌드에는 토큰을 주면 안 됩니다. `pull_request_target`은 쓰지 않습니다 | **현재 권장 (가장 비용이 적음).** 대신 패키지를 import하는 제품의 공개 PR 검증은 패키지 없이는 돌 수 없습니다 |
+| **2. 제품 저장소를 비공개로 전환 후 패키지 읽기 권한** | Owner가 저장소 가시성을 Private으로 바꾼 뒤, 그 저장소에 패키지 읽기 권한을 줍니다. `packages: read`의 `GITHUB_TOKEN`으로 설치하므로 PAT이 필요 없습니다 [NOT_VERIFIED: 이 방식의 세부 동작] | 공개 PR CI가 정상 동작합니다. 포크 노출 문제가 대부분 사라집니다. 비용: 비공개 저장소의 Actions 분 사용량, 공개 노출 상실 | 공개 PR 검증이 필요하면 이 경로. Owner 게이트 |
 | 3. dist를 제품 저장소에 복사(vendoring) | 빌드 결과물을 제품 저장소에 커밋 | 코드가 공개됩니다. 보호 목표와 정면으로 충돌 | **기각** |
 | (참고) git 의존성 | 비공개 저장소를 git 주소로 설치 | 여전히 토큰이 필요하고 얻는 것이 없음 | **기각** |
 
-**이미 공개된 복사본:** 제품 저장소에는 UI 소스가 이미 복사돼 있습니다. 예: `finance-harness-fe` `src/components/ui/card.tsx`, `carelog-fe`의 같은 계열 복사본 [직접 확인, 오케스트레이터 수집, 2026-11-25]. 그러므로 이 컴포넌트들은 "비공개 보호"가 이미 달성되지 않았습니다. 보호가 의미 있는 것은 **새로 추가하는 공통 컴포넌트**뿐입니다.
+**이미 공개된 복사본** [기존 보고, 2026-11-25]: 제품 저장소에는 UI 소스가 이미 복사돼 있습니다. 예: `finance-harness-fe` `src/components/ui/card.tsx`, `carelog-fe`의 같은 계열 복사본. 그러므로 이 컴포넌트들은 "비공개 보호"가 이미 달성되지 않았습니다. 보호가 의미 있는 것은 **새로 추가하는 공통 컴포넌트**뿐입니다.
 
 **권장:** 현재는 **대안 1**을 택하되, 공개 PR에서 패키지 import 코드를 검증할 수 없다는 비용을 Owner가 받아들이는 것을 전제로 합니다. 공개 PR 검증이 꼭 필요해지면 **대안 2**로 바꿉니다. 대안 2로 가려면 제품 저장소 가시성 변경이 먼저입니다.
 
 ## 11. 소비 저장소별 절차 (Owner 결정 후에만, 모두 NOT_RUN)
 
-공통 사실 [직접 확인, 오케스트레이터 수집, 2026-11-25; 이 세션은 원격 저장소를 다시 쓰지 않았습니다]:
+공통 사실 [기존 보고, 오케스트레이터 2026-11-25; 이 세션은 원격 저장소를 다시 쓰지 않았습니다]:
 - finance-harness-fe (공개): 기본 브랜치 `master`, 작업 브랜치 `dev` `f686c52`
 - carelog-fe (공개): `dev` `9c3a028`, `main` `c4d67d4`
 - react-product-foundation (공개, 스타터): `main` `c0aa5db`
@@ -188,8 +193,8 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 1. `.npmrc`에 레지스트리 줄만 추가합니다. 토큰은 5절의 사용자 수준 설정에 둡니다.
 2. `"@ranikun-labs/react-ui": "0.1.0"` (정확히 고정, `^` 없음).
 3. 전역 CSS에 `@import '@ranikun-labs/react-ui/source.css';` 한 줄 (Tailwind import 다음).
-4. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude`에 `'@ranikun-labs/react-ui@0.1.0'` 추가. 리허설에서 이 항목을 넣고 설치가 성공했습니다(12절 c).
-5. 설치가 필요한 워크플로에 `packages: read`와, **설치 단계에만** `NODE_AUTH_TOKEN` 주입. 공개 PR 워크플로는 경로 결정에 따릅니다(대안 1이면 PR 워크플로에서 설치 단계 자체를 빼거나 신뢰 이벤트로 제한).
+4. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude`에 `'@ranikun-labs/react-ui@0.1.0'`을 **명시적으로** 넣습니다. 이유: 이 항목 없이 설치하면 pnpm이 그 파일을 자동으로 고칩니다(12.2 c, 직접 확인). 명시적으로 넣어 두면 설치가 `pnpm-workspace.yaml`을 자동 수정하지 않습니다(12.2 c, 직접 확인). frozen-lockfile·CI에서의 동작은 [NOT_VERIFIED].
+5. Actions 설치 (m6): 공개 저장소의 CI에 **읽기 토큰을 넣는 것은 Owner 결정(13절 1번)에 묶입니다.** 경로 1을 택해도 Actions 부분은 HOLD입니다. 경로 1에서는 읽기 토큰을 환경 secret으로 두고, 신뢰 이벤트(보호 브랜치 push, 같은 저장소 PR)의 설치 단계에서만 `NODE_AUTH_TOKEN`으로 주입합니다. 저장소에 패키지 접근 권한(`packages: read` `GITHUB_TOKEN` 방식)은 **주지 않습니다**. 그 방식은 경로 2(저장소 비공개 전환 후)에서만 씁니다. 토큰 종류: classic PAT의 `read:packages` 범위는 넓고, fine-grained 토큰의 GitHub Packages npm 지원은 [NOT_VERIFIED]. 공개 PR에서 패키지를 설치하지 않는 워크플로는 이 토큰을 받지 않습니다.
 6. Cloudflare 빌드: 암호화 빌드 변수 `NODE_AUTH_TOKEN`(읽기 전용 토큰).
 
 **finance-harness-fe (dev 브랜치):**
@@ -211,48 +216,80 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 
 ### 12.1 `react-ui-publish.yml` (수동 실행 전용, 실행하지 않음 [NOT_RUN])
 
-- 트리거: `workflow_dispatch`만 있습니다. PR·push로는 실행되지 않습니다.
-- 입력 `dry_run` (기본 `true`): `true`면 `pnpm publish --dry-run`만 하고 업로드하지 않습니다. `false`면 실제 게시입니다.
-- job 조건: `github.ref == 'refs/heads/main'`. `environment: react-ui-publish`(Owner가 만들고 required reviewers를 지정해야 함). 이 환경은 dry run에도 적용됩니다.
-- 권한: job에 `contents: read`, `packages: write`. 토큰(`GITHUB_TOKEN`)은 **publish 단계에만** 주입합니다. 설치·검증 단계에는 주지 않습니다.
-- 검증 단계: frozen 설치, typecheck, test, `verify:consumer`, `verify:react-mismatch`, `verify:pack`.
-- 가드: `dry_run=false`인데 `private: true`이면 실패하고 "Owner 승인 후 private 해제 필요"를 출력합니다.
-- 버전 중복 게시 확인은 워크플로에 없습니다. 레지스트리가 같은 버전 게시를 거부하는 것에 기댑니다 [NOT_RUN].
-- 액션은 `react-ui.yml`과 같은 커밋 SHA로 고정했고, `persist-credentials: false`입니다.
+두 job입니다.
 
-**현재 private 상태에서 dry run 결과 [직접 확인, 이 저장소에서 `publish --dry-run` 실행]:**
-```
-$ pnpm --filter @ranikun-labs/react-ui publish --dry-run --no-git-checks   (NODE_AUTH_TOKEN 없음)
-There are no new packages that should be published
-exit code: 0
-```
+| job | 권한·환경 | 하는 일 |
+|---|---|---|
+| `verify` | `contents: read`, 환경 없음, 토큰 없음 | 고정 lockfile 설치 → typecheck, test, `verify:consumer`, `verify:bundle-check`, `verify:react-mismatch`, `verify:pack`, `verify:publish-rehearsal`, `verify:manifest`. `pnpm pack`으로 tarball을 만들고 `scripts/publish-version-check.mjs`와 함께 artifact `react-ui-publish-bundle`로 올림 |
+| `publish` | `needs: verify`, `environment: react-ui-publish`, `packages: write` | checkout·설치·빌드 없음. artifact만 받아 가드 → 사전 검사 → 게시(또는 dry run) → 사후 검사. 토큰은 이 job의 단계에만 주입 |
 
-즉 `private: true`인 동안 `publish --dry-run`은 **거부되지 않고** 아무것도 게시하지 않은 채 exit 0으로 끝납니다. 따라서 dry run은 게시 가능성을 증명하지 않습니다. 실제 게시를 막는 것은 워크플로의 **Guard 단계**입니다. dry run이 실질적인 검사가 되려면 private 해제가 먼저 머지되어야 하는데, 그것 자체가 Owner 승인 사항입니다.
+- 입력 `dry_run`(기본 `true`). `true`면 `npm publish --dry-run`만 하고, 사전 검사는 정보용(실패해도 계속), 사후 검사는 건너뜁니다.
+- 실제 게시는 `npm publish <tgz> --ignore-scripts --registry https://npm.pkg.github.com`입니다. 검증된 tarball을 그대로 올리고, 게시 단계에서 `prepack`(tsup)이나 설치 스크립트를 실행하지 않기 위해서입니다.
+- 두 job 모두 `if: github.ref == 'refs/heads/main'`입니다. 워크플로 파일을 고르는 쓰기 권한자는 자기 브랜치에서 이 조건을 지울 수 있으므로, 이것은 **절차적 게이트**이지 보안 경계가 아닙니다.
+
+**Owner 사전 절차 (게시 전 필수, m1):**
+1. 환경 `react-ui-publish`를 **워크플로 실행 전에** 저장소에 만듭니다. 없으면 GitHub가 보호 규칙 없이 자동 생성할 수 있습니다 [NOT_VERIFIED: 자동 생성 동작 자체는 이 세션에서 확인하지 않음].
+2. required reviewers를 지정합니다.
+3. deployment branches를 `main`만 허용합니다.
+4. `GITHUB_TOKEN`은 환경 secret이 아닙니다. 환경 보호 규칙은 토큰을 보호하지 않습니다. 이 게이트는 실수 방지와 승인 절차입니다.
+
+**가드와 검사 (m4):**
+- **가드:** tarball 안 `package/package.json`을 읽어 `name`이 `@ranikun-labs/react-ui`인지, 비-dry run에서 `private`이 `true`가 아닌지 확인합니다. 실패하면 게시하지 않습니다.
+- **사전 검사:** `scripts/publish-version-check.mjs`가 레지스트리에 `@ranikun-labs/react-ui@<version>`이 있으면 exit 1로 실패합니다. 404는 "아직 없음"으로 보고 계속합니다. 401·네트워크·다른 상태는 exit 2로 실패합니다.
+  - 이유 [직접 확인]: pnpm은 이미 있는 버전을 실패시키지 않고 "There are no new packages that should be published"를 출력한 뒤 exit 0으로 끝납니다. 리뷰어도 로컬 서버에서 같은 동작을 재현했습니다 [기존 보고].
+- **사후 검사(비-dry run):** `--expect-present`로 버전이 실제로 있는지 확인합니다.
+- **한계:** 토큰이 패키지를 읽지 못하면 GitHub가 404를 줄 수 있습니다. 그러면 사전 검사는 통과하고 재게시 거부는 레지스트리에 맡겨집니다. 이 동작은 GitHub Packages에서 확인하지 않았습니다 [NOT_VERIFIED].
+- **리허설 f**(12.2)가 사전·사후 검사 로직을 로컬 레지스트리에서 실행했습니다 [직접 확인]. GitHub Packages에 대한 실행은 [NOT_RUN]입니다.
+
+**artifact와 액션 고정 (m2):** 액션은 커밋 SHA로 고정했습니다. 확인 명령은 `git ls-remote https://github.com/actions/<name> refs/tags/<tag>`입니다 [직접 확인, 이 세션].
+
+| 액션 | 태그 | 커밋 SHA |
+|---|---|---|
+| `actions/upload-artifact` | v4.6.2 | `ea165f8d65b6e75b540449e92b4886f43607fa02` |
+| `actions/download-artifact` | v4.3.0 (`refs/tags/v4.*` 목록 중 가장 높은 태그) | `d3f86a106a0bac45b974a628896c90dbdf5c8093` |
+
+- 두 액션의 메이저 버전은 같고 마이너 버전이 다릅니다. artifact 포맷 호환성은 이 세션에서 확인하지 않았습니다 [NOT_VERIFIED].
+- 다른 액션(checkout, pnpm/action-setup, setup-node)은 `react-ui.yml`과 같은 SHA를 씁니다.
+
+**남은 한계 (m2):** verify와 publish를 나눠 토큰은 publish 단계에만 있습니다. 하지만 publish는 verify가 올린 artifact를 신뢰합니다. verify 자체는 워크플로 파일을 바꿀 수 있는 쓰기 권한자가 실행할 수 있습니다. 이 한계는 1절 "절차적 게이트" 설명과 같습니다.
+
+**로컬 관찰 (토큰 없음, 실제 게시 없음) [직접 확인]:**
+- pnpm: `pnpm --filter @ranikun-labs/react-ui publish --dry-run --no-git-checks` → `There are no new packages that should be published`, exit 0. private 패키지를 거부하지 않고 건너뜁니다. dry run은 게시 가능성을 증명하지 않습니다.
+- npm: `npm publish <tgz> --dry-run --ignore-scripts --registry https://npm.pkg.github.com`(`private: true`가 든 tarball, 토큰 없음) → 게시 계획(`+ @ranikun-labs/react-ui@0.1.0`)을 출력하고 exit 0입니다. npm도 dry run에서는 private을 거부하지 않았습니다. 따라서 private 차단은 가드 단계에 달려 있습니다.
 
 ### 12.2 로컬 레지스트리 리허설 (`pnpm run verify:publish-rehearsal`, 실제 게시 없음)
 
-구성: 127.0.0.1의 임시 레지스트리가 `@ranikun-labs/react-ui`만 제공하고 모든 요청에 `Authorization: Bearer`를 요구합니다. 임시 소비자는 `"@ranikun-labs/react-ui": "0.1.0"`을 정확히 고정합니다. 프로젝트 `.npmrc`에는 scope 레지스트리 줄만 두고, 토큰은 임시 사용자 설정(`NPM_CONFIG_USERCONFIG`)에 환경 변수 참조로만 둡니다(5절과 같은 구조). 토큰 값은 파일에 쓰지 않습니다. 설치는 비동기로 실행합니다. 같은 프로세스가 레지스트리를 서비스하므로 동기 실행이면 레지스트리가 응답하지 못합니다(리허설 작성 중 확인). 리허설 레지스트리는 패키지 manifest의 `private`을 빼고 제공합니다(실제 게시라면 레지스트리가 private 패키지를 거부하므로 그 상태를 흉내 낸 것입니다). 이 차이가 결과에 미치는 영향은 확인하지 않았습니다.
+구성: 127.0.0.1의 임시 레지스트리가 `@ranikun-labs/react-ui`만 제공하고(packument와 tarball), 모든 요청에 `Authorization: Bearer`를 요구합니다. 없거나 틀리면 401입니다. 임시 소비자는 `"@ranikun-labs/react-ui": "0.1.0"`을 정확히 고정합니다. 프로젝트 `.npmrc`에는 scope 레지스트리 줄만 두고, 토큰은 임시 사용자 설정(`NPM_CONFIG_USERCONFIG`)에 환경 변수 참조로만 둡니다(5절과 같은 구조). 토큰 값은 파일에 쓰지 않습니다.
 
-리허설 실행 결과 [직접 확인, `pnpm run verify:publish-rehearsal`, 로그 발췌 원문]:
+- 임시 소비자는 `packageManager: pnpm@11.15.1`로 고정하고, 실행 시작 때 저장소가 해석하는 pnpm이 11.15.1인지 확인합니다. 고정하지 않으면 `pnpm` 셔임이 기본 버전을 고르는데, 이 저장소 세션에서 기본값 10.28.0이 선택되어 결과가 달라졌습니다(c가 실패, `Done ... using pnpm v10.28.0`) [직접 확인]. 그 실행은 pnpm 10.28.0의 관찰이며 11.15.1의 결과가 아닙니다. 그 실행에서는 run b가 exit 0이었고 항목을 추가하지 않았습니다.
+- 설치와 pnpm 호출은 비동기입니다. 같은 프로세스가 레지스트리를 서비스하므로 동기 호출이면 레지스트리가 응답하지 못해 설치가 시간 초과됩니다(리허설 작성 중 확인).
+- 리허설 레지스트리는 `private`을 뺀 manifest를 서비스합니다. 실제 레지스트리는 private 패키지를 받지 않으므로 그 상태를 흉내 낸 것입니다.
+- **실제 GitHub Packages가 아닙니다.** 실제 인증 경로와 레지스트리 거부 동작은 [NOT_RUN]입니다.
+- 종료 시 SIGINT/SIGTERM을 받으면 pnpm 자식 프로세스를 끊고 레지스트리를 닫고 임시 폴더를 지웁니다.
+
+리허설 실행 결과 [직접 확인, 최종 실행, 로그 발췌 원문]:
 
 ```
-[PASS] a. no/invalid token fails: a1 (unset) exit=1, registry requests from a1: 1 (none); a2 (wrong) exit=1, registry saw auth=wrong 1 time(s). a1 failure reason: //127.0.0.1:45021/:_authToken=[hidden] | @ranikun-labs:registry=http://127.0.0.1:45021/
-[PASS] b. dummy token install succeeds, Authorization sent: with dummy token and exclusion: exit=0; authorized requests: /@ranikun-labs/react-ui, /@ranikun-labs/react-ui/-/react-ui-0.1.0.tgz. Without exclusion (run b): exit=0 (installed)
-[PASS] c. minimumReleaseAge observed, exclusion installs: pnpm 11.15.1 did NOT block 0.1.0 without the exclusion (packument time = now; install exit 0). Exclusion entry '@ranikun-labs/react-ui@0.1.0' was not needed in this run. Exclusion run: exit 0.
+[PASS] a. no/invalid token fails: a1 (unset) exit=1; registry answered the unauthenticated request with 401: true (requests: none->401). a2 (wrong) exit=1; registry answered auth=wrong with 401: true. a1 failure reason: //127.0.0.1:40743/:_authToken=[hidden] | @ranikun-labs:registry=http://127.0.0.1:40743/
+[PASS] b. dummy token install succeeds, Authorization sent: with dummy token and exclusion: exit=0; authorized requests: /@ranikun-labs/react-ui, /@ranikun-labs/react-ui/-/react-ui-0.1.0.tgz. Without exclusion (run b): exit=0
+[PASS] c. minimumReleaseAge: detected without exclusion, explicit exclusion installs without rewriting pnpm-workspace.yaml: run b (no exclusion): exit=0; pnpm-workspace.yaml gained '@ranikun-labs/react-ui@0.1.0': true; pnpm output matched "Added N entry to minimumReleaseAgeExclude": true. Run c (explicit exclusion): exit=0; pnpm-workspace.yaml unchanged by install: true.
 [PASS] d. consumer typecheck/test/build/check:bundle/check:source: run typecheck: exit=0; run test: exit=0; run build: exit=0; run check:bundle: exit=0; run check:source: exit=0
-[PASS] e. lockfile records tarball + integrity, no token in consumer dir: lock integrity (sha512-nG0mfG968LH5o...) recorded=true; tarball URL in lock=false (informational); token string found in: nothing (grep over consumer dir incl. node_modules, grep exit 1). Lock entry:   '@ranikun-labs/react-ui@0.1.0': |     resolution: {integrity: sha512-nG0mfG968LH5o75rnKBuG3J82QauiA3ZS3OTY4jqJWkbSAY3QllJ5Cl/1UhpnSnTDRGh1I9Mu97pfU4r/OYxkQ==} |     peerDependencies: |       '@types/react': ^19.2.0 |       react: ^19.2.0 |       react-dom: ^19.2.0
+[PASS] e. lockfile records integrity; token string absent from the temp root: lock integrity (sha512-LUGrJl9ZGq7sd...) recorded=true; tarball URL in lock=false (informational); token string found in: nothing (grep -rIl over the whole temp root, grep exit 1). Lock entry:   '@ranikun-labs/react-ui@0.1.0': |     resolution: {integrity: sha512-LUGrJl9ZGq7sd9MCnVYkbbKuBz/qfL59hiAzW7S2XT7qWNhxdVkpqxd+9EyQn91Krd+Dlq8QcSxopiKqbHOKaw==} |     peerDependencies: |       '@types/react': ^19.2.0 |       react: ^19.2.0 |       react-dom: ^19.2.0
+[PASS] f. publish version guard (pre-check refuses existing version; post-check confirms presence): pre 0.1.0 token=dummy: exit=1 (expected 1) @ranikun-labs/react-ui@0.1.0 already exists: refusing to publish | pre 0.2.0 token=dummy: exit=0 (expected 0) @ranikun-labs/react-ui@0.2.0 is not published: OK to publish | pre 0.2.0 token=none: exit=2 (expected 2) unexpected HTTP 401 from http://127.0.0.1:40743/%40ranikun-labs%2Freact-ui | pre 404 package: exit=0 (expected 0) @ranikun-labs/not-published not found (404): no version published yet | post 0.1.0: exit=0 (expected 0) @ranikun-labs/react-ui@0.1.0 is present after publish | post 0.2.0: exit=1 (expected 1) @ranikun-labs/react-ui@0.2.0 is NOT present after publish
+
+OBSERVATION (not a check) minimumReleaseAgeStrict: true, no exclusion: exit=1
+[ERR_PNPM_NO_MATURE_MATCHING_VERSION] 1 version does not meet the minimumReleaseAge constraint:
+  @ranikun-labs/react-ui@0.1.0 was published at 2026-11-25T14:32:57.933Z, within the minimumReleaseAge cutoff (2026-11-24T14:33:10.482Z)
 ```
 
-추가 관찰:
+추가 관찰 [직접 확인]:
+- **a:** 토큰 변수가 없을 때 레지스트리가 인증 없는 요청(`auth=none`)을 받아 `401`로 거부했습니다. 경고 `Failed to replace env in config: ${NODE_AUTH_TOKEN}`가 함께 나왔습니다.
+- **c, run b (명시적 예외 없음):** pnpm 11.15.1은 최소 공개 기간을 어긴 0.1.0을 막지 않고, 출력에 `Added 1 entry to minimumReleaseAgeExclude in pnpm-workspace.yaml (set minimumReleaseAgeStrict to true to gate these updates with a prompt)`를 남기며 **소비자의 `pnpm-workspace.yaml`에 `'@ranikun-labs/react-ui@0.1.0'`을 자동으로 추가했습니다.** 설치는 exit 0입니다. 리뷰 지적에 따라 이 자동 수정이 검사 c의 근거입니다.
+- **c, run c (예외를 미리 씀):** 설치 exit 0, `pnpm-workspace.yaml`은 설치 전후로 같습니다(자동 수정 없음).
+- **strict 관찰 (검사 아님):** `minimumReleaseAgeStrict: true`, 예외 없음 → exit 1, `[ERR_PNPM_NO_MATURE_MATCHING_VERSION] 1 version does not meet the minimumReleaseAge constraint: @ranikun-labs/react-ui@0.1.0 was published at 2026-11-25T14:32:57.933Z, within the minimumReleaseAge cutoff (2026-11-24T14:33:10.482Z)`. 즉 strict 모드는 게시 직후 버전을 설치에서 막고, 기본 cutoff는 게시 시각보다 24시간 앞섭니다(이 관찰 기준).
+- **e:** 무결성 값은 pack마다 달라질 수 있습니다. 이 최종 실행의 tarball은 npm dry run의 `integrity: sha512-LUGrJl9ZGq7sd[...]SxopiKqbHOKaw==`과 같은 바이트입니다. 앞선 실행(`sha512-nG0mfG…`)과는 다른 빌드였습니다.
 
-- a1 (토큰 변수 없음): 레지스트리가 `auth=none` 요청을 받아 401로 거부했습니다. 경고 `Failed to replace env in config: ${NODE_AUTH_TOKEN}`가 함께 나왔습니다.
-- a2 (잘못된 토큰): 레지스트리가 `auth=wrong`을 받아 401로 거부했습니다.
-- b·c: pnpm 11.15.1은 minimumReleaseAge로 **막지 않았습니다**(packument `time` = 지금). 그래서 예외 항목이 이 실행에서는 필요하지 않았습니다. 예외 항목 `'@ranikun-labs/react-ui@0.1.0'`은 방어용으로 문서에 남기되, 실제 필요성은 다른 시점·설정에서 다시 확인해야 합니다.
-- d: 소비자 typecheck·test·build·check:bundle·check:source 모두 exit 0.
-- e: lockfile에 integrity(`sha512-nG0mfG…`)가 기록되었습니다. 패키지 항목에는 tarball URL이 없습니다(pnpm은 표준 레이아웃 URL을 기록하지 않음, 관찰). 토큰 문자열은 소비자 디렉터리(`node_modules` 포함) 어디에도 없습니다.
-
-리허설 레지스트리는 실제 GitHub Packages가 아닙니다. 따라서 **실제 인증 경로(GitHub Packages의 토큰 검사)는 확인하지 않았습니다** [NOT_RUN].
-
+리허설은 실제 GitHub Packages가 아니므로 다음은 [NOT_RUN]입니다: GitHub의 토큰 검사, 권한 없는 토큰의 응답(404 여부), 같은 버전 재게시 거부, 사전·사후 검사의 실제 GitHub 응답.
 
 ### 12.3 실행 환경별 상태
 
@@ -261,32 +298,31 @@ exit code: 0
 | Claude Code 클라우드 세션(이 세션) | [직접 확인] 리허설 PASS (더미 토큰, 로컬 레지스트리) | 12.2. 실제 GitHub Packages 인증은 아님 |
 | 개발자 로컬 | [NOT_RUN] | 읽기 전용 PAT으로 실제 설치 확인 안 함 |
 | Codex | [NOT_RUN] | 이 세션에서 실행하지 않음 |
-| GitHub Actions (소비 저장소·게시 워크플로) | [NOT_RUN] | 워크플로를 GitHub에서 실행하지 않음 |
+| GitHub Actions (소비 저장소·게시 워크플로) | [NOT_RUN] | 워크플로를 GitHub에서 실행하지 않음. setup-node 인증 형식은 5절 [기존 보고] |
 | Cloudflare DEV 빌드 | [NOT_RUN] | 암호화 빌드 변수 미설정 |
 
 ## 13. Owner 결정과 Owner-only 작업
 
 **결정 (Owner):**
-1. 소비 경로: 10절 대안 1 또는 2 (대안 3과 git 의존성은 기각 권장).
-2. 공개 저장소의 접근: "패키지 읽기 권한을 공개 저장소에 준다"는 것은 **보류**입니다. 1절 Owner 제공 사실(공개 패키지도 인증 필요, 공개 전환은 되돌릴 수 없음, 포크 노출 가능)을 검토한 뒤에만 결정합니다.
+1. 소비 경로: 10절 대안 1 또는 2 (대안 3과 git 의존성은 기각 권장). 대안 1의 Actions 부분도 이 결정에 포함됩니다.
+2. 공개 저장소의 접근: "패키지 읽기 권한을 공개 저장소에 준다"는 것은 **보류**입니다. 4절의 Owner 제공 사실(공개 패키지도 인증 필요, 공개 전환은 되돌릴 수 없음, 포크 노출 가능)을 검토한 뒤에만 결정합니다.
 3. 포크 PR 정책: 포크 PR이 패키지를 읽을 수 있는지 정책을 정합니다. 포크 차단은 완료된 보안 검증이 아닙니다.
 4. 라이선스 명확화 문장: 2절의 후보 문장을 넣을지, 문구는 어떻게 할지. 파일 자체는 지금 바꾸지 않습니다.
 5. 패키지 가시성: 현재 결정은 Private 유지입니다. 바꾸는 것은 되돌릴 수 없으므로 별도 결정입니다.
 6. `private: true` 제거 시점: 별도 PR, 별도 승인.
 
 **Owner만 할 수 있는 작업 (이 작업에서 하지 않았습니다):**
-- GitHub 환경 `react-ui-publish` 생성과 required reviewers 지정.
-- 소비 저장소에 패키지 읽기 권한 부여 (대안 2 또는 결정된 범위).
-- 읽기 전용 토큰 발급(로컬 개발자용, Cloudflare용). 게시용 토큰과 같은 것을 쓰지 않습니다.
+- 환경 `react-ui-publish`를 워크플로 실행 **전에** 만들고, required reviewers를 지정하고, deployment branch를 `main`만 허용 (12.1).
+- 소비 저장소에 패키지 읽기 권한 부여 (대안 2 또는 결정된 범위). 대안 1에서는 읽기 토큰을 환경 secret으로 두는 것이 대신합니다(결정 1).
+- 읽기 전용 토큰 발급(로컬 개발자용, Cloudflare용). 게시용 토큰과 같은 것을 쓰지 않습니다. classic PAT의 `read:packages`는 범위가 넓습니다. fine-grained 토큰의 GitHub Packages npm 지원은 [NOT_VERIFIED].
 - Cloudflare 프로젝트에 암호화 빌드 변수 `NODE_AUTH_TOKEN` 설정.
 - `private: true` 제거 PR 승인과 머지.
-- 워크플로 실행(dry run 먼저, 그다음 실제 게시). 태그 생성은 별도 승인입니다.
+- 워크플로 실행: dry run 먼저, 그다음 실제 게시. 태그 생성은 별도 승인입니다.
 
 ## 14. 판정
 
 | 항목 | 판정 | 근거 (라벨) |
 |---|---|---|
-| 패키지 게시 준비 (기술) | **준비 완료, HOLD** (Owner 게이트 대기) | 검증 게이트 PASS [직접 검증]. 실제 GitHub Packages 게시·인증은 [NOT_RUN] |
-| 실제 제품 소비 | **HOLD** (접근 경로 결정 대기) | 세 저장소 모두 공개, 접근 정책 미결정 [Owner 제공 사실 NOT_VERIFIED 포함]. 제품 CI·Cloudflare는 [NOT_RUN] |
+| 패키지 게시 준비 (기술) | **준비 완료, HOLD** (Owner 게이트 대기) | 검증 게이트 통과 [직접 확인]. 실제 GitHub Packages 게시·인증·사전·사후 검사는 [NOT_RUN] |
+| 실제 제품 소비 | **HOLD** (접근 경로 결정 대기) | 세 저장소 모두 공개, 접근 정책 미결정 [Owner 제공] + NOT_VERIFIED. 제품 CI·Cloudflare는 [NOT_RUN] |
 
-라벨 뜻: **[공식 문서 (Owner 제공)]** 이 세션에서 원문을 열지 못함, 확인 필요. **[직접 검증 PASS]** 이 저장소와 리허설에서 실행해 통과. **[기존 보고]** 오케스트레이터가 수집. **[NOT_RUN]** 실행하지 않음.

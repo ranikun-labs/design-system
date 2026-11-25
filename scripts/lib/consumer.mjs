@@ -53,11 +53,16 @@ export function pnpm(args, cwd, { env = {}, quiet = false, allowFail = false } =
 
 // Asynchronous. Use when this process also serves HTTP (the rehearsal registry): a blocking
 // spawnSync would stop the server from answering the nested pnpm, which then waits until timeout.
+// Children started by pnpmAsync that are still running (so a signal handler can stop them).
+export const activeChildren = new Set();
+
 export function pnpmAsync(args, cwd, { env = {}, quiet = false, allowFail = false, timeout } = {}) {
   const [cmd, cmdArgs] = pnpmCommand(args);
   if (!quiet) console.log(`\n$ pnpm ${args.join(' ')}   (in ${cwd})`);
   return new Promise((resolve, reject) => {
     const child = spawn(cmd, cmdArgs, { cwd, env: nestedEnv(env), stdio: ['ignore', 'pipe', 'pipe'] });
+    activeChildren.add(child);
+    child.on('exit', () => activeChildren.delete(child));
     let out = '';
     child.stdout.on('data', (d) => (out += d));
     child.stderr.on('data', (d) => (out += d));

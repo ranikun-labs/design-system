@@ -2,19 +2,23 @@
 //
 // Nothing is published. A tiny registry runs on 127.0.0.1 (random port) and serves ONLY
 // @ranikun-labs/react-ui: a packument and the `pnpm pack` tarball of this checkout. Every
-// request needs `Authorization: Bearer <token>`. A temp consumer (outside the repo) pins
-// "@ranikun-labs/react-ui": "0.1.0" and points only the @ranikun-labs scope at this registry,
-// with the same .npmrc shape as packages/react-ui/PUBLISHING.md section 5. Other packages
-// still come from the real npm registry.
+// request needs `Authorization: Bearer <token>`. Temp consumers (outside the repo) pin
+// "@ranikun-labs/react-ui": "0.1.0". The project .npmrc holds only the scope registry line; the
+// credential sits in a user-level .npmrc (pnpm 11 ignores ${NODE_AUTH_TOKEN} in a project .npmrc).
+// Other packages still come from the real npm registry.
 //
 // Checks (each reported PASS / FAIL):
-//   a. install without a valid token fails because of auth (401 seen at the registry)
+//   a. install without a valid token fails; the registry answered an unauthenticated request with 401
 //   b. install with the dummy token succeeds and the Authorization header was sent
-//   c. pnpm minimumReleaseAge with a packument time of now: observed without and with the
-//      exclusion entry in pnpm-workspace.yaml
+//   c. minimumReleaseAge: without the exclusion pnpm detects the fresh version and auto-adds the
+//      exclusion to pnpm-workspace.yaml; with the exclusion written in advance, the install succeeds
+//      and does NOT modify pnpm-workspace.yaml
 //   d. consumer typecheck, test, build, check:bundle, check:source
-//   e. the lockfile records tarball + integrity, and the token string appears nowhere in the
-//      consumer directory
+//   e. the lockfile records the integrity; the token string is absent from the whole temp root
+//   f. publish version guard (scripts/publish-version-check.mjs): pre-check refuses an existing
+//      version, allows a new one, treats 404 as not published, and fails without a token;
+//      post-check confirms presence/absence
+// Observation only (not a check): minimumReleaseAgeStrict: true without the exclusion.
 //
 // Set REHEARSE_KEEP=1 to keep the temp dirs.
 import { createHash } from 'node:crypto';
@@ -26,19 +30,23 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   CONSUMER_CHECKS,
+  activeChildren,
   pnpm,
   pnpmAsync,
   writeConsumer,
   writeConsumerWorkspace,
 } from './lib/consumer.mjs';
 import { tarballFile } from './lib/tarball.mjs';
+import { checkVersion } from './publish-version-check.mjs';
 
 const PKG = '@ranikun-labs/react-ui';
 const VERSION = '0.1.0';
+const NEXT_VERSION = '0.2.0';
 const TOKEN = 'rehearsal-dummy-token';
 const WRONG_TOKEN = 'rehearsal-wrong-token';
 const AGE_EXCLUDE = `${PKG}@${VERSION}`;
 const CONSUMER_REACT = '19.2.8';
+const PNPM_VERSION = '11.15.1'; // the version the products and this repo pin (packageManager)
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fixture = join(root, 'fixtures/react-ui-consumer');
@@ -48,6 +56,24 @@ const record = (id, status, detail) => {
   results.push({ id, status, detail });
   console.log(`\n[${status}] ${id}: ${detail}`);
 };
+
+let registry = null;
+let cleaned = false;
+async function cleanup() {
+  if (cleaned) return;
+  cleaned = true;
+  for (const child of activeChildren) child.kill('SIGTERM');
+  if (registry) await registry.close().catch(() => {});
+  if (process.env.REHEARSE_KEEP) console.log(`kept: ${tmp}`);
+  else rmSync(tmp, { recursive: true, force: true });
+}
+for (const sig of ['SIGINT', 'SIGTERM']) {
+  process.on(sig, async () => {
+    console.error(`\n${sig}: stopping pnpm children, closing registry, removing ${tmp}`);
+    await cleanup();
+    process.exit(130);
+  });
+}
 
 // ---- registry ----------------------------------------------------------------------------
 
@@ -64,14 +90,19 @@ function startRegistry(tarball, manifest) {
     const path = decodeURIComponent((req.url ?? '').split('?')[0]);
     const auth = req.headers.authorization;
     const state = auth === undefined ? 'none' : auth === `Bearer ${TOKEN}` ? 'ok' : 'wrong';
-    log.push({ method: req.method, path, auth: state });
+    const entry = { method: req.method, path, auth: state, status: null };
+    log.push(entry);
+    const send = (code, type, body) => {
+      entry.status = code;
+      res.writeHead(code, { 'content-type': type });
+      res.end(body);
+    };
     if (state !== 'ok') {
-      res.writeHead(401, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ error: 'unauthorized' }));
+      send(401, 'application/json', JSON.stringify({ error: 'unauthorized' }));
       return;
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
-      res.writeHead(405).end();
+      send(405, 'text/plain', '');
       return;
     }
     if (path === `/${PKG}`) {
@@ -91,17 +122,14 @@ function startRegistry(tarball, manifest) {
         },
         time: { created: now, modified: now, [VERSION]: now },
       };
-      res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify(doc));
+      send(200, 'application/json', JSON.stringify(doc));
       return;
     }
     if (path === `/${PKG}/-/${tarballName}`) {
-      res.writeHead(200, { 'content-type': 'application/octet-stream' });
-      res.end(buf);
+      send(200, 'application/octet-stream', buf);
       return;
     }
-    res.writeHead(404, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ error: 'not found (rehearsal registry serves only this package)' }));
+    send(404, 'application/json', JSON.stringify({ error: 'not found (rehearsal registry serves only this package)' }));
   });
 
   return new Promise((resolve) => {
@@ -124,7 +152,7 @@ function startRegistry(tarball, manifest) {
 // `minimal`: depend only on the package. The negative checks use it, because with the fixture's
 // full tree pnpm first downloads every other dependency and only then reports the scoped 401/404
 // (observed: minutes instead of seconds).
-function makeConsumer(name, registry, ageExcludes, { minimal = false } = {}) {
+function makeConsumer(name, reg, ageExcludes, { minimal = false } = {}) {
   const dir = join(tmp, name);
   mkdirSync(dir, { recursive: true });
   if (minimal) {
@@ -142,13 +170,16 @@ function makeConsumer(name, registry, ageExcludes, { minimal = false } = {}) {
     });
   }
   writeConsumerWorkspace(dir, ageExcludes);
+  // Pin pnpm for this consumer. Without it the `pnpm` shim picks its default version (observed:
+  // 10.28.0 in a directory with no packageManager field), which changes the results.
+  const pkgPath = join(dir, 'package.json');
+  const pkgJson = JSON.parse(readFileSync(pkgPath, 'utf8'));
+  pkgJson.packageManager = `pnpm@${PNPM_VERSION}`;
+  writeFileSync(pkgPath, `${JSON.stringify(pkgJson, null, 2)}\n`);
   // Project .npmrc (committed in products): scope registry only, no credential.
-  writeFileSync(join(dir, '.npmrc'), `@ranikun-labs:registry=${registry.base}/\n`);
-  // Credential in a USER-level .npmrc. pnpm 11 refuses to expand ${NODE_AUTH_TOKEN} from a
-  // project .npmrc (observed: "Ignored project-level auth setting ... environment variables are
-  // not expanded in registry credentials that come from a project .npmrc"). The token value is
-  // never written; the file only holds the env reference.
-  const authKey = `${registry.base.replace(/^http:/, '')}/`; // //127.0.0.1:PORT/
+  writeFileSync(join(dir, '.npmrc'), `@ranikun-labs:registry=${reg.base}/\n`);
+  // Credential in a USER-level .npmrc: the token value is never written, only the env reference.
+  const authKey = `${reg.base.replace(/^http:/, '')}/`; // //127.0.0.1:PORT/
   writeFileSync(userConfigPath(dir), `${authKey}:_authToken=\${NODE_AUTH_TOKEN}\n`);
   return dir;
 }
@@ -174,17 +205,23 @@ async function install(name, dir, token) {
 
 const tail = (s, n = 12) => s.trim().split('\n').slice(-n).join('\n');
 const registryLines = (log, from) =>
-  log.slice(from).map((e) => `${e.method} ${e.path} auth=${e.auth}`).join('\n') || '(no requests)';
+  log.slice(from).map((e) => `${e.method} ${e.path} auth=${e.auth} status=${e.status}`).join('\n') || '(no requests)';
+const AGE_MSG = /Added \d+ entr(?:y|ies) to minimumReleaseAgeExclude/;
 
 // ---- main --------------------------------------------------------------------------------
 
-let registry;
 try {
   // 1. Pack the package exactly as the publish would (prepack builds dist/).
   pnpm(['--filter', PKG, 'pack', '--pack-destination', tmp], root, { quiet: true });
   const tgz = join(tmp, 'ranikun-labs-react-ui-0.1.0.tgz');
   const manifest = JSON.parse(tarballFile(tgz, 'package.json'));
   if (manifest.version !== VERSION) throw new Error(`packed version ${manifest.version} != ${VERSION}`);
+  // Every nested install must use the pinned pnpm. Check it from the repo root (which pins it).
+  const rootVersion = pnpm(['--version'], root, { quiet: true }).out.trim();
+  if (rootVersion !== PNPM_VERSION) {
+    throw new Error(`rehearsal needs pnpm ${PNPM_VERSION}, the repo resolves ${rootVersion}. Run it with \`pnpm run verify:publish-rehearsal\`.`);
+  }
+  console.log(`pnpm ${rootVersion} (pinned), temp root: ${tmp}`);
   registry = await startRegistry(tgz, manifest);
   console.log(`registry: ${registry.base} (127.0.0.1 only, token required)`);
   console.log(`tarball integrity: ${registry.integrity}`);
@@ -201,43 +238,57 @@ try {
   const dirA2 = makeConsumer('a2-wrong-token', registry, ageEx, { minimal: true });
   const logA2 = registry.log.length;
   const a2 = await install('a2', dirA2, WRONG_TOKEN);
+  const a2Log = registry.log.slice(logA2);
   console.log(`\n--- a2 (wrong token) exit=${a2.status}\n${tail(a2.out)}\nregistry:\n${registryLines(registry.log, logA2)}`);
-  const a2Got401 = registry.log.slice(logA2).some((e) => e.auth === 'wrong');
+  const a1Got401 = a1Log.some((e) => e.auth === 'none' && e.status === 401);
+  const a2Got401 = a2Log.some((e) => e.auth === 'wrong' && e.status === 401);
   record(
     'a. no/invalid token fails',
-    !a1.ok && !a2.ok && a2Got401 ? 'PASS' : 'FAIL',
-    `a1 (unset) exit=${a1.status}, registry requests from a1: ${a1Log.length} (${a1Log.map((e) => e.auth).join(',') || 'none'}); a2 (wrong) exit=${a2.status}, registry saw auth=wrong ${registry.log.slice(logA2).filter((e) => e.auth === 'wrong').length} time(s). a1 failure reason: ${a1.ok ? 'n/a' : tail(a1.out, 2).replace(/\n/g, ' | ')}`,
+    !a1.ok && !a2.ok && a1Got401 && a2Got401 ? 'PASS' : 'FAIL',
+    `a1 (unset) exit=${a1.status}; registry answered the unauthenticated request with 401: ${a1Got401} (requests: ${a1Log.map((e) => `${e.auth}->${e.status}`).join(', ') || 'none'}). a2 (wrong) exit=${a2.status}; registry answered auth=wrong with 401: ${a2Got401}. a1 failure reason: ${tail(a1.out, 2).replace(/\n/g, ' | ')}`,
   );
 
-  // B. Dummy token, NO exclusion: observe minimumReleaseAge with packument time = now.
+  // B. Dummy token, NO exclusion: pnpm 11.15.1 should detect the fresh version.
   const dirB = makeConsumer('b-no-exclusion', registry, []);
+  const yamlBBefore = readFileSync(join(dirB, 'pnpm-workspace.yaml'), 'utf8');
   const logB = registry.log.length;
   const b = await install('b', dirB, TOKEN);
-  console.log(`\n--- b (token, no exclusion) exit=${b.status}\n${tail(b.out, 20)}\nregistry:\n${registryLines(registry.log, logB)}`);
+  const yamlBAfter = readFileSync(join(dirB, 'pnpm-workspace.yaml'), 'utf8');
+  const bYamlChanged = yamlBAfter !== yamlBBefore && yamlBAfter.includes(AGE_EXCLUDE);
+  const bMsg = AGE_MSG.test(b.out);
+  console.log(`\n--- b (token, no exclusion) exit=${b.status}\n${tail(b.out, 20)}\nregistry:\n${registryLines(registry.log, logB)}\npnpm-workspace.yaml after b:\n${yamlBAfter}`);
 
-  // C. Dummy token, WITH the exclusion entry.
+  // C. Dummy token, WITH the exclusion written in advance: the install must not touch the file.
   const dirC = makeConsumer('c-exclusion', registry, [AGE_EXCLUDE]);
+  const yamlCBefore = readFileSync(join(dirC, 'pnpm-workspace.yaml'), 'utf8');
   const logC = registry.log.length;
   const c = await install('c', dirC, TOKEN);
+  const yamlCAfter = readFileSync(join(dirC, 'pnpm-workspace.yaml'), 'utf8');
+  const cYamlUnchanged = yamlCAfter === yamlCBefore;
   const cReqs = registry.log.slice(logC);
   console.log(`\n--- c (token, exclusion ${AGE_EXCLUDE}) exit=${c.status}\n${tail(c.out, 20)}\nregistry:\n${registryLines(registry.log, logC)}`);
 
-  const bBlocked = !b.ok;
-  const bReason = b.ok ? 'installed' : tail(b.out, 3).replace(/\n/g, ' | ');
   const authOkRequests = cReqs.filter((e) => e.auth === 'ok').map((e) => e.path);
   record(
     'b. dummy token install succeeds, Authorization sent',
     c.ok && authOkRequests.some((p) => p === `/${PKG}`) && authOkRequests.some((p) => p.endsWith('.tgz')) ? 'PASS' : 'FAIL',
-    `with dummy token and exclusion: exit=${c.status}; authorized requests: ${authOkRequests.join(', ') || 'none'}. Without exclusion (run b): exit=${b.status} (${bReason})`,
+    `with dummy token and exclusion: exit=${c.status}; authorized requests: ${authOkRequests.join(', ') || 'none'}. Without exclusion (run b): exit=${b.status}`,
   );
 
+  const cDetected = b.ok && bYamlChanged && bMsg;
   record(
-    'c. minimumReleaseAge observed, exclusion installs',
-    c.ok ? 'PASS' : 'FAIL',
-    bBlocked
-      ? `pnpm 11.15.1 BLOCKED the freshly published 0.1.0 without the exclusion (packument time = now). Message: ${bReason}. With exclusion '${AGE_EXCLUDE}': installed (exit ${c.status}).`
-      : `pnpm 11.15.1 did NOT block 0.1.0 without the exclusion (packument time = now; install exit ${b.status}). Exclusion entry '${AGE_EXCLUDE}' was not needed in this run. Exclusion run: exit ${c.status}.`,
+    'c. minimumReleaseAge: detected without exclusion, explicit exclusion installs without rewriting pnpm-workspace.yaml',
+    cDetected && c.ok && cYamlUnchanged ? 'PASS' : 'FAIL',
+    `run b (no exclusion): exit=${b.status}; pnpm-workspace.yaml gained '${AGE_EXCLUDE}': ${bYamlChanged}; pnpm output matched "Added N entry to minimumReleaseAgeExclude": ${bMsg}. Run c (explicit exclusion): exit=${c.status}; pnpm-workspace.yaml unchanged by install: ${cYamlUnchanged}.`,
   );
+
+  // Observation only: strict mode (minimal consumer, so the observation is quick).
+  {
+    const dirS = makeConsumer('obs-strict', registry, [], { minimal: true });
+    writeFileSync(join(dirS, 'pnpm-workspace.yaml'), `${readFileSync(join(dirS, 'pnpm-workspace.yaml'), 'utf8')}minimumReleaseAgeStrict: true\n`);
+    const s = await install('obs-strict', dirS, TOKEN);
+    console.log(`\nOBSERVATION (not a check) minimumReleaseAgeStrict: true, no exclusion: exit=${s.status}\n${tail(s.out, 8)}`);
+  }
 
   // D and E run on the consumer that installed with the documented exclusion (run c).
   if (c.ok) {
@@ -264,20 +315,38 @@ try {
   const block = at < 0 ? [] : lockLines.slice(at, at + 6);
   const hasIntegrity = lock.includes(registry.integrity);
   const hasTarball = lock.includes(`/${PKG}/-/react-ui-${VERSION}.tgz`);
-  const leak = spawnSync('grep', ['-rIl', '-e', TOKEN, '-e', WRONG_TOKEN, dirC], { encoding: 'utf8' });
+  const leak = spawnSync('grep', ['-rIl', '-e', TOKEN, '-e', WRONG_TOKEN, tmp], { encoding: 'utf8' });
   const leakFiles = leak.stdout.trim();
   record(
-    'e. lockfile records tarball + integrity, no token in consumer dir',
+    'e. lockfile records integrity; token string absent from the temp root',
     c.ok && hasIntegrity && leakFiles === '' ? 'PASS' : 'FAIL',
-    `lock integrity (${registry.integrity.slice(0, 20)}...) recorded=${hasIntegrity}; tarball URL in lock=${hasTarball} (informational); token string found in: ${leakFiles || 'nothing (grep over consumer dir incl. node_modules, grep exit ' + leak.status + ')'}. Lock entry: ${block.join(' | ') || '(none)'}`,
+    `lock integrity (${registry.integrity.slice(0, 20)}...) recorded=${hasIntegrity}; tarball URL in lock=${hasTarball} (informational); token string found in: ${leakFiles || 'nothing (grep -rIl over the whole temp root, grep exit ' + leak.status + ')'}. Lock entry: ${block.join(' | ') || '(none)'}`,
   );
   console.log(`\nlock entry for ${PKG}@${VERSION}:\n${block.join('\n') || '(none)'}`);
+
+  // F. Version guard, pre-publish and post-publish, against the live rehearsal registry.
+  const fCases = [];
+  const pre = (version, token, expect) => checkVersion({ registry: `${registry.base}`, name: PKG, version, token })
+    .then((r) => fCases.push({ label: `pre ${version} token=${token ? 'dummy' : 'none'}`, code: r.code, expect, detail: r.detail }));
+  await pre(VERSION, TOKEN, 1);
+  await pre(NEXT_VERSION, TOKEN, 0);
+  await pre(NEXT_VERSION, undefined, 2);
+  await checkVersion({ registry: registry.base, name: '@ranikun-labs/not-published', version: NEXT_VERSION, token: TOKEN })
+    .then((r) => fCases.push({ label: 'pre 404 package', code: r.code, expect: 0, detail: r.detail }));
+  await checkVersion({ registry: registry.base, name: PKG, version: VERSION, token: TOKEN, expectPresent: true })
+    .then((r) => fCases.push({ label: `post ${VERSION}`, code: r.code, expect: 0, detail: r.detail }));
+  await checkVersion({ registry: registry.base, name: PKG, version: NEXT_VERSION, token: TOKEN, expectPresent: true })
+    .then((r) => fCases.push({ label: `post ${NEXT_VERSION}`, code: r.code, expect: 1, detail: r.detail }));
+  const fPass = fCases.every((x) => x.code === x.expect);
+  record(
+    'f. publish version guard (pre-check refuses existing version; post-check confirms presence)',
+    fPass ? 'PASS' : 'FAIL',
+    fCases.map((x) => `${x.label}: exit=${x.code} (expected ${x.expect}) ${x.detail}`).join(' | '),
+  );
 } catch (err) {
   record('rehearsal', 'FAIL', err.message);
 } finally {
-  if (registry) await registry.close();
-  if (process.env.REHEARSE_KEEP) console.log(`kept: ${tmp}`);
-  else rmSync(tmp, { recursive: true, force: true });
+  await cleanup();
 }
 
 console.log('\n==== rehearsal summary ====');
