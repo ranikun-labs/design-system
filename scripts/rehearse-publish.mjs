@@ -90,7 +90,7 @@ function startRegistry(tarball, manifest) {
     const path = decodeURIComponent((req.url ?? '').split('?')[0]);
     const auth = req.headers.authorization;
     const state = auth === undefined ? 'none' : auth === `Bearer ${TOKEN}` ? 'ok' : 'wrong';
-    const entry = { method: req.method, path, auth: state, status: null };
+    const entry = { method: req.method, path, rawPath: req.url ?? '', auth: state, status: null };
     log.push(entry);
     const send = (code, type, body) => {
       entry.status = code;
@@ -103,6 +103,15 @@ function startRegistry(tarball, manifest) {
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       send(405, 'text/plain', '');
+      return;
+    }
+    if (path === '/@ranikun-labs/malformed') {
+      // A 200 that is not a packument (no versions object): must be treated as malformed (exit 2).
+      send(200, 'application/json', '{}');
+      return;
+    }
+    if (path === '/@ranikun-labs/slow') {
+      // Never answers: the client must time out (exit 2). Closed in cleanup().
       return;
     }
     if (path === `/${PKG}`) {
@@ -141,7 +150,7 @@ function startRegistry(tarball, manifest) {
         port,
         log,
         integrity,
-        close: () => new Promise((r) => server.close(r)),
+        close: () => new Promise((r) => { server.closeAllConnections(); server.close(r); }),
       });
     });
   });
@@ -245,7 +254,7 @@ try {
   record(
     'a. no/invalid token fails',
     !a1.ok && !a2.ok && a1Got401 && a2Got401 ? 'PASS' : 'FAIL',
-    `a1 (unset) exit=${a1.status}; registry answered the unauthenticated request with 401: ${a1Got401} (requests: ${a1Log.map((e) => `${e.auth}->${e.status}`).join(', ') || 'none'}). a2 (wrong) exit=${a2.status}; registry answered auth=wrong with 401: ${a2Got401}. a1 failure reason: ${tail(a1.out, 2).replace(/\n/g, ' | ')}`,
+    `a1 (unset) exit=${a1.status}; registry answered the unauthenticated request with 401: ${a1Got401} (requests: ${a1Log.map((e) => `${e.auth}->${e.status}`).join(', ') || 'none'}). a2 (wrong) exit=${a2.status}; registry answered auth=wrong with 401: ${a2Got401}. a1 failure reason: ${a1.out.split('\n').find((l) => l.includes('ERR_PNPM_')) ?? '(no ERR_PNPM_ line)'}`,
   );
 
   // B. Dummy token, NO exclusion: pnpm 11.15.1 should detect the fresh version.
@@ -326,6 +335,7 @@ try {
 
   // F. Version guard, pre-publish and post-publish, against the live rehearsal registry.
   const fCases = [];
+  const logF = registry.log.length;
   const pre = (version, token, expect) => checkVersion({ registry: `${registry.base}`, name: PKG, version, token })
     .then((r) => fCases.push({ label: `pre ${version} token=${token ? 'dummy' : 'none'}`, code: r.code, expect, detail: r.detail }));
   await pre(VERSION, TOKEN, 1);
@@ -337,11 +347,17 @@ try {
     .then((r) => fCases.push({ label: `post ${VERSION}`, code: r.code, expect: 0, detail: r.detail }));
   await checkVersion({ registry: registry.base, name: PKG, version: NEXT_VERSION, token: TOKEN, expectPresent: true })
     .then((r) => fCases.push({ label: `post ${NEXT_VERSION}`, code: r.code, expect: 1, detail: r.detail }));
-  const fPass = fCases.every((x) => x.code === x.expect);
+  await checkVersion({ registry: registry.base, name: '@ranikun-labs/malformed', version: NEXT_VERSION, token: TOKEN })
+    .then((r) => fCases.push({ label: 'pre malformed 200 {}', code: r.code, expect: 2, detail: r.detail }));
+  await checkVersion({ registry: registry.base, name: '@ranikun-labs/slow', version: NEXT_VERSION, token: TOKEN, timeoutMs: 500 })
+    .then((r) => fCases.push({ label: 'pre slow endpoint, 500 ms timeout', code: r.code, expect: 2, detail: r.detail }));
+  const fPaths = registry.log.slice(logF);
+  const pathsOk = fPaths.length > 0 && fPaths.every((e) => e.rawPath.startsWith('/@ranikun-labs%2f'));
+  const fPass = fCases.every((x) => x.code === x.expect) && pathsOk;
   record(
-    'f. publish version guard (pre-check refuses existing version; post-check confirms presence)',
+    'f. publish version guard (pre-check refuses existing version; post-check confirms presence; malformed and timeout exit 2; request path form)',
     fPass ? 'PASS' : 'FAIL',
-    fCases.map((x) => `${x.label}: exit=${x.code} (expected ${x.expect}) ${x.detail}`).join(' | '),
+    `${fCases.map((x) => `${x.label}: exit=${x.code} (expected ${x.expect}) ${x.detail}`).join(' | ')} | request paths the script sent (raw): ${[...new Set(fPaths.map((e) => e.rawPath))].join(', ')}; all start with /@ranikun-labs%2f: ${pathsOk}`,
   );
 } catch (err) {
   record('rehearsal', 'FAIL', err.message);

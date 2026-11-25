@@ -1,19 +1,22 @@
 // Version check for @ranikun-labs/react-ui before and after a publish.
 // Used by .github/workflows/react-ui-publish.yml (job publish) and by the publish rehearsal.
 //
-// Why: `pnpm publish` of a version that already exists prints "There are no new packages that
-// should be published" and exits 0 without uploading (observed locally), so it cannot be the
-// only guard. This check asks the registry directly.
+// Why: a double safeguard next to `npm publish`. The workflow publishes with npm, and the
+// rejection behaviour of npm and GitHub Packages for an existing version is [NOT_VERIFIED]. This
+// check asks the registry directly. (pnpm publish of an existing version was observed to print
+// "There are no new packages that should be published" and exit 0.)
 //
 // CLI: node scripts/publish-version-check.mjs --registry <url> --name <pkg> --version <v> [--expect-present]
 //   token is read from NODE_AUTH_TOKEN.
 // Exit codes:
 //   0  pre (default): version absent, OK to publish.  post (--expect-present): version present.
 //   1  pre: version already exists, refuse.            post: version missing after publish.
-//   2  error: no token, network, unexpected HTTP status, malformed packument. Always a failure.
+//   2  error: no token, timeout, network, unexpected HTTP status, malformed packument.
 // A 404 for the package means "not published yet": pre-check continues, post-check fails.
 // Limitation: if the token cannot read the package, GitHub may answer 404 and the pre-check
-// continues. Whether that happens on GitHub Packages is NOT_VERIFIED.
+// continues. Whether that happens on GitHub Packages is [NOT_VERIFIED].
+// Request path: '/@scope%2fname' (the form npm and pnpm use). encodeURIComponent would also encode
+// the '@', which is a different path form. [NOT_VERIFIED] that GitHub Packages accepts this form.
 import { pathToFileURL } from 'node:url';
 
 export async function checkVersion({
@@ -23,15 +26,16 @@ export async function checkVersion({
   token,
   expectPresent = false,
   fetchImpl = fetch,
+  timeoutMs = 30_000,
 }) {
-  const url = `${registry.replace(/\/+$/, '')}/${encodeURIComponent(name)}`;
+  const url = `${registry.replace(/\/+$/, '')}/${name.replace('/', '%2f')}`;
   const headers = { accept: 'application/json' };
   if (token) headers.authorization = `Bearer ${token}`;
   let res;
   try {
-    res = await fetchImpl(url, { headers });
+    res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(timeoutMs) });
   } catch (err) {
-    return { code: 2, detail: `request to ${url} failed: ${err.message}` };
+    return { code: 2, detail: `request to ${url} failed or timed out (${timeoutMs} ms): ${err.message}` };
   }
   if (res.status === 404) {
     return expectPresent
@@ -47,7 +51,10 @@ export async function checkVersion({
   } catch {
     return { code: 2, detail: `packument from ${url} is not JSON` };
   }
-  const present = Object.hasOwn(doc?.versions ?? {}, version);
+  if (typeof doc?.versions !== 'object' || doc.versions === null) {
+    return { code: 2, detail: `packument from ${url} has no versions object (malformed)` };
+  }
+  const present = Object.hasOwn(doc.versions, version);
   if (expectPresent) {
     return present
       ? { code: 0, detail: `${name}@${version} is present after publish` }
