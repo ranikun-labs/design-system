@@ -1,33 +1,40 @@
 // Shared helpers for the out-of-repo consumer checks (verify-pack, rehearse-publish).
 // A consumer is a throwaway project in the OS temp dir, copied from
 // fixtures/react-ui-consumer, that installs @ranikun-labs/react-ui like a real product would.
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Run pnpm with the pnpm that launched this script (npm_execpath), else pnpm on PATH.
-// `env` is merged onto process.env; pass `undefined` values to delete a variable.
-export function pnpm(args, cwd, { env = {}, quiet = false, allowFail = false, timeout } = {}) {
-  const [cmd, pre] = process.env.npm_execpath
-    ? [process.execPath, [process.env.npm_execpath]]
-    : ['pnpm', []];
-  // Drop the outer `pnpm run` lifecycle variables (npm_config_*, npm_lifecycle_*, npm_execpath, ...).
-  // Inherited, they made a nested pnpm install hang on a 404 in the rehearsal (observed). Proxy
-  // and CA variables are kept.
+// Environment for a nested pnpm: the outer `pnpm run` lifecycle variables (npm_*) are dropped,
+// CI is forced on, and `env` is merged in (undefined deletes a variable). Proxy and CA variables
+// are kept.
+function nestedEnv(env) {
   const merged = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^npm_/i.test(k)));
   merged.CI = 'true';
   for (const [k, v] of Object.entries(env)) {
     if (v === undefined) delete merged[k];
     else merged[k] = v;
   }
+  return merged;
+}
+
+// The pnpm that launched this script (npm_execpath), else pnpm on PATH.
+function pnpmCommand(args) {
+  return process.env.npm_execpath
+    ? [process.execPath, [process.env.npm_execpath, ...args]]
+    : ['pnpm', args];
+}
+
+// Synchronous. Use only when nothing else in this process must answer network requests.
+export function pnpm(args, cwd, { env = {}, quiet = false, allowFail = false } = {}) {
+  const [cmd, cmdArgs] = pnpmCommand(args);
   if (!quiet) console.log(`\n$ pnpm ${args.join(' ')}   (in ${cwd})`);
-  const r = spawnSync(cmd, [...pre, ...args], {
+  const r = spawnSync(cmd, cmdArgs, {
     cwd,
-    env: merged,
+    env: nestedEnv(env),
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'pipe'],
-    timeout, // ms; spawnSync kills the child and sets r.error on expiry
   });
   if (!quiet) {
     if (r.stdout) process.stdout.write(r.stdout);
@@ -42,6 +49,41 @@ export function pnpm(args, cwd, { env = {}, quiet = false, allowFail = false, ti
     throw new Error(`pnpm ${args.join(' ')} failed in ${cwd} (exit ${r.status})`);
   }
   return { ok: r.status === 0, status: r.status, out };
+}
+
+// Asynchronous. Use when this process also serves HTTP (the rehearsal registry): a blocking
+// spawnSync would stop the server from answering the nested pnpm, which then waits until timeout.
+export function pnpmAsync(args, cwd, { env = {}, quiet = false, allowFail = false, timeout } = {}) {
+  const [cmd, cmdArgs] = pnpmCommand(args);
+  if (!quiet) console.log(`\n$ pnpm ${args.join(' ')}   (in ${cwd})`);
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, cmdArgs, { cwd, env: nestedEnv(env), stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    child.stdout.on('data', (d) => (out += d));
+    child.stderr.on('data', (d) => (out += d));
+    let timedOut = false;
+    const timer = timeout ? setTimeout(() => { timedOut = true; child.kill('SIGKILL'); }, timeout) : null;
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      if (allowFail) resolve({ ok: false, status: null, out: err.message });
+      else reject(new Error(`could not run pnpm ${args.join(' ')} in ${cwd}: ${err.message}`));
+    });
+    child.on('close', (status) => {
+      clearTimeout(timer);
+      if (!quiet) process.stdout.write(out);
+      if (timedOut) {
+        const msg = `pnpm ${args.join(' ')} in ${cwd} killed after ${timeout} ms`;
+        if (allowFail) resolve({ ok: false, status: null, out: `${msg}\n${out}` });
+        else reject(new Error(msg));
+        return;
+      }
+      if (status !== 0 && !allowFail) {
+        reject(new Error(`pnpm ${args.join(' ')} failed in ${cwd} (exit ${status})`));
+        return;
+      }
+      resolve({ ok: status === 0, status, out });
+    });
+  });
 }
 
 // Fixture files a consumer needs (same list for every consumer).

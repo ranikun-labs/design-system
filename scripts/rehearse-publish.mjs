@@ -27,6 +27,7 @@ import { fileURLToPath } from 'node:url';
 import {
   CONSUMER_CHECKS,
   pnpm,
+  pnpmAsync,
   writeConsumer,
   writeConsumerWorkspace,
 } from './lib/consumer.mjs';
@@ -141,28 +142,33 @@ function makeConsumer(name, registry, ageExcludes, { minimal = false } = {}) {
     });
   }
   writeConsumerWorkspace(dir, ageExcludes);
-  // Same shape as PUBLISHING.md section 5, scope and host pointed at the local registry.
-  // The token is an env reference only; its value is never written.
+  // Project .npmrc (committed in products): scope registry only, no credential.
+  writeFileSync(join(dir, '.npmrc'), `@ranikun-labs:registry=${registry.base}/\n`);
+  // Credential in a USER-level .npmrc. pnpm 11 refuses to expand ${NODE_AUTH_TOKEN} from a
+  // project .npmrc (observed: "Ignored project-level auth setting ... environment variables are
+  // not expanded in registry credentials that come from a project .npmrc"). The token value is
+  // never written; the file only holds the env reference.
   const authKey = `${registry.base.replace(/^http:/, '')}/`; // //127.0.0.1:PORT/
-  writeFileSync(
-    join(dir, '.npmrc'),
-    [`@ranikun-labs:registry=${registry.base}/`, `${authKey}:_authToken=\${NODE_AUTH_TOKEN}`, ''].join('\n'),
-  );
+  writeFileSync(userConfigPath(dir), `${authKey}:_authToken=\${NODE_AUTH_TOKEN}\n`);
   return dir;
 }
 
+function userConfigPath(dir) {
+  return `${dir}.user.npmrc`; // outside the consumer directory, in the temp root
+}
+
 // A fresh store and metadata cache per scenario, so each install really talks to the registry.
-function install(name, dir, token) {
+async function install(name, dir, token) {
   const store = join(tmp, `${name}-store`);
   const cache = join(tmp, `${name}-cache`);
-  const env = { NODE_AUTH_TOKEN: token };
-  const r = pnpm(['install', '--store-dir', store, '--cache-dir', cache], dir, {
+  const env = { NODE_AUTH_TOKEN: token, NPM_CONFIG_USERCONFIG: userConfigPath(dir) };
+  const r = await pnpmAsync(['install', '--store-dir', store, '--cache-dir', cache], dir, {
     env,
     quiet: true,
     allowFail: true,
-    timeout: 300_000, // a hung install must not hang the rehearsal
+    timeout: 600_000, // a hung install must not hang the rehearsal
   });
-  if (r.status === null) console.log(`install ${name} did not finish in 300s (killed): ${r.out.slice(0, 200)}`);
+  if (r.status === null) console.log(`install ${name} did not finish in 600s (killed): ${r.out.slice(0, 200)}`);
   return r;
 }
 
@@ -188,13 +194,13 @@ try {
   const ageEx = [AGE_EXCLUDE];
   const dirA1 = makeConsumer('a1-no-token', registry, ageEx, { minimal: true });
   const logA1 = registry.log.length;
-  const a1 = install('a1', dirA1, undefined);
+  const a1 = await install('a1', dirA1, undefined);
   const a1Log = registry.log.slice(logA1);
   console.log(`\n--- a1 (NODE_AUTH_TOKEN unset) exit=${a1.status}\n${tail(a1.out)}\nregistry:\n${registryLines(registry.log, logA1)}`);
 
   const dirA2 = makeConsumer('a2-wrong-token', registry, ageEx, { minimal: true });
   const logA2 = registry.log.length;
-  const a2 = install('a2', dirA2, WRONG_TOKEN);
+  const a2 = await install('a2', dirA2, WRONG_TOKEN);
   console.log(`\n--- a2 (wrong token) exit=${a2.status}\n${tail(a2.out)}\nregistry:\n${registryLines(registry.log, logA2)}`);
   const a2Got401 = registry.log.slice(logA2).some((e) => e.auth === 'wrong');
   record(
@@ -206,13 +212,13 @@ try {
   // B. Dummy token, NO exclusion: observe minimumReleaseAge with packument time = now.
   const dirB = makeConsumer('b-no-exclusion', registry, []);
   const logB = registry.log.length;
-  const b = install('b', dirB, TOKEN);
+  const b = await install('b', dirB, TOKEN);
   console.log(`\n--- b (token, no exclusion) exit=${b.status}\n${tail(b.out, 20)}\nregistry:\n${registryLines(registry.log, logB)}`);
 
   // C. Dummy token, WITH the exclusion entry.
   const dirC = makeConsumer('c-exclusion', registry, [AGE_EXCLUDE]);
   const logC = registry.log.length;
-  const c = install('c', dirC, TOKEN);
+  const c = await install('c', dirC, TOKEN);
   const cReqs = registry.log.slice(logC);
   console.log(`\n--- c (token, exclusion ${AGE_EXCLUDE}) exit=${c.status}\n${tail(c.out, 20)}\nregistry:\n${registryLines(registry.log, logC)}`);
 
@@ -237,7 +243,7 @@ try {
   if (c.ok) {
     const dOut = [];
     for (const args of CONSUMER_CHECKS) {
-      const r = pnpm(args, dirC, { quiet: true, allowFail: true });
+      const r = await pnpmAsync(args, dirC, { quiet: true, allowFail: true, timeout: 900_000 });
       dOut.push(`${args.join(' ')}: exit=${r.status}`);
       if (!r.ok) {
         console.log(`\n--- ${args.join(' ')} failed\n${tail(r.out, 30)}`);
@@ -251,17 +257,21 @@ try {
   }
 
   const lock = readFileSync(join(dirC, 'pnpm-lock.yaml'), 'utf8');
-  const lockLines = lock.split('\n').filter((l) => l.includes(PKG) || l.includes(`react-ui@${VERSION}`));
+  // The lock entry for the package: pnpm records the integrity; it omits the tarball URL when the
+  // URL follows the registry's standard layout (observed), so the URL is reported, not required.
+  const lockLines = lock.split('\n');
+  const at = lockLines.findIndex((l) => l.startsWith(`  '${PKG}@${VERSION}`));
+  const block = at < 0 ? [] : lockLines.slice(at, at + 6);
   const hasIntegrity = lock.includes(registry.integrity);
   const hasTarball = lock.includes(`/${PKG}/-/react-ui-${VERSION}.tgz`);
   const leak = spawnSync('grep', ['-rIl', '-e', TOKEN, '-e', WRONG_TOKEN, dirC], { encoding: 'utf8' });
   const leakFiles = leak.stdout.trim();
   record(
     'e. lockfile records tarball + integrity, no token in consumer dir',
-    c.ok && hasIntegrity && hasTarball && leakFiles === '' ? 'PASS' : 'FAIL',
-    `lock integrity recorded=${hasIntegrity}, tarball URL recorded=${hasTarball}; token string found in: ${leakFiles || 'nothing (grep over consumer dir, including node_modules, exit ' + leak.status + ')'}. Lock lines: ${lockLines.slice(0, 4).join(' / ') || '(none)'}`,
+    c.ok && hasIntegrity && leakFiles === '' ? 'PASS' : 'FAIL',
+    `lock integrity (${registry.integrity.slice(0, 20)}...) recorded=${hasIntegrity}; tarball URL in lock=${hasTarball} (informational); token string found in: ${leakFiles || 'nothing (grep over consumer dir incl. node_modules, grep exit ' + leak.status + ')'}. Lock entry: ${block.join(' | ') || '(none)'}`,
   );
-  console.log(`\nlockfile lines for ${PKG}:\n${lockLines.join('\n') || '(none)'}`);
+  console.log(`\nlock entry for ${PKG}@${VERSION}:\n${block.join('\n') || '(none)'}`);
 } catch (err) {
   record('rehearsal', 'FAIL', err.message);
 } finally {
