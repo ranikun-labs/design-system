@@ -1,0 +1,9 @@
+/*
+ * @ranikun-labs/react-ui — Tailwind CSS v4 class detection entry.
+ * Consumers add ONE line after `@import "tailwindcss";`:
+ *   @import "@ranikun-labs/react-ui/source.css";
+ * This file only registers the package's built output as a Tailwind source.
+ * It deliberately defines no reset, no :root tokens and no styles: the product
+ * owns Brand, Density, Theme (light/dark) variables and its global CSS.
+ */
+@source "./dist";
