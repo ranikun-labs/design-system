@@ -3,9 +3,10 @@
 // from the consumer project's directory (it reads ./dist/modules.json, emitted by the
 // module-manifest plugin in vite.config.ts).
 //
-// Copies are identified by their package root directory (realpath), not by version or by
-// the pnpm store layout, so npm/yarn/hoisted/nested installs are counted too (see
-// react-copies.mjs). 0 copies FAILS: it never passes by mistake.
+// Copies are identified by the package root path named in each module id, not by version or
+// by the pnpm store layout (see react-copies.mjs). Real-build verification covers Vite 8 +
+// pnpm; other install layouts and Rollup-style ids are covered by synthetic-id tests only.
+// 0 copies FAILS: it never passes by mistake.
 // CHECK_BUNDLE_MODULES=<file> reads a module list other than ./dist/modules.json (tests only).
 import { readFileSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';

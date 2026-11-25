@@ -173,7 +173,7 @@ fixture는 패키지 폴더 밖(`fixtures/`)에 있습니다. 패키지 폴더 �
   - ① 패키지 위치와 앱 위치에서 resolve한 `react`·`react-dom`·`react/jsx-runtime` 실경로 비교
   - ② 패키지 쪽 React로 호출한 `useContext`가 앱 Context 값을 읽는지
   - ③ `renderToString` SSR(동작 확인용. 중복 검출 시험은 아님)
-  - ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지, 패키지 `dist`에 React 구현이 없는지(`fixtures/react-ui-consumer/scripts/check-bundle.mjs`). 복사본은 버전이 아니라 패키지 루트 디렉터리(realpath)로 셉니다. 같은 버전이라도 경로가 다르면 두 벌로 셉니다. pnpm·npm·yarn·호이스팅된 설치 모두 같은 방식입니다(`react-copies.mjs`, 시험: `pnpm verify:bundle-check`).
+  - ④ 빌드 번들의 모듈 목록에서 `react`·`react-dom`이 각각 한 벌인지, 패키지 `dist`에 React 구현이 없는지(`fixtures/react-ui-consumer/scripts/check-bundle.mjs`). 복사본은 버전이 아니라 번들 모듈 id가 가리키는 패키지 루트 경로로 셉니다. 같은 버전이라도 경로가 다르면 두 벌로 셉니다(`react-copies.mjs`). 실제 빌드 검증은 Vite 8·pnpm·기본 resolve 설정 기준입니다. npm·yarn·Rollup 기반 Vite의 id 형태는 합성 id 시험(`react-copies.test.mjs`)으로만 확인했습니다(`pnpm verify:bundle-check`).
   - ⑤ `source.css`의 효과(`fixtures/react-ui-consumer/scripts/check-source.mjs`): Tailwind CLI로 자동 소스 탐지를 끈 채(`source(none)`) CSS를 컴파일합니다. `source.css`를 import하면 패키지 클래스 8개가 모두 생성되고, import하지 않으면 0개여야 합니다(음성 대조). `index.d.ts` 주석에만 있는 클래스(`rounded-none` 등)는 생성되지 않아야 합니다. `@source`를 `./dist`로 넓히거나 지우면 실패하는 것을 확인했습니다.
   - Vite 빌드 CSS로 클래스 생성을 확인하지 않는 이유: `@tailwindcss/vite`가 모듈 그래프에서도 클래스를 찾아, `source.css` 없이도 통과하기 때문입니다.
   - `react-ui-consumer-react-next`에서 injected를 지우면 ①②가 실패하는 것을 확인했습니다. 이 fixture는 "앱 React와 패키지 devDependency React가 서로 다르다"는 전제도 시험하므로, 두 버전이 우연히 같아져도 조용히 무력해지지 않습니다.
