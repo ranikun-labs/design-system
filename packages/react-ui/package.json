@@ -36,12 +36,18 @@
     "test": "vitest run"
   },
   "peerDependencies": {
+    "@types/react": "^19.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
+  },
   "dependencies": {
-    "clsx": "2.1.1",
-    "tailwind-merge": "3.6.0"
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "7.0.0",
