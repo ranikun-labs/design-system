@@ -220,7 +220,7 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 
 | job | 권한·환경 | 하는 일 |
 |---|---|---|
-| `verify` | `contents: read`, 환경 없음, 토큰 없음 | 고정 lockfile 설치 → typecheck, test, `verify:consumer`, `verify:bundle-check`, `verify:react-mismatch`, `verify:pack`, `verify:publish-rehearsal`, `verify:manifest`. `pnpm pack`으로 tarball을 만들고 `scripts/publish-version-check.mjs`와 함께 artifact `react-ui-publish-bundle`로 올림 |
+| `verify` | `contents: read`, 환경 없음, 토큰 없음 | 고정 lockfile 설치 → typecheck, test, `verify:consumer`, `verify:bundle-check`, `verify:react-mismatch`, `verify:pack`, `verify:publish-rehearsal`, `verify:manifest`. `pnpm pack`으로 tarball만 만들어 artifact `react-ui-publish-bundle`로 올리고, tarball의 sha256을 job output `tgz_sha256`으로 냄. 검사 스크립트는 artifact에 넣지 않음 |
 | `publish` | `needs: verify`, `environment: react-ui-publish`, `packages: write` | 같은 커밋(`github.sha`)에서 검사 스크립트 한 파일만 sparse checkout. 설치·빌드 없음. artifact tgz의 sha256을 verify 출력과 대조 → 가드 → 사전 검사 → 게시(또는 dry run) → 사후 검사. 토큰은 이 job의 단계에만 주입 |
 
 - 입력 `dry_run`(기본 `true`). `true`면 `npm publish --dry-run`만 하고, 사전 검사는 정보용(실패해도 계속), 사후 검사는 건너뜁니다.
