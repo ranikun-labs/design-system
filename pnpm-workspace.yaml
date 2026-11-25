@@ -1,0 +1,19 @@
+packages:
+  - packages/react-ui
+  - packages/react-ui/fixtures/consumer
+
+# pnpm 11 blocks dependency build scripts until each is listed here.
+# esbuild is tsup's bundler; it needs its postinstall to place the platform binary.
+allowBuilds:
+  esbuild: true
+
+# The consumer fixture installs the package as an injected copy (see its package.json
+# dependenciesMeta) so peers resolve like a real install. Re-sync that copy after `build`.
+syncInjectedDepsAfterScripts:
+  - build
+
+# Same exclusions as finance-harness-fe / carelog-fe (pnpm 11 minimumReleaseAge).
+minimumReleaseAgeExclude:
+  - '@vitejs/plugin-react@6.0.4'
+  - react-dom@19.2.8
+  - react@19.2.8

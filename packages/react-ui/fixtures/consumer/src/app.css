@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/* One line is all a consumer adds for class detection in the package. */
+@import '@ranikun-labs/react-ui/source.css';
+
+/*
+ * The PRODUCT owns Brand / Density / Theme. The package defines none of this.
+ * Values below mirror finance-harness-fe@2ae32e3 src/styles/globals.css (Light).
+ */
+@theme {
+  --radius-badge: 6px;
+  --radius-control: 10px;
+  --radius-inset: 12px;
+  --radius-card: 16px;
+  --radius-sheet: 24px;
+}
+
+:root {
+  --page: #f2f4f6;
+  --card: #ffffff;
+  --card-foreground: #191f28;
+  --inset: #f2f4f6;
+  --text-secondary: #4e5968;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-inset: var(--inset);
+  --color-text-secondary: var(--text-secondary);
+}
+
+@utility type-content-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+@utility type-supporting {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
