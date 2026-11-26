@@ -16,9 +16,13 @@
 //   d. consumer typecheck, test, build, check:bundle, check:source
 //   e. the lockfile records the integrity; the token string is absent from the whole temp root
 //   f. publish version guard (scripts/publish-version-check.mjs): pre-check refuses an existing
-//      version, allows a new one, treats 404 as not published, and fails without a token;
-//      post-check confirms presence/absence
-// Observation only (not a check): minimumReleaseAgeStrict: true without the exclusion.
+//      version, allows a new one, treats 404 as not published, fails without a token, times out
+//      and rejects malformed responses (exit 2); post-check confirms presence, and with
+//      --expect-integrity the served dist.integrity (match -> 0, mismatch -> 1, missing -> 2)
+//   g. frozen-lockfile install with the lockfile from run c: exits 0 and changes neither
+//      pnpm-lock.yaml nor pnpm-workspace.yaml
+// Observations only (not checks): minimumReleaseAgeStrict: true without the exclusion; g2 = the
+// frozen install after the exclusion is removed from pnpm-workspace.yaml (output printed verbatim).
 //
 // Set REHEARSE_KEEP=1 to keep the temp dirs.
 import { createHash } from 'node:crypto';
@@ -103,6 +107,11 @@ function startRegistry(tarball, manifest) {
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       send(405, 'text/plain', '');
+      return;
+    }
+    if (path === '/@ranikun-labs/nointegrity') {
+      // A versions entry without dist.integrity: an integrity comparison cannot be made (exit 2).
+      send(200, 'application/json', JSON.stringify({ name: '@ranikun-labs/nointegrity', versions: { [VERSION]: {} } }));
       return;
     }
     if (path === '/@ranikun-labs/malformed') {
@@ -198,11 +207,11 @@ function userConfigPath(dir) {
 }
 
 // A fresh store and metadata cache per scenario, so each install really talks to the registry.
-async function install(name, dir, token) {
+async function install(name, dir, token, extraArgs = []) {
   const store = join(tmp, `${name}-store`);
   const cache = join(tmp, `${name}-cache`);
   const env = { NODE_AUTH_TOKEN: token, NPM_CONFIG_USERCONFIG: userConfigPath(dir) };
-  const r = await pnpmAsync(['install', '--store-dir', store, '--cache-dir', cache], dir, {
+  const r = await pnpmAsync(['install', ...extraArgs, '--store-dir', store, '--cache-dir', cache], dir, {
     env,
     quiet: true,
     allowFail: true,
@@ -351,6 +360,17 @@ try {
     .then((r) => fCases.push({ label: 'pre malformed 200 {}', code: r.code, expect: 2, detail: r.detail }));
   await checkVersion({ registry: registry.base, name: '@ranikun-labs/slow', version: NEXT_VERSION, token: TOKEN, timeoutMs: 500 })
     .then((r) => fCases.push({ label: 'pre slow endpoint, 500 ms timeout', code: r.code, expect: 2, detail: r.detail }));
+  // Integrity of the verified tarball, as the workflow computes it: sha512-<base64>.
+  const verifiedIntegrity = registry.integrity;
+  await checkVersion({ registry: registry.base, name: PKG, version: VERSION, token: TOKEN, expectPresent: true, expectIntegrity: verifiedIntegrity })
+    .then((r) => fCases.push({ label: 'post 0.1.0 integrity equals verified tarball', code: r.code, expect: 0, detail: r.detail }));
+  const otherIntegrity = `sha512-${createHash('sha512').update('not the verified tarball').digest('base64')}`;
+  await checkVersion({ registry: registry.base, name: PKG, version: VERSION, token: TOKEN, expectPresent: true, expectIntegrity: otherIntegrity })
+    .then((r) => fCases.push({ label: 'post 0.1.0 integrity differs', code: r.code, expect: 1, detail: r.detail }));
+  await checkVersion({ registry: registry.base, name: '@ranikun-labs/nointegrity', version: VERSION, token: TOKEN, expectPresent: true, expectIntegrity: verifiedIntegrity })
+    .then((r) => fCases.push({ label: 'post version without dist.integrity', code: r.code, expect: 2, detail: r.detail }));
+  await checkVersion({ registry: registry.base, name: PKG, version: VERSION, token: TOKEN, expectIntegrity: verifiedIntegrity })
+    .then((r) => fCases.push({ label: 'expect-integrity without expect-present', code: r.code, expect: 2, detail: r.detail }));
   const fPaths = registry.log.slice(logF);
   const pathsOk = fPaths.length > 0 && fPaths.every((e) => e.rawPath.startsWith('/@ranikun-labs%2f'));
   const fPass = fCases.every((x) => x.code === x.expect) && pathsOk;
@@ -359,6 +379,28 @@ try {
     fPass ? 'PASS' : 'FAIL',
     `${fCases.map((x) => `${x.label}: exit=${x.code} (expected ${x.expect}) ${x.detail}`).join(' | ')} | request paths the script sent (raw): ${[...new Set(fPaths.map((e) => e.rawPath))].join(', ')}; all start with /@ranikun-labs%2f: ${pathsOk}`,
   );
+
+  // G. frozen-lockfile with the lockfile written by run c (explicit exclusion present).
+  //    g1 must pass: the install succeeds and neither the lockfile nor pnpm-workspace.yaml changes.
+  //    g2 (exclusion removed from pnpm-workspace.yaml, packument still "now") is an observation only.
+  const lockG = readFileSync(join(dirC, 'pnpm-lock.yaml'), 'utf8');
+  const wsG = readFileSync(join(dirC, 'pnpm-workspace.yaml'), 'utf8');
+  const g1 = await install('g1', dirC, TOKEN, ['--frozen-lockfile']);
+  const g1Same = readFileSync(join(dirC, 'pnpm-lock.yaml'), 'utf8') === lockG
+    && readFileSync(join(dirC, 'pnpm-workspace.yaml'), 'utf8') === wsG;
+  record(
+    'g. frozen-lockfile install with the explicit exclusion (lockfile from run c)',
+    g1.ok && g1Same ? 'PASS' : 'FAIL',
+    `g1: exit=${g1.status}; pnpm-lock.yaml and pnpm-workspace.yaml unchanged: ${g1Same}. Last output lines: ${tail(g1.out, 3).replace(/\n/g, ' | ')}`,
+  );
+  writeFileSync(join(dirC, 'pnpm-workspace.yaml'), wsG.split('\n').filter((l) => !l.includes(AGE_EXCLUDE)).join('\n'));
+  const wsG2 = readFileSync(join(dirC, 'pnpm-workspace.yaml'), 'utf8');
+  const g2 = await install('g2', dirC, TOKEN, ['--frozen-lockfile']);
+  const g2LockChanged = readFileSync(join(dirC, 'pnpm-lock.yaml'), 'utf8') !== lockG;
+  const g2WsChanged = readFileSync(join(dirC, 'pnpm-workspace.yaml'), 'utf8') !== wsG2;
+  console.log(`\nOBSERVATION (not a check) g2: frozen-lockfile install after removing '${AGE_EXCLUDE}' from pnpm-workspace.yaml`);
+  console.log(`exit=${g2.status}; pnpm-lock.yaml changed: ${g2LockChanged}; pnpm-workspace.yaml changed by the install: ${g2WsChanged}`);
+  console.log(`output (last 12 lines):\n${tail(g2.out, 12)}`);
 } catch (err) {
   record('rehearsal', 'FAIL', err.message);
 } finally {
