@@ -56,6 +56,15 @@
 - **미래 마이그레이션 후보 (v1.0.0 원본 기준):** 원본은 Teal, Compact, 카드 16 / 컨트롤 10을 후보로 두고 별도 승인이 필요하다고 적습니다(`docs/02-foundation.md` §2, `docs/10-followups.md` §5·CM-3). 현재 적용 상태는 위 "이후 변경"과 "적용 현황" 표를 보세요.
 - **비규범 데스크톱:** 데스크톱 참고 시안 `care-customer-desktop-light`는 비규범입니다(FN-11, `AI_START_HERE.md` §4).
 
+## v1.1 후보 (제품 검증 후 승격)
+
+Finance F3 작업에서 나온 후보입니다 [Owner 제공]. 실제 제품에서 검증된 것만 공용 라이브러리로 올립니다. 제품 고유의 라우터, 업무 상태, API는 공용 라이브러리에 억지로 넣지 않습니다.
+
+- focus ring 표시
+- ConfirmDialog
+- useLeaveGuard
+- 화면 전환 동작
+
 ## Owner 결정이 남은 항목
 
 - 없음. Registry와 `AI_START_HERE.md` 책임은 RPL-148에서 정리됐습니다(2026-11-24).

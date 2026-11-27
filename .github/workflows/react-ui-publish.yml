@@ -1,0 +1,227 @@
+name: React UI publish
+
+# 수동 실행 전용(workflow_dispatch). PR·push로는 실행되지 않는다.
+# 기본값 dry_run=true: 아무것도 업로드하지 않는다.
+#
+# 두 job으로 나눈다.
+#   verify  : 권한 contents: read, 환경 없음, 토큰 없음. tarball을 한 번 pack하고 같은 파일을 검증한 뒤 artifact로 올리고 sha256을 낸다.
+#             이 job은 서드파티 코드(설치, 빌드, 시험)를 실행하므로 tarball 자체의 무결성을 보장하지 않는다.
+#   publish : verify 뒤에만 실행. packages: write. 같은 커밋에서 검사 스크립트 한 파일만 체크아웃한다(설치·빌드 없음).
+#             artifact tgz의 sha256을 verify 출력과 대조한 뒤에만 가드·게시한다.
+#
+# 승인 모델 (절차적 게이트이지 보안 경계가 아니다):
+# - 실제 게시는 Owner(저장소의 유일한 collaborator)가 main 브랜치에서 수동으로 실행한다. 실행 전에 (1) private 해제를
+#   담은 별도 Owner 승인 PR이 머지되어 있어야 하고, (2) 저장소 변수 REACT_UI_PUBLISHER에 Owner의 GitHub 로그인명을
+#   설정해 두어야 한다. publish job의 첫 단계는 최초·현재 실행자가 모두 변수와 일치하는
+#   새 main workflow_dispatch(run_attempt=1)만 허용한다. 실패 후 레지스트리 상태를 확인하고 새로 dispatch한다.
+# - 환경 보호 규칙(required reviewers)은 쓰지 않는다. Free·Pro·Team 플랜의 private 저장소에서는 required reviewers가
+#   제공되지 않는다 [Owner 제공]. 따라서 미지원 기능을 승인 경계로 보지 않는다.
+# - 이 게이트는 실수 방지와 기록이다. 저장소 쓰기 권한자는 워크플로 파일을 바꿔 조건을 지울 수 있다.
+# - dry_run=true는 변수 없이도 실행된다(업로드하지 않음). 실제 게시만 fail-closed로 둔다.
+# - 현재 package.json은 private: true다. 가드가 막는다. dry_run도 npm·pnpm 모두 private을 거부하지 않고 exit 0이다.
+# - 이 워크플로는 아직 한 번도 실행하지 않았다(NOT_RUN). 절차는 packages/react-ui/PUBLISHING.md 12절.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true: 업로드 없이 확인만. false: 실제 게시(Owner 승인 후에만)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: react-ui-publish
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      tgz_sha256: ${{ steps.bundle.outputs.tgz_sha256 }}
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+        with:
+          version: 11.15.1
+          run_install: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.1
+          cache: pnpm
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm run typecheck
+      - name: Unit tests
+        run: pnpm run test
+      - name: Workspace consumer
+        run: pnpm run verify:consumer
+      - name: Bundle check regression
+        run: pnpm run verify:bundle-check
+      - name: React version mismatch regression
+        run: pnpm run verify:react-mismatch
+      - name: Build the publish tarball and record its sha256
+        id: bundle
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/publish-bundle"
+          mkdir -p "$out"
+          pnpm --filter @ranikun-labs/react-ui pack --pack-destination "$out"
+          shopt -s nullglob
+          tarballs=("$out"/*.tgz)
+          if [ "${#tarballs[@]}" -ne 1 ]; then
+            echo "::error::expected exactly one publish tarball"
+            exit 1
+          fi
+          tgz="${tarballs[0]}"
+          sha=$(sha256sum "$tgz" | awk '{print $1}')
+          echo "tarball sha256: $sha"
+          echo "tgz_path=$tgz" >> "$GITHUB_OUTPUT"
+          echo "tgz_sha256=$sha" >> "$GITHUB_OUTPUT"
+      - name: Pack verification
+        env:
+          TGZ: ${{ steps.bundle.outputs.tgz_path }}
+        run: pnpm run verify:pack "$TGZ"
+      - name: Publish rehearsal (local registry, nothing published)
+        env:
+          TGZ: ${{ steps.bundle.outputs.tgz_path }}
+        run: pnpm run verify:publish-rehearsal "$TGZ"
+      - name: Manifest integrity
+        run: pnpm run verify:manifest
+      - name: Verify tarball after pack and rehearsal checks
+        env:
+          TGZ: ${{ steps.bundle.outputs.tgz_path }}
+          EXPECTED_SHA256: ${{ steps.bundle.outputs.tgz_sha256 }}
+        run: printf '%s  %s\n' "$EXPECTED_SHA256" "$TGZ" | sha256sum --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: react-ui-publish-bundle
+          path: ${{ steps.bundle.outputs.tgz_path }}
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Publisher check (fail closed for a real publish)
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          PUBLISHER: ${{ vars.REACT_UI_PUBLISHER }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "dry run: publisher check not required (nothing is uploaded). actor=$ACTOR"
+            exit 0
+          fi
+          if [ "$DRY_RUN" != "false" ] || [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$REF" != "refs/heads/main" ] || [ "$RUN_ATTEMPT" != "1" ]; then
+            echo "::error::실제 게시는 main에서 시작한 새 workflow_dispatch 실행에서만 허용됩니다."
+            exit 1
+          fi
+          if [ -z "$PUBLISHER" ]; then
+            echo "::error::REACT_UI_PUBLISHER 저장소 변수가 설정되지 않았습니다. Owner가 자신의 GitHub 로그인명을 설정한 뒤에만 실제 게시할 수 있습니다. 게시를 중단합니다."
+            exit 1
+          fi
+          if [ "$PUBLISHER" != "$ACTOR" ] || [ "$PUBLISHER" != "$TRIGGERING_ACTOR" ]; then
+            echo "::error::최초 실행자와 현재 실행자 모두 REACT_UI_PUBLISHER와 일치해야 합니다. 게시를 중단합니다."
+            exit 1
+          fi
+          echo "publisher check passed: $ACTOR"
+      # Only the version-check script is taken, from the same commit that verify ran. No install, no build.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: scripts/publish-version-check.mjs
+          sparse-checkout-cone-mode: false
+          path: src
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: react-ui-publish-bundle
+          path: bundle
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.1
+          registry-url: https://npm.pkg.github.com
+          scope: '@ranikun-labs'
+      - name: Verify the tarball hash from verify, then guard (read package.json from inside the tarball)
+        id: guard
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          EXPECTED_SHA256: ${{ needs.verify.outputs.tgz_sha256 }}
+        run: |
+          set -euo pipefail
+          count=$(ls bundle/*.tgz | wc -l)
+          if [ "$count" != "1" ]; then echo "::error::expected exactly one tarball, found $count"; exit 1; fi
+          tgz=$(ls bundle/*.tgz)
+          actual=$(sha256sum "$tgz" | awk '{print $1}')
+          if [ "$actual" != "$EXPECTED_SHA256" ]; then
+            echo "::error::tarball sha256 mismatch between verify ($EXPECTED_SHA256) and publish ($actual). Stop."
+            exit 1
+          fi
+          echo "tarball sha256 matches verify: $actual"
+          tar -xOzf "$tgz" package/package.json > "$RUNNER_TEMP/pkg.json"
+          name=$(node -p "require(process.argv[1]).name" "$RUNNER_TEMP/pkg.json")
+          version=$(node -p "require(process.argv[1]).version" "$RUNNER_TEMP/pkg.json")
+          private=$(node -p "require(process.argv[1]).private === true" "$RUNNER_TEMP/pkg.json")
+          echo "tarball=$tgz name=$name version=$version private=$private dry_run=$DRY_RUN"
+          if [ "$name" != "@ranikun-labs/react-ui" ]; then echo "::error::unexpected package name"; exit 1; fi
+          if [ "$DRY_RUN" != "true" ] && [ "$private" = "true" ]; then
+            echo "::error::Owner 승인 후 private 해제 필요: packages/react-ui/package.json의 \"private\": true를 제거한 변경이 main에 머지돼야 실제 게시할 수 있습니다. 게시를 중단합니다."
+            exit 1
+          fi
+          integrity=$(node -e "const c=require('crypto'),f=require('fs');process.stdout.write('sha512-'+c.createHash('sha512').update(f.readFileSync(process.argv[1])).digest('base64'))" "$tgz")
+          echo "tarball_path=$tgz" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "integrity=$integrity" >> "$GITHUB_OUTPUT"
+      - name: Pre-publish check - refuse if this version already exists (informational in dry run)
+        continue-on-error: ${{ inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.guard.outputs.version }}
+        run: |
+          set -euo pipefail
+          node src/scripts/publish-version-check.mjs --registry https://npm.pkg.github.com --name @ranikun-labs/react-ui --version "$VERSION"
+      - name: Publish (dry run or real)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          TGZ: ${{ steps.guard.outputs.tarball_path }}
+        run: |
+          set -euo pipefail
+          # The tarball is the one verify built and whose hash matched. No lifecycle scripts run here.
+          if [ "$DRY_RUN" = "true" ]; then
+            npm publish "$TGZ" --dry-run --ignore-scripts --registry https://npm.pkg.github.com
+          else
+            npm publish "$TGZ" --ignore-scripts --registry https://npm.pkg.github.com
+          fi
+      - name: Post-publish check - the version must now exist, with the integrity of the verified tarball
+        if: ${{ !inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.guard.outputs.version }}
+          INTEGRITY: ${{ steps.guard.outputs.integrity }}
+        run: |
+          set -euo pipefail
+          node src/scripts/publish-version-check.mjs --registry https://npm.pkg.github.com --name @ranikun-labs/react-ui --version "$VERSION" --expect-present --expect-integrity "$INTEGRITY"

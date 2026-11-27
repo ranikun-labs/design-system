@@ -14,6 +14,7 @@
     "verify:react-mismatch": "pnpm --filter @ranikun-labs/react-ui build && pnpm --filter react-ui-consumer-react-next typecheck && pnpm --filter react-ui-consumer-react-next test",
     "verify:bundle-check": "pnpm --filter @ranikun-labs/react-ui build && pnpm --filter react-ui-consumer test:scripts && pnpm --filter react-ui-consumer build && pnpm --filter react-ui-consumer check:bundle",
     "verify:pack": "node scripts/verify-pack.mjs",
+    "verify:publish-rehearsal": "node scripts/rehearse-publish.mjs",
     "verify:manifest": "sha256sum -c MANIFEST.sha256 --quiet"
   }
 }

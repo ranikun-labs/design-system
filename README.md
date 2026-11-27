@@ -10,6 +10,7 @@ Ranikun Labs 제품이 함께 쓰는 **디자인 계약의 정본 저장소**입
   - ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
   - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet` (215개 파일)
 - **등록용 관리 파일 (원본 밖):** `README.md`, `products.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`
+- **종료 게이트 (별도 추적):** v1.0.0 원격 태그 푸시는 아직 HTTP 403으로 막혀 있습니다 [Owner 제공]. 이 게이트는 원본 검증과 분리해 따로 추적합니다.
 - **구현 패키지 (원본 밖):** `packages/react-ui/`, 검증용 `fixtures/`·`scripts/`, CI `.github/workflows/`, workspace 설정 `package.json`·`pnpm-workspace.yaml`·`pnpm-lock.yaml`·`.gitignore`
   - 원본 216개 파일과 `MANIFEST.sha256` 검증 대상은 바뀌지 않습니다.
 
