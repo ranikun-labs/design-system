@@ -1,7 +1,7 @@
 // Local registry rehearsal for the first @ranikun-labs/react-ui publish.
 //
 // Nothing is published. A tiny registry runs on 127.0.0.1 (random port) and serves ONLY
-// @ranikun-labs/react-ui: a packument and the `pnpm pack` tarball of this checkout. Every
+// @ranikun-labs/react-ui: a packument and the supplied tarball (or a local pack when run standalone). Every
 // request needs `Authorization: Bearer <token>`. Temp consumers (outside the repo) pin
 // "@ranikun-labs/react-ui": "0.1.0". The project .npmrc holds only the scope registry line; the
 // credential sits in a user-level .npmrc (pnpm 11 ignores ${NODE_AUTH_TOKEN} in a project .npmrc).
@@ -30,7 +30,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   CONSUMER_CHECKS,
@@ -229,10 +229,13 @@ const AGE_MSG = /Added \d+ entr(?:y|ies) to minimumReleaseAgeExclude/;
 // ---- main --------------------------------------------------------------------------------
 
 try {
-  // 1. Pack the package exactly as the publish would (prepack builds dist/).
-  pnpm(['--filter', PKG, 'pack', '--pack-destination', tmp], root, { quiet: true });
-  const tgz = join(tmp, 'ranikun-labs-react-ui-0.1.0.tgz');
+  const suppliedTarball = process.argv[2];
+  if (!suppliedTarball) {
+    pnpm(['--filter', PKG, 'pack', '--pack-destination', tmp], root, { quiet: true });
+  }
+  const tgz = suppliedTarball ? resolve(suppliedTarball) : join(tmp, 'ranikun-labs-react-ui-0.1.0.tgz');
   const manifest = JSON.parse(tarballFile(tgz, 'package.json'));
+  if (manifest.name !== PKG) throw new Error(`packed name ${manifest.name} != ${PKG}`);
   if (manifest.version !== VERSION) throw new Error(`packed version ${manifest.version} != ${VERSION}`);
   // Every nested install must use the pinned pnpm. Check it from the repo root (which pins it).
   const rootVersion = pnpm(['--version'], root, { quiet: true }).out.trim();
