@@ -234,32 +234,26 @@ Owner가 조직 Settings와 Billing에서 확인합니다. 아래는 모두 [NOT
 
 | job | 권한·환경 | 하는 일 |
 |---|---|---|
-| `verify` | `contents: read`, 환경 없음, 토큰 없음 | 고정 lockfile 설치 → typecheck, test, `verify:consumer`, `verify:bundle-check`, `verify:react-mismatch`, `verify:pack`, `verify:publish-rehearsal`, `verify:manifest`. `pnpm pack`으로 tarball만 만들어 artifact `react-ui-publish-bundle`로 올리고, tarball의 sha256을 job output `tgz_sha256`으로 냄. 검사 스크립트는 artifact에 넣지 않음 |
-| `publish` | `needs: verify`, 보호 환경 없음, `packages: write` | 같은 커밋(`github.sha`)에서 검사 스크립트 한 파일만 sparse checkout. 설치·빌드 없음. artifact tgz의 sha256을 verify 출력과 대조 → 실행자 확인(실제 게시만) → 가드 → 사전 검사 → 게시(또는 dry run) → 사후 검사. 토큰은 이 job의 단계에만 주입 |
+| `verify` | `contents: read`, 환경 없음, 토큰 없음 | 고정 lockfile 설치 → typecheck, test, `verify:consumer`, `verify:bundle-check`, `verify:react-mismatch` → 한 번만 `pnpm pack`. 같은 tarball을 `verify:pack`과 `verify:publish-rehearsal`에 전달. `verify:manifest`와 tarball 해시 재대조 후 파일을 artifact `react-ui-publish-bundle`로 올리고 최초 SHA-256을 job output `tgz_sha256`으로 냄. 검사 스크립트는 artifact에 넣지 않음 |
+| `publish` | `needs: verify`, 보호 환경 없음, `packages: write` | 같은 커밋(`github.sha`)에서 검사 스크립트 한 파일만 sparse checkout. 설치·빌드 없음. 실행자·새 실행 확인(실제 게시만) → artifact tgz의 SHA-256을 verify 출력과 대조 → 가드 → 사전 검사 → 게시(또는 dry run) → 사후 검사. 토큰은 이 job의 단계에만 주입 |
 
-- 입력 `dry_run`(기본 `true`). `true`면 `npm publish --dry-run`만 하고, 사전 검사는 정보용(실패해도 계속), 사후 검사는 건너뜁니다. 실제 게시(`false`)는 첫 단계에서 실행자와 저장소 변수 `REACT_UI_PUBLISHER`를 대조하며, 변수가 없거나 다르면 실패합니다. dry run은 업로드하지 않으므로 변수 없이 실행됩니다.
+- 입력 `dry_run`(기본 `true`). `true`면 `npm publish --dry-run`만 하고, 사전 검사는 정보용(실패해도 계속), 사후 검사는 건너뜁니다. 실제 게시(`false`)는 새 `main` `workflow_dispatch` 실행(`github.run_attempt == 1`)에서만 허용되며, `github.actor`와 `github.triggering_actor` 모두 저장소 변수 `REACT_UI_PUBLISHER`와 일치해야 합니다. 변수가 비어 있거나 조건이 하나라도 어긋나면 실패합니다. dry run은 업로드하지 않으므로 변수 없이 실행됩니다.
 - 실제 게시는 `npm publish <tgz> --ignore-scripts --registry https://npm.pkg.github.com`입니다. 검증된 tarball을 그대로 올리고, 게시 단계에서 `prepack`(tsup)이나 설치 스크립트를 실행하지 않기 위해서입니다.
 - 두 job 모두 `if: github.ref == 'refs/heads/main'`입니다. 워크플로 파일을 고르는 쓰기 권한자는 자기 브랜치에서 이 조건을 지울 수 있으므로, 이것은 **절차적 게이트**이지 보안 경계가 아닙니다.
 
 **승인 모델 (2026-11-26 Owner 결정):**
 1. 실제 게시는 Owner(저장소의 유일한 collaborator `aixion1506`, [직접 확인 2026-11-26])가 `main`에서 수동으로 실행합니다.
-2. 실행 전에 두 가지가 필요합니다: (a) private 해제를 담은 별도 Owner 승인 PR 머지, (b) 저장소 변수 `REACT_UI_PUBLISHER`에 Owner 로그인명 설정. 변수가 없거나 다르면 publish job의 첫 단계가 실패합니다.
+2. 실행 전에 두 가지가 필요합니다: (a) private 해제를 담은 별도 Owner 승인 PR 머지, (b) 저장소 변수 `REACT_UI_PUBLISHER`에 Owner 로그인명 설정. 첫 단계가 위 실행자·새 실행 조건을 검사합니다.
 3. 환경 보호 규칙(required reviewers)은 쓰지 않습니다. Free·Pro·Team의 private 저장소에서는 제공되지 않습니다 [Owner 제공]. 조직의 실제 플랜은 [NOT_VERIFIED](Owner가 Settings → Billing에서 확인).
 4. 이 게이트는 실수 방지와 기록입니다. 저장소 쓰기 권한자는 워크플로 파일을 바꿔 조건을 지울 수 있으므로 보안 경계가 아닙니다.
 
-**대체 절차 (워크플로를 쓸 수 없을 때, Owner 로컬) [NOT_RUN]:** 전제는 private 해제 PR이 머지된 뒤입니다.
-1. dry run 또는 verify 실행에서 artifact `react-ui-publish-bundle`(tgz)을 받습니다.
-2. `sha256sum`이 verify의 `tgz_sha256` 출력과 같은지 확인합니다. 다르면 중단합니다.
-3. 같은 tgz의 integrity(`sha512-` + base64 sha512)를 계산해 둡니다.
-4. 사용자 수준 `~/.npmrc`에 `//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}`을 두고, 단기 쓰기 토큰은 셸 환경 변수로만 넣습니다. 값을 파일에 쓰지 않습니다.
-5. `npm publish <tgz> --ignore-scripts --registry https://npm.pkg.github.com`
-6. `node scripts/publish-version-check.mjs --registry https://npm.pkg.github.com --name @ranikun-labs/react-ui --version <v> --expect-present --expect-integrity <integrity>`로 사후 확인합니다. 토큰은 사용 후 폐기합니다.
+**실제 게시 실패 후:** GitHub의 **Re-run jobs**는 최초 실행자의 권한과 기존 SHA를 사용합니다. 실행 단계와 레지스트리의 버전·무결성 상태를 확인하고 §7의 복구 기준을 따릅니다. 다시 게시할 조건이 충족되면 Owner가 **Run workflow**에서 `main`의 새 실행을 시작합니다. 게시 워크플로를 실행할 수 없으면 원인을 해결한 뒤 진행합니다.
 
 **가드와 검사 (m4):**
 - **가드:** tarball 안 `package/package.json`을 읽어 `name`이 `@ranikun-labs/react-ui`인지, 비-dry run에서 `private`이 `true`가 아닌지 확인합니다. 실패하면 게시하지 않습니다.
 - **사전 검사:** `scripts/publish-version-check.mjs`가 레지스트리에 `@ranikun-labs/react-ui@<version>`이 있으면 exit 1로 실패합니다. 404는 "아직 없음"으로 보고 계속합니다. 401·네트워크·다른 상태는 exit 2로 실패합니다.
   - 이유: 워크플로는 `npm publish <tgz>`로 게시합니다. 사전 검사는 이중 안전장치입니다. 이미 있는 버전을 npm과 GitHub Packages가 어떻게 거부하는지는 [NOT_VERIFIED]입니다. 참고로 pnpm은 이미 있는 버전을 실패시키지 않고 "There are no new packages that should be published"를 출력한 뒤 exit 0으로 끝났습니다 [직접 확인]. 리뷰어도 로컬 서버에서 같은 동작을 재현했습니다 [기존 보고].
-- **사후 검사(비-dry run):** `--expect-present --expect-integrity <sha512>`로 버전이 있고, 레지스트리 packument의 `dist.integrity`가 verify가 계산한 tarball 값과 같은지 확인합니다. 다르면 exit 1, 값이 없으면 exit 2입니다. 리허설 f가 일치·불일치·값 없음·잘못된 조합을 확인했습니다 [직접 확인].
+- **사후 검사(비-dry run):** `--expect-present --expect-integrity <sha512>`로 버전이 있고, 레지스트리 packument의 `dist.integrity`가 publish job이 SHA-256 대조를 통과한 tarball에서 계산한 SHA-512 값과 같은지 확인합니다. 다르면 exit 1, 값이 없으면 exit 2입니다. 리허설 f가 일치·불일치·값 없음·잘못된 조합을 확인했습니다 [직접 확인].
 - **한계:** 토큰이 패키지를 읽지 못하면 GitHub가 404를 줄 수 있습니다. 그러면 사전 검사는 통과하고 재게시 거부는 레지스트리에 맡겨집니다. 또 GitHub Packages가 요청 경로 형식 `/@ranikun-labs%2freact-ui`(npm·pnpm이 쓰는 형식, `@`는 그대로)를 받는지 [NOT_VERIFIED]. 리허설은 이 형식의 요청을 로컬 레지스트리에서 보내고 기록을 확인했습니다(12.2 f).
 - **리허설 f**(12.2)가 사전·사후 검사 로직을 로컬 레지스트리에서 실행했습니다 [직접 확인]. GitHub Packages에 대한 실행은 [NOT_RUN]입니다.
 
