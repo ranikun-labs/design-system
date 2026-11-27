@@ -49,7 +49,7 @@
 
 ## 2. 저장소 변수 `REACT_UI_PUBLISHER` 설정
 
-**목적:** 실제 게시를 실행할 사람을 한 명으로 제한합니다. publish job의 첫 단계가 실행자와 이 변수를 대조합니다([PUBLISHING.md §12.1](PUBLISHING.md)).
+**목적:** 실제 게시를 실행할 사람을 한 명으로 제한합니다. publish job의 첫 단계가 최초 실행자와 현재 실행자를 이 변수와 대조합니다([PUBLISHING.md §12.1](PUBLISHING.md)).
 
 **Owner가 할 일:**
 1. `ranikun-labs/design-system` 저장소의 **Settings → Secrets and variables → Actions**를 엽니다.
@@ -60,13 +60,14 @@
 
 **알아둘 점:**
 - 변수는 secret이 아닙니다. 값이 화면과 로그에 보입니다. 로그인명은 공개 정보이므로 문제 없습니다. 토큰이나 비밀번호를 넣지 마세요.
-- 같은 워크플로 실행을 **다시 실행(re-run)**하면 다시 실행한 사람이 `triggering_actor`가 됩니다.
+- 실제 게시는 Owner가 **Run workflow**에서 시작한 새 `main` `workflow_dispatch`만 허용합니다. `github.actor`와 `github.triggering_actor`가 모두 `REACT_UI_PUBLISHER`와 일치하고 `github.run_attempt`가 `1`이어야 합니다. 변수가 없거나 조건이 어긋나면 게시 단계로 넘어가지 않습니다.
+- **Re-run jobs**는 최초 실행자의 권한과 기존 SHA를 사용합니다. Owner가 다시 실행해도 실제 게시는 차단됩니다. 실패했다면 §7에 따라 레지스트리 상태를 확인한 뒤, 게시할 조건을 충족한 경우에만 Owner가 새로 **Run workflow**를 시작합니다. [GitHub 재실행 문서](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs)
 - 쓰기 권한이 있는 사람은 다른 브랜치에서 워크플로 파일을 고쳐 `if: main` 조건을 지울 수 있습니다. 이 게이트는 `main` 머지 리뷰와 함께 있을 때만 의미가 있습니다([PUBLISHING.md §12.1](PUBLISHING.md)).
 - collaborator가 한 명(`aixion1506`)이므로 현재는 받아들일 수 있습니다. collaborator를 추가하면 이 방식을 다시 검토합니다.
 
 **테스트 (순서대로):**
 1. Actions 탭 → React UI publish → **Run workflow** → Branch `main`, `dry_run` = `true` → 실행. 변수 없이도 **통과해야 합니다**(업로드하지 않음).
-2. 같은 방식으로 `dry_run` = `false`로 실행합니다. `package.json`은 아직 `private: true`이므로 **publish 첫 단계의 실행자 확인(변수 미설정 시) 또는 private 가드에서 실패해야 합니다.** 어느 단계에서 실패했는지 기록합니다. 실제 게시는 되지 않습니다.
+2. `main`의 `package.json`에 `private: true`가 있는 동안에만 `dry_run` = `false`로 가드를 확인합니다. 변수가 없으면 실행자 확인에서, 변수를 설정한 Owner의 새 실행이면 private 가드에서 실패해야 합니다. 어느 단계에서 실패했는지 기록합니다.
 
 **결과 기록**
 | 테스트 | 실행 번호 | 결과 (통과/실패) | 실패 단계 |
@@ -140,9 +141,30 @@
 |---|---|---|---|
 | 비공개 제품 저장소의 GitHub Actions | `GITHUB_TOKEN` + `permissions: packages: read` (PAT 없음). 패키지 설정에서 그 저장소에 **Read** 권한 부여 필요 | 워크플로 설치 단계의 `NODE_AUTH_TOKEN`, 사용자 수준 `.npmrc`는 `setup-node`의 `registry-url`이 만듦 [기존 보고] | [NOT_RUN] |
 | 개발자 로컬 | 클래식 PAT, 범위 `read:packages`만, 짧은 만료 | 사용자 수준 `~/.npmrc`. 값은 환경 변수로 참조. 또는 `npm login --scope=@ranikun-labs --registry=https://npm.pkg.github.com` | pnpm 11의 사용자 수준 환경 변수 확장은 [NOT_VERIFIED]. 프로젝트 수준은 무시됨을 리허설에서 확인 [직접 확인] |
-| Cloudflare DEV 빌드 | 전용 읽기 전용 클래식 PAT | 암호화 빌드 변수 `NODE_AUTH_TOKEN`. 빌드 명령이 사용자 수준 `.npmrc`를 작성. 만료 전에 교체 | [NOT_RUN] |
+| Cloudflare Workers DEV 빌드 | 전용 읽기 전용 클래식 PAT | 암호화 빌드 변수 `NODE_AUTH_TOKEN`. 자동 설치를 비활성화하고, 빌드 명령에서 사용자 수준 npm 설정을 먼저 준비 | [NOT_RUN] |
 | Claude Code 클라우드 세션 | 네트워크 secret(`npm.pkg.github.com`용)을 환경 설정에 등록 | 환경 설정의 secret. 저장소와 채팅에는 값을 쓰지 않음 | [NOT_VERIFIED] |
 | Codex | — | — | [NOT_RUN] |
+
+**Cloudflare 설치 순서**
+
+1. Finance·Carelog의 DEV 커밋에는 현재 **Workers Builds** 체크가 표시됩니다. 각 Workers 서비스의 빌드 환경 변수에 `SKIP_DEPENDENCY_INSTALL=1`을 설정합니다. Workers Builds 공식 문서는 `1` 또는 `true`를 지원합니다. 별도 **Pages** 프로젝트를 쓸 경우에는 Pages 프로젝트의 빌드 환경에 같은 변수를 둡니다. 실제 변수 적용과 인증 설치는 두 제품 모두 [NOT_RUN]입니다. [Workers 빌드 이미지](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/#skip-dependency-install) · [Pages 빌드 이미지](https://developers.cloudflare.com/pages/configuration/build-image/#skip-dependency-install)
+2. 승인된 DEV 빌드에서 암호화 변수 `NODE_AUTH_TOKEN`과 제품의 고정 Node·pnpm 버전을 준비합니다. 프로젝트 `.npmrc`에는 `@ranikun-labs:registry=https://npm.pkg.github.com`만 둡니다.
+3. 사용자 수준 npm 설정을 준비한 뒤 고정 lockfile로 설치하고 기존 빌드 명령을 실행합니다. 아래에서 `pnpm run build`는 해당 서비스의 기존 빌드 명령에 맞춥니다.
+
+   ```sh
+   set +x
+   set -eu
+   : "${NODE_AUTH_TOKEN:?Cloudflare 읽기 전용 빌드 변수가 필요합니다}"
+   umask 077
+   user_npmrc=$(mktemp)
+   trap 'rm -f "$user_npmrc"' EXIT
+   printf '%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > "$user_npmrc"
+   NPM_CONFIG_USERCONFIG="$user_npmrc" pnpm install --frozen-lockfile
+   unset NODE_AUTH_TOKEN
+   pnpm run build
+   ```
+
+   인증 실패 시 빌드를 중단합니다. 로그에는 설치·빌드 결과만 남기고 변수 값과 npm 설정 파일을 출력하지 않습니다.
 
 **세분화 PAT(fine-grained):** GitHub Packages의 npm 설치를 지원하는지 [NOT_VERIFIED]. 지원이 확인되기 전에는 클래식 PAT(`read:packages`)만 씁니다.
 
@@ -194,28 +216,29 @@
 
 ## 7. 최초 게시 실패와 integrity 불일치 복구
 
-공통 원칙: **재시도는 맹목적으로 하지 않습니다.** 실패한 단계와 레지스트리 상태를 먼저 확인합니다. 소비자는 정확한 버전을 고정하므로(`0.1.0`, `^` 없음), 문제가 있어도 소비자의 설치 결과는 버전 고정으로 바뀌지 않습니다([PUBLISHING.md §7](PUBLISHING.md)).
+공통 원칙: **실패한 단계와 레지스트리의 버전·무결성을 먼저 확인합니다.** 버전을 확인할 수 없으면 게시를 중단합니다. 다시 게시할 조건이 충족됐을 때 Owner가 `main`에서 새 **Run workflow**를 시작합니다. [PUBLISHING.md §7](PUBLISHING.md#7-버전-관리와-rollback)
 
 | 상황 | 올라간 것 | 할 일 |
 |---|---|---|
-| **(a) verify job 실패** | 없음 | 원인 수정을 PR로 머지하고 다시 dispatch |
-| **(b) 실행자 확인·private 가드·사전 검사 실패** | 없음 | 설정(변수, 승인 PR)을 고친 뒤 다시 dispatch. 사전 검사가 "이미 존재"라고 하면 버전 번호를 올립니다 |
-| **(c) `npm publish` 실패 (401/403/409/네트워크)** | 불확실 | 먼저 `publish-version-check.mjs`로 버전이 레지스트리에 있는지 확인합니다. 있으면 게시된 것이므로 (e)처럼 integrity를 확인합니다. 없으면 원인을 고친 뒤 재시도합니다. 맹목 재시도 금지 |
-| **(d) 사후 검사: 버전 없음** | 확인 필요 | 몇 분 기다린 뒤 사후 검사를 한 번 다시 합니다. 여전히 없으면 원인을 조사합니다. 버전 번호를 다시 쓰지 않습니다 |
-| **(e) integrity 불일치** | 잘못된 tarball이 게시됨 | 아래 절차 |
-| **(f) 실수로 공개 게시됨** | 공개 | §3의 "Public으로 보이면" 절차 |
+| **(a) verify job 실패** | 없음 | 원인을 수정하고 레지스트리 상태 확인 후 새 Owner dispatch를 진행합니다. |
+| **(b) 실행자 확인·private 가드·사전 검사 실패** | 이번 실행에서 게시하지 않음 | 설정과 레지스트리 상태를 확인합니다. 버전이 이미 있으면 무결성을 확인하고 같은 버전을 다시 게시하지 않습니다. |
+| **(c) `npm publish` 실패 (401/403/409/네트워크)** | 불확실 | 아래 명령으로 버전 존재 여부를 확인합니다. 있으면 해당 tarball의 SHA-512와 레지스트리 무결성을 대조합니다. 없으면 실패 원인을 처리한 뒤 새 Owner dispatch로 진행합니다. |
+| **(d) 사후 검사: 버전 없음** | 확인 필요 | 잠시 뒤 사후 조회만 다시 합니다. 여전히 확인할 수 없으면 원인을 조사합니다. |
+| **(e) integrity 불일치** | 레지스트리의 무결성이 검증값과 다름 | 아래 복구 절차를 따릅니다. |
+| **(f) 실수로 공개 게시됨** | 공개 | §3의 "Public으로 보이면" 절차와 별도 Owner 삭제 승인을 따릅니다. |
 
-**(e) 절차 상세:**
-1. 그 버전을 **신뢰하지 않음**으로 표시하고, 어떤 제품도 설치하지 않게 합니다.
-2. Owner가 패키지 설정에서 그 **버전을 삭제**합니다. 비공개 패키지의 버전 삭제 가능 여부는 [NOT_VERIFIED]입니다.
-3. 고친 뒤 **새 patch 버전**(예: `0.1.1`)을 올린 새 검증 실행에서 게시합니다. **삭제한 버전 번호는 다시 쓰지 않습니다.**
-4. 사건 기록을 남깁니다(날짜, 검증 실행 번호, 불일치 값, 조치).
+**(e) 복구 절차**
+
+1. 해당 버전의 신규 설치를 중지합니다. 이미 사용 중인 제품은 이전 정상 버전과 lockfile을 함께 되돌리는 PR을 냅니다. 이전 버전이 없으면 해당 제품의 패키지 도입을 보류하거나 도입 변경을 되돌립니다.
+2. 원인을 수정한 뒤 승인받은 새 patch 버전으로 전체 검증을 진행합니다. Owner가 새 dispatch에서 게시합니다.
+3. 패키지 버전 삭제는 보안상 필요한 경우에만 별도 Owner 승인 후 진행합니다. 삭제 가능 여부는 [NOT_VERIFIED]입니다. 삭제한 버전 번호는 다시 쓰지 않습니다.
+4. 실행 번호, 기대·관측 무결성, 가시성, 영향 및 복구 조치를 기록합니다.
 
 **(c)에서 확인하는 명령 (로컬, 토큰은 환경 변수로만):**
 ```
 node scripts/publish-version-check.mjs --registry https://npm.pkg.github.com --name @ranikun-labs/react-ui --version <버전>
 ```
-종료 코드: 0은 게시 가능(없음), 1은 이미 있음, 2는 확인 불가(토큰·네트워크·응답 오류). 실제 GitHub에서의 결과는 [NOT_RUN]입니다.
+종료 코드: 0은 레지스트리에서 조회되지 않음, 1은 이미 있음, 2는 확인 불가(토큰·네트워크·응답 오류). 실제 GitHub에서의 결과는 [NOT_RUN]입니다.
 
 **결과 기록**
 | 날짜 | 상황 (a–f) | 실행 번호 | 조치 | 결과 |
