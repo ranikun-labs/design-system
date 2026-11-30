@@ -172,9 +172,13 @@ jobs:
           EXPECTED_SHA256: ${{ needs.verify.outputs.tgz_sha256 }}
         run: |
           set -euo pipefail
-          count=$(ls bundle/*.tgz | wc -l)
-          if [ "$count" != "1" ]; then echo "::error::expected exactly one tarball, found $count"; exit 1; fi
-          tgz=$(ls bundle/*.tgz)
+          shopt -s nullglob
+          tarballs=(bundle/*.tgz)
+          if [ "${#tarballs[@]}" -ne 1 ] || [ ! -f "${tarballs[0]}" ]; then
+            echo "::error::expected exactly one tarball file, found ${#tarballs[@]}"
+            exit 1
+          fi
+          tgz=$(realpath -e -- "${tarballs[0]}")
           actual=$(sha256sum "$tgz" | awk '{print $1}')
           if [ "$actual" != "$EXPECTED_SHA256" ]; then
             echo "::error::tarball sha256 mismatch between verify ($EXPECTED_SHA256) and publish ($actual). Stop."

@@ -51,6 +51,8 @@ jobs:
           cache: pnpm
       - name: Install (frozen lockfile)
         run: pnpm install --frozen-lockfile
+      - name: Publish tarball path regression (no uploads)
+        run: node --test scripts/publish-tarball-path.test.mjs
       - name: Typecheck
         run: pnpm run typecheck
       - name: Unit tests
