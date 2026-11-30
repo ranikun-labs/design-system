@@ -18,7 +18,7 @@
   },
   "execution": {
     "writer": "current Owner-authorized Jira ChatGPT session; one serial Writer",
-    "status": "PENDING_INTENT",
+    "status": "CREATE_ATTEMPT_RESERVED",
     "create_limit": 1,
     "external_runtime_lock": "NOT_VERIFIED; no cross-session writer authorized for this request"
   },
@@ -82,8 +82,9 @@
         "Approved source merge and DEV build/deployment, actual authenticated smoke and rollback boundary"
       ],
       "legacy_snapshot_ref": "not_applicable",
-      "jira_create_call_status": "NOT_RUN",
-      "create_attempt_number": 0
+      "jira_create_call_status": "AUTHORIZED_ATTEMPT_RESERVED_BEFORE_CALL",
+      "create_attempt_number": 1,
+      "create_prepared_ref": "7e094f6d772568d22e66616eacc1f9068cce9831"
     }
   ],
   "restrictions": {
