@@ -18,3 +18,9 @@ This repository's Ranikun Labs design assets are an internal-only, private asset
 
 이 고지는 서드파티 자산에 적용되지 않습니다. 서드파티 자산은 각자의 원 라이선스를 따릅니다. 목록은 THIRD_PARTY_NOTICES.md에 있습니다.
 This notice does not apply to third-party assets, which remain under their own licenses. See THIRD_PARTY_NOTICES.md.
+
+패키지 한정 예외 / Package-specific exception
+
+위 제한에도 불구하고 Owner는 이 패키지를 Ranikun Labs 자체 제품에 번들로 포함하여 해당 제품을 최종 사용자에게 배포하는 것을 허용합니다. 이 예외는 소스 공개, 패키지의 독립적인 재배포, 서브라이선스 또는 외부 제품에서의 사용을 허용하지 않습니다. 그 밖의 위 제한은 그대로 적용됩니다.
+
+Notwithstanding the restrictions above, the Owner authorizes bundling this package in Ranikun Labs' own products distributed to end users. This exception does not authorize source disclosure, standalone redistribution of the package, sublicensing, or use in external products. All other restrictions above remain in effect.
