@@ -18,9 +18,16 @@
   },
   "execution": {
     "writer": "current Owner-authorized Jira ChatGPT session; one serial Writer",
-    "status": "CREATE_ATTEMPT_RESERVED",
+    "status": "SUCCESS_VERIFIED_ACTIVATION_CLOSED",
     "create_limit": 1,
-    "external_runtime_lock": "NOT_VERIFIED; no cross-session writer authorized for this request"
+    "external_runtime_lock": "NOT_VERIFIED; no cross-session writer authorized for this request",
+    "created_count": 1,
+    "verified_count": 1,
+    "jira_keys": [
+      "RPL-165"
+    ],
+    "activation": "CLOSED_ON_ORIGIN_REGISTRATION",
+    "close_reason": "Single approved Task created and re-read; final Origin commit closes activation. No further Create authorized."
   },
   "evidence": {
     "repository_visibility": "private",
@@ -47,12 +54,12 @@
       "expected_summary": "[Carelog FE] 공통 React UI 적용 및 패키지 인증 설치 검증",
       "parent": "RPL-46",
       "primary_repository": "ranikun-labs/carelog-fe",
-      "state": "pending",
-      "jira_issue_key": null,
-      "origin": null,
-      "phase": "create_pending",
-      "read_authority": "none",
-      "write_authority": "frozen",
+      "state": "verified",
+      "jira_issue_key": "RPL-165",
+      "origin": "target_create",
+      "phase": "create_ready",
+      "read_authority": "target",
+      "write_authority": "target",
       "activation_ref": "OWNER_CARELOG_REACT_UI_SINGLE_TASK_20261130",
       "effective_from": "2026-11-30T14:29:51+09:00",
       "effective_to": "2026-11-30T15:00:00+09:00",
@@ -82,9 +89,55 @@
         "Approved source merge and DEV build/deployment, actual authenticated smoke and rollback boundary"
       ],
       "legacy_snapshot_ref": "not_applicable",
-      "jira_create_call_status": "AUTHORIZED_ATTEMPT_RESERVED_BEFORE_CALL",
+      "jira_create_call_status": "SUCCESS_VERIFIED",
       "create_attempt_number": 1,
-      "create_prepared_ref": "7e094f6d772568d22e66616eacc1f9068cce9831"
+      "create_prepared_ref": "7e094f6d772568d22e66616eacc1f9068cce9831",
+      "jira_issue_id": "10314",
+      "create_receipt": {
+        "key": "RPL-165",
+        "id": "10314",
+        "created_at": "2026-11-30T14:31:30.142+0900"
+      },
+      "retrieval_proof": {
+        "key": "RPL-165",
+        "issue_type_id": "10010",
+        "project_id": "10001",
+        "parent": "RPL-46",
+        "summary": "[Carelog FE] 공통 React UI 적용 및 패키지 인증 설치 검증",
+        "status": "할 일",
+        "product": {
+          "id": "10020",
+          "value": "carelog"
+        },
+        "component": {
+          "id": "10029",
+          "value": "frontend"
+        },
+        "custom_assignee_confirmed": true,
+        "reporter_confirmed": true,
+        "system_assignee_matches_owner": true,
+        "create_request_id": "CARELOG-REACT-UI-CREATE-20261130-01",
+        "legacy_fields_empty": true,
+        "concern_empty": true,
+        "description_matches_approved_scope": true,
+        "method": "Jira GET after Create"
+      },
+      "jql_proof": {
+        "target_fields_query": "project = RPL AND key = RPL-165 AND cf[10108] IS NOT EMPTY AND cf[10109] IS NOT EMPTY",
+        "target_fields_matched_keys": [
+          "RPL-165"
+        ],
+        "request_id_query": "project = RPL AND cf[10144] ~ \"CARELOG-REACT-UI-CREATE-20261130-01\"",
+        "request_id_matched_keys": [
+          "RPL-165"
+        ],
+        "exact_request_id_verified": true,
+        "complete_page": true
+      },
+      "exceptions": [
+        "External runtime lock is not independently verified; one Owner-designated serial Writer used and only one Create invocation made.",
+        "Jira Native GET/JQL verified; no external classification consumer change or recovery drill performed."
+      ]
     }
   ],
   "restrictions": {
