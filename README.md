@@ -84,6 +84,10 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 - 이후 Owner가 공유 범위를 변경했습니다. 2026-11-24 등록 세션에서 다시 조회한 결과는 **private**(소유자 전용)입니다. 아래 내부 전용 정책과 맞습니다.
 - 앞으로 공유 범위를 넓히려면 Owner 승인이 필요합니다.
 
+## 규칙 작성 원칙 (AI·기여자)
+
+- 규칙이 부딪히면 먼저 쓰임이 다른지 확인합니다. 다르면 기본/상세(변형)로 확장합니다. 예외는 한 곳에서만 필요할 때의 최후 수단입니다. (Owner 결정 2026-12-03. 적용 예: `docs/drafts/v1.1-date-display-tiers.md`)
+
 ## 검증 도구 실행 시 주의
 
 - `verification/run-gate.sh`, `verification/fault-inject.sh`는 원본에 포함된 스크립트입니다.
