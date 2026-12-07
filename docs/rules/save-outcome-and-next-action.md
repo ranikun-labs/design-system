@@ -1,10 +1,10 @@
 # v1.1 규칙: 저장 결과와 다음 행동 — 공통 UX 표현 계약
 
-> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 승격 Owner 승인 2026-12-07. 병합 전까지는 승격 PR 안의 후보야.
+> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 승격 Owner 승인 2026-12-07(PR #10).
 > v1.0.0 원본(`VERSION`, `MANIFEST.sha256`, `docs/01~10`, `AI_START_HERE.md`)은 바꾸지 않아. 이 규칙 층의 위치·우선순위는 `docs/rules/README.md`를 따라.
 > 제품 기능 계약 정본이 이 규칙보다 우선해(`AI_START_HERE.md` §3-1). 저장 성공·권한·재시도 안전성은 제품 계약과 서버가 판단하고, 이 규칙은 **표현**만 정해.
 
-- 상태: 정식 규칙 후보(2026-12-07 승격, 원 초안 2026-12-02~03, PR #10). 구현 근거는 §9.
+- 상태: 정식 규칙(2026-12-07 승격, 원 초안 2026-12-02~03, PR #10). 구현 근거는 §9.
 - 범위: 저장 결과·다음 행동. 포커스·복귀, 오류·알림 수명은 §7의 후속 범위.
 
 ## 0. 해결할 문제
@@ -14,7 +14,7 @@
 1. **거짓 저장 성공:** 저장되지 않았는데 됐다고 믿고 떠남 → 데이터 유실.
 2. **중복 생성:** 저장됐는데 실패로 보여 다시 누름 → 같은 기록이 두 번 생김.
 
-두 제품은 이미 이 문제를 각자 풀고 있어. Finance는 멱등 키로 "같은 제출 다시 시도"를 안전하게 만들고, 참고로 본 정보와 저장되는 정보를 문구로 나눴어. Carelog는 쓰기 성공 뒤 재조회가 실패해도 생성된 일정을 확인된 것으로 보여주고, 재제출에도 추가 생성 요청을 보내지 않아(§2). 이 문서는 그 두 구현을 **화면 표현의 공통 언어**로 묶어. 공통 코드(저장 엔진·상태 관리)는 만들지 않아.
+두 제품은 이미 이 문제를 각자 풀고 있어. Finance는 멱등 키로 "같은 제출 다시 시도"를 안전하게 만들고, 참고로 본 정보와 저장되는 정보를 문구로 나눴어. Carelog는 쓰기 성공 뒤 재조회가 실패해도 생성된 일정을 확인된 것으로 보여주고, 재제출에도 추가 생성 요청을 보내지 않아(§2, Main 대조 carelog-fe dev `8bd0f1d`). 이 문서는 그 두 구현을 **화면 표현의 공통 언어**로 묶어. 공통 코드(저장 엔진·상태 관리)는 만들지 않아.
 
 ## 1. 역할 경계 (먼저 읽기)
 
@@ -24,7 +24,8 @@
 | **제품 FE** | 응답을 아래 6개 표현 상태 중 하나로 **분류**하고, 입력·키를 보존 |
 | **공통 UI (이 문서)** | 분류된 상태를 **어떻게 보여주고 알릴지**만 |
 
-- 아래 6개 상태는 **표현 기준**이야. 제품 API나 FE에 이 이름의 enum을 추가하라는 뜻이 아니야.
+- 아래 6개 상태(§3.1~§3.6)는 **표현 기준**이야. §3.6.1 생성 충돌은 §3.6 결과 미확인의 **별도 하위 상태**로 세(그래서 6+1). 제품이 분류할 때는 §3.6.1을 따로 다뤄.
+- 상태 이름은 제품 API나 FE에 enum을 추가하라는 뜻이 아니야.
 - 공통 UI는 응답 코드를 보고 성공·실패를 스스로 판정하지 않아. 제품이 넘긴 분류만 표현해.
 
 ## 2. 근거 (읽은 원문과 고정 SHA)
@@ -109,7 +110,7 @@ Carelog에서 확인한 사실(Main 대조, eab5a93):
 | 다음 행동 | **다시 불러오기(조회만).** 재시도는 조회 요청만 보내고 **쓰기 요청은 0회** |
 | 입력 유지 | 입력·키는 저장 확인과 같게 정리하되, 화면은 마지막으로 아는 상태 또는 "불러오지 못함" 자리표시를 유지 |
 | 금지 | "저장하지 못했어요"로 표시. 다시 시도 버튼이 쓰기를 재실행. 저장 성공 사실을 지우고 저장 전으로 되돌리기 |
-| 제품 예외 | **Carelog:** 기준 구현(Main 대조, eab5a93). 생성 성공 일정을 링크로 보여주고 "전체 일정을 불러오지 못해 확인된 일정만 표시합니다."로 부분 결과를 알림(create 1회). 저장 세션과 계정 격리 계약은 바꾸지 않음. **Finance:** 현재 저장 후 상세 화면으로 이동하므로 이 상태를 별도 표현하지 않음(상세 조회 실패는 상세 화면의 오류) |
+| 제품 예외 | **Carelog:** 기준 구현(Main 대조, eab5a93, 재확인 carelog-fe dev `8bd0f1d`). 생성 성공 일정을 링크로 보여주고 "전체 일정을 불러오지 못해 확인된 일정만 표시합니다."로 부분 결과를 알림(create 1회). 저장 세션과 계정 격리 계약은 바꾸지 않음. **Finance:** 현재 저장 후 상세 화면으로 이동하므로 이 상태를 별도 표현하지 않음(상세 조회 실패는 상세 화면의 오류) |
 | 접근성 | 한 곳에만 표시(같은 원인 중복 알림 금지, X-08). 다시 불러오기 버튼은 이름에 "불러오기"를 써서 저장과 구분 |
 | 검증 | `[테스트]` 확인됨: 조회 실패 시 생성 결과를 부분 결과로 표시하고 create 1회(Carelog `CustomerDetailRecovery.integration.test.tsx`, Main 대조, eab5a93). **공백:** 재조회 재시도 시 쓰기 0회는 제품 테스트 공백(제품 FE 레인 후보) |
 
@@ -135,7 +136,7 @@ Carelog에서 확인한 사실(Main 대조, eab5a93):
 | 다음 행동 | 동작별로 달라. **생성:** 같은 `Idempotency-Key`로 다시 시도하면 안전함(이미 저장됐으면 같은 기록이 돌아옴). **수정:** 다시 시도하면 409(revision 충돌)가 날 수 있으니 **먼저 다시 불러와 확인**하라고 안내. **삭제·복구:** 재시도 성공은 제품 계약이 보장하는 조건에서만이야. Finance BE는 목표 상태이고 revision이 기대값+1일 때만 재시도를 성공으로 돌려주고, 그 사이 다른 변경으로 revision이 다르면 409가 날 수 있어(finance-harness-be `main` `ba167d8` `JournalLifecycleService.kt:29-30`, Main 전달·에이전트 조사, 이 세션 NOT_RUN). 409나 불명확하면 먼저 다시 불러와 현재 상태를 확인해. 멱등 키가 없는 제품은 재시도 전에 목록에서 저장 여부 확인을 먼저 안내 |
 | 입력 유지 | 반드시 유지. 키도 유지(입력을 고쳐도 이전 키는 성공·명시적 새 요청 전까지 보관) |
 | 금지 | 성공이나 실패로 추정해 표시("저장하지 못했어요" 단정 금지). 새 키로 자동 재전송. 이탈 보호 해제 |
-| 제품 예외 | **Finance:** `network_error`·`invalid_result`·`save_unconfirmed`(5xx)가 이 계약을 따름. 5xx는 #84에서 `save_unconfirmed`로 분리돼 "저장하지 못했어요" 단정을 쓰지 않음(finance-harness-fe `HttpJournalCreatePort.ts:62-65`, `9880b7e`) → §6 차이 1 해소. **Finance 수정 흐름(예외):** 멱등 키 대신 revision을 쓰므로 "다시 시도하기 전에 기록을 다시 읽어 주세요"로 재조회를 먼저 안내함(`journalEdit.failed`, `8a76e97`) |
+| 제품 예외 | **Finance:** `network_error`·`invalid_result`·`save_unconfirmed`(5xx)가 이 계약을 따름. 5xx는 #84에서 `save_unconfirmed`로 분리돼 "저장하지 못했어요" 단정을 쓰지 않음(finance-harness-fe `HttpJournalCreatePort.ts:63-65`, `9880b7e`) → §6 차이 1 해소. **Finance 수정 흐름(예외):** 멱등 키 대신 revision을 쓰므로 "다시 시도하기 전에 기록을 다시 읽어 주세요"로 재조회를 먼저 안내함(`journalEdit.failed`, `8a76e97`) |
 | 접근성 | `role="alert"`. 재시도 버튼 이름은 "같은 내용으로 다시 시도"처럼 새 기록이 아님을 드러냄 |
 | 검증 | `[테스트]` 네트워크 실패 후 재시도 시 같은 키, 2xx 비정상 응답이 성공으로 표시되지 않음, 이탈 보호 유지 |
 
@@ -183,6 +184,8 @@ Carelog에서 확인한 사실(Main 대조, eab5a93):
 | 1 | **해소(finance-harness-fe #84, `9880b7e`).** 이전: Finance `create_failed`(400·409 외 비성공 응답, 5xx 포함)는 "기록을 저장하지 못했습니다" 문구를 씀. 지금: 5xx → `save_unconfirmed`, 4xx 그 밖 → `create_failed` | BE 확인 결과 5xx는 "기록 안 됨"을 보장하지 않음(커밋 실패·연결 끊김 시 저장됐는데 500 가능, finance-harness-be `main` `ba167d8`, Main 전달·읽기 전용 에이전트 조사, 이 세션 NOT_RUN). 실패 단정 문구가 §3.6을 어김. 같은 키를 유지하므로 재시도로 중복은 안 생김 | 5xx는 결과 미확인 문구로("같은 제출을 다시 시도"). 제품 수정은 Finance 레인. 502/504는 UNKNOWN |
 | 2 | Finance는 "쓰기 성공 후 재조회 실패"를 별도 표현하지 않음 | 현재 흐름(성공 즉시 상세 이동)에서는 문제없음 | 목록에서 바로 갱신하는 화면이 생기면 §3.4 적용 |
 | 3 | Carelog 재조회 재시도의 쓰기 0회 단언 없음 | 부분 결과 표시와 create 1회는 시험되지만, "다시 불러오기" 뒤 쓰기 요청 수는 단언되지 않음(Main 대조, eab5a93) | 제품 FE 레인 후보: 재시도 테스트에 create 호출 수 단언 추가 |
+| 5 | **Carelog 생성 409 안내(Owner 2026-12-07, §3.6.1 정본):** 자동 재전송 없음·키 폐기·다음 제출 때 새 키는 §3.6.1과 일치(`src/integrations/carelog/idempotency.ts:24-27,48-60`, `errorMapping.ts:43`). 다만 확인 창 없이 "최신 일정 상태와 충돌했어요. 화면을 새로 확인해 주세요."(ko.ts:195)만 안내 — §3.6.1의 "이전 요청이 이미 저장됐을 수 있음"·"새 요청 시작 확인"과 다름 | 사용자가 이전 요청 저장 여부를 모른 채 다시 제출할 수 있음 | Carelog 레인 후보(기록만) |
+| 6 | Carelog 네트워크 결과 모름 문구 "다시 저장하면 두 번 저장될 수 있어요"(ko.ts:194-200) | 같은 키 재시도(#73)와 맞지 않음 | Jira RPL-345 후속(기록만) |
 | 4 | Carelog 실패 단정 문구 "저장되지 않았습니다"(carelog-fe `src/i18n/messages/ko.ts:188-189`, carelog-fe `1de2e03` 확인됨(독립 Delta 검토)) | 결과를 확정할 수 없는 경우에도 실패로 단정하면 §3.6 위반 | **수정 진행 중(Codex)**: carelog-fe PR #69에서 결과 미확인 문구로 수정 중(미병합), head 확인 대기 |
 
 ## 7. 후속 범위와 의존성
@@ -196,20 +199,21 @@ Carelog에서 확인한 사실(Main 대조, eab5a93):
 
 ## 8. 승격 기록
 
-- 2026-12-07 Owner가 승격을 승인했어(Design Engineering Main 오더). 이전 승격 조건 중 **사용자 관찰은 NOT_RUN**이야 — 승인과 관찰의 관계는 Owner 결정 목록(PR 본문) ①로 확인 중.
-- 제품 구현 확인: §9. Finance는 생성 흐름 대부분 구현(5xx 포함). Carelog는 이 세션에서 직접 대조하지 못한 항목이 있어(§9 BLOCKED).
+- 2026-12-07 Owner가 승격을 승인했어(Design Engineering Main 오더). 사용자 관찰은 **관찰 후행**(Owner 결정 2026-12-07): 승격 뒤 #11 관찰 때 함께 확인해.
+- 제품 구현 확인: §9. Finance는 생성 흐름 대부분 구현(5xx 포함). Carelog는 Main 대조(`8bd0f1d`)로 §9를 채웠어.
+- 규칙 층 위치(`docs/rules/`) 유지. `AI_START_HERE.md` 연결과 MANIFEST 재생성은 6건 승격 뒤 v1.1.0에서 한 번에(Owner 결정 2026-12-07).
 - 추적: Design Engineering Main 승격 순서 #10 → #11·#15 → #16 → #14 → #12 → #13 중 첫 번째.
 
 ## 9. 구현 근거
 
 | 규칙 | Finance | Carelog |
 |---|---|---|
-| §3.2 진행 중 중복 제출 제한 | `JournalNewPage.tsx`의 진행 플래그·버튼 비활성, 같은 payload 같은 키(`d4e066b`, 이 세션 확인) | 근거 대조 대기(carelog-fe #73, **BLOCKED**: 이 세션 저장소 접근 불가) |
-| §3.3 저장 확인 = 201 + 식별자 | `HttpJournalCreatePort.ts`(201만 성공, 그 밖 2xx는 `invalid_result`) | 근거 대조 대기(**BLOCKED**) |
+| §3.2 진행 중 중복 제출 제한 | `JournalNewPage.tsx`의 진행 플래그·버튼 비활성, 같은 payload 같은 키(`d4e066b`, 이 세션 확인) | 같은 본문이면 같은 키로 사용자 재제출, 자동 재시도 없음(`idempotency.ts:48-61`, `httpClient.ts`에 retry 없음) (Main 대조, carelog-fe dev `8bd0f1d`) |
+| §3.3 저장 확인 = 201 + 식별자 | `HttpJournalCreatePort.ts`(201만 성공, 그 밖 2xx는 `invalid_result`) | 이번 대조 범위 밖(NOT_RUN) |
 | §3.4 쓰기 성공 후 재조회 실패 | 해당 없음(성공 즉시 상세 이동, §6 차이 2) | `CustomerDetailRecovery.integration.test.tsx`(Main 대조 `eab5a93`) |
-| §3.5 4xx 거절 = 저장 안 됨 | 400 `invalid_request`, 그 밖 4xx `create_failed`(`HttpJournalCreatePort.ts:55-67`) | 근거 대조 대기(**BLOCKED**) |
-| §3.6 결과 미확인(5xx·네트워크·비정상 2xx), 같은 키 재시도 | 5xx `save_unconfirmed`(`:62-65`), 네트워크 `network_error`, 키 유지(`JournalNewPage.tsx`) — `9880b7e`/`d4e066b` | carelog-fe #73(Idempotency-Key: 5xx·네트워크·404 같은 키 재시도, 성공·400·409 새 키, **Main 요약, 이 세션 BLOCKED**) |
+| §3.5 4xx 거절 = 저장 안 됨 | 409는 확정 실패(키 폐기, `idempotency.ts:24-27`, `errorMapping.ts:43`). 404는 확정 아님으로 키 유지(RPL-255 D11과 일치, `errorMapping.ts:42-48`) (Main 대조, carelog-fe dev `8bd0f1d`) |
+| §3.6 결과 미확인(5xx·네트워크·비정상 2xx), 같은 키 재시도 | 5xx `save_unconfirmed`(`:63-65`), 네트워크 `network_error`, 키 유지(`JournalNewPage.tsx`) — `9880b7e`/`d4e066b` | 5xx·네트워크·404 확정 아님 → 같은 본문 같은 키, 사용자 재제출만(`idempotency.ts:48-61`, `errorMapping.ts:42-48,79-87`, ko.ts:194-200) (Main 대조, carelog-fe dev `8bd0f1d`). 문구 불일치는 §6 차이 6 |
 | §3.6 수정·삭제·복구 재시도 | 수정 409 → 다시 읽기(`journalEdit.conflict`), 삭제·복구 불명확 → "최신 기록 다시 읽기"(`journalEdit.lifecycleFailed`, ko.ts:27) | 해당 확인 대기 |
-| §3.6.1 생성 충돌(409) | `idempotency_conflict` → "새 요청 시작" 확인(`newSubmissionConfirm`) | carelog-fe #73: 409는 새 키(**Main 요약, BLOCKED**) — §3.6.1과 대조 필요 |
-| §4-6 같은 원인 한 곳(저장 실패는 폼 안) | 폼 안 `role="alert"`만(`JournalNewPage.tsx:457`) | carelog-fe #76(**Main 요약, BLOCKED**) |
-| 저장 성공 알림 | 해당 없음(인라인·상세 이동) | carelog-fe #75 떠 있는 알림(#11 §1.6, **Main 요약, BLOCKED**) |
+| §3.6.1 생성 충돌(409) | `idempotency_conflict` → "새 요청 시작" 확인(`newSubmissionConfirm`) | 자동 재전송 없음·다음 제출 때 새 키(일치). 확인 창 없이 충돌 문구만(ko.ts:195) → §6 차이 5 (Main 대조, carelog-fe dev `8bd0f1d`) |
+| §4-6 같은 원인 한 곳(저장 실패는 폼 안) | 폼 안 `role="alert"`만(`JournalNewPage.tsx:457`) | 폼 안 Notice `tone=danger`(`role=alert`), 전역은 401만(`CustomerStoreContext.tsx:117-125`, `EventStoreContext.tsx:168-177`, `CustomerForm.tsx:258`, `EventForm.tsx:445-451`, `notice.tsx:37-42`, `saveFailureBanner.integration.test.tsx:92` alert 1개) (Main 대조, carelog-fe dev `8bd0f1d`) |
+| 저장 성공 알림 | 해당 없음(인라인·상세 이동) | `EventSavedNotice.tsx` `role=status` "{{when}} 일정을 저장했어요."(ko.ts:327), 6초, 등장 200ms ease-out(8px)·퇴장 120ms ease-in, 감소 모드 fade만(`EventSavedNotice.tsx:170-178`, `globals.css:509-546`) (Main 대조, carelog-fe dev `8bd0f1d`) |
