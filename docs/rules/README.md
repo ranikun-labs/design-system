@@ -15,6 +15,7 @@ v1.0.0 원본(`MANIFEST.sha256` 대상: `docs/01~10`, `AI_START_HERE.md`, `CHANG
 | 규칙 | 파일 | 승격 | 원 초안 PR |
 |---|---|---|---|
 | 저장 결과와 다음 행동 | `save-outcome-and-next-action.md` | 2026-12-07 Owner 승인 | #10 |
+| 움직임 최소 규칙과 체감 기준선 | `motion.md` (시안 `assets/float-notice-*`) | 2026-12-07 Owner 승인 | #11 |
 
 ## 변경 기록
 

@@ -1,12 +1,10 @@
-# [DRAFT · 비규범] v1.1 움직임 규칙과 체감 기준선
+# v1.1 규칙: 움직임 최소 규칙과 체감 기준선
 
-> **이 문서는 규범이 아니야.** `AI_START_HERE.md` §2의 읽는 순서와 §3의 충돌 우선순위에 들어가지 않아.
-> v1.0.0(`VERSION`, `MANIFEST.sha256`)과 토큰 값을 바꾸지 않고, 새 토큰을 만들지 않아. 규칙은 문장으로만 적어.
-> 정본 승격은 두 제품 적용 확인, 사용자 관찰, 독립 검수, Owner 승인을 거쳐서만 해.
+> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 승격 Owner 승인 2026-12-07(PR #11).
+> v1.0.0 원본(`VERSION`, `MANIFEST.sha256`, `docs/01~10`, `AI_START_HERE.md`, 토큰)은 바꾸지 않아. 위치·우선순위는 `docs/rules/README.md`를 따라. 규칙은 문장으로 적고 새 토큰을 만들지 않아(시간 값 토큰화는 §8 Owner 결정).
 
-- 상태: Draft (2026-12-03)
-- 범위: 움직임 최소 규칙, 변경 전후 비교 기준선, 제품 적용 체크, 관찰 질문
-- 순서: v1.1은 저장 결과(PR #10) → 포커스·복귀 → 오류·알림 수명. 이 문서는 #10 직후, 포커스·복귀 전에 움직임 규칙을 먼저 정해 두려는 거야.
+- 상태: 정식 규칙(2026-12-07 승격, 원 초안 2026-12-03~04, PR #11). 구현 근거는 §9.
+- 범위: 움직임 최소 규칙(시간·이징·감소 모드·금지·예외·떠 있는 알림), 변경 전후 비교 기준선, 제품 적용 체크, 관찰 질문. 화면 전환까지 넓힌 설계도는 PR #15(별도 승격).
 
 ## 0. 해결할 문제
 
@@ -39,7 +37,7 @@
     `rg -n -P -g '*.css' '\b(transition|animation)(-duration|-timing-function|-iteration-count)?\s*:' src`
   - `[테스트]` Playwright로 대상 요소의 `element.getAnimations()`를 읽어 `effect.getTiming()`의 `duration`·`easing`·`iterations`를 단언.
   - 현재 값(이 세션 실행, finance-harness-fe `8a76e97`): 허용값 밖 클래스 0줄, 기본값 축약 클래스 10건(예: `DecisionContextPanel.tsx:95` `transition-colors`), CSS 축약형 0줄. 전역 기본 시간 설정은 없음(Tailwind `^4.3.3` 기본값 사용). Carelog NOT_RUN.
-- 시간 값은 이 Draft에서 문장 규칙으로 유지해. **토큰화는 정본 승격 시 결정**(Owner 2026-12-03).
+- 시간 값은 문장 규칙으로 둬. 토큰화는 §8 Owner 결정 항목이야.
 
 ### 1.2 감소 모드 (`prefers-reduced-motion: reduce`)
 
@@ -99,7 +97,7 @@
 | 전달 | `role="status"` `aria-live="polite"` | 같음 | 같음 |
 
 - 대비는 이 세션에서 `preview/tokens.css` hex로 계산(WCAG 상대 휘도). 모두 일반 텍스트 4.5:1 이상.
-- **시안(Owner 확인용):** `docs/drafts/assets/float-notice-375-light.png`, `docs/drafts/assets/float-notice-375-dark.png`(375×812, DPR 2, 원본 `docs/drafts/assets/float-notice-preview.html` = `preview/screens/care-list-light.html` + 알림). 알림 아래 끝과 하단 메뉴 위쪽 간격 8px 측정.
+- **시안(Owner 확인용):** `docs/rules/assets/float-notice-375-light.png`, `docs/rules/assets/float-notice-375-dark.png`(375×812, DPR 2, 원본 `docs/rules/assets/float-notice-preview.html` = `preview/screens/care-list-light.html` + 알림). 알림 아래 끝과 하단 메뉴 위쪽 간격 8px 측정.
 - 시안에서 본 점: 라이트는 회색 페이지 위라 테두리 없이도 구분됨. 흰 카드 위에서는 그림자가 없으면 경계가 사라져. 다크는 `surface.overlay`(#22262b)와 카드(#1a1d21) 차이가 작아 그림자에 기대.
 
 ### 1.8 Owner 결정 (알림)
@@ -204,29 +202,47 @@ C3 위반 3건:
 
 ## 6. 승격 조건
 
-### 6.1 정본 반영 위치 (확정, "Host 계약" 대안은 쓰지 않음)
+### 6.1 v1.0.0 원본 연결 (v1.1.0 일괄 대상, 지금 바꾸지 않음)
 
 | 대상 | 위치 | 반영 내용 |
 |---|---|---|
 | 표면 규칙 | `docs/02-foundation.md:54` "오버레이" 행(현재: `color.surface.overlay` + `shadow.overlay` + `color.scrim` / 모달, 바텀시트. 그림자는 여기만) | 같은 행의 "언제" 칸을 "모달, 바텀시트, **떠 있는 알림**. 그림자는 여기만"으로 바꾸고, 예외 칸에 "떠 있는 알림은 `color.scrim` 없음(본문을 가리지 않음, §1.6)"을 적음. 새 행을 만들지 않아(같은 표면 층) |
-| 토큰 설명 | `tokens/foundation.tokens.json:1042` `shadow.overlay-light`의 `$description`(현재 "Modal, bottom sheet, popover only. Cards have no shadow.") — `overlay-dark`도 같은 문구면 함께 | "Modal, bottom sheet, popover, floating notice only. Cards have no shadow." **값은 그대로**(Owner 2026-12-03). 설명만 바뀌어도 토큰 파일 sha가 바뀌므로 `verification/tokens-baseline.json`·MANIFEST 갱신 절차를 같이 밟아(값 지문은 동일해야 함, FD-6 선례) |
+| 토큰 설명 | `tokens/foundation.tokens.json:1042` `shadow.overlay-light`의 `$description`(현재 "Modal, bottom sheet, popover only. Cards have no shadow.")(`overlay-dark`에는 설명이 없음) | "Modal, bottom sheet, popover, floating notice only. Cards have no shadow." **값은 그대로**(Owner 2026-12-03). 설명만 바뀌어도 토큰 파일 sha가 바뀌므로 `verification/tokens-baseline.json`·MANIFEST 갱신 절차를 같이 밟아(값 지문은 동일해야 함, FD-6 선례) |
 | QA 체크리스트 | `docs/06-qa-checklist.md` 새 항목(빈 ID 사용) | **N1** 떠 있는 알림이 본문을 밀지 않음(§1.6 `[테스트]`, 기준: 아래 요소 `top` 변화 0, 클릭 통과, 하단 메뉴·고정 영역 위). **N2** 떠 있는 알림 모양이 §1.7 토큰만 쓰고 라이트·다크 글자 대비 ≥ 4.5:1. **N3** 움직임 시간·이징·감소 모드(§1.1·§1.2, `[grep]`·`getAnimations()`) |
-| 움직임 규칙 본문 | **`docs/02-foundation.md` §9 다음 새 절 "움직임"**(Owner 확정 2026-12-04. 근거: Material·Apple HIG도 motion을 color·type·elevation과 같은 Foundations에 둠) | §1.1~§1.6 요약. 시간 값 토큰화는 그때 따로 정함 |
+| 움직임 규칙 본문 | **`docs/rules/motion.md`(이 문서)**(Owner 결정 2026-12-07, 2026-12-04 "`docs/02` §9 다음" 결정을 대체). `docs/02` 연결은 v1.1.0 일괄 | 시간 값 토큰화는 §8 Owner 결정 |
 
-### 6.2 증거 칸 (승격 전 모두 채워야 함)
+### 6.2 증거 칸 (관찰 후행 항목은 Main이 채움)
 
 | 증거 | 기준 | Finance | Carelog |
 |---|---|---|---|
-| §3 C1 감소 모드 가드 없는 `animate-pulse` | 0건 + 확인 SHA | **NOT_RUN** (남은 2곳 `LazyLoadingFallback.tsx:20`, `AskPage.tsx:82`는 개발 레인 별도 오더) | 0건(`1de2e03`, 독립 Delta 검토) — 승격 시점 SHA로 재확인 필요 |
-| §3 C2 `transition-all` | 0건 + 확인 SHA | 0건(`8a76e97`) — 승격 시점 재확인 필요 | 0건(`1de2e03`) — 승격 시점 재확인 필요 |
-| §3 C4·C5 떠 있는 알림 | `[테스트]` 통과 + SHA | 해당 없음(잠깐 뜨는 알림 없음) | **NOT_RUN** (carelog-fe#71 반영 대기) |
+| §3 C1 감소 모드 가드 없는 `animate-pulse` | 0건 + 확인 SHA | **0건**(finance-harness-fe #86 `d4e066b`로 `LazyLoadingFallback.tsx:22`·`AskPage.tsx:83` `motion-safe:` 적용, `151de2c`에서 재확인 — 이 세션) | 0건(`1de2e03`, 독립 Delta 검토) — 승격 시점 SHA로 재확인 필요 |
+| §3 C2 `transition-all` | 0건 + 확인 SHA | 0건(`151de2c`, 이 세션 재확인) | 0건(`1de2e03`) — 승격 시점 재확인 필요 |
+| §3 C4·C5 떠 있는 알림 | `[테스트]` 통과 + SHA | 해당 없음(잠깐 뜨는 알림 없음) | 구현됨: `EventSavedNotice.tsx` 본문 밀지 않음·등장 200/퇴장 120 (Main 대조 carelog-fe dev `8bd0f1d`). `[테스트]` 단언 여부 NOT_RUN |
 | §2 전후 캡처 | 캡처 위치(PR 링크) | **대기** | **대기** |
 | §4 관찰 질문 1 ("방금 누른 게 됐다는 걸 언제, 뭘 보고") | Owner 답 기록 | **대기 (Owner 직접)** | **대기 (Owner 직접)** |
 | §4 관찰 질문 2 ("기다린다고 느낀 순간") | Owner 답 기록 | **대기 (Owner 직접)** | **대기 (Owner 직접)** |
 
 - 관찰 질문 1·2는 Owner가 직접 해. 이 문서나 AI가 대신 답을 쓰지 않아.
 
-### 6.3 절차
+### 6.3 절차 (승격 당시 기준, 기록)
 
 - 6.2가 모두 채워지고, 관찰에서 규칙을 적용한 화면이 문제로 지목되지 않음.
 - 독립 검수(2026-12-04 Astra 검토를 Owner가 독립 검토로 인정, 재검토는 수정분 Delta만) → Owner 승인 → 6.1 위치에 반영.
+
+## 8. 승격 기록
+
+- 2026-12-07 Owner가 승격을 승인했어. 사용자 관찰(§4 질문 1·2)은 **관찰 후행**: Main이 영상을 준비해 Owner 관찰을 받고 §6.2에 기록해.
+- 반영된 Owner 확정 항목: 주의 강조 감쇠 1회·배경색만·2초 이하(§1.5), 잠깐 뜨는 알림은 본문을 밀지 않음(§1.6), 떠 있는 알림에 `shadow.overlay` 사용·반전 배경 없음·넓은 화면 최대 폭 360(§1.8), 시간 값 토큰화는 승격 때 결정(아래), 본문 위치 `docs/rules/motion.md`(§6.1).
+- **Owner 결정 필요 — 시간 값 토큰화:** 추천은 **지금은 문장 규칙 유지, v1.1.0에서 `duration.short`(120)·`duration.medium`(200)·`duration.long`(280) 3개만 토큰화**. 이유: 두 제품이 이미 같은 세 값을 각자 상수로 씀(Carelog `motion.ts` `MOTION_ENTER_MS=280`·`MOTION_EXIT_MS=200`, Main 대조) → 토큰 하나로 묶으면 표류를 막아. v1.0.0 토큰 동결을 깨지 않으려면 v1.1.0 일괄 때가 맞아. 이징은 키워드(`ease-out`/`ease-in`) 유지.
+
+## 9. 구현 근거
+
+| 규칙 | Finance | Carelog (Main 대조, carelog-fe dev `8bd0f1d`) |
+|---|---|---|
+| §1.1 알림 200/120 | 해당 없음(잠깐 뜨는 알림 없음) | `EventSavedNotice.tsx` 등장 200ms `ease-out`(8px 상승)·퇴장 120ms `ease-in`, 표시 6초 |
+| §1.1 시트·Dialog 280/200 | 공통 `Dialog`에 전환 코드 없음(`src/components/ui/dialog.tsx`, `d4e066b`, 이 세션) — 미적용 | `MotionPanel`·`ConfirmDialog` 280/200(`motion.ts` `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`) |
+| §1.1 색·눌림 120(전역 기본값 1곳) | `transition-colors` 기본 150ms 사용(`button.tsx:25` 등) — 미적용 | NOT_RUN |
+| §1.2 감소 모드 | 로딩 깜빡임 `motion-safe:`(#86 `d4e066b`) | 알림 fade만(JS 분기 `EventSavedNotice.tsx:170-178`, `globals.css:509-546`) |
+| §1.3 `transition-all` 0 | 0건(`151de2c`, 이 세션) | 0건(`1de2e03` 독립 Delta 검토) |
+| §1.5 주의 강조 감쇠 | 해당 없음 | 1.6초 강조(`globals.css:427`, `SchedulePage.tsx:283-285`, `1de2e03`) |
+| §1.6 알림 본문 밀지 않음 | 해당 없음 | `EventSavedNotice.tsx`(떠 있는 알림) |
