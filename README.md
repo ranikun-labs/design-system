@@ -27,6 +27,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 | 대표 화면 · Preview | `preview/` (`ds.css`, `tokens.css`, `screens/`), `images/` | 규범 시안과 비규범 비교안의 구분은 `AI_START_HERE.md` §4를 따릅니다 |
 | QA 체크리스트 · 검증 도구 | `docs/06-qa-checklist.md`, `verification/` | |
 | AI 진입 문서 | `AI_START_HERE.md` | |
+| v1.1 규칙 층 | `docs/rules/` (`README.md`가 읽는 순서·우선순위) | v1.0.0 원본을 고치지 않고 승격된 공통 규칙을 둠. 같은 주제에서 `docs/04`·`docs/05`보다 우선. 변경 기록은 `docs/rules/CHANGELOG.md` |
 
 `AI_START_HERE.md`의 다음 절이 기준입니다.
 - §2: 규범 문서와 이력 문서의 구분
