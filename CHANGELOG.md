@@ -2,6 +2,18 @@
 
 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
 
+## v1.1.0 (2026-12-08): v1.1 규칙 층 연결과 움직임 시간 토큰
+
+- **근거:** Owner 2026-12-07 "v1.1.0 일괄" 결정, 2026-12-08 진행 지시(Jira RPL-391, 상위 RPL-148). 병합 전 Design Engineering Main 독립 검수.
+- **규칙 7개(`docs/rules/`):** 저장 결과와 다음 행동, 움직임 최소 규칙과 체감 기준선, 화면 요소 전환(`motion.md` §1.9)·화면 이동(§1.10), 반응형 레이아웃(R1~R5), UX 문구, 날짜 표기(기본형·정밀형), 넓은 화면 두 칸 동작(W3~W7). 목록·승격 기록은 `docs/rules/README.md`, 변경 기록은 `docs/rules/CHANGELOG.md`. 각 문서의 "다음 단계 계획" 절은 비규범이야.
+- **토큰 3개 추가(minor):** `motion.duration.short` 120ms, `motion.duration.medium` 200ms, `motion.duration.long` 280ms(`$type: duration`, 상한). 이징은 키워드 유지. 기존 토큰 값·이름은 v1.0.0과 같아(motion 그룹을 뺀 값 지문 일치). 문구는 최상위 버전 설명과 `shadow.overlay-light`(떠 있는 알림 추가)만 바뀌었어. 기준선 `verification/tokens-baseline.json`·`.md`.
+- **연결:**
+  - `AI_START_HERE.md`: §2 읽는 순서 3번에 `docs/rules/`, §3 우선순위 `docs/02` > `docs/rules/` > `docs/05` > `docs/04` > `docs/06`, §6 새 화면 절차.
+  - `docs/04`: §3 날짜 행을 기본형·정밀형으로 갱신(정본 `date-display.md`), §4에 R1~R5·W3~W7 요약과 링크, §5 폭 1024.
+  - `docs/02`: §4 오버레이 행에 떠 있는 알림, §1·§3·§5에 `motion` 분류와 `motion.md` 링크.
+- **검증:** `preview/tokens.css`에 `--motion-duration-*`, `check.py`가 `ms` 값을 대조(조합당 토큰 해석 157 → 160, CSS 대조 79 → 82, `verification/token-compare.md` 갱신). `MANIFEST.sha256`에 `docs/rules/` 11개 파일 추가(215 → 226).
+- **v1.1.x 후속:** `docs/06` QA N1~N3(떠 있는 알림·움직임), `preview/screens/` 규범 시안의 날짜 문자열을 새 형식으로, 게시본(캔버스) 반영, 제품 코드의 시간 상수를 토큰으로 옮기기(각 제품).
+
 ## v1.0.0 (2026-11-24): 확정
 
 - **확정 근거:** Fable Delta Review PASS(필수 결함 0)와 Owner 승인. Sol Delta Review는 Owner 결정으로 생략했어.
