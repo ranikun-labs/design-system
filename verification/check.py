@@ -953,15 +953,17 @@ def task1b(res_all):
     return fails, em_hits
 
 
+def _strip_description(o):
+    if isinstance(o, dict):
+        return {k: _strip_description(v) for k, v in o.items() if k != '$description'}
+    if isinstance(o, list):
+        return [_strip_description(x) for x in o]
+    return o
+
+
 def _value_fingerprint(path):
-    def strip(o):
-        if isinstance(o, dict):
-            return {k: strip(v) for k, v in o.items() if k != '$description'}
-        if isinstance(o, list):
-            return [strip(x) for x in o]
-        return o
     data = json.load(open(path, encoding='utf-8'))
-    return hashlib.sha256(json.dumps(strip(data), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(_strip_description(data), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def check_tokens_hash():
@@ -986,6 +988,16 @@ def check_tokens_hash():
         if 'value_fingerprint' in w:
             fp = _value_fingerprint(p)
             rec('tokens.values ' + rel, 'PASS' if fp == w['value_fingerprint'] else 'FAIL', '' if fp == w['value_fingerprint'] else 'token values changed')
+        if 'v1_0_0_value_fingerprint' in w:
+            # v1.0.0 기준선 검사: 최상위 motion 그룹(v1.1 추가분)을 뺀 값이 v1.0.0 지문과 같아야 한다.
+            # v1.1.0 sha/지문을 같이 고쳐도 이 검사가 기존 non-motion 토큰 변경을 잡는다.
+            with open(p, encoding='utf-8') as fh:
+                data = json.load(fh)
+            data.pop('motion', None)
+            fp_v1 = hashlib.sha256(json.dumps(_strip_description(data), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+            ok = fp_v1 == w['v1_0_0_value_fingerprint']
+            rec('tokens.v1_0_0 non-motion values ' + rel, 'PASS' if ok else 'FAIL',
+                '' if ok else 'non-motion token values differ from v1.0.0 baseline (got %s want %s)' % (fp_v1[:12], w['v1_0_0_value_fingerprint'][:12]))
     for p in sorted(glob.glob(os.path.join(TOK, '*'))):
         rel = 'tokens/' + os.path.basename(p)
         if rel not in want:
