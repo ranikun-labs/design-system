@@ -1,7 +1,7 @@
 # 상호작용 테스트: fact-select chips + ctx + X8 typography + X3b hit area
 
 - 구분: 상호작용 (real clicks / keys / Tab, Playwright chromium, 393x852)
-- 결과: 184/184 PASS
+- 결과: 255/255 PASS
 
 | file | step | check | result | observed | expected |
 |---|---|---|---|---|---|
@@ -189,6 +189,77 @@
 | float-notice-preview.html | N2 | N2 notice rules use tokens only | PASS | literal hits 0 | 0 literal colors or shadows |
 | float-notice-preview.html | N2 | N2 light text contrast >= 4.5:1 | PASS | 16.56:1 (rgb(25, 31, 40) on rgb(255, 255, 255)) | >= 4.5:1 |
 | float-notice-preview.html | N2 | N2 dark text contrast >= 4.5:1 | PASS | 13.80:1 (rgb(242, 244, 246) on rgb(34, 38, 43)) | >= 4.5:1 |
+| care-customer-carelogA-light.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| care-customer-carelogA-light.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-customer-carelogA-light.html | D1-c | D1-c icons in allow-list (svg 1개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-customer-d-dark.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| care-customer-d-dark.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-customer-d-dark.html | D1-c | D1-c icons in allow-list (svg 1개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-customer-d-light.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| care-customer-d-light.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-customer-d-light.html | D1-c | D1-c icons in allow-list (svg 1개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-customer-dark.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| care-customer-dark.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-customer-dark.html | D1-c | D1-c icons in allow-list (svg 1개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-customer-desktop-light.html | D1-a | D1-a card box-shadow none (카드 5개) | PASS | all none | box-shadow none |
+| care-customer-desktop-light.html | D1-b | D1-b card border width 0 on all sides (카드 5개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-customer-desktop-light.html | D1-c | D1-c icons in allow-list (svg 0개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-customer-light.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| care-customer-light.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-customer-light.html | D1-c | D1-c icons in allow-list (svg 1개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-event-dark.html | D1-a | D1-a card box-shadow none (카드 4개) | PASS | all none | box-shadow none |
+| care-event-dark.html | D1-b | D1-b card border width 0 on all sides (카드 4개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-event-dark.html | D1-c | D1-c icons in allow-list (svg 1개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-event-light.html | D1-a | D1-a card box-shadow none (카드 4개) | PASS | all none | box-shadow none |
+| care-event-light.html | D1-b | D1-b card border width 0 on all sides (카드 4개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-event-light.html | D1-c | D1-c icons in allow-list (svg 1개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-list-dark.html | D1-a | D1-a card box-shadow none (카드 1개) | PASS | all none | box-shadow none |
+| care-list-dark.html | D1-b | D1-b card border width 0 on all sides (카드 1개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-list-dark.html | D1-c | D1-c icons in allow-list (svg 7개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| care-list-light.html | D1-a | D1-a card box-shadow none (카드 1개) | PASS | all none | box-shadow none |
+| care-list-light.html | D1-b | D1-b card border width 0 on all sides (카드 1개, 예외 0) | PASS | all 0px | 0px x4 |
+| care-list-light.html | D1-c | D1-c icons in allow-list (svg 7개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-journal-d-dark.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| fin-journal-d-dark.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-journal-d-dark.html | D1-c | D1-c icons in allow-list (svg 4개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-journal-d-empty-dark.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| fin-journal-d-empty-dark.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-journal-d-empty-dark.html | D1-c | D1-c icons in allow-list (svg 4개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-journal-d-empty-light.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| fin-journal-d-empty-light.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-journal-d-empty-light.html | D1-c | D1-c icons in allow-list (svg 4개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-journal-d-light.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| fin-journal-d-light.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-journal-d-light.html | D1-c | D1-c icons in allow-list (svg 4개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-journal-desktop-light.html | D1-a | D1-a card box-shadow none (카드 4개) | PASS | all none | box-shadow none |
+| fin-journal-desktop-light.html | D1-b | D1-b card border width 0 on all sides (카드 4개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-journal-desktop-light.html | D1-c | D1-c icons in allow-list (svg 7개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-result-d-dark.html | D1-a | D1-a card box-shadow none (카드 6개) | PASS | all none | box-shadow none |
+| fin-result-d-dark.html | D1-b | D1-b card border width 0 on all sides (카드 6개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-result-d-dark.html | D1-c | D1-c icons in allow-list (svg 6개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-result-d-light.html | D1-a | D1-a card box-shadow none (카드 6개) | PASS | all none | box-shadow none |
+| fin-result-d-light.html | D1-b | D1-b card border width 0 on all sides (카드 6개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-result-d-light.html | D1-c | D1-c icons in allow-list (svg 6개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-result-d6-light.html | D1-a | D1-a card box-shadow none (카드 6개) | PASS | all none | box-shadow none |
+| fin-result-d6-light.html | D1-b | D1-b card border width 0 on all sides (카드 6개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-result-d6-light.html | D1-c | D1-c icons in allow-list (svg 10개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-result-d6q-light.html | D1-a | D1-a card box-shadow none (카드 6개) | PASS | all none | box-shadow none |
+| fin-result-d6q-light.html | D1-b | D1-b card border width 0 on all sides (카드 6개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-result-d6q-light.html | D1-c | D1-c icons in allow-list (svg 10개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-result-dark.html | D1-a | D1-a card box-shadow none (카드 6개) | PASS | all none | box-shadow none |
+| fin-result-dark.html | D1-b | D1-b card border width 0 on all sides (카드 6개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-result-dark.html | D1-c | D1-c icons in allow-list (svg 3개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-result-light.html | D1-a | D1-a card box-shadow none (카드 6개) | PASS | all none | box-shadow none |
+| fin-result-light.html | D1-b | D1-b card border width 0 on all sides (카드 6개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-result-light.html | D1-c | D1-c icons in allow-list (svg 3개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-start-dark.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| fin-start-dark.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-start-dark.html | D1-c | D1-c icons in allow-list (svg 4개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| fin-start-light.html | D1-a | D1-a card box-shadow none (카드 3개) | PASS | all none | box-shadow none |
+| fin-start-light.html | D1-b | D1-b card border width 0 on all sides (카드 3개, 예외 0) | PASS | all 0px | 0px x4 |
+| fin-start-light.html | D1-c | D1-c icons in allow-list (svg 4개) | PASS | all allowed | functional 4 or tab shape in nav.tabbar |
+| preview/screens | D1-a | D1 coverage: 카드가 1개 이상 검사됨 | PASS | cards=88 | >= 1 |
+| preview/screens | D1-c | D1 coverage: svg 아이콘이 1개 이상 검사됨 | PASS | svg=90 | >= 1 |
 
 ## Tab sequence (fin-result-d-light.html, ctx on)
 - button "뒤로"
