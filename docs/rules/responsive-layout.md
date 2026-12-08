@@ -4,7 +4,7 @@
 > v1.0.0 원본(`docs/04` §4·§5 포함)과 MANIFEST는 바꾸지 않아. 위치·우선순위는 `docs/rules/README.md`. 제품 Host 계약·LOCK이 이 규칙보다 우선해.
 > 승격 원칙(#15와 같음): **제품에 적용돼 근거가 있는 것만 정식 규칙**(§1), 나머지는 §3 **다음 단계 계획(비규범, 규칙 아님)**. 이 원칙의 적용은 병합 때 Owner 확인을 받아.
 
-- 상태: 정식(2026-12-08, Owner 병합 확인). 재현 기준 SHA: Finance `finance-harness-fe` `151de2c`(이 세션 확인), Carelog `carelog-fe` dev `8bd0f1d`(이 세션 열람 불가 → **NOT_RUN, Main 대조 필요**).
+- 상태: 정식(2026-12-08, Owner 병합 확인). 재현 기준 SHA: Finance `finance-harness-fe` `151de2c`(이 세션 확인), Carelog `carelog-fe` dev `8bd0f1d`(Carelog R1·R2·R5 확인, R4 NOT_RUN).
 - 해결할 문제: 넓은 화면에서 본문이 왼쪽 좁은 열에 붙는 등 "반응형이 깨진 것처럼" 보이는 일. 원 초안 §0.
 
 ## 1. 정식 규칙
@@ -15,7 +15,7 @@
 | R2 | **가운데 묶음(범위: 공개 랜딩과 앱 프레임):** 태블릿·데스크톱에서 페이지 내용은 최대 폭 안에서 가운데 정렬해. 왼쪽 정렬 묶음 금지. 위쪽 바와 본문은 같은 최대 폭·같은 가운데 축. **예외:** Carelog 인증 화면(`AuthLayout.tsx:18` 헤더 720 / `:35` 본문 560)은 폭이 다른 별도 틀 | `src/components/layout/PublicLayout.tsx:30` 바 `mx-auto max-w-5xl`, `src/pages/public/PublicHomePage.tsx:13` 본문 `mx-auto max-w-5xl` (`ba9a786`, 2026-12-04, RPL-266) | 공개 화면 `PublicLayout.tsx:22`, `PublicHomePage.tsx:16`(`8bd0f1d`, Main 독립 검수 확인) |
 | R3 | **랜딩 틀:** 바깥 폭 **1024**(`max-w-5xl`), 위쪽 바와 본문이 같은 묶음, 글 열 **720** 가운데(Owner 2026-12-04 결정 ②) | `PublicHomePage.tsx:13-14`(바깥 `max-w-5xl`, 글 열 `mx-auto max-w-[720px]`), `PublicLayout.tsx:30` | 해당 없음(Carelog 공개 랜딩은 이번 범위 밖) — NOT_RUN |
 | R4 | **상세 읽기 폭:** 상세 열(좌우 패딩 포함) 최대 **720**, 본문 672 가운데 | `src/constants/layout.ts:46-51` `JOURNAL_DETAIL_MAX_WIDTH_PX = 720`(본문 672) | 근거 없음 — **NOT_RUN** |
-| R5 | **완료 조건(QA):** 화면 작업은 **375와 1440 확인**을 기본으로 포함(Light). 두 칸 화면은 Host 경계 폭도 함께. 320 Reflow·200% 확대(`docs/04` §4)와 전후 비교 기준선 393×852(`motion.md` §2)는 따로 유지 `docs/04` §4의 375·393 "보조 검증 폭"은 폭 넘침 확인용이고, 화면 작업 완료 조건은 R5가 더해. | `playwright.config.ts:42-45` 'Mobile 375'(375×812), `e2e/mobile-scroll.spec.ts:441` 1440×900 | `playwright.config.ts:22`(375), `:37-38`(1440) (`8bd0f1d`, Main 독립 검수 확인) |
+| R5 | **완료 조건(QA):** 화면 작업은 **375와 1440 확인**을 기본으로 포함(Light). 두 칸 화면은 Host 경계 폭도 함께. 320 Reflow·200% 확대(`docs/04` §4)와 전후 비교 기준선 393×852(`motion.md` §2)는 따로 유지. `docs/04` §4의 375·393 "보조 검증 폭"은 폭 넘침 확인용이고, 화면 작업 완료 조건은 R5가 더해. | `playwright.config.ts:42-45` 'Mobile 375'(375×812), `e2e/mobile-scroll.spec.ts:441` 1440×900 | `playwright.config.ts:22`(375), `:37-38`(1440) (`8bd0f1d`, Main 독립 검수 확인) |
 
 - `[검사]` R2·R3: 1440에서 위쪽 바와 본문 묶음의 `getBoundingClientRect()` left·width가 같고, 묶음 중심이 남은 영역 중심과 같음. R4: 1360에서 상세 열 폭 ≤ 720. R5: PR에 375·1440 캡처 첨부.
 - `docs/04` §5 레이아웃 폭 목록에 1024를 추가하는 일은 v1.1.0 일괄 때 해(원본 무변경).
