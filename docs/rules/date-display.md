@@ -4,7 +4,7 @@
 > v1.0.0 원본(`docs/04` §3 포함)과 MANIFEST는 바꾸지 않아. 이 규칙은 `docs/04` §3을 **기본형·정밀형 두 형태로 확장**해(충돌을 예외가 아니라 쓰임의 차이로 정리, `README.md` "규칙 작성 원칙"). 위치·우선순위는 `docs/rules/README.md`.
 > 승격 원칙(#15·#16·#14와 같음): **제품에 적용돼 근거가 있는 것만 정식**(§1~§4), 나머지는 §6 **다음 단계 계획(비규범, 규칙 아님)**.
 
-- 재현 기준 SHA: Finance `finance-harness-fe` `151de2c`(이 세션 확인, 날짜 규칙은 #84 `9880b7e`로 적용), Carelog `carelog-fe` dev `8bd0f1d`(이 세션 열람 불가 → **NOT_RUN, Main 대조 필요**).
+- 재현 기준 SHA: Finance `finance-harness-fe` `151de2c`(이 세션 확인, 날짜 규칙은 #84 `9880b7e`로 적용), Carelog `carelog-fe` dev `8bd0f1d`(Main 대조 완료. 연도 비교 기기 시간대 기준은 §5 알려진 미충족 **RPL-377**).
 - 말투는 `docs/04` §2(해요체).
 
 ## 1. 두 형태 (ko, 정식)
