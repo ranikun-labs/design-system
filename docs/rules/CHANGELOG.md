@@ -25,3 +25,4 @@ v1.0.0 원본의 `CHANGELOG.md`는 MANIFEST 대상이라 바꾸지 않아. 규�
 - **추가:** `motion.md` §1.10 화면 이동 전환 — M1 탭 fade 200, M2 목록→상세 8px+fade 앞 200/뒤 120, 감소 모드 fade 120. Carelog #81 `a29600e` 적용·Main 실측·Owner 관찰(12-08 "자연스러워요"). Finance 미적용. 알려진 한계: 첫 진입 때 뒤로 애니메이션(MINOR). §9에서 M1·M2 제거.
 - **정리(#21 MINOR):** `ux-writing.md` Finance 띄어쓰기 줄 번호 재확인(:128 등 13곳), Carelog :139·:145 라벨 '요청'. `date-display.md` Carelog 연도 비교가 기기 시간대 기준(`agendaModel.ts` `koYearPrefix`) 알려진 미충족.
 - **기록:** 알려진 미충족 티켓 — W1 Finance RPL-375, Carelog W1·W3·W5 RPL-376, Carelog 연도 비교 시간대 RPL-377, Carelog 첫 진입 뒤로 애니메이션 RPL-378.
+- **정리(#22 독립 검수 MINOR 6):** `motion.md` §1.9 계획 행 M6·M7·M8로 정정, 금지 표 "화면 전체 너비 슬라이드" 이유를 §1.10과 맞춤. `wide-layout.md` W4 Carelog 위치(`CustomerDetailPage.tsx:417`)·W5 파일명(`AdaptiveHost.tsx:436`), W3 하위 경로·브라우저 뒤로 유지와 W4 200% 줄바꿈 문장은 근거가 없어 §3 계획으로, W1은 §2에서 빼 §3 계획(RPL-375·376)으로, 상태 "정식(2026-12-08, Owner 병합 확인)". `date-display.md` 머리말 Carelog 상태 정정.
