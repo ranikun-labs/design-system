@@ -16,6 +16,7 @@ v1.0.0 원본(`MANIFEST.sha256` 대상: `docs/01~10`, `AI_START_HERE.md`, `CHANG
 |---|---|---|---|
 | 저장 결과와 다음 행동 | `save-outcome-and-next-action.md` | 2026-12-07 Owner 승인 | #10 |
 | 움직임 최소 규칙과 체감 기준선 | `motion.md` (시안 `assets/float-notice-*`) | 2026-12-07 Owner 승인 | #11 |
+| 화면 요소 전환(시트·폼 패널·확인창) | `motion.md` §1.9 (나머지 계획은 §9, 비규범) | 2026-12-08 Owner 결정(일부 승격) | #15 |
 
 ## 변경 기록
 
