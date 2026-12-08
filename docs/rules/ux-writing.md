@@ -65,8 +65,8 @@
 - `[grep]` 제품 문구 파일 대상(정책 문구는 사람이 제외): `rg -n '서버|세션|응답|요청|형식이 올바르지|데이터|보존|오류 코드|중복|두 번|식별자|제출 키|재요청|토큰|합성 계정|비운영|DEV' src/i18n/messages/ko.ts`
 - 근거(적용): Finance 로그인·가입에서 "합성 계정", "비운영 참조", "DEV 계정" 제거(#89·#90, finance-harness-fe `151de2c`에서 0건).
 - **알려진 미충족(Finance finance-harness-fe `151de2c`, 이 세션 확인):** `app.journalList.loading.description`(:329 '서버에서…'), `app.journalList.invalidRequest.*`(:337-338 '요청 형식이 올바르지…'), `app.journalList.invalidResult.*`(:342-343 '서버 응답 형식…'), `saveFlowNotice`(:445 '서버에 저장돼요'), `invalidResult`(:454), `invalidRequest`(:455), `idempotencyConflict`(:457 '제출 키…'), `networkError`(:458 '재요청'), `newSubmissionConfirmTitle`·`newSubmissionKeep`·`newSubmission`(:459-461 '요청'), `app.journalDetail.loading`·`invalidRequest`·`invalidResult`(:592, :600-601, :605-606). `journalNew.form.newSubmissionConfirm`(:463-464 '추가로 생성될 수 있어요' — §4 위험 노출), `auth.entry.unavailable`·`unavailableDescription`(:86-87 '인증 연결'), `signupDone`(:104 '요청'). 제품 후속 **RPL-370**.
-- 알려진 미충족(Finance, 띄어쓰기·길이): "해 주세요" 띄어쓰기 미충족(:171, :333 '…해보세요'·'다시 시도해주세요'), 빈 화면 설명 30자 초과(:174). 줄 번호는 Main 독립 검수 기준(`151de2c`). 제품 후속 RPL-370.
-- **알려진 미충족(Carelog `8bd0f1d` `src/i18n/messages/ko.ts`, Main 독립 검수 확인):** :192 '세션', :193 '데이터는 보존돼요', :194 '요청한 … 존재하지 않아요', :196 '서비스가 잠시 응답하지 않아요', :204 `loadProtocol` '서버 응답을 이해할 수 없어', :48-52 '고객 데이터 연결', :139·:145·:147 '중복', :157·:159·:164·:169·:173·:175·:180·:186 '세션', :170-171, :204-206, :338, :371. 제품 후속 **RPL-369**.
+- 알려진 미충족(Finance `151de2c`, 띄어쓰기·길이, 이 세션 재확인): "~해 주세요"·"~해 보세요" 띄어쓰기 미충족 :128, :174, :333, :337, :365, :465, :470, :486, :516, :534, :596, :600, :748. 빈 화면 설명 30자 초과 :174. 제품 후속 RPL-370.
+- **알려진 미충족(Carelog `8bd0f1d` `src/i18n/messages/ko.ts`, Main 독립 검수 확인):** :192 '세션', :193 '데이터는 보존돼요', :194 '요청한 … 존재하지 않아요', :196 '서비스가 잠시 응답하지 않아요', :204 `loadProtocol` '서버 응답을 이해할 수 없어', :48-52 '고객 데이터 연결', :139·:145 '요청', :147 '중복', :157·:159·:164·:169·:173·:175·:180·:186 '세션', :170-171, :204-206, :338, :371. 제품 후속 **RPL-369**.
 
 ## 4. 내부 사정은 시스템이 해결한다 (정식)
 
