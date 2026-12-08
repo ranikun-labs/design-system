@@ -466,7 +466,7 @@ async function runN(browser) {
     const after = await measure();
     rec(NOTICE_F, 'N1', 'N1 body element top unchanged when notice shown', JSON.stringify(before) === JSON.stringify(after), `before ${before.length} / after ${after.length} tops compared`, 'identical tops');
     // Measure only after the entrance animation settles (fill-mode both keeps translateY(8px) until it ends).
-    // Measuring mid-animation reads a transient 6px gap and makes N1 fail for the wrong reason.
+    // Measuring mid-animation reads a transient 0px gap (the notice is still shifted 8px down by translateY) and makes N1 fail for the wrong reason.
     await p1.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
     const geo = await p1.evaluate(() => {
       const n = document.querySelector('.float-notice').getBoundingClientRect();
