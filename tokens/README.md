@@ -1,11 +1,11 @@
-# tokens/ · DTCG 2025.10 · v1.0.0 (Owner 확정)
+# tokens/ · DTCG 2025.10 · v1.1.0 (v1.0.0 Owner 확정 값 + 움직임 시간 3개)
 
 이 폴더의 JSON 파일이 v1.0.0 토큰의 단일 데이터 정본이야(정본 위치의 Git 이전은 Owner 결정 D3). Figma와 React는 여기서 값을 받아 가고, 값을 따로 고치지 않아.
 현재 게시본(캔버스 v1.1의 tokens.json)은 이 폴더로 교체하지 않았어.
 
 | 파일 | 내용 |
 |---|---|
-| foundation.tokens.json | Primitive: palette, space, radius, size, font, shadow |
+| foundation.tokens.json | Primitive: palette, space, radius, size, font, shadow, motion(v1.1.0: `motion.duration.short`·`medium`·`long` = 120·200·280ms, 쓰임새는 `docs/rules/motion.md`. 이징은 토큰 아님, 키워드 유지) |
 | semantic.light.tokens.json / semantic.dark.tokens.json | 모드별 의미 색(모든 제품 공통, 브랜드를 참조하지 않음) |
 | brand.finance.{light,dark}.tokens.json | Finance 브랜드 4개 + focus |
 | brand.carelog-a.{light,dark}.tokens.json | Carelog A(현행 청색) 비교안 |

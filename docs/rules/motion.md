@@ -38,7 +38,7 @@
     `rg -n -P -g '*.css' '\b(transition|animation)(-duration|-timing-function|-iteration-count)?\s*:' src`
   - `[테스트]` Playwright로 대상 요소의 `element.getAnimations()`를 읽어 `effect.getTiming()`의 `duration`·`easing`·`iterations`를 단언.
   - 승격 전 시점 기록(2026-12-03, finance-harness-fe `8a76e97`, 이 세션 실행): 허용값 밖 클래스 0줄, 기본값 축약 클래스 10건(예: `DecisionContextPanel.tsx:95` `transition-colors`), CSS 축약형 0줄. 전역 기본 시간 설정은 없음(Tailwind `^4.3.3` 기본값 사용). Carelog NOT_RUN.
-- 시간 값은 문장 규칙으로 둬. 토큰화는 §7 Owner 결정 항목이야.
+- 시간 값 토큰(v1.1.0, §7): `motion.duration.short` 120ms · `motion.duration.medium` 200ms · `motion.duration.long` 280ms(`tokens/foundation.tokens.json`, 미리보기 `--motion-duration-*`). 토큰 값도 **상한**이야. 이징은 토큰이 아니라 키워드(`ease-out`/`ease-in`).
 
 ### 1.2 감소 모드 (`prefers-reduced-motion: reduce`)
 
@@ -241,7 +241,7 @@ C3 위반 3건:
 | 대상 | 위치 | 반영 내용 |
 |---|---|---|
 | 표면 규칙 | `docs/02-foundation.md:54` "오버레이" 행(현재: `color.surface.overlay` + `shadow.overlay` + `color.scrim` / 모달, 바텀시트. 그림자는 여기만) | 같은 행의 "언제" 칸을 "모달, 바텀시트, **떠 있는 알림**. 그림자는 여기만"으로 바꾸고, 예외 칸에 "떠 있는 알림은 `color.scrim` 없음(본문을 가리지 않음, §1.6)"을 적음. 새 행을 만들지 않아(같은 표면 층) |
-| 토큰 설명 | `tokens/foundation.tokens.json:1042` `shadow.overlay-light`의 `$description`(현재 "Modal, bottom sheet, popover only. Cards have no shadow.")(`overlay-dark`에는 설명이 없음) | "Modal, bottom sheet, popover, floating notice only. Cards have no shadow." **값은 그대로**(Owner 2026-12-03). 설명만 바뀌어도 토큰 파일 sha가 바뀌므로 `verification/tokens-baseline.json`·MANIFEST 갱신 절차를 같이 밟아(값 지문은 동일해야 함, FD-6 선례) |
+| 토큰 설명 **(v1.1.0 반영 완료)** | `tokens/foundation.tokens.json` `shadow.overlay-light`의 `$description`(현재 "Modal, bottom sheet, popover only. Cards have no shadow.")(`overlay-dark`에는 설명이 없음) | "Modal, bottom sheet, popover, floating notice only. Cards have no shadow." **값은 그대로**(Owner 2026-12-03). 설명만 바뀌어도 토큰 파일 sha가 바뀌므로 `verification/tokens-baseline.json`·MANIFEST 갱신 절차를 같이 밟아(값 지문은 동일해야 함, FD-6 선례) |
 | QA 체크리스트 | `docs/06-qa-checklist.md` 새 항목(빈 ID 사용) | **N1** 떠 있는 알림이 본문을 밀지 않음(§1.6 `[테스트]`, 기준: 아래 요소 `top` 변화 0, 클릭 통과, 하단 메뉴·고정 영역 위). **N2** 떠 있는 알림 모양이 §1.7 토큰만 쓰고 라이트·다크 글자 대비 ≥ 4.5:1. **N3** 움직임 시간·이징·감소 모드(§1.1·§1.2, `[grep]`·`getAnimations()`) |
 | 움직임 규칙 본문 | **`docs/rules/motion.md`(이 문서)**(Owner 결정 2026-12-07, 2026-12-04 "`docs/02` §9 다음" 결정을 대체). `docs/02` 연결은 v1.1.0 일괄 | 시간 값 토큰화는 §7 |
 
@@ -270,10 +270,11 @@ C3 위반 3건:
   - 저장 알림: 바로 알겠어요
   - 폼 안 실패 표시: 알 수 있어요
   - 280/200 동작과 감소 모드 fade: 좋아요
-  - 모션 시간 토큰(120·200·280): v1.1.0 릴리스 때 추가(Owner 결정)
+  - 모션 시간 토큰(120·200·280): v1.1.0 릴리스 때 추가(Owner 결정) → 추가 완료(아래)
   - 근거 영상: Carelog dev `8bd0f1d`에서 375(일반·감소 모드)·1440 폭으로 저장 성공·네트워크 실패·서버 실패를 녹화(Main 준비)
 - 반영된 Owner 확정 항목: 주의 강조 감쇠 1회·배경색만·2초 이하(§1.5), 잠깐 뜨는 알림은 본문을 밀지 않음(§1.6), 떠 있는 알림에 `shadow.overlay` 사용·반전 배경 없음·넓은 화면 최대 폭 360(§1.8), 시간 값 토큰화는 승격 때 결정(아래), 본문 위치 `docs/rules/motion.md`(§6.1).
-- **시간 값 토큰화(Owner 결정 2026-12-07):** v1.1.0 릴리스 때 `120`·`200`·`280` 세 값을 토큰으로 추가. 그때까지는 문장 규칙. 이징은 키워드(`ease-out`/`ease-in`) 유지.
+- **시간 값 토큰화(Owner 결정 2026-12-07):** v1.1.0 릴리스 때 `120`·`200`·`280` 세 값을 토큰으로 추가. 이징은 키워드(`ease-out`/`ease-in`) 유지.
+- **토큰화 완료(v1.1.0, 2026-12-08, RPL-391):** `tokens/foundation.tokens.json` `motion.duration.short`(120ms)·`motion.duration.medium`(200ms)·`motion.duration.long`(280ms), `$type: duration`. 미리보기 `preview/tokens.css` `--motion-duration-short|medium|long`, `verification/check.py`가 값 대조. 이징 토큰은 만들지 않았어. 제품 코드(Carelog `MOTION_ENTER_MS`/`MOTION_EXIT_MS` 등)를 토큰으로 옮기는 일은 각 제품 후속이야.
 
 ## 8. 구현 근거
 

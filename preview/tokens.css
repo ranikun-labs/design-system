@@ -12,6 +12,8 @@
   --radius-badge: 6px; --radius-control: 10px; --radius-inset: 12px; --radius-card: 16px; --radius-sheet: 24px; --radius-full: 999px;
   --touch-min: 44px;
   --rail-width: 3px;
+  /* motion duration upper bounds (foundation motion.duration.*, v1.1.0; easing stays a keyword) */
+  --motion-duration-short: 120ms; --motion-duration-medium: 200ms; --motion-duration-long: 280ms;
 }
 
 /* ---------- mode: light (neutral + status, shared by all products) ---------- */

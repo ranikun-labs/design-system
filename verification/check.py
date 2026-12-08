@@ -274,6 +274,8 @@ def map_token(path, value_kind_field=None):
         return None, 'consumed via layout.* (control-height/list-row-min) only'
     if path == 'font.family.sans':
         return '--font-sans', None
+    if head == 'motion' and len(parts) == 3 and parts[1] == 'duration':
+        return '--motion-duration-' + parts[2], None  # v1.1.0
     if head == 'font':
         return None, 'font scale consumed via typography roles'
     if head == 'layout':
@@ -323,6 +325,8 @@ def expected_items(resolved):
             items.append((path, css, 'color', val, None))
         elif head == 'font' and path == 'font.family.sans':
             items.append((path, css, 'font', val, None))
+        elif isinstance(val, dict) and val.get('unit') == 'ms':
+            items.append((path, css, 'ms', val['value'], None))  # v1.1.0 motion.duration.*
         elif isinstance(val, dict) and 'value' in val and 'unit' in val:
             items.append((path, css, 'px', val['value'], None))
         else:
@@ -352,6 +356,11 @@ def compare_combo(label, mode, product, density, resolved, rules):
             m = re.fullmatch(r'(-?[\d.]+)px', got)
             ok = m is not None and abs(float(m.group(1)) - float(exp)) < 1e-9
             dts = '%gpx' % exp
+            css_s = got
+        elif kind == 'ms':
+            m = re.fullmatch(r'(-?[\d.]+)ms', got)
+            ok = m is not None and abs(float(m.group(1)) - float(exp)) < 1e-9
+            dts = '%gms' % exp
             css_s = got
         elif kind == 'lineh':
             fs = extra

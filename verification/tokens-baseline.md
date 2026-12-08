@@ -16,3 +16,16 @@ v1.0.0 스탬프로 `$description` 문구만 바뀌었어(DRAFT → v1.0.0). **�
 | `tokens/semantic.dark.tokens.json` | `a9fcadc6962213dd9c358bd4ff04bc299c06e4cec6a419e017feed0c05e9a05e` | `b7533009a4f62f02d646017540fe8015ebb3589a8cb4f2b7c1c096136b0a0df2` | `dda28741c18640090b9e131e6f13d3ffd2a519119f022530ee4ab41cdcea524d` |
 | `tokens/semantic.light.tokens.json` | `a470f4c26b257602a90d0739f992f863fc6b5baba51f1d8a310a5bf95eeea12f` | `e072c0536cbe9d0d9149f04381724ff06777d51244015b2c5136074e2eae1032` | `4a533e9070ed0d064dcff5a1422a2bcde223e253ccf2abb512a853c5fe0ca2c4` |
 | `tokens/README.md` | `0d5c26c3ddc4ff86dc40eaedd0f72aa7cb09209380017927a7e087603a47a8e4` | `598627623ec089cba887ea28e709f80c9da2b8de48fd992f89ab9af52a50fd06` | (문서) |
+
+## v1.1.0 갱신 (2026-12-08, RPL-391)
+
+v1.1.0은 `foundation.tokens.json`에 **새 토큰 3개만 더했어**: `motion.duration.short` 120ms, `motion.duration.medium` 200ms, `motion.duration.long` 280ms(`$type: duration`). 기존 토큰의 값·이름은 그대로야. 문구는 최상위 `$description`(버전)과 `shadow.overlay-light`의 `$description`("floating notice" 추가, `docs/rules/motion.md` §6.1)만 바뀌었어.
+
+| 파일 | v1.0.0 sha256 | v1.1.0 sha256 | v1.1.0 값 지문 |
+|---|---|---|---|
+| `tokens/foundation.tokens.json` | `08273259ea8265a749d1da468c6336be513a476ff483232a7404a467b1ac3e6c` | `7cea38edc8bce350e73d3c9d7d158c491fb83d04cad76c0eb695b19e0610890b` | `dc42a6ec96fb76df1f2e075ae37168e65a27ccb3299176cef2cba1c7f3b7ed05` |
+| `tokens/README.md` | `598627623ec089cba887ea28e709f80c9da2b8de48fd992f89ab9af52a50fd06` | `b86cee8062f120dc3990c167d9243e7e9cc62f833cdcd4983b23a270afa3f35c` | (문서) |
+
+- **기존 값 보존 확인:** v1.1.0 `foundation.tokens.json`에서 `motion` 그룹을 빼고 값 지문을 만들면 v1.0.0 값 지문 `49b6e2fb…070ad3`과 같아(이 세션 실행).
+- 나머지 10개 토큰 파일은 v1.0.0과 바이트가 같아.
+- `preview/tokens.css` `:root`에 `--motion-duration-short|medium|long`을 더했고, `check.py`가 `ms` 값을 대조해.
