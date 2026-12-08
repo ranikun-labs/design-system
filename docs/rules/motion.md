@@ -137,11 +137,12 @@
 
 | # | 대상 | 방식 | 시간·이징 | 감소 모드 |
 |---|---|---|---|---|
-| M3 | 시트·폼 패널 | 아래에서 올라옴(`transform: translateY`) + 배경 덮개(scrim) 투명도 | 등장 **280ms** `ease-out`, 퇴장 **200ms** `ease-in` | 이동 없이 투명도만, 120ms 이하(§1.2) |
-| M4 | 확인창 | 가운데 창 투명도 + 덮개 투명도. **크기 변화 없음** | 등장 **280ms** `ease-out`, 퇴장 **200ms** `ease-in` | 투명도만, 120ms 이하(§1.2) |
+| M3 | 패널·시트 | 투명도 + 짧은 이동(`transform: translateY`). 이동은 transform으로 짧게(Carelog `--motion-travel` 8px). 높이·위치 속성 애니메이션과 전체 높이 슬라이드는 금지(§1.3) | 등장 **280ms** `ease-out`, 퇴장 **200ms** `ease-in`. **transform·opacity만** | 이동 없이 투명도만, 120ms 이하(§1.2) |
+| M4 | 확인창 | 창 투명도 + 덮개 투명도. **크기 변화 없음(scale 금지).** 일반 모드는 작은 이동(8px rise) 허용 — 이동은 transform으로 짧게, 높이·위치 속성 애니메이션과 전체 높이 슬라이드는 금지(§1.3) | 등장 **280ms** `ease-out`, 퇴장 **200ms** `ease-in`. transform·opacity만 | 투명도만, 120ms 이하(§1.2) |
 | M5 | 알림 | §1.6~§1.8을 따름(여기서 다시 정하지 않음) | §1.1 알림 200/120 | §1.2 |
 
-- 근거(제품 적용): Carelog dev `8bd0f1d` `MotionPanel`·`ConfirmDialog`가 `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`(`motion.ts`, Main 확인). Carelog 패널·확인창의 **감소 모드 시간(ms)은 NOT_RUN**(확인하지 않음).
+- 근거(제품 적용): Carelog dev `8bd0f1d` — M3는 **인라인 패널**(`MotionPanel`: opacity + 짧은 translateY 8px, 덮개 없음), M4는 `ConfirmDialog`(주석 "창 opacity·작은 이동, scale 없음"). 둘 다 `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`(`motion.ts`, Main 확인). **바텀시트 + 덮개 형태는 제품 미적용** → §9 계획.
+- 감소 모드: 코드상 `[data-motion]` fade가 `--motion-enter-duration`/`--motion-exit-duration`(280/200)을 그대로 씀(`globals.css:470-480`, Main 확인) → §1.2 "120ms 이하" **미충족, 제품 후속 RPL-367**. 런타임 실측 NOT_RUN.
 - 근거(관찰): Owner 2026-12-07 "280/200 동작과 감소 모드 fade 좋아요"(§7).
 - Finance: 공통 `Dialog`(`src/components/ui/dialog.tsx`)에 전환 미적용(`151de2c`). 제품 후속.
 - `[테스트]` 대상 요소의 `getAnimations()`에서 등장 280·퇴장 200, 이징 `ease-out`/`ease-in`. `reducedMotion: 'reduce'`에서 transform 변화 없음·duration ≤ 120.
@@ -264,7 +265,7 @@ C3 위반 3건:
 | 규칙 | Finance | Carelog (Main 대조, carelog-fe dev `8bd0f1d`) |
 |---|---|---|
 | §1.1 알림 200/120 | 해당 없음(잠깐 뜨는 알림 없음) | `EventSavedNotice.tsx` 등장 200ms `ease-out`(8px 상승)·퇴장 120ms `ease-in`, 표시 6초 |
-| §1.1 시트·Dialog 280/200 | 공통 `Dialog`에 전환 코드 없음(`src/components/ui/dialog.tsx`, 2026-12-04 `d4e066b` 확인, `151de2c` 재확인 NOT_RUN) — 미적용 | `MotionPanel`·`ConfirmDialog` 280/200(`motion.ts` `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`) |
+| §1.1·§1.9 패널·확인창 280/200 | 공통 `Dialog`에 전환 없음(`151de2c` `dialog.tsx`, 검수 확인) — 미적용 | `MotionPanel`(인라인 패널, 덮개 없음)·`ConfirmDialog` 280/200(`motion.ts` `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`). 감소 모드 fade도 코드상 280/200(`globals.css:470-480`) — §1.2 미충족, 제품 후속 RPL-367. 런타임 실측 NOT_RUN |
 | §1.1 색·눌림 120(전역 기본값 1곳) | `transition-colors` 기본 150ms 사용(`button.tsx:25` 등) — 미적용 | NOT_RUN |
 | §1.2 감소 모드 | 로딩 깜빡임 `motion-safe:`(#86, `151de2c` 확인) | 알림 fade만(JS 분기 `EventSavedNotice.tsx:170-178`, `globals.css:509-546`). 퇴장 fade 120ms **충족**. 등장 fade 200ms(`globals.css:548-550`)는 §1.2 "투명도 120ms 이하"를 **미충족(200ms > 120ms), 제품 후속** |
 | §1.3 `transition-all` 0 | 0건(`151de2c`, 이 세션) | 0건(`1de2e03`, 2026-12-03 독립 Delta 검토). `8bd0f1d` 재확인 NOT_RUN |
@@ -277,8 +278,9 @@ C3 위반 3건:
 
 | # | 대상 | 계획 방향 | 상태 |
 |---|---|---|---|
-| M1 | 화면 이동: 아래 탭끼리 | 제자리 fade 200ms, 밀지 않음 | P2, 제품 미적용 |
-| M2 | 화면 이동: 목록→상세, 뒤로 | 살짝 밀기 8px + fade, 앞 200ms `ease-out`·뒤 120ms `ease-in`, 감소 모드 fade만(Owner 2026-12-04 확정 방향) | P2, 제품 미적용 |
+| M1 | 화면 이동: 아래 탭끼리 | 제자리 fade 200ms, 밀지 않음 | P2, 제품 미적용(`8bd0f1d` 재확인 NOT_RUN) |
+| M2 | 화면 이동: 목록→상세, 뒤로 | 살짝 밀기 8px + fade, 앞 200ms `ease-out`·뒤 120ms `ease-in`, 감소 모드 fade만(Owner 2026-12-04 확정 방향) | P2, 제품 미적용(`8bd0f1d` 재확인 NOT_RUN) |
+| M3b | 바텀시트 + 배경 덮개(scrim) | 아래에서 짧게 올라옴(transform) + 덮개 투명도, 280/200. 전체 높이 슬라이드 금지(§1.3) | 제품 미적용 |
 | M6 | 버튼 눌림 | 색 120ms(전역 기본값 1곳). 작아짐은 **보류**(Owner 2026-12-04) | P2(색) |
 | M7 | 로딩·뼈대 화면 | 뼈대 즉시, 내용 도착 시 fade 120ms, 반복은 `motion-safe`에서만 | P2 |
 | M8 | 목록 항목 추가·삭제 | 추가는 주의 강조 감쇠(§1.5), 삭제는 즉시 빠지고 알림. 높이 애니메이션 없음 | P3 |

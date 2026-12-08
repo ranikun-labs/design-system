@@ -15,3 +15,4 @@ v1.0.0 원본의 `CHANGELOG.md`는 MANIFEST 대상이라 바꾸지 않아. 규�
 - **추가:** `motion.md` §1.9 화면 요소 전환(정식) — M3 시트·폼 패널, M4 확인창(등장 280 `ease-out`/퇴장 200 `ease-in`, 감소 모드 투명도만 120 이하), M5 알림은 §1.6~§1.8 참조. 원 초안 PR #15(`docs/drafts/v1.2-motion-transitions.md`, `613f399`)에서 제품 적용·Owner 관찰이 끝난 행만 승격(Owner 결정 2026-12-08). 승격 위치는 2026-12-07 `docs/rules/` 결정을 따름.
 - **추가:** `motion.md` §9 다음 단계 계획(비규범) — M1·M2·M6·M7·M8. 규칙 아님.
 - **정리:** `motion.md` §4 끝 "관찰 결과는 아직 없어(NOT_RUN)" → 관찰 완료(2026-12-07, §7).
+- **정정(#18 독립 검수):** §1.9 M3을 Carelog 실제 구현(인라인 패널, opacity + translateY 8px, 덮개 없음)으로 고치고 바텀시트+덮개는 §9 계획(M3b)으로 내림. M4 scale 금지·8px 이동 허용, transform 짧은 이동과 §1.3 관계 명시. Carelog 감소 모드 fade 280/200 미충족(RPL-367) 기록.
