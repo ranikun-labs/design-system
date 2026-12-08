@@ -1,7 +1,7 @@
 # 상호작용 테스트: fact-select chips + ctx + X8 typography + X3b hit area
 
 - 구분: 상호작용 (real clicks / keys / Tab, Playwright chromium, 393x852)
-- 결과: 172/172 PASS
+- 결과: 182/182 PASS
 
 | file | step | check | result | observed | expected |
 |---|---|---|---|---|---|
@@ -177,6 +177,16 @@
 | care-list-light.html | X3b-size | X3b hit area >=44x44 for 11 targets | PASS | 11 targets ok | all >=44x44 |
 | care-list-light.html | X3b-point | X3b elementFromPoint at hit top+1 / bottom-1 (22 points, 0 skipped offscreen) | PASS | all points hit the target | target or descendant |
 | care-list-light.html | X3b-overlap | X3b no two hit rects overlap (touching allowed) | PASS | no overlaps | 0 overlaps |
+| float-notice-preview.html | N3 | N3 enter: 200ms ease-out | PASS | [{"name":"float-notice-in","duration":200,"easing":"ease-out"}] | float-notice-in 200ms ease-out |
+| float-notice-preview.html | N3 | N3 exit: 120ms ease-in | PASS | [{"name":"float-notice-out","duration":120,"easing":"ease-in"}] | float-notice-out 120ms ease-in |
+| float-notice-preview.html | N3 | N3 reduced enter: opacity only, <=120ms | PASS | {"duration":120,"transforms":["none","none","none"]} | duration<=120, transform none |
+| float-notice-preview.html | N3 | N3 reduced exit: opacity only, <=120ms | PASS | {"duration":120,"transforms":["none","none","none"]} | duration<=120, transform none |
+| float-notice-preview.html | N1 | N1 body element top unchanged when notice shown | PASS | before 9 / after 9 tops compared | identical tops |
+| float-notice-preview.html | N1 | N1 click passes through notice area | PASS | {"insideNotice":false,"hit":"main","noticeBottom":791,"tabTop":791} | hit element outside notice |
+| float-notice-preview.html | N1 | N1 notice sits above bottom tab bar | PASS | notice bottom 791 / tab top 791 | notice bottom <= tab top |
+| float-notice-preview.html | N2 | N2 notice rules use tokens only | PASS | literal hits 0 | 0 literal colors or shadows |
+| float-notice-preview.html | N2 | N2 light text contrast >= 4.5:1 | PASS | 16.56:1 (rgb(25, 31, 40) on rgb(255, 255, 255)) | >= 4.5:1 |
+| float-notice-preview.html | N2 | N2 dark text contrast >= 4.5:1 | PASS | 13.80:1 (rgb(242, 244, 246) on rgb(34, 38, 43)) | >= 4.5:1 |
 
 ## Tab sequence (fin-result-d-light.html, ctx on)
 - button "뒤로"
