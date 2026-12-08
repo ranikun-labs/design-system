@@ -3,12 +3,12 @@
 ## Resolution summary (per combo)
 | combo | tokens resolved | compared to CSS | mismatches | DTCG->CSS var not defined | unresolved/cycle |
 |---|---|---|---|---|---|
-| finance/light/comfortable | 157 | 79 | 0 | 0 | 0 |
-| finance/dark/comfortable | 157 | 79 | 0 | 0 | 0 |
-| carelog-b/light/compact | 157 | 79 | 0 | 0 | 0 |
-| carelog-b/dark/compact | 157 | 79 | 0 | 0 | 0 |
-| carelog-a/light/compact (cmp) | 157 | 79 | 0 | 0 | 0 |
-| carelog-a/dark/compact (cmp) | 157 | 79 | 0 | 0 | 0 |
+| finance/light/comfortable | 160 | 82 | 0 | 0 | 0 |
+| finance/dark/comfortable | 160 | 82 | 0 | 0 | 0 |
+| carelog-b/light/compact | 160 | 82 | 0 | 0 | 0 |
+| carelog-b/dark/compact | 160 | 82 | 0 | 0 | 0 |
+| carelog-a/light/compact (cmp) | 160 | 82 | 0 | 0 | 0 |
+| carelog-a/dark/compact (cmp) | 160 | 82 | 0 | 0 | 0 |
 
 ## Unresolved aliases / cycles: 0
 
