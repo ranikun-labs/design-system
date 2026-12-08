@@ -1,6 +1,6 @@
 # Fault injection
 
-각 케이스는 저장소 복사본(mktemp -d)에서 변형 후 그 복사본의 run-gate.sh를 돌린 결과야. 실제 트리는 바뀌지 않아. 케이스 5는 누락 파일이 check(필수 화면 없음)와 qa_static에서 FAIL, interaction에서 MISSING으로 잡히는지 봐. 케이스 8은 실행 예외가 ERROR(exit 2)로 잡히는지, 케이스 9는 Opus 리뷰에서 찾은 칩 글자 잘림이 X9로 잡히는지, 케이스 10은 v1.0.0 토큰 값이 바뀌면 고정 기준선(값 지문)으로 잡히는지 봐.
+각 케이스는 저장소 복사본(mktemp -d)에서 변형 후 그 복사본의 run-gate.sh를 돌린 결과야. 실제 트리는 바뀌지 않아. 케이스 5는 누락 파일이 check(필수 화면 없음)와 qa_static에서 FAIL, interaction에서 MISSING으로 잡히는지 봐. 케이스 8은 실행 예외가 ERROR(exit 2)로 잡히는지, 케이스 9는 Opus 리뷰에서 찾은 칩 글자 잘림이 X9로 잡히는지, 케이스 10은 v1.0.0 토큰 값이 바뀌면 고정 기준선(값 지문)으로 잡히는지 봐. 케이스 11~13은 D1 장식 검사(카드 그림자, 카드 테두리, 허용 목록 밖 아이콘)가 잡는지 봐.
 
 | # | case | expected exit | expected class | actual exit | classes fired | gate behaviour |
 |---|---|---|---|---|---|---|
@@ -14,5 +14,8 @@
 | 8 | exception: literal-exceptions.json을 깨진 JSON으로 | 2 | check:ERROR | 2 | check:ERROR | PASS |
 | 9 | clipping (rc2 리뷰 추가): .select-chip의 flex-shrink: 0 삭제 | 1 | interaction:FAIL:X9 | 1 | interaction:FAIL | PASS |
 | 10 | token value (v1.0.0 추가): foundation 첫 hex 값 변경 | 1 | check:FAIL:tokens.values | 1 | check:FAIL | PASS |
+| 11 | D1-a (rc3 추가): 카드(.card)에 그림자 추가 | 1 | interaction:FAIL:D1-a | 1 | check:FAIL, interaction:FAIL | PASS |
+| 12 | D1-b (rc3 추가): 카드(.card)에 1px 테두리 추가 | 1 | interaction:FAIL:D1-b | 1 | check:FAIL, interaction:FAIL | PASS |
+| 13 | D1-c (rc3 추가): fin-start-light에 목록에 없는 장식 원형 아이콘 추가 | 1 | interaction:FAIL:D1-c | 1 | interaction:FAIL | PASS |
 
-Result: 10/10 cases behaved as expected.
+Result: 13/13 cases behaved as expected.

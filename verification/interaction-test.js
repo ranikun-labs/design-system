@@ -502,6 +502,77 @@ async function runN(browser) {
   } finally { await ctx.close(); }
 }
 
+// D1 장식 (docs/06 D1, docs/04 §1 2·5, docs/02 카드 행): 렌더된 화면을 전부 검사한다. 화면 목록은 디렉터리에서 읽어 새 화면도 자동으로 포함한다.
+// D1-a 카드(.card, inset 제외) computed box-shadow = none. 근거: docs/04 §1 2번 "테두리와 그림자 없이", docs/02 카드 행 "테두리·그림자 없음".
+// D1-b 같은 카드의 computed border 폭 4변 모두 0px. 문서화된 예외 없음: docs/02 카드 행과 docs/04 §1 2번에 테두리 예외가 없다.
+//       inset은 카드가 아니라 카드 안 안내 영역(docs/02 "카드 안 안내 영역")이므로 이 검사 대상이 아니다.
+// D1-c 렌더된 svg 아이콘은 허용 목록의 기하 모양으로만 판정한다. 기능 아이콘 4종(뒤로·셰브런·체크·더하기)은 어디서나,
+//       탭 내비게이션 아이콘 4종 형태는 nav.tabbar 안에서만 허용한다. 목록에 없는 모양(경고 아이콘 포함)은 FAIL.
+//       경고 아이콘은 현재 마크업 규칙이 없어 목록에 넣지 않았다(추측 금지). 경고 아이콘이 필요해지면 사람 판정 후 목록에 추가한다.
+const D1_FUNCTIONAL = {
+  '뒤로': 'path:d=M15 6l-6 6 6 6',
+  '셰브런': 'path:d=M9 6l6 6-6 6',
+  '체크': 'path:d=M5 12.5l4.5 4.5L19 7.5',
+  '더하기': 'path:d=M12 5v14M5 12h14',
+};
+const D1_TAB = {
+  '탭 형태 달력': 'rect:x=4,y=5,width=16,height=15,rx=2|path:d=M4 10h16M9 3v4M15 3v4',
+  '탭 형태 사람': 'circle:cx=12,cy=8,r=3.5|path:d=M5 20c0-3.5 3-6 7-6s7 2.5 7 6',
+  '탭 형태 책': 'path:d=M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z',
+  '탭 형태 연필': 'path:d=M4 20l1-5L16 4l4 4L9 19z',
+};
+
+async function runD1(browser) {
+  const dir = path.join(ROOT, 'preview/screens');
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort();
+  if (files.length === 0) { rec('preview/screens', 'D1', 'screens present', false, '0 html files', '>= 1'); return; }
+  let cardTotal = 0; let svgTotal = 0;
+  for (const f of files) {
+    const page = await browser.newPage({ viewport: VIEW });
+    try {
+      await page.goto('file://' + path.join(dir, f), { waitUntil: 'load' });
+      const d = await page.evaluate(() => {
+        const short = (el) => {
+          const cls = [...el.classList].map((c) => '.' + c).join('');
+          const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 16);
+          return el.tagName.toLowerCase() + cls + (txt ? ' "' + txt + '"' : '');
+        };
+        const cards = [...document.querySelectorAll('.card')].filter((e) => !e.classList.contains('inset'));
+        const cardRows = cards.map((e) => {
+          const c = getComputedStyle(e);
+          return { sel: short(e), shadow: c.boxShadow, widths: [c.borderTopWidth, c.borderRightWidth, c.borderBottomWidth, c.borderLeftWidth] };
+        });
+        const sig = (s) => [...s.children].map((n) => n.tagName.toLowerCase() + ':' +
+          ['d', 'x', 'y', 'width', 'height', 'rx', 'cx', 'cy', 'r'].filter((a) => n.hasAttribute(a)).map((a) => a + '=' + n.getAttribute(a)).join(',')).join('|');
+        const svgs = [...document.querySelectorAll('svg')].map((s) => ({
+          sel: short(s.parentElement || s), sig: sig(s), inTab: !!s.closest('nav.tabbar'),
+        }));
+        return { cardRows, svgs };
+      });
+      cardTotal += d.cardRows.length; svgTotal += d.svgs.length;
+      const shadowBad = d.cardRows.filter((r) => r.shadow !== 'none');
+      rec(f, 'D1-a', `D1-a card box-shadow none (카드 ${d.cardRows.length}개)`, shadowBad.length === 0,
+        shadowBad.map((r) => `${r.sel}: box-shadow=${r.shadow}`).join('; ') || `all none`, 'box-shadow none');
+      const borderBad = d.cardRows.filter((r) => r.widths.some((w) => w !== '0px'));
+      rec(f, 'D1-b', `D1-b card border width 0 on all sides (카드 ${d.cardRows.length}개, 예외 0)`, borderBad.length === 0,
+        borderBad.map((r) => `${r.sel}: border-width=${r.widths.join(' ')}`).join('; ') || 'all 0px', '0px x4');
+      const iconBad = [];
+      for (const s of d.svgs) {
+        const functional = Object.values(D1_FUNCTIONAL).includes(s.sig);
+        const tab = Object.values(D1_TAB).includes(s.sig);
+        if (functional) continue;
+        if (tab && s.inTab) continue;
+        iconBad.push(`${s.sel} sig=${s.sig}${tab && !s.inTab ? ' (tab shape outside nav.tabbar)' : ''}`);
+      }
+      rec(f, 'D1-c', `D1-c icons in allow-list (svg ${d.svgs.length}개)`, iconBad.length === 0,
+        iconBad.join('; ') || 'all allowed', 'functional 4 or tab shape in nav.tabbar');
+    } finally { await page.close(); }
+  }
+  // coverage guard: a page set with no cards or no icons would pass vacuously
+  rec('preview/screens', 'D1-a', 'D1 coverage: 카드가 1개 이상 검사됨', cardTotal > 0, `cards=${cardTotal}`, '>= 1');
+  rec('preview/screens', 'D1-c', 'D1 coverage: svg 아이콘이 1개 이상 검사됨', svgTotal > 0, `svg=${svgTotal}`, '>= 1');
+}
+
 async function guarded(name, fn) {
   try { await fn(); } catch (e) { rec(name, 'ERROR', 'exception: ' + name, 'ERROR', String(e && e.message || e).split('\n')[0].slice(0, 300), 'no exception'); }
 }
@@ -535,6 +606,7 @@ function writeSummary(extra) {
     await guarded('X9', () => runX9(browser));
     await guarded('X3b', () => runX3b(browser));
     await guarded('N1-N3', () => runN(browser));
+    await guarded('D1', () => runD1(browser));
   } catch (e) {
     rec('top-level', 'ERROR', 'exception: top-level', 'ERROR', String(e && e.message || e).split('\n')[0], 'no exception');
   }
