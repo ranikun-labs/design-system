@@ -2,6 +2,11 @@
 
 v1.0.0 원본의 `CHANGELOG.md`는 MANIFEST 대상이라 바꾸지 않아. 규칙 층 변경은 여기에 적어.
 
+## 2026-12-08 (v1.1.3)
+
+- **변경(responsive-layout R5):** 규칙 문장·값은 그대로 두고, `[검사]` 줄에 게이트 증거(`images/screens/check-1440.json`, 데스크톱 참조 시안 2개의 넘침·대비 실패 0을 `check.py`가 확인) 한 줄을 더했어.
+- **변경(motion.md §6.1):** QA 체크리스트 행의 상태를 "(v1.1.x 후속)"에서 "(v1.1.3 반영 완료)"로 바꿨어. 설명은 그대로야. N1~N3는 `docs/06-qa-checklist.md`에 추가됐어.
+
 ## 2026-12-07
 
 - **추가:** `save-outcome-and-next-action.md` — 저장 결과 6상태(+생성 충돌)의 표현·다음 행동·입력 유지·금지·접근성·검증 계약. 원 초안 `docs/drafts/v1.1-save-outcome-and-next-action.md`(PR #10)를 승격. Owner 승인 2026-12-07.
