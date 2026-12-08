@@ -1,5 +1,5 @@
 a917659c39ccd59819bb4ba692ba3fbc3c8699f68925b9fef33dd63e5614fdfd  ./AI_START_HERE.md
-10f01b9685f8fde6bcf7f29ec4bbfa9030e697bd41d51f97995d9a42f6a5f98a  ./CHANGELOG.md
+090e39deb9615331a882e44803af6445bd0c7916b2d740699a72ecca48c4cd7a  ./CHANGELOG.md
 0183456765bad933e9ebdb6540a48e573e596f823ade5b1bcc784e99083e2d15  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
 fea09914ea22d7f87cbd186efd77f1a92b5396ee690bcd50fa72b7a9b67207f2  ./docs/02-foundation.md
@@ -11,8 +11,8 @@ f753ffebee285ed38062b28c97ee231717998de43a0e6e2df7a008b75fe65a6e  ./docs/06-qa-c
 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
 78426b55d1ea83151ec0d0389548fb13ccd5e96f05e4d1b606c11efa15db446c  ./docs/10-followups.md
-f6487d075833382269f8b1dc9c49cf776c293b9f1da3362f20bf309e0ec34c79  ./docs/rules/CHANGELOG.md
-6c9cbca41e4863eb88bc83268cf6fed63f22d6d7b6827ccc6f9d897ca66f5e3b  ./docs/rules/README.md
+0cae00096133bead322f0eef2fedb771733cdc25be4aefe049ae8136b56217ea  ./docs/rules/CHANGELOG.md
+434288d3ac96d88afb08ee4b9d6869f39c43ea0b36eea170c29da6bc28c2e06b  ./docs/rules/README.md
 93bb8454ccbac933fbe450e8074de5fdd0116f17df8c91fdb1ce35a49a49b669  ./docs/rules/assets/float-notice-375-dark.png
 fefea3ae6bcf8a96a82cde7ff10165e923bcde854a7878db7a828185d1977524  ./docs/rules/assets/float-notice-375-light.png
 49c74d5492442c225af55a3d53579871b7897b0b5f4c9036df46a26100424e7b  ./docs/rules/assets/float-notice-preview.html
