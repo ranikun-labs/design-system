@@ -1426,16 +1426,32 @@
       "step": "N1",
       "name": "N1 click passes through notice area",
       "result": "PASS",
-      "observed": "{\"insideNotice\":false,\"hit\":\"main\",\"noticeBottom\":791,\"tabTop\":791}",
+      "observed": "{\"insideNotice\":false,\"hit\":\"main\",\"noticeBottom\":783,\"tabTop\":791}",
       "expected": "hit element outside notice"
     },
     {
       "file": "float-notice-preview.html",
       "step": "N1",
-      "name": "N1 notice sits above bottom tab bar",
+      "name": "N1 gap between notice bottom and bottom tab top = 8±1px",
       "result": "PASS",
-      "observed": "notice bottom 791 / tab top 791",
-      "expected": "notice bottom <= tab top"
+      "observed": "gap 8.00px (notice bottom 783 / tab top 791)",
+      "expected": "8±1px"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N2",
+      "name": "N2 marker comment \"[비규범 시안] v1.1 떠 있는 알림\" present",
+      "result": "PASS",
+      "observed": "marker found",
+      "expected": "marker present"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N2",
+      "name": "N2 notice rule block is non-empty",
+      "result": "PASS",
+      "observed": "block length 1732",
+      "expected": "> 0"
     },
     {
       "file": "float-notice-preview.html",

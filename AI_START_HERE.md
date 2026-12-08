@@ -1,10 +1,10 @@
-# AI_START_HERE: Ranikun Labs Design Foundation v1.1.0
+# AI_START_HERE: Ranikun Labs Design Foundation v1.1.5
 
 AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문서 하나만 먼저 읽어.** 여기 적힌 순서와 우선순위를 따르면 돼.
 
 ## 1. 버전 확인
 
-- `VERSION` = `v1.1.0`. Owner가 2026-12-08에 진행을 결정했어(2026-12-07 "v1.1.0 일괄" 결정 실행). v1.1.0은 v1.0.0에 **v1.1 규칙 층 `docs/rules/`(정식 규칙 7개)** 와 **움직임 시간 토큰 3개**(`motion.duration.*`)를 더한 판이야. 기존 토큰 값·이름은 v1.0.0과 같아.
+- `VERSION` = `v1.1.5`. Owner가 2026-12-08에 진행을 결정했어(2026-12-07 "v1.1.0 일괄" 결정 실행). v1.1.0은 v1.0.0에 **v1.1 규칙 층 `docs/rules/`(정식 규칙 7개)** 와 **움직임 시간 토큰 3개**(`motion.duration.*`)를 더한 판이야. 기존 토큰 값·이름은 v1.0.0과 같아.
 - v1.0.0은 Owner가 2026-11-24에 확정했어(Fable Delta Review PASS. Sol Delta Review는 Owner 결정으로 생략).
 - `MANIFEST.sha256`으로 파일을 확인해: `sha256sum -c MANIFEST.sha256 --quiet`. 불일치가 있으면 작업하지 말고 보고해.
 - rc1(ZIP `4df91a3a…d24fe`)과 rc2(ZIP `63957ec4…5e61c1`)는 따로 보존돼 있어. 이전 버전 파일을 고치지 마.

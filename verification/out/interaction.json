@@ -1,7 +1,7 @@
 {
  "script": "interaction-test.js",
  "counts": {
-  "PASS": 182,
+  "PASS": 184,
   "FAIL": 0,
   "ERROR": 0,
   "NOT_RUN": 0,
