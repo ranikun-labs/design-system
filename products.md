@@ -4,28 +4,31 @@
 적용 버전을 바꾸면 이 표도 함께 갱신하세요.
 
 - 표기: "미적용"은 해당 HEAD에서 v1.0.0을 적용한 흔적이 없다는 뜻입니다.
-- 정본 버전: **v1.0.0** (`VERSION`)
+- 정본 버전: **v1.1.5** (`VERSION`). v1.0.0 원본에 v1.1 규칙 층 `docs/rules/`(정식 규칙 7개)과 움직임 시간 토큰 3개(`motion.duration.*`)를 더한 판입니다. 토큰 값·이름은 v1.0.0과 같습니다.
 - 소비 방식: 임시로 수작업 복사합니다. 이 정본 대비 Drift 검사는 없습니다(계획). carelog-fe에는 Finance 복사본 대비 Drift 시험이 있습니다. 패키지 배포는 하지 않습니다. 자세한 내용은 `README.md` "소비 방식"을 보세요.
-- 확인 시점: 2026-11-24, 각 저장소의 아래 HEAD를 읽기 전용으로 확인했습니다.
+- 확인 시점: 2026-12-08(제품 2곳 재확인, 읽기 전용 `git fetch origin` 후 `origin/dev`의 `src/styles/globals.css` 머리 주석과 HEAD). 2026-11-24 기록은 아래에 남겨 둡니다.
 
 ## 적용 현황
 
 | 제품 | 저장소 · 확인한 HEAD | 지원 조합 (`tokens/README.md`) | 적용 버전 | 계약 기준 SHA (`AI_START_HERE.md` §5) |
 |---|---|---|---|---|
-| Finance | finance-harness-fe dev `fda50a6` (PR #52 병합, 확인 시점 HEAD) | finance · light/dark · comfortable | **v1.0.0** (수작업 반영, `src/styles/globals.css`) | docs `855053fa…`, fe `db97f7f3…` |
+| Finance | finance-harness-fe dev `17d0076` (2026-12-08 재확인, origin/dev HEAD) | finance · light/dark · comfortable | **v1.0.0 헤더 확인**(머리 주석 "Foundation v1.0.0 — Finance"). v1.1.x 표기 없음. 토큰 값 대조 NOT_RUN | docs `855053fa…`, fe `db97f7f3…` (2026-11-24 기록) |
+| Finance (2026-11-24 기록) | finance-harness-fe dev `fda50a6` (PR #52 병합) | 위와 같음 | v1.0.0 (2026-11-24 기록, 재확인 안 함) | 위와 같음 |
 | Finance (임시 참조 구현) | finance-harness-fe dev `7dd9590` (PR #49 병합) | 위와 같음 | **v1.0.0** | 위와 같음 |
-| Carelog | carelog-fe dev `963f173` (PR #37 병합, 확인 시점 HEAD) | carelog · light/dark · compact (brand.carelog Teal) | **v1.0.0** (수작업 반영, `src/styles/globals.css`) | `c4d67d49…` |
-| Carelog | carelog-fe main `c4d67d49` | 위와 같음 | **미적용** (v1.0.0 표기 없음, dev 미병합) | `c4d67d49…` |
+| Carelog | carelog-fe dev `ba28587` (2026-12-08 재확인, origin/dev HEAD) | carelog · light/dark · compact (brand.carelog Teal) | **v1.0.0 헤더 확인**(머리 주석 "Foundation v1.0.0 — Carelog"). v1.1.x 표기 없음. 토큰 값 대조 NOT_RUN | `c4d67d49…` (2026-11-24 기록) |
+| Carelog (2026-11-24 기록) | carelog-fe dev `963f173` (PR #37 병합) | 위와 같음 | v1.0.0 (2026-11-24 기록, 재확인 안 함) | `c4d67d49…` |
+| Carelog | carelog-fe main `c4d67d49` (2026-11-24 기록) | 위와 같음 | **미적용** (2026-11-24 기준). 2026-12-08에는 main을 확인하지 않아 UNKNOWN | `c4d67d49…` |
 | React 공통 | react-product-foundation main `0b821ea1` | 해당 없음 (이관 단계) | **미적용** (v1.0.0 표기 없음) | `0b821ea1…` |
 
-- **Carelog 확인 범위:** dev `963f173`(PR #37 병합, 2026-11-24)의 `src/styles/globals.css` 머리 주석에 "Foundation v1.0.0 — Carelog (Light/Dark · Compact · brand.carelog Teal)"이 적혀 있는 것까지만 확인했습니다. 값 대조는 NOT_RUN입니다. main(`c4d67d49`)에는 아직 병합되지 않았습니다.
+- **2026-12-08 재확인(읽기 전용):** Finance `origin/dev` `17d0076`(2026-12-08 커밋), Carelog `origin/dev` `ba28587`(2026-12-08 커밋). 두 머리 주석 모두 "Foundation v1.0.0"이고 v1.1.x 표기는 없습니다. 토큰 값 대조와 움직임 토큰(`motion.duration.*`) 적용 여부는 NOT_RUN입니다. 제품 저장소는 수정하지 않았습니다.
+- **Carelog 확인 범위(2026-11-24):** dev `963f173`(PR #37 병합, 2026-11-24)의 `src/styles/globals.css` 머리 주석에 "Foundation v1.0.0 — Carelog (Light/Dark · Compact · brand.carelog Teal)"이 적혀 있는 것까지만 확인했습니다. 값 대조는 NOT_RUN입니다. main(`c4d67d49`)에는 아직 병합되지 않았습니다.
 - **Finance 확인 범위:** `globals.css` 머리 주석에 "Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있는 것까지만 확인했습니다. 토큰 값을 하나씩 대조하는 Drift 검사는 NOT_RUN입니다.
 - **Finance 이후 커밋:** dev는 `7dd9590` 뒤로 진행됐습니다(확인 시점 HEAD `fda50a6`, PR #52 병합).
-  - `fda50a6`의 `globals.css` 머리 주석도 v1.0.0 Finance입니다.
+  - `fda50a6`의 `globals.css` 머리 주석도 v1.0.0 Finance입니다(2026-11-24 기록). 2026-12-08 dev HEAD는 `17d0076`입니다.
   - `7dd9590..fda50a6` 사이 `src/styles`와 `src/components/ui`의 변경은 다음뿐입니다: 새 컴포넌트 3개(field-message, notice, text-field)와 그 시험 추가, `src/styles/contrast.test.ts` 수정.
   - carelog-fe lock이 고정한 7개 파일은 이 구간에서 바뀌지 않았습니다(`git diff --name-status` 기준).
-  - 토큰 값 대조는 NOT_RUN입니다.
-- **Carelog Drift 시험:** carelog-fe dev `963f173`의 `src/components/ui/design-foundation-drift.test.ts`가 Finance `7dd9590` 대비 공통 UI 복사본 7개를 고정합니다. 이 정본의 토큰 값과는 비교하지 않습니다. CI 결과는 NOT_VERIFIED입니다(`README.md` "소비 방식").
+  - 토큰 값 대조는 NOT_RUN입니다(2026-12-08 포함).
+- **Carelog Drift 시험(2026-11-24 기록):** carelog-fe dev `963f173`의 `src/components/ui/design-foundation-drift.test.ts`가 Finance `7dd9590` 대비 공통 UI 복사본 7개를 고정합니다. 이 정본의 토큰 값과는 비교하지 않습니다. CI 결과는 NOT_VERIFIED입니다(`README.md` "소비 방식").
 - **기준 SHA 차이:** finance-harness-fe의 계약 기준 SHA(`db97f7f`)와 적용 기준 커밋(`7dd9590`)이 다릅니다. 이 차이도 Drift 검사가 생기면 확인할 대상입니다.
 
 ## 알려진 제한
