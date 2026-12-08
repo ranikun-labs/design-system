@@ -236,14 +236,14 @@ C3 위반 3건:
 
 ## 6. 승격 조건
 
-### 6.1 v1.0.0 원본 연결 (v1.1.0 일괄 대상, 지금 바꾸지 않음)
+### 6.1 v1.0.0 원본 연결 (v1.1.0 반영, 2026-12-08. QA 항목만 v1.1.x 후속)
 
 | 대상 | 위치 | 반영 내용 |
 |---|---|---|
-| 표면 규칙 | `docs/02-foundation.md:54` "오버레이" 행(현재: `color.surface.overlay` + `shadow.overlay` + `color.scrim` / 모달, 바텀시트. 그림자는 여기만) | 같은 행의 "언제" 칸을 "모달, 바텀시트, **떠 있는 알림**. 그림자는 여기만"으로 바꾸고, 예외 칸에 "떠 있는 알림은 `color.scrim` 없음(본문을 가리지 않음, §1.6)"을 적음. 새 행을 만들지 않아(같은 표면 층) |
+| 표면 규칙 **(v1.1.0 반영 완료)** | `docs/02-foundation.md` §4 "오버레이" 행(현재: `color.surface.overlay` + `shadow.overlay` + `color.scrim` / 모달, 바텀시트. 그림자는 여기만) | 같은 행의 "언제" 칸을 "모달, 바텀시트, **떠 있는 알림**. 그림자는 여기만"으로 바꾸고, 예외 칸에 "떠 있는 알림은 `color.scrim` 없음(본문을 가리지 않음, §1.6)"을 적음. 새 행을 만들지 않아(같은 표면 층) |
 | 토큰 설명 **(v1.1.0 반영 완료)** | `tokens/foundation.tokens.json` `shadow.overlay-light`의 `$description`(현재 "Modal, bottom sheet, popover only. Cards have no shadow.")(`overlay-dark`에는 설명이 없음) | "Modal, bottom sheet, popover, floating notice only. Cards have no shadow." **값은 그대로**(Owner 2026-12-03). 설명만 바뀌어도 토큰 파일 sha가 바뀌므로 `verification/tokens-baseline.json`·MANIFEST 갱신 절차를 같이 밟아(값 지문은 동일해야 함, FD-6 선례) |
-| QA 체크리스트 | `docs/06-qa-checklist.md` 새 항목(빈 ID 사용) | **N1** 떠 있는 알림이 본문을 밀지 않음(§1.6 `[테스트]`, 기준: 아래 요소 `top` 변화 0, 클릭 통과, 하단 메뉴·고정 영역 위). **N2** 떠 있는 알림 모양이 §1.7 토큰만 쓰고 라이트·다크 글자 대비 ≥ 4.5:1. **N3** 움직임 시간·이징·감소 모드(§1.1·§1.2, `[grep]`·`getAnimations()`) |
-| 움직임 규칙 본문 | **`docs/rules/motion.md`(이 문서)**(Owner 결정 2026-12-07, 2026-12-04 "`docs/02` §9 다음" 결정을 대체). `docs/02` 연결은 v1.1.0 일괄 | 시간 값 토큰화는 §7 |
+| QA 체크리스트 **(v1.1.x 후속)** | `docs/06-qa-checklist.md` 새 항목(빈 ID 사용). 항목 수(39, `AI_START_HERE.md` §2)와 판정 방법(자동·사람) 구분, 제품 테스트 근거까지 함께 정해야 해서 v1.1.0에 넣지 않음 | **N1** 떠 있는 알림이 본문을 밀지 않음(§1.6 `[테스트]`, 기준: 아래 요소 `top` 변화 0, 클릭 통과, 하단 메뉴·고정 영역 위). **N2** 떠 있는 알림 모양이 §1.7 토큰만 쓰고 라이트·다크 글자 대비 ≥ 4.5:1. **N3** 움직임 시간·이징·감소 모드(§1.1·§1.2, `[grep]`·`getAnimations()`) |
+| 움직임 규칙 본문 **(v1.1.0 반영 완료)** | **`docs/rules/motion.md`(이 문서)**(Owner 결정 2026-12-07, 2026-12-04 "`docs/02` §9 다음" 결정을 대체). `docs/02` §5에 시간 토큰 3단계와 이 문서 링크 1줄 | 시간 값 토큰화는 §7(완료) |
 
 ### 6.2 증거 칸
 
