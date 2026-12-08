@@ -1,7 +1,7 @@
 # Ranikun Labs Design System
 
 Ranikun Labs 제품이 함께 쓰는 **디자인 계약의 정본 저장소**입니다.
-현재 정본은 **Ranikun Labs Design Foundation v1.1.0**입니다(`VERSION`, 2026-12-08). v1.0.0(2026-11-24 Owner 확정)에 v1.1 규칙 층 `docs/rules/`와 움직임 시간 토큰 3개를 더한 판입니다.
+현재 정본은 **Ranikun Labs Design Foundation v1.1.5**입니다(`VERSION`, 2026-12-08). v1.0.0(2026-11-24 Owner 확정)에 v1.1 규칙 층 `docs/rules/`와 움직임 시간 토큰 3개를 더한 판입니다.
 
 - **정본 위치 결정:** 이 저장소를 Git 정본 위치로 정한 것은 Owner 결정입니다.
   - 근거: Jira RPL-148, CreateRequestId `DS-CREATE-20261124-01`, Owner 승인 2026-11-24

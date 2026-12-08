@@ -465,6 +465,9 @@ async function runN(browser) {
     await p1.evaluate(() => { document.querySelector('.float-notice-host').style.display = ''; });
     const after = await measure();
     rec(NOTICE_F, 'N1', 'N1 body element top unchanged when notice shown', JSON.stringify(before) === JSON.stringify(after), `before ${before.length} / after ${after.length} tops compared`, 'identical tops');
+    // Measure only after the entrance animation settles (fill-mode both keeps translateY(8px) until it ends).
+    // Measuring mid-animation reads a transient 6px gap and makes N1 fail for the wrong reason.
+    await p1.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
     const geo = await p1.evaluate(() => {
       const n = document.querySelector('.float-notice').getBoundingClientRect();
       const tab = document.querySelector('.tabbar').getBoundingClientRect();
@@ -472,12 +475,19 @@ async function runN(browser) {
       return { insideNotice: !!(el && el.closest('.float-notice-host')), hit: el ? el.tagName.toLowerCase() : null, noticeBottom: n.bottom, tabTop: tab.top };
     });
     rec(NOTICE_F, 'N1', 'N1 click passes through notice area', geo.hit !== null && !geo.insideNotice, JSON.stringify(geo), 'hit element outside notice');
-    rec(NOTICE_F, 'N1', 'N1 notice sits above bottom tab bar', geo.noticeBottom <= geo.tabTop, `notice bottom ${geo.noticeBottom} / tab top ${geo.tabTop}`, 'notice bottom <= tab top');
+    // Spec: gap between notice bottom and bottom-tab top is space-8 (8px, motion.md §1.6). Tolerance ±1px for subpixel rounding.
+    const gap = geo.tabTop - geo.noticeBottom;
+    rec(NOTICE_F, 'N1', 'N1 gap between notice bottom and bottom tab top = 8±1px', Math.abs(gap - 8) <= 1, `gap ${gap.toFixed(2)}px (notice bottom ${geo.noticeBottom} / tab top ${geo.tabTop})`, '8±1px');
     await p1.close();
 
     // N2 tokens only (no literal colors/shadows in the notice rules) and contrast >= 4.5 in light and dark.
     const html = fs.readFileSync(path.join(ROOT, NOTICE_REL), 'utf-8');
+    // Marker must be present; without it the literal scan below would pass on an empty block (no vacuous pass).
+    const MARKER = '/* [비규범 시안] v1.1 떠 있는 알림';
+    const markerOk = html.includes(MARKER);
+    rec(NOTICE_F, 'N2', 'N2 marker comment "[비규범 시안] v1.1 떠 있는 알림" present', markerOk, markerOk ? 'marker found' : 'marker missing', 'marker present');
     const block = (html.match(/\/\* \[비규범 시안\] v1\.1 떠 있는 알림[\s\S]*?<\/style>/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
+    rec(NOTICE_F, 'N2', 'N2 notice rule block is non-empty', block.trim().length > 0, `block length ${block.length}`, '> 0');
     const literals = block.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|box-shadow\s*:\s*(?!var\()/g) || [];
     rec(NOTICE_F, 'N2', 'N2 notice rules use tokens only', literals.length === 0, `literal hits ${literals.length}`, '0 literal colors or shadows');
     for (const mode of ['light', 'dark']) {
