@@ -403,6 +403,95 @@ async function runX3b(browser) {
   }
 }
 
+// N1~N3 floating notice (docs/06 N1~N3, docs/rules/motion.md §1.1 §1.2 §1.6 §1.7). Target: docs/rules/assets/float-notice-preview.html.
+const NOTICE_REL = 'docs/rules/assets/float-notice-preview.html';
+const NOTICE_F = 'float-notice-preview.html';
+function rgbOf(s) { return s.match(/rgba?\(([^)]+)\)/)[1].split(',').slice(0, 3).map((x) => parseFloat(x)); }
+function relLum([r, g, b]) { const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); }
+function contrast(a, b) { const [x, y] = [relLum(a), relLum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
+const ANIMS = () => {
+  const el = document.querySelector('.float-notice');
+  // CSS animation-timing-function is stored per keyframe, not on the timing (which stays 'linear').
+  return el.getAnimations().map((a) => ({ name: a.animationName, duration: a.effect.getTiming().duration, easing: a.effect.getKeyframes()[0].easing }));
+};
+
+async function runN(browser) {
+  const url = 'file://' + path.join(ROOT, NOTICE_REL);
+  const view = { width: 393, height: 852 };
+  // N3 normal motion: enter 200 ease-out, exit 120 ease-in.
+  const ctx = await browser.newContext({ viewport: view, reducedMotion: 'no-preference' });
+  try {
+    const page = await ctx.newPage();
+    await page.goto(url, { waitUntil: 'load' });
+    const enter = await page.evaluate(ANIMS);
+    const e = enter.find((x) => x.name === 'float-notice-in');
+    rec(NOTICE_F, 'N3', 'N3 enter: 200ms ease-out', !!e && e.duration === 200 && e.easing === 'ease-out', JSON.stringify(enter), 'float-notice-in 200ms ease-out');
+    await page.evaluate(() => document.querySelector('.float-notice').classList.add('is-leaving'));
+    const exit = await page.evaluate(ANIMS);
+    const x = exit.find((y) => y.name === 'float-notice-out');
+    rec(NOTICE_F, 'N3', 'N3 exit: 120ms ease-in', !!x && x.duration === 120 && x.easing === 'ease-in', JSON.stringify(exit), 'float-notice-out 120ms ease-in');
+    await page.close();
+
+    // N3 reduced motion: opacity only, <= 120ms, no transform at any sampled time.
+    const rctx = await browser.newContext({ viewport: view, reducedMotion: 'reduce' });
+    try {
+      const rp = await rctx.newPage();
+      await rp.goto(url, { waitUntil: 'load' });
+      const sample = (name) => rp.evaluate((name) => {
+        const el = document.querySelector('.float-notice');
+        const a = el.getAnimations().find((y) => y.animationName === name);
+        if (!a) return null;
+        a.pause();
+        const d = a.effect.getTiming().duration;
+        const out = [];
+        for (const t of [0, d / 2, d]) { a.currentTime = t; out.push(getComputedStyle(el).transform); }
+        return { duration: d, transforms: out };
+      }, name);
+      const r = await sample('float-notice-fade-in');
+      rec(NOTICE_F, 'N3', 'N3 reduced enter: opacity only, <=120ms', !!r && r.duration <= 120 && r.transforms.every((t) => t === 'none'), JSON.stringify(r), 'duration<=120, transform none');
+      await rp.evaluate(() => document.querySelector('.float-notice').classList.add('is-leaving'));
+      const rx = await sample('float-notice-fade-out');
+      rec(NOTICE_F, 'N3', 'N3 reduced exit: opacity only, <=120ms', !!rx && rx.duration <= 120 && rx.transforms.every((t) => t === 'none'), JSON.stringify(rx), 'duration<=120, transform none');
+      await rp.close();
+    } finally { await rctx.close(); }
+
+    // N1 layout and click-through (normal page).
+    const p1 = await ctx.newPage();
+    await p1.goto(url, { waitUntil: 'load' });
+    const measure = () => p1.evaluate(() => [...document.querySelectorAll('.page-header, .section-head, .list-row, .tabbar, .t-page-title')]
+      .map((el) => Math.round(el.getBoundingClientRect().top * 100) / 100));
+    await p1.evaluate(() => { document.querySelector('.float-notice-host').style.display = 'none'; });
+    const before = await measure();
+    await p1.evaluate(() => { document.querySelector('.float-notice-host').style.display = ''; });
+    const after = await measure();
+    rec(NOTICE_F, 'N1', 'N1 body element top unchanged when notice shown', JSON.stringify(before) === JSON.stringify(after), `before ${before.length} / after ${after.length} tops compared`, 'identical tops');
+    const geo = await p1.evaluate(() => {
+      const n = document.querySelector('.float-notice').getBoundingClientRect();
+      const tab = document.querySelector('.tabbar').getBoundingClientRect();
+      const el = document.elementFromPoint(n.left + n.width / 2, n.top + n.height / 2);
+      return { insideNotice: !!(el && el.closest('.float-notice-host')), hit: el ? el.tagName.toLowerCase() : null, noticeBottom: n.bottom, tabTop: tab.top };
+    });
+    rec(NOTICE_F, 'N1', 'N1 click passes through notice area', geo.hit !== null && !geo.insideNotice, JSON.stringify(geo), 'hit element outside notice');
+    rec(NOTICE_F, 'N1', 'N1 notice sits above bottom tab bar', geo.noticeBottom <= geo.tabTop, `notice bottom ${geo.noticeBottom} / tab top ${geo.tabTop}`, 'notice bottom <= tab top');
+    await p1.close();
+
+    // N2 tokens only (no literal colors/shadows in the notice rules) and contrast >= 4.5 in light and dark.
+    const html = fs.readFileSync(path.join(ROOT, NOTICE_REL), 'utf-8');
+    const block = (html.match(/\/\* \[비규범 시안\] v1\.1 떠 있는 알림[\s\S]*?<\/style>/) || [''])[0].replace(/\/\*[\s\S]*?\*\//g, '');
+    const literals = block.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|box-shadow\s*:\s*(?!var\()/g) || [];
+    rec(NOTICE_F, 'N2', 'N2 notice rules use tokens only', literals.length === 0, `literal hits ${literals.length}`, '0 literal colors or shadows');
+    for (const mode of ['light', 'dark']) {
+      const p2 = await ctx.newPage();
+      await p2.goto(url, { waitUntil: 'load' });
+      await p2.evaluate((m) => document.body.setAttribute('data-mode', m), mode);
+      const cs = await p2.evaluate(() => { const c = getComputedStyle(document.querySelector('.float-notice')); return { color: c.color, bg: c.backgroundColor }; });
+      const ratio = contrast(rgbOf(cs.color), rgbOf(cs.bg));
+      rec(NOTICE_F, 'N2', `N2 ${mode} text contrast >= 4.5:1`, ratio >= 4.5, `${ratio.toFixed(2)}:1 (${cs.color} on ${cs.bg})`, '>= 4.5:1');
+      await p2.close();
+    }
+  } finally { await ctx.close(); }
+}
+
 async function guarded(name, fn) {
   try { await fn(); } catch (e) { rec(name, 'ERROR', 'exception: ' + name, 'ERROR', String(e && e.message || e).split('\n')[0].slice(0, 300), 'no exception'); }
 }
@@ -435,6 +524,7 @@ function writeSummary(extra) {
     await guarded('X8', () => runX8(browser));
     await guarded('X9', () => runX9(browser));
     await guarded('X3b', () => runX3b(browser));
+    await guarded('N1-N3', () => runN(browser));
   } catch (e) {
     rec('top-level', 'ERROR', 'exception: top-level', 'ERROR', String(e && e.message || e).split('\n')[0], 'no exception');
   }

@@ -1380,6 +1380,86 @@
       "result": "PASS",
       "observed": "no overlaps",
       "expected": "0 overlaps"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N3",
+      "name": "N3 enter: 200ms ease-out",
+      "result": "PASS",
+      "observed": "[{\"name\":\"float-notice-in\",\"duration\":200,\"easing\":\"ease-out\"}]",
+      "expected": "float-notice-in 200ms ease-out"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N3",
+      "name": "N3 exit: 120ms ease-in",
+      "result": "PASS",
+      "observed": "[{\"name\":\"float-notice-out\",\"duration\":120,\"easing\":\"ease-in\"}]",
+      "expected": "float-notice-out 120ms ease-in"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N3",
+      "name": "N3 reduced enter: opacity only, <=120ms",
+      "result": "PASS",
+      "observed": "{\"duration\":120,\"transforms\":[\"none\",\"none\",\"none\"]}",
+      "expected": "duration<=120, transform none"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N3",
+      "name": "N3 reduced exit: opacity only, <=120ms",
+      "result": "PASS",
+      "observed": "{\"duration\":120,\"transforms\":[\"none\",\"none\",\"none\"]}",
+      "expected": "duration<=120, transform none"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N1",
+      "name": "N1 body element top unchanged when notice shown",
+      "result": "PASS",
+      "observed": "before 9 / after 9 tops compared",
+      "expected": "identical tops"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N1",
+      "name": "N1 click passes through notice area",
+      "result": "PASS",
+      "observed": "{\"insideNotice\":false,\"hit\":\"main\",\"noticeBottom\":791,\"tabTop\":791}",
+      "expected": "hit element outside notice"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N1",
+      "name": "N1 notice sits above bottom tab bar",
+      "result": "PASS",
+      "observed": "notice bottom 791 / tab top 791",
+      "expected": "notice bottom <= tab top"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N2",
+      "name": "N2 notice rules use tokens only",
+      "result": "PASS",
+      "observed": "literal hits 0",
+      "expected": "0 literal colors or shadows"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N2",
+      "name": "N2 light text contrast >= 4.5:1",
+      "result": "PASS",
+      "observed": "16.56:1 (rgb(25, 31, 40) on rgb(255, 255, 255))",
+      "expected": ">= 4.5:1"
+    },
+    {
+      "file": "float-notice-preview.html",
+      "step": "N2",
+      "name": "N2 dark text contrast >= 4.5:1",
+      "result": "PASS",
+      "observed": "13.80:1 (rgb(242, 244, 246) on rgb(34, 38, 43))",
+      "expected": ">= 4.5:1"
     }
   ],
   "extra": {
