@@ -50,12 +50,12 @@ def fin_start(mode):
 def fin_result(mode):
     b=f'''<div class="phone"><header class="appbar">{BACK}<span class="spacer"></span><button class="btn btn--text">다시 검토하기</button></header>
 <main class="page">
- <div class="page-header"><p class="t-meta">검토 결과 · 2026-11-24 14:05 생성 (예시) · 예시 데이터</p><h1 class="t-page-title">검토 결과</h1></div>
+ <div class="page-header"><p class="t-meta">검토 결과 · 2026. 11. 24. 14:05 생성 (예시) · 예시 데이터</p><h1 class="t-page-title">검토 결과</h1></div>
  {sec("원래 질문",'<div class="card"><p class="t-content-title">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을까요?</p></div>')}
  {sec("확인할 것",f"""<div class="card"><ul class="stack">{check(True,"최근 3개 분기 매출 추이를 직접 확인했어요")}{check(True,"사업 부문별 비중 변화를 확인했어요")}{check(False,"발표 일정과 시장 기대치의 출처를 확인했어요","아직 확인하지 않았어요")}</ul></div>
  <p class="t-meta" style="padding:0 4px">바꾸려면 검토 시작에서 다시 확인해요.</p>""",meta="검토 시점의 내 확인 상태")}
- {sec("확인된 사실",f"""<div class="card"><div class="stack-4"><p class="t-body t-strong">매출이 3개 분기 연속 늘었어요.</p><span class="t-meta">출처 사업보고서 요약 (예시) · 기준일 2026-09-30</span></div><div class="divider"></div>
-  <div class="stack-4"><p class="t-body t-strong">영업이익률이 직전 분기보다 낮아졌어요.</p><span class="t-meta">출처 분기 실적 요약 (예시) · 기준일 2026-09-30</span></div></div>""",meta="출처·기준일 있음")}
+ {sec("확인된 사실",f"""<div class="card"><div class="stack-4"><p class="t-body t-strong">매출이 3개 분기 연속 늘었어요.</p><span class="t-meta">출처 사업보고서 요약 (예시) · 기준일 2026. 09. 30.</span></div><div class="divider"></div>
+  <div class="stack-4"><p class="t-body t-strong">영업이익률이 직전 분기보다 낮아졌어요.</p><span class="t-meta">출처 분기 실적 요약 (예시) · 기준일 2026. 09. 30.</span></div></div>""",meta="출처·기준일 있음")}
  {sec("해석",f"""<div class="card tight"><div><span class="status info">사실이 아니라 해석이에요</span></div><p class="t-body">매출은 늘었지만 이익률이 낮아져, 발표에서 비용 설명이 중요할 수 있어요.</p><span class="t-meta">근거로 삼은 사실 · 매출 3개 분기 증가</span></div>""")}
  {sec("아직 모르는 것",f"""<div class="card"><ul class="qlist"><li>다음 분기 가이던스가 어떻게 나올지</li><li>이익률 하락이 일회성인지 지속되는지</li></ul>
   <div class="inset"><span class="t-label">AI는 판단을 대신하지 않아요</span><p class="t-supporting">위 내용은 확인을 돕는 정리예요. 결정과 책임은 내게 있어요.</p></div></div>""")}
@@ -90,8 +90,8 @@ def next_sched():
   <div class="kv"><div class="kv-row"><span class="k">일시</span><span class="v">11월 25일 (화) 14:00</span></div></div><span class="t-meta">이후 예정 1건</span></div>'''
 MEMO='<div class="card"><p class="t-reading">다음 방문 때 서류 확인. 연락은 오후가 편하다고 했어요. (예시)</p></div>'
 def tl_rows():
-    return '''<a class="list-row rail rail-done"><div class="grow"><span class="t-content-title">정기 상담 (예시)</span><span class="t-meta">11월 12일 14:00</span></div><span class="status plain">기록됨</span></a>
-<a class="list-row rail rail-done"><div class="grow"><span class="t-content-title">전화 연락 (예시)</span><span class="t-meta">11월 3일 11:00</span></div><span class="status plain">기록됨</span></a>
+    return '''<a class="list-row rail rail-done"><div class="grow"><span class="t-content-title">정기 상담 (예시)</span><span class="t-meta">11월 12일 (목) 14:00</span></div><span class="status plain">기록됨</span></a>
+<a class="list-row rail rail-done"><div class="grow"><span class="t-content-title">전화 연락 (예시)</span><span class="t-meta">11월 3일 (화) 11:00</span></div><span class="status plain">기록됨</span></a>
 <a class="list-row rail rail-done"><div class="grow"><span class="t-content-title">방문 상담 (예시)</span><span class="t-meta">원래 예정 10월 20일</span></div><span class="status">취소됨</span></a>'''
 EDITB='<button class="btn btn--text btn--small" style="margin-right:-8px">수정</button>'
 MOREB='<button class="btn btn--text btn--small" style="margin-right:-8px">더보기</button>'
@@ -136,12 +136,12 @@ def fin_journal_desk():
  <div class="card"><div class="stack"><span class="t-label">내가 쓴 이유</span><p class="t-reading">실적 발표 전이라 새로 사지 않고 지금 비중을 유지하기로 했어요. 매출은 늘었지만 이익률이 낮아진 이유를 아직 몰라요. 발표에서 비용 설명을 듣고 다시 판단할게요.</p></div><div class="divider"></div>
   <div class="stack"><div class="between"><span class="t-label">다음에 확인할 질문</span><button class="btn btn--text btn--small" style="margin-right:-8px">{PLUS}추가</button></div><ul class="qlist"><li>이익률 하락이 일회성인지 어떻게 확인하지?</li><li>비용 증가가 다음 분기에도 이어질까?</li></ul></div></div>
  {sec("복기",f"""<div class="card"><ol class="timeline"><li class="tl-item"><span class="tl-node now" aria-hidden="true"></span><div class="tl-body"><p class="t-meta">11월 20일 · 새로 남긴 복기</p><p class="t-body">이익률 하락을 늦게 확인했어요. 발표 전에 부문별 이익률을 먼저 봤어야 했어요.</p><div class="inset"><span class="t-label">다음 판단 규칙</span><p class="t-content-title">실적 발표 전에는 이익률 추이부터 확인한다</p></div></div></li>
-  <li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div class="tl-body"><p class="t-meta">11월 10일 14:10 · 원래 기록 (그대로 보존)</p></div></li></ol></div>
+  <li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div class="tl-body"><p class="t-meta">11월 10일 (화) 14:10 · 원래 기록 (그대로 보존)</p></div></li></ol></div>
   <p class="t-meta" style="padding:0 4px">복기는 원래 기록을 고치지 않고 새 기록으로 쌓여요. 학습 노트에서도 복기할 수 있어요.</p>""",meta="1건")}
  {sec("당시 검토 맥락",f"""<div class="card"><div class="stack-4"><span class="t-label">그때 한 질문</span><p class="t-body">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을까요?</p></div>
   <div class="stack"><span class="t-label">확인한 항목 · 3개 중 2개</span><ul class="stack">{check(True,"최근 3개 분기 매출 추이")}{check(True,"사업 부문별 비중 변화")}{check(False,"발표 일정과 시장 기대치의 출처","아직 확인하지 않았어요")}</ul></div>
-  <div class="stack-4"><span class="t-label">내가 남긴 사실</span><p class="t-body t-strong">매출이 3개 분기 연속 늘었어요.</p><span class="t-meta">출처 사업보고서 요약 (예시) · 기준일 2026.09.30</span></div>
-  <p class="t-meta">저장한 시점 그대로예요. 이후 검토 결과가 바뀌어도 바뀌지 않아요.</p></div>""",meta="11월 10일 14:10 저장")}
+  <div class="stack-4"><span class="t-label">내가 남긴 사실</span><p class="t-body t-strong">매출이 3개 분기 연속 늘었어요.</p><span class="t-meta">출처 사업보고서 요약 (예시) · 기준일 2026. 09. 30.</span></div>
+  <p class="t-meta">저장한 시점 그대로예요. 이후 검토 결과가 바뀌어도 바뀌지 않아요.</p></div>""",meta="11월 10일 (화) 14:10 저장")}
  <div><button class="btn btn--subtle">복기하기</button></div></div>'''
     b=f'''<div class="desktop">{sidenav("Finance",["검토","저널"],"저널")}<main class="dmain">
  <p><span class="anno">비규범 참고 시안 · rc1 규칙 이전 구성이에요. Finance 전체 디자인에서 다시 만들어요.</span></p>
@@ -151,7 +151,7 @@ def fin_journal_desk():
 
 def care_customer_desk():
     aside=f'''<div class="col" style="gap:var(--layout-section-gap)">{sec("행동",'<div class="card tight"><button class="btn btn--subtle btn--block">일정 추가</button><button class="btn btn--neutral btn--block">AI에게 물어보기</button><p><span class="anno">현행 FE 항목 유지 · 계약 확인 필요</span></p></div>')}
- {sec("같은 고객의 최근 기록",'''<div class="card flush"><a class="list-row"><div class="grow"><span class="t-content-title">정기 상담 (예시)</span><span class="t-meta">11월 12일 14:00</span></div><span class="status plain">기록됨</span></a><a class="list-row"><div class="grow"><span class="t-content-title">전화 연락 (예시)</span><span class="t-meta">11월 3일 11:00</span></div><span class="status plain">기록됨</span></a></div>''')}</div>'''
+ {sec("같은 고객의 최근 기록",'''<div class="card flush"><a class="list-row"><div class="grow"><span class="t-content-title">정기 상담 (예시)</span><span class="t-meta">11월 12일 (목) 14:00</span></div><span class="status plain">기록됨</span></a><a class="list-row"><div class="grow"><span class="t-content-title">전화 연락 (예시)</span><span class="t-meta">11월 3일 (화) 11:00</span></div><span class="status plain">기록됨</span></a></div>''')}</div>'''
     main=f'''<div class="col">{sec("다음 일정",next_sched())}{sec("고객 메모",MEMO,right=EDITB)}{sec("방문 타임라인",f'<div class="card flush">{tl_rows()}</div>',right=MOREB)}</div>'''
     b=f'''<div class="desktop">{sidenav("Carelog",["일정","고객"],"고객")}<main class="dmain">
  <p><span class="anno">비규범 참고 시안 · rc1 규칙 이전 구성이에요. Finance 전체 디자인에서 다시 만들어요.</span></p>
@@ -162,7 +162,7 @@ def care_customer_desk():
 
 # ---------- Delta files
 RETRO_ONE=sec("복기",'''<div class="card"><button class="btn btn--subtle btn--block">복기하기</button><ol class="timeline"><li class="tl-item"><span class="tl-node now" aria-hidden="true"></span><div class="tl-body"><p class="t-meta">11월 20일 · 새로 남긴 복기</p><p class="t-body">이익률 하락을 늦게 확인했어요. 발표 전에 부문별 이익률을 먼저 봤어야 했어요.</p><div class="inset"><span class="t-label">다음 판단 규칙</span><p class="t-content-title">실적 발표 전에는 이익률 추이부터 확인한다</p></div></div></li>
-  <li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div class="tl-body"><p class="t-meta">11월 10일 14:10 · 원래 기록 (그대로 보존)</p></div></li></ol></div>
+  <li class="tl-item"><span class="tl-node" aria-hidden="true"></span><div class="tl-body"><p class="t-meta">11월 10일 (화) 14:10 · 원래 기록 (그대로 보존)</p></div></li></ol></div>
   <p class="t-meta" style="padding:0 4px">복기는 원래 기록을 고치지 않고 새 기록으로 쌓여요.</p>''',meta="1건")
 RETRO_EMPTY=sec("복기",'''<div class="card"><div class="stack-4"><p class="t-content-title">아직 복기하지 않았어요</p><p class="t-supporting">지금 다시 보면 무엇이 달라졌는지 한 문장만 남겨도 돼요. 원래 기록은 그대로 두고, 오늘 날짜의 새 기록으로 쌓여요.</p></div><button class="btn btn--subtle btn--block">복기하기</button></div>''',meta="아직 없음")
 def fin_journal_d(mode,empty=False):
@@ -174,10 +174,10 @@ def fin_journal_d(mode,empty=False):
  <div class="card"><div class="stack"><span class="t-label">내가 쓴 이유</span><p class="t-reading">실적 발표 전이라 새로 사지 않고 지금 비중을 유지하기로 했어요. 매출은 늘었지만 이익률이 낮아진 이유를 아직 몰라요. 발표에서 비용 설명을 듣고 다시 판단할게요.</p></div><div class="divider"></div>
   <div class="stack"><div class="between"><span class="t-label">다음에 확인할 질문</span><button class="btn btn--text btn--small" style="margin-right:-8px">{PLUS}추가</button></div><ul class="qlist"><li>이익률 하락이 일회성인지 어떻게 확인하지?</li><li>비용 증가가 다음 분기에도 이어질까?</li></ul></div></div>
  {retro}
- {sec("당시 검토 맥락",f'''<div class="card"><div class="kv"><div class="kv-row"><span class="k">저장한 때</span><span class="v">11월 10일 14:10</span></div></div>
+ {sec("당시 검토 맥락",f'''<div class="card"><div class="kv"><div class="kv-row"><span class="k">저장한 때</span><span class="v">11월 10일 (화) 14:10</span></div></div>
   <div class="stack-4"><span class="t-label">그때 한 질문</span><p class="t-body">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을까요?</p></div>
   <div class="stack"><span class="t-label">확인한 항목 · 3개 중 2개</span><ul class="stack">{check(True,"최근 3개 분기 매출 추이")}{check(True,"사업 부문별 비중 변화")}{check(False,"발표 일정과 시장 기대치의 출처","아직 확인하지 않았어요")}</ul></div>
-  <div class="stack-4"><span class="t-label">내가 남긴 사실</span><p class="t-body t-strong">매출이 3개 분기 연속 늘었어요.</p><span class="t-meta">출처 사업보고서 요약 (예시) · 기준일 2026.09.30</span></div>
+  <div class="stack-4"><span class="t-label">내가 남긴 사실</span><p class="t-body t-strong">매출이 3개 분기 연속 늘었어요.</p><span class="t-meta">출처 사업보고서 요약 (예시) · 기준일 2026. 09. 30.</span></div>
   <div class="inset"><p class="t-meta">저장한 시점 그대로예요. 이후 검토 결과가 바뀌어도 바뀌지 않아요.</p></div></div>''')}
 </main></div>"""
     return doc("Finance 저널 상세 (Delta)","finance",mode,"comfortable",b)
@@ -186,7 +186,7 @@ FACTS=[("매출이 3개 분기 연속 늘었어요.","사업보고서 요약 (�
 FACTS6=[("매출이 3개 분기 연속 늘었어요.","사업보고서 요약 (예시)"),("영업이익률이 직전 분기보다 낮아졌어요.","분기 실적 요약 (예시)"),("부문별 비중이 한 분기 사이 달라졌어요.","부문별 실적 표 (예시)"),("재고 자산이 직전 분기보다 늘었어요.","재무제표 주석 (예시)"),("연구개발비가 3개 분기 연속 늘었어요.","사업보고서 요약 (예시)"),("배당을 이전 수준으로 유지했어요.","배당 공시 (예시)")]
 TICK='<svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 def factrow(n,claim,src,pressed,cls="select-chip"):
-    return f"""<div class="between" style="align-items:flex-start"><div class="stack-4" style="min-width:0"><p class="t-body t-strong" id="fact-{n}-text">{claim}</p><span class="t-meta">출처 {src} · 기준일 2026.09.30</span></div>
+    return f"""<div class="between" style="align-items:flex-start"><div class="stack-4" style="min-width:0"><p class="t-body t-strong" id="fact-{n}-text">{claim}</p><span class="t-meta">출처 {src} · 기준일 2026. 09. 30.</span></div>
   <button class="{cls}" type="button" aria-pressed="{pressed}" data-testid="chip-{n}" id="chip-{n}" aria-labelledby="chip-{n}-label fact-{n}-text">{TICK}<span id="chip-{n}-label">함께 남기기</span></button></div>"""
 RSCRIPT="""<script>
 (function(){
