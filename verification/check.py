@@ -1010,6 +1010,35 @@ def check_screens_present():
         rec('screen present ' + n, 'PASS' if ok else 'FAIL', '' if ok else 'required screen file missing')
 
 
+def check_desktop_1440():
+    # 넓은 화면 게이트 증거(R5, docs/rules/responsive-layout.md): 1440 캡처 결과가 있고 가로 넘침·대비·에러가 없어야 한다.
+    p = os.path.join(ROOT, 'images', 'screens', 'check-1440.json')
+    if not os.path.exists(p):
+        rec('desktop 1440 evidence', 'FAIL', 'images/screens/check-1440.json not found')
+        return
+    try:
+        data = json.load(open(p, encoding='utf-8'))
+    except Exception as e:
+        rec('desktop 1440 evidence', 'FAIL', 'check-1440.json unreadable: %s' % e)
+        return
+    for ref in sorted(DESKTOP_REF):
+        name = os.path.splitext(ref)[0] + '-1440'
+        r = data.get(name)
+        if r is None:
+            rec('desktop 1440 ' + name, 'FAIL', 'entry missing in check-1440.json')
+            continue
+        bad = []
+        if r.get('W') != 1440:
+            bad.append('W=%s (want 1440)' % r.get('W'))
+        if r.get('sw') != r.get('W'):
+            bad.append('overflow sw=%s W=%s' % (r.get('sw'), r.get('W')))
+        if r.get('fails'):
+            bad.append('contrast fails=%d' % len(r['fails']))
+        if r.get('errs'):
+            bad.append('errs=%d' % len(r['errs']))
+        rec('desktop 1440 ' + name, 'FAIL' if bad else 'PASS', '; '.join(bad))
+
+
 def run_task(name, fn):
     try:
         return fn()
@@ -1022,6 +1051,7 @@ def run_task(name, fn):
 
 def main():
     check_screens_present()
+    check_desktop_1440()
     check_tokens_hash()
     res = run_task('task1 token resolution/CSS compare', task1)
     if res is not None:
