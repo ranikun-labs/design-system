@@ -19,7 +19,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 | 3 | `docs/rules/README.md` → `docs/rules/*.md` | **v1.1 정식 규칙 7개:** 저장 결과와 다음 행동, 움직임(시간·감소 모드·화면 요소 전환·화면 이동), 반응형 레이아웃, UX 문구, 날짜 표기, 넓은 화면 두 칸 동작. 각 문서의 "다음 단계 계획(비규범)" 절은 규칙이 아니야 |
 | 4 | `docs/05-specs.md` | Button, Modal, Checkbox·Status Display·Select Chip, 기록 흐름(§3b), Guest 복귀(§3c), 초안 충돌(§4), Carelog 상태·시간(§5) |
 | 5 | `docs/04-guidelines.md` | 문구·용어, 날짜·숫자, 반응형(권고), 리터럴 예외 |
-| 6 | `docs/06-qa-checklist.md` | 39항목. 자동 판정과 사람 판정 구분 |
+| 6 | `docs/06-qa-checklist.md` | 42항목. 자동 판정과 사람 판정 구분 |
 | 7 | `preview/ds.css`, `preview/tokens.css` | 미리보기 구현(수작업 매핑, FE 코드가 아님) |
 
 이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`, `docs/drafts/`(비규범 초안, 따라 만들지 마).
