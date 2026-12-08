@@ -1,12 +1,12 @@
 # 02 Foundation 구조 · 해석 규칙 · 공통 문법
 
-상태: v1.0.0 (Owner 확정, 2026-11-24). 게시본 v1.1을 대체해. Owner 결정 D1~D3을 제약으로 따랐어. Carelog 값은 여전히 미래 마이그레이션 후보야(LOCK 미변경).
+상태: v1.0.0 (Owner 확정, 2026-11-24). v1.1.0(2026-12-08)에서 움직임 시간 토큰(§1·§3·§5)과 떠 있는 알림(§4)만 더했어. 게시본 v1.1을 대체해. Owner 결정 D1~D3을 제약으로 따랐어. Carelog 값은 여전히 미래 마이그레이션 후보야(LOCK 미변경).
 
 ## 1. 계층과 파일
 
 | 계층 | 파일 (`tokens/`) | 담는 것 | 바뀌는 축 |
 |---|---|---|---|
-| Primitive | `foundation.tokens.json` | `palette.*`(gray, gray-dark, blue, cyan, teal, green, orange, red, purple, indigo, ink, black-alpha), `space.*`, `radius.*`, `size.*`, `font.*`, `shadow.overlay-*` | 없음 |
+| Primitive | `foundation.tokens.json` | `palette.*`(gray, gray-dark, blue, cyan, teal, green, orange, red, purple, indigo, ink, black-alpha), `space.*`, `radius.*`, `size.*`, `font.*`, `shadow.overlay-*`, `motion.duration.*`(v1.1.0) | 없음 |
 | Semantic · Color Mode | `semantic.light.tokens.json`, `semantic.dark.tokens.json` | `color.bg`, `color.surface.*`, `color.text.*`, `color.line.*`, `color.status.*`, `color.scrim`, `shadow.overlay` | 모드 |
 | Brand | `brand.<product>.<mode>.tokens.json` (finance, carelog-a, carelog-b × light, dark) | `color.brand.strong / deep / subtle / on-strong`, `color.focus` | 제품 × 모드 |
 | Density | `density.comfortable.tokens.json`, `density.compact.tokens.json` | `typography.<role>`(9개 역할), `layout.*`(여백·간격·컨트롤 높이·행 높이) | 밀도 |
@@ -37,7 +37,7 @@
 ## 3. 네이밍 규칙: 분류.속성.수식어.상태
 
 - 형식은 `분류.속성[.수식어][.상태]`야. 예: `color.text.secondary`, `color.status.danger.fg`, `color.brand.on-strong`, `typography.section-title`, `layout.card-padding`.
-- 분류는 color, typography, layout, space, radius, size, font, shadow, palette로 정해져 있어.
+- 분류는 color, typography, layout, space, radius, size, font, shadow, palette, motion(v1.1.0)으로 정해져 있어.
 - 이름은 쓰임(역할)을 말하고, 값(16px)이나 크기 이름(lg)은 쓰지 않아. 예외는 `space.16`, `font.size.15` 같은 Primitive 눈금이야. 크기 순서가 의미이기 때문이야.
 - 상태 수식어는 `hover / pressed / disabled / selected` 중에서 붙여. 지금은 hover·pressed 토큰을 만들지 않았어: 터치 우선이고, 값은 대표 화면에서 필요가 생기면 추가해.
 - CSS 변수는 점을 하이픈으로 바꿔: `color.text.secondary` → `--color-text-secondary`.
@@ -51,7 +51,7 @@
 | 카드 | `color.surface.card` | 의미 있는 묶음 하나에 카드 하나. 테두리·그림자 없음 | 데스크톱 목록의 선택 행은 `brand.subtle` 면 |
 | 카드 안 안내 영역 | `color.surface.inset` | 카드 안 보조 정보(다음 판단 규칙, 정책 안내). **유일하게 허용되는 중첩** | Light에서는 페이지 바탕과 같은 색이야. 그래서 카드 밖에 두면 보이지 않아(제작 피드백 반영). 카드 밖 안내는 면 없이 `t-label` + `t-meta`로 |
 | 컨트롤 면 | `color.surface.control` | 중립 버튼, 중립 상태 라벨 | |
-| 오버레이 | `color.surface.overlay` + `shadow.overlay` + `color.scrim` | 모달, 바텀시트. 그림자는 여기만 | |
+| 오버레이 | `color.surface.overlay` + `shadow.overlay` + `color.scrim` | 모달, 바텀시트, 떠 있는 알림. 그림자는 여기만 | 떠 있는 알림은 `color.scrim` 없음(본문을 가리지 않음, `docs/rules/motion.md` §1.6) |
 | 카드 안 카드 | 금지 | | |
 
 ## 5. 제한된 스케일
@@ -70,6 +70,7 @@
 
 - **글자 크기**: 12, 13, 14, 15, 16, 18, 20, 22, 24 (9단계). 12가 하한이야. 하한은 제품 품질 기준이지 WCAG 필수 수치가 아니야.
 - **스케일 밖 값**은 예외 사유를 `04-guidelines.md` §5에 기록해(1px 구분선, 아이콘 박스, 미리보기 프레임 폭 등).
+- **움직임 시간(v1.1.0)**: `motion.duration.short` 120 · `medium` 200 · `long` 280ms, 3단계 **상한**. 대상별 쓰임·이징(키워드 `ease-out`/`ease-in`)·감소 모드·금지는 `docs/rules/motion.md`가 정해(여기서 다시 정하지 않아).
 - 기계적으로 같은 값을 쓰지 않았어: Compact의 제목 간격 8은 촘촘한 업무 화면에서 제목과 카드가 한 덩어리로 보이게 하려고 고른 값이야.
 
 ## 6. 타이포 역할
