@@ -1,5 +1,5 @@
 {
- "$description": "Foundation (primitives) · Ranikun Labs Design Foundation v1.0.0 (2026-11-24). Status: approved v1 (Owner, after independent Delta Review PASS). Format: DTCG 2025.10; format conformance checked by independent review (Sol, 942/942 resolved tokens).",
+ "$description": "Foundation (primitives) · Ranikun Labs Design Foundation v1.1.0 (2026-12-08; v1.0.0 values unchanged, motion.duration.* added). Status: approved v1 (Owner, after independent Delta Review PASS). Format: DTCG 2025.10; format conformance checked by independent review (Sol, 942/942 resolved tokens).",
  "palette": {
   "$type": "color",
   "$description": "Primitive colors. Never used directly by components; semantic tokens alias them.",
@@ -1039,7 +1039,7 @@
      "unit": "px"
     }
    },
-   "$description": "Modal, bottom sheet, popover only. Cards have no shadow."
+   "$description": "Modal, bottom sheet, popover, floating notice only. Cards have no shadow."
   },
   "overlay-dark": {
    "$value": {
@@ -1060,6 +1060,33 @@
      "value": 0,
      "unit": "px"
     }
+   }
+  }
+ },
+ "motion": {
+  "$description": "Motion timing (v1.1.0). Upper bounds, not fixed values: an animation may be shorter, never longer. Easing stays a CSS keyword (enter ease-out, exit ease-in) and is not tokenized. Rules: docs/rules/motion.md §1.1·§1.2·§1.9·§1.10.",
+  "duration": {
+   "$type": "duration",
+   "short": {
+    "$value": {
+     "value": 120,
+     "unit": "ms"
+    },
+    "$description": "Exits of notices and inline panels, back navigation (detail -> list), color/press feedback, and every reduced-motion opacity fade (docs/rules/motion.md §1.1, §1.2, §1.10)."
+   },
+   "medium": {
+    "$value": {
+     "value": 200,
+     "unit": "ms"
+    },
+    "$description": "Notice and inline confirm panel enter, screen navigation (tab fade, list -> detail forward), and sheet/form panel/confirm dialog exit (§1.1, §1.9, §1.10)."
+   },
+   "long": {
+    "$value": {
+     "value": 280,
+     "unit": "ms"
+    },
+    "$description": "Sheet, form panel and confirm dialog enter (§1.1 sheet/Dialog row, §1.9 M3/M4). Longest one-off duration in use."
    }
   }
  }
