@@ -1,0 +1,44 @@
+# v1.1 규칙: 반응형 레이아웃
+
+> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 승격 위치는 2026-12-07 `docs/rules/` 결정을 따라(원 초안 PR #16, Jira RPL-266).
+> v1.0.0 원본(`docs/04` §4·§5 포함)과 MANIFEST는 바꾸지 않아. 위치·우선순위는 `docs/rules/README.md`. 제품 Host 계약·LOCK이 이 규칙보다 우선해.
+> 승격 원칙(#15와 같음): **제품에 적용돼 근거가 있는 것만 정식 규칙**(§1), 나머지는 §3 **다음 단계 계획(비규범, 규칙 아님)**. 이 원칙의 적용은 병합 때 Owner 확인을 받아.
+
+- 상태: 정식 규칙(2026-12-08 승격). 재현 기준 SHA: Finance `finance-harness-fe` `151de2c`(이 세션 확인), Carelog `carelog-fe` dev `8bd0f1d`(이 세션 열람 불가 → **NOT_RUN, Main 대조 필요**).
+- 해결할 문제: 넓은 화면에서 본문이 왼쪽 좁은 열에 붙는 등 "반응형이 깨진 것처럼" 보이는 일. 원 초안 §0.
+
+## 1. 정식 규칙
+
+| # | 규칙 | Finance 근거 (`151de2c`) | Carelog 근거 |
+|---|---|---|---|
+| R1 | **폭 단계 이름은 두 제품 공통:** 모바일·태블릿·데스크톱. **숫자는 각 제품 현재 Host 값 유지**(Finance 768/1024/1280, Carelog 가로 1100 2단 LOCK). **1200은 새로 만드는 화면에만 권고.** `docs/04` §4의 1100은 유지(Owner 2026-12-04 결정 ①) | `src/constants/layout.ts:8-15` `BREAKPOINTS` tablet 768·rail 1024(가로)·desktop 1280 | 1100 LOCK은 `docs/04` §4 정본 기재. 코드 값 **NOT_RUN, Main 대조 필요** |
+| R2 | **가운데 묶음:** 태블릿·데스크톱에서 페이지 내용은 최대 폭 안에서 가운데 정렬해. 왼쪽 정렬 묶음 금지. 위쪽 바와 본문은 같은 최대 폭·같은 가운데 축 | `src/components/layout/PublicLayout.tsx:30` 바 `mx-auto max-w-5xl`, `src/pages/public/PublicHomePage.tsx:13` 본문 `mx-auto max-w-5xl` (`ba9a786`, 2026-12-04, RPL-266) | **NOT_RUN, Main 대조 필요** |
+| R3 | **랜딩 틀:** 바깥 폭 **1024**(`max-w-5xl`), 위쪽 바와 본문이 같은 묶음, 글 열 **720** 가운데(Owner 2026-12-04 결정 ②) | `PublicHomePage.tsx:13-14`(바깥 `max-w-5xl`, 글 열 `mx-auto max-w-[720px]`), `PublicLayout.tsx:30` | 해당 없음(Carelog 공개 랜딩은 이번 범위 밖) — NOT_RUN |
+| R4 | **상세 읽기 폭:** 상세 열(좌우 패딩 포함) 최대 **720**, 본문 672 가운데 | `src/constants/layout.ts:46-51` `JOURNAL_DETAIL_MAX_WIDTH_PX = 720`(본문 672) | **NOT_RUN, Main 대조 필요** |
+| R5 | **완료 조건(QA):** 화면 작업은 **375와 1440 확인**을 기본으로 포함(Light). 두 칸 화면은 Host 경계 폭도 함께. 320 Reflow·200% 확대(`docs/04` §4)와 전후 비교 기준선 393×852(`motion.md` §2)는 따로 유지 | `playwright.config.ts:42-45` 'Mobile 375'(375×812), `e2e/mobile-scroll.spec.ts:441` 1440×900 | **NOT_RUN, Main 대조 필요** |
+
+- `[검사]` R2·R3: 1440에서 위쪽 바와 본문 묶음의 `getBoundingClientRect()` left·width가 같고, 묶음 중심이 남은 영역 중심과 같음. R4: 1360에서 상세 열 폭 ≤ 720. R5: PR에 375·1440 캡처 첨부.
+- `docs/04` §5 레이아웃 폭 목록에 1024를 추가하는 일은 v1.1.0 일괄 때 해(원본 무변경).
+
+## 2. UX 피드백 ①~⑥
+
+원 초안 §5의 UX 피드백 6건(이메일 한 칸 로그인, Carelog 목록·메모, Assistant 미연결, Finance 랜딩·로그인 문구)은 레이아웃 규칙이 아니라 문구·인증 성격이라 **PR #14(UX 문구) 승격 때 다뤄(#14로 이관).** 그중 ⑤ Finance 랜딩 정렬은 위 R2·R3로 이미 반영됐어.
+
+## 3. 다음 단계 계획 (비규범 — 규칙 아님)
+
+> **이 절은 규칙이 아니야.** 제품 적용·근거가 아직 없거나 구현과 다른 항목이야. 따라 구현하지 말고, 제품 적용 → 근거 확인 → 승격 순서로 §1로 옮겨. 원본은 PR #16(열어 둠).
+
+| 항목 | 계획 방향 | 정식으로 넣지 않은 이유 |
+|---|---|---|
+| 목록 틀 | 모바일 1열, 태블릿 1열 가운데 720, 데스크톱 두 칸 목록 360 + 상세 ≤720 | Finance 목록 칸은 `minmax(300px, 0.38fr)`(`src/styles/globals.css`)로 360 고정과 다름. 두 칸 동작은 PR #13(넓은 화면) 승격과 함께 |
+| 폼 틀 | 1열 가운데 720, 모바일은 하단 고정 저장 | 제품 적용 근거 미확인(NOT_RUN) |
+| 태블릿 탐색 위치 | 제품 Host(Finance 세로 헤더 한 줄 내비, 가로 1024 rail) | Host 계약 그대로라 공통 규칙으로 정할 것 없음. Carelog NOT_RUN |
+| 틀 컴포넌트 | `PageFrame`(kind: landing·list·detail·form), `PageHeader`(title, meta, actions, back), `TwoPane`(list, detail, emptyDetail, activeFrom), `AppNav`(items, current) | 구현 근거 없음 |
+| 화면 파일 금지·검사 | 화면 파일에서 `max-w-*`·`mx-auto`·고정 폭·`@media`로 페이지 묶음 만들기 금지, `rg -n 'max-w-\|mx-auto\|w-\[[0-9]+px\]\|@media' src/pages` 0 | 틀 컴포넌트가 없어 지금은 0이 될 수 없음(Finance `151de2c`에서 `PublicHomePage`·`AuthEntryPage`·`JournalDetailPage`·`JournalReviewPage`·`AskPage`에 `max-w` 있음) |
+| 1200 기준의 Host 정렬 | 새 화면 권고 → 기존 화면 Host 값 변경 | Owner 결정 ①로 현재 값 유지 |
+
+## 4. 확인 상태
+
+- 이 세션 확인: Finance `151de2c` 파일·줄(§1, §3).
+- **Carelog NOT_RUN(Main 대조 필요, `8bd0f1d`):** R1 코드상 1100 값, R2 가운데 묶음, R4 상세 폭, R5 375·1440 검사.
+- 원 초안: PR #16 `docs/drafts/v1.2-responsive-layout.md`(`d93dd42`).
