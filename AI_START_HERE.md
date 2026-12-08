@@ -1,35 +1,37 @@
-# AI_START_HERE: Ranikun Labs Design Foundation v1.0.0
+# AI_START_HERE: Ranikun Labs Design Foundation v1.1.0
 
 AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문서 하나만 먼저 읽어.** 여기 적힌 순서와 우선순위를 따르면 돼.
 
 ## 1. 버전 확인
 
-- `VERSION` = `v1.0.0`. Owner가 2026-11-24에 확정했어(Fable Delta Review PASS. Sol Delta Review는 Owner 결정으로 생략).
+- `VERSION` = `v1.1.0`. Owner가 2026-12-08에 진행을 결정했어(2026-12-07 "v1.1.0 일괄" 결정 실행). v1.1.0은 v1.0.0에 **v1.1 규칙 층 `docs/rules/`(정식 규칙 7개)** 와 **움직임 시간 토큰 3개**(`motion.duration.*`)를 더한 판이야. 기존 토큰 값·이름은 v1.0.0과 같아.
+- v1.0.0은 Owner가 2026-11-24에 확정했어(Fable Delta Review PASS. Sol Delta Review는 Owner 결정으로 생략).
 - `MANIFEST.sha256`으로 파일을 확인해: `sha256sum -c MANIFEST.sha256 --quiet`. 불일치가 있으면 작업하지 말고 보고해.
 - rc1(ZIP `4df91a3a…d24fe`)과 rc2(ZIP `63957ec4…5e61c1`)는 따로 보존돼 있어. 이전 버전 파일을 고치지 마.
-- 게시본(Design System 캔버스, 버전 `1795520200-aa00`)은 v1.0.0을 적용한 판이야(`handoff/APPLY_RESULT_v1.0.0.md`). 적용 전 판(v1.1)은 캔버스 버전 기록에 남아 있어. 캔버스와 이 묶음이 다르면 이 묶음(토큰 JSON·`docs/`)이 우선해.
+- 게시본(Design System 캔버스, 버전 `1795520200-aa00`)은 v1.0.0을 적용한 판이야(`handoff/APPLY_RESULT_v1.0.0.md`). v1.1.0은 게시본에 아직 적용하지 않았어. 적용 전 판(v1.1)은 캔버스 버전 기록에 남아 있어. 캔버스와 이 묶음이 다르면 이 묶음(토큰 JSON·`docs/`)이 우선해.
 
 ## 2. 읽는 순서 (규범 문서)
 
 | 순서 | 파일 | 무엇 |
 |---|---|---|
-| 1 | `tokens/*.tokens.json` + `tokens/README.md` | 값의 정본(DTCG 2025.10). **v1.0.0 동결.** 바꾸려면 근거와 영향부터 Owner에게. 기준선 `verification/tokens-baseline.json` |
+| 1 | `tokens/*.tokens.json` + `tokens/README.md` | 값의 정본(DTCG 2025.10). **동결**(v1.1.0은 `motion.duration.*` 3개 추가만). 바꾸려면 근거와 영향부터 Owner에게. 기준선 `verification/tokens-baseline.json` |
 | 2 | `docs/02-foundation.md` | 계층, 해석 순서, 네이밍, 레이어, 스케일, 타이포 역할, §7 행동 강도(세 질문), §10 표현 강도(B·C) |
-| 3 | `docs/05-specs.md` | Button, Modal, Checkbox·Status Display·Select Chip, 기록 흐름(§3b), Guest 복귀(§3c), 초안 충돌(§4), Carelog 상태·시간(§5) |
-| 4 | `docs/04-guidelines.md` | 문구·용어, 날짜·숫자, 반응형(권고), 리터럴 예외 |
-| 5 | `docs/06-qa-checklist.md` | 39항목. 자동 판정과 사람 판정 구분 |
-| 6 | `preview/ds.css`, `preview/tokens.css` | 미리보기 구현(수작업 매핑, FE 코드가 아님) |
+| 3 | `docs/rules/README.md` → `docs/rules/*.md` | **v1.1 정식 규칙 7개:** 저장 결과와 다음 행동, 움직임(시간·감소 모드·화면 요소 전환·화면 이동), 반응형 레이아웃, UX 문구, 날짜 표기, 넓은 화면 두 칸 동작. 각 문서의 "다음 단계 계획(비규범)" 절은 규칙이 아니야 |
+| 4 | `docs/05-specs.md` | Button, Modal, Checkbox·Status Display·Select Chip, 기록 흐름(§3b), Guest 복귀(§3c), 초안 충돌(§4), Carelog 상태·시간(§5) |
+| 5 | `docs/04-guidelines.md` | 문구·용어, 날짜·숫자, 반응형(권고), 리터럴 예외 |
+| 6 | `docs/06-qa-checklist.md` | 39항목. 자동 판정과 사람 판정 구분 |
+| 7 | `preview/ds.css`, `preview/tokens.css` | 미리보기 구현(수작업 매핑, FE 코드가 아님) |
 
-이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`.
+이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`, `docs/drafts/`(비규범 초안, 따라 만들지 마).
 
 ## 3. 충돌 우선순위
 
 1. **제품 기능 계약 정본**(아래 §5 SHA). 디자인 문서와 다르면 계약이 이겨. 차이는 보고만 해.
 2. **제품 Host와 기존 LOCK.** Finance Tablet Portrait 상단 내비, Carelog DESIGN_SPRINT_FINAL_LOCK(카드 12, 컨트롤 8, 웜 배경, 가로 1100 이상 2단).
 3. 토큰 파일(값)
-4. `docs/02` > `docs/05` > `docs/04` > `docs/06`
+4. `docs/02` > `docs/rules/` > `docs/05` > `docs/04` > `docs/06`. `docs/rules/`는 같은 주제에서 `docs/04`·`docs/05`보다만 우선해(자세한 것은 `docs/rules/README.md`)
 5. v1.0.0 규범 화면(§4)
-6. 이전 비교안, 참고 시안, 캔버스 v1.1 문서
+6. 이전 비교안, 참고 시안, 캔버스 v1.1 문서(`reference/canvas-v1.1/`. v1.1 규칙 층 `docs/rules/`와 다른 것)
 
 ## 4. 화면 구분
 
@@ -55,7 +57,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 
 ## 6. 새 화면을 만드는 절차
 
-1. 제품 계약 정본에서 그 화면의 기능·용어·상태를 확인해.
+1. 제품 계약 정본에서 그 화면의 기능·용어·상태를 확인해. 그다음 `docs/rules/`에서 같은 주제의 정식 규칙(저장 결과, 움직임, 반응형, 문구, 날짜, 두 칸)을 확인해.
 2. `docs/02` §10.5에서 화면 유형을 골라: 목록 / 기록 상세 / 입력 / 결과 / 업무 상세 / 업무 처리 / 설정.
 3. Key 영역을 1~2개 정해(§10.1). 나머지는 차분하게(B) 둬.
 4. 주 행동의 강도를 세 질문으로 정해(§7). Strong은 0~1개이고, 이유를 화면 README에 한 줄로 적어.
