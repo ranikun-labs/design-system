@@ -26,9 +26,9 @@
 
 | # | 내용 | 근거 | 티켓 |
 |---|---|---|---|
-| W1 | 목록 칸 기본 선호 폭 360과 두 제품 모두 다름. Finance 비율 폭, Carelog 1:1 + 두 칸 상세 폭 상한 없음 | Finance `src/styles/globals.css:392`; Carelog `AdaptiveHost.tsx:814` `grid-cols-2`, :842-851 (Main 확인) | 요청표 ①·② |
-| W3 | Carelog 두 칸에서도 뒤로 버튼이 보임 | `CustomerDetailPage.tsx:324-327` (Main 확인) | 요청표 ③ |
-| W5 | Carelog 미선택 상태 없음, 없음·권한 없음 구분 없음 | `:436` `hasSecondary`, `:181` `AppNotFoundPage` | 요청표 ④ |
+| W1 | 목록 칸 기본 선호 폭 360과 두 제품 모두 다름. Finance 비율 폭, Carelog 1:1 + 두 칸 상세 폭 상한 없음 | Finance `src/styles/globals.css:392`; Carelog `AdaptiveHost.tsx:814` `grid-cols-2`, :842-851 (Main 확인) | Finance RPL-375, Carelog RPL-376 |
+| W3 | Carelog 두 칸에서도 뒤로 버튼이 보임 | `CustomerDetailPage.tsx:324-327` (Main 확인) | RPL-376 |
+| W5 | Carelog 미선택 상태 없음, 없음·권한 없음 구분 없음 | `:436` `hasSecondary`, `:181` `AppNotFoundPage` | RPL-376 |
 
 ## 3. 다음 단계 계획 (비규범 — 규칙 아님)
 

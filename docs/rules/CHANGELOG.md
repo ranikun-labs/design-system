@@ -24,3 +24,4 @@ v1.0.0 원본의 `CHANGELOG.md`는 MANIFEST 대상이라 바꾸지 않아. 규�
 - **추가:** `wide-layout.md` — 넓은 화면 두 칸 동작 중 Finance `41a9820` 코드·테스트 근거가 있는 W3(중복 복귀 버튼만 숨김)·W4(칸 주 행동은 칸 머리)·W5(미선택/열 수 없는 상세 구분)·W6(rail·헤더 역할 분리)·W7(활성 행동에 Disabled 모양 금지)만 정식. W1은 알려진 미충족(Finance 비율 폭), W2·W8·W9·W10·검사 폭은 계획(비규범). 상세 폭은 `responsive-layout.md` R4 참조. 원 초안 PR #13(`18333f7`), Jira RPL-256. Carelog `a29600e`는 Main 대조 반영(W3·W5 미충족, W4 일부, W6·W7 충족).
 - **추가:** `motion.md` §1.10 화면 이동 전환 — M1 탭 fade 200, M2 목록→상세 8px+fade 앞 200/뒤 120, 감소 모드 fade 120. Carelog #81 `a29600e` 적용·Main 실측·Owner 관찰(12-08 "자연스러워요"). Finance 미적용. 알려진 한계: 첫 진입 때 뒤로 애니메이션(MINOR). §9에서 M1·M2 제거.
 - **정리(#21 MINOR):** `ux-writing.md` Finance 띄어쓰기 줄 번호 재확인(:128 등 13곳), Carelog :139·:145 라벨 '요청'. `date-display.md` Carelog 연도 비교가 기기 시간대 기준(`agendaModel.ts` `koYearPrefix`) 알려진 미충족.
+- **기록:** 알려진 미충족 티켓 — W1 Finance RPL-375, Carelog W1·W3·W5 RPL-376, Carelog 연도 비교 시간대 RPL-377, Carelog 첫 진입 뒤로 애니메이션 RPL-378.
