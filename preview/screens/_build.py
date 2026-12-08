@@ -70,11 +70,11 @@ def fin_result(mode):
 def row(name,meta,sts,rail):
     return f'<a class="list-row rail {rail}"><div class="grow"><span class="t-content-title">{name}</span><span class="t-meta">{meta}</span></div><div class="row-end">{sts}</div>{CHEV}</a>'
 def care_list(mode):
-    rows=row("예시 고객 A","11월 25일 (화) 14:00 · 최근 연락 11월 12일",'<span class="status info">예정</span>',"rail-planned")+\
-     row("예시 고객 B","11월 22일 (토) 10:00 · 예정 시각 지남",'<span class="status warning">정리 필요</span>',"rail-overdue")+\
-     row("예시 고객 C","11월 28일 (금) 09:30 · 최근 연락 11월 18일",'<span class="status info">예정 · 준비됨</span>',"rail-planned")+\
+    rows=row("예시 고객 A","11월 25일 (수) 14:00 · 최근 연락 11월 12일",'<span class="status info">예정</span>',"rail-planned")+\
+     row("예시 고객 B","11월 22일 (일) 10:00 · 예정 시각 지남",'<span class="status warning">정리 필요</span>',"rail-overdue")+\
+     row("예시 고객 C","11월 28일 (토) 09:30 · 최근 연락 11월 18일",'<span class="status info">예정 · 준비됨</span>',"rail-planned")+\
      row("예시 고객 D","다음 일정 없음 · 최근 연락 10월 30일",'<span class="status plain">기록됨</span>',"rail-done")+\
-     row("예시 고객 E","12월 2일 (화) 16:00 · 최근 연락 11월 20일",'<span class="status info">예정</span>',"rail-planned")
+     row("예시 고객 E","12월 2일 (수) 16:00 · 최근 연락 11월 20일",'<span class="status info">예정</span>',"rail-planned")
     b=f'''<div class="phone"><main class="page" style="padding-top:var(--space-24)">
  <div class="page-header"><p class="t-meta">고객 · 예시 데이터</p><div class="between"><h1 class="t-page-title">고객 목록</h1><button class="btn btn--subtle btn--small" style="flex:none">고객 추가</button></div></div>
  <div class="stack-12"><input class="input" type="search" placeholder="고객 이름 검색" aria-label="고객 이름 검색">
@@ -87,7 +87,7 @@ def care_list(mode):
 # ---------- Care customer
 def next_sched():
     return '''<div class="card tight"><div class="between"><p class="t-content-title">정기 상담 (예시)</p><div class="inline" style="flex:none"><span class="status info">예정 · 준비됨</span></div></div>
-  <div class="kv"><div class="kv-row"><span class="k">일시</span><span class="v">11월 25일 (화) 14:00</span></div></div><span class="t-meta">이후 예정 1건</span></div>'''
+  <div class="kv"><div class="kv-row"><span class="k">일시</span><span class="v">11월 25일 (수) 14:00</span></div></div><span class="t-meta">이후 예정 1건</span></div>'''
 MEMO='<div class="card"><p class="t-reading">다음 방문 때 서류 확인. 연락은 오후가 편하다고 했어요. (예시)</p></div>'
 def tl_rows():
     return '''<a class="list-row rail rail-done"><div class="grow"><span class="t-content-title">정기 상담 (예시)</span><span class="t-meta">11월 12일 (목) 14:00</span></div><span class="status plain">기록됨</span></a>
@@ -113,7 +113,7 @@ def care_event(mode):
  <div class="page-header"><p class="t-meta">일정 · 예시 데이터</p><h1 class="t-page-title">정기 상담 (예시)</h1></div>
  <div class="card tight"><div class="inline"><span class="status warning">정리 필요</span><span class="status info">예정</span></div>
   <p class="t-body">예정 시각이 지났어요. 원래 예정 시각은 그대로 남아요. 상태는 아직 예정이에요.</p><p class="t-supporting">실제로 진행했다면 기록 완료로 정리해 주세요.</p></div>
- {sec("일정 정보",'''<div class="card"><div class="kv"><div class="kv-row"><span class="k">예정 시각</span><span class="v">11월 22일 (토) 10:00</span></div><div class="kv-row"><span class="k">고객</span><span class="v">예시 고객 B</span></div><div class="kv-row"><span class="k">장소·방식</span><span class="v">정하지 않음 (예시)</span></div><div class="kv-row"><span class="k">실제 시각</span><span class="v">기록 완료 때 확인해요</span></div></div>
+ {sec("일정 정보",'''<div class="card"><div class="kv"><div class="kv-row"><span class="k">예정 시각</span><span class="v">11월 22일 (일) 10:00</span></div><div class="kv-row"><span class="k">고객</span><span class="v">예시 고객 B</span></div><div class="kv-row"><span class="k">장소·방식</span><span class="v">정하지 않음 (예시)</span></div><div class="kv-row"><span class="k">실제 시각</span><span class="v">기록 완료 때 확인해요</span></div></div>
   <div class="divider"></div><div class="kv kv-stack"><div class="kv-row"><div class="between"><span class="k">메모</span><button class="btn btn--text btn--small" style="margin-right:-8px">메모 수정</button></div><span class="v">서류 확인 필요. 다음 방문 일정 재조율.</span></div></div></div>''')}
  {sec("일정 정리",'''<div class="card tight"><div class="actions"><div class="pair"><button class="btn btn--neutral">준비 표시</button><button class="btn btn--neutral">시간 수정</button></div></div>
   <div><button class="btn btn--danger-text" style="margin-left:-8px">취소 처리</button></div></div>''')}
@@ -213,7 +213,7 @@ def fin_result_d(mode,facts=FACTS,cls="select-chip",pressed=(1,),title="Finance 
     rows='<div class="divider"></div>'.join(factrow(i+1,c,sr,"true" if (i+1) in pressed else "false",cls) for i,(c,sr) in enumerate(facts))
     b=f"""<div class="phone"><header class="appbar">{BACK}<span class="spacer"></span><button class="btn btn--text">다시 검토하기</button></header>
 <main class="page">
- <div class="page-header"><p class="t-meta">검토 결과 · 2026년 11월 24일 (월) 14:05 생성 (예시) · 예시 데이터</p><h1 class="t-page-title">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을까요?</h1></div>
+ <div class="page-header"><p class="t-meta">검토 결과 · 2026년 11월 24일 (화) 14:05 생성 (예시) · 예시 데이터</p><h1 class="t-page-title">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을까요?</h1></div>
  {sec("확인할 것",f'''<div class="card"><ul class="stack">{check(True,"최근 3개 분기 매출 추이를 직접 확인했어요")}{check(True,"사업 부문별 비중 변화를 확인했어요")}{check(False,"발표 일정과 시장 기대치의 출처를 확인했어요","아직 확인하지 않았어요")}</ul></div>
  <p class="t-meta" style="padding:0 4px">바꾸려면 검토 시작에서 다시 확인해요. 바꾸면 이 결과는 다시 검토해야 해요.</p>''',meta="검토 시점의 내 확인 상태")}
  {sec("확인된 사실",f'''<div class="card">{rows}</div><p class="t-meta" id="ctx-off-reason" hidden>검토 맥락을 판단 기록에 함께 남겨야 사실을 고를 수 있어요.</p>''',meta="출처·기준일 있음")}
@@ -229,7 +229,7 @@ def fin_result_d(mode,facts=FACTS,cls="select-chip",pressed=(1,),title="Finance 
     return doc(title,"finance",mode,"comfortable",b)
 
 def care_customer_d(mode):
-    kb='''<div class="card key-block"><div><span class="status info">예정 · 준비됨</span></div><p class="t-content-title">정기 상담 (예시)</p><p class="t-key-value">11월 25일 (화) 14:00</p><span class="t-meta">이후 예정 1건</span><button class="btn btn--subtle btn--block">일정 추가</button></div>'''
+    kb='''<div class="card key-block"><div><span class="status info">예정 · 준비됨</span></div><p class="t-content-title">정기 상담 (예시)</p><p class="t-key-value">11월 25일 (수) 14:00</p><span class="t-meta">이후 예정 1건</span><button class="btn btn--subtle btn--block">일정 추가</button></div>'''
     b=f"""<div class="phone"><header class="appbar">{BACK}<span class="spacer"></span><button class="btn btn--text">고객 정보 수정</button></header>
 <main class="page">
  <div class="page-header"><p class="t-meta">고객 · 예시 워크스페이스 · 예시 데이터</p><h1 class="t-page-title">예시 고객 A</h1>
