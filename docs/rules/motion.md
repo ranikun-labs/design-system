@@ -142,7 +142,7 @@
 | M5 | 알림 | §1.6~§1.8을 따름(여기서 다시 정하지 않음) | §1.1 알림 200/120 | §1.2 |
 
 - 근거(제품 적용): Carelog dev `8bd0f1d` — M3는 **인라인 패널**(`MotionPanel`: opacity + 짧은 translateY 8px, 덮개 없음), M4는 `ConfirmDialog`(주석 "창 opacity·작은 이동, scale 없음"). 둘 다 `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`(`motion.ts`, Main 확인). **바텀시트 + 덮개 형태는 제품 미적용** → §9 계획.
-- 감소 모드: 코드상 `[data-motion]` fade가 `--motion-enter-duration`/`--motion-exit-duration`(280/200)을 그대로 씀(`globals.css:470-480`, Main 확인) → §1.2 "120ms 이하" **미충족, 제품 후속 RPL-367**. 런타임 실측 NOT_RUN.
+- 감소 모드: 충족 (carelog-fe dev `3c052d6`, RPL-367: fade 분기 120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN.
 - 근거(관찰): Owner 2026-12-07 "280/200 동작과 감소 모드 fade 좋아요"(§7).
 - Finance: 공통 `Dialog`(`src/components/ui/dialog.tsx`)에 전환 미적용(`151de2c`). 제품 후속.
 - `[테스트]` 대상 요소의 `getAnimations()`에서 등장 280·퇴장 200, 이징 `ease-out`/`ease-in`. `reducedMotion: 'reduce'`에서 transform 변화 없음·duration ≤ 120.
@@ -281,9 +281,9 @@ C3 위반 3건:
 | 규칙 | Finance | Carelog (Main 대조, carelog-fe dev `8bd0f1d`) |
 |---|---|---|
 | §1.1 알림 200/120 | 해당 없음(잠깐 뜨는 알림 없음) | `EventSavedNotice.tsx` 등장 200ms `ease-out`(8px 상승)·퇴장 120ms `ease-in`, 표시 6초 |
-| §1.1·§1.9 패널·확인창 280/200 | 공통 `Dialog`에 전환 없음(`151de2c` `dialog.tsx`, 검수 확인) — 미적용 | `MotionPanel`(인라인 패널, 덮개 없음)·`ConfirmDialog` 280/200(`motion.ts` `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`). 감소 모드 fade도 코드상 280/200(`globals.css:470-480`) — §1.2 미충족, 제품 후속 RPL-367. 런타임 실측 NOT_RUN |
+| §1.1·§1.9 패널·확인창 280/200 | 공통 `Dialog`에 전환 없음(`151de2c` `dialog.tsx`, 검수 확인) — 미적용 | `MotionPanel`(인라인 패널, 덮개 없음)·`ConfirmDialog` 280/200(`motion.ts` `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`). 감소 모드 fade는 120ms 충족 (carelog-fe dev `3c052d6`, RPL-367: fade 분기 120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN |
 | §1.1 색·눌림 120(전역 기본값 1곳) | `transition-colors` 기본 150ms 사용(`button.tsx:25` 등) — 미적용 | NOT_RUN |
-| §1.2 감소 모드 | 로딩 깜빡임 `motion-safe:`(#86, `151de2c` 확인) | 알림 fade만(JS 분기 `EventSavedNotice.tsx:170-178`, `globals.css:509-546`). 퇴장 fade 120ms **충족**. 등장 fade 200ms(`globals.css:548-550`)는 §1.2 "투명도 120ms 이하"를 **미충족(200ms > 120ms), 제품 후속** |
+| §1.2 감소 모드 | 로딩 깜빡임 `motion-safe:`(#86, `151de2c` 확인) | 알림 fade만(JS 분기 `EventSavedNotice.tsx:170-178`, `globals.css:509-546`). 퇴장 fade 120ms **충족**. 등장 fade 120ms 충족 (carelog-fe dev `3c052d6`, RPL-367: 감소 모드 등장 200→120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN |
 | §1.3 `transition-all` 0 | 0건(`151de2c`, 이 세션) | 0건(`1de2e03`, 2026-12-03 독립 Delta 검토). `8bd0f1d` 재확인 NOT_RUN |
 | §1.5 주의 강조 감쇠 | 해당 없음 | 1.6초 강조(`globals.css:427`, `SchedulePage.tsx:283-285`, `1de2e03`) |
 | §1.6 알림 본문 밀지 않음 | 해당 없음 | `EventSavedNotice.tsx`(떠 있는 알림) |
