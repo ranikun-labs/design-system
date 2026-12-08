@@ -199,7 +199,7 @@ Carelog에서 확인한 사실(Main 대조, eab5a93):
 
 ## 8. 승격 기록
 
-- 2026-12-07 Owner가 승격을 승인했어(Design Engineering Main 오더). 사용자 관찰은 **관찰 후행**(Owner 결정 2026-12-07): 승격 뒤 #11 관찰 때 함께 확인해.
+- 2026-12-07 Owner가 승격을 승인했어(Design Engineering Main 오더). 사용자 관찰은 **관찰 완료(2026-12-07)**: Owner가 Carelog dev `8bd0f1d` 녹화(375 일반·감소 모드, 1440; 저장 성공·네트워크 실패·서버 실패)로 확인 — 저장 알림 "바로 알겠어요", 폼 안 실패 표시 "알 수 있어요"(`motion.md` §7).
 - 제품 구현 확인: §9. Finance는 생성 흐름 대부분 구현(5xx 포함). Carelog는 Main 대조(`8bd0f1d`)로 §9를 채웠어.
 - 규칙 층 위치(`docs/rules/`) 유지. `AI_START_HERE.md` 연결과 MANIFEST 재생성은 6건 승격 뒤 v1.1.0에서 한 번에(Owner 결정 2026-12-07).
 - 추적: Design Engineering Main 승격 순서 #10 → #11·#15 → #16 → #14 → #12 → #13 중 첫 번째.
