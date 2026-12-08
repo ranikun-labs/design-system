@@ -16,3 +16,4 @@ v1.0.0 원본의 `CHANGELOG.md`는 MANIFEST 대상이라 바꾸지 않아. 규�
 - **추가:** `motion.md` §9 다음 단계 계획(비규범) — M1·M2·M6·M7·M8. 규칙 아님.
 - **정리:** `motion.md` §4 끝 "관찰 결과는 아직 없어(NOT_RUN)" → 관찰 완료(2026-12-07, §7).
 - **정정(#18 독립 검수):** §1.9 M3을 Carelog 실제 구현(인라인 패널, opacity + translateY 8px, 덮개 없음)으로 고치고 바텀시트+덮개는 §9 계획(M3b)으로 내림. M4 scale 금지·8px 이동 허용, transform 짧은 이동과 §1.3 관계 명시. Carelog 감소 모드 fade 280/200 미충족(RPL-367) 기록.
+- **추가:** `responsive-layout.md` — R1 폭 단계 이름 공통·숫자는 제품 Host 값 유지·1200은 새 화면 권고, R2 가운데 묶음, R3 랜딩 틀(1024 + 글 열 720), R4 상세 읽기 폭 720, R5 375·1440 확인 QA. 원 초안 PR #16(`docs/drafts/v1.2-responsive-layout.md`), Jira RPL-266. 제품 근거 있는 항목만 정식(Finance `151de2c`), 목록·폼 틀·틀 컴포넌트·화면 파일 금지 검사는 §3 계획(비규범). UX 피드백 ①~⑥은 #14로 이관. 승격 위치는 2026-12-07 `docs/rules/` 결정.
