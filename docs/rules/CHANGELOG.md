@@ -9,3 +9,9 @@ v1.0.0 원본의 `CHANGELOG.md`는 MANIFEST 대상이라 바꾸지 않아. 규�
 - **정리(Main 독립 검수 MINOR 4 + Owner 결정 3):** 규칙 층이 캔버스 v1.1 문서가 아니고 토큰·`docs/02`보다 아래임을 명시, §3.6.1을 6상태의 별도 하위 상태로 명시, Carelog 근거(`8bd0f1d`, Main 대조)로 §9 채움, §6 차이 5·6 기록, 관찰 후행 기록.
 - **추가:** `motion.md` — 움직임 최소 규칙(시간 120·200·280ms 상한, 이징, 감소 모드, 금지, 주의 강조 감쇠·떠 있는 알림 예외·위치·모양), 변경 전후 비교 기준선, 제품 적용 체크, 관찰 질문. 원 초안 `docs/drafts/v1.1-motion-and-perceived-baseline.md`(PR #11)를 승격. 본문 위치는 2026-12-04 "docs/02 §9 다음" 결정을 대체(Owner 2026-12-07). 시안 `assets/float-notice-*` **추가**(main에는 원본이 없어 신규).
 - **정리(#17 독립 검수 CHANGES_REQUIRED 경미):** `motion.md` 감소 모드 등장 fade 200ms 미충족 기록, §3 C1·C4·C5 현재 근거를 재현 기준 SHA(Finance `151de2c`, Carelog `8bd0f1d`)로 갱신, SHA 날짜 표기, 섹션 번호 정리(§1.4 위치, §7·§8), Owner 관찰 완료(2026-12-07) 기록. `save-outcome-and-next-action.md` §8 관찰 완료 기록.
+
+## 2026-12-08
+
+- **추가:** `motion.md` §1.9 화면 요소 전환(정식) — M3 시트·폼 패널, M4 확인창(등장 280 `ease-out`/퇴장 200 `ease-in`, 감소 모드 투명도만 120 이하), M5 알림은 §1.6~§1.8 참조. 원 초안 PR #15(`docs/drafts/v1.2-motion-transitions.md`, `613f399`)에서 제품 적용·Owner 관찰이 끝난 행만 승격(Owner 결정 2026-12-08). 승격 위치는 2026-12-07 `docs/rules/` 결정을 따름.
+- **추가:** `motion.md` §9 다음 단계 계획(비규범) — M1·M2·M6·M7·M8. 규칙 아님.
+- **정리:** `motion.md` §4 끝 "관찰 결과는 아직 없어(NOT_RUN)" → 관찰 완료(2026-12-07, §7).
