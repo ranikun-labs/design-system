@@ -159,7 +159,7 @@
 - 근거(제품 적용): Carelog #81, dev `a29600e` — `RouteEnterMotion.tsx`, `routeEnterVariant.ts`, `AdaptiveHost.tsx`(Main 확인). Main 실측: 앞 200, 뒤 120, 탭 200, 감소 모드 전부 120 fade. 이징 키워드는 실측하지 않음(NOT_RUN).
 - 근거(관찰): Owner 2026-12-08 "자연스러워요".
 - Finance: **미적용**(화면 이동 전환 없음).
-- **알려진 한계(MINOR):** Carelog 첫 진입 때 뒤로 애니메이션이 나옴.
+- **알려진 한계(MINOR):** Carelog 첫 진입 때 뒤로 애니메이션이 나옴. 제품 후속 **RPL-378**.
 - `[테스트]` 브라우저 단언은 NOT_RUN.
 
 ## 2. 변경 전후 비교 기준선
