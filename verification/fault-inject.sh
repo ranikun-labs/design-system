@@ -87,6 +87,9 @@ run_case 17 "RPL-456 allow 반례 4: 승인 장식 svg에서 aria-hidden 삭제"
 run_case 18 "RPL-456 allow 반례 5: 빈 상태 블록에 승인 장식 2개(같은 에셋 래퍼 한 줄 복제)" 1 "interaction:FAIL:decor svgs" \
   "sed -i '/data-ds-decor=/p' preview/screens/fin-home-empty-decor-light.html"
 
+run_case 19 "RPL-456 지문 반례: 승인 장식에 크기(96→960), 변형(transform), 선(stroke) 주입" 1 "interaction:FAIL:fingerprint" \
+  "sed -i 's#<svg width=\"96\" height=\"64\"#<svg width=\"960\" height=\"64\"#; s#rx=\"6\" style=\"fill:var(--color-line-border)\"/>#rx=\"6\" style=\"fill:var(--color-line-border);stroke:red\" transform=\"scale(1.5)\"/>#' preview/screens/fin-home-empty-decor-light.html"
+
 python3 -I - "$RESULTS" "$REPORT" "${ONLY:-}" <<'PY'
 import json, os, re, sys
 results, report, only = sys.argv[1], sys.argv[2], sys.argv[3]
