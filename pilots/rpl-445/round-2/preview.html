@@ -1,0 +1,34 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[비규범 시안] RPL-445 빈 상태 장식 · Finance 홈 최근 기록</title>
+<link rel="stylesheet" href="../../../preview/tokens.css"><link rel="stylesheet" href="../../../preview/ds.css">
+<style>
+html,body{margin:0;background:var(--color-bg-page)}
+/* 시안 전용: 빈 상태 블록. 패딩은 px-6(24) py-10(40), 요소 간격 gap-3(12) = space 토큰 */
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--space-40) var(--space-24);gap:var(--space-12)}
+.empty-decor{width:96px;height:64px;display:block}
+.empty-state .btn{min-height:var(--control-height);padding:0 var(--space-16)}
+.empty-state .t-supporting{max-width:28ch}
+[hidden]{display:none!important}
+</style></head>
+<body class="ds" data-product="finance" data-mode="light" data-density="comfortable">
+<div class="phone" id="frame"><main class="page" style="padding-top:var(--space-24)">
+ <div class="page-header"><h1 class="t-page-title">홈</h1></div>
+ <section class="section"><div class="section-head"><h2 class="t-section-title">최근 기록</h2></div>
+  <div class="card"><div class="empty-state" data-empty>
+   <div class="empty-decor" data-decor>
+    <svg data-dir="stack" width="96" height="64" viewBox="0 0 96 64" aria-hidden="true" focusable="false" hidden><rect x="16" y="4" width="40" height="54" rx="6" style="fill:var(--color-line-border)"/><rect x="28" y="8" width="40" height="54" rx="6" style="fill:var(--color-surface-inset)"/><rect x="40" y="12" width="40" height="50" rx="6" style="fill:var(--color-surface-control)"/></svg>
+    <svg data-dir="cycle" width="96" height="64" viewBox="0 0 96 64" aria-hidden="true" focusable="false" hidden><path d="M16 30A20 20 0 0 1 56 30Z" style="fill:var(--color-surface-control)"/><path d="M40 30A20 20 0 0 0 80 30Z" style="fill:var(--color-line-border)"/></svg>
+    <svg data-dir="horizon" width="96" height="64" viewBox="0 0 96 64" aria-hidden="true" focusable="false" hidden><circle cx="48" cy="34" r="12" style="fill:var(--color-line-border)"/><rect x="8" y="40" width="80" height="16" rx="8" style="fill:var(--color-surface-control)"/></svg>
+   </div>
+   <p class="t-content-title">아직 기록이 없어요</p>
+   <p class="t-supporting">질문에서 확인할 항목을 살펴보고 첫 기록을 준비해보세요.</p>
+   <button class="btn btn--strong" type="button">검토 시작</button>
+  </div></div></section>
+</main></div>
+<script>
+/* 시안 확인용. ?v=stack|cycle|horizon  &mode=light|dark  &w=320|375|393|1440 */
+(function(){var q=new URLSearchParams(location.search);var v=q.get('v')||'stack';var m=q.get('mode')||'light';var w=parseInt(q.get('w')||'375',10);
+document.body.setAttribute('data-mode',m);document.getElementById('frame').style.width=w+'px';
+document.querySelectorAll('[data-dir]').forEach(function(s){if(s.getAttribute('data-dir')===v){s.removeAttribute('hidden')}else{s.setAttribute('hidden','')}});
+document.documentElement.setAttribute('data-variant',v);})();
+</script></body></html>
