@@ -49,7 +49,9 @@
 
 | 사례 | 분류 | 문제 유형 태그 | 제품 | 검증 상태 | Jira |
 |---|---|---|---|---|---|
-| [text-zoom-summary-clamp.md](text-zoom-summary-clamp.md) | Candidate | 글자 확대, 줄임(clamp), 정보 소실 | Carelog | NOT_RUN | RPL-491 |
-| [empty-state-decoration-graphic.md](empty-state-decoration-graphic.md) | Use Case | 빈 상태, 장식 그래픽, 대비, 측정 | Finance | 시안 검증(제품 적용 미적용) | RPL-445, RPL-456 |
+| [text-zoom-summary-clamp.md](text-zoom-summary-clamp.md) | Candidate | 글자 확대, 줄임(clamp), 정보 소실, WCAG 1.4.4 | Carelog | NOT_RUN | RPL-491 |
+| [empty-state-decoration-graphic.md](empty-state-decoration-graphic.md) | Use Case | 빈 상태, 장식 그래픽, 장식 면 대비(1.4.11 참고), 측정 | Finance | 시안 검증(제품 적용 미적용) | RPL-445, RPL-456 |
+
+태그는 문제 유형과 WCAG 번호를 함께 쓴다(예: 1.4.4 글자 확대). 번호가 없으면 문제 유형만 쓴다.
 
 읽는 법: 색인만 먼저 읽고, 태그가 맞는 사례만 연다.
