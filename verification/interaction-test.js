@@ -525,15 +525,39 @@ const D1_TAB = {
 // D1-c 장식 허용(승인 목록 verification/decoration-assets.json, 정본 docs/rules/decoration.md §1·§4·§5).
 // 기능 아이콘·탭 아이콘 밖의 svg는 기본 FAIL이다. 예외는 아래 조건을 모두 만족할 때만 허용한다(aria-hidden만으로는 허용하지 않음).
 // (a) 승인 목록 id, (b) 허용 화면 파일명, (c) data-ds-state=allowed_state 블록 안, (d) aria-hidden="true"·focusable="false",
-// (e) 렌더 지문이 목록 지문과 같음, (f) 블록당 장식 svg 1개 이하. 원본 파일 sha256과 원본 지문도 목록과 맞아야 한다.
-const DECOR_FP_SRC = `(s) => {
-  const fill = (n) => { const a = n.getAttribute('fill'); if (a) return a.trim(); const m = (n.getAttribute('style') || '').match(/fill\\s*:\\s*([^;]+)/); return m ? m[1].trim() : ''; };
-  const parts = ['viewBox=' + (s.getAttribute('viewBox') || '')];
-  for (const n of s.children) {
-    const geom = ['d', 'x', 'y', 'width', 'height', 'rx', 'cx', 'cy', 'r'].filter((a) => n.hasAttribute(a)).map((a) => a + '=' + n.getAttribute(a)).join(',');
-    parts.push(n.tagName.toLowerCase() + ':' + geom + '|fill=' + fill(n));
-  }
-  return parts.join(';');
+// (e) 렌더 지문(svg와 모든 하위 요소의 속성·style·구조 정규화 문자열)이 목록 지문과 같음, (f) 블록당 장식 svg 1개 이하. 원본 파일 sha256과 원본 지문도 목록과 맞아야 한다.
+const DECOR_FP_SRC = `(root) => {
+  const norm = (v) => String(v).trim().replace(/\\s+/g, ' ');
+  const walk = (n) => {
+    const attrs = {};
+    for (const a of n.getAttributeNames()) {
+      if (a === 'xmlns' || a.startsWith('xmlns:') || a === 'style') continue;
+      attrs[a] = norm(n.getAttribute(a));
+    }
+    const decl = {};
+    for (const part of (n.getAttribute('style') || '').split(';')) {
+      if (!part.trim()) continue;
+      const i = part.indexOf(':');
+      if (i < 0) { decl['?' + norm(part)] = ''; continue; }
+      decl[part.slice(0, i).trim().toLowerCase()] = norm(part.slice(i + 1));
+    }
+    // fill as a presentation attribute and fill in style are one carrier each; both at once is kept as a distinct key.
+    if ('fill' in attrs) {
+      if ('fill' in decl) attrs['fill#attr-dup'] = attrs.fill;
+      else decl.fill = attrs.fill;
+      delete attrs.fill;
+    }
+    const a = Object.keys(attrs).sort().map((k) => k + '="' + attrs[k] + '"').join(' ');
+    const d = Object.keys(decl).sort().map((k) => k + ':' + decl[k]).join(';');
+    const kids = [...n.childNodes].map((c) => {
+      if (c.nodeType === 1) return walk(c);
+      if (c.nodeType === 3 && norm(c.textContent)) return 'T[' + norm(c.textContent) + ']';
+      return '';
+    }).join('');
+    const tag = n.tagName.toLowerCase();
+    return '<' + tag + ' ' + a + ' {' + d + '}>' + kids + '</' + tag + '>';
+  };
+  return walk(root);
 }`;
 function loadDecorAssets() {
   const crypto = require('crypto');
