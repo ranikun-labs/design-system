@@ -1,0 +1,306 @@
+[
+ {
+  "file": "cap-stack-375-light.png",
+  "variant": "stack",
+  "width": 375,
+  "mode": "light",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 375,
+  "clientW": 375,
+  "overflow": false,
+  "faceContrast": [
+   1.46,
+   1.1,
+   1.19
+  ],
+  "cardBg": "rgb(255, 255, 255)",
+  "faces": [
+   "rgb(209, 214, 219)",
+   "rgb(242, 244, 246)",
+   "rgb(233, 236, 239)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-stack-375-dark.png",
+  "variant": "stack",
+  "width": 375,
+  "mode": "dark",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 375,
+  "clientW": 375,
+  "overflow": false,
+  "faceContrast": [
+   1.62,
+   1.11,
+   1.25
+  ],
+  "cardBg": "rgb(26, 29, 33)",
+  "faces": [
+   "rgb(58, 64, 72)",
+   "rgb(34, 38, 43)",
+   "rgb(42, 47, 53)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-cycle-375-light.png",
+  "variant": "cycle",
+  "width": 375,
+  "mode": "light",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 375,
+  "clientW": 375,
+  "overflow": false,
+  "faceContrast": [
+   1.19,
+   1.46
+  ],
+  "cardBg": "rgb(255, 255, 255)",
+  "faces": [
+   "rgb(233, 236, 239)",
+   "rgb(209, 214, 219)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-cycle-375-dark.png",
+  "variant": "cycle",
+  "width": 375,
+  "mode": "dark",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 375,
+  "clientW": 375,
+  "overflow": false,
+  "faceContrast": [
+   1.25,
+   1.62
+  ],
+  "cardBg": "rgb(26, 29, 33)",
+  "faces": [
+   "rgb(42, 47, 53)",
+   "rgb(58, 64, 72)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-horizon-375-light.png",
+  "variant": "horizon",
+  "width": 375,
+  "mode": "light",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 375,
+  "clientW": 375,
+  "overflow": false,
+  "faceContrast": [
+   1.46,
+   1.19
+  ],
+  "cardBg": "rgb(255, 255, 255)",
+  "faces": [
+   "rgb(209, 214, 219)",
+   "rgb(233, 236, 239)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-horizon-375-dark.png",
+  "variant": "horizon",
+  "width": 375,
+  "mode": "dark",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 375,
+  "clientW": 375,
+  "overflow": false,
+  "faceContrast": [
+   1.62,
+   1.25
+  ],
+  "cardBg": "rgb(26, 29, 33)",
+  "faces": [
+   "rgb(58, 64, 72)",
+   "rgb(42, 47, 53)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-stack-320-light.png",
+  "variant": "stack",
+  "width": 320,
+  "mode": "light",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 320,
+  "clientW": 320,
+  "overflow": false,
+  "faceContrast": [
+   1.46,
+   1.1,
+   1.19
+  ],
+  "cardBg": "rgb(255, 255, 255)",
+  "faces": [
+   "rgb(209, 214, 219)",
+   "rgb(242, 244, 246)",
+   "rgb(233, 236, 239)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-stack-320-dark.png",
+  "variant": "stack",
+  "width": 320,
+  "mode": "dark",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 320,
+  "clientW": 320,
+  "overflow": false,
+  "faceContrast": [
+   1.62,
+   1.11,
+   1.25
+  ],
+  "cardBg": "rgb(26, 29, 33)",
+  "faces": [
+   "rgb(58, 64, 72)",
+   "rgb(34, 38, 43)",
+   "rgb(42, 47, 53)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-stack-393-light.png",
+  "variant": "stack",
+  "width": 393,
+  "mode": "light",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 393,
+  "clientW": 393,
+  "overflow": false,
+  "faceContrast": [
+   1.46,
+   1.1,
+   1.19
+  ],
+  "cardBg": "rgb(255, 255, 255)",
+  "faces": [
+   "rgb(209, 214, 219)",
+   "rgb(242, 244, 246)",
+   "rgb(233, 236, 239)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-stack-393-dark.png",
+  "variant": "stack",
+  "width": 393,
+  "mode": "dark",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 393,
+  "clientW": 393,
+  "overflow": false,
+  "faceContrast": [
+   1.62,
+   1.11,
+   1.25
+  ],
+  "cardBg": "rgb(26, 29, 33)",
+  "faces": [
+   "rgb(58, 64, 72)",
+   "rgb(34, 38, 43)",
+   "rgb(42, 47, 53)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-stack-1440-light.png",
+  "variant": "stack",
+  "width": 1440,
+  "mode": "light",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 1440,
+  "clientW": 1440,
+  "overflow": false,
+  "faceContrast": [
+   1.46,
+   1.1,
+   1.19
+  ],
+  "cardBg": "rgb(255, 255, 255)",
+  "faces": [
+   "rgb(209, 214, 219)",
+   "rgb(242, 244, 246)",
+   "rgb(233, 236, 239)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ },
+ {
+  "file": "cap-stack-1440-dark.png",
+  "variant": "stack",
+  "width": 1440,
+  "mode": "dark",
+  "decorH": 64,
+  "containerH": 292,
+  "heightRatio": 0.219,
+  "buttonOverlapPx": 0,
+  "scrollW": 1440,
+  "clientW": 1440,
+  "overflow": false,
+  "faceContrast": [
+   1.62,
+   1.11,
+   1.25
+  ],
+  "cardBg": "rgb(26, 29, 33)",
+  "faces": [
+   "rgb(58, 64, 72)",
+   "rgb(34, 38, 43)",
+   "rgb(42, 47, 53)"
+  ],
+  "buttonH": 48,
+  "buttonText": "검토 시작"
+ }
+]
