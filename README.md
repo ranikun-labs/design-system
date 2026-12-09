@@ -8,7 +8,7 @@ Ranikun Labs 제품이 함께 쓰는 **디자인 계약의 정본 저장소**입
   - 원본에서 이 결정은 Owner 결정 항목으로 남아 있었습니다(`docs/10-followups.md` FD-4, `AI_START_HERE.md` §9).
 - **원본 보존:** 아래 등록용 관리 파일을 뺀 모든 파일은 `ranikun-ds-v1.0.0.zip`의 원본 구조와 내용을 그대로 옮긴 것입니다. v1.1.0에서 바뀐 원본 파일(`AI_START_HERE.md`, `VERSION`, `CHANGELOG.md`, `docs/02`·`docs/04`, `tokens/foundation.tokens.json`·`tokens/README.md`, `preview/tokens.css`, `verification/` 일부)은 `CHANGELOG.md` v1.1.0에 적었습니다.
   - ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
-  - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet` (230개 파일: v1.0.0 원본 215개 + `docs/rules/` 12개(v1.1.0에서 11개, v1.1.8에서 `decoration.md` 1개 추가) + v1.1.3에서 넣은 1440 증거 3개)
+  - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet` (231개 파일: v1.0.0 원본 215개 + `docs/rules/` 12개(v1.1.0에서 11개, v1.1.8에서 `decoration.md` 1개 추가) + v1.1.3에서 넣은 1440 증거 3개 + RPL-463 대비 예외 목록 `verification/contrast-exceptions.json` 1개)
 - **등록용 관리 파일 (원본 밖):** `README.md`, `products.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`
 - **종료 게이트 (별도 추적):** v1.0.0 원격 태그 푸시는 아직 HTTP 403으로 막혀 있습니다 [Owner 제공]. 이 게이트는 원본 검증과 분리해 따로 추적합니다.
 - **구현 패키지 (원본 밖):** `packages/react-ui/`, 검증용 `fixtures/`·`scripts/`, CI `.github/workflows/`, workspace 설정 `package.json`·`pnpm-workspace.yaml`·`pnpm-lock.yaml`·`.gitignore`
