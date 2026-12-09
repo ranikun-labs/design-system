@@ -16,6 +16,7 @@ EXCEPTION = listed; KNOWN_DEBT = WARN (non-blocking); UNLISTED = FAIL.
 - care-event-light.html : 4
 - care-list-dark.html : 2
 - care-list-light.html : 2
+- fin-home-empty-decor-light.html : 0
 - fin-journal-d-dark.html : 4
 - fin-journal-d-empty-dark.html : 3
 - fin-journal-d-empty-light.html : 3

@@ -1478,6 +1478,14 @@
       "expected": ">= 4.5:1"
     },
     {
+      "file": "decoration-assets.json",
+      "step": "D1-c",
+      "name": "D1-c approved asset finance-home-empty-stack-v2: source sha256 and fingerprint match list",
+      "result": "PASS",
+      "observed": "sha256 ok; fingerprint ok",
+      "expected": "sha256 and fingerprint equal the list"
+    },
+    {
       "file": "care-customer-carelogA-light.html",
       "step": "D1-a",
       "name": "D1-a card box-shadow none (카드 3개)",
@@ -1499,7 +1507,7 @@
       "name": "D1-c icons in allow-list (svg 1개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-customer-d-dark.html",
@@ -1523,7 +1531,7 @@
       "name": "D1-c icons in allow-list (svg 1개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-customer-d-light.html",
@@ -1547,7 +1555,7 @@
       "name": "D1-c icons in allow-list (svg 1개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-customer-dark.html",
@@ -1571,7 +1579,7 @@
       "name": "D1-c icons in allow-list (svg 1개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-customer-desktop-light.html",
@@ -1595,7 +1603,7 @@
       "name": "D1-c icons in allow-list (svg 0개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-customer-light.html",
@@ -1619,7 +1627,7 @@
       "name": "D1-c icons in allow-list (svg 1개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-event-dark.html",
@@ -1643,7 +1651,7 @@
       "name": "D1-c icons in allow-list (svg 1개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-event-light.html",
@@ -1667,7 +1675,7 @@
       "name": "D1-c icons in allow-list (svg 1개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-list-dark.html",
@@ -1691,7 +1699,7 @@
       "name": "D1-c icons in allow-list (svg 7개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "care-list-light.html",
@@ -1715,7 +1723,31 @@
       "name": "D1-c icons in allow-list (svg 7개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
+    },
+    {
+      "file": "fin-home-empty-decor-light.html",
+      "step": "D1-a",
+      "name": "D1-a card box-shadow none (카드 1개)",
+      "result": "PASS",
+      "observed": "all none",
+      "expected": "box-shadow none"
+    },
+    {
+      "file": "fin-home-empty-decor-light.html",
+      "step": "D1-b",
+      "name": "D1-b card border width 0 on all sides (카드 1개, 예외 0)",
+      "result": "PASS",
+      "observed": "all 0px",
+      "expected": "0px x4"
+    },
+    {
+      "file": "fin-home-empty-decor-light.html",
+      "step": "D1-c",
+      "name": "D1-c icons in allow-list (svg 1개)",
+      "result": "PASS",
+      "observed": "all allowed",
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-journal-d-dark.html",
@@ -1739,7 +1771,7 @@
       "name": "D1-c icons in allow-list (svg 4개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-journal-d-empty-dark.html",
@@ -1763,7 +1795,7 @@
       "name": "D1-c icons in allow-list (svg 4개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-journal-d-empty-light.html",
@@ -1787,7 +1819,7 @@
       "name": "D1-c icons in allow-list (svg 4개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-journal-d-light.html",
@@ -1811,7 +1843,7 @@
       "name": "D1-c icons in allow-list (svg 4개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-journal-desktop-light.html",
@@ -1835,7 +1867,7 @@
       "name": "D1-c icons in allow-list (svg 7개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-result-d-dark.html",
@@ -1859,7 +1891,7 @@
       "name": "D1-c icons in allow-list (svg 6개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-result-d-light.html",
@@ -1883,7 +1915,7 @@
       "name": "D1-c icons in allow-list (svg 6개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-result-d6-light.html",
@@ -1907,7 +1939,7 @@
       "name": "D1-c icons in allow-list (svg 10개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-result-d6q-light.html",
@@ -1931,7 +1963,7 @@
       "name": "D1-c icons in allow-list (svg 10개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-result-dark.html",
@@ -1955,7 +1987,7 @@
       "name": "D1-c icons in allow-list (svg 3개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-result-light.html",
@@ -1979,7 +2011,7 @@
       "name": "D1-c icons in allow-list (svg 3개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-start-dark.html",
@@ -2003,7 +2035,7 @@
       "name": "D1-c icons in allow-list (svg 4개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "fin-start-light.html",
@@ -2027,14 +2059,14 @@
       "name": "D1-c icons in allow-list (svg 4개)",
       "result": "PASS",
       "observed": "all allowed",
-      "expected": "functional 4 or tab shape in nav.tabbar"
+      "expected": "functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)"
     },
     {
       "file": "preview/screens",
       "step": "D1-a",
       "name": "D1 coverage: 카드가 1개 이상 검사됨",
       "result": "PASS",
-      "observed": "cards=88",
+      "observed": "cards=89",
       "expected": ">= 1"
     },
     {
@@ -2042,7 +2074,7 @@
       "step": "D1-c",
       "name": "D1 coverage: svg 아이콘이 1개 이상 검사됨",
       "result": "PASS",
-      "observed": "svg=90",
+      "observed": "svg=91",
       "expected": ">= 1"
     }
   ],
