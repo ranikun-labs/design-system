@@ -1,6 +1,6 @@
 # 02 Foundation 구조 · 해석 규칙 · 공통 문법
 
-상태: v1.0.0 (Owner 확정, 2026-11-24). v1.1.0(2026-12-08)에서 움직임 시간 토큰(§1·§3·§5)과 떠 있는 알림(§4)만 더했어. 게시본 v1.1을 대체해. Owner 결정 D1~D3을 제약으로 따랐어. Carelog 값은 여전히 미래 마이그레이션 후보야(LOCK 미변경).
+상태: v1.0.0 (Owner 확정, 2026-11-24). v1.1.0(2026-12-08)에서 움직임 시간 토큰(§1·§3·§5)과 떠 있는 알림(§4)만 더했어. 게시본 v1.1을 대체해. Owner 결정 D1~D3을 제약으로 따랐어. Carelog는 디자인 LOCK이 해제됐어(2026-11-24 Owner 승인, 시각 계약만, 제품 의미 계약은 유지). Teal은 2026-12-09 확정됐어(`products.md`).
 
 ## 1. 계층과 파일
 
@@ -26,7 +26,7 @@
 |---|---|---|---|---|---|
 | 1 | Finance Light Comfortable | light | finance | comfortable | 설계 완료, Finance 우선 적용 대상 |
 | 2 | Finance Dark Comfortable | dark | finance | comfortable | 설계 완료 |
-| 3 | Carelog Light Compact | light | carelog-b (비교: carelog-a) | compact | **Teal 확정**(Owner 2026-12-09, Carelog 계약 canon `carelog-architecture` 4e777ac `contracts/carelog-brand-color.md`). Compact·카드16/컨트롤10 적용 상태는 `products.md` 참조. 라이브 Carelog LOCK(card 12, control 8, 웜 배경, 가로 1100) 변경 아님 |
+| 3 | Carelog Light Compact | light | carelog-b (비교: carelog-a) | compact | **Teal 확정**(Owner 2026-12-09, Carelog 계약 canon `carelog-architecture` 4e777ac `contracts/carelog-brand-color.md`). Compact·카드16/컨트롤10 적용 상태는 `products.md` 참조. 디자인 LOCK 해제(2026-11-24 Owner 승인, 시각 계약만, 반경 16/10 적용 승인). 제품 의미 계약은 유지(canon `carelog-architecture` 4e777ac `docs/design-engineering/2026-11-carelog-design-system-application/README.md`) |
 | 4 | Carelog Dark Compact | dark | carelog-b (비교: carelog-a) | compact | 설계 대상(다크 브랜드 값은 신규 후보) |
 
 - 지원하지 않는 조합(Finance Compact, Carelog Comfortable)은 만들지 않아. 사용자 밀도 전환 기능도 없어.
