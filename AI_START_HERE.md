@@ -22,7 +22,9 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 | 6 | `docs/06-qa-checklist.md` | 44항목. 자동 판정과 사람 판정 구분 |
 | 7 | `preview/ds.css`, `preview/tokens.css` | 미리보기 구현(수작업 매핑, FE 코드가 아님) |
 
-이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`, `docs/drafts/`(비규범 초안, 따라 만들지 마).
+이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`
+
+참고(비규범): `docs/cases/` 사례 색인 (`docs/cases/README.md`). 사례는 규범이 아니며, 규범 우선순위는 §3을 그대로 따른다., `docs/drafts/`(비규범 초안, 따라 만들지 마).
 
 ## 3. 충돌 우선순위
 
