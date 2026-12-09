@@ -539,6 +539,7 @@ for st in ['success', 'warning', 'danger', 'conflict', 'info', 'neutral']:
     CONTRAST_PAIRS.append(('status.%s.fg' % st, 'surface.card', TEXT, 'text'))
 CONTRAST_PAIRS += [
     ('brand.deep', 'brand.subtle', TEXT, 'text'),
+    ('brand.strong', 'brand.subtle', TEXT, 'text'),
     ('brand.deep', 'surface.card', TEXT, 'text'),
     ('brand.on-strong', 'brand.strong', TEXT, 'text'),
     ('status.danger.on-solid', 'status.danger.solid', TEXT, 'text'),
@@ -559,9 +560,22 @@ def color_of(resolved, short):
     return dtcg_rgba(resolved[path])[:3]
 
 
+CONTRAST_EXC_PATH = os.path.join(OUT, 'contrast-exceptions.json')
+
+
+def load_contrast_exceptions():
+    # 파일이 없으면 예외 0건으로 본다(그러면 후보 토큰 실패가 FAIL로 남아 조용히 통과하지 않는다).
+    # 파일이 있는데 읽을 수 없으면 예외를 던져 ERROR가 된다.
+    if not os.path.exists(CONTRAST_EXC_PATH):
+        return []
+    with open(CONTRAST_EXC_PATH, encoding='utf-8') as f:
+        return json.load(f).get('exceptions', [])
+
+
 def task2(res_all):
     rows = []
     fails = []
+    hexes = {}
     header = ['pair (fg on bg)', 'req'] + [c[0] for c in COMBOS]
     for fg, bg, req, kind in CONTRAST_PAIRS:
         row = ['`%s` on `%s`' % (fg, bg), '%g:1' % req]
@@ -577,10 +591,35 @@ def task2(res_all):
             row.append('%.2f %s' % (ratio, 'PASS' if ok else 'FAIL'))
             if not ok:
                 fails.append((label, fg, bg, '%.2f < %g' % (ratio, req)))
+                hexes[(label, fg, bg)] = ('#%02x%02x%02x' % a, '#%02x%02x%02x' % b)
         rows.append(row)
+
+    # 지문 예외: combo·fg·bg·fg_hex·bg_hex가 모두 같은 실패만 known gap(WARN)으로 낮춘다.
+    # 값이 하나라도 바뀌면 불일치 -> FAIL. 어떤 실패와도 맞지 않는 항목(stale 포함)은 FAIL.
+    exc = load_contrast_exceptions()
+    used = set()
+    real, known = [], []
+    for f in fails:
+        label, fg, bg, detail = f
+        key = (label, fg, bg)
+        hit = None
+        if key in hexes:
+            fh, bh = hexes[key]
+            for i, e in enumerate(exc):
+                if (e.get('combo'), e.get('fg'), e.get('bg'), e.get('fg_hex'), e.get('bg_hex')) == (label, fg, bg, fh, bh):
+                    hit = i
+                    break
+        if hit is None:
+            real.append(f)
+        else:
+            used.add(hit)
+            known.append((f, exc[hit].get('reason', '')))
+    stale = [e for i, e in enumerate(exc) if i not in used]
+
     lines = ['# Task 2: WCAG contrast matrix (DTCG resolved values)', '',
              'Text pairs need 4.5:1, non-text pairs need 3:1 (WCAG 1.4.3 / 1.4.11). Ratio computed from sRGB relative luminance of the resolved hex values.',
-             'Combos: finance/light/comfortable, finance/dark/comfortable, carelog-b/light/compact, carelog-b/dark/compact, and carelog-a light/dark (compact, comparison only).', '']
+             'Combos: finance/light/comfortable, finance/dark/comfortable, carelog-b/light/compact, carelog-b/dark/compact, and carelog-a light/dark (compact, comparison only).',
+             'Known candidate gaps (verification/contrast-exceptions.json) keep the true ratio and FAIL marker here; the gate reports them as WARN, not PASS.', '']
     lines.append('| ' + ' | '.join(header) + ' |')
     lines.append('|' + '---|' * len(header))
     for r in rows:
@@ -601,16 +640,22 @@ def task2(res_all):
             cells.append('#%02x%02x%02x' % c if c else 'UNRESOLVED')
         lines.append('| %s | %s |' % (t, ' | '.join(cells)))
     lines.append('')
-    lines.append('## FAIL list (%d)' % len(fails))
+    known_keys = {f[:3] for f, _ in known}
+    lines.append('## FAIL list (%d; 후보 토큰 known gap %d)' % (len(fails), len(known)))
     for f in fails:
-        lines.append('- %s : `%s` on `%s` = %s' % f)
+        note = ' (known candidate gap: 후보 토큰, Jira RPL-463)' if f[:3] in known_keys else ''
+        lines.append('- %s : `%s` on `%s` = %s%s' % (f + (note,)))
     with open(os.path.join(OUT, 'contrast-matrix.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(lines) + '\n')
-    print('TASK2 pairs: %d x %d combos = %d checks; FAIL count = %d' % (
-        len(CONTRAST_PAIRS), len(COMBOS), len(CONTRAST_PAIRS) * len(COMBOS), len(fails)))
-    for f in fails:
+    print('TASK2 pairs: %d x %d combos = %d checks; FAIL count = %d (real %d, known gap %d, stale/unmatched exception %d)' % (
+        len(CONTRAST_PAIRS), len(COMBOS), len(CONTRAST_PAIRS) * len(COMBOS), len(fails), len(real), len(known), len(stale)))
+    for f in real:
         print('TASK2 FAIL', f)
-    return fails
+    for f, reason in known:
+        print('TASK2 KNOWN_GAP', f, '| exception:', reason)
+    for e in stale:
+        print('TASK2 STALE_EXCEPTION', e)
+    return real, known, stale
 
 
 # ---------------------------------------------------------------- Task 3
@@ -1066,7 +1111,14 @@ def main():
             rec('letterSpacing px only', 'PASS' if not r1b[1] else 'FAIL', '%d hits' % len(r1b[1]))
         f2 = run_task('task2 contrast', lambda: task2(res))
         if f2 is not None:
-            rec('WCAG contrast (35 pairs x 6 combos)', 'PASS' if not f2 else 'FAIL', '%d fails' % len(f2))
+            real, known, stale = f2
+            rec('WCAG contrast (%d pairs x %d combos)' % (len(CONTRAST_PAIRS), len(COMBOS)), 'PASS' if not real else 'FAIL', '%d fails' % len(real))
+            if known:
+                rec('WCAG contrast: candidate-token known gaps', 'WARN',
+                    '; '.join('%s %s on %s = %s' % (f[0], f[1], f[2], f[3]) for f, _ in known)[:400])
+            if stale:
+                rec('WCAG contrast: exception entries (stale or unmatched)', 'FAIL',
+                    '; '.join('%s %s on %s' % (e.get('combo'), e.get('fg'), e.get('bg')) for e in stale)[:400])
     else:
         for n in ('typography weight/tracking', 'WCAG contrast'):
             rec(n, 'NOT_RUN', 'task1 raised an error')

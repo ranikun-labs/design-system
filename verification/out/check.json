@@ -6,10 +6,15 @@
   "ERROR": 0,
   "NOT_RUN": 0,
   "MISSING": 0,
-  "WARN": 1
+  "WARN": 2
  },
  "failures": [],
  "warnings": [
+  {
+   "check": "WCAG contrast: candidate-token known gaps",
+   "class": "WARN",
+   "detail": "carelog-b/light/compact brand.strong on brand.subtle = 4.46 < 4.5"
+  },
   {
    "check": "literal scan: known_debt (inline style corrections)",
    "class": "WARN",

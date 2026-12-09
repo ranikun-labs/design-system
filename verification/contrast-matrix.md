@@ -2,6 +2,7 @@
 
 Text pairs need 4.5:1, non-text pairs need 3:1 (WCAG 1.4.3 / 1.4.11). Ratio computed from sRGB relative luminance of the resolved hex values.
 Combos: finance/light/comfortable, finance/dark/comfortable, carelog-b/light/compact, carelog-b/dark/compact, and carelog-a light/dark (compact, comparison only).
+Known candidate gaps (verification/contrast-exceptions.json) keep the true ratio and FAIL marker here; the gate reports them as WARN, not PASS.
 
 | pair (fg on bg) | req | finance/light/comfortable | finance/dark/comfortable | carelog-b/light/compact | carelog-b/dark/compact | carelog-a/light/compact (cmp) | carelog-a/dark/compact (cmp) |
 |---|---|---|---|---|---|---|---|
@@ -30,6 +31,7 @@ Combos: finance/light/comfortable, finance/dark/comfortable, carelog-b/light/com
 | `status.info.fg` on `surface.card` | 4.5:1 | 8.20 PASS | 7.83 PASS | 8.20 PASS | 7.83 PASS | 8.20 PASS | 7.83 PASS |
 | `status.neutral.fg` on `surface.card` | 4.5:1 | 7.11 PASS | 8.81 PASS | 7.11 PASS | 8.81 PASS | 7.11 PASS | 8.81 PASS |
 | `brand.deep` on `brand.subtle` | 4.5:1 | 6.58 PASS | 7.85 PASS | 6.29 PASS | 9.53 PASS | 6.09 PASS | 9.46 PASS |
+| `brand.strong` on `brand.subtle` | 4.5:1 | 4.74 PASS | 4.80 PASS | 4.46 FAIL | 5.91 PASS | 4.55 PASS | 5.68 PASS |
 | `brand.deep` on `surface.card` | 4.5:1 | 7.55 PASS | 9.32 PASS | 7.43 PASS | 11.12 PASS | 7.24 PASS | 10.61 PASS |
 | `brand.on-strong` on `brand.strong` | 4.5:1 | 5.43 PASS | 6.31 PASS | 5.27 PASS | 7.63 PASS | 5.42 PASS | 7.05 PASS |
 | `status.danger.on-solid` on `status.danger.solid` | 4.5:1 | 5.77 PASS | 7.84 PASS | 5.77 PASS | 7.84 PASS | 5.77 PASS | 7.84 PASS |
@@ -72,4 +74,5 @@ Combos: finance/light/comfortable, finance/dark/comfortable, carelog-b/light/com
 | status.neutral.fg | #4e5968 | #b4bcc5 | #4e5968 | #b4bcc5 | #4e5968 | #b4bcc5 |
 | status.neutral.bg | #e9ecef | #2a2f35 | #e9ecef | #2a2f35 | #e9ecef | #2a2f35 |
 
-## FAIL list (0)
+## FAIL list (1; 후보 토큰 known gap 1)
+- carelog-b/light/compact : `brand.strong` on `brand.subtle` = 4.46 < 4.5 (known candidate gap: 후보 토큰, Jira RPL-463)
