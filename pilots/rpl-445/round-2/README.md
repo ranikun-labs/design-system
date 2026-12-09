@@ -1,6 +1,6 @@
 # RPL-445 2라운드: Finance 홈 "최근 기록" 빈 상태 장식 시안
 
-> [비규범 시안] 승인 전 초안이에요. `docs/rules/decoration.md`(정식 규칙, 승격 조건은 PR #32·RPL-453)의 제약을 따른 시안이고, 제품 적용·정식 자산 등록은 아니에요.
+> [비규범 시안] 시안 보존 병합은 Owner 승인(2026-12-09)을 받았어요. 제품 사용 승인은 아직 대기 중이에요. `docs/rules/decoration.md`(정식 규칙, 승격 조건은 PR #32·RPL-453)의 제약을 따른 시안이고, 제품 적용·정식 자산 등록은 아니에요.
 
 ## 0. 해결하려는 문제
 
@@ -25,7 +25,7 @@
 
 ## 3. 측정 (`measure.json`, 캡처 14장)
 
-측정 기준: 장식 높이 ÷ 빈 상태 블록(장식·제목·설명·버튼을 감싼 EmptyState 컨테이너) 높이. 이 분모는 `decoration.md` §1.1의 화면 높이 대신 빈 상태 블록 높이를 쓴 대체 산식이다. 블록은 화면보다 작아서 이 산식이 더 보수적이다. 겹침은 장식과 버튼의 boundingBox 교차 면적. 넘침은 scrollWidth > clientWidth. 대비는 장식 면 색과 카드 배경(`--color-surface-card`) 색의 WCAG 상대 휘도비.
+측정 기준: 장식 높이 ÷ 빈 상태 블록(장식·제목·설명·버튼을 감싼 EmptyState 컨테이너) 높이. 이 분모는 실제로 잰 값이며 빈 상태 블록 높이다. 정식 규범 `decoration.md` §1.1의 분모는 같은 폭의 화면 높이라서 다르다. 블록은 화면보다 작으므로 이 산식이 더 보수적이다(블록 기준 0.20 이하면 화면 기준 1/3 이하는 항상 만족한다). 겹침은 장식과 버튼의 boundingBox 교차 면적. 넘침은 scrollWidth > clientWidth. 대비는 장식 면 색과 카드 배경(`--color-surface-card`) 색의 WCAG 상대 휘도비.
 
 | 항목 | 결과 |
 |---|---|
@@ -41,7 +41,7 @@
 
 ## 4. 개선 1라운드 기록
 
-- 관찰(v1 stack, Light 375 캡처 `cap-stack-375-light-v1.png`): 앞 시트(`--color-surface-inset`, 1.10:1)가 카드 배경과 거의 구분되지 않아 장이 2장처럼 보임.
+- 관찰(v1 stack, Light 375 캡처 `cap-stack-v1-375-light.png`): 앞 시트(`--color-surface-inset`, 1.10:1)가 카드 배경과 거의 구분되지 않아 장이 2장처럼 보임.
 - 변경: 중간 시트를 `--color-surface-inset`, 앞 시트를 `--color-surface-control`로 바꿈. 형태·크기·위치는 그대로.
 - 변경 후 관찰(v2 `cap-stack-375-light.png`, `cap-stack-375-dark.png`): 앞 시트 가장자리가 보여 3장 구조가 읽힘. 중간 시트 대비 1.10:1은 여전히 낮아 알려진 한계로 남김.
 - 전후 파일: v1 `decor-home-empty-stack-v1.svg`, `cap-stack-v1-375-light.png`, `cap-stack-v1-375-dark.png` / v2 `decor-home-empty-stack.svg`, `cap-stack-375-light.png`, `cap-stack-375-dark.png`.
@@ -60,8 +60,9 @@
 |---|---|
 | 출처 | 내부 제작 (RPL-445) |
 | 권리 | 내부 소유, 상업 사용 가능, 수정 가능 |
-| 승인 상태 | 초안 (승인 대기). 승인자·날짜 없음 |
-| 버전 | `decor-home-empty-stack.svg` v2 `560d376288d6209ce76932978b6267222d8e7f7f36c6a0e6f312e49d276783be`. 시안 전 방향: `decor-home-empty-cycle.svg` v1 `9b7a80faf9f0365f8b7851a7a65c7988a47960ecd8b7e3bcd405bd7630d99508`, `decor-home-empty-horizon.svg` v1 `f9f0155a189e4169f919c3e6bbf25d26e0cb5d410ddc67324fd975ceacae843f`, `decor-home-empty-stack-v1.svg` v1 `3e7a2ce53ab34594916b990094d4b5fe3c2cb7e97e6bd3c350deb87d1907c35d` |
+| 승인 상태 | 시안 승인: Owner 승인 (2026-12-09, 시안 보존 병합) |
+| | 제품 사용 승인: 대기 (Design System 품질 판정 → Finance 채택 → Owner 최종 승인) |
+| 버전 | `decor-home-empty-stack.svg` v2 `560d376288d6209ce76932978b6267222d8e7f7f36c6a0e6f312e49d276783be`. 다른 방향 파일: `decor-home-empty-cycle.svg` v1 `9b7a80faf9f0365f8b7851a7a65c7988a47960ecd8b7e3bcd405bd7630d99508`, `decor-home-empty-horizon.svg` v1 `f9f0155a189e4169f919c3e6bbf25d26e0cb5d410ddc67324fd975ceacae843f`, `decor-home-empty-stack-v1.svg` v1 `3e7a2ce53ab34594916b990094d4b5fe3c2cb7e97e6bd3c350deb87d1907c35d` |
 | 대체 텍스트 | 장식 (빈 값). `aria-hidden="true" focusable="false"` |
 
 ## 6. 상태 범위 (decoration.md §6)
@@ -84,5 +85,5 @@
 ## 8. 알려진 한계
 
 - 중간 시트 대비 1.10~1.11:1은 목표(1.3~2.0:1)보다 낮다. 중립 토큰 안에서 더 올릴 수 없어 그대로 둔다.
-- `--color-line-border`(뒤 시트)를 면 fill로 쓴 것은 Owner 확인 항목이다. 규칙은 선 토큰을 면에 쓰는 것을 따로 정하지 않았다.
+- `--color-line-border`(뒤 시트)를 면 fill로 쓴 것: 이번 파일럿 한정 Owner 허용(2026-12-09). 공통 규범 아님. 다른 화면·제품에서 선 토큰을 면에 쓰는 것은 따로 판단한다.
 - horizon 방향에는 원 1개가 남아 있어 아바타로 읽힐 위험이 있다. cycle은 로딩 표시로 읽힐 수 있다.
