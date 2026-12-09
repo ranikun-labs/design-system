@@ -525,7 +525,7 @@ const D1_TAB = {
 // D1-c 장식 허용(승인 목록 verification/decoration-assets.json, 정본 docs/rules/decoration.md §1·§4·§5).
 // 기능 아이콘·탭 아이콘 밖의 svg는 기본 FAIL이다. 예외는 아래 조건을 모두 만족할 때만 허용한다(aria-hidden만으로는 허용하지 않음).
 // (a) 승인 목록 id, (b) 허용 화면 파일명, (c) data-ds-state=allowed_state 블록 안, (d) aria-hidden="true"·focusable="false",
-// (e) 렌더 지문(svg와 모든 하위 요소의 속성·style·구조 정규화 문자열)이 목록 지문과 같음, (f) 블록당 장식 svg 1개 이하. 원본 파일 sha256과 원본 지문도 목록과 맞아야 한다.
+// (e) 렌더 지문(svg와 모든 하위 요소의 속성·style·구조 정규화 문자열)이 목록 지문과 같음, (f) 블록당 장식 svg 1개 이하이고 화면 전체 장식 svg도 1개 이하(decoration.md §1.1 "한 화면에 장식 1개 이하"). 원본 파일 sha256과 원본 지문도 목록과 맞아야 한다.
 const DECOR_FP_SRC = `(root) => {
   const norm = (v) => String(v).trim().replace(/\\s+/g, ' ');
   const walk = (n) => {
@@ -577,6 +577,7 @@ function decorReason(f, d, byId) {
   if (d.aria !== 'true' || d.focusable !== 'false') return `asset ${a.id} svg needs aria-hidden="true" focusable="false"`;
   if (d.fp !== a.fingerprint) return `asset ${a.id} fingerprint mismatch`;
   if (d.blockDecorCount > 1) return `empty block has ${d.blockDecorCount} decor svgs (max 1)`;
+  if (d.screenDecorCount > 1) return `screen has ${d.screenDecorCount} decor svgs (max 1 per screen, decoration.md §1.1)`;
   return null;
 }
 
@@ -632,6 +633,7 @@ async function runD1(browser) {
               aria: s.getAttribute('aria-hidden'), focusable: s.getAttribute('focusable'),
               fp: fp(s),
               blockDecorCount: block ? block.querySelectorAll('[data-ds-decor] svg').length : 0,
+              screenDecorCount: document.querySelectorAll('[data-ds-decor] svg').length,
             },
           };
         });
