@@ -23,5 +23,6 @@
 | 17 | RPL-456 allow 반례 4: 승인 장식 svg에서 aria-hidden 삭제 | 1 | interaction:FAIL:aria-hidden | 1 | interaction:FAIL | PASS |
 | 18 | RPL-456 allow 반례 5: 빈 상태 블록에 승인 장식 2개(같은 에셋 래퍼 한 줄 복제) | 1 | interaction:FAIL:decor svgs | 1 | interaction:FAIL | PASS |
 | 19 | RPL-456 지문 반례: 승인 장식에 크기(96→960), 변형(transform), 선(stroke) 주입 | 1 | interaction:FAIL:fingerprint | 1 | interaction:FAIL | PASS |
+| 20 | RPL-456 화면 장식 수 반례: 같은 화면에 빈 상태 블록 2개, 블록마다 승인 장식 1개 | 1 | interaction:FAIL:decor svgs | 1 | interaction:FAIL | PASS |
 
-Result: 19/19 cases behaved as expected.
+Result: 20/20 cases behaved as expected.

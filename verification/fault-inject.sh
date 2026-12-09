@@ -90,6 +90,9 @@ run_case 18 "RPL-456 allow 반례 5: 빈 상태 블록에 승인 장식 2개(같
 run_case 19 "RPL-456 지문 반례: 승인 장식에 크기(96→960), 변형(transform), 선(stroke) 주입" 1 "interaction:FAIL:fingerprint" \
   "sed -i 's#<svg width=\"96\" height=\"64\"#<svg width=\"960\" height=\"64\"#; s#rx=\"6\" style=\"fill:var(--color-line-border)\"/>#rx=\"6\" style=\"fill:var(--color-line-border);stroke:red\" transform=\"scale(1.5)\"/>#' preview/screens/fin-home-empty-decor-light.html"
 
+run_case 20 "RPL-456 화면 장식 수 반례: 같은 화면에 빈 상태 블록 2개, 블록마다 승인 장식 1개" 1 "interaction:FAIL:decor svgs" \
+  "sed -i 's#</main>#<section class=\"section\"><div class=\"card\"><div class=\"empty-state\" data-ds-state=\"empty\"><div class=\"empty-decor\" data-ds-decor=\"finance-home-empty-stack-v2\"><svg width=\"96\" height=\"64\" viewBox=\"0 0 96 64\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"16\" y=\"4\" width=\"40\" height=\"54\" rx=\"6\" style=\"fill:var(--color-line-border)\"/><rect x=\"28\" y=\"8\" width=\"40\" height=\"54\" rx=\"6\" style=\"fill:var(--color-surface-inset)\"/><rect x=\"40\" y=\"12\" width=\"40\" height=\"50\" rx=\"6\" style=\"fill:var(--color-surface-control)\"/></svg></div></div></div></section></main>#' preview/screens/fin-home-empty-decor-light.html"
+
 python3 -I - "$RESULTS" "$REPORT" "${ONLY:-}" <<'PY'
 import json, os, re, sys
 results, report, only = sys.argv[1], sys.argv[2], sys.argv[3]
