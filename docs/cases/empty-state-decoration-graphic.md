@@ -13,9 +13,9 @@
   - 의미 충돌을 먼저 점검한다(원 1개는 아바타로 읽힌다).
   - 대비가 낮은 형태는 면 겹침으로 표현한다.
   - 측정 분모(장식 높이 ÷ 무엇)를 명시한다.
-- 검사 근거: RPL-456 PR #39(승인 목록 `verification/decoration-assets.json`, 지문 정규화, 화면당 장식 1개, fault-inject 케이스 14~20). 현재 검사는 이 시안의 fixture(`preview/screens/fin-home-empty-decor-light.html`)만 통과시킨다.
+- 검사 근거: RPL-456 PR #39(main f74794a 병합). 승인 목록 `verification/decoration-assets.json`, 지문 정규화, 화면당 장식 1개, fault-inject 케이스 14~20. 현재 검사는 이 시안의 fixture(`preview/screens/fin-home-empty-decor-light.html`)만 통과시킨다.
 - 관련 규범: `docs/rules/decoration.md` §1(허용 화면), §1.1(화면당 1개, 높이 1/3), §4(에셋 5항목), §5(장식 마크업).
 - 시안 README: `pilots/rpl-445/round-2/README.md`
-- PR #38: 시안 보존 병합(Owner 승인 2026-12-09).
+- PR #38: 시안 보존 병합(main 26e6a44, Owner 시안 보존 승인 2026-12-09).
 - Jira: RPL-445 코멘트 11325(1라운드 실패 기록), 11335(2라운드 결과). RPL-456(검사 구현).
 - 승인 상태: 시안 보존 승인 완료. 제품 사용 승인 대기(Design System 품질 판정 → Finance 채택 → Owner 최종 승인).
