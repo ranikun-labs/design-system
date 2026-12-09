@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance 홈 빈 상태 장식 (finance-home-empty-stack-v2) · Light</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../ds.css">
+<style>
+html,body{margin:0;background:var(--color-bg-page)}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--space-40) var(--space-24);gap:var(--space-12)}
+.empty-decor{display:block;margin-bottom:calc(var(--space-40) - var(--space-12))}
+[data-density="compact"] .empty-decor{margin-bottom:calc(var(--space-32) - var(--space-12))}
+.empty-state .btn{min-height:var(--control-height);padding:0 var(--space-16)}
+.empty-state .t-supporting{max-width:28ch}
+</style></head>
+<body class="ds" data-product="finance" data-mode="light" data-density="comfortable">
+<main class="page">
+ <div class="page-header"><h1 class="t-page-title">홈</h1></div>
+ <section class="section"><div class="section-head"><h2 class="t-section-title">최근 기록</h2></div>
+  <div class="card"><div class="empty-state" data-ds-state="empty" data-empty>
+   <div class="empty-decor" data-ds-decor="finance-home-empty-stack-v2"><svg width="96" height="64" viewBox="0 0 96 64" aria-hidden="true" focusable="false"><rect x="16" y="4" width="40" height="54" rx="6" style="fill:var(--color-line-border)"/><rect x="28" y="8" width="40" height="54" rx="6" style="fill:var(--color-surface-inset)"/><rect x="40" y="12" width="40" height="50" rx="6" style="fill:var(--color-surface-control)"/></svg></div>
+   <p class="t-content-title">아직 기록이 없어요</p>
+   <p class="t-supporting">질문에서 확인할 항목을 살펴보고 첫 기록을 준비해보세요.</p>
+   <button class="btn btn--strong" type="button">검토 시작</button>
+  </div></div></section>
+</main>
+</body></html>
