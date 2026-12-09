@@ -15,12 +15,17 @@
 | Finance | finance-harness-fe dev `17d0076` (2026-12-08 재확인, origin/dev HEAD) | finance · light/dark · comfortable | 헤더 표기 v1.0.0(머리 주석 "Foundation v1.0.0 — Finance"). 토큰 값 적용은 미검증(NOT_RUN) | docs `855053fa…`, fe `db97f7f3…` (2026-11-24 기록) |
 | Finance (2026-11-24 기록) | finance-harness-fe dev `fda50a6` (PR #52 병합) | 위와 같음 | v1.0.0 (2026-11-24 기록, 재확인 안 함) | 위와 같음 |
 | Finance (임시 참조 구현) | finance-harness-fe dev `7dd9590` (PR #49 병합) | 위와 같음 | **v1.0.0** | 위와 같음 |
+| Carelog (2026-12-09 현재 상태) | carelog-fe dev `606d3be` (구현 기준, Carelog 세션 보고: render 측정 52회, 본문 글자 대비 FAIL 0. design-system에서 재실행하지 않음) | carelog · light/dark · compact (brand.carelog Teal, **Owner 확정 2026-12-09**) | Teal 적용 구현 기준. 확정 토큰 10개 값은 이 정본 `carelog-b`와 일치(2026-12-09 대조). 움직임 토큰 적용 여부는 NOT_RUN | canon `carelog-architecture` `4e777ac` `contracts/carelog-brand-color.md` (PR #14) |
 | Carelog | carelog-fe dev `ba28587` (2026-12-08 재확인, origin/dev HEAD) | carelog · light/dark · compact (brand.carelog Teal) | 헤더 표기 v1.0.0(머리 주석 "Foundation v1.0.0 — Carelog"). 토큰 값 적용은 미검증(NOT_RUN) | `c4d67d49…` (2026-11-24 기록) |
 | Carelog (2026-11-24 기록) | carelog-fe dev `963f173` (PR #37 병합) | 위와 같음 | v1.0.0 (2026-11-24 기록, 재확인 안 함) | `c4d67d49…` |
 | Carelog | carelog-fe main `c4d67d49` (2026-11-24 기록) | 위와 같음 | **미적용** (2026-11-24 기준). 2026-12-08에는 main을 확인하지 않아 UNKNOWN | `c4d67d49…` |
 | React 공통 | react-product-foundation main `0b821ea1` | 해당 없음 (이관 단계) | **미적용** (v1.0.0 표기 없음) | `0b821ea1…` |
 
 - **2026-12-08 재확인(읽기 전용):** Finance `origin/dev` `17d0076`(2026-12-08 커밋), Carelog `origin/dev` `ba28587`(2026-12-08 커밋). 두 머리 주석 모두 "Foundation v1.0.0"이고 v1.1.x 표기는 없습니다. 토큰 값 대조와 움직임 토큰(`motion.duration.*`) 적용 여부는 NOT_RUN입니다. 제품 저장소는 수정하지 않았습니다.
+- **Carelog Teal 확정(2026-12-09, Owner):** 브랜드 Teal이 확정됐습니다. 근거는 canon `carelog-architecture` `4e777ac`의 `contracts/carelog-brand-color.md`(PR #14)이고, 구현 기준은 carelog-fe dev `606d3be`입니다. carelog-fe main은 근거로 쓰지 않습니다.
+  - 사용 제약: 연한 Teal 면(`brand.subtle`) 위 글자는 `brand.deep`만 씁니다. `brand.strong` 글자를 `brand.subtle` 위에 올리는 것은 금지입니다(라이트 4.46:1).
+  - 다크 기본 버튼은 배경 `#3cb7ab`(`brand.strong`)과 글자 `#0b1220`(`brand.on-strong`)만 씁니다.
+  - design-system 검사는 이 조합의 토큰 대비 미달을 `verification/contrast-exceptions.json` 예외로 추적합니다(RPL-463, RPL-468). 제품이 금지 조합을 실제로 쓰지 않는지는 Carelog 렌더 실측이 담당합니다.
 - **Carelog 확인 범위(2026-11-24):** dev `963f173`(PR #37 병합, 2026-11-24)의 `src/styles/globals.css` 머리 주석에 "Foundation v1.0.0 — Carelog (Light/Dark · Compact · brand.carelog Teal)"이 적혀 있는 것까지만 확인했습니다. 값 대조는 NOT_RUN입니다. main(`c4d67d49`)에는 아직 병합되지 않았습니다.
 - **Finance 확인 범위:** `globals.css` 머리 주석에 "Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있는 것까지만 확인했습니다. 토큰 값을 하나씩 대조하는 Drift 검사는 NOT_RUN입니다.
 - **Finance 이후 커밋:** dev는 `7dd9590` 뒤로 진행됐습니다(확인 시점 HEAD `fda50a6`, PR #52 병합).
@@ -55,8 +60,8 @@
 - **이후 변경 (carelog-fe 기록):** carelog-fe dev `963f173`의 `docs/design/carelog/README.md`에 따르면 Owner가 시각 계약 LOCK을 해제했습니다. 이 커밋은 Foundation v1.0.0(Teal, Compact)을 적용합니다.
   - 제품 의미 계약(시간 축, 상태 문법, 경계)은 해제되지 않았습니다.
   - LOCK 해제 승인 원문은 이 등록 세션에서 직접 보지 않았습니다(NOT_VERIFIED).
-- **브랜드:** A(청색)와 B(Teal)는 비교안입니다.
-- **미래 마이그레이션 후보 (v1.0.0 원본 기준):** 원본은 Teal, Compact, 카드 16 / 컨트롤 10을 후보로 두고 별도 승인이 필요하다고 적습니다(`docs/02-foundation.md` §2, `docs/10-followups.md` §5·CM-3). 현재 적용 상태는 위 "이후 변경"과 "적용 현황" 표를 보세요.
+- **브랜드:** Carelog는 B(Teal)가 2026-12-09 Owner 확정으로 정해졌습니다. A(청색)는 비교안으로 남깁니다.
+- **후보였던 기록 (v1.0.0 원본 기준, 현재 아님):** 원본은 Teal, Compact, 카드 16 / 컨트롤 10을 후보로 두고 별도 승인이 필요하다고 적습니다(`docs/02-foundation.md` §2, `docs/10-followups.md` §5·CM-3). Teal은 2026-12-09에 확정됐습니다(위 "Carelog Teal 확정"). 현재 적용 상태는 "이후 변경"과 "적용 현황" 표를 보세요.
 - **비규범 데스크톱:** 데스크톱 참고 시안 `care-customer-desktop-light`는 비규범입니다(FN-11, `AI_START_HERE.md` §4).
 
 ## v1.1 후보 (제품 검증 후 승격)

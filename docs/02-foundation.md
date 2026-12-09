@@ -26,11 +26,12 @@
 |---|---|---|---|---|---|
 | 1 | Finance Light Comfortable | light | finance | comfortable | 설계 완료, Finance 우선 적용 대상 |
 | 2 | Finance Dark Comfortable | dark | finance | comfortable | 설계 완료 |
-| 3 | Carelog Light Compact | light | carelog-b (비교: carelog-a) | compact | **미래 마이그레이션 후보**(Teal·Compact·카드16/컨트롤10). 라이브 Carelog LOCK(card 12, control 8, 웜 배경, 가로 1100) 변경 아님 |
+| 3 | Carelog Light Compact | light | carelog-b (비교: carelog-a) | compact | **Teal 확정**(Owner 2026-12-09, Carelog 계약 canon `carelog-architecture` 4e777ac `contracts/carelog-brand-color.md`). Compact·카드16/컨트롤10 적용 상태는 `products.md` 참조. 라이브 Carelog LOCK(card 12, control 8, 웜 배경, 가로 1100) 변경 아님 |
 | 4 | Carelog Dark Compact | dark | carelog-b (비교: carelog-a) | compact | 설계 대상(다크 브랜드 값은 신규 후보) |
 
 - 지원하지 않는 조합(Finance Compact, Carelog Comfortable)은 만들지 않아. 사용자 밀도 전환 기능도 없어.
 - Carelog 3·4의 미확정 값이 1·2를 막지 않아. 1·2는 `brand.finance.*` 파일만 있으면 해석이 끝나.
+- Carelog 사용 제약(계약 원문 요지): 연한 Teal 면(`brand.subtle`) 위 글자는 `brand.deep`만 써. `brand.strong` 글자 on `brand.subtle`은 금지(라이트 4.46:1). 다크 기본 버튼은 `#3cb7ab`(`brand.strong`) 배경과 `#0b1220`(`brand.on-strong`) 글자만 써.
 - 미리보기에서는 `data-product`, `data-mode`, `data-density` 세 속성으로 같은 순서를 재현했어(`preview/tokens.css`, 수작업 매핑이며 변환 도구 아님).
 - DTCG Resolver 2025.10의 `sets`·`modifiers` 형식으로 옮기는 건 후속이야. 형식 원문은 이 세션에서 확인하지 못했어(NOT_VERIFIABLE).
 

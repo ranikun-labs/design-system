@@ -2,7 +2,7 @@
 fa25f51b115347f54e0d76b63084a64a0aff5e45bd97e31aae1b41b827fd34d6  ./CHANGELOG.md
 c2a229c99805b27527a5c500f1d06a456377c4fe02844c2cdd89d3764db3eead  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
-fea09914ea22d7f87cbd186efd77f1a92b5396ee690bcd50fa72b7a9b67207f2  ./docs/02-foundation.md
+998f3728d7ac45d7d754c7795b8bbb57ce89d1236ca32a2a57b54d39f78e5af5  ./docs/02-foundation.md
 85bcb2fb30d45a08bdf68628f8b9b9a8d53dc28fb99ba7aa0646440874be494d  ./docs/03-oklch-conversion.md
 8c916825ae003122d3dbaf09e429cb33157a0e94440f7047da0cbf1f8a6d8dd0  ./docs/04-guidelines.md
 4055199c21d58bd2a98ee925606659d4401e4b886e6d8e96be664386a0c6199b  ./docs/05-specs.md
@@ -208,7 +208,7 @@ e072c0536cbe9d0d9149f04381724ff06777d51244015b2c5136074e2eae1032  ./tokens/seman
 991a89760aafb4ca129f535b4cbb1a486d8d4a325d104f19feca194ef5a35f48  ./verification/canvas-apply/stage-report.md
 986868fc03d1b0a9b403eb9d12f3b7265889fee65f75961940d11b0e2cef9ed8  ./verification/check.py
 4dccfeb3832c7d7320ba1cdbe7424cc4edfdc759dbd77d4e1fa238dd521e8276  ./verification/contract-strings.md
-1b946cb91e6057c401cfa9b5f0d0e4059880355b124bd76bee3005c0a3831f5f  ./verification/contrast-exceptions.json
+4c8d8ed2d3fca072de6df273c4ef09d1ebcb49968f8292cbdaddec73c53161f8  ./verification/contrast-exceptions.json
 aa77a519e91988dbaadd248ee7e5c621abd3e571796ec281299eff20b823bea7  ./verification/contrast-matrix.md
 cb1601af824aed1dc8c5705bff05edf3820b18f972843049e3d67ae5802b8db0  ./verification/fault-inject.sh
 ac6b7048741dd1017105a36979f346ec7f2e42e55093ee937b5b5cf5febf109f  ./verification/fault-injection.md
