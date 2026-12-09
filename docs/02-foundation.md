@@ -49,10 +49,10 @@
 | 역할 | 토큰 | 원칙 | 합리적 예외 |
 |---|---|---|---|
 | 페이지 바탕 | `color.bg.page` | 모든 화면의 바탕. 페이지 머리(제목·메타)는 카드 없이 이 위에 둬 | |
-| 카드 | `color.surface.card` | 의미 있는 묶음 하나에 카드 하나. 테두리·그림자 없음 | 데스크톱 목록의 선택 행은 `brand.subtle` 면 |
+| 카드 | `color.surface.card` | 의미 있는 묶음 하나에 카드 하나. 테두리·그림자 없음 | 데스크톱 목록의 선택 행은 `brand.subtle` 면. 선택 상태의 안쪽 2px 테두리(§10.2)도 허용 |
 | 카드 안 안내 영역 | `color.surface.inset` | 카드 안 보조 정보(다음 판단 규칙, 정책 안내). **유일하게 허용되는 중첩** | Light에서는 페이지 바탕과 같은 색이야. 그래서 카드 밖에 두면 보이지 않아(제작 피드백 반영). 카드 밖 안내는 면 없이 `t-label` + `t-meta`로 |
 | 컨트롤 면 | `color.surface.control` | 중립 버튼, 중립 상태 라벨 | |
-| 오버레이 | `color.surface.overlay` + `shadow.overlay` + `color.scrim` | 모달, 바텀시트, 떠 있는 알림. 그림자는 여기만 | 떠 있는 알림은 `color.scrim` 없음(본문을 가리지 않음, `docs/rules/motion.md` §1.6) |
+| 오버레이 | `color.surface.overlay` + `shadow.overlay` + `color.scrim` | 모달, 바텀시트, 떠 있는 알림. 그림자는 여기만. 선택 상태의 안쪽 2px 테두리는 상태 단서라 그림자가 아니야 | 떠 있는 알림은 `color.scrim` 없음(본문을 가리지 않음, `docs/rules/motion.md` §1.6) |
 | 카드 안 카드 | 금지 | | |
 
 ## 5. 제한된 스케일
@@ -165,7 +165,9 @@ B와 C는 두 시스템이 아니라 **같은 토큰·컴포넌트로 만드는 
 - Standard 그룹은 카드로 둬.
 - Supporting은 카드 안 `inset`이나 메타로 둬.
 - 기록 흐름(원래 기록 → 복기, 방문 기록)에만 타임라인을 써. 일반 목록은 `list-row`야.
-- 선택 상태는 `brand.subtle` 면으로 표시해. 테두리나 그림자를 쓰지 않아.
+- 선택 상태는 `brand.subtle` 면으로 표시해. 면만으로는 부족해서 안쪽 2px 테두리(inset ring, `brand.strong`)를 같이 둬. 안쪽 테두리는 `box-shadow`로 그려서 레이아웃 크기를 바꾸지 않아. `brand.strong`은 비텍스트 대비 3:1 이상이어야 해.
+- 글자 굵기 차이(선택 700, 미선택 500)는 함께 쓸 수 있어. 색만으로 선택을 알리면 안 돼(WCAG 1.4.1).
+- 근거: carelog-fe#88 (RPL-470).
 
 ### 10.3 Visual Rhythm
 
