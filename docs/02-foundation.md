@@ -133,7 +133,7 @@
 | 무엇 | 정보량, 글자 크기, 간격, 컨트롤 높이 | 화면 크기별 배치(1단, 레일, 2-pane) |
 | 축 | 제품에 고정(Finance Comfortable, Carelog Compact) | 화면 폭 |
 | 바꾸지 않는 것 | 반경, 터치 영역 44, 색 | 토큰 값 |
-| 구간 | | **공통 기본 권고일 뿐이야.** 0~767 하단 탭, 768~1099 좁은 레일, 1100 이상 사이드 내비 + 필요할 때만 2-pane. **제품 Host와 기존 계약이 우선해(rc2, Sol MAJOR-03):** Finance Tablet Portrait의 상단 내비게이션 등 Finance 기존 Host 배치를 보존해. Carelog의 "가로 1100 이상에서만 2단"은 LOCK이라 그대로야. 폭 기준 전환은 Owner 결정 대기 |
+| 구간 | | **공통 기본 권고일 뿐이야.** 0~767 하단 탭, 768~1099 좁은 레일, 1100 이상 사이드 내비 + 필요할 때만 2-pane. **제품 Host와 기존 계약이 우선해(rc2, Sol MAJOR-03):** Finance Tablet Portrait의 상단 내비게이션 등 Finance 기존 Host 배치를 보존해. Carelog 2단은 둘로 나눠: 임계값(가로이면서 사용 폭 1100px 이상, 80px 레일 포함 실제 1180px 화면)은 시각 규범이고, 라우트별 2단 구성(무엇을 나란히 보이는지)은 Carelog 제품 의미 계약이야(carelog-architecture `03-screen-specs.md`). 임계값과 2단 구성 모두 기존 LOCK을 그대로 유지하고, 값 변경은 Owner 확인 대상이야(carelog-fe `docs/design/carelog/README.md`). 폭 기준 전환은 Owner 결정 대기 |
 | 320 CSS px | | 모든 폰 화면이 가로 스크롤 없이 표시됨(Reflow 1.4.10, 재현 환경 검증) |
 
 ## 10. 표현 강도 규칙: B·C 통합 (Delta, Owner 방향 확정)
@@ -166,7 +166,7 @@ B와 C는 두 시스템이 아니라 **같은 토큰·컴포넌트로 만드는 
 - Supporting은 카드 안 `inset`이나 메타로 둬.
 - 기록 흐름(원래 기록 → 복기, 방문 기록)에만 타임라인을 써. 일반 목록은 `list-row`야.
 - 선택 상태는 `brand.subtle` 면으로 표시해. 면만으로는 부족해서 안쪽 2px 테두리(inset ring, `brand.strong`)를 같이 둬. 안쪽 테두리는 `box-shadow`로 그려서 레이아웃 크기를 바꾸지 않아. `brand.strong`은 비텍스트 대비 3:1 이상이어야 해.
-- 글자 굵기 차이(선택 700, 미선택 500)는 함께 쓸 수 있어. 색만으로 선택을 알리면 안 돼(WCAG 1.4.1).
+- 글자 굵기 차이(선택 700, 미선택 500)는 함께 쓸 수 있어. 색만으로 선택을 알리면 안 돼(WCAG 1.4.1). 이 굵기 허용은 선택 라벨에만 적용해(type-label 600에서 한 단계 올림), 다른 요소에는 넓히지 않아.
 - 근거: carelog-fe#88 (RPL-470).
 
 ### 10.3 Visual Rhythm
