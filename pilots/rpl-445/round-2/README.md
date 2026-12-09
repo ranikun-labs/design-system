@@ -23,32 +23,33 @@
 - 버리는 것: cycle은 로딩 표시와 혼동되고, horizon은 원이 남아 아바타로 읽혀요.
 - 숨은 비용: 면 3장이라 제품 slot 값으로 확정하면 장식 크기와 색 조합을 함께 관리해야 해요. 중립 토큰 안에서는 면 간 대비가 1.1~1.6:1로 낮아, 어두운 배경이나 다른 제품 색에서는 다시 확인해야 해요.
 
-## 3. 측정 (`measure.json`, 캡처 12장)
+## 3. 측정 (`measure.json`, 캡처 14장)
 
-측정 기준: 장식 높이 ÷ 빈 상태 블록(장식·제목·설명·버튼을 감싼 EmptyState 컨테이너) 높이. 겹침은 장식과 버튼의 boundingBox 교차 면적. 넘침은 scrollWidth > clientWidth. 대비는 장식 면 색과 카드 배경(`--color-surface-card`) 색의 WCAG 상대 휘도비.
+측정 기준: 장식 높이 ÷ 빈 상태 블록(장식·제목·설명·버튼을 감싼 EmptyState 컨테이너) 높이. 이 분모는 `decoration.md` §1.1의 화면 높이 대신 빈 상태 블록 높이를 쓴 대체 산식이다. 블록은 화면보다 작아서 이 산식이 더 보수적이다. 겹침은 장식과 버튼의 boundingBox 교차 면적. 넘침은 scrollWidth > clientWidth. 대비는 장식 면 색과 카드 배경(`--color-surface-card`) 색의 WCAG 상대 휘도비.
 
 | 항목 | 결과 |
 |---|---|
-| 장식 높이 / 빈 상태 블록 높이 | 64px / 292px = **0.219** (상한 1/3 = 0.33 이하) |
+| 장식 높이 / 빈 상태 블록 높이 | 64px / 320px = **0.20** (상한 1/3 = 0.33 이하) |
+| 장식과 제목 사이 간격 | 40px (comfortable, `space-40`. compact는 `space-32`) |
 | 버튼과 겹침 | 0px (전 캡처 공통) |
 | 가로 넘침 | 없음 (320·375·393·1440, Light·Dark) |
 | stack v2 면 대비 Light | 뒤 시트 1.46:1, 중간 시트 1.10:1, 앞 시트 1.19:1 |
 | stack v2 면 대비 Dark | 뒤 시트 1.62:1, 중간 시트 1.11:1, 앞 시트 1.25:1 |
 
 - 중간 시트 대비 1.10~1.11:1은 목표 범위(1.3~2.0:1)보다 낮아요. 중립 토큰 안에서 이 면은 카드와 거의 구분되지 않아요. 이 한계는 알려진 문제로 남겨요.
-- v1 stack 측정은 면 대비가 Light 1.46 / 1.19 / 1.10, 즉 앞 시트가 1.10:1로 가장 흐렸어요.
+- v1 stack 측정(`cap-stack-v1-375-light.png`, `cap-stack-v1-375-dark.png`, `measure.json`의 `stack-v1` 항목): 높이 비율 0.20, 버튼 겹침 0px, 가로 넘침 없음. 면 대비 Light 1.46 / 1.19 / 1.10, Dark 1.62 / 1.25 / 1.11. 이번 수정 전 장식-제목 간격은 12px였어요.
 
 ## 4. 개선 1라운드 기록
 
 - 관찰(v1 stack, Light 375 캡처 `cap-stack-375-light-v1.png`): 앞 시트(`--color-surface-inset`, 1.10:1)가 카드 배경과 거의 구분되지 않아 장이 2장처럼 보임.
 - 변경: 중간 시트를 `--color-surface-inset`, 앞 시트를 `--color-surface-control`로 바꿈. 형태·크기·위치는 그대로.
 - 변경 후 관찰(v2 `cap-stack-375-light.png`, `cap-stack-375-dark.png`): 앞 시트 가장자리가 보여 3장 구조가 읽힘. 중간 시트 대비 1.10:1은 여전히 낮아 알려진 한계로 남김.
-- 전후 파일: v1 `decor-home-empty-stack-v1.svg`, `cap-stack-375-light-v1.png`, `cap-stack-375-dark-v1.png` / v2 `decor-home-empty-stack.svg`, `cap-stack-375-light.png`, `cap-stack-375-dark.png`.
+- 전후 파일: v1 `decor-home-empty-stack-v1.svg`, `cap-stack-v1-375-light.png`, `cap-stack-v1-375-dark.png` / v2 `decor-home-empty-stack.svg`, `cap-stack-375-light.png`, `cap-stack-375-dark.png`.
 - cycle과 horizon은 개선 라운드 대상이 아니라서 v1 상태 그대로예요.
 
 1라운드 원 A(r=34 원 1개)와 비교한 개선점:
 
-- 높이: 1라운드 약 0.36(상한 초과) → 이번 0.219(상한 이내).
+- 높이: 1라운드 약 0.36(상한 초과) → 이번 0.20(상한 이내).
 - 형태: 원 1개 → 면 3장 겹침(horizon은 원 1개가 남아 같은 위험이 있음).
 - 대비: 원 1.19~1.25:1(안 보임) 또는 3.04~3.61:1(버튼과 경쟁) → 면 1.10~1.62:1(두 면 겹침으로 형태가 읽힘). 1.3:1 미만인 면이 남아 있음.
 - 겹침: 1라운드 버튼 옆 간섭 → 버튼과 0px 겹침.
@@ -68,6 +69,7 @@
 - 이 시안은 **빈 상태만** 렌더했어요.
 - Guest·로딩·오류·성공 상태에는 장식이 없어요. 이 시안에서는 해당 상태를 렌더하지 않았어요(NOT_RUN).
 - 장식이 있는 빈 상태만 캡처했고, 상태 전환 움직임(motion.md §1.9)은 없어요. 장식은 움직이지 않아요.
+- 여백: 장식-제목 간격은 장식 wrapper의 `margin-bottom`으로 준다(comfortable 40px = `space-40`, compact 32px = `space-32`). gap 12px를 뺀 나머지를 장식에만 더한다.
 
 ## 7. 규칙 영향과 미확인 사항
 
@@ -78,3 +80,9 @@
 - Playwright 캡처는 기본 번들 chromium이 아니라 시스템 `google-chrome`으로 실행했어요(환경 차이).
 - standalone SVG 파일은 `fill="var(--...)"` 속성을 썼어요. 파일 단독 렌더는 확인하지 않았고, 미리보기 HTML은 같은 면을 `style`로 인라인해 확인했어요. 단독 파일 렌더는 NOT_RUN이에요.
 - 시안 대상 화면은 finance-harness-fe의 `dev` 참고용이고, 이 PR에서 수정하지 않았어요.
+
+## 8. 알려진 한계
+
+- 중간 시트 대비 1.10~1.11:1은 목표(1.3~2.0:1)보다 낮다. 중립 토큰 안에서 더 올릴 수 없어 그대로 둔다.
+- `--color-line-border`(뒤 시트)를 면 fill로 쓴 것은 Owner 확인 항목이다. 규칙은 선 토큰을 면에 쓰는 것을 따로 정하지 않았다.
+- horizon 방향에는 원 1개가 남아 있어 아바타로 읽힐 위험이 있다. cycle은 로딩 표시로 읽힐 수 있다.
