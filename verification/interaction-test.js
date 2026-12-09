@@ -522,8 +522,59 @@ const D1_TAB = {
   '탭 형태 연필': 'path:d=M4 20l1-5L16 4l4 4L9 19z',
 };
 
+// D1-c 장식 허용(승인 목록 verification/decoration-assets.json, 정본 docs/rules/decoration.md §1·§4·§5).
+// 기능 아이콘·탭 아이콘 밖의 svg는 기본 FAIL이다. 예외는 아래 조건을 모두 만족할 때만 허용한다(aria-hidden만으로는 허용하지 않음).
+// (a) 승인 목록 id, (b) 허용 화면 파일명, (c) data-ds-state=allowed_state 블록 안, (d) aria-hidden="true"·focusable="false",
+// (e) 렌더 지문이 목록 지문과 같음, (f) 블록당 장식 svg 1개 이하. 원본 파일 sha256과 원본 지문도 목록과 맞아야 한다.
+const DECOR_FP_SRC = `(s) => {
+  const fill = (n) => { const a = n.getAttribute('fill'); if (a) return a.trim(); const m = (n.getAttribute('style') || '').match(/fill\\s*:\\s*([^;]+)/); return m ? m[1].trim() : ''; };
+  const parts = ['viewBox=' + (s.getAttribute('viewBox') || '')];
+  for (const n of s.children) {
+    const geom = ['d', 'x', 'y', 'width', 'height', 'rx', 'cx', 'cy', 'r'].filter((a) => n.hasAttribute(a)).map((a) => a + '=' + n.getAttribute(a)).join(',');
+    parts.push(n.tagName.toLowerCase() + ':' + geom + '|fill=' + fill(n));
+  }
+  return parts.join(';');
+}`;
+function loadDecorAssets() {
+  const crypto = require('crypto');
+  const cfg = JSON.parse(fs.readFileSync(path.join(OUT, 'decoration-assets.json'), 'utf-8'));
+  const byId = {};
+  for (const a of cfg.assets) byId[a.id] = a;
+  return { list: cfg.assets, byId, sha256: (rel) => crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, rel))).digest('hex') };
+}
+// Returns the first reason the svg is not an approved decoration, or null when it is approved.
+function decorReason(f, d, byId) {
+  if (!d.id) return 'no decor wrapper (data-ds-decor)';
+  const a = byId[d.id];
+  if (!a) return `decor "${d.id}" not in decoration-assets.json`;
+  if (a.allowed_screens.indexOf(f) < 0) return `asset ${a.id} not allowed on ${f}`;
+  if (d.product !== a.product) return `asset ${a.id} product ${d.product} != ${a.product}`;
+  if (d.state !== a.allowed_state) return `asset ${a.id} outside data-ds-state="${a.allowed_state}" block`;
+  if (d.aria !== 'true' || d.focusable !== 'false') return `asset ${a.id} svg needs aria-hidden="true" focusable="false"`;
+  if (d.fp !== a.fingerprint) return `asset ${a.id} fingerprint mismatch`;
+  if (d.blockDecorCount > 1) return `empty block has ${d.blockDecorCount} decor svgs (max 1)`;
+  return null;
+}
+
+async function checkDecorAssets(browser, assets) {
+  const pg = await browser.newPage({ viewport: VIEW });
+  try {
+    for (const a of assets.list) {
+      const sha = assets.sha256(a.source);
+      const shaOk = sha === a.sha256;
+      await pg.goto('file://' + path.join(ROOT, a.source), { waitUntil: 'load' });
+      const srcFp = await pg.evaluate(`(${DECOR_FP_SRC})(document.documentElement)`);
+      const fpOk = srcFp === a.fingerprint;
+      rec('decoration-assets.json', 'D1-c', `D1-c approved asset ${a.id}: source sha256 and fingerprint match list`, shaOk && fpOk,
+        `sha256 ${shaOk ? 'ok' : 'MISMATCH ' + sha}; fingerprint ${fpOk ? 'ok' : 'MISMATCH ' + srcFp}`, 'sha256 and fingerprint equal the list');
+    }
+  } finally { await pg.close(); }
+}
+
 async function runD1(browser) {
   const dir = path.join(ROOT, 'preview/screens');
+  const assets = loadDecorAssets();
+  await checkDecorAssets(browser, assets);
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.html')).sort();
   if (files.length === 0) { rec('preview/screens', 'D1', 'screens present', false, '0 html files', '>= 1'); return; }
   let cardTotal = 0; let svgTotal = 0;
@@ -531,7 +582,7 @@ async function runD1(browser) {
     const page = await browser.newPage({ viewport: VIEW });
     try {
       await page.goto('file://' + path.join(dir, f), { waitUntil: 'load' });
-      const d = await page.evaluate(() => {
+      const d = await page.evaluate((fpSrc) => {
         const short = (el) => {
           const cls = [...el.classList].map((c) => '.' + c).join('');
           const txt = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 16);
@@ -544,11 +595,24 @@ async function runD1(browser) {
         });
         const sig = (s) => [...s.children].map((n) => n.tagName.toLowerCase() + ':' +
           ['d', 'x', 'y', 'width', 'height', 'rx', 'cx', 'cy', 'r'].filter((a) => n.hasAttribute(a)).map((a) => a + '=' + n.getAttribute(a)).join(',')).join('|');
-        const svgs = [...document.querySelectorAll('svg')].map((s) => ({
-          sel: short(s.parentElement || s), sig: sig(s), inTab: !!s.closest('nav.tabbar'),
-        }));
+        const fp = new Function('return ' + fpSrc)();
+        const svgs = [...document.querySelectorAll('svg')].map((s) => {
+          const wrap = s.closest('[data-ds-decor]');
+          const block = s.closest('[data-ds-state]');
+          return {
+            sel: short(s.parentElement || s), sig: sig(s), inTab: !!s.closest('nav.tabbar'),
+            decor: {
+              id: wrap ? wrap.getAttribute('data-ds-decor') : null,
+              state: block ? block.getAttribute('data-ds-state') : null,
+              product: document.body.getAttribute('data-product'),
+              aria: s.getAttribute('aria-hidden'), focusable: s.getAttribute('focusable'),
+              fp: fp(s),
+              blockDecorCount: block ? block.querySelectorAll('[data-ds-decor] svg').length : 0,
+            },
+          };
+        });
         return { cardRows, svgs };
-      });
+      }, DECOR_FP_SRC);
       cardTotal += d.cardRows.length; svgTotal += d.svgs.length;
       const shadowBad = d.cardRows.filter((r) => r.shadow !== 'none');
       rec(f, 'D1-a', `D1-a card box-shadow none (카드 ${d.cardRows.length}개)`, shadowBad.length === 0,
@@ -562,10 +626,16 @@ async function runD1(browser) {
         const tab = Object.values(D1_TAB).includes(s.sig);
         if (functional) continue;
         if (tab && s.inTab) continue;
-        iconBad.push(`${s.sel} sig=${s.sig}${tab && !s.inTab ? ' (tab shape outside nav.tabbar)' : ''}`);
+        if (s.decor.id) {
+          const why = decorReason(f, s.decor, assets.byId);
+          if (why === null) continue;
+          iconBad.push(`${s.sel} decor: ${why}`);
+          continue;
+        }
+        iconBad.push(`${s.sel} sig=${s.sig}${tab && !s.inTab ? ' (tab shape outside nav.tabbar)' : ''}: no decor wrapper (data-ds-decor) and not a functional/tab icon`);
       }
       rec(f, 'D1-c', `D1-c icons in allow-list (svg ${d.svgs.length}개)`, iconBad.length === 0,
-        iconBad.join('; ') || 'all allowed', 'functional 4 or tab shape in nav.tabbar');
+        iconBad.join('; ') || 'all allowed', 'functional 4, tab shape in nav.tabbar, or approved decor (decoration-assets.json)');
     } finally { await page.close(); }
   }
   // coverage guard: a page set with no cards or no icons would pass vacuously
