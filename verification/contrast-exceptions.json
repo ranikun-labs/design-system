@@ -1,0 +1,13 @@
+{
+ "_source": "Jira RPL-463. WCAG 텍스트 대비 검사(check.py task2)의 지문 예외 목록. 항목은 combo·fg·bg·fg_hex·bg_hex가 모두 일치하는 실패만 WARN으로 낮춘다. 값이 하나라도 바뀌면 예외가 맞지 않아 FAIL이 된다. 예외가 더 이상 실패하지 않거나 어떤 실패와도 맞지 않으면(stale) FAIL이다.",
+ "exceptions": [
+  {
+   "combo": "carelog-b/light/compact",
+   "fg": "brand.strong",
+   "bg": "brand.subtle",
+   "fg_hex": "#007974",
+   "bg_hex": "#d9f1ef",
+   "reason": "후보 토큰(carelog-b Teal), Carelog 확정 전. 확정 시 이 예외를 제거하고 토큰을 조정해 검사가 통과해야 함. Jira RPL-463."
+  }
+ ]
+}
