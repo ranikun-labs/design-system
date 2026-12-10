@@ -1,5 +1,5 @@
 a17e8765b891bb684835cfceca514518d07ad5a6b6cbbbf6627793d78a7858c3  ./AI_START_HERE.md
-bbd18530a53539643af364e9e0030602bd53c3cff7f04435ee1359e1449d73cb  ./CHANGELOG.md
+26151bd6cddd437586660943d09f2ac60e30426925ae01a197436de84aa0368d  ./CHANGELOG.md
 a9a0b6c4434f6c0c0bf5651045dac4210329b4d0467b18ab94b290874b34a4bf  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
 926797c4cb823d64bc2704431d24e1b2cad8948839283cb507f662e1ace2311e  ./docs/02-foundation.md
@@ -207,7 +207,7 @@ daff81a56e77ba82c46d6500fef705a6df9070161c2c26ee56024f92a106348e  ./tokens/seman
 81f4edb63661b91b5d996fc7a807722af69959df0fdb7483e0b5681834611abb  ./verification/canvas-apply/HAIKU_CANVAS_CHECK_v1.0.0.md
 9c6c52cf728ae15e527651bf319f8e8c2a4ea52cc511b127d2146de4887899bd  ./verification/canvas-apply/MOVE_ASIDE.txt
 991a89760aafb4ca129f535b4cbb1a486d8d4a325d104f19feca194ef5a35f48  ./verification/canvas-apply/stage-report.md
-78ac2145bc8b9c6748bf44d392d507b0809c43ff37c2edcba462b4a3a24aaa22  ./verification/check.py
+4653415c0f9fd262af5abb754fb18c16519ff71f83964f7c191fd6c364f88037  ./verification/check.py
 4dccfeb3832c7d7320ba1cdbe7424cc4edfdc759dbd77d4e1fa238dd521e8276  ./verification/contract-strings.md
 4c8d8ed2d3fca072de6df273c4ef09d1ebcb49968f8292cbdaddec73c53161f8  ./verification/contrast-exceptions.json
 aa77a519e91988dbaadd248ee7e5c621abd3e571796ec281299eff20b823bea7  ./verification/contrast-matrix.md
@@ -221,7 +221,7 @@ bda40ac0febe3a031ae7dabec58a1d3d1e3dc1dfe6d6c0a9131434c0538b8cbd  ./verification
 8ae9455d1e65482f976c780f5d36ac8be7dade4ecc4235fd2c8caa7638d641f8  ./verification/interaction-test.js
 85094b8419ae5611af1998e0477af9bfaad3359538cb8821400cb89608af8a4f  ./verification/literal-exceptions.json
 0108d5b67e1b021dd43afe1385c455a86b3f4455a046b167a5a06455df67ca05  ./verification/literal-values.md
-4cf1f2124a75943a74d2a3ab4ef6a88c904cd37acc3792c4aef39367e047e89f  ./verification/out/check.json
+c4d9ea5f4fdac22ae744f82f4b8829635fda1b4f96b44a1040b9ed50c251cd55  ./verification/out/check.json
 7b72e479f043a5fcd319f0ae5cc919240cf320ff2cef80227a7ff54db93600cd  ./verification/out/interaction.json
 bd3efa13eedce31aebc5de4e59fc751047a20c8da183767de7b052a976dadd08  ./verification/out/qa_static.json
 c72037b8836b9bbb44c3e17a939afc750e636267e1dc1f29bb8bf90adabfba4e  ./verification/qa-static.md
@@ -229,5 +229,5 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 6d96eccc612783899ae39dcff3e8c931d3da4ed54d6395f78eaaa52158222790  ./verification/run-gate.sh
 43840c91001355cdc514de94051305739a1358b5564663e8b08699add6d77f9f  ./verification/run-output.txt
 2f9ba3aca644c957a7946bf2e420637b90cde749934bab7a4dc141d80d3062ff  ./verification/token-compare.md
-8f3bcfe6971f79a0bc0d8bcdd2749f3367047a5f12e38d2085b6bb8899e1cd41  ./verification/tokens-baseline.json
-042bb0c1dfd46b0c68a90c36c975d07410d2e5d16db1c7f1418e5b752760636d  ./verification/tokens-baseline.md
+6d1bfc19441e0f7f2112e8adf564a9a8230bea3406d737adf98f6698f4c7306e  ./verification/tokens-baseline.json
+bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md

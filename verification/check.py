@@ -1011,6 +1011,41 @@ def _value_fingerprint(path):
     return hashlib.sha256(json.dumps(_strip_description(data), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+# v1.0.0 동결 기준선 대조에서 "v1.1 추가분"으로 뺄 수 있는 경로. 코드에 고정한다(baseline JSON으로 넓힐 수 없다).
+V1_1_ALLOWED_STRIP = {
+    'tokens/foundation.tokens.json': ('motion', 'palette.gray-dark.350'),
+    'tokens/semantic.light.tokens.json': ('color.decor.sheet.back', 'color.decor.sheet.mid', 'color.decor.sheet.front'),
+    'tokens/semantic.dark.tokens.json': ('color.decor.sheet.back', 'color.decor.sheet.mid', 'color.decor.sheet.front'),
+}
+
+
+def _path_get(data, dotted):
+    node = data
+    for k in dotted.split('.'):
+        if not isinstance(node, dict) or k not in node:
+            return None
+        node = node[k]
+    return node
+
+
+def _strip_paths(data, paths):
+    """paths를 지우고, 지워서 비게 된 부모 dict도 지운다(v1.0.0에는 그 부모가 없었다)."""
+    for dotted in paths:
+        keys = dotted.split('.')
+        chain = [data]
+        for k in keys[:-1]:
+            nxt = chain[-1].get(k) if isinstance(chain[-1], dict) else None
+            if not isinstance(nxt, dict):
+                break
+            chain.append(nxt)
+        else:
+            chain[-1].pop(keys[-1], None)
+            for i in range(len(chain) - 1, 0, -1):
+                if not chain[i]:
+                    chain[i - 1].pop(keys[i - 1], None)
+    return data
+
+
 def check_tokens_hash():
     """v1.0.0: tokens/* must match verification/tokens-baseline.json (byte sha256), and each token file's
     value fingerprint ($description removed) must equal the recorded one, which equals rc1/rc2 values.
@@ -1038,14 +1073,15 @@ def check_tokens_hash():
             # v1.1.0 sha/지문을 같이 고쳐도 이 검사가 기존 non-motion 토큰 변경을 잡는다.
             with open(p, encoding='utf-8') as fh:
                 data = json.load(fh)
-            # v1.1 추가분 경로(기본 motion, RPL-498은 color.decor·palette.gray-dark.350)를 baseline의 v1_0_0_strip에서 읽어 뺀다.
-            for strip in w.get('v1_0_0_strip', ['motion']):
-                node = data
-                keys = strip.split('.')
-                for k in keys[:-1]:
-                    node = node.get(k, {}) if isinstance(node, dict) else {}
-                if isinstance(node, dict):
-                    node.pop(keys[-1], None)
+            # 제외 경로는 코드 상수(V1_1_ALLOWED_STRIP)만 쓴다. baseline의 v1_0_0_strip은 이 허용 목록의 부분집합이고
+            # 토큰 파일에 실제로 있는 경로일 때만 인정한다(strip 목록을 넓혀 기존 값 변경을 가리는 우회 차단, RPL-498).
+            allowed = V1_1_ALLOWED_STRIP.get(rel, ())
+            declared = w.get('v1_0_0_strip', [])
+            bad = [x for x in declared if x not in allowed]
+            missing = [x for x in declared if x in allowed and _path_get(data, x) is None]
+            rec('tokens.v1_0_0_strip allowlist ' + rel, 'FAIL' if (bad or missing) else 'PASS',
+                '' if not (bad or missing) else 'not allowed: %s; not in token file: %s' % (bad, missing))
+            data = _strip_paths(data, allowed)
             fp_v1 = hashlib.sha256(json.dumps(_strip_description(data), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             ok = fp_v1 == w['v1_0_0_value_fingerprint']
             rec('tokens.v1_0_0 non-motion values ' + rel, 'PASS' if ok else 'FAIL',
