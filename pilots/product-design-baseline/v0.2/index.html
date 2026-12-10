@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3개 제품 Product Design v0.2 탐색 비교 (예시 데이터)</title>
+<style>
+:root{
+  --bg:#f6f7f9; --fg:#1b1f24; --muted:#4e5661; --card:#ffffff; --line:#d7dce2;
+  --accent:#0b6e69; --accent-fg:#ffffff; --warn-bg:#fff4d6; --warn-fg:#6b4a00;
+  --th:#eef1f4; --code-bg:#eef1f4;
+}
+html[data-theme="dark"]{
+  --bg:#121417; --fg:#e8ebef; --muted:#aab2bc; --card:#1c2027; --line:#343b45;
+  --accent:#4fb8b1; --accent-fg:#0b1412; --warn-bg:#3a2e10; --warn-fg:#ffd98a;
+  --th:#252b33; --code-bg:#252b33;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    --bg:#121417; --fg:#e8ebef; --muted:#aab2bc; --card:#1c2027; --line:#343b45;
+    --accent:#4fb8b1; --accent-fg:#0b1412; --warn-bg:#3a2e10; --warn-fg:#ffd98a;
+    --th:#252b33; --code-bg:#252b33;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-wrap:anywhere;word-break:keep-all}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px;min-width:0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+h1{font-size:22px;line-height:1.3;margin:0 0 6px}
+h2{font-size:18px;margin:32px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn-fg);font-weight:600;font-size:13px;margin:4px 0}
+.toggle{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);cursor:pointer;min-height:36px}
+.toggle:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}
+.cards{display:grid;gap:18px;grid-template-columns:1fr}
+.caps{display:grid;gap:10px;grid-template-columns:1fr}
+.caps figure{margin:0;min-width:0}
+.caps img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--th)}
+.caps figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+ul{margin:4px 0;padding-left:20px}
+li{margin:2px 0}
+.lbl{font-size:13px;font-weight:700;color:var(--accent);margin:12px 0 4px}
+.rec{border-left:4px solid var(--accent);padding-left:10px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--th);font-weight:600}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code-bg);padding:1px 5px;border-radius:4px;font-size:13px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.nav a{display:inline-block;padding:6px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--card);font-size:14px}
+.nomark{list-style:none;padding-left:0}
+@media (min-width:720px){
+  .caps{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr 1fr}
+}
+@media (max-width:374px){
+  .wrap{padding:14px 10px 32px}
+  h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>3개 제품 Product Design 고도화 탐색 · v0.2 비교</h1>
+    <p class="muted">목적: v0.1에 배치된 기능을 상용 품질 수준으로 끌어올리는 v0.2 탐색 시안을 Finance, Carelog, Dev AI 세 제품 기준으로 한 곳에서 비교합니다.</p>
+    <span class="badge">탐색 시안 · 규범·제품 계약 아님 · Owner 승인 전 FE 구현 금지</span>
+    <p class="muted">모든 수치·인물·계정·기업명은 예시 데이터입니다.</p>
+  </div>
+  <button type="button" class="toggle" id="themeBtn" aria-pressed="false">다크 모드 켜기</button>
+</header>
+
+<ul class="nav">
+  <li><a href="#finance">1. Finance</a></li>
+  <li><a href="#carelog">2. Carelog</a></li>
+  <li><a href="#devai">3. Dev AI</a></li>
+  <li><a href="#patterns">공통 패턴 후보</a></li>
+  <li><a href="#conflicts">계약 충돌</a></li>
+  <li><a href="#status">검증 상태</a></li>
+</ul>
+
+<!-- ============ FINANCE ============ -->
+<section id="finance" class="cards" aria-labelledby="fin-h">
+<div class="box">
+  <h2 id="fin-h" style="border:0;margin-top:0">1. Finance · 시장 탐색과 기업 분석</h2>
+  <p>링크: <a href="./finance/index.html">./finance/index.html</a></p>
+
+  <div class="caps">
+    <figure>
+      <img src="./finance/captures/fin-market-desktop-light.png" alt="Finance 시장 탐색 화면, 데스크톱 라이트. 산업 상대강도 목록과 사분면이 보인다." loading="lazy">
+      <figcaption>시장 탐색 · 데스크톱 라이트</figcaption>
+    </figure>
+    <figure>
+      <img src="./finance/captures/fin-company-desktop-dark.png" alt="Finance 기업 분석 화면, 데스크톱 다크. KPI 카드와 분기 매출 차트, 동종 비교 표가 보인다." loading="lazy">
+      <figcaption>기업 분석 · 데스크톱 다크</figcaption>
+    </figure>
+  </div>
+
+  <p class="lbl">추천 대안</p>
+  <div class="rec">
+    <p><strong>B · 산업·테마 강도 (목록 + 사분면)</strong></p>
+    <ul>
+      <li>이유: 상대강도 4분류를 목록으로 보여줘, 색 방향 규칙이 확정되지 않아도 읽힙니다.</li>
+      <li>이유: 테마가 여러 산업에 걸친 종목을 칩과 목록으로 그대로 보여줘 다대다 관계를 트리에 가두지 않습니다.</li>
+      <li>이유: 기존 목록·칩 구성을 재사용해 새 차트 라이브러리나 IA 변경 없이 시작할 수 있습니다.</li>
+      <li>버리는 것: 시장 전체를 한눈에 보는 면적 감각과 규모 비교(A 안의 장점).</li>
+      <li>A를 고르지 않은 이유: 색 방향 정책이 미확정이고, 모바일에서 작은 칸 글자가 읽기 어렵습니다.</li>
+      <li>C를 고르지 않은 이유: 단계 이동은 명확하지만 여러 산업을 한 화면에서 비교하기 어렵습니다.</li>
+    </ul>
+  </div>
+
+  <p class="lbl">Before → After 핵심</p>
+  <ul>
+    <li>시장 탐색: 가상 색 타일과 등락률 목록 → A·B·C 세 안을 나란히 비교하고 B를 추천으로 표시. 면적·색·숫자와 계산식을 함께 보여주고 상대강도는 중립 4분류로 바꿈.</li>
+    <li>기업 분석: KPI 3개와 분기 막대만 있고 결측이 0처럼 보임 → KPI 4개를 기간·전년 대비와 함께 표시, 결측은 "미확인", 매출 막대와 영업이익률 선은 축 제목으로 분리, 표와 출처 타임라인을 묶음.</li>
+    <li>판단 기록·복기: 근거와 판단 입력이 한 열에 섞임 → 근거와 판단 입력을 두 영역으로 나누고, 기록하기는 직접 눌러야만 저장. 자동 저장 없음.</li>
+  </ul>
+
+  <p class="lbl">흡수한 레퍼런스 강점 → 우리 식 변환</p>
+  <ul>
+    <li>앤트위키 탐색 구조 → 시장→산업→테마→종목 단계 탐색. 시장 탭을 바로 추가하지 않고 기업 분석 진입 경로와 테마 칩으로 표현.</li>
+    <li>앤트위키 히트맵 → 면적과 색만으로 방향을 전달하지 않고 칸 안에 등락률 숫자를 병기.</li>
+    <li>앤트위키 상대강도 → 주도·부상·둔화·소외 4분류. "과열" 같은 단정 표현은 쓰지 않고 산식과 주의 1줄을 함께 노출.</li>
+    <li>쓰론 분석 관점 → 자동 Lens를 기본으로 두고 보조 칩 2~3개만. 분석팀 명칭 대신 우리 Lens 명칭 사용.</li>
+    <li>쓰론 결과 표시 → 표·차트·근거 출처 블록을 기존 구성으로 재사용. 원문 링크는 연결 확정 후.</li>
+    <li>토스 문구 기준 → 실패 문구의 "입력 보존"은 실제로 보장될 때만 씀.</li>
+  </ul>
+
+  <p class="lbl">Owner 결정 필요</p>
+  <ul>
+    <li>시장 탭 추가 여부 (IA 변경. Primary 탭은 검토·저널 2개로 고정. 시안은 기업 분석 하위 진입으로 제시).</li>
+    <li>상승·하락 색 방향 규칙 (UNKNOWN. 확정 전에는 임시 색과 숫자 병기).</li>
+    <li>실시간 데이터 미구현 (지연 종가 기준으로 시작하고 기준 시각을 표시하는 안).</li>
+    <li>상대강도 산식과 기간 (UNKNOWN. 시안 산식은 가정).</li>
+    <li>산업·테마 데이터 공급자 (미정. 현재는 목업만).</li>
+  </ul>
+</div>
+</section>
+
+<!-- ============ CARELOG ============ -->
+<section id="carelog" class="cards" aria-labelledby="care-h">
+<div class="box">
+  <h2 id="care-h" style="border:0;margin-top:0">2. Carelog · 일정, 고객, 기록 작성</h2>
+  <p>링크: <a href="./carelog/index.html">./carelog/index.html</a></p>
+
+  <div class="caps">
+    <figure>
+      <img src="./carelog/captures/care-schedule-mobile-light.png" alt="Carelog 오늘 일정 화면, 모바일 라이트. 지연 2건이 맨 위에 묶여 있다." loading="lazy">
+      <figcaption>일정 · 모바일 라이트</figcaption>
+    </figure>
+    <figure>
+      <img src="./carelog/captures/care-record-ai-mobile-light.png" alt="Carelog 기록 작성 화면과 AI 초안 박스, 모바일 라이트. 확인된 내용과 AI 해석이 나뉘어 보인다." loading="lazy">
+      <figcaption>기록 작성 + AI 보조 · 모바일 라이트</figcaption>
+    </figure>
+  </div>
+
+  <p class="lbl">추천 대안</p>
+  <div class="rec">
+    <p><strong>일정 B · 지연 고정 + 시간대 묶음</strong></p>
+    <ul>
+      <li>이유: 지연을 맨 위에 고정하고 나머지를 시간대로 묶어, "무엇부터 할지"가 첫 화면에서 보입니다.</li>
+      <li>이유: 지연은 상태가 아니라 파생 표현이라 데이터 계약을 바꾸지 않습니다.</li>
+      <li>버리는 것: 하루 전체를 한눈에 보는 시간축. 이 역할은 C 대안에 맡깁니다.</li>
+    </ul>
+  </div>
+
+  <p class="lbl">Before → After 핵심</p>
+  <ul>
+    <li>일정: 시간순만 있어 지연이 중간에 섞이고 처리하려면 상세로 들어가야 함 → 지연 2건을 맨 위에 묶고, 행의 "발생 처리"로 상세 없이 끝냄. 오프라인·권한 안내 추가.</li>
+    <li>고객 목록·상세: 검색·정렬 없음, 부분 실패 안내에 재시도 없음 → 이름 검색(암호화 필드는 검색하지 않는다고 명시), 다음 일정을 식별 바로 아래로, 부분 실패 시 "다시 불러오기"와 "메모는 유지" 문장.</li>
+    <li>기록 작성 + AI: 선택지가 상태 값 이름 그대로이고 AI 질문은 고객 상세에서만 열림 → "예약 / 지난 기록" 선택지, AI 초안에 출처·기준 시점과 3묶음(확인된 내용 / AI 해석(추정) / 기록에 없음), 수락·수정·버리기, 저장은 명시 버튼만.</li>
+  </ul>
+
+  <p class="lbl">흡수한 레퍼런스 강점 → 우리 식 변환</p>
+  <ul>
+    <li>토스 UX 글쓰기 → 실패 문구를 "원인 + 보존 + 다음 행동" 형태로. 예시 문구는 그대로 복사하지 않음.</li>
+    <li>AI Native 가이드(§5.4) → AI 초안 상단에 "출처 · 기준 시점" 한 줄, 확인된 내용과 추정을 분리, 사람이 검토한 뒤 명시 저장. 자동 저장 없음.</li>
+    <li>한계: 두 출처는 외부 사례 요약이며 Carelog 실화면 검증 결과가 아님(NOT_RUN).</li>
+  </ul>
+
+  <p class="lbl">Owner 결정 필요 (질문 박스)</p>
+  <ul>
+    <li>Q1 발생 처리 시 발생 시각 기본값 · 추천: 지금(현재 시각) + 되돌리기. 버리는 것: 예정 시각 기본값의 빠른 입력. 대안: 예정 시각 기본값(실제와 다르면 틀린 기록).</li>
+    <li>Q2 고객 검색 범위 · 추천: 이름만. 버리는 것: 연락처로 바로 찾는 편의. 대안: 이름 + 별칭(계약 확인 필요).</li>
+    <li>Q3 AI 초안을 기록 작성에서 열지 · 추천: 이번에는 고객 상세의 "AI에게 묻기"만 유지, 기록 작성 진입은 별도 승인 후 추가. 대안: 기록 작성에 바로 연결(진입점 계약 변경이라 Owner 게이트).</li>
+  </ul>
+</div>
+</section>
+
+<!-- ============ DEV AI ============ -->
+<section id="devai" class="cards" aria-labelledby="dev-h">
+<div class="box">
+  <h2 id="dev-h" style="border:0;margin-top:0">3. Dev AI · Private Beta 랜딩, 신청·초대, 연결</h2>
+  <p>링크: <a href="./devai/index.html">./devai/index.html</a></p>
+
+  <div class="caps">
+    <figure>
+      <img src="./devai/captures/dev-landing-desktop-light.png" alt="Dev AI 랜딩 화면, 데스크톱 라이트. Private Beta 상태가 히어로 바로 아래에 보인다." loading="lazy">
+      <figcaption>랜딩 · 데스크톱 라이트</figcaption>
+    </figure>
+    <figure>
+      <img src="./devai/captures/dev-consent-mobile-light.png" alt="Dev AI 동의 화면, 모바일 라이트. 요청 앱 신원과 권한 목록, 허용과 거부 버튼이 보인다." loading="lazy">
+      <figcaption>동의 화면 · 모바일 라이트</figcaption>
+    </figure>
+  </div>
+
+  <p class="lbl">추천 대안</p>
+  <div class="rec">
+    <p><strong>Landing B · 상태 정직형</strong> (Private Beta 상태와 지원 확인 표기를 히어로 바로 아래에 둠)</p>
+    <ul>
+      <li>이유: 개발자는 과장된 소개에 쉽게 떠나고, 연결이 안 되면 신뢰를 잃습니다. 지원 범위를 처음부터 밝혀 기대와 실제를 맞춥니다.</li>
+      <li>버리는 것: A의 강한 첫 인상과 "무료" 메시지. 가격 정책이 정해지지 않아 쓰기 어렵습니다.</li>
+      <li>숨은 비용: 지원 상태 문구를 검증할 때마다 갱신해야 합니다. 신청 전환이 낮을 수 있다는 점은 추정이며 측정하지 않았습니다.</li>
+    </ul>
+  </div>
+
+  <p class="lbl">Before → After 핵심</p>
+  <ul>
+    <li>Landing: 추상적인 가치 문장과 Beta 상태가 부제 한 줄 → 3안을 비교하고 B를 추천, Beta 상태를 히어로 바로 아래에 두고 3단계 흐름 그림 추가.</li>
+    <li>신청·초대: 신청·초대·만료 흐름이 없음 → 확인(GET, 상태 변경 없음)과 수락(POST, 1회만 소비)을 분리하고 6상태 정의. 재발급은 Owner 승인 필요로 표시.</li>
+    <li>AI 환경 연결·동의: 허용 목록 밖 Codex가 같은 목록에 노출, 등록 완료와 첫 호출 성공이 같은 완료 톤 → 허용 목록 2개와 "실제 지원 확인 필요" 표기, 등록 완료와 첫 호출 성공을 분리하고 첫 호출 미확인은 "미확인"으로 표시.</li>
+  </ul>
+
+  <p class="lbl">흡수한 레퍼런스 강점 → 우리 식 변환</p>
+  <ul>
+    <li>별도 외부 레퍼런스 흡수 표는 이 파일에 없습니다(UNKNOWN). 대신 내부 품질 기준 출처 50331651(§2·§4·§5·§7·§8·§9·§10)과 42500098(§5.2·§5.4·§7.1·§7.2)을 적용했다고 표기합니다.</li>
+    <li>적용 예: 기능 설명은 지원·미지원을 구분하고, 검증 전 항목은 "실제 지원 확인 필요"로 둠. 권한 해제는 확인 단계 뒤에 둠.</li>
+  </ul>
+
+  <p class="lbl">Owner 결정 필요</p>
+  <ul>
+    <li>초대 유효 기간: 추천 72시간·1회 사용. 짧으면 메일 지연에 취약하고, 길면 노출 기간이 커짐. (RPL-464 결정 1, 미확정)</li>
+    <li>재발급: 추천 Owner 승인 시에만. 자동 재발급은 링크 남용을 막기 어려움. (RPL-464 결정 2, 미확정)</li>
+    <li>계정 차단 방식: 추천 상태 차단 + refresh 세션 삭제. 수동 절차는 문서화. (RPL-464 결정 3, 미확정)</li>
+    <li>OAuth 로그인 방식: D2(자체 OAuth Lambda, oidc-provider) 결정 전 상태. RPL-448 로컬 spike 결과 뒤 확정.</li>
+    <li>로그인 UI 변경 금지와 새 동의 화면 충돌 (RPL-292 제약과 함께 논의 필요).</li>
+  </ul>
+</div>
+</section>
+
+<!-- ============ PATTERNS ============ -->
+<section id="patterns" aria-labelledby="pat-h">
+<h2 id="pat-h">공통 컴포넌트·패턴 후보</h2>
+<p class="muted">모두 후보입니다. 승인 전에는 기존 Foundation 컴포넌트를 먼저 확인하고, 신규 DSL이나 독자 렌더러는 만들지 않습니다.</p>
+<div class="tbl" role="region" aria-label="공통 패턴 후보 표" tabindex="0">
+<table>
+  <thead><tr><th scope="col">제품</th><th scope="col">후보</th><th scope="col">쓰는 곳</th><th scope="col">상태</th></tr></thead>
+  <tbody>
+    <tr><td>Finance</td><td>KPI 카드 (값·단위·기간·전년 대비, 결측은 "미확인")</td><td>기업 분석</td><td>후보</td></tr>
+    <tr><td>Finance</td><td>분석 차트 (축 제목·단위, 표로 보기 대체)</td><td>기업 분석</td><td>후보</td></tr>
+    <tr><td>Finance</td><td>동종 비교 표 (정렬 헤더, 숫자 우측 정렬, 미확인은 맨 아래)</td><td>기업 분석</td><td>후보</td></tr>
+    <tr><td>Finance</td><td>출처 타임라인 (공시 날짜·기준 시점·출처 문구)</td><td>기업 분석</td><td>후보</td></tr>
+    <tr><td>Finance</td><td>상대강도 4분류 배지 (주도·부상·둔화·소외)</td><td>시장 탐색</td><td>후보</td></tr>
+    <tr><td>Finance</td><td>Lens 칩 (자동 기본 + 보조 칩)</td><td>기업 분석</td><td>후보</td></tr>
+    <tr><td>Finance</td><td>판단 기록 폼 (명시 저장 버튼 + 안내 문구)</td><td>판단 기록</td><td>후보</td></tr>
+    <tr><td>Carelog</td><td>상태 레일(3px) + 행 컴포넌트</td><td>일정, 고객 타임라인</td><td>후보</td></tr>
+    <tr><td>Carelog</td><td>AI 초안 박스 (출처 줄, 3묶음, 수락·수정·버리기)</td><td>기록 작성 전용</td><td>후보</td></tr>
+    <tr><td>Carelog</td><td>단계 바·주간 추이 (SVG, 텍스트 요약 필수)</td><td>고객 상세 전용</td><td>공용 아님</td></tr>
+    <tr><td>Carelog</td><td>EmptyState / ErrorState 확장 (빈·오류·오프라인·권한)</td><td>전 화면</td><td>후보 (공용 UI 원본 직접 수정 금지)</td></tr>
+    <tr><td>Dev AI</td><td>상태 카드 (상태명, 근거, 마지막 보고 시각)</td><td>연결 홈, 연결 결과</td><td>후보</td></tr>
+    <tr><td>Dev AI</td><td>코드 스니펫 (복사 버튼, 자체 스크롤, 토큰 입력 없음)</td><td>연결 홈, 첫 사용</td><td>후보 (개념 예시, 승인된 API 아님)</td></tr>
+    <tr><td>Dev AI</td><td>동의 시트 (요청 앱, 권한 목록, 허용/거부, Beta 접근과 MCP 인가 분리)</td><td>OAuth 동의</td><td>후보</td></tr>
+    <tr><td>Dev AI</td><td>스테퍼 (여정 위치 1~6)</td><td>상단 여정 바</td><td>후보 (이동 버튼은 시연용)</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<!-- ============ CONFLICTS ============ -->
+<section id="conflicts" aria-labelledby="conf-h">
+<h2 id="conf-h">기존 제품 계약과의 충돌</h2>
+<div class="tbl" role="region" aria-label="계약 충돌 표" tabindex="0">
+<table>
+  <thead><tr><th scope="col">제품</th><th scope="col">충돌</th><th scope="col">근거</th><th scope="col">필요한 결정</th></tr></thead>
+  <tbody>
+    <tr><td>Finance</td><td>시장 탭 추가는 IA 변경. Primary는 검토·저널 2탭 고정</td><td>설계 노트 계약 충돌 목록, navigation 기준</td><td>시장 탭 추가 여부 (Owner)</td></tr>
+    <tr><td>Finance</td><td>실시간 데이터 미구현. 지연 종가 기준</td><td>설계 노트 계약 충돌 목록</td><td>지연 종가 시작과 기준 시각 표시 확정</td></tr>
+    <tr><td>Finance</td><td>상승·하락 색 방향 규칙 미정 (UNKNOWN)</td><td>설계 노트 계약 충돌 목록</td><td>색 정책 확정 (그 전까지 임시 색 + 숫자 병기)</td></tr>
+    <tr><td>Finance</td><td>보유 자산 연결 미구현. 산업 비중·노출은 P1 이후</td><td>설계 노트 계약 충돌 목록</td><td>범위 확인 (Owner)</td></tr>
+    <tr><td>Carelog</td><td>발생 시각 기본값. OCCURRED가 occurredAt 소유, PLANNED가 예정 시각 소유</td><td>research-carelog.md §2-1-2, src/domain/customerEvent.ts</td><td>Q1 (추천: 지금 + 되돌리기)</td></tr>
+    <tr><td>Carelog</td><td>고객 검색 필드. 전화·생년월일·주소는 AES 암호화 대상</td><td>carelog-be/CLAUDE.md 고객 데이터 암호화, src/types/customer.ts</td><td>Q2 (추천: 이름만)</td></tr>
+    <tr><td>Carelog</td><td>하단 탭 2개 유지(RPL-58). 검토·저널·후속 탭 추가는 제품 결정</td><td>src/constants/navigation.ts BOTTOM_TABS</td><td>탭 수 변경 여부 (Owner)</td></tr>
+    <tr><td>Carelog</td><td>CustomerEvent 상태 3개. 지연·후속은 파생 뷰로만 구현</td><td>customerEvent.ts, README "Overdue is derived"</td><td>상태 추가 없음으로 확인</td></tr>
+    <tr><td>Carelog</td><td>AI 진입점은 고객 상세 navigation 상태로만 열림. 기록 작성에서 여는 것은 새 진입점</td><td>AssistantPage.tsx</td><td>Q3 (추천: 이번에는 유지)</td></tr>
+    <tr><td>Carelog</td><td>저장 실패 UX 미정. 입력 유지는 계약. "입력 유지" 문구는 보존이 보장될 때만</td><td>research-carelog.md §2-4-2, docs/design/carelog/README.md</td><td>저장 실패 문구 확정</td></tr>
+    <tr><td>Carelog</td><td>Dark 브랜드 border #2a6b65는 제안(미확정)</td><td>globals.css 주석</td><td>확정 전까지 border 용도로만 사용</td></tr>
+    <tr><td>Dev AI</td><td>초대 TTL·재발급·계정 차단 방식 미확정</td><td>RPL-464 결정 1~3, RPL-447</td><td>Owner 결정 3건</td></tr>
+    <tr><td>Dev AI</td><td>OAuth 로그인 방식(D2) spike 선행</td><td>RPL-448, RPL-282</td><td>spike 결과 후 확정 (FAIL이면 관리형 AS 재논의)</td></tr>
+    <tr><td>Dev AI</td><td>클라이언트 등록 CIMD + 허용 목록. 미리 등록만 받는 방식은 폐기</td><td>RPL-282 (2026-12-08)</td><td>확인 (허용 목록 밖은 연결 거부)</td></tr>
+    <tr><td>Dev AI</td><td>로그인 UI 변경 금지와 새 동의 화면의 충돌 가능</td><td>RPL-292 제약, RPL-282 댓글 1</td><td>함께 논의</td></tr>
+    <tr><td>Dev AI</td><td>선행 블로커: RPL-448, RPL-426, RPL-450, RPL-447, RPL-446</td><td>설계 노트 4번</td><td>블로커 전에는 실제 메일·실 데이터 화면 검증 안 함</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<!-- ============ STATUS ============ -->
+<section id="status" aria-labelledby="st-h">
+<h2 id="st-h">검증 상태</h2>
+<div class="grid grid2">
+<div class="box">
+  <h3>확인된 것 (scratch 자체 렌더 검사)</h3>
+  <ul>
+    <li>Finance: 20조합 확인, overflow 0, pageerror 0</li>
+    <li>Carelog: 32조합 확인, overflow 0, pageerror 0</li>
+    <li>Dev AI: 128조합 확인, overflow 0, pageerror 0</li>
+    <li>이 비교 페이지: 1280·375 × 라이트·다크 4조합 확인, overflow 0, pageerror 0, 이미지 6개 로드 확인, 외부 요청 0 (작성 세션 1회 검사)</li>
+  </ul>
+  <p class="muted">위 검사는 작성 세션에서 실행한 자체 검사이며, 독립 검수가 아닙니다.</p>
+</div>
+<div class="box">
+  <h3>NOT_RUN (실행하지 않음)</h3>
+  <ul>
+    <li>대비 수치 측정 (WCAG 대비 비율을 수치로 재지 않음)</li>
+    <li>axe 등 접근성 자동 검사</li>
+    <li>키보드 전체 점검</li>
+    <li>실기기 검증 (iOS·Android)</li>
+    <li>독립 검수 (Review)</li>
+    <li>실제 FE·BE 구현과 연결 (원문 링크 연결 포함)</li>
+  </ul>
+</div>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  function effective(){
+    var t = root.getAttribute('data-theme');
+    if (t) return t;
+    return (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function sync(){
+    var isDark = effective() === 'dark';
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.textContent = isDark ? '라이트 모드 켜기' : '다크 모드 켜기';
+  }
+  btn.addEventListener('click', function(){
+    root.setAttribute('data-theme', effective() === 'dark' ? 'light' : 'dark');
+    sync();
+  });
+  sync();
+})();
+</script>
+</body>
+</html>

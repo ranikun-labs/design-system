@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance v0.2 설계 탐색 시안 · 예시 데이터</title>
+<style>
+/* Tokens: Finance brand + semantic + foundation palette values (tokens/*.json). Names follow token paths. */
+:root{
+  --palette-blue-500:#1d64d8; --palette-blue-600:#174fb0; --palette-blue-50:#e8f0fd;
+  --palette-orange-700:#8a4a00; --palette-orange-50:#fff1d6;
+  --color-bg-page:#f2f4f6; --color-surface-card:#ffffff; --color-surface-inset:#f2f4f6; --color-surface-control:#e9ecef; --color-surface-overlay:#ffffff;
+  --color-text-strong:#191f28; --color-text-body:#333d4b; --color-text-secondary:#4e5968; --color-text-tertiary:#5b6673; --color-text-disabled:#8b95a1;
+  --color-line-divider:#e5e8eb; --color-line-border:#d1d6db; --color-line-control:#78838f;
+  --color-brand-strong:#1d64d8; --color-brand-deep:#174fb0; --color-brand-subtle:#e8f0fd; --color-brand-on-strong:#ffffff; --color-focus:#1d64d8;
+  --color-status-success-fg:#0a6b3b; --color-status-success-bg:#e5f4ec;
+  --color-status-warning-fg:#8a4a00; --color-status-warning-bg:#fff1d6;
+  --color-status-danger-fg:#c42336; --color-status-danger-bg:#fdebed;
+  --color-status-conflict-fg:#6b3fb4; --color-status-conflict-bg:#f0eafb;
+  --color-status-info-fg:#2a4f86; --color-status-info-bg:#e9eff8;
+  --color-status-neutral-fg:#4e5968; --color-status-neutral-bg:#e9ecef;
+  /* diverging heat scale: palette blue (up) / orange (down), colorblind-safe pair; direction rule = UNKNOWN */
+  --heat-up-strong:#1d64d8; --heat-up-strong-text:#ffffff; --heat-up-soft:#e8f0fd; --heat-up-soft-text:#191f28;
+  --heat-down-strong:#8a4a00; --heat-down-strong-text:#ffffff; --heat-down-soft:#fff1d6; --heat-down-soft-text:#191f28;
+  --heat-flat:#e9ecef; --heat-flat-text:#191f28;
+  --font-sans:'Pretendard Variable','Pretendard',-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --radius-card:16px; --radius-inset:12px; --radius-control:10px; --radius-badge:6px;
+  --space-8:8px; --space-12:12px; --space-16:16px; --space-24:24px; --space-32:32px;
+  --size-touch-min:44px;
+}
+html.dark{
+  --color-bg-page:#0f1114; --color-surface-card:#1a1d21; --color-surface-inset:#22262b; --color-surface-control:#2a2f35; --color-surface-overlay:#1a1d21;
+  --color-text-strong:#f2f4f6; --color-text-body:#d1d6db; --color-text-secondary:#b4bcc5; --color-text-tertiary:#98a2ad; --color-text-disabled:#6b7580;
+  --color-line-divider:#2a2f35; --color-line-border:#3a4048; --color-line-control:#7f8995;
+  --color-brand-strong:#4f95ff; --color-brand-deep:#9cc2ff; --color-brand-subtle:#172a4d; --color-brand-on-strong:#0b1220; --color-focus:#4f95ff;
+  --color-status-success-fg:#5fd08f; --color-status-success-bg:#12301f;
+  --color-status-warning-fg:#f0b44c; --color-status-warning-bg:#33260c;
+  --color-status-danger-fg:#ff8a95; --color-status-danger-bg:#3a1519;
+  --color-status-conflict-fg:#b79cf0; --color-status-conflict-bg:#261a40;
+  --color-status-info-fg:#8fb2ea; --color-status-info-bg:#172538;
+  --color-status-neutral-fg:#b4bcc5; --color-status-neutral-bg:#2a2f35;
+  --heat-up-strong:#4f95ff; --heat-up-strong-text:#0b1220; --heat-up-soft:#172a4d; --heat-up-soft-text:#f2f4f6;
+  --heat-down-strong:#f0b44c; --heat-down-strong-text:#0b1220; --heat-down-soft:#33260c; --heat-down-soft-text:#f2f4f6;
+  --heat-flat:#2a2f35; --heat-flat-text:#f2f4f6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-variant-numeric:tabular-nums;background:var(--color-bg-page);color:var(--color-text-body);font-family:var(--font-sans);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer;min-height:var(--size-touch-min);border-radius:var(--radius-control);border:1px solid var(--color-line-border);background:var(--color-surface-card);padding:8px 14px}
+button[aria-pressed="true"],button[aria-selected="true"],button[aria-current="true"]{background:var(--color-brand-subtle);border-color:var(--color-brand-strong);color:var(--color-brand-deep);font-weight:600}
+button.primary{background:var(--color-brand-strong);border-color:var(--color-brand-strong);color:var(--color-brand-on-strong);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+a{color:var(--color-brand-deep)}
+h1,h2,h3{color:var(--color-text-strong);margin:0;line-height:1.3}
+h1{font-size:20px}h2{font-size:22px}h3{font-size:16px}
+p{margin:0}
+.topbar{position:sticky;top:0;z-index:5;background:var(--color-surface-card);border-bottom:1px solid var(--color-line-divider);padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.topbar .brand{font-weight:700;color:var(--color-text-strong);margin-right:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctrl-label{font-size:12px;color:var(--color-text-tertiary);margin-right:2px}
+.ex-badge{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--radius-badge);background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.wrap{padding:16px;display:flex;justify-content:center}
+.frame{container:frame / inline-size;background:var(--color-bg-page);width:min(1280px,100%);max-width:100%;min-width:0;display:flex;flex-direction:column;gap:16px}
+.frame.mob{width:375px;max-width:100%}
+.frame.mob .app-nav{flex-wrap:wrap}
+.app-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:4px 0}
+.app-nav .logo{font-weight:700;color:var(--color-text-strong);margin-right:auto}
+.card{background:var(--color-surface-card);border-radius:var(--radius-card);padding:var(--space-16);border:1px solid var(--color-line-divider);min-width:0}
+.inset{background:var(--color-surface-inset);border-radius:var(--radius-inset);padding:var(--space-12);min-width:0}
+.row{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@container frame (max-width: 760px){
+  .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.muted{color:var(--color-text-tertiary);font-size:13px}
+.combo-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
+@container frame (max-width: 760px){ .combo-grid{grid-template-columns:minmax(0,1fr)} }
+.sec{font-size:13px;color:var(--color-text-secondary)}
+.mark{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--radius-badge);background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:var(--radius-badge);background:var(--color-status-info-bg);color:var(--color-status-info-fg)}
+.badge.rec{background:var(--color-brand-strong);color:var(--color-brand-on-strong)}
+.badge.ok{background:var(--color-status-success-bg);color:var(--color-status-success-fg)}
+.badge.warn{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.badge.neutral{background:var(--color-status-neutral-bg);color:var(--color-status-neutral-fg)}
+.badge.conflict{background:var(--color-status-conflict-bg);color:var(--color-status-conflict-fg)}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.scroll>svg{display:block}
+svg text{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--color-line-divider);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--color-text-secondary);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+th button{min-height:0;border:0;background:none;padding:0;font-weight:600;color:var(--color-text-secondary);text-align:inherit}
+.kpi{font-size:24px;font-weight:700;color:var(--color-text-strong);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .unit{font-size:15px;font-weight:600;margin-left:2px}
+.delta{font-size:13px;font-variant-numeric:tabular-nums}
+.unknown{color:var(--color-text-tertiary);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:36px;padding:6px 12px;border-radius:999px;font-size:14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:40px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--color-text-secondary);align-items:center}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--color-line-border)}
+.formula{font-size:13px;color:var(--color-text-secondary);background:var(--color-surface-inset);border-radius:var(--radius-inset);padding:10px 12px}
+.skel{background:var(--color-surface-control);border-radius:var(--radius-inset);height:14px;margin:8px 0}
+.skel.lg{height:120px}
+.crumb{display:flex;flex-wrap:wrap;gap:4px;font-size:14px;align-items:center;color:var(--color-text-secondary)}
+.crumb button{min-height:36px;padding:4px 10px;border-radius:999px}
+.col{border:1px solid var(--color-line-divider);border-radius:var(--radius-inset);padding:8px;min-width:0}
+.col button{display:flex;justify-content:space-between;width:100%;margin-bottom:6px;text-align:left;border:0;background:transparent;border-radius:var(--radius-control)}
+.col button[aria-pressed="true"]{background:var(--color-brand-subtle)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--color-text-secondary)}
+textarea,.fake{font:inherit;color:var(--color-text-strong);background:var(--color-surface-card);border:1px solid var(--color-line-control);border-radius:var(--radius-control);padding:10px 12px;min-height:72px;width:100%;resize:vertical}
+.radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.radio-row label{display:inline-flex;align-items:center;gap:6px;min-height:var(--size-touch-min);padding:6px 12px;border:1px solid var(--color-line-border);border-radius:var(--radius-control);color:var(--color-text-strong);cursor:pointer}
+.live{font-size:14px;color:var(--color-status-info-fg)}
+.stat-note{font-size:12px;color:var(--color-text-tertiary)}
+.thumb{width:100%;max-width:220px;height:auto;border:1px solid var(--color-line-divider);border-radius:var(--radius-inset);background:var(--color-surface-card)}
+.ba-table td{vertical-align:top}
+.tl li{list-style:none;padding:10px 0;border-bottom:1px solid var(--color-line-divider)}
+.tl ul{margin:0;padding:0}
+ol.rat,ul.rat{margin:6px 0 0;padding-left:20px;color:var(--color-text-body)}
+ol.rat li,ul.rat li{margin:4px 0}
+.cmp{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tile-text{font-family:var(--font-sans)}
+</style>
+</head>
+<body>
+<header class="topbar" role="banner">
+  <div class="brand">Finance v0.2 · 설계 탐색 시안</div>
+  <span class="ex-badge" role="note">예시 데이터 · 실제 시세 아님</span>
+  <div class="ctrl" role="group" aria-label="화면 선택">
+    <button type="button" data-act="tab" data-v="market" aria-current="true">시장 탐색</button>
+    <button type="button" data-act="tab" data-v="company" aria-current="false">기업 분석</button>
+    <button type="button" data-act="tab" data-v="journal" aria-current="false">판단 기록·복기</button>
+    <button type="button" data-act="tab" data-v="ba" aria-current="false">Before·After</button>
+    <button type="button" data-act="tab" data-v="notes" aria-current="false">설계 노트</button>
+  </div>
+  <div class="ctrl" role="group" aria-label="화면 너비">
+    <span class="ctrl-label">너비</span>
+    <button type="button" data-act="width" data-v="desk" aria-pressed="true">Desktop 1280</button>
+    <button type="button" data-act="width" data-v="mob" aria-pressed="false">Mobile 375</button>
+  </div>
+  <div class="ctrl" role="group" aria-label="테마">
+    <span class="ctrl-label">테마</span>
+    <button type="button" data-act="theme" data-v="light" aria-pressed="true">Light</button>
+    <button type="button" data-act="theme" data-v="dark" aria-pressed="false">Dark</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="frame desk" id="frame">
+    <div class="app-nav" aria-label="제품 탐색">
+      <span class="logo">Finance</span>
+      <span class="muted">검토 · 시장 → 기업 → 기록 → 복기</span>
+    </div>
+    <div id="app"></div>
+  </div>
+</main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script>
+/* ---------- state ---------- */
+const S = { tab:'market', alt:'B', width:'desk', theme:'light',
+  st:{market:'ok', company:'ok', journal:'ok'},
+  sort:{key:'opm', dir:'desc'},
+  lensSub:[],
+  drill:{ind:0, theme:0, stock:0},
+  mkDetail:false,
+  saveMsg:'' };
+
+const MARKET = [
+  {n:'반도체', v:24, c:2.4},
+  {n:'2차전지', v:14, c:-1.5},
+  {n:'자동차', v:10, c:-0.9},
+  {n:'금융', v:12, c:0.8},
+  {n:'바이오', v:9, c:1.2},
+  {n:'인터넷', v:11, c:0.1},
+  {n:'화학', v:8, c:-2.2},
+  {n:'건설', v:6, c:0.4}
+];
+
+/* scatter: x = 상대강도(기준 50), y = 5거래일 전 대비 변화(%p) — 예시 산식 */
+const RS = [
+  {n:'반도체', x:72, y:6}, {n:'금융', x:58, y:2}, {n:'건설', x:54, y:1},
+  {n:'2차전지', x:36, y:4}, {n:'바이오', x:61, y:-4}, {n:'자동차', x:42, y:-3},
+  {n:'인터넷', x:48, y:-1}, {n:'화학', x:27, y:-5}
+];
+
+const QTRS = ['24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2','26Q3'];
+const REV  = [9800,10120,10540,11032,11250,11360,11700,12400];
+const OPM  = [11.8,12.4,13.1,null,14.2,14.6,15.0,15.2];
+
+const PEERS = [
+  {n:'가상기업 A (분석 대상)', rev:12400, opm:15.2, roe:null, debt:42.1},
+  {n:'가상기업 B', rev:8930, opm:11.4, roe:8.5, debt:55.0},
+  {n:'가상기업 C', rev:6210, opm:9.8, roe:6.2, debt:38.7},
+  {n:'가상기업 D', rev:null, opm:4.1, roe:-1.3, debt:120.4}
+];
+
+const LENS_SUB = ['수익성','안정성','성장성'];
+
+const TIMELINE = [
+  {d:'2026-11-14', t:'분기보고서 (2026년 3분기)', b:'기준 시점 2026-09-30', s:'출처: 전자공시 정기보고서 · 예시'},
+  {d:'2026-08-13', t:'반기보고서 (2026년 상반기)', b:'기준 시점 2026-06-30', s:'출처: 전자공시 정기보고서 · 예시'},
+  {d:'2026-05-15', t:'분기보고서 (2026년 1분기)', b:'기준 시점 2026-03-31', s:'출처: 전자공시 정기보고서 · 예시'},
+  {d:'2026-03-10', t:'사업보고서 (2025년)', b:'기준 시점 2025-12-31', s:'출처: 전자공시 정기보고서 · 예시'}
+];
+
+const DRILL = [
+  {n:'반도체', themes:[
+    {n:'HBM', stocks:['가상기업 A','가상기업 B']},
+    {n:'AI 데이터센터', stocks:['가상기업 C']},
+    {n:'반도체 장비', stocks:['가상기업 A','가상기업 D']}]},
+  {n:'2차전지', themes:[
+    {n:'전고체 배터리', stocks:['가상기업 E']},
+    {n:'ESS', stocks:['가상기업 F','가상기업 E']}]},
+  {n:'금융', themes:[
+    {n:'밸류업', stocks:['가상기업 G']}]}
+];
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtNum = (v, d=0) => v===null || v===undefined ? '<span class="unknown">미확인</span>' : Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtPct = (v, d=1, sign=true) => v===null ? '<span class="unknown">미확인</span>' : ((sign && v>0?'+':'') + (v<0?'−':'') + Math.abs(v).toFixed(d) + '%');
+const fmtPt = v => v===null ? '<span class="unknown">미확인</span>' : ((v>0?'+':'') + (v<0?'−':'') + Math.abs(v).toFixed(1) + '%p');
+
+function stateBar(key){
+  const opts=[['ok','정상'],['loading','불러오는 중'],['empty','결과 없음'],['error','오류'],['unknown','데이터 미확인']];
+  return `<div class="row"><span class="sec" id="sb-${key}">화면 상태 보기 (예시)</span><div class="chips" role="group" aria-labelledby="sb-${key}">${opts.map(([v,t])=>`<button type="button" data-act="st" data-k="${key}" data-v="${v}" aria-pressed="${S.st[key]===v}">${t}</button>`).join('')}</div></div>`;
+}
+function wrapState(key, normal, opts={}){
+  const st=S.st[key];
+  if(st==='loading') return `<section class="card" aria-busy="true" aria-label="불러오는 중"><p class="muted" role="status">데이터를 불러오고 있어요. 잠시만 기다려 주세요.</p><div class="skel lg"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:60%"></div></section>`;
+  if(st==='empty') return `<section class="card" aria-label="결과 없음"><h3>조건에 맞는 결과가 없어요</h3><p class="muted" style="margin-top:6px">필터를 바꾸거나 기간을 넓혀 보세요. 값이 없으면 0이 아니라 "미확인"으로 표시해요.</p><div style="margin-top:12px"><button type="button" data-act="st" data-k="${key}" data-v="ok">전체 보기</button></div></section>`;
+  if(st==='error') return `<section class="card" aria-label="오류"><h3 role="alert">분석 결과를 불러오지 못했어요</h3><p class="muted" style="margin-top:6px">네트워크 상태를 확인한 뒤 다시 시도해 주세요. 작성 중인 판단 기록은 그대로 남아 있어요. (시안 설명용 문구)</p><div style="margin-top:12px"><button type="button" class="primary" data-act="st" data-k="${key}" data-v="ok">다시 불러오기</button></div></section>`;
+  return normal(st==='unknown');
+}
+function pageHead(title, desc, extra=''){
+  return `<div class="row"><div><h2>${title}</h2><p class="muted" style="margin-top:4px">${desc}</p></div>${extra}</div>`;
+}
+function gen(seed,n=20){ const out=[]; for(let i=0;i<n;i++){ out.push(50 + 8*Math.sin(i*0.55+seed) + ((i*seed*7)%9)*0.8); } return out; }
+function spark(vals, label){
+  if(!vals) return '<span class="unknown">미확인</span>';
+  const w=84,h=24; const mn=Math.min(...vals), mx=Math.max(...vals);
+  const pts=vals.map((v,i)=>`${(i/(vals.length-1)*(w-6)+3).toFixed(1)},${(h-3-((v-mn)/((mx-mn)||1))*(h-6)).toFixed(1)}`).join(' ');
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}"><title>${label}</title><polyline points="${pts}" fill="none" stroke="var(--color-brand-strong)" stroke-width="1.5"/></svg>`;
+}
+function srcLine(text){ return `<p class="stat-note">${text}</p>`; }
+
+/* ---------- 시장 탐색 ---------- */
+function squarify(items, x, y, w, h){
+  if(!items.length) return [];
+  if(items.length===1) return [{...items[0], x, y, w, h}];
+  const total = items.reduce((a,b)=>a+b.v,0);
+  let acc=0, k=0;
+  for(let i=0;i<items.length-1;i++){ acc+=items[i].v; k=i; if(acc>=total/2) break; }
+  const left=items.slice(0,k+1), right=items.slice(k+1);
+  const lv=left.reduce((a,b)=>a+b.v,0);
+  const ratio=lv/total;
+  if(w>=h){ const lw=w*ratio; return squarify(left,x,y,lw,h).concat(squarify(right,x+lw,y,w-lw,h)); }
+  const lh=h*ratio; return squarify(left,x,y,w,lh).concat(squarify(right,x,y+lh,w,h-lh));
+}
+function heatClass(c){ if(c>=2) return ['heat-up-strong','heat-up-strong-text']; if(c>=0.5) return ['heat-up-soft','heat-up-soft-text']; if(c>-0.5) return ['heat-flat','heat-flat-text']; if(c>-2) return ['heat-down-soft','heat-down-soft-text']; return ['heat-down-strong','heat-down-strong-text']; }
+
+function altA(unk){
+  const data = unk ? MARKET.map(m=>({...m, c:null})) : MARKET;
+  const rects = squarify([...MARKET].sort((a,b)=>b.v-a.v), 0, 0, 640, 320);
+  const tiles = rects.map(r=>{
+    const d = data.find(m=>m.n===r.n);
+    const [fill, txt] = d.c===null ? ['heat-flat','heat-flat-text'] : heatClass(d.c);
+    const big = r.w>110 && r.h>60;
+    return `<g><title>${esc(r.n)} 등락률 ${d.c===null?'미확인':fmtPct(d.c)}, 시가총액 비중 ${r.v}% (예시)</title>
+      <rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}" fill="var(--${fill})" stroke="var(--color-surface-card)" stroke-width="3"/>
+      ${big?`<text x="${(r.x+10).toFixed(1)}" y="${(r.y+22).toFixed(1)}" font-size="13" font-weight="700" fill="var(--${txt})">${esc(r.n)}</text>
+      <text x="${(r.x+10).toFixed(1)}" y="${(r.y+42).toFixed(1)}" font-size="12" fill="var(--${txt})" style="font-variant-numeric:tabular-nums">${d.c===null?'미확인':fmtPct(d.c)} · 비중 ${r.v}%</text>`
+      :`<text x="${(r.x+6).toFixed(1)}" y="${(r.y+16).toFixed(1)}" font-size="12" font-weight="700" fill="var(--${txt})">${esc(r.n)} ${d.c===null?'미확인':fmtPct(d.c)}</text>`}
+    </g>`;
+  }).join('');
+  return `
+  <div class="stack">
+    <p class="muted">영역은 시가총액 비중, 색은 등락 방향과 크기예요. 색만 보지 말고 칸 안의 숫자를 함께 읽어 주세요.</p>
+    <div class="scroll"><svg viewBox="0 0 640 320" width="640" height="320" role="img" aria-labelledby="ta-t ta-d" style="max-width:none">
+      <title id="ta-t">산업별 시장 지도 (히트맵, 예시 데이터)</title>
+      <desc id="ta-d">칸 면적은 시가총액 비중, 색과 숫자는 등락률. 상세 값은 아래 표에서 확인할 수 있어요.</desc>
+      ${tiles}
+    </svg></div>
+    <div class="legend" role="list" aria-label="색 범례">
+      <span role="listitem"><span class="sw" style="background:var(--heat-up-strong)"></span>+2% 이상</span>
+      <span role="listitem"><span class="sw" style="background:var(--heat-up-soft)"></span>+0.5~+2%</span>
+      <span role="listitem"><span class="sw" style="background:var(--heat-flat)"></span>−0.5~+0.5%</span>
+      <span role="listitem"><span class="sw" style="background:var(--heat-down-soft)"></span>−2~−0.5%</span>
+      <span role="listitem"><span class="sw" style="background:var(--heat-down-strong)"></span>−2% 이하</span>
+    </div>
+    <div class="formula">
+      <div>등락률 = (기준 시각 종가 ÷ 전 거래일 종가 − 1) × 100</div>
+      <div>면적 = 산업 시가총액 합 ÷ 전체 시가총액 합 · 기준: 2026년 12월 9일 종가 (예시)</div>
+      <div>색 방향(상승·하락을 어떤 색으로 나타낼지)은 정책에 없어 <strong>UNKNOWN</strong>이에요. Owner 확인 전 임시 색입니다.</div>
+    </div>
+    ${detailTable(MARKET.map(m=>({n:m.n, v:m.v, c:unk?null:m.c})), '시장 지도 값 표')}
+  </div>`;
+}
+function detailTable(rows, cap){
+  return `<details><summary>표로 보기 · ${esc(cap)}</summary><div class="scroll" style="margin-top:8px"><table><caption class="sr">${esc(cap)} (예시)</caption><thead><tr><th scope="col">산업</th><th scope="col" class="num">등락률</th><th scope="col" class="num">시가총액 비중</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r.n)}</th><td class="num">${fmtPct(r.c)}</td><td class="num">${r.v}%</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+
+function altB(unk){
+  const rows = [...RS].sort((a,b)=>b.x-a.x);
+  const cls = p => p.x>=50 ? (p.y>=0 ? '주도' : '둔화') : (p.y>=0 ? '부상' : '소외');
+  const W=480,H=300,pad={l:52,r:16,t:16,b:44};
+  const px = x => pad.l + (x/100)*(W-pad.l-pad.r);
+  const py = y => pad.t + ((8-y)/16)*(H-pad.t-pad.b);
+  const SHAPE={주도:{f:'--color-status-success-fg',s:'circle'}, 부상:{f:'--color-status-info-fg',s:'triangle'}, 둔화:{f:'--color-status-warning-fg',s:'square'}, 소외:{f:'--color-status-neutral-fg',s:'diamond'}};
+  const mk=(s,x,y,f)=>{ const st=`fill="var(${f})" stroke="var(--color-surface-card)" stroke-width="1.5"`;
+    if(s==='circle') return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" ${st}/>`;
+    if(s==='triangle') return `<polygon points="${x.toFixed(1)},${(y-7).toFixed(1)} ${(x-6.5).toFixed(1)},${(y+5).toFixed(1)} ${(x+6.5).toFixed(1)},${(y+5).toFixed(1)}" ${st}/>`;
+    if(s==='square') return `<rect x="${(x-5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="10" height="10" ${st}/>`;
+    return `<polygon points="${x.toFixed(1)},${(y-7).toFixed(1)} ${(x+7).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y+7).toFixed(1)} ${(x-7).toFixed(1)},${y.toFixed(1)}" ${st}/>`; };
+  const pts = RS.map(p=>{ const c=cls(p), sh=SHAPE[c]; const X=px(p.x), Y=py(unk?0:p.y);
+    return `<g data-rs-x="${p.x}" data-rs-y="${p.y}"><title>${p.n}: 상대강도 ${p.x}, 5거래일 변화 ${p.y>0?'+':''}${p.y}%p → ${c} (예시)</title>${mk(sh.s,X,Y,sh.f)}
+    <text x="${(X+9).toFixed(1)}" y="${(Y+4).toFixed(1)}" font-size="12" fill="var(--color-text-strong)">${p.n} · ${c}</text></g>`; }).join('');
+  const chipCls = ['주도','부상','둔화','소외'];
+  const chipDesc = {주도:'상대강도 높음 · 최근 상승', 부상:'상대강도 낮음 · 최근 상승', 둔화:'상대강도 높음 · 최근 하락', 소외:'상대강도 낮음 · 최근 하락'};
+  const chipBadge = {주도:'ok', 부상:'info', 둔화:'warn', 소외:'neutral'};
+  return `
+  <div class="grid2">
+    <div class="stack">
+      <h3>산업 상대강도 목록</h3>
+      <p class="muted">네 가지 분류는 중립 용어예요. 상대강도가 높다는 말은 기준 대비 강하다는 뜻이며, 절대 수익률이 높다는 뜻이 아니에요.</p>
+      <div class="stack" role="list">
+        ${RS.map(p=>`<div role="listitem" class="row inset" style="padding:8px 12px"><span><strong style="color:var(--color-text-strong)">${p.n}</strong> <span class="muted">상대강도 ${unk?'미확인':p.x} · 5거래일 ${unk?'미확인':fmtPt(p.y)}</span></span><span class="row" style="gap:8px">${unk?'':spark(gen(RS.indexOf(p)+0.7), p.n+' 20일 추세 (예시)')}<span class="badge ${chipBadge[cls(p)]}">${cls(p)}</span></span></div>`).join('')}
+      </div>
+      <div class="formula">
+        <div>상대강도 = 산업 수익률 순위 백분위 (20거래일 · 시안 가정 산식)</div>
+        <div>기준값 50 = 벤치마크와 같은 수준. 실제 산식과 기간은 계약 미확정(UNKNOWN).</div>
+      </div>
+    </div>
+    <div class="stack">
+      <h3>상대강도 사분면</h3>
+      <div class="scroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="tb-t tb-d" style="max-width:none">
+        <title id="tb-t">산업 상대강도 사분면 (예시 데이터)</title>
+        <desc id="tb-d">가로축은 상대강도(기준 50), 세로축은 5거래일 전 대비 변화(%p). 네 분면은 주도, 부상, 둔화, 소외.</desc>
+        <rect x="${px(50)}" y="${pad.t}" width="${px(100)-px(50)}" height="${py(0)-pad.t}" fill="var(--color-brand-subtle)" opacity=".6"/>
+        <line x1="${px(50)}" x2="${px(50)}" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--color-line-control)" stroke-dasharray="4 4"/>
+        <line x1="${pad.l}" x2="${W-pad.r}" y1="${py(0)}" y2="${py(0)}" stroke="var(--color-line-control)" stroke-dasharray="4 4"/>
+        <line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--color-line-control)"/>
+        <line x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}" stroke="var(--color-line-control)"/>
+        <g font-size="12" fill="var(--color-text-secondary)">
+          <text x="${W-pad.r-4}" y="${pad.t+14}" text-anchor="end" font-weight="700" fill="var(--color-text-strong)">주도</text>
+          <text x="${pad.l+6}" y="${pad.t+14}" font-weight="700" fill="var(--color-text-strong)">부상</text>
+          <text x="${W-pad.r-4}" y="${H-pad.b-8}" text-anchor="end" font-weight="700" fill="var(--color-text-strong)">둔화</text>
+          <text x="${pad.l+6}" y="${H-pad.b-8}" font-weight="700" fill="var(--color-text-strong)">소외</text>
+          <text x="${(pad.l+W-pad.r)/2}" y="${H-10}" text-anchor="middle">상대강도 (기준 50, 0~100)</text>
+          <text x="14" y="${(pad.t+H-pad.b)/2}" text-anchor="middle" transform="rotate(-90 14 ${(pad.t+H-pad.b)/2})">5거래일 변화 (%p)</text>
+        </g>
+        ${pts}
+      </svg></div>
+      ${unk?'<p class="stat-note">일부 값이 미확인이라 점을 기준선에 임시로 놓았어요. 점 위치를 해석하지 마세요.</p>':''}
+      <div class="chips" aria-label="분류 요약">${chipCls.map(c=>`<span class="badge ${chipBadge[c]}">${c} · ${chipDesc[c]}</span>`).join('')}</div>
+    </div>
+  </div>
+  ${detailTable(MARKET.map(m=>({n:m.n, v:m.v, c:unk?null:m.c})), '산업 값 표')}`;
+}
+
+function altC(){
+  const d=S.drill;
+  const ind=DRILL[d.ind]; const th=ind.themes[Math.min(d.theme, ind.themes.length-1)];
+  const st=th.stocks[Math.min(d.stock, th.stocks.length-1)];
+  const crumb=[['시장','전체 시장 (예시)'],[ind.n,'산업'],[th.n,'테마'],[st,'종목']];
+  return `
+  <div class="stack">
+    <nav class="crumb" aria-label="탐색 경로">
+      ${crumb.map((c,i)=>`${i?'<span aria-hidden="true">›</span>':''}<span>${esc(c[0])}</span>`).join(' ')}
+    </nav>
+    <p class="muted">산업 → 테마 → 종목 순서로 내려가요. 같은 종목이 여러 테마에 속할 수 있어요.</p>
+    <div class="grid3">
+      <div class="col" role="group" aria-label="산업 목록">
+        <h3 style="padding:4px 4px 8px">산업</h3>
+        ${DRILL.map((x,i)=>`<button type="button" data-act="drill" data-lv="ind" data-i="${i}" aria-pressed="${i===d.ind}"><span>${x.n}</span><span class="muted">테마 ${x.themes.length}개</span></button>`).join('')}
+      </div>
+      <div class="col" role="group" aria-label="테마 목록">
+        <h3 style="padding:4px 4px 8px">테마</h3>
+        ${ind.themes.map((x,i)=>`<button type="button" data-act="drill" data-lv="theme" data-i="${i}" aria-pressed="${i===Math.min(d.theme,ind.themes.length-1)}"><span>${x.n}</span><span class="muted">종목 ${x.stocks.length}개</span></button>`).join('')}
+      </div>
+      <div class="col" role="group" aria-label="종목 목록">
+        <h3 style="padding:4px 4px 8px">종목</h3>
+        ${th.stocks.map((x,i)=>`<button type="button" data-act="drill" data-lv="stock" data-i="${i}" aria-pressed="${i===Math.min(d.stock,th.stocks.length-1)}"><span>${x}</span><span class="muted">분석 보기 ›</span></button>`).join('')}
+      </div>
+    </div>
+    <div class="formula">테마별 종목 수를 합치면 같은 종목이 여러 번 셀 수 있어요. 합계를 보여줄 때는 "중복 포함 가능" 문구를 함께 씁니다.</div>
+    <div class="row"><span class="muted">선택: ${esc(st)} (예시 종목명 · 가상)</span><button type="button" class="primary" data-act="tab" data-v="company">이 종목 기업 분석 보기</button></div>
+  </div>`;
+}
+
+function marketScreen(){
+  const unk = S.st.market==='unknown';
+  const alts = {
+    A:{t:'A · 시장 지도 (히트맵)', body: altA(unk)},
+    B:{t:'B · 산업·테마 강도 (목록 + 사분면)', body: altB(unk)},
+    C:{t:'C · 드릴 경로 (시장 › 산업 › 테마 › 종목)', body: altC()}
+  };
+  const cur = alts[S.alt];
+  const body = wrapState('market', () => `
+    <section class="card stack" aria-labelledby="alt-h">
+      <div class="row"><h3 id="alt-h">${cur.t}</h3><span class="badge neutral">예시 데이터</span></div>
+      ${cur.body}
+    </section>`);
+  return `
+  ${pageHead('시장 탐색','시장 흐름을 보고 분석할 산업과 기업을 고릅니다.', `<span class="mark">예시 데이터 · 실제 시세 아님</span>`)}
+  ${stateBar('market')}
+  <div class="tabs" role="group" aria-label="탐색 안 선택 (A·B·C)">
+    ${['A','B','C'].map(k=>`<button type="button" data-act="alt" data-v="${k}" aria-pressed="${S.alt===k}">${alts[k].t}${k==='B'?' · 추천':''}</button>`).join('')}
+  </div>
+  ${body}
+  <section class="card stack" aria-labelledby="rec-h">
+    <div class="row"><h3 id="rec-h">추천 안: B · 산업·테마 강도</h3><span class="badge rec">추천</span></div>
+    <ol class="rat">
+      <li>상대강도 4분류를 목록으로 보여줘, 색 방향 규칙이 확정되지 않아도 읽을 수 있어요.</li>
+      <li>테마가 여러 산업에 걸친 종목을 칩과 목록으로 그대로 표시해, 다대다 관계를 트리로 가두지 않아요.</li>
+      <li>기존 목록·칩 구성과 분석 화면 진입 방식을 재사용해, 새 차트 라이브러리나 IA 변경 없이 시작할 수 있어요.</li>
+    </ol>
+    <p class="sec"><strong>포기하는 것:</strong> 시장 전체를 한눈에 보는 면적 감각과 규모 비교. A의 장점을 잃어요.</p>
+    <p class="sec"><strong>A를 고르지 않은 이유:</strong> 색 방향 정책이 미확정이고, 모바일에서 작은 칸 글자가 읽기 어려워요.</p>
+    <p class="sec"><strong>C를 고르지 않은 이유:</strong> 단계 이동은 명확하지만, 한 화면에서 여러 산업을 비교하기 어려워요.</p>
+    <div class="row"><span class="stat-note">추천은 설계 탐색 결정 제안이며 Owner 확정 전입니다. 시장 탭 추가는 IA 변경이라 Owner 결정이 필요해요.</span>
+      <button type="button" data-act="tab" data-v="company">기업 분석으로 이어가기</button></div>
+  </section>`;
+}
+
+/* ---------- 기업 분석 ---------- */
+function combo(unk){
+  const W=640,H=280,pad={l:60,r:60,t:20,b:40};
+  const n=QTRS.length, band=(W-pad.l-pad.r)/n;
+  const yR = v => pad.t + (1 - v/14000)*(H-pad.t-pad.b);
+  const yM = v => pad.t + (1 - v/20)*(H-pad.t-pad.b);
+  const bars = REV.map((v,i)=>{ const x=pad.l+band*i+band*0.2, w=band*0.6; const y=yR(unk?0:v);
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(H-pad.b-y).toFixed(1)}" fill="var(--color-brand-strong)" rx="3"><title>${QTRS[i]} 매출 ${unk?'미확인':fmtNum(v)}억 원 (예시)</title></rect>`; }).join('');
+  let seg='', dots='', unkLbl='';
+  let cur=[];
+  OPM.forEach((v,i)=>{ const x=pad.l+band*i+band/2;
+    if(unk) v=null;
+    if(v===null){ if(cur.length){seg+=`<polyline points="${cur.join(' ')}" fill="none" stroke="var(--color-status-warning-fg)" stroke-width="2.5"/>`; cur=[];}
+      unkLbl+=`<circle cx="${x.toFixed(1)}" cy="${yM(0).toFixed(1)}" r="6" fill="var(--color-surface-card)" stroke="var(--color-text-tertiary)" stroke-width="1.5" stroke-dasharray="3 2"><title>${QTRS[i]} 영업이익률 미확인 (예시)</title></circle><text x="${x.toFixed(1)}" y="${(H-pad.b+30).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--color-text-tertiary)">미확인</text>`; return; }
+    const p=`${x.toFixed(1)},${yM(v).toFixed(1)}`; cur.push(p);
+    dots+=`<circle cx="${x.toFixed(1)}" cy="${yM(v).toFixed(1)}" r="4" fill="var(--color-status-warning-fg)" stroke="var(--color-surface-card)" stroke-width="2"><title>${QTRS[i]} 영업이익률 ${v}% (예시)</title></circle>`; });
+  if(cur.length) seg+=`<polyline points="${cur.join(' ')}" fill="none" stroke="var(--color-status-warning-fg)" stroke-width="2.5"/>`;
+  const axL=[0,4000,8000,12000].map(v=>`<text x="${pad.l-8}" y="${(yR(v)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--color-text-secondary)">${v.toLocaleString('ko-KR')}</text>`).join('');
+  const axR=[0,5,10,15,20].map(v=>`<text x="${W-pad.r+8}" y="${(yM(v)+4).toFixed(1)}" font-size="11" fill="var(--color-text-secondary)">${v}%</text>`).join('');
+  const xl=QTRS.map((q,i)=>`<text x="${(pad.l+band*i+band/2).toFixed(1)}" y="${H-pad.b+16}" text-anchor="middle" font-size="11" fill="var(--color-text-secondary)">${q}</text>`).join('');
+  return `<div class="scroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="cb-t cb-d" style="max-width:none"><defs><pattern id="hatch-cb" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--color-text-tertiary)" stroke-width="2"/></pattern></defs>
+    <title id="cb-t">분기 매출(막대)과 영업이익률(선) (예시 데이터)</title>
+    <desc id="cb-d">2024년 4분기부터 2026년 3분기까지. 왼쪽 축은 매출 억 원, 오른쪽 축은 영업이익률 퍼센트. 2025년 3분기 영업이익률은 미확인.</desc>
+    <g stroke="var(--color-line-divider)">${[0,4000,8000,12000].map(v=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${yR(v)}" y2="${yR(v)}"/>`).join('')}</g>
+    <text x="${pad.l}" y="12" font-size="12" fill="var(--color-text-secondary)">매출 (억 원)</text>
+    <text x="${W-pad.r}" y="12" text-anchor="end" font-size="12" fill="var(--color-text-secondary)">영업이익률 (%)</text>
+    ${axL}${axR}${bars}${seg}${dots}${unkLbl}${xl}
+    <line x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}" stroke="var(--color-line-control)"/>
+  </svg></div>
+  <div class="legend"><span><span class="sw" style="background:var(--color-brand-strong)"></span>매출 (왼쪽 축, 억 원)</span><span><span class="sw" style="background:var(--color-status-warning-fg)"></span>영업이익률 (오른쪽 축, %)</span><span class="stat-note">분기 기준 · 예시 데이터</span></div>`;
+}
+function kpi(label, value, unit, period, delta, unk, seed){
+  const v = unk ? '<span class="unknown">미확인</span>' : value;
+  const d = (unk || !delta) ? '<span class="delta muted">전년 대비 미확인</span>' : `<span class="delta" style="color:var(--color-text-strong)"><span aria-hidden="true">${delta.d==='up'?'▲':'▼'}</span> <span class="sr">${delta.d==='up'?'증가':'감소'}, </span>${delta.t}</span>`;
+  const sp = unk ? '<span class="stat-note">추세 미확인</span>' : `<span class="row" style="gap:6px">${spark(gen(seed,8), label+' 최근 8분기 추세 (예시)')}<span class="stat-note">최근 8분기 추세 (예시)</span></span>`;
+  return `<div class="card stack" style="gap:6px"><span class="sec">${label}</span><div class="kpi">${v}${!unk&&unit?`<span class="unit">${unit}</span>`:''}</div>${d}${sp}<span class="stat-note">${period}</span></div>`;
+}
+function companyScreen(){
+  const unk = S.st.company==='unknown';
+  const sk = S.lensSub;
+  const body = wrapState('company', (u)=>`
+    <section class="grid4" aria-label="핵심 지표">
+      ${kpi('매출', '12,400', '억 원', '2026년 3분기 · 예시', {d:'up',t:'전년 동기 대비 +12.4%'}, u, 1.3)}
+      ${kpi('영업이익률', '15.2', '%', '2026년 3분기 · 예시', {d:'up',t:'전년 동기 대비 +1.1%p'}, u, 2.1)}
+      ${kpi('ROE', '미확인', '', '2026년 3분기 · 확인된 값 없음', null, true, 0)}
+      ${kpi('부채비율', '42.1', '%', '2026년 9월 말 · 예시', {d:'down',t:'전년 말 대비 −3.0%p'}, u, 3.4)}
+    </section>
+    <section class="card stack" aria-labelledby="combo-h">
+      <div class="row"><h3 id="combo-h">분기별 매출과 영업이익률</h3><span class="mark">예시 데이터</span></div>
+      <div class="combo-grid"><div class="stack">${combo(u)}</div><div class="stack scroll"><table><caption class="sr">분기별 매출과 영업이익률 (예시)</caption>
+        <thead><tr><th scope="col">분기</th><th scope="col" class="num">매출 (억 원)</th><th scope="col" class="num">영업이익률 (%)</th></tr></thead>
+        <tbody>${QTRS.map((q,i)=>`<tr><th scope="row">${q}</th><td class="num">${u?'미확인':fmtNum(REV[i])}</td><td class="num">${(u||OPM[i]===null)?'<span class="unknown">미확인</span>':OPM[i].toFixed(1)}</td></tr>`).join('')}</tbody></table></div></div>
+    </section>
+    ${peerTable(u)}
+    <section class="grid2">
+      <div class="card stack" aria-labelledby="tl-h">
+        <h3 id="tl-h">공시·출처 타임라인</h3>
+        <p class="stat-note">기준 시점과 공시 날짜를 함께 봐 주세요. 링크 대신 출처 문구를 씁니다.</p>
+        <ul class="tl">${TIMELINE.map(t=>`<li><div class="row"><strong style="color:var(--color-text-strong)">${t.t}</strong><span class="num muted">${t.d}</span></div><div class="muted">${t.b} · ${t.s}</div></li>`).join('')}</ul>
+      </div>
+      <div class="card stack" aria-labelledby="lens-h">
+        <h3 id="lens-h">분석 관점 (Lens)</h3>
+        <p class="stat-note">자동 Lens가 기본이에요. 보조 관점을 더하면 함께 보여줘요.</p>
+        <div class="chips" role="group" aria-label="분석 관점">
+          <button type="button" data-act="lens" data-v="auto" aria-pressed="true">자동 Lens · 재무 분석</button>
+          ${LENS_SUB.map(s=>`<button type="button" data-act="lensSub" data-v="${s}" aria-pressed="${sk.includes(s)}">보조 · ${s}</button>`).join('')}
+        </div>
+        <p class="sec">${sk.length?`보조 관점 ${sk.join(', ')}을 더했어요. 자동 Lens 결과와 함께 보여줘요.`:'보조 관점을 고르지 않았어요. 자동 Lens 결과만 보여줘요.'}</p>
+        <div class="formula">사실 · 해석 · 미확인을 구분해 표시합니다. 해석은 확인형 문장으로만 씁니다.</div>
+      </div>
+    </section>
+    <div class="row"><span class="stat-note">정보 제공용 분석이며 투자 판단을 대신하지 않아요. 수치는 모두 예시예요.</span>
+      <button type="button" data-act="tab" data-v="journal" class="primary">판단 기록 작성으로 이동</button></div>
+  `);
+  return `
+    ${pageHead('가상기업 A · 기업 분석','공시 기반 재무 지표와 동종 비교 (예시 기업, 실제 회사 아님)', `<span class="badge neutral">반도체 · 예시</span>`)}
+    ${stateBar('company')}
+    ${body}`;
+}
+function peerTable(u){
+  const key=S.sort.key, dir=S.sort.dir;
+  const cols=[['rev','매출 (억 원)'],['opm','영업이익률 (%)'],['roe','ROE (%)'],['debt','부채비율 (%)']];
+  const rows=PEERS.map(p=>({...p, rev:u?null:p.rev, opm:u?null:p.opm, roe:u?null:p.roe, debt:u?null:p.debt}));
+  rows.sort((a,b)=>{ const x=a[key], y=b[key]; if(x===null&&y===null) return 0; if(x===null) return 1; if(y===null) return -1; return dir==='asc'? x-y : y-x; });
+  const ariaSort=k=> key===k ? (dir==='asc'?'ascending':'descending') : 'none';
+  return `<section class="card stack" aria-labelledby="peer-h">
+    <div class="row"><h3 id="peer-h">동종 비교</h3><span class="mark">예시 데이터 · 동종 업계 가상</span></div>
+    <p class="stat-note">열 제목을 누르면 정렬돼요. 미확인 값은 항상 맨 아래에 둡니다.</p>
+    <div class="scroll"><table>
+      <caption class="sr">동종 기업 비교표 (예시 데이터)</caption>
+      <thead><tr>
+        <th scope="col">기업</th>
+        ${cols.map(([k,t])=>`<th scope="col" class="num" aria-sort="${ariaSort(k)}"><button type="button" data-act="sort" data-v="${k}">${t}${key===k?(dir==='asc'?' ▲':' ▼'):''}</button></th>`).join('')}
+      </tr></thead>
+      <tbody>${rows.map(r=>`<tr><th scope="row">${r.n}</th>
+        <td class="num">${fmtNum(r.rev)}</td><td class="num">${r.opm===null?'<span class="unknown">미확인</span>':r.opm.toFixed(1)}</td>
+        <td class="num">${r.roe===null?'<span class="unknown">미확인</span>':r.roe.toFixed(1)}</td><td class="num">${r.debt===null?'<span class="unknown">미확인</span>':r.debt.toFixed(1)}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </section>`;
+}
+
+/* ---------- 판단 기록·복기 ---------- */
+function journalScreen(){
+  const u = S.st.journal==='unknown';
+  const records = [
+    {d:'2026-06-14', j:'관찰 중', fact:'영업이익률 15.0% 확인 (2026년 2분기)', q:'상승이 일회성 비용 감소 때문인지 확인했나요?'},
+    {d:'2026-02-10', j:'추가 확인 필요', fact:'부채비율 45.5% 확인 (2025년 말)', q:'차입 증가가 설비 투자와 연결되는지 확인했나요?'}
+  ];
+  const body = wrapState('journal', ()=>`
+    <div class="grid2">
+      <section class="card stack" aria-labelledby="ev-h">
+        <h3 id="ev-h">분석 근거 (자동 요약 아님)</h3>
+        <p class="stat-note">기업 분석 화면에서 직접 고른 항목만 옮겨 와요. 분석 결과 전체는 자동으로 저장되지 않아요.</p>
+        <div class="inset stack">
+          <div class="row"><strong style="color:var(--color-text-strong)">가상기업 A · 영업이익률</strong><span class="num">${u?'<span class="unknown">미확인</span>':'15.2%'}</span></div>
+          <p class="muted">2026년 3분기 · 기준 시점 2026-09-30 · 예시</p>
+          <div class="row"><strong style="color:var(--color-text-strong)">ROE</strong><span class="unknown">미확인</span></div>
+          <p class="muted">확인된 값이 없어 기록에 넣지 않았어요.</p>
+        </div>
+      </section>
+      <section class="card stack" aria-labelledby="rec-form-h">
+        <h3 id="rec-form-h">내 판단 기록 (직접 작성)</h3>
+        <fieldset style="border:0;padding:0;margin:0;min-width:0">
+          <legend class="sec" style="margin-bottom:6px">판단 상태 (기록용 선택)</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="jstate" value="watch" checked> 관찰 중</label>
+            <label><input type="radio" name="jstate" value="check"> 추가 확인 필요</label>
+            <label><input type="radio" name="jstate" value="hold"> 보류</label>
+            <label><input type="radio" name="jstate" value="close"> 기록 종료</label>
+          </div>
+        </fieldset>
+        <label class="field" for="j-why">판단 이유 (내 말로)<textarea id="j-why" placeholder="예: 이익률 개선 원인을 한 번 더 확인하고 싶어요."></textarea></label>
+        <label class="field" for="j-miss">아직 확인하지 않은 것<textarea id="j-miss" placeholder="예: 일회성 비용 여부"></textarea></label>
+        <div class="row">
+          <button type="button" class="primary" data-act="save">기록하기</button>
+          <span class="muted">직접 저장할 때만 기록됩니다. 분석 결과는 자동으로 저장되지 않아요.</span>
+        </div>
+        <p class="live" role="status">${S.saveMsg}</p>
+      </section>
+    </div>
+    <section class="card stack" aria-labelledby="rv-h">
+      <h3 id="rv-h">복기: 당시 판단과 이후 확인된 사실</h3>
+      <p class="stat-note">복기는 원래 기록을 바꾸지 않아요. 새 메모로 덧붙입니다. 결과를 판정하지 않고 차이만 보여줘요.</p>
+      <div class="scroll"><table>
+        <caption class="sr">판단 기록과 이후 확인된 사실 비교 (예시)</caption>
+        <thead><tr><th scope="col">기록 시점</th><th scope="col">당시 판단</th><th scope="col">이후 확인된 사실</th><th scope="col">다시 볼 질문</th></tr></thead>
+        <tbody>${records.map(r=>`<tr><th scope="row" class="num" style="text-align:left">${r.d}</th><td><span class="badge neutral">${r.j}</span></td><td>${r.fact}</td><td>${r.q}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </section>
+  `);
+  return `
+    ${pageHead('판단 기록·복기','분석과 내 판단을 나눠 남기고, 나중에 차이를 다시 봅니다.', `<span class="mark">예시 데이터</span>`)}
+    ${stateBar('journal')}
+    ${body}`;
+}
+
+/* ---------- Before · After ---------- */
+function thumbBefore(){
+  return `<svg class="thumb" viewBox="0 0 200 120" role="img" aria-label="v0.1 썸네일: 상단 카드 3개와 하단 목록"><title>v0.1 썸네일</title>
+    <rect x="6" y="6" width="188" height="108" fill="#e9ecef" rx="6"/><rect x="12" y="12" width="56" height="28" fill="#fff" rx="4"/><rect x="72" y="12" width="56" height="28" fill="#fff" rx="4"/><rect x="132" y="12" width="56" height="28" fill="#fff" rx="4"/>
+    <rect x="12" y="48" width="176" height="60" fill="#fff" rx="4"/><rect x="20" y="58" width="120" height="6" fill="#b0b8c1"/><rect x="20" y="72" width="90" height="6" fill="#b0b8c1"/><rect x="20" y="86" width="150" height="6" fill="#b0b8c1"/></svg>`;
+}
+function thumbAfter(kind){
+  if(kind==='market') return `<svg class="thumb" viewBox="0 0 200 120" role="img" aria-label="v0.2 시장 썸네일: 시장 지도와 상대강도 목록"><title>v0.2 시장 썸네일</title><rect x="6" y="6" width="188" height="108" fill="#fff" rx="6" stroke="#d1d6db"/><rect x="12" y="14" width="100" height="92" fill="#1d64d8"/><rect x="114" y="14" width="74" height="44" fill="#e8f0fd"/><rect x="114" y="62" width="74" height="16" fill="#fff1d6"/><rect x="114" y="82" width="74" height="24" fill="#e9ecef"/></svg>`;
+  if(kind==='company') return `<svg class="thumb" viewBox="0 0 200 120" role="img" aria-label="v0.2 기업 썸네일: KPI 4칸과 막대·선 차트"><title>v0.2 기업 썸네일</title><rect x="6" y="6" width="188" height="108" fill="#fff" rx="6" stroke="#d1d6db"/><rect x="12" y="12" width="40" height="18" fill="#e9ecef"/><rect x="58" y="12" width="40" height="18" fill="#e9ecef"/><rect x="104" y="12" width="40" height="18" fill="#e9ecef"/><rect x="150" y="12" width="38" height="18" fill="#e9ecef"/><rect x="16" y="42" width="14" height="60" fill="#1d64d8"/><rect x="36" y="56" width="14" height="46" fill="#1d64d8"/><rect x="56" y="48" width="14" height="54" fill="#1d64d8"/><rect x="76" y="62" width="14" height="40" fill="#1d64d8"/><polyline points="100,80 124,66 148,58 172,50" fill="none" stroke="#8a4a00" stroke-width="2"/></svg>`;
+  return `<svg class="thumb" viewBox="0 0 200 120" role="img" aria-label="v0.2 판단 썸네일: 근거 영역, 기록 폼, 복기 표"><title>v0.2 판단 썸네일</title><rect x="6" y="6" width="188" height="108" fill="#fff" rx="6" stroke="#d1d6db"/><rect x="12" y="12" width="76" height="92" fill="#f2f4f6" rx="4"/><rect x="96" y="12" width="92" height="50" fill="#fff" stroke="#d1d6db" rx="4"/><rect x="104" y="70" width="40" height="12" fill="#1d64d8" rx="3"/><rect x="96" y="86" width="92" height="18" fill="#e9ecef" rx="3"/></svg>`;
+}
+function baScreen(){
+  const rows = [
+    {k:'market', name:'시장 탐색', before:'가상 색 타일 6개와 등락률 목록. 화면 위계가 평평하고 면적과 색의 뜻이 적혀 있지 않아요. 상대강도 사분면은 축 설명이 짧아요.',
+      after:'A·B·C 세 안을 나란히 비교하고 B를 추천으로 표시. 면적·색·숫자와 계산식을 함께 보여주고, 상대강도는 중립 4분류로 바꿨어요.',
+      chart:'히트맵 색 강도 → 등락률 숫자 병기, 사분면은 축 제목과 기준선 추가.',
+      inter:'타일 클릭 한 가지 → 드릴 경로와 목록 상호작용 3종 탐색. 분석으로 가는 버튼 1개.',
+      copy:'"상승 종목" 같은 단정형 → "기준 대비 강한 산업"처럼 중립 용어와 해석 주의 한 줄.'},
+    {k:'company', name:'기업 분석', before:'KPI 3개와 분기 막대 차트, 실적 표. 결측이 0처럼 보이고 근거 위치가 화면 아래 숨어 있어요.',
+      after:'KPI 4개를 기간·전년 대비와 함께 표시. 매출 막대와 영업이익률 선을 축 제목과 단위로 분리하고, 표와 출처 타임라인을 묶었어요.',
+      chart:'결측은 "미확인" 라벨로 표시, 표는 정렬 가능, 숫자는 오른쪽 정렬과 tabular 숫자.',
+      inter:'Lens는 자동 기본 + 보조 칩. 정렬 헤더와 표로 보기 접기 추가.',
+      copy:'"정보 제공용 · 투자 권유 아님" 같은 짧은 면책을 결과 아래 고정.'},
+    {k:'journal', name:'판단 기록·복기', before:'근거와 판단 입력이 한 열에 섞여 있고, 저장 버튼이 어떤 동작인지 불분명해요.',
+      after:'근거(옮겨 온 항목만)와 판단 입력을 두 영역으로 나누고, 기록하기 버튼은 직접 눌러야만 기록돼요. 복기는 당시 판단과 확인된 사실을 표로 비교.',
+      chart:'복기 표는 판정 색 대신 중립 배지와 텍스트 사용.',
+      inter:'저장은 명시적 버튼 한 번. 자동 저장 없음.',
+      copy:'"직접 저장할 때만 기록됩니다" 문구를 버튼 바로 옆에 고정.'}
+  ];
+  return `
+  ${pageHead('Before · After (v0.1 → v0.2)','같은 Finance 화면을 v0.1 기준선과 v0.2 시안으로 나란히 비교합니다.', `<span class="mark">예시 데이터</span>`)}
+  <div class="stack">${rows.map(r=>`
+    <section class="card stack" aria-labelledby="ba-${r.k}">
+      <div class="row"><h3 id="ba-${r.k}">${r.name}</h3><span class="badge neutral">위계 · 차트 · 상호작용 · 문구</span></div>
+      <div class="grid2">
+        <div class="inset stack">
+          <span class="sec">Before · v0.1</span>
+          ${thumbBefore()}
+          <p class="cmp"><strong>위계·차트:</strong> ${r.before}</p>
+        </div>
+        <div class="inset stack">
+          <span class="sec">After · v0.2</span>
+          ${thumbAfter(r.k)}
+          <p class="cmp"><strong>위계·차트:</strong> ${r.after}</p>
+          <p class="cmp"><strong>차트 처리:</strong> ${r.chart}</p>
+          <p class="cmp"><strong>상호작용:</strong> ${r.inter}</p>
+          <p class="cmp"><strong>문구:</strong> ${r.copy}</p>
+        </div>
+      </div>
+    </section>`).join('')}
+  </div>`;
+}
+
+/* ---------- 설계 노트 ---------- */
+function notesScreen(){
+  return `
+  ${pageHead('설계 노트','레퍼런스에서 흡수한 것, 복제하지 않은 것, 계약 충돌, 예시 데이터 정책입니다.')}
+  <section class="card stack" aria-labelledby="n-ref">
+    <h3 id="n-ref">흡수한 강점과 우리 식 변환</h3>
+    <div class="scroll"><table>
+      <caption class="sr">레퍼런스별 흡수 강점 (설계 노트)</caption>
+      <thead><tr><th scope="col">레퍼런스</th><th scope="col">흡수한 강점</th><th scope="col">우리 식 변환</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">앤트위키 (탐색 구조)</th><td>시장 → 산업 → 테마 → 종목 단계 탐색, 다대다 관계</td><td>시장 탭을 바로 추가하지 않고 기업 분석 진입 경로와 테마 칩으로 표현. 트리 컴포넌트는 만들지 않음.</td></tr>
+        <tr><th scope="row">앤트위키 (히트맵)</th><td>면적 = 규모, 색 = 변화 방향</td><td>색만으로 방향을 전달하지 않고 칸 안에 등락률 숫자 병기. 색 방향 규칙은 UNKNOWN.</td></tr>
+        <tr><th scope="row">앤트위키 (상대강도)</th><td>4분류, 계산식과 해석 주의</td><td>주도·부상·둔화·소외 중립 용어. "과열" 같은 단정 표현 없음. 산식과 주의 1줄을 함께 노출.</td></tr>
+        <tr><th scope="row">쓰론 (분석 관점)</th><td>관점 선택과 구조화된 결과</td><td>자동 Lens를 기본으로 두고 보조 칩 2~3개만. 분석팀 명칭 대신 우리 Lens 명칭.</td></tr>
+        <tr><th scope="row">쓰론 (결과 표시)</th><td>표 + 차트 + 근거 원문 링크를 한 응답에</td><td>기존 KPI·차트·표·출처 블록 구성 재사용. 출처는 문구로 표시하고 원문 링크는 연결 확정 후.</td></tr>
+        <tr><th scope="row">토스 (문구 기준)</th><td>무엇이 실패했고 무엇이 보존되는지 말하는 오류 문구</td><td>보존 여부는 실제로 보장될 때만 씀. 시안은 "입력 내용은 그대로 남아 있어요" 같은 문구를 설명용으로만 사용.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="card stack" aria-labelledby="n-forbid">
+    <h3 id="n-forbid">복제하지 않은 것 (금지 사항)</h3>
+    <ul class="rat">
+      <li>레퍼런스의 화면 명칭, 레이아웃, 아이콘, 카드 외형, 브랜드 그래픽은 쓰지 않았어요.</li>
+      <li>산업·테마 분류 데이터와 종목 설명은 모두 가상 목업이에요. 크롤링이나 적재는 없어요.</li>
+      <li>매매 실행 라벨, 목표 가격, 손절 가격, 수량·비중 추천, 투자 권유 문구는 넣지 않았어요.</li>
+      <li>3D, 영상, 이미지 없이 SVG와 CSS 2D만 썼어요.</li>
+    </ul>
+  </section>
+  <section class="grid2">
+    <div class="card stack" aria-labelledby="n-comp">
+      <h3 id="n-comp">공통 컴포넌트·패턴 후보</h3>
+      <ul class="rat">
+        <li>KPI 카드: 값, 단위, 기간, 전년 대비를 한 블록에. 결측은 "미확인".</li>
+        <li>분석 차트: 축 제목과 단위, 표로 보기 대체 제공.</li>
+        <li>동종 비교 표: 정렬 헤더, 숫자 오른쪽 정렬, 미확인은 맨 아래.</li>
+        <li>출처 타임라인: 공시 날짜, 기준 시점, 출처 문구 함께.</li>
+        <li>상대강도 4분류 배지: 주도·부상·둔화·소외.</li>
+        <li>예시 데이터 배지와 계산식 블록.</li>
+        <li>Lens 칩: 자동 기본 + 보조 선택.</li>
+        <li>판단 기록 폼: 명시 저장 버튼 + "직접 저장할 때만 기록됩니다" 문구.</li>
+      </ul>
+    </div>
+    <div class="card stack" aria-labelledby="n-conf">
+      <h3 id="n-conf">계약 충돌 목록</h3>
+      <ol class="rat">
+        <li><strong>시장 탭 추가 = IA 변경.</strong> Primary는 검토·저널 2탭 고정. Owner 결정 필요. 시안은 기업 분석 하위 진입으로 제시.</li>
+        <li><strong>실시간 데이터 미구현.</strong> 지연 종가 기준으로 시작하고 기준 시각을 표시. 실시간 시세·캔들 없음.</li>
+        <li><strong>보유 자산 연결 미구현.</strong> 산업 비중·포트폴리오 노출은 P1 이후.</li>
+        <li><strong>색 방향 규칙 UNKNOWN.</strong> 상승·하락 색은 정책 미확정. 숫자 병기 + Owner 확인 전 임시 색.</li>
+        <li><strong>자동 저장 금지.</strong> AI 분석 결과 자동 저장, 자동 기록 생성 없음. 기록하기는 직접 눌러야 함.</li>
+        <li><strong>행동 라벨 강조 금지.</strong> 판단 상태는 기록용 선택이며 실행 버튼처럼 강조하지 않음.</li>
+        <li><strong>단정 표현 금지.</strong> 확인형 문체 유지.</li>
+        <li><strong>예약 알림·브리핑 보류.</strong> P2 이후.</li>
+        <li><strong>결측 = 미확인.</strong> 0으로 표시하지 않음. ROE 등 값이 없는 항목은 그대로 미확인.</li>
+        <li><strong>시간대 이름 노출 금지.</strong> 날짜 표기는 date 규칙을 따름.</li>
+        <li><strong>산업·테마 데이터 실사용 보류.</strong> 공급자 미정. 목업으로만 그림.</li>
+        <li><strong>상대강도 산식·기간 UNKNOWN.</strong> 시안 산식은 가정.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="card stack" aria-labelledby="n-policy">
+    <h3 id="n-policy">예시 데이터 정책</h3>
+    <ul class="rat">
+      <li>화면의 모든 수치, 기업명(가상기업 A~G), 산업·테마 이름, 날짜는 예시예요.</li>
+      <li>각 데이터 블록에 "예시 데이터" 표시를 붙이고, 상단에 "예시 데이터 · 실제 시세 아님" 배지를 고정했어요.</li>
+      <li>실제 개인 금융 정보, 계좌, 실명 정보는 포함하지 않았어요.</li>
+      <li>데이터 없음·오류·미확인 상태는 별도 시연 상태로만 보여줘요. 실제 연결 상태가 아니에요.</li>
+    </ul>
+  </section>
+  <section class="card stack" aria-labelledby="n-checks">
+    <h3 id="n-checks">검증 상태</h3>
+    <p class="cmp">렌더 확인 결과와 미실행 항목은 보고서 본문에 기록합니다. 실제 기기 검증, 독립 검수, 실제 링크 연결은 NOT_RUN이에요.</p>
+  </section>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const app=document.getElementById('app');
+  let html='';
+  const tabs={market:marketScreen, company:companyScreen, journal:journalScreen, ba:baScreen, notes:notesScreen};
+  html = tabs[S.tab]();
+  app.innerHTML = html;
+  document.querySelectorAll('[data-act="tab"]').forEach(b=>b.setAttribute('aria-current', String(b.dataset.v===S.tab)));
+  document.querySelectorAll('[data-act="width"]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===S.width)));
+  document.querySelectorAll('[data-act="theme"]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.v===S.theme)));
+  const frame=document.getElementById('frame');
+  frame.className='frame '+(S.width==='mob'?'mob':'desk');
+  document.documentElement.dataset.theme=S.theme;
+  document.documentElement.classList.toggle('dark', S.theme==='dark');
+}
+const keyOf = el => [el.dataset.act, el.dataset.v||'', el.dataset.k||'', el.dataset.lv||'', el.dataset.i||''].join('|');
+function refocus(key){
+  if(!key) return;
+  const el=[...document.querySelectorAll('[data-act]')].find(x=>keyOf(x)===key);
+  if(el) el.focus({preventScroll:true});
+}
+document.addEventListener('click', e=>{
+  const b=e.target.closest('[data-act]'); if(!b) return;
+  const a=b.dataset.act, v=b.dataset.v;
+  const key=keyOf(b);
+  if(a==='tab'){ S.tab=v; }
+  else if(a==='width'){ S.width=v; }
+  else if(a==='theme'){ S.theme=v; }
+  else if(a==='alt'){ S.alt=v; }
+  else if(a==='st'){ S.st[b.dataset.k]=v; }
+  else if(a==='sort'){ S.sort = S.sort.key===v ? {key:v, dir:S.sort.dir==='desc'?'asc':'desc'} : {key:v, dir:'desc'}; }
+  else if(a==='lens'){ S.lensSub=[]; }
+  else if(a==='lensSub'){ S.lensSub = S.lensSub.includes(v) ? S.lensSub.filter(x=>x!==v) : [...S.lensSub, v]; }
+  else if(a==='drill'){
+    const i=Number(b.dataset.i), lv=b.dataset.lv;
+    if(lv==='ind'){ S.drill={ind:i, theme:0, stock:0}; }
+    else if(lv==='theme'){ S.drill.theme=i; S.drill.stock=0; }
+    else if(lv==='stock'){ S.drill.stock=i; }
+  }
+  else if(a==='save'){ S.saveMsg='시안이라 실제로 저장되지 않았어요. 실제 기록은 저장 기능이 연결된 뒤에 남아요.'; }
+  render();
+  refocus(key);
+});
+render();
+</script>
+</body>
+</html>
