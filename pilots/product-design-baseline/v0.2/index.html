@@ -74,6 +74,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background
     <h1>3개 제품 Product Design 고도화 탐색 · v0.2 비교</h1>
     <p class="muted">목적: v0.1에 배치된 기능을 상용 품질 수준으로 끌어올리는 v0.2 탐색 시안을 Finance, Carelog, Dev AI 세 제품 기준으로 한 곳에서 비교합니다.</p>
     <span class="badge">탐색 시안 · 규범·제품 계약 아님 · Owner 승인 전 FE 구현 금지</span>
+    <p><span class="badge">방향 승인(2026-12-10)</span> 최종 상용 디자인이 아니라 방향만 승인되었습니다. FE 구현은 미승인입니다.</p>
     <p class="muted">모든 수치·인물·계정·기업명은 예시 데이터입니다.</p>
   </div>
   <button type="button" class="toggle" id="themeBtn" aria-pressed="false">다크 모드 켜기</button>
@@ -107,20 +108,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background
 
   <p class="lbl">추천 대안</p>
   <div class="rec">
-    <p><strong>B · 산업·테마 강도 (목록 + 사분면)</strong></p>
+    <p><strong>추천 결합안 (A+B): 시장 조망(A 히트맵) + 상세 탐색(B 목록·사분면)</strong></p>
     <ul>
-      <li>이유: 상대강도 4분류를 목록으로 보여줘, 색 방향 규칙이 확정되지 않아도 읽힙니다.</li>
-      <li>이유: 테마가 여러 산업에 걸친 종목을 칩과 목록으로 그대로 보여줘 다대다 관계를 트리에 가두지 않습니다.</li>
-      <li>이유: 기존 목록·칩 구성을 재사용해 새 차트 라이브러리나 IA 변경 없이 시작할 수 있습니다.</li>
-      <li>버리는 것: 시장 전체를 한눈에 보는 면적 감각과 규모 비교(A 안의 장점).</li>
-      <li>A를 고르지 않은 이유: 색 방향 정책이 미확정이고, 모바일에서 작은 칸 글자가 읽기 어렵습니다.</li>
-      <li>C를 고르지 않은 이유: 단계 이동은 명확하지만 여러 산업을 한 화면에서 비교하기 어렵습니다.</li>
+      <li>이유: 상단 히트맵으로 시장 규모와 방향을 먼저 보고, 하단 목록·사분면에서 상대강도 4분류와 산업 값을 읽습니다. 두 블록 모두 숫자를 병기해 색 방향 규칙이 미정이어도 읽힙니다.</li>
+      <li>이유: 기존 목록·칩 구성과 분석 화면 진입 방식을 재사용합니다. 새 차트 라이브러리는 없습니다.</li>
+      <li>B 단독을 구성 요소로 둔 이유: 목록만으로는 규모 감각이 약하고, 그 빈칸을 A 조망이 채웁니다.</li>
+      <li>숨은 비용: 한 화면이 길어지고, 두 블록의 숫자가 어긋나지 않도록 같은 데이터 원천이 필요합니다. 시세 원천은 미정입니다.</li>
+      <li>방향 승인(2026-12-10): Owner가 시장 히트맵 유지를 승인했습니다. 시장 탭 추가와 IA 변경, 시세 원천, 상대강도 계산 계약은 Finance Main이 기존 RPL-293·301·300을 재사용해 확정합니다.</li>
     </ul>
+    <p class="muted">인계 문서: <a href="./handoff-finance.md">handoff-finance.md</a></p>
   </div>
 
   <p class="lbl">Before → After 핵심</p>
   <ul>
-    <li>시장 탐색: 가상 색 타일과 등락률 목록 → A·B·C 세 안을 나란히 비교하고 B를 추천으로 표시. 면적·색·숫자와 계산식을 함께 보여주고 상대강도는 중립 4분류로 바꿈.</li>
+    <li>시장 탐색: 가상 색 타일과 등락률 목록 → 히트맵 조망과 강도 목록·사분면을 결합한 안을 기본으로 두고, A·B·C 안도 개별로 볼 수 있음. 면적·색·숫자와 계산식을 함께 보여주고 상대강도는 중립 4분류로 바꿈.</li>
     <li>기업 분석: KPI 3개와 분기 막대만 있고 결측이 0처럼 보임 → KPI 4개를 기간·전년 대비와 함께 표시, 결측은 "미확인", 매출 막대와 영업이익률 선은 축 제목으로 분리, 표와 출처 타임라인을 묶음.</li>
     <li>판단 기록·복기: 근거와 판단 입력이 한 열에 섞임 → 근거와 판단 입력을 두 영역으로 나누고, 기록하기는 직접 눌러야만 저장. 자동 저장 없음.</li>
   </ul>
@@ -310,12 +311,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background
 <div class="box">
   <h3>확인된 것 (scratch 자체 렌더 검사)</h3>
   <ul>
-    <li>Finance: 20조합 확인, overflow 0, pageerror 0</li>
+    <li>Finance: 20조합 확인, overflow 0, pageerror 0 (결합안 반영 뒤 1280·375 라이트 렌더와 탭 클릭 데모를 다시 확인)</li>
     <li>Carelog: 32조합 확인, overflow 0, pageerror 0</li>
     <li>Dev AI: 128조합 확인, overflow 0, pageerror 0</li>
+    <li>검증 범위 주의: `verification/run-gate.sh`는 `preview/screens`, `preview/candidates`, `tokens`만 검사하며 `pilots/` HTML은 검사하지 않았습니다. 따라서 게이트 실패 0은 이 시안들이 규범을 지킨다는 증거가 아닙니다.</li>
     <li>이 비교 페이지: 1280·375 × 라이트·다크 4조합 확인, overflow 0, pageerror 0, 이미지 6개 로드 확인, 외부 요청 0 (작성 세션 1회 검사)</li>
   </ul>
   <p class="muted">위 검사는 작성 세션에서 실행한 자체 검사이며, 독립 검수가 아닙니다.</p>
+  <p class="lbl">인계 · 매핑 문서</p>
+  <ul>
+    <li><a href="./handoff-finance.md">handoff-finance.md</a>: Finance 방향 승인 범위와 남은 결정</li>
+    <li><a href="./handoff-carelog.md">handoff-carelog.md</a>: Carelog 방향 승인 범위와 남은 결정</li>
+    <li><a href="./handoff-devai.md">handoff-devai.md</a>: Dev AI 방향 승인 범위와 남은 결정</li>
+    <li><a href="./token-mapping.md">token-mapping.md</a>: hex 색 → 토큰 매핑 표</li>
+  </ul>
 </div>
 <div class="box">
   <h3>NOT_RUN (실행하지 않음)</h3>

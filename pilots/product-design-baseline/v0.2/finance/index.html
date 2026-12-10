@@ -164,7 +164,7 @@ ol.rat li,ul.rat li{margin:4px 0}
 <div id="live" class="sr" aria-live="polite"></div>
 <script>
 /* ---------- state ---------- */
-const S = { tab:'market', alt:'B', width:'desk', theme:'light',
+const S = { tab:'market', alt:'AB', mkPick:'', width:'desk', theme:'light',
   st:{market:'ok', company:'ok', journal:'ok'},
   sort:{key:'opm', dir:'desc'},
   lensSub:[],
@@ -266,16 +266,16 @@ function squarify(items, x, y, w, h){
 }
 function heatClass(c){ if(c>=2) return ['heat-up-strong','heat-up-strong-text']; if(c>=0.5) return ['heat-up-soft','heat-up-soft-text']; if(c>-0.5) return ['heat-flat','heat-flat-text']; if(c>-2) return ['heat-down-soft','heat-down-soft-text']; return ['heat-down-strong','heat-down-strong-text']; }
 
-function altA(unk){
+function altA(unk, compact){
   const data = unk ? MARKET.map(m=>({...m, c:null})) : MARKET;
   const rects = squarify([...MARKET].sort((a,b)=>b.v-a.v), 0, 0, 640, 320);
   const tiles = rects.map(r=>{
     const d = data.find(m=>m.n===r.n);
     const [fill, txt] = d.c===null ? ['heat-flat','heat-flat-text'] : heatClass(d.c);
     const big = r.w>110 && r.h>60;
-    return `<g><title>${esc(r.n)} 등락률 ${d.c===null?'미확인':fmtPct(d.c)}, 시가총액 비중 ${r.v}% (예시)</title>
+    return `<g data-act="mkpick" data-v="${esc(r.n)}" style="cursor:pointer"><title>${esc(r.n)} 등락률 ${d.c===null?'미확인':fmtPct(d.c)}, 시가총액 비중 ${r.v}% (예시)</title>
       <rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}" fill="var(--${fill})" stroke="var(--color-surface-card)" stroke-width="3"/>
-      ${big?`<text x="${(r.x+10).toFixed(1)}" y="${(r.y+22).toFixed(1)}" font-size="13" font-weight="700" fill="var(--${txt})">${esc(r.n)}</text>
+      ${big?`<text x="${(r.x+10).toFixed(1)}" y="${(r.y+22).toFixed(1)}" font-size="12" font-weight="700" fill="var(--${txt})">${esc(r.n)}</text>
       <text x="${(r.x+10).toFixed(1)}" y="${(r.y+42).toFixed(1)}" font-size="12" fill="var(--${txt})" style="font-variant-numeric:tabular-nums">${d.c===null?'미확인':fmtPct(d.c)} · 비중 ${r.v}%</text>`
       :`<text x="${(r.x+6).toFixed(1)}" y="${(r.y+16).toFixed(1)}" font-size="12" font-weight="700" fill="var(--${txt})">${esc(r.n)} ${d.c===null?'미확인':fmtPct(d.c)}</text>`}
     </g>`;
@@ -288,19 +288,33 @@ function altA(unk){
       <desc id="ta-d">칸 면적은 시가총액 비중, 색과 숫자는 등락률. 상세 값은 아래 표에서 확인할 수 있어요.</desc>
       ${tiles}
     </svg></div>
-    <div class="legend" role="list" aria-label="색 범례">
+    ${compact?'':`<div class="legend" role="list" aria-label="색 범례">
       <span role="listitem"><span class="sw" style="background:var(--heat-up-strong)"></span>+2% 이상</span>
       <span role="listitem"><span class="sw" style="background:var(--heat-up-soft)"></span>+0.5~+2%</span>
       <span role="listitem"><span class="sw" style="background:var(--heat-flat)"></span>−0.5~+0.5%</span>
       <span role="listitem"><span class="sw" style="background:var(--heat-down-soft)"></span>−2~−0.5%</span>
       <span role="listitem"><span class="sw" style="background:var(--heat-down-strong)"></span>−2% 이하</span>
-    </div>
-    <div class="formula">
+    </div>`}
+    ${compact?'':`<div class="formula">
       <div>등락률 = (기준 시각 종가 ÷ 전 거래일 종가 − 1) × 100</div>
       <div>면적 = 산업 시가총액 합 ÷ 전체 시가총액 합 · 기준: 2026년 12월 9일 종가 (예시)</div>
       <div>색 방향(상승·하락을 어떤 색으로 나타낼지)은 정책에 없어 <strong>UNKNOWN</strong>이에요. Owner 확인 전 임시 색입니다.</div>
-    </div>
-    ${detailTable(MARKET.map(m=>({n:m.n, v:m.v, c:unk?null:m.c})), '시장 지도 값 표')}
+    </div>`}
+    ${compact?'':detailTable(MARKET.map(m=>({n:m.n, v:m.v, c:unk?null:m.c})), '시장 지도 값 표')}
+  </div>`;
+}
+function altAB(unk){
+  return `
+  <div class="stack">
+    <section class="stack" aria-labelledby="ab-top">
+      <div class="row"><h3 id="ab-top">1. 시장 조망 (A 히트맵 · 요약)</h3><span class="badge rec">추천 결합</span></div>
+      <p class="muted">칸을 누르면 아래 목록에서 해당 산업이 강조됩니다. 데모 동작이며 실제 필터가 아닙니다.</p>
+      ${altA(unk, true)}
+    </section>
+    <section class="stack" aria-labelledby="ab-bot">
+      <h3 id="ab-bot">2. 상세 탐색 (B 강도 목록 · 사분면)</h3>
+      ${altB(unk)}
+    </section>
   </div>`;
 }
 function detailTable(rows, cap){
@@ -329,9 +343,10 @@ function altB(unk){
   <div class="grid2">
     <div class="stack">
       <h3>산업 상대강도 목록</h3>
+      <p class="stat-note">${S.mkPick?`히트맵에서 선택: ${esc(S.mkPick)} (데모: 목록 강조만)`:'히트맵 칸을 누르면 해당 산업을 강조합니다 (데모)'}</p>
       <p class="muted">네 가지 분류는 중립 용어예요. 상대강도가 높다는 말은 기준 대비 강하다는 뜻이며, 절대 수익률이 높다는 뜻이 아니에요.</p>
       <div class="stack" role="list">
-        ${RS.map(p=>`<div role="listitem" class="row inset" style="padding:8px 12px"><span><strong style="color:var(--color-text-strong)">${p.n}</strong> <span class="muted">상대강도 ${unk?'미확인':p.x} · 5거래일 ${unk?'미확인':fmtPt(p.y)}</span></span><span class="row" style="gap:8px">${unk?'':spark(gen(RS.indexOf(p)+0.7), p.n+' 20일 추세 (예시)')}<span class="badge ${chipBadge[cls(p)]}">${cls(p)}</span></span></div>`).join('')}
+        ${RS.map(p=>`<div role="listitem" class="row inset" style="padding:8px 12px;${S.mkPick===p.n?'outline:2px solid var(--color-brand-strong);outline-offset:-2px':''}"><span><strong style="color:var(--color-text-strong)">${p.n}</strong> <span class="muted">상대강도 ${unk?'미확인':p.x} · 5거래일 ${unk?'미확인':fmtPt(p.y)}</span></span><span class="row" style="gap:8px">${unk?'':spark(gen(RS.indexOf(p)+0.7), p.n+' 20일 추세 (예시)')}<span class="badge ${chipBadge[cls(p)]}">${cls(p)}</span></span></div>`).join('')}
       </div>
       <div class="formula">
         <div>상대강도 = 산업 수익률 순위 백분위 (20거래일 · 시안 가정 산식)</div>
@@ -398,6 +413,7 @@ function altC(){
 function marketScreen(){
   const unk = S.st.market==='unknown';
   const alts = {
+    AB:{t:'추천 결합안 (A+B)', body: altAB(unk)},
     A:{t:'A · 시장 지도 (히트맵)', body: altA(unk)},
     B:{t:'B · 산업·테마 강도 (목록 + 사분면)', body: altB(unk)},
     C:{t:'C · 드릴 경로 (시장 › 산업 › 테마 › 종목)', body: altC()}
@@ -411,18 +427,20 @@ function marketScreen(){
   return `
   ${pageHead('시장 탐색','시장 흐름을 보고 분석할 산업과 기업을 고릅니다.', `<span class="mark">예시 데이터 · 실제 시세 아님</span>`)}
   ${stateBar('market')}
-  <div class="tabs" role="group" aria-label="탐색 안 선택 (A·B·C)">
-    ${['A','B','C'].map(k=>`<button type="button" data-act="alt" data-v="${k}" aria-pressed="${S.alt===k}">${alts[k].t}${k==='B'?' · 추천':''}</button>`).join('')}
+  <div class="tabs" role="group" aria-label="탐색 안 선택 (결합안·A·B·C)">
+    ${['AB','A','B','C'].map(k=>`<button type="button" data-act="alt" data-v="${k}" aria-pressed="${S.alt===k}">${alts[k].t}${k==='AB'?' · 추천':''}${k==='B'?' · 결합안 구성 요소':''}</button>`).join('')}
   </div>
   ${body}
   <section class="card stack" aria-labelledby="rec-h">
-    <div class="row"><h3 id="rec-h">추천 안: B · 산업·테마 강도</h3><span class="badge rec">추천</span></div>
+    <div class="row"><h3 id="rec-h">추천 안: A + B 결합 (시장 조망 + 상세 탐색)</h3><span class="badge rec">추천</span></div>
     <ol class="rat">
-      <li>상대강도 4분류를 목록으로 보여줘, 색 방향 규칙이 확정되지 않아도 읽을 수 있어요.</li>
-      <li>테마가 여러 산업에 걸친 종목을 칩과 목록으로 그대로 표시해, 다대다 관계를 트리로 가두지 않아요.</li>
-      <li>기존 목록·칩 구성과 분석 화면 진입 방식을 재사용해, 새 차트 라이브러리나 IA 변경 없이 시작할 수 있어요.</li>
+      <li>상단 A 히트맵으로 시장 전체의 규모와 방향을 먼저 보고, 하단 B 목록·사분면에서 상대강도 4분류와 산업 값을 읽어요.</li>
+      <li>색 방향 규칙이 확정되지 않아도 두 블록 모두 칸 안 숫자와 목록 숫자로 읽을 수 있어요.</li>
+      <li>기존 목록·칩 구성과 분석 화면 진입 방식을 재사용해요. 새 차트 라이브러리는 없어요.</li>
     </ol>
-    <p class="sec"><strong>포기하는 것:</strong> 시장 전체를 한눈에 보는 면적 감각과 규모 비교. A의 장점을 잃어요.</p>
+    <p class="sec"><strong>B 단독을 구성 요소로 둔 이유:</strong> 목록만으로는 시장 규모 감각이 약해요. 그 빈칸을 A 조망이 채워요.</p>
+    <p class="sec"><strong>숨은 비용:</strong> 한 화면이 길어지고, 두 블록의 숫자가 어긋나지 않도록 같은 데이터 원천을 써야 해요. 시세 원천은 미정이에요.</p>
+    <p class="sec"><strong>A 단독을 고르지 않은 이유:</strong> 색만으로 상대강도를 읽기 어렵고, 모바일에서 작은 칸 글자가 읽기 어려워요.</p>
     <p class="sec"><strong>A를 고르지 않은 이유:</strong> 색 방향 정책이 미확정이고, 모바일에서 작은 칸 글자가 읽기 어려워요.</p>
     <p class="sec"><strong>C를 고르지 않은 이유:</strong> 단계 이동은 명확하지만, 한 화면에서 여러 산업을 비교하기 어려워요.</p>
     <div class="row"><span class="stat-note">추천은 설계 탐색 결정 제안이며 Owner 확정 전입니다. 시장 탭 추가는 IA 변경이라 Owner 결정이 필요해요.</span>
@@ -600,7 +618,7 @@ function thumbAfter(kind){
 function baScreen(){
   const rows = [
     {k:'market', name:'시장 탐색', before:'가상 색 타일 6개와 등락률 목록. 화면 위계가 평평하고 면적과 색의 뜻이 적혀 있지 않아요. 상대강도 사분면은 축 설명이 짧아요.',
-      after:'A·B·C 세 안을 나란히 비교하고 B를 추천으로 표시. 면적·색·숫자와 계산식을 함께 보여주고, 상대강도는 중립 4분류로 바꿨어요.',
+      after:'추천 결합안(A 히트맵 조망 + B 강도 목록·사분면)을 기본으로 두고, A·B·C 안도 개별로 볼 수 있어요. 면적·색·숫자와 계산식을 함께 보여주고, 상대강도는 중립 4분류로 바꿨어요. 방향은 Owner 승인(2026-12-10).',
       chart:'히트맵 색 강도 → 등락률 숫자 병기, 사분면은 축 제목과 기준선 추가.',
       inter:'타일 클릭 한 가지 → 드릴 경로와 목록 상호작용 3종 탐색. 분석으로 가는 버튼 1개.',
       copy:'"상승 종목" 같은 단정형 → "기준 대비 강한 산업"처럼 중립 용어와 해석 주의 한 줄.'},
@@ -743,6 +761,7 @@ document.addEventListener('click', e=>{
   else if(a==='width'){ S.width=v; }
   else if(a==='theme'){ S.theme=v; }
   else if(a==='alt'){ S.alt=v; }
+  else if(a==='mkpick'){ S.mkPick = S.mkPick===v ? '' : v; }
   else if(a==='st'){ S.st[b.dataset.k]=v; }
   else if(a==='sort'){ S.sort = S.sort.key===v ? {key:v, dir:S.sort.dir==='desc'?'asc':'desc'} : {key:v, dir:'desc'}; }
   else if(a==='lens'){ S.lensSub=[]; }
