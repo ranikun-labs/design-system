@@ -57,7 +57,7 @@
     "$description": "Hairline between rows inside a card. Decorative."
    },
    "border": {
-    "$value": "{palette.gray.300}",
+    "$value": "{palette.gray.400}",
     "$description": "Optional outline. Decorative."
    },
    "control": {
