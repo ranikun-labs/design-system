@@ -3,12 +3,12 @@
 ## Resolution summary (per combo)
 | combo | tokens resolved | compared to CSS | mismatches | DTCG->CSS var not defined | unresolved/cycle |
 |---|---|---|---|---|---|
-| finance/light/comfortable | 160 | 82 | 0 | 0 | 0 |
-| finance/dark/comfortable | 160 | 82 | 0 | 0 | 0 |
-| carelog-b/light/compact | 160 | 82 | 0 | 0 | 0 |
-| carelog-b/dark/compact | 160 | 82 | 0 | 0 | 0 |
-| carelog-a/light/compact (cmp) | 160 | 82 | 0 | 0 | 0 |
-| carelog-a/dark/compact (cmp) | 160 | 82 | 0 | 0 | 0 |
+| finance/light/comfortable | 164 | 85 | 0 | 0 | 0 |
+| finance/dark/comfortable | 164 | 85 | 0 | 0 | 0 |
+| carelog-b/light/compact | 164 | 85 | 0 | 0 | 0 |
+| carelog-b/dark/compact | 164 | 85 | 0 | 0 | 0 |
+| carelog-a/light/compact (cmp) | 164 | 85 | 0 | 0 | 0 |
+| carelog-a/dark/compact (cmp) | 164 | 85 | 0 | 0 | 0 |
 
 ## Unresolved aliases / cycles: 0
 
@@ -57,6 +57,7 @@
 - palette.gray-dark.100 : palette primitive (by design)
 - palette.gray-dark.150 : palette primitive (by design)
 - palette.gray-dark.300 : palette primitive (by design)
+- palette.gray-dark.350 : palette primitive (by design)
 - palette.gray-dark.400 : palette primitive (by design)
 - palette.gray-dark.50 : palette primitive (by design)
 - palette.gray-dark.500 : palette primitive (by design)

@@ -2,6 +2,15 @@
 
 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
 
+## Unreleased (RPL-498): Dark 모드에서 홈 빈 화면 장식의 시트들이 구분되도록 장식 전용 색을 따로 둠 (minor 후보, 버전 표기는 릴리스 때)
+
+- **해결할 문제:** 제품이 장식 시트 색을 컨트롤·테두리 토큰(`line.border`, `surface.control`)에 별칭으로 걸어 둬서, Dark에서 시트끼리 같은 색으로 보이는 일이 생겼어. 장식 색이 컨트롤 값에 묶여 있으면 어느 쪽을 고쳐도 다른 쪽이 깨져.
+- **추가(토큰 4개):** `color.decor.sheet.back`·`mid`·`front`(semantic light·dark 각 3개)와 primitive `palette.gray-dark.350`(`#48505a`). CSS는 `--color-decor-sheet-back|mid|front`.
+- **값(측정 WCAG 상대 휘도비):** Dark 뒤 `#2a2f35` · 중간 `#3a4048` · 앞 `#48505a`, 인접 1.289(뒤-중간)·1.281(중간-앞), 카드(`#1a1d21`) 대비 1.254·1.616·2.070. Light 뒤 `#d1d6db` · 중간 `#f2f4f6` · 앞 `#e9ecef`는 기존 시각 그대로이고 인접 1.327·1.076(Light는 1.15 목표 아님).
+- **바꾸지 않은 것:** 기존 토큰 값·이름(`line.border`, `surface.control` 포함), SVG `decor-home-empty-stack.svg`, `verification/decoration-assets.json` 지문(SVG가 쓰는 `--color-line-border|surface-inset|surface-control` 변수 이름이 그대로라 제품이 래퍼 별칭만 바꾸면 돼).
+- **검증:** `verification/tokens-baseline.json`에 `v1_0_0_strip`을 넣어, v1.1 추가분(`motion`, `palette.gray-dark.350`, `color.decor`)만 빼고 v1.0.0 값 지문과 같은지 `check.py`가 계속 대조해. 기존 토큰 값이 바뀌면 FAIL.
+- **규칙:** `docs/rules/decoration.md` §3에 "장식 시트는 decor 토큰만 쓴다"를 더했어.
+
 ## v1.1.8 (2026-12-08): 빈 화면·온보딩·제품 소개·프로모션에만 장식 그래픽을 기준과 함께 허용해, 업무 화면은 차분하게 유지 (patch)
 
 - **성격:** 규칙 문서와 QA 항목 추가. 토큰 값·이름, 시안(`preview/screens`), 검사 코드(`verification/*`)는 v1.1.7과 같아(patch). `docs/02`는 바꾸지 않았어.

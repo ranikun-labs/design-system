@@ -44,7 +44,7 @@
 |---|---|---|
 | 형태 | 단순 기하 도형(원·사각형·호)의 면 조합. 그림 안에 글자 금지 | 글자는 HTML로 써야 읽기·대비·번역이 가능 |
 | 아이콘 | 기능 아이콘 4종(뒤로, 셰브런, 체크, 더하기)과 탭 아이콘 외 사용 금지 | `docs/04` §1 5번 유지 |
-| 색 | 기존 토큰 참조만. 새 색 금지. 중립 면(`color.surface.inset`, `color.surface.control`)과 선(`color.line.divider`)을 기본으로 해 | 새 색은 `docs/02` 스케일과 `docs/06` T1을 깸 |
+| 색 | 기존 토큰 참조만. 새 색 금지. **겹친 시트 장식은 `color.decor.sheet.back`·`mid`·`front`만 쓴다.** 그 밖의 중립 장식은 `color.surface.inset`, `color.surface.control`과 선(`color.line.divider`)을 기본으로 해 | 새 색은 `docs/02` 스케일과 `docs/06` T1을 깸. 시트 색을 컨트롤·테두리 토큰에 묶으면 한쪽 값이 바뀔 때 시트끼리 구분이 사라지고(RPL-498), 거꾸로 장식 때문에 컨트롤 값을 못 바꿈 |
 | 브랜드 색 | 프로모션·제품 소개에서만 허용. 빈 화면·온보딩에서는 중립 색만 | 브랜드색은 행동·선택에 쓰는 것이 기본(`docs/04` §1 1번) |
 | 상태색 | 장식에 쓰지 않음(`color.status.*` 금지) | 장식이 성공·경고 뜻으로 읽히는 것을 막음 |
 | 선 두께 | **장식 선은 쓰지 않는 것을 기본으로 해.** 선이 꼭 필요하면 면으로 바꿔 | 현재 토큰에 선 두께(stroke width) 토큰이 없어. 선 값을 새로 만들면 토큰 추가라서 Owner 결정 사항 |
@@ -52,6 +52,9 @@
 | 모서리 | `radius.*` 값만 | 반경은 토큰 축 |
 | 움직임 | 장식은 움직이지 않는 것을 기본으로 해. 움직이면 `docs/rules/motion.md`를 따름 | 감소 모드·시간 상한은 `motion.md`가 정해 |
 
+- **장식 시트는 decor 토큰만 쓴다.** 겹쳐 쌓은 시트 장식(예: Finance 홈 빈 화면 `decor-home-empty-stack`)의 면 색은 `color.decor.sheet.back`·`mid`·`front`(CSS `--color-decor-sheet-back|mid|front`)만 참조해. `color.line.border`·`color.surface.control` 같은 컨트롤·테두리 토큰을 시트 색으로 직접 쓰지 않아(RPL-498, Owner 결정 A안 2026-12-10).
+  - 값: Dark는 인접 시트(뒤-중간, 중간-앞) 대비 1.15:1 이상으로 정했어(`#2a2f35`·`#3a4048`·`#48505a`, 측정 1.289·1.281). Light는 기존 시각(`#d1d6db`·`#f2f4f6`·`#e9ecef`)을 그대로 두었고 인접 대비는 1.327(뒤-중간)·1.076(중간-앞)이야. Light는 1.15를 요구하지 않아.
+  - 제품은 SVG를 바꾸지 않고 래퍼의 CSS 변수 별칭만 `--color-line-border: var(--decor-sheet-back)` 식으로 새 토큰에 이어. 승인 지문(`verification/decoration-assets.json`)은 SVG 안의 `var(--color-line-border|surface-inset|surface-control)` 이름까지 보기 때문에 SVG와 승인 목록은 그대로야.
 - **테두리·그림자 0 규칙은 장식에도 똑같이 적용해.** 장식이 카드를 흉내 내려고 테두리를 두르면 `docs/06` D1-a·b가 막아.
 - Light·Dark 둘 다 렌더해 장식의 대비를 확인해(`docs/06` M1). 장식은 텍스트 대비 기준(X1)에서 제외돼 있지만, 장식 위에 얹히는 글자는 X1을 따라.
 
