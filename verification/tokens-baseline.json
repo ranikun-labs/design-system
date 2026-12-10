@@ -59,7 +59,9 @@
    "v1_0_0_sha256": "b7533009a4f62f02d646017540fe8015ebb3589a8cb4f2b7c1c096136b0a0df2",
    "v1_0_0_value_fingerprint": "dda28741c18640090b9e131e6f13d3ffd2a519119f022530ee4ab41cdcea524d",
    "v1_0_0_strip": [
-    "color.decor"
+    "color.decor.sheet.back",
+    "color.decor.sheet.mid",
+    "color.decor.sheet.front"
    ]
   },
   "tokens/semantic.light.tokens.json": {
@@ -69,7 +71,9 @@
    "v1_0_0_sha256": "e072c0536cbe9d0d9149f04381724ff06777d51244015b2c5136074e2eae1032",
    "v1_0_0_value_fingerprint": "4a533e9070ed0d064dcff5a1422a2bcde223e253ccf2abb512a853c5fe0ca2c4",
    "v1_0_0_strip": [
-    "color.decor"
+    "color.decor.sheet.back",
+    "color.decor.sheet.mid",
+    "color.decor.sheet.front"
    ]
   },
   "tokens/README.md": {
