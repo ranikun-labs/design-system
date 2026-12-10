@@ -45,7 +45,7 @@
 | 거절 4xx | `journalEdit.conflict` "다른 기기에서 기록이 변경되어 저장하지 않았어요. 최신 기록을 다시 읽은 뒤 수정해 주세요."(ko.ts:24-25) — 상한(40자) 초과, 알려진 미충족 | NOT_RUN, Main 대조 필요 |
 | 불러오기 실패 | `app.journalList.error.title` "저널을 불러오지 못했어요"(ko.ts:334) | NOT_RUN, Main 대조 필요 |
 | 빈 화면 | `app.home.empty.title` "아직 기록이 없어요"(ko.ts:175) | NOT_RUN, Main 대조 필요 |
-| 확인창 | `newSubmissionConfirmTitle` "새로 시작할까요?" 해결(PR #107). 본문 `newSubmissionConfirm`(ko.ts:464-465)은 §3 미충족(아래) | NOT_RUN, Main 대조 필요 |
+| 확인창 | `newSubmissionConfirmTitle` "새로 시작할까요?" 해결(PR #107). 본문 `newSubmissionConfirm`(ko.ts:464-465)은 §3 Owner 결정 예외(아래) | NOT_RUN, Main 대조 필요 |
 | 표면 1곳 | `JournalNewPage.tsx:457` 폼 안 `role="alert"`만 | 폼 안 Notice `tone=danger`, 전역은 401만(Main 확인, `save-outcome-and-next-action.md` §9와 같음) |
 
 ## 3. 금지어 (정식)
