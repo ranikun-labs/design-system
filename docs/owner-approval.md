@@ -2,12 +2,22 @@
 
 ## 무엇을 보호하나, 왜
 
-- 보호 대상은 검증 게이트의 **판정 정책**과 **생성 증거**를 가르는 파일이다.
-  - 판정 정책: `verification/check.py`, `qa_static.py`, `interaction-test.js`, `run-gate.sh`
-  - 예외·기준 목록: `verification/decoration-assets.json`, `contrast-exceptions.json`, `literal-exceptions.json`, `tokens-baseline.json`
-  - 승인 검사 자체와 워크플로: `scripts/ci/check-owner-approval.mjs`, `scripts/test-owner-approval.mjs`, `.github/workflows/owner-approval.yml`, `.github/workflows/manifest-integrity.yml`, `.github/CODEOWNERS`
-- 이유: 판정 기준을 고치면 같은 PR 안에서 실패를 통과로 바꿀 수 있다. 그래서 기준이 바뀌면 Owner 승인을 받게 한다.
-- 보호하지 않는 것: `MANIFEST.sha256`(생성물), 검증 결과 보고서 `.md`(생성 증거). 이들은 실행 결과에서 다시 만들어지므로 승인 대상이 아니다.
+- 보호 대상은 **판정 입력·판정 기준·승인 검사 자체**다. 아래 16개 경로가 목록의 정본이며 `PROTECTED_PATHS`, `.github/CODEOWNERS`와 같은 집합이다.
+  - 판정 정책: `verification/check.py`, `verification/qa_static.py`, `verification/interaction-test.js`, `verification/run-gate.sh`
+  - 판정 기준·예외 목록: `verification/decoration-assets.json`, `verification/contrast-exceptions.json`, `verification/literal-exceptions.json`, `verification/tokens-baseline.json`
+  - 판정 입력(증거이면서 게이트 입력): `images/screens/check-1440.json`(check.py가 넓은 화면 게이트 판정에 직접 읽는다)
+  - 원본 무결성 기준: `MANIFEST.sha256`(v1.0.0 원본 해시를 고정한다. 이것을 바꾸면 원본 검증 대상이 바뀐다)
+  - 승인 검사와 워크플로: `scripts/ci/check-owner-approval.mjs`, `scripts/test-owner-approval.mjs`, `.github/workflows/owner-approval.yml`, `.github/workflows/manifest-integrity.yml`, `.github/workflows/react-ui-publish.yml`(수동 배포 워크플로: 권한·시크릿 범위 변경), `.github/CODEOWNERS`
+- 이유: 판정 기준이나 판정 입력을 같은 PR 안에서 고치면 실패를 통과로 바꿀 수 있다. 그래서 바뀌면 Owner 승인을 받게 한다.
+
+### 보호하지 않는 것
+
+- `.github/workflows/react-ui.yml`: 일반 CI다. 배포 권한이나 시크릿을 바꾸지 않는다.
+- `package.json` scripts: 실행 편의 명령이다. 판정 기준이 아니다(판정 기준은 위 보호 파일에서 읽는다).
+- `scripts/verify-pack.mjs`, `scripts/rehearse-publish.mjs`: 패키지 검증·리허설 도구다. 배포 판정은 워크플로와 보호 파일이 맡는다.
+- `verification/fault-inject.sh`: 결함 주입 점검 도구다. 게이트의 실패 탐지를 증명하는 용도이며, 판정 결과를 직접 바꾸지 않는다.
+- 보고서 `.md`(예: `verification/gate-summary.md`, `literal-values.md`): 실행 결과에서 다시 생성되는 산출물이라 승인 대상이 아니다.
+- `preview/`: 검사 대상이지 정책이 아니다. 화면 시안이 바뀌면 게이트가 다시 판정한다.
 
 ## 승인 계약
 

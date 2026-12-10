@@ -31,10 +31,13 @@ export const PROTECTED_PATHS = [
   "verification/contrast-exceptions.json",
   "verification/literal-exceptions.json",
   "verification/tokens-baseline.json",
+  "images/screens/check-1440.json",
+  "MANIFEST.sha256",
   "scripts/ci/check-owner-approval.mjs",
   "scripts/test-owner-approval.mjs",
   ".github/workflows/owner-approval.yml",
   ".github/workflows/manifest-integrity.yml",
+  ".github/workflows/react-ui-publish.yml",
   ".github/CODEOWNERS",
 ];
 const DECISIVE_STATES = new Set(["APPROVED", "CHANGES_REQUESTED", "DISMISSED"]);

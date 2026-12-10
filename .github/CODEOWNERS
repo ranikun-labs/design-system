@@ -11,4 +11,7 @@ scripts/ci/check-owner-approval.mjs @aixion1506
 scripts/test-owner-approval.mjs @aixion1506
 .github/workflows/owner-approval.yml @aixion1506
 .github/workflows/manifest-integrity.yml @aixion1506
+.github/workflows/react-ui-publish.yml @aixion1506
+images/screens/check-1440.json @aixion1506
+MANIFEST.sha256 @aixion1506
 .github/CODEOWNERS @aixion1506
