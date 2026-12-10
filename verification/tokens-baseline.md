@@ -34,5 +34,5 @@ v1.1.0은 `foundation.tokens.json`에 **새 토큰 3개만 더했어**: `motion.
 
 장식 시트 전용 토큰을 더했어: `color.decor.sheet.back|mid|front`(`semantic.light`·`semantic.dark` 각 3개)와 primitive `palette.gray-dark.350`(`#48505a`). 기존 토큰의 값·이름은 그대로야.
 
-- `check.py`는 baseline의 `v1_0_0_strip`에 적힌 v1.1 추가분(`motion`, `palette.gray-dark.350`, `color.decor`)만 빼고 값 지문을 v1.0.0 지문과 대조해. `line.border`·`surface.control` 등 기존 값이 바뀌면 FAIL해.
+- `check.py`는 baseline의 코드 상수 `V1_1_ALLOWED_STRIP`에 고정된 v1.1 추가분(`motion`, `palette.gray-dark.350`, `color.decor.sheet.back|mid|front`)만 빼고(baseline의 `v1_0_0_strip`은 이 허용 목록의 부분집합이며 토큰 파일에 있는 경로여야 하고, 아니면 FAIL) 값 지문을 v1.0.0 지문과 대조해. `line.border`·`surface.control` 등 기존 값이 바뀌면 FAIL해.
 - 갱신한 sha256·값 지문은 `tokens-baseline.json`을 봐. `tokens/README.md` sha도 갱신했어.
