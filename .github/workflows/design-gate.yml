@@ -1,0 +1,86 @@
+name: Design gate
+
+# 디자인 검증 게이트(verification/run-gate.sh)와 기준선 회귀 테스트(test-baseline-strip.py)를
+# 모든 PR과 main·dev push에서 새로 실행한다. 판정 로직은 기존 스크립트를 그대로 쓴다.
+# 실행 결과 파일(verification/out/*.json)은 커밋된 것을 쓰지 않고 매번 새로 만든다.
+# secret·배포·승인 로직은 없다. 외부 Action은 커밋 SHA로 고정하고 태그를 주석으로 병기한다(react-ui.yml과 같은 핀).
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-gate-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      # interaction-test.js는 require('playwright')로 가져온다. 저장소에 playwright 의존성이 없으므로
+      # 아래 "Install gate dependencies" 단계에서 임시 폴더에 설치하고 NODE_PATH로 연결한다(저장소 파일은 건드리지 않는다).
+      PLAYWRIGHT_VERSION: 1.63.0
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.23.1
+
+      - name: Install gate dependencies (playwright, chromium)
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          trap 'echo "| install | $((SECONDS-start))s | exit $? |" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          mkdir -p "$RUNNER_TEMP/gate-deps"
+          npm install --prefix "$RUNNER_TEMP/gate-deps" --no-audit --no-fund "playwright@$PLAYWRIGHT_VERSION"
+          "$RUNNER_TEMP/gate-deps/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/gate-deps/node_modules" >> "$GITHUB_ENV"
+
+      - name: 1) Design gate (bash verification/run-gate.sh)
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          trap 'echo "| run-gate | $((SECONDS-start))s | exit $? |" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          bash verification/run-gate.sh
+
+      - name: 2) Baseline strip regression (test-baseline-strip.py)
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          trap 'echo "| baseline-strip | $((SECONDS-start))s | exit $? |" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          python3 -I verification/test-baseline-strip.py
+
+      - name: 3) Missing-result guard (fresh result files must exist)
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          trap 'echo "| missing-guard | $((SECONDS-start))s | exit $? |" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          missing=""
+          for f in check qa_static interaction; do
+            [ -s "verification/out/$f.json" ] || missing="$missing $f.json"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::gate result files missing:$missing"
+            exit 1
+          fi
+
+      - name: 4) Report tracked output drift (informational, does not fail)
+        if: always()
+        run: |
+          set -uo pipefail
+          {
+            echo "## Tracked output drift after fresh gate run"
+            echo ""
+            echo '```'
+            git status --short -- verification || true
+            git diff --stat -- verification || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
