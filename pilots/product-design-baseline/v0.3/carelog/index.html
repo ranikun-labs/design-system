@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-vp="1440" data-rules="current">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carelog v0.3 상세 설계 (예시 데이터)</title>
+<style>
+/* Tokens: brand.carelog-b (Teal) + density.compact. Names follow token paths.
+   Values: resolved token hex. Exceptions listed in 구현 명세 > 토큰 결정 (care3-token-decisions.md). */
+:root{
+  --color-bg-page:#f2f4f6; --color-surface-card:#ffffff; --color-surface-inset:#f2f4f6;
+  --color-surface-control:#e9ecef;
+  --color-text-strong:#191f28; --color-text-body:#333d4b; --color-text-secondary:#4e5968; --color-text-tertiary:#5b6673;
+  --color-line-divider:#e5e8eb; --color-line-border:#d1d6db; --color-line-control:#8b95a1;
+  --color-brand-strong:#007974; --color-brand-deep:#00605c; --color-brand-subtle:#d9f1ef;
+  --color-brand-border:#9fcfcb; /* (c) 정본 충돌: 토큰 없음, DS 결정 대기 */
+  --color-brand-on-strong:#ffffff;
+  --color-focus:#007974;
+  --color-status-success-fg:#0a6b3b; --color-status-success-bg:#e5f4ec;
+  --color-status-warning-fg:#8a4a00; --color-status-warning-bg:#fff1d6;
+  --color-status-danger-fg:#c42336;  --color-status-danger-bg:#fdebed;
+  --color-status-info-fg:#2a4f86;    --color-status-info-bg:#e9eff8;
+  --color-status-conflict-fg:#6b3fb4; --color-status-conflict-bg:#f0eafb;
+  --color-status-neutral-fg:#4e5968; --color-status-neutral-bg:#e9ecef;
+  --rail-planned:#2a4f86; --rail-warning:#8a4a00; --rail-neutral:#d1d6db;
+  --size-control-compact:44px; --size-touch-min:44px;
+  --space-gutter:16px; --space-section:32px; --space-title:8px; --space-card:16px; --space-group:16px; --space-item:8px;
+  --radius-card:16px; --radius-control:10px; --radius-badge:6px; --radius-inset:12px;
+  --rail-width:80px; --split-min:1100px; --detail-max:720px; --auth-body-current:445px; --auth-body-proposed:400px; --content-max-proposed:1440px; --frame-max:2560px;
+}
+[data-theme="dark"]{
+  --color-bg-page:#0f1114; --color-surface-card:#1a1d21; --color-surface-inset:#22262b;
+  --color-surface-control:#2a2f35;
+  --color-text-strong:#f2f4f6; --color-text-body:#d1d6db; --color-text-secondary:#b4bcc5; --color-text-tertiary:#98a2ad;
+  --color-line-divider:#2a2f35; --color-line-border:#3a4048; --color-line-control:#7f8995;
+  --color-brand-strong:#3cb7ab; --color-brand-deep:#8fe0d6; --color-brand-subtle:#0f2e2c;
+  --color-brand-border:#2a6b65; /* (c) 정본 충돌: #2a6b65 제안 미확정 */
+  --color-brand-on-strong:#0b1220;
+  --color-focus:#3cb7ab;
+  --color-status-success-fg:#5fd08f; --color-status-success-bg:#12301f;
+  --color-status-warning-fg:#f0b44c; --color-status-warning-bg:#33260c;
+  --color-status-danger-fg:#ff8a95;  --color-status-danger-bg:#3a1519;
+  --color-status-info-fg:#8fb2ea;    --color-status-info-bg:#172538;
+  --color-status-conflict-fg:#b79cf0; --color-status-conflict-bg:#261a40;
+  --color-status-neutral-fg:#b4bcc5; --color-status-neutral-bg:#2a2f35;
+  --rail-planned:#8fb2ea; --rail-warning:#f0b44c; --rail-neutral:#3a4048;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--color-bg-page);color:var(--color-text-body);font:400 14px/21px system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-text-size-adjust:100%}
+body{min-width:0;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;cursor:pointer;border-radius:var(--radius-control);border:1px solid var(--color-line-control);background:var(--color-surface-card);color:var(--color-text-strong);padding:0 12px}
+button:disabled{opacity:.5;cursor:default}
+input,textarea{background:var(--color-surface-card);color:var(--color-text-strong);border:1px solid var(--color-line-control);border-radius:var(--radius-control);padding:10px 12px;min-height:44px;width:100%;max-width:100%}
+textarea{min-height:120px;resize:vertical}
+input[readonly]{color:var(--color-text-secondary)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font:700 22px/30px system-ui,sans-serif;color:var(--color-text-strong);letter-spacing:-.44px}
+h2{font:700 18px/26px system-ui,sans-serif;color:var(--color-text-strong);letter-spacing:-.18px}
+h3{font:600 15px/22px system-ui,sans-serif;color:var(--color-text-strong)}
+.meta{font:400 12px/17px system-ui,sans-serif;color:var(--color-text-tertiary)}
+.supporting{font:400 13px/19px system-ui,sans-serif;color:var(--color-text-secondary)}
+.label{font:600 12px/17px system-ui,sans-serif;color:var(--color-text-secondary)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Explorer (design controls, not app UI) */
+.explorer{position:sticky;top:0;z-index:30;background:var(--color-surface-card);border-bottom:1px solid var(--color-line-divider);padding:8px 16px}
+.exp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;max-width:1280px;margin:0 auto}
+.exp-row + .exp-row{margin-top:6px}
+.sample-badge{font:600 12px/17px system-ui,sans-serif;background:var(--color-status-warning-bg);color:var(--color-status-warning-fg);border-radius:var(--radius-badge);padding:6px 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.seg button{font-size:13px;padding:0 10px;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--color-brand-strong);color:var(--color-brand-on-strong);border-color:var(--color-brand-strong)}
+.seg button[aria-pressed="true"]:hover{background:var(--color-brand-deep)}
+
+/* Stage and frame */
+.stage{padding:20px 0 48px}
+.frame{width:100%;max-width:var(--frame-max);margin:0 auto;min-width:0;background:var(--color-bg-page);transition:none}
+.frame[data-vp="375"]{width:375px;border-left:1px solid var(--color-line-divider);border-right:1px solid var(--color-line-divider)}
+.frame[data-vp="768"]{width:768px}
+.frame[data-vp="1440"]{width:1440px}
+.frame[data-vp="1920"]{width:1920px}
+.frame[data-vp="2560"]{width:2560px}
+.frame{max-width:100%}
+.app{display:flex;flex-direction:column;min-height:100vh;min-width:0}
+.main{flex:1 1 auto;min-width:0;container-type:inline-size;padding:0}
+.screen{padding:var(--space-gutter)}
+.screen{min-width:0}
+.screen[hidden]{display:none !important}
+[hidden]{display:none !important}
+
+/* App navigation: bottom tabs (<1024), left rail (>=1024). Labels: 일정·고객 only. */
+.appnav{display:flex;background:var(--color-surface-card);border-top:1px solid var(--color-line-divider);position:sticky;bottom:0;order:2;z-index:10}
+.appnav button{flex:1;background:transparent;border:0;border-radius:0;min-height:56px;font:600 12px/17px system-ui,sans-serif;color:var(--color-text-tertiary)}
+.appnav button[aria-current="page"]{color:var(--color-brand-deep);box-shadow:inset 0 3px 0 var(--color-brand-strong)}
+.rail-brand{display:none}
+@media (min-width:1024px){
+  .frame .app{flex-direction:row;align-items:stretch}
+  .appnav{order:-1;flex:0 0 var(--rail-width);flex-direction:column;position:sticky;top:0;bottom:auto;align-self:stretch;border-top:0;border-right:1px solid var(--color-line-divider, #e5e8eb);padding:12px 6px}
+  .appnav button{flex:0 0 auto;min-height:56px;border-radius:var(--radius-control);margin-bottom:4px}
+  .appnav button[aria-current="page"]{box-shadow:none;background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+}
+/* Mobile bottom tabs need clearance above */
+.frame[data-vp="375"] .screen,.frame[data-vp="768"] .screen{padding-bottom:88px}
+.frame[data-vp="768"] .screen{padding:24px;padding-bottom:88px}
+
+/* Components */
+.card{background:var(--color-surface-card);border:1px solid var(--color-line-divider);border-radius:var(--radius-card);padding:var(--space-card);display:flex;flex-direction:column;gap:var(--space-item);min-width:0}
+.stack{display:flex;flex-direction:column;gap:var(--space-group);min-width:0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--color-surface-card);border:1px solid var(--color-line-divider);border-left:3px solid var(--rail,var(--rail-neutral));border-radius:var(--radius-control);padding:8px 12px;min-height:52px;min-width:0}
+.row.is-planned{--rail:var(--rail-planned)}
+.row.is-overdue{--rail:var(--rail-warning)}
+.row.is-overdue{background:var(--color-status-warning-bg)}
+.row.is-cancelled{--rail:var(--rail-neutral)}
+.row.is-selected{outline:2px solid var(--color-brand-strong);outline-offset:-2px}
+.row-main{display:flex;gap:10px;align-items:center;min-width:0;flex:1}
+.row-title{font:600 15px/22px system-ui,sans-serif;color:var(--color-text-strong);overflow-wrap:anywhere}
+.time{font:600 12px/17px system-ui,sans-serif;color:var(--color-text-secondary);min-width:44px;font-variant-numeric:tabular-nums}
+.group-title{font:600 12px/17px system-ui,sans-serif;color:var(--color-text-secondary);margin:4px 0 6px}
+.group-title.warning{color:var(--color-status-warning-fg)}
+.badge{display:inline-flex;align-items:center;font:600 12px/17px system-ui,sans-serif;border-radius:var(--radius-badge);padding:2px 8px;background:var(--color-status-neutral-bg);color:var(--color-status-neutral-fg);white-space:nowrap}
+.badge.warning{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.badge.info{background:var(--color-status-info-bg);color:var(--color-status-info-fg)}
+.badge.success{background:var(--color-status-success-bg);color:var(--color-status-success-fg)}
+.badge.brand{background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+.badge.conflict{background:var(--color-status-conflict-bg);color:var(--color-status-conflict-fg)}
+.btn-primary{background:var(--color-brand-strong);color:var(--color-brand-on-strong);border-color:var(--color-brand-strong);font-weight:600}
+.btn-primary:hover{background:var(--color-brand-deep);color:var(--color-brand-on-strong)}
+.btn-secondary{background:var(--color-surface-card);border-color:var(--color-line-control)}
+.btn-text{border:0;background:transparent;color:var(--color-brand-deep);font-weight:600;padding:0 8px}
+.btn-sm{min-height:44px;padding:0 12px;font:600 12px/17px system-ui,sans-serif}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button[aria-pressed="true"]{background:var(--color-brand-subtle);color:var(--color-brand-deep);border-color:var(--color-brand-border);font-weight:600}
+.field-label{font:600 12px/17px system-ui,sans-serif;color:var(--color-text-secondary);display:block;margin-bottom:4px}
+.field-help{font:400 13px/19px system-ui,sans-serif;color:var(--color-text-secondary);margin-top:4px}
+.contract{display:inline-flex;align-items:center;gap:4px;font:600 12px/17px system-ui,sans-serif;border:1px dashed var(--color-status-conflict-fg);color:var(--color-status-conflict-fg);background:var(--color-status-conflict-bg);border-radius:var(--radius-badge);padding:2px 8px;white-space:nowrap}
+.rec{border-left:4px solid var(--color-brand-strong);background:var(--color-surface-card);padding:12px 16px;border-radius:var(--radius-control)}
+.notice{border-radius:var(--radius-inset);padding:12px;background:var(--color-status-danger-bg);color:var(--color-status-danger-fg);font:400 13px/19px system-ui,sans-serif}
+.notice strong{display:block;font:600 15px/22px system-ui,sans-serif;color:var(--color-status-danger-fg)}
+.notice.warn{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.notice.warn strong{color:var(--color-status-warning-fg)}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-group)}
+.skeleton{height:14px;border-radius:6px;background:var(--color-surface-control)}
+.empty-box{border:1px dashed var(--color-line-control);border-radius:var(--radius-card);padding:var(--space-card);display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--color-surface-card)}
+.ai-box{border:1px dashed var(--color-brand-strong);background:var(--color-brand-subtle);border-radius:var(--radius-card);padding:var(--space-card);display:flex;flex-direction:column;gap:12px}
+.ai-sec{border-top:1px solid var(--color-line-divider);padding-top:10px}
+.ai-sec ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font:400 13px/19px system-ui,sans-serif}
+.ai-uncertain{border:1px dashed var(--color-status-warning-fg);background:var(--color-status-warning-bg);border-radius:var(--radius-inset);padding:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--color-text-strong);color:var(--color-bg-page);border-radius:var(--radius-control);padding:10px 14px;font:400 13px/19px system-ui,sans-serif;max-width:calc(100vw - 32px);z-index:50}
+.toast:empty{display:none}
+.toast button{background:transparent;border:0;color:var(--color-brand-border);text-decoration:underline;min-height:44px}
+[data-theme="dark"] .toast button{color:var(--color-brand-strong)}
+.table-wrap{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font:400 13px/19px system-ui,sans-serif;background:var(--color-surface-card)}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--color-line-divider);padding:8px;min-width:0}
+th{font:600 12px/17px system-ui,sans-serif;color:var(--color-text-secondary)}
+td{overflow-wrap:anywhere}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-group)}
+.frame[data-vp="375"] .ba-grid,.frame[data-vp="768"] .ba-grid{grid-template-columns:1fr}
+.ba-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:400 13px/19px system-ui,sans-serif}
+.note-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font:400 13px/19px system-ui,sans-serif}
+.question{border:2px solid var(--color-brand-strong);border-radius:var(--radius-card);padding:var(--space-card);background:var(--color-surface-card);display:flex;flex-direction:column;gap:8px}
+
+/* Schedule: list + detail split at container >= 1100 (LOCK, adaptiveHostModel.ts:12) */
+.split{display:flex;flex-direction:column;gap:var(--space-section);min-width:0}
+.detail-pane{display:none;min-width:0}
+@container (min-width:1100px){
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,720px);gap:24px;align-items:start}
+  .detail-pane{display:block}
+  .detail-pane .card{max-width:var(--detail-max)}
+}
+.week{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:4px}
+.week button{flex:0 0 56px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;min-height:56px}
+.week button[aria-pressed="true"]{background:var(--color-brand-strong);color:var(--color-brand-on-strong);border-color:var(--color-brand-strong)}
+.week .count{font:400 12px/17px system-ui,sans-serif}
+.alt-tabs{display:none}
+.list-col{min-width:0;display:flex;flex-direction:column;gap:var(--space-group)}
+.cust-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cust-card{width:100%;text-align:left;display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:var(--radius-card);min-height:44px;background:var(--color-surface-card);border:1px solid var(--color-line-divider)}
+.cust-card .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.cust-card .name{font:600 15px/22px system-ui,sans-serif;color:var(--color-text-strong)}
+.cust-card[aria-current="true"]{outline:2px solid var(--color-brand-strong);outline-offset:-2px}
+.search-row{display:flex;flex-direction:column;gap:8px}
+
+/* Customer detail */
+.hero{display:flex;flex-direction:column;gap:8px}
+.stage-bar{width:100%;max-width:360px;height:auto;display:block}
+.spark{width:100%;max-width:360px;height:auto;display:block}
+.timeline{list-style:none;margin:0;padding:0 0 0 16px;border-left:2px solid var(--color-line-divider);display:flex;flex-direction:column;gap:12px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-22px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--color-line-border)}
+.timeline li.now::before{background:var(--color-brand-strong)}
+.timeline li.planned::before{background:var(--color-status-info-fg)}
+
+/* Record form */
+.seg-radio{display:flex;gap:8px;flex-wrap:wrap}
+.seg-radio label{position:relative;flex:1 1 140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--color-line-control);border-radius:var(--radius-control);background:var(--color-surface-card);padding:8px;cursor:pointer;font-weight:600}
+.seg-radio input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;border:0}
+.seg-radio label:has(input:checked){background:var(--color-brand-subtle);border-color:var(--color-brand-strong);color:var(--color-brand-deep)}
+.seg-radio label:has(input:focus-visible){outline:2px solid var(--color-focus);outline-offset:2px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.frame[data-vp="375"] .form-row{grid-template-columns:1fr}
+
+/* Auth: After layout. Centered container (max 1120), form column fixed 445 (current) / 400 (proposed), value column grows. */
+.auth{display:grid;grid-template-columns:1fr;gap:var(--space-section);min-width:0;width:100%;max-width:1120px;margin:0 auto}
+.auth-col{width:100%;max-width:100%;display:flex;flex-direction:column;gap:12px;min-width:0}
+.auth-header{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.auth-back{font:600 12px/17px system-ui,sans-serif;color:var(--color-brand-deep);text-decoration:none}
+.auth-form{width:100%;display:flex;flex-direction:column;gap:var(--space-group);padding:24px}
+.auth-value{display:none}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:64px}
+.pw-toggle{position:absolute;right:0;top:0;min-width:56px;min-height:44px}
+@container (min-width:1100px){
+  .auth{grid-template-columns:var(--auth-body-current) minmax(0,1fr);align-items:center;column-gap:72px;padding:40px 0 24px}
+  [data-rules="proposed"] .auth{grid-template-columns:var(--auth-body-proposed) minmax(0,1fr)}
+  .auth-col{max-width:var(--auth-body-current)}
+  [data-rules="proposed"] .auth-col{max-width:var(--auth-body-proposed)}
+  .auth-value{display:flex;min-width:0}
+}
+.auth-before{position:relative;width:100%;max-width:580px;height:260px;background:var(--color-bg-page);border:1px dashed var(--color-line-control);border-radius:var(--radius-card);padding:12px;display:flex;flex-direction:column;gap:6px;font:400 12px/17px system-ui,sans-serif;color:var(--color-text-tertiary);overflow:hidden}
+.ab-header{display:flex;justify-content:space-between}
+.ab-brand{font-weight:700;color:var(--color-text-strong)}
+.ab-gap{flex:1;display:flex;align-items:center;justify-content:center;border:1px dotted var(--color-line-control);border-radius:var(--radius-control);min-height:60px}
+.ab-card{width:60%;max-width:445px;align-self:flex-end;background:var(--color-surface-card);border:1px solid var(--color-line-divider);border-radius:var(--radius-card);padding:10px;display:flex;flex-direction:column;gap:6px}
+.ab-line{height:10px;background:var(--color-surface-control);border-radius:4px}
+.ab-field{height:22px;border:1px solid var(--color-line-control);border-radius:var(--radius-control)}
+.ab-btn{height:24px;border-radius:var(--radius-control);background:var(--color-brand-strong);color:var(--color-brand-on-strong);text-align:center;font-weight:600;line-height:24px}
+.frame[data-vp="375"] .auth-before{height:auto;min-height:200px}
+.value-panel{background:var(--color-surface-card);border:1px solid var(--color-line-divider);border-radius:var(--radius-card);padding:40px;display:flex;flex-direction:column;gap:24px;width:100%;min-width:0}
+.mini-sched{width:100%;max-width:640px;height:auto;display:block}
+.check{display:flex;gap:8px;align-items:flex-start}
+
+/* Wide-state notes */
+.proposal-tag{display:inline-flex;align-items:center;font:600 12px/17px system-ui,sans-serif;border-radius:var(--radius-badge);padding:2px 8px;background:var(--color-status-conflict-bg);color:var(--color-status-conflict-fg);border:1px dashed var(--color-status-conflict-fg)}
+.spec h2{margin-top:var(--space-section)}
+.spec h3{margin-top:var(--space-group)}
+.spec-block{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--color-line-divider);padding-top:12px}
+.spec-block dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;font:400 13px/19px system-ui,sans-serif}
+.spec-block dt{font-weight:600;color:var(--color-text-secondary)}
+.spec-block dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.frame[data-vp="375"] .spec-block dl{grid-template-columns:1fr}
+.frame[data-vp="375"] .spec-block dt{margin-top:6px}
+.frame[data-vp="375"] th,.frame[data-vp="375"] td{font-size:12px}
+
+[data-rules="proposed"] .screen{max-width:var(--content-max-proposed);margin:0 auto}
+/* Focus rings inside split lists are kept visible */
+.toast[role=status]{pointer-events:auto}
+</style>
+</head>
+<body>
+
+<header class="explorer" aria-label="디자인 탐색 컨트롤">
+  <div class="exp-row">
+    <span class="sample-badge">예시 데이터 · 실제 환자 정보 아님</span>
+    <span class="meta">Carelog v0.3 · Teal · Compact · 정적 설계 목업 (구현 아님)</span>
+  </div>
+  <div class="exp-row">
+    <nav class="seg" aria-label="화면 선택">
+      <button type="button" data-screen-btn="sec-schedule" aria-pressed="true">일정</button>
+      <button type="button" data-screen-btn="sec-customers" aria-pressed="false">고객 목록</button>
+      <button type="button" data-screen-btn="sec-detail" aria-pressed="false">고객 상세</button>
+      <button type="button" data-screen-btn="sec-record" aria-pressed="false">기록 작성</button>
+      <button type="button" data-screen-btn="sec-auth" aria-pressed="false">로그인</button>
+      <button type="button" data-screen-btn="sec-ba" aria-pressed="false">Before·After</button>
+      <button type="button" data-screen-btn="sec-spec" aria-pressed="false">구현 명세</button>
+    </nav>
+  </div>
+  <div class="exp-row">
+    <div class="seg" role="group" aria-label="뷰포트 선택">
+      <button type="button" data-vp-btn="375" aria-pressed="false">375</button>
+      <button type="button" data-vp-btn="768" aria-pressed="false">768</button>
+      <button type="button" data-vp-btn="1440" aria-pressed="true">1440</button>
+      <button type="button" data-vp-btn="1920" aria-pressed="false">1920</button>
+      <button type="button" data-vp-btn="2560" aria-pressed="false">2560</button>
+    </div>
+    <div class="seg" role="group" aria-label="테마 선택">
+      <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+    </div>
+    <div class="seg" role="group" aria-label="규칙 기준 선택">
+      <button type="button" data-rules-btn="current" aria-pressed="true">현행 규칙</button>
+      <button type="button" data-rules-btn="proposed" aria-pressed="false">제안 (규칙 변경 필요)</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+<div class="frame" id="frame" data-vp="1440">
+  <div class="app">
+    <div class="main" id="main">
+
+      <!-- ============ 일정 (대안 B: 지연 고정 + 시간대 묶음) ============ -->
+      <section id="sec-schedule" class="screen stack" aria-labelledby="h-schedule">
+        <div>
+          <h1 id="h-schedule">오늘 일정</h1>
+          <p class="supporting">지연된 일정이 맨 위에 있어요. 처리하면 바로 사라져요.</p>
+        </div>
+        <div class="week" role="group" aria-label="요일 선택 (예시)">
+          <button type="button" aria-pressed="false"><span>월</span><span class="count">2건</span></button>
+          <button type="button" aria-pressed="false"><span>화</span><span class="count">1건</span></button>
+          <button type="button" aria-pressed="false"><span>수</span><span class="count">0건</span></button>
+          <button type="button" aria-pressed="true"><span>목</span><span class="count">4건</span></button>
+          <button type="button" aria-pressed="false"><span>금</span><span class="count">3건</span></button>
+          <button type="button" aria-pressed="false"><span>토</span><span class="count">1건</span></button>
+          <button type="button" aria-pressed="false"><span>일</span><span class="count">0건</span></button>
+        </div>
+        <div class="split">
+          <div class="list-col">
+            <section aria-labelledby="g-over">
+              <h2 id="g-over" class="group-title warning" style="font-size:12px;line-height:17px">지연 2건 · 먼저 처리해요</h2>
+              <ol class="cust-list" aria-label="지연 일정">
+                <li><div class="row is-overdue" data-event="A-0900"><div class="row-main"><span class="time">09:00</span><div><p class="row-title">고객 A · 예약</p><p class="meta">예정 시각 1시간 지남</p></div></div><button type="button" class="btn-sm btn-primary" data-done-btn="고객 A 예약">발생 처리</button></div></li>
+                <li><div class="row is-overdue" data-event="C-1100"><div class="row-main"><span class="time">11:00</span><div><p class="row-title">고객 C · 예약</p><p class="meta">예정 시각 25분 지남</p></div></div><button type="button" class="btn-sm btn-primary" data-done-btn="고객 C 예약">발생 처리</button></div></li>
+              </ol>
+            </section>
+            <section aria-labelledby="g-pm">
+              <h2 id="g-pm" class="group-title" style="font-size:12px;line-height:17px">오후 예정 2건</h2>
+              <ol class="cust-list" aria-label="오후 예정 일정">
+                <li><div class="row is-planned" data-event="D-1400"><div class="row-main"><span class="time">14:00</span><div><p class="row-title">고객 D · 예약</p><p class="meta">예정 · 상담 중</p></div></div><button type="button" class="btn-sm" data-done-btn="고객 D 예약">발생 처리</button></div></li>
+                <li><div class="row is-planned" data-event="B-1530"><div class="row-main"><span class="time">15:30</span><div><p class="row-title">고객 B · 예약</p><p class="meta">예정 · 치료 중</p></div></div><button type="button" class="btn-sm" data-done-btn="고객 B 예약">발생 처리</button></div></li>
+              </ol>
+            </section>
+            <section aria-labelledby="g-cancel">
+              <h2 id="g-cancel" class="group-title" style="font-size:12px;line-height:17px">취소 1건</h2>
+              <ol class="cust-list"><li><div class="row is-cancelled"><div class="row-main"><span class="time">16:00</span><div><p class="row-title">고객 E · 예약</p><p class="meta">취소 · 예정 시각은 그대로 남아요</p></div></div><span class="badge">취소</span></div></li></ol>
+            </section>
+            <div class="rec">
+              <p class="supporting"><strong style="color:var(--color-text-strong)">발생 시각 기본값은 아직 정해지지 않았어요.</strong> 계약 확인 중 (Carelog Main). 추천: "지금" + 되돌리기. 아래 상세 패널에서 바꿀 수 있어요.</p>
+            </div>
+            <div class="state-grid" style="margin-top:8px">
+              <div class="card" role="status" aria-busy="true"><h3>로딩</h3><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:60%"></div><p class="meta">1초 넘으면 스켈레톤. 지연 기준은 UNDEFINED.</p></div>
+              <div class="empty-box"><h3>빈 상태</h3><p class="supporting">오늘 예정된 일정이 없어요. 다음 예정은 목요일 14:00이에요.</p><button type="button" class="btn-secondary">예정 일정 추가</button></div>
+              <div class="card" role="alert"><h3>오류</h3><p class="supporting">일정을 불러오지 못했어요.</p><div class="actions"><button type="button" class="btn-primary">다시 시도</button></div></div>
+              <div class="card" role="status"><h3>오프라인</h3><p class="supporting">연결이 없어요. 마지막으로 본 일정을 보여 드려요.</p><p class="meta">설계 의도. 오프라인 저장은 계약 없음.</p></div>
+              <div class="card" role="status"><h3>권한 없음</h3><p class="supporting">이 고객 일정은 담당자만 볼 수 있어요.</p></div>
+            </div>
+          </div>
+          <aside class="detail-pane" aria-labelledby="h-evt">
+            <div class="card" id="evt-detail">
+              <p class="label">선택한 일정</p>
+              <h2 id="h-evt">고객 A · 예약 09:00</h2>
+              <div class="actions"><span class="badge warning">지연 (파생)</span><span class="badge info">예정</span></div>
+              <p class="supporting">예정 시각 2026-12-10 09:00 · 상태는 예정(PLANNED)으로 유지돼요.</p>
+              <div class="check"><span class="contract">계약 확인 중 (Carelog Main)</span></div>
+              <div class="inset" style="background:var(--color-surface-inset);border-radius:var(--radius-inset);padding:12px">
+                <p class="label">발생 시각 (추천: 지금)</p>
+                <p class="supporting">"발생 처리"를 누른 시각을 기록해요. 되돌리기로 취소할 수 있어요.</p>
+              </div>
+              <div class="actions">
+                <button type="button" class="btn-primary" data-done-btn="고객 A 예약 (상세)">발생 처리</button>
+                <button type="button" class="btn-secondary" data-open-record="고객 A">기록 작성</button>
+                <button type="button" class="btn-text" data-screen-jump="sec-detail">고객 상세 보기</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ 고객 목록 (wide: 목록 + 상세 split) ============ -->
+      <section id="sec-customers" class="screen stack" aria-labelledby="h-customers" hidden>
+        <div>
+          <h1 id="h-customers">고객</h1>
+          <p class="supporting">이름으로 찾아요. 최근 연락한 고객이 위에 와요.</p>
+        </div>
+        <div class="split" data-split="customers">
+          <div class="list-col">
+            <div class="search-row">
+              <label class="field-label" for="q">고객 이름 검색</label>
+              <input id="q" type="search" placeholder="이름을 입력해요" aria-describedby="q-help">
+              <p id="q-help" class="field-help">이름으로만 찾아요. 연락처·생년월일·주소는 암호화되어 검색되지 않아요. <span class="contract">검색 범위 계약 확인 중 (Carelog Main)</span></p>
+            </div>
+            <div class="chips" role="group" aria-label="정렬과 필터">
+              <button type="button" aria-pressed="true">최근 연락순</button>
+              <button type="button" aria-pressed="false">다음 일정 있음</button>
+              <button type="button" aria-pressed="false">지연 있음</button>
+            </div>
+            <p class="meta"><span class="contract">정렬·필터 범위 계약 확인 중 (Carelog Main)</span> 추천: 최근 연락순 기본값 유지.</p>
+            <ul class="cust-list" aria-label="고객 목록 (예시)">
+              <li><button type="button" class="cust-card" aria-current="true" data-cust="A"><span class="top"><span class="name">고객 A</span><span class="badge info">치료 중</span></span><span class="meta">최근 연락 2일 전 · 다음 일정 12/10 09:00 (지연)</span></button></li>
+              <li><button type="button" class="cust-card" aria-current="false" data-cust="B"><span class="top"><span class="name">고객 B</span><span class="badge">상담 중</span></span><span class="meta">최근 연락 오늘 · 다음 일정 12/11 15:30</span></button></li>
+              <li><button type="button" class="cust-card" aria-current="false" data-cust="C"><span class="top"><span class="name">고객 C</span><span class="badge">관심</span></span><span class="meta">최근 연락 9일 전 · 다음 일정 없음</span></button></li>
+              <li><button type="button" class="cust-card" aria-current="false" data-cust="D"><span class="top"><span class="name">고객 D</span><span class="badge success">종결</span></span><span class="meta">최근 연락 3주 전</span></button></li>
+            </ul>
+            <div class="notice warn" role="status"><strong>검색 결과가 없어요</strong>"검색어"와 일치하는 고객이 없어요. 철자를 확인하거나 새 고객을 등록해요.</div>
+          </div>
+          <div class="detail-pane" data-pane="customer-detail"></div>
+        </div>
+      </section>
+
+      <!-- ============ 고객 상세 (단독, 모바일 기준) ============ -->
+      <section id="sec-detail" class="screen stack" aria-labelledby="h-detail" hidden>
+        <div class="actions" style="justify-content:space-between">
+          <button type="button" class="btn-text" style="padding:0">← 고객 목록</button>
+          <button type="button" class="btn-secondary">수정</button>
+        </div>
+        <div id="cust-detail-body" class="stack" data-detail-body>
+          <div class="hero">
+            <h1 id="h-detail">고객 A</h1>
+            <p class="meta">연락처·생년월일은 마스킹 표시.</p>
+            <div class="actions">
+              <button type="button" class="btn-primary" data-open-record="고객 A">기록 작성</button>
+              <button type="button" class="btn-secondary">AI에게 묻기</button>
+            </div>
+          </div>
+          <section class="card" aria-labelledby="h-upcoming">
+            <h2 id="h-upcoming" style="font-size:15px;line-height:22px">다음 일정</h2>
+            <div class="row is-overdue"><div class="row-main"><span class="time">12/10</span><div><p class="row-title">예약 · 09:00</p><p class="meta">예정 시각 지남 · 발생 처리 전</p></div></div><button type="button" class="btn-sm btn-primary" data-done-btn="고객 A 상세 예약">발생 처리</button></div>
+            <div class="row is-planned"><div class="row-main"><span class="time">12/16</span><div><p class="row-title">예약 · 14:00</p><p class="meta">예정</p></div></div><button type="button" class="btn-sm" data-done-btn="고객 A 12/16 예약">발생 처리</button></div>
+          </section>
+          <section class="card" aria-labelledby="h-stage">
+            <h2 id="h-stage" style="font-size:15px;line-height:22px">진행 단계</h2>
+            <svg class="stage-bar" viewBox="0 0 320 48" role="img" aria-label="진행 단계: 관심, 상담 중, 치료 중(현재), 종결. 현재 단계는 치료 중이에요.">
+              <rect x="0" y="16" width="78" height="10" rx="5" fill="#9fcfcb"/>
+              <rect x="82" y="16" width="78" height="10" rx="5" fill="#9fcfcb"/>
+              <rect x="164" y="16" width="78" height="10" rx="5" fill="#007974"/>
+              <rect x="246" y="16" width="74" height="10" rx="5" fill="#e5e8eb"/>
+              <text x="0" y="44" font-size="11" fill="#5b6673">관심</text>
+              <text x="82" y="44" font-size="11" fill="#5b6673">상담 중</text>
+              <text x="164" y="44" font-size="11" fill="#00605c" font-weight="700">치료 중 (현재)</text>
+              <text x="246" y="44" font-size="11" fill="#5b6673">종결</text>
+            </svg>
+          </section>
+          <section class="card" aria-labelledby="h-spark">
+            <h2 id="h-spark" style="font-size:15px;line-height:22px">최근 8주 기록 수</h2>
+            <svg class="spark" viewBox="0 0 320 90" role="img" aria-label="최근 8주 기록 수 추이: 1, 2, 2, 0, 1, 3, 2, 1건. 평균 1.5건, 기록 없는 주 1회.">
+              <line x1="0" y1="80" x2="320" y2="80" stroke="#e5e8eb"/>
+              <polyline fill="none" stroke="#007974" stroke-width="2.5" points="10,62 56,42 102,42 148,80 194,62 240,14 286,42 312,62"/>
+              <g fill="#007974"><circle cx="10" cy="62" r="4"/><circle cx="56" cy="42" r="4"/><circle cx="102" cy="42" r="4"/><circle cx="148" cy="80" r="4"/><circle cx="194" cy="62" r="4"/><circle cx="240" cy="14" r="4"/><circle cx="286" cy="42" r="4"/><circle cx="312" cy="62" r="4"/></g>
+            </svg>
+            <p class="meta">평균 1.5건 · 기록 없는 주 1회 · 최다 3건(6주 전)</p>
+          </section>
+          <section class="card" aria-labelledby="h-timeline">
+            <h2 id="h-timeline" style="font-size:15px;line-height:22px">타임라인</h2>
+            <ol class="timeline">
+              <li class="planned"><p class="row-title" style="font-size:14px">12/16 14:00 예약</p><p class="meta">예정</p></li>
+              <li class="now"><p class="row-title" style="font-size:14px">12/09 기록 · 발생</p><p class="supporting">예시 요약: 다음 일정 조정을 요청해요.</p></li>
+              <li><p class="row-title" style="font-size:14px">12/02 기록 · 발생</p><p class="supporting">예시 요약: 상태 변화 없음.</p></li>
+              <li><p class="row-title" style="font-size:14px">11/24 예약 · 취소</p><p class="meta">예정 시각 보존 · 발생 기록 없음</p></li>
+            </ol>
+          </section>
+          <div class="notice warn" role="status"><strong>일부 기록을 불러오지 못했어요</strong>표시된 내용은 오래됐을 수 있어요. 입력 중인 메모는 그대로 남아요. <button type="button" class="btn-text">다시 불러오기</button></div>
+        </div>
+      </section>
+
+      <!-- ============ 기록 작성 + AI 보조 ============ -->
+      <section id="sec-record" class="screen stack" aria-labelledby="h-record" hidden>
+        <div class="actions" style="justify-content:space-between">
+          <button type="button" class="btn-text" style="padding:0">← 고객 A</button>
+          <span class="badge brand">고객: 고객 A (선택됨)</span>
+        </div>
+        <h1 id="h-record">기록 작성</h1>
+        <form class="stack" onsubmit="return false" aria-label="기록 작성 (예시)">
+          <fieldset style="border:0;padding:0;margin:0;min-width:0">
+            <legend class="field-label">기록 종류</legend>
+            <div class="seg-radio">
+              <label><input type="radio" name="kind" value="planned">예약</label>
+              <label><input type="radio" name="kind" value="occurred" checked>지난 기록</label>
+            </div>
+            <p class="field-help">예약은 시각을 지정해요. 지난 기록은 실제 발생 시각을 적어요.</p>
+          </fieldset>
+          <div class="form-row">
+            <div><label class="field-label" for="f-date">날짜</label><input id="f-date" type="text" value="2026-12-09 (수)" readonly></div>
+            <div><label class="field-label" for="f-time">시각 (24시간)</label><input id="f-time" type="text" value="18:00" readonly></div>
+          </div>
+          <div>
+            <label class="field-label" for="f-body">기록 내용</label>
+            <textarea id="f-body" aria-describedby="f-body-help">12/09 방문. 다음 일정을 한 주 뒤로 조정해 달라고 요청.</textarea>
+            <p id="f-body-help" class="field-help">AI 초안을 수락하면 이 칸에 들어가요. 저장 전까지 자동 저장되지 않아요.</p>
+          </div>
+        </form>
+        <section class="ai-box" aria-labelledby="h-ai" id="ai-draft">
+          <div>
+            <h3 id="h-ai">이전 기록 요약 초안 <span class="badge brand">AI 초안</span></h3>
+            <p class="meta" style="margin-top:4px">출처: 고객 A 기록 6건 (11/10 ~ 12/09) · 기준 시점 2026-12-10 08:00</p>
+          </div>
+          <div class="ai-sec">
+            <h3 class="label">기록에서 확인된 내용</h3>
+            <ul>
+              <li>11/24 기록: 통증 완화를 호소했어요 [기록 3]</li>
+              <li>12/02·12/09 기록: 예약 2회 중 1회가 발생했어요 [기록 5, 6]</li>
+            </ul>
+          </div>
+          <div class="ai-sec">
+            <h3 class="label">AI 해석 (추정)</h3>
+            <ul><li>최근 3주 방문 간격이 넓어지는 흐름으로 보여요. 이유는 기록에 없어요.</li></ul>
+          </div>
+          <div class="ai-uncertain" role="note">
+            <h3 class="label" style="color:var(--color-status-warning-fg)">기록에 없어 확인이 필요한 내용</h3>
+            <ul style="margin:6px 0 0;padding-left:18px;font:400 13px/19px system-ui,sans-serif">
+              <li>방문 간격이 넓어진 이유</li>
+              <li>보호자 정보 변경 여부</li>
+            </ul>
+          </div>
+          <div class="actions" role="group" aria-label="AI 초안 처리">
+            <button type="button" class="btn-primary" id="ai-accept">초안 수락해 본문에 넣기</button>
+            <button type="button" class="btn-secondary" id="ai-edit">직접 고치기</button>
+            <button type="button" class="btn-text" id="ai-discard">초안 버리기</button>
+          </div>
+          <p class="supporting" id="ai-state" role="status">초안은 아직 저장되지 않았어요. 검토한 뒤 저장해요.</p>
+        </section>
+        <div class="actions" style="justify-content:flex-end">
+          <button type="button" class="btn-secondary">취소</button>
+          <button type="button" class="btn-primary" id="save-btn">기록 저장</button>
+        </div>
+        <p class="meta">저장은 버튼을 눌러야 해요. 저장에 실패하면 입력한 내용을 그대로 두고 다시 시도하게 해요.</p>
+      </section>
+
+      <!-- ============ 로그인 (Before: Owner DEV 스크린샷 스케치 / After: 제안) ============ -->
+      <section id="sec-auth" class="screen stack" aria-labelledby="h-auth" hidden>
+        <div>
+          <h1 id="h-auth">로그인 (Before → After)</h1>
+          <p class="supporting">Before는 Owner가 캡처한 현재 DEV 로그인 화면(1660px 폭)을 스케치한 것이에요. 브라우저 틀은 넣지 않았어요.</p>
+        </div>
+        <div class="card" aria-label="Before 스케치: 현재 DEV 로그인">
+          <p class="label">Before · 현재 DEV (스케치)</p>
+          <div class="auth-before" aria-hidden="true">
+            <div class="ab-header"><span class="ab-brand">Carelog</span><span class="ab-lang">EN</span></div>
+            <div class="ab-gap">빈 띠 (약 200px)</div>
+            <div class="ab-card">
+              <div class="ab-line" style="width:40%"></div>
+              <div class="ab-field"></div>
+              <div class="ab-field"></div>
+              <div class="ab-btn">로그인</div>
+            </div>
+          </div>
+          <ul class="note-list">
+            <li>헤더 "Carelog"는 왼쪽 가장자리가 폼과 맞지 않아요(헤더 약 580px, 폼 약 445px).</li>
+            <li>폼 위에 빈 띠가 커서 첫 입력까지 거리가 멀어요.</li>
+            <li>1100 이상에서도 오른쪽 빈 영역이 그대로 남아요.</li>
+          </ul>
+        </div>
+        <div class="card" aria-label="After 제안: 로그인">
+          <p class="label">After · 제안</p>
+          <div class="auth">
+            <div class="auth-col">
+              <header class="auth-header">
+                <a class="auth-back" href="#" onclick="return false">← 인증 시작으로 돌아가기</a>
+                <span class="ab-lang" aria-label="언어 전환 EN">EN</span>
+              </header>
+              <form class="auth-form card" aria-labelledby="h-auth-title" onsubmit="return false">
+                <div>
+                  <h2 id="h-auth-title" style="font-size:22px;line-height:30px">Carelog 로그인</h2>
+                  <p class="supporting" style="margin-top:4px">이 워크스페이스에 사용할 계정 정보를 입력해 주세요.</p>
+                </div>
+                <div>
+                  <label class="field-label" for="auth-email">이메일</label>
+                  <input id="auth-email" type="email" autocomplete="username" placeholder="name@example.com">
+                </div>
+                <div>
+                  <label class="field-label" for="auth-pw">비밀번호</label>
+                  <div class="pw-wrap">
+                    <input id="auth-pw" type="password" autocomplete="current-password">
+                    <button type="button" class="btn-text pw-toggle" aria-pressed="false" aria-label="비밀번호 표시">표시</button>
+                  </div>
+                </div>
+                <div class="notice" role="alert" style="display:none" id="auth-err"><strong>이메일 또는 비밀번호가 맞지 않아요</strong>다시 입력해 주세요. 입력한 이메일은 그대로 남아요.</div>
+                <button type="button" class="btn-primary" id="login-btn" style="width:100%">로그인</button>
+                <p class="meta" style="text-align:center">계정이 없나요? <button type="button" class="btn-text" style="padding:0">회원가입</button></p>
+              </form>
+            </div>
+            <aside class="auth-value" aria-label="제품 소개 (예시)">
+              <div class="value-panel">
+                <p class="label">오늘 일정을 한눈에</p>
+                <h2>지연된 일정부터, 처리까지 한 화면에서</h2>
+                <svg class="mini-sched" viewBox="0 0 360 150" role="img" aria-label="미리보기(예시): 지연 일정 2건이 위에 있고, 오후 예정 2건이 아래에 있어요.">
+                  <rect x="0" y="0" width="360" height="44" rx="8" fill="#fff1d6"/>
+                  <rect x="0" y="0" width="3" height="44" fill="#8a4a00"/>
+                  <text x="16" y="18" font-size="12" font-weight="700" fill="#8a4a00">지연 2건</text>
+                  <text x="16" y="34" font-size="12" fill="#333d4b">09:00 고객 A · 11:00 고객 C</text>
+                  <rect x="0" y="54" width="360" height="40" rx="8" fill="#ffffff" stroke="#e5e8eb"/>
+                  <rect x="0" y="54" width="3" height="40" fill="#2a4f86"/>
+                  <text x="16" y="78" font-size="12" fill="#333d4b">14:00 고객 D · 예정</text>
+                  <rect x="0" y="100" width="360" height="40" rx="8" fill="#ffffff" stroke="#e5e8eb"/>
+                  <rect x="0" y="100" width="3" height="40" fill="#2a4f86"/>
+                  <text x="16" y="124" font-size="12" fill="#333d4b">15:30 고객 B · 예정</text>
+                </svg>
+                <ul class="note-list">
+                  <li>예정·발생·취소 상태가 한눈에 보여요.</li>
+                  <li>기록 초안은 검토 후에만 저장돼요.</li>
+                </ul>
+                <p class="meta">화면 데이터는 모두 예시예요.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Before · After ============ -->
+      <section id="sec-ba" class="screen stack" aria-labelledby="h-ba" hidden>
+        <div>
+          <h1 id="h-ba">Before · After (v0.2 → v0.3)</h1>
+          <p class="supporting">대표 3화면만 비교해요. 나머지는 구현 명세 탭을 봐요.</p>
+        </div>
+        <section class="card"><h2 style="font-size:15px;line-height:22px">일정</h2>
+          <div class="ba-grid">
+            <div class="ba-col"><p class="label">v0.2</p><ul><li>지연 2건이 상단 묶음. 목록 한 줄짜리.</li><li>선택한 일정 상세 없음. 처리는 행의 버튼만.</li><li>1440에서 목록이 화면 폭 전체로 늘어나요.</li></ul></div>
+            <div class="ba-col"><p class="label">v0.3</p><ul><li>1100 이상에서 목록과 상세 패널 2단(LOCK).</li><li>상세 패널에서 발생 시각과 기록 작성으로 이어져요.</li><li>행 높이 52px 이상, 상태 레일·배지 규칙 통일.</li></ul></div>
+          </div>
+        </section>
+        <section class="card"><h2 style="font-size:15px;line-height:22px">고객 상세</h2>
+          <div class="ba-grid">
+            <div class="ba-col"><p class="label">v0.2</p><ul><li>1440에서 본문이 넓게 펼쳐져 줄이 길어요.</li><li>단계 바와 추이가 세로로 길게 쌓여요.</li></ul></div>
+            <div class="ba-col"><p class="label">v0.3</p><ul><li>고객 목록 2단 안의 상세 패널에서 열고, 읽기 폭은 720 이하(R4, 근거 NOT_RUN).</li><li>다음 일정은 식별 바로 아래 유지.</li></ul></div>
+          </div>
+        </section>
+        <section class="card"><h2 style="font-size:15px;line-height:22px">로그인</h2>
+          <div class="ba-grid">
+            <div class="ba-col"><p class="label">v0.2</p><ul><li>로그인 화면이 없었어요. 1920에서 빈 화면이 넓게 남아요.</li></ul></div>
+            <div class="ba-col"><p class="label">v0.3</p><ul><li>Owner DEV 실측 폼 445. 제안은 400(토글).</li><li>1100 이상에서 2단: 폼과 소개 패널. 375에서는 한 단.</li></ul></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============ 구현 명세 ============ -->
+      <section id="sec-spec" class="screen stack spec" aria-labelledby="h-spec" hidden>
+        <div>
+          <h1 id="h-spec">구현 명세 (v0.3)</h1>
+          <p class="supporting">화면별 목적·상태·행동·반응형·컴포넌트·토큰. 구현 승인이 아니라 인계 초안이에요.</p>
+        </div>
+
+        <section aria-labelledby="s-1">
+          <h2 id="s-1">1. 반응형 기준 (규칙 ID별)</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>규칙</th><th>현행 값</th><th>제안 값</th><th>상태</th><th>이유</th></tr></thead>
+            <tbody>
+              <tr><td>R1 폭 단계</td><td>tablet 768 · rail 1024(가로) · desktop 1280 · 2단 1100 (LOCK)</td><td>변경 없음</td><td>현행 유지</td><td>Host 값. 단, research 문서는 768 rail이라 불일치 — 확인 필요</td></tr>
+              <tr><td>R2 가운데 묶음</td><td>앱 프레임 최대 폭 값 없음</td><td>본문 최대 1440, 가운데 정렬(목록·폼)</td><td><span class="proposal-tag">제안 (규칙 변경 필요)</span></td><td>1920·2560에서 행이 화면 폭 전체로 늘어나 읽기 어려움. 2560 프레임은 상한으로 유지</td></tr>
+              <tr><td>LOCK 2단 분할</td><td>가용 폭 1100 이상 2단 (adaptiveHostModel.ts:12)</td><td>변경 없음</td><td>LOCK</td><td>목록 + 상세 패널 분할 기준으로 사용. 깨지 않음</td></tr>
+              <tr><td>R3 랜딩 틀</td><td>1024 / 글 열 720</td><td>해당 없음</td><td>범위 밖</td><td>Carelog 공개 랜딩은 이번 범위 밖 — NOT_RUN</td></tr>
+              <tr><td>R4 상세 읽기 폭</td><td>상세 열 ≤720 (본문 672)</td><td>변경 없음</td><td>현행 유지 (근거 없음)</td><td>R4는 Carelog 근거 없음. 상세 패널 max 720 적용</td></tr>
+              <tr><td>AuthLayout 본문 폭</td><td>코드 규칙 560 (헤더 720, AuthLayout.tsx:35). Owner DEV 실측 폼 약 445px. v0.3은 445 적용</td><td>400 (폼 고정 폭)</td><td><span class="proposal-tag">제안 (규칙 변경 필요)</span></td><td>폼 가독 폭 400. 헤더 720 예외(R2 예외 행) 유지</td></tr>
+              <tr><td>W3 두 칸 뒤로 버튼</td><td>두 칸에서도 뒤로 버튼 노출(CustomerDetailPage.tsx:324)</td><td>두 칸에서 목록 복귀 버튼 숨김, h1 유지</td><td>미충족 — 제안 적용</td><td>wide-layout W3. RPL-376 연결</td></tr>
+              <tr><td>W5 미선택 상태</td><td>선택 전 상세 칸 없음, 없음·권한 없음 구분 없음</td><td>미선택 안내 1줄 + 유도 1줄, 열 수 없음은 목록으로 버튼</td><td>미충족 — 제안 적용</td><td>wide-layout W5. RPL-376 연결</td></tr>
+              <tr><td>1920 · 2560 폭</td><td>규칙 없음</td><td>프레임 상한 2560, 본문 1440(R2 제안)</td><td><span class="proposal-tag">제안 (규칙 변경 필요)</span></td><td>1920 이상은 규칙 공백. 상한 값은 제안</td></tr>
+            </tbody>
+          </table></div>
+          <p class="meta">토글: 상단 "현행 규칙 / 제안" 버튼. 제안 모드에서 인증 본문 폭이 400으로, 본문 최대 폭 제안이 적용돼요(프레임 상한은 두 모드 모두 2560).</p>
+        </section>
+
+        <section aria-labelledby="s-2">
+          <h2 id="s-2">2. 화면별 명세</h2>
+          <div class="stack" style="gap:16px">
+            <div class="spec-block"><h3>일정 (B: 지연 고정 + 시간대)</h3>
+              <dl>
+                <dt>목적</dt><dd>오늘 무엇부터 처리할지 첫 화면에서 파악하고, 예정 일정을 한 번 탭으로 발생 처리해요.</dd>
+                <dt>정보 구조</dt><dd>주간 요일 선택 → 지연 묶음(파생) → 오후 예정 → 취소. 1100 이상이면 오른쪽에 선택 일정 상세 패널.</dd>
+                <dt>상태</dt><dd>로딩(스켈레톤), 빈(오늘 일정 없음), 오류(다시 시도), 오프라인(설계 의도), 권한 없음.</dd>
+                <dt>행동 (클릭)</dt><dd>행의 "발생 처리" → 발생 시각 기록 + 되돌리기 토스트. 행 전체 클릭은 상세 패널 선택(1100 이상).</dd>
+                <dt>행동 (키보드)</dt><dd>Tab 순서: 요일 → 행 "발생 처리" 순서. Enter·Space로 실행. 포커스 링 2px brand.strong, offset 2px.</dd>
+                <dt>반응형</dt><dd>375·768: 단일 열, 하단 탭 2개. 1024 이상: 왼쪽 레일 80px, 본문 폭 프레임 − 80. 1100 이상(가용): 2단 목록 + 상세 패널(상세 max 720). 1440·1920·2560: 2단 유지, 본문 폭은 프레임 기준 제안 1440.</dd>
+                <dt>컴포넌트</dt><dd>SchedulePage, WeekStrip, DateSection, AgendaRow(상태 레일·배지), OverdueCue, AgendaSkeleton, ErrorState, EmptyState, Button, Badge · 신규 후보: EventDetailPanel, StatusRail(AgendaRow 레일 분리)</dd>
+                <dt>토큰</dt><dd>color.bg.page, surface.card, text.strong·body·tertiary, line.divider, status.warning(지연 파생), status.info(예정 레일), brand.strong(포커스·발생 처리), size.control-compact(44), layout.list-row-min</dd>
+              </dl>
+            </div>
+            <div class="spec-block"><h3>고객 목록 (+ 상세 2단)</h3>
+              <dl>
+                <dt>목적</dt><dd>이름으로 고객을 찾고, 선택한 고객의 상세를 옆에서 봐요.</dd>
+                <dt>정보 구조</dt><dd>검색(이름만) → 정렬·필터 칩 → 고객 카드 목록. 1100 이상이면 오른쪽 상세 패널.</dd>
+                <dt>상태</dt><dd>로딩, 빈(고객 없음 → 첫 고객 등록), 검색 결과 없음(새 고객 등록 1개), 오류(다시 시도), 권한 없음.</dd>
+                <dt>행동 (클릭)</dt><dd>카드 클릭 → 상세 패널 갱신(1100 이상) 또는 상세 화면 이동(미만).</dd>
+                <dt>행동 (키보드)</dt><dd>검색 입력 → 칩 → 카드(버튼) 순. 카드 aria-current로 선택 표시.</dd>
+                <dt>반응형</dt><dd>1100 미만: 목록만. 1100 이상: 목록 + 상세 패널(상세 max 720). 검색 필드 폭은 목록 열 폭.</dd>
+                <dt>컴포넌트</dt><dd>CustomersPage, CustomerCard, SearchField(신규 후보, TextField 래퍼), SelectChip · 상세 패널은 CustomerDetailPage 재사용</dd>
+                <dt>토큰</dt><dd>surface.card, line.divider, brand.subtle(선택 칩), brand.border(선택 칩 테두리·(c) 항목 아님), text.tertiary, size.control-compact</dd>
+              </dl>
+            </div>
+            <div class="spec-block"><h3>고객 상세</h3>
+              <dl>
+                <dt>목적</dt><dd>고객의 다음 일정, 진행 단계, 기록 흐름을 보고 기록 작성으로 이어가요.</dd>
+                <dt>정보 구조</dt><dd>이름 + 주요 행동 → 다음 일정 → 진행 단계 바(SVG) → 8주 추이(SVG) → 타임라인 → 부분 실패 안내.</dd>
+                <dt>상태</dt><dd>로딩, 오류, 부분 실패(재시도 + 메모 유지 문구), 권한 없음(목록으로).</dd>
+                <dt>행동 (클릭·키보드)</dt><dd>"기록 작성"은 고객이 미리 선택된 상태로 열어요. "AI에게 묻기"는 고객 맥락 유지(진입점 계약 확인 중).</dd>
+                <dt>반응형</dt><dd>단일 열. 차트는 최대 360 폭. 2단에서는 상세 패널 폭 720 이하.</dd>
+                <dt>컴포넌트</dt><dd>CustomerDetailPage, CustomerUpcoming, CustomerTimeline, CustomerContext · 신규 후보: LifecycleStageBar(SVG), WeeklyTrendSpark(SVG)</dd>
+                <dt>토큰</dt><dd>text.strong(제목), status.info(예정 점), brand.strong(현재 단계), line.divider(추이 기준선)</dd>
+              </dl>
+            </div>
+            <div class="spec-block"><h3>기록 작성 + AI 초안</h3>
+              <dl>
+                <dt>목적</dt><dd>지난 기록 또는 예약을 적고, AI 초안을 검토해 수락·수정·버리기 후 명시 저장해요.</dd>
+                <dt>정보 구조</dt><dd>고객 표시 → 종류(예약/지난 기록) → 날짜·시각(표시 텍스트) → 본문 → AI 초안 카드(출처·기준 시점·확인된 내용·해석·확인 필요) → 저장.</dd>
+                <dt>상태</dt><dd>AI 4상태(initial / loading / result / error), 저장 실패 시 입력 유지 + 재시도. 자동 저장 없음.</dd>
+                <dt>행동 (클릭)</dt><dd>수락: 초안을 본문에 추가(저장 안 됨). 직접 고치기: 본문 포커스. 버리기: 초안 흐림 처리.</dd>
+                <dt>행동 (키보드)</dt><dd>종류 라디오 → 본문 → 초안 3 버튼 → 취소 → 저장 순. 저장은 Enter로 명시 실행.</dd>
+                <dt>반응형</dt><dd>375: 날짜·시각 한 열. 1024 이상: 날짜·시각 두 열. 본문 폭 프레임 기준.</dd>
+                <dt>컴포넌트</dt><dd>EventCreatePage, EventForm, AssistantSurface(결과 영역), Notice, TextField · 신규 후보: AiDraftCard(출처·기준 시점·불확실성 묶음)</dd>
+                <dt>토큰</dt><dd>brand.subtle(초안 배경), brand.strong(AI 초안 배지·테두리), status.warning(확인 필요), line.control(입력 테두리)</dd>
+              </dl>
+            </div>
+            <div class="spec-block"><h3>로그인</h3>
+              <dl>
+                <dt>목적</dt><dd>이메일·비밀번호로 로그인해요. 데스크톱에서는 제품 가치 패널을 함께 보여요.</dd>
+                <dt>정보 구조</dt><dd>폼(이메일, 비밀번호, 로그인, 가입 링크) + 1100 이상일 때 소개 패널(미리보기 SVG).</dd>
+                <dt>상태</dt><dd>입력 전, 제출 중(로딩), 실패(입력 유지, 알림), 네트워크 오류(재시도).</dd>
+                <dt>행동</dt><dd>Enter로 로그인. 실패 시 비밀번호 필드 포커스 이동(설계 제안, 확인 필요).</dd>
+                <dt>반응형</dt><dd>375·768: 단일 열, 폼 폭 100%. 1100 이상: 2단. 폼 본문 폭은 DEV 실측 445(현행 토글), 제안 400.</dd>
+                <dt>컴포넌트</dt><dd>AuthLayout(헤더 720 / 본문 현행 445 실측, 제안 400), TextField, Button · 신규 후보: ProductValuePanel, ScheduleMiniPreview</dd>
+                <dt>토큰</dt><dd>surface.card, line.divider, text.strong, brand.strong(로그인 버튼), status.warning(미리보기 지연 행)</dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="s-3">
+          <h2 id="s-3">3. 토큰 결정 (v0.2 시안 밖 hex 22종)</h2>
+          <p class="supporting">규칙: 같은 역할의 토큰이 있으면 (a) 토큰으로 대체. 역할이 맞지 않으면 (b) 예외. 정본 자체가 비었거나 충돌하면 (c). 새 토큰은 만들지 않음.</p>
+          <div class="table-wrap"><table>
+            <thead><tr><th>v0.2 hex</th><th>역할</th><th>결정</th><th>대체 토큰 (hex)</th></tr></thead>
+            <tbody>
+              <tr><td>#12281d</td><td>success bg (dark)</td><td>(a)</td><td>color.status.success.bg (dark) #12301f</td></tr>
+              <tr><td>#15223a</td><td>info bg (dark)</td><td>(a)</td><td>color.status.info.bg (dark) #172538</td></tr>
+              <tr><td>#171a1e</td><td>surface card (dark)</td><td>(a)</td><td>color.surface.card (dark) #1a1d21</td></tr>
+              <tr><td>#24193a</td><td>conflict bg (dark)</td><td>(a)</td><td>color.status.conflict.bg (dark) #261a40</td></tr>
+              <tr><td>#262a30</td><td>surface control / neutral bg (dark)</td><td>(a)</td><td>color.surface.control (dark) #2a2f35</td></tr>
+              <tr><td>#2a6b65</td><td>brand border (dark)</td><td>(c)</td><td>토큰 없음. 제안 미확정. Owner/DS 결정 대기</td></tr>
+              <tr><td>#2b2012</td><td>warning bg (dark)</td><td>(a)</td><td>color.status.warning.bg (dark) #33260c</td></tr>
+              <tr><td>#2c3037</td><td>line divider (dark)</td><td>(a)</td><td>color.line.divider (dark) #2a2f35</td></tr>
+              <tr><td>#2e1619</td><td>danger bg (dark)</td><td>(a)</td><td>color.status.danger.bg (dark) #3a1519 (거리 12, 경계값)</td></tr>
+              <tr><td>#3d434c</td><td>line border / rail neutral (dark)</td><td>(a)</td><td>color.line.border (dark) #3a4048</td></tr>
+              <tr><td>#6b7684</td><td>line control (dark)</td><td>(a)</td><td>color.line.control (dark) #7f8995</td></tr>
+              <tr><td>#7fd9a6</td><td>success fg (dark)</td><td>(a)</td><td>color.status.success.fg (dark) #5fd08f (거리 40, 시각 변화 큼 — 확인)</td></tr>
+              <tr><td>#9cc0ff</td><td>info fg / planned rail (dark)</td><td>(a)</td><td>color.status.info.fg (dark) #8fb2ea</td></tr>
+              <tr><td>#9fcfcb</td><td>brand border (light 후보)</td><td>(c)</td><td>토큰 없음. README "border(후보)". DS 결정 대기</td></tr>
+              <tr><td>#c9a8ff</td><td>conflict fg (dark)</td><td>(a)</td><td>color.status.conflict.fg (dark) #b79cf0</td></tr>
+              <tr><td>#e3f3ea</td><td>success bg (light)</td><td>(a)</td><td>palette.green.50 #e5f4ec (status.success.bg light)</td></tr>
+              <tr><td>#e6edf8</td><td>info bg (light)</td><td>(a)</td><td>palette.indigo.50 #e9eff8 (status.info.bg light)</td></tr>
+              <tr><td>#eef1f4</td><td>surface control / neutral bg (light)</td><td>(a)</td><td>color.surface.control (light) #e9ecef</td></tr>
+              <tr><td>#f0eafa</td><td>conflict bg (light)</td><td>(a)</td><td>palette.purple.50 #f0eafb (status.conflict.bg light)</td></tr>
+              <tr><td>#f5c27a</td><td>warning fg (dark)</td><td>(a)</td><td>color.status.warning.fg (dark) #f0b44c</td></tr>
+              <tr><td>#fdeaec</td><td>danger bg (light)</td><td>(a)</td><td>palette.red.50 #fdebed (status.danger.bg light)</td></tr>
+              <tr><td>#fdf0e0</td><td>warning bg (light)</td><td>(a)</td><td>palette.orange.50 #fff1d6 (status.warning.bg light, 거리 10)</td></tr>
+            </tbody>
+          </table></div>
+          <p class="meta"><strong>집계: (a) 20종 · (b) 0종 · (c) 2종</strong> (#2a6b65, #9fcfcb). (b) 예외 없음: 모든 값이 같은 역할의 토큰으로 설명돼요. 전체 표와 근거는 care3-token-decisions.md.</p>
+        </section>
+
+        <section aria-labelledby="s-4">
+          <h2 id="s-4">4. 열린 계약 항목 (Carelog Main 확인 중)</h2>
+          <ul class="note-list">
+            <li>발생 시각 기본값 (추천: 지금 + 되돌리기). 계약 확인 중 (Carelog Main).</li>
+            <li>고객 검색 범위 (추천: 이름만). 계약 확인 중 (Carelog Main).</li>
+            <li>AI 초안의 진입점 (추천: 고객 상세 "AI에게 묻기"만 유지). 계약 확인 중 (Carelog Main).</li>
+            <li>768 rail 여부: research 문서와 responsive-layout R1 값이 다름. 확인 필요.</li>
+            <li>W3·W5 제안(RPL-376) 적용 범위. 규칙 변경 전 Owner 확인 필요.</li>
+          </ul>
+        </section>
+      </section>
+
+    </div>
+    <nav class="appnav" id="appnav" aria-label="주요 탭">
+      <button type="button" data-app-tab="sec-schedule" aria-current="page">일정</button>
+      <button type="button" data-app-tab="sec-customers">고객</button>
+    </nav>
+  </div>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var root = document.documentElement, frame = $('#frame');
+
+  function setScreen(id){
+    $$('.screen').forEach(function(s){ s.hidden = s.id !== id; });
+    $$('[data-screen-btn]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.screenBtn === id)); });
+    var appTab = (id === 'sec-customers' || id === 'sec-detail' || id === 'sec-record') ? 'sec-customers' : 'sec-schedule';
+    $$('[data-app-tab]').forEach(function(b){
+      var on = b.dataset.appTab === appTab;
+      if (on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    var nav = document.getElementById('appnav'); if (nav) nav.hidden = (id === 'sec-auth');
+    fillCustomerPane();
+    window.scrollTo(0, 0);
+  }
+  function setVp(v){
+    frame.setAttribute('data-vp', v);
+    $$('[data-vp-btn]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.vpBtn === v)); });
+  }
+  function setTheme(t){
+    root.setAttribute('data-theme', t);
+    $$('[data-theme-btn]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.themeBtn === t)); });
+  }
+  function setRules(m){
+    root.setAttribute('data-rules', m);
+    $$('[data-rules-btn]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.rulesBtn === m)); });
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    t.innerHTML = '';
+    var span = document.createElement('span'); span.textContent = msg + ' ';
+    var undo = document.createElement('button'); undo.type = 'button'; undo.textContent = '되돌리기';
+    undo.addEventListener('click', function(){ t.innerHTML = ''; });
+    t.appendChild(span); t.appendChild(undo);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.innerHTML = ''; }, 5000);
+  }
+  // Wide split: copy the customer detail body into the 고객 목록 detail pane (single source = #cust-detail-body).
+  function fillCustomerPane(){
+    var pane = $('[data-pane="customer-detail"]');
+    if (!pane) return;
+    var src = $('#cust-detail-body');
+    pane.innerHTML = '';
+    var clone = src.cloneNode(true);
+    clone.removeAttribute('id');
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.style.maxWidth = 'var(--detail-max)';
+    card.appendChild(clone);
+    pane.appendChild(card);
+    pane.setAttribute('aria-label','선택한 고객 상세');
+  }
+
+  $$('[data-screen-btn]').forEach(function(b){ b.addEventListener('click', function(){ setScreen(b.dataset.screenBtn); }); });
+  $$('[data-app-tab]').forEach(function(b){ b.addEventListener('click', function(){ setScreen(b.dataset.appTab === 'sec-customers' ? 'sec-customers' : 'sec-schedule'); }); });
+  $$('[data-vp-btn]').forEach(function(b){ b.addEventListener('click', function(){ setVp(b.dataset.vpBtn); }); });
+  $$('[data-theme-btn]').forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.dataset.themeBtn); }); });
+  $$('[data-rules-btn]').forEach(function(b){ b.addEventListener('click', function(){ setRules(b.dataset.rulesBtn); }); });
+  $$('[data-open-record]').forEach(function(b){ b.addEventListener('click', function(){ setScreen('sec-record'); }); });
+  $$('[data-screen-jump]').forEach(function(b){ b.addEventListener('click', function(){ setScreen(b.dataset.screenJump); }); });
+  $$('[data-cust]').forEach(function(b){
+    b.addEventListener('click', function(){
+      $$('[data-cust]').forEach(function(x){ x.setAttribute('aria-current', String(x === b)); });
+    });
+  });
+  $$('[data-done-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ toast(b.dataset.doneBtn + ' 발생 처리했어요. 발생 시각은 지금으로 기록돼요.'); });
+  });
+
+  $('#ai-accept').addEventListener('click', function(){
+    $('#f-body').value = $('#f-body').value + '\n[초안 수락] 통증 완화 호소, 방문 간격 확대 흐름. 확인 필요 항목은 직접 채워 주세요.';
+    $('#ai-state').textContent = '초안을 본문에 넣었어요. 아직 저장되지 않았어요. 기록 저장을 눌러야 저장돼요.';
+  });
+  $('#ai-edit').addEventListener('click', function(){ $('#f-body').focus(); $('#ai-state').textContent = '본문에서 직접 고쳐 주세요. 원본 초안은 화면에 남아 있어요.'; });
+  $('#ai-discard').addEventListener('click', function(){ $('#ai-draft').style.opacity = '.55'; $('#ai-state').textContent = '초안을 버렸어요. 본문은 그대로예요.'; });
+  $('#save-btn').addEventListener('click', function(){ $('#ai-state').textContent = '예시 화면이라 실제로 저장되지 않아요.'; });
+  $('#login-btn').addEventListener('click', function(){ $('#auth-err').style.display = 'flex'; $('#auth-err').style.flexDirection = 'column'; });
+
+  setScreen('sec-schedule'); setVp('1440'); setTheme('light'); setRules('current');
+})();
+</script>
+</body>
+</html>

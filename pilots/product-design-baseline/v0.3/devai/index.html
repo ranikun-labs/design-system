@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev AI Private Beta v0.3 · 상세 설계 (예시 데이터)</title>
+<style>
+/* 토큰: foundation palette → semantic light/dark 매핑 값 (브랜드 색 미확정: 중립 slate) */
+:root{color-scheme:light;
+--bg-page:#f2f4f6;--surface-card:#ffffff;--surface-inset:#f2f4f6;--surface-control:#e9ecef;
+--text-strong:#191f28;--text-body:#333d4b;--text-secondary:#4e5968;--text-tertiary:#5b6673;--text-disabled:#8b95a1;
+--line-divider:#e5e8eb;--line-border:#d1d6db;--line-control:#78838f;
+--ok-fg:#0a6b3b;--ok-bg:#e5f4ec;--warn-fg:#8a4a00;--warn-bg:#fff1d6;--bad-fg:#c42336;--bad-bg:#fdebed;--bad-solid:#c42336;--on-solid:#ffffff;
+--conf-fg:#6b3fb4;--conf-bg:#f0eafb;--info-fg:#2a4f86;--info-bg:#e9eff8;--focus:#2a4f86;}
+html.dark{color-scheme:dark;
+--bg-page:#0f1114;--surface-card:#1a1d21;--surface-inset:#22262b;--surface-control:#2a2f35;
+--text-strong:#f2f4f6;--text-body:#d1d6db;--text-secondary:#b4bcc5;--text-tertiary:#98a2ad;--text-disabled:#6b7580;
+--line-divider:#2a2f35;--line-border:#3a4048;--line-control:#7f8995;
+--ok-fg:#5fd08f;--ok-bg:#12301f;--warn-fg:#f0b44c;--warn-bg:#33260c;--bad-fg:#ff8a95;--bad-bg:#3a1519;--bad-solid:#ff7a87;--on-solid:#1a0508;
+--conf-fg:#b79cf0;--conf-bg:#261a40;--info-fg:#8fb2ea;--info-bg:#172538;--focus:#8fb2ea;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg-page);color:var(--text-body);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:15px;line-height:1.55}
+button,select,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0}
+h1{font-size:40px;line-height:1.2;letter-spacing:-.01em;color:var(--text-strong);font-weight:750}
+h2{font-size:22px;line-height:1.3;color:var(--text-strong);font-weight:700}
+h3{font-size:16px;line-height:1.4;color:var(--text-strong);font-weight:700}
+.lead{font-size:17px;line-height:1.6;color:var(--text-secondary)}
+.prose{max-width:720px}
+.muted{color:var(--text-tertiary);font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.06em;color:var(--text-tertiary);font-weight:700;text-transform:uppercase}
+.mono,code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* 페이지 셸 */
+.app-head,.controls,.stepper-wrap,.tabs,#main{padding-left:12px;padding-right:12px}
+.app-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;padding-top:20px;padding-bottom:12px}
+.head-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-top:8px;padding-bottom:8px;border-top:1px solid var(--line-divider)}
+.ctl-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl-label{font-size:13px;font-weight:600;color:var(--text-secondary)}
+.seg{display:inline-flex;border:1px solid var(--line-border);border-radius:10px;overflow:hidden;background:var(--surface-card);flex-wrap:wrap}
+.seg button{min-height:40px;padding:6px 12px;border:0;background:transparent;color:var(--text-strong);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--text-strong);color:var(--surface-card)}
+.sel{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line-control);background:var(--surface-card);color:var(--text-strong);max-width:100%}
+.stepper-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.stepper{display:flex;gap:6px;list-style:none;margin:0;padding:4px 0;overflow-x:auto;max-width:100%}
+.stepper button{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px;border-radius:999px;border:1px solid var(--line-border);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;white-space:nowrap;font-size:14px}
+.stepper .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--surface-control);color:var(--text-strong);font-size:12px;font-weight:700}
+.stepper button[aria-current="step"]{border-color:var(--text-strong);color:var(--text-strong);font-weight:700}
+.stepper button[aria-current="step"] .num{background:var(--text-strong);color:var(--surface-card)}
+.step-nav{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--text-secondary)}
+.compact-step{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:12px;border-bottom:1px solid var(--line-divider)}
+.tabs button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-secondary);cursor:pointer;font-size:14px}
+.tabs button[aria-selected="true"]{background:var(--surface-card);border-color:var(--line-border);color:var(--text-strong);font-weight:700}
+.stage{margin:16px -12px 0;overflow-x:auto}
+/* 프레임 = 뷰포트 폭 시뮬레이션 (375 / 768 / 1440 / 1920 / 2560) */
+.frame{background:var(--bg-page);border:1px solid var(--line-border);border-radius:14px;margin:0 auto;overflow:hidden;max-width:none}
+.frame.w375{width:375px;border-radius:24px}
+.frame.w768{width:768px}
+.frame.w1440{width:1440px}
+.frame.w1920{width:1920px}
+.frame.w2560{width:2560px}
+.ftop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--surface-card);border-bottom:1px solid var(--line-divider)}
+.fbody{padding:28px 32px 40px}
+.frame.w375 .fbody{padding:16px 16px 32px}
+.frame.w768 .fbody{padding:24px}
+/* 폭 규칙 (기본 = 현행 규칙 R2·R3·R4). 제안 모드는 규칙 변경이 필요한 값이다. */
+.frame{--outer:1024px;--text:720px;--body:560px}
+.frame.rule-prop{--outer:1200px}
+.frame.rule-prop.w1920,.frame.rule-prop.w2560{--outer:1520px}
+.wrap{max-width:var(--outer);margin:0 auto}
+.split{display:grid;gap:24px;align-items:start}
+.split>*{min-width:0}
+.frame.lg .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.frame.lg .split.side{grid-template-columns:minmax(0,1fr) 360px}
+.frame.lg.rule-prop .split.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.form{max-width:var(--body);width:100%}
+.frame.w768 .form{margin:0 auto}
+.card{background:var(--surface-card);border:1px solid var(--line-divider);border-radius:14px;padding:20px;color:var(--text-body)}
+.card+.card,.block+.block{margin-top:16px}
+.inset{background:var(--surface-inset);border-radius:10px;padding:12px 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grow{flex:1 1 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid transparent;cursor:pointer;font-weight:600;text-align:center;line-height:1.3}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.btn.primary{background:var(--text-strong);color:var(--surface-card)}
+.btn.secondary{background:var(--surface-control);color:var(--text-strong);border-color:var(--line-border)}
+.btn.danger{background:var(--bad-solid);color:var(--on-solid)}
+.btn.ghost{background:transparent;color:var(--text-strong);border-color:var(--line-control)}
+.btn:disabled{background:var(--surface-control);color:var(--text-disabled);border-color:var(--line-divider);cursor:not-allowed}
+/* 상태 배지 (의미 색 + 텍스트 라벨, 색만으로 구분하지 않음) */
+.badge,.pill,.mk{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-control);color:var(--text-secondary);white-space:normal;max-width:100%;line-height:1.5}
+.pill.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.pill.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.pill.bad{background:var(--bad-bg);color:var(--bad-fg)}
+.pill.conf{background:var(--conf-bg);color:var(--conf-fg)}
+.pill.info{background:var(--info-bg);color:var(--info-fg)}
+.badge{background:var(--warn-bg);color:var(--warn-fg)}
+.mk{background:transparent;border:1px dashed var(--line-control);color:var(--text-secondary);font-weight:600}
+.mk.info{border-style:solid;border-color:var(--info-fg);color:var(--info-fg);background:var(--info-bg)}
+.mk.warn{border-style:solid;border-color:var(--warn-fg);color:var(--warn-fg);background:var(--warn-bg)}
+.mk.ok{border-style:solid;border-color:var(--ok-fg);color:var(--ok-fg);background:var(--ok-bg)}
+.alert{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.alert.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.alert.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.alert.bad{background:var(--bad-bg);color:var(--bad-fg)}
+.alert.info{background:var(--info-bg);color:var(--info-fg)}
+.alert.neutral{background:var(--surface-inset);color:var(--text-secondary)}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 12px;font-size:14px;margin-top:12px}
+.kv dt{color:var(--text-tertiary)}
+.kv dd{color:var(--text-strong);overflow-wrap:anywhere}
+.frame.w375 .kv{grid-template-columns:1fr}
+.field{display:grid;gap:6px;margin-top:14px}
+.field label{font-size:14px;font-weight:600;color:var(--text-secondary)}
+.field input{min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid var(--line-control);background:var(--surface-card);color:var(--text-strong);width:100%}
+.field input.err{border:2px solid var(--bad-fg)}
+.field input::placeholder{color:var(--text-tertiary);opacity:1}
+.field .hint{font-size:13px;color:var(--text-tertiary)}
+.errmsg{font-size:13px;color:var(--bad-fg);font-weight:600}
+/* 코드 패널: 고정폭, 가로 스크롤은 패널 안에서만, 복사 피드백 */
+.codep{margin-top:12px;border:1px solid var(--line-divider);border-radius:12px;background:var(--surface-inset);overflow:hidden;min-width:0}
+.codep-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line-divider);font-size:13px;color:var(--text-secondary)}
+.codep pre{margin:0;padding:12px 14px;overflow:auto;max-height:260px;font-size:13px;line-height:1.6;color:var(--text-body);white-space:pre}
+.copy-msg{font-size:13px;color:var(--text-tertiary)}
+.copy-msg.ok{color:var(--ok-fg);font-weight:600}
+/* 스텝 목록 */
+.steps{display:grid;gap:12px;list-style:none;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--text-strong);color:var(--surface-card);font-weight:700;font-size:14px}
+.steps .st-t{font-weight:700;color:var(--text-strong)}
+.steps .st-d{font-size:14px;color:var(--text-secondary);margin-top:2px}
+.list{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+.list>li{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:10px;background:var(--surface-inset)}
+.list .nm{font-weight:700;color:var(--text-strong)}
+.rows{display:grid;gap:10px}
+.rowcard{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--surface-inset);border:1px solid var(--line-divider)}
+.rowcard.focus{border:2px solid var(--info-fg)}
+.bar{height:6px;border-radius:999px;background:var(--surface-control);overflow:hidden;margin-top:12px;position:relative}
+.bar::after{content:"";position:absolute;inset:0 auto 0 0;width:35%;background:var(--info-fg);border-radius:999px;animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{0%{left:-35%}100%{left:100%}}
+@media (prefers-reduced-motion:reduce){.bar::after{animation:none;width:100%;opacity:.4}}
+/* details 아코디언 */
+details.acc{border:1px solid var(--line-divider);border-radius:10px;background:var(--surface-card);padding:10px 14px;margin-top:8px}
+details.acc summary{cursor:pointer;font-weight:700;color:var(--text-strong);min-height:28px}
+details.acc>div{margin-top:8px;font-size:14px;color:var(--text-body)}
+details.acc li{margin:4px 0}
+.scope{display:grid;gap:8px;list-style:none;padding:0;margin:10px 0 0}
+.scope li{padding:12px 14px;border:1px solid var(--line-divider);border-radius:10px;background:var(--surface-card)}
+.scope b{color:var(--text-strong)}
+.box-prod{border:1px dashed var(--line-control);border-radius:12px;padding:14px;background:var(--surface-inset);margin-top:16px}
+.box-mcp{border:2px solid var(--info-fg);border-radius:12px;padding:14px;background:var(--surface-card);margin-top:12px}
+.box-label{font-size:12px;font-weight:700;color:var(--text-tertiary);letter-spacing:.02em}
+.demo-msg{min-height:22px;font-size:13px;color:var(--text-tertiary);margin-top:12px}
+.ctx h3{margin-bottom:6px}
+.ctx .card+.card{margin-top:14px}
+.ctx ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--text-secondary)}
+.ctx li{margin:4px 0}
+.hidden{display:none!important}
+/* 랜딩 */
+.topnav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line-divider);margin-bottom:28px}
+.wordmark{font-weight:800;color:var(--text-strong);font-size:18px;letter-spacing:-.01em}
+.topnav nav{display:flex;flex-wrap:wrap;gap:4px}
+.topnav nav button{background:transparent;border:0;color:var(--text-secondary);min-height:40px;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.status-box{display:grid;gap:8px;margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--surface-card);border:1px solid var(--line-divider)}
+.status-box div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:14px}
+.status-box dt{font-weight:700;color:var(--text-strong)}
+.status-box dd{color:var(--text-secondary);margin:0}
+.frame.w375 .status-box div{grid-template-columns:1fr}
+.band{margin-top:48px;padding-top:32px;border-top:1px solid var(--line-divider)}
+.band-grid{display:grid;gap:28px;align-items:start}
+.frame.lg .band-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.frame.lg .steps3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps3{display:grid;gap:20px;list-style:none;padding:0;margin-top:24px}
+.steps3>li{padding:16px;border:1px solid var(--line-divider);border-radius:12px;background:var(--surface-card)}
+.steps3 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--text-strong);color:var(--surface-card);font-weight:700;font-size:13px}
+.steps3 p{font-size:14px;color:var(--text-secondary);margin-top:6px}
+.clients{margin-top:48px;padding-top:32px;border-top:1px solid var(--line-divider)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:13px;color:var(--text-secondary)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.foot-note{margin-top:40px;padding-top:20px;border-top:1px solid var(--line-divider);font-size:14px;color:var(--text-tertiary)}
+svg{max-width:100%;height:auto;display:block}
+/* 기타 */
+.frame.w375 h1{font-size:28px}
+.frame.w375 h2{font-size:20px}
+.frame.w768 h1,.frame.w1440 h1{font-size:36px}
+.frame.lg h1{font-size:44px}
+.frame.w1920 h1,.frame.w2560 h1{font-size:48px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface-card)}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line-divider)}
+.tbl th{color:var(--text-strong);background:var(--surface-inset)}
+.tbl td{color:var(--text-body)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line-divider);border-radius:12px;max-width:100%}
+.panel{background:var(--surface-card);border:1px solid var(--line-divider);border-radius:14px;padding:20px;margin-top:16px}
+.panel>h2{margin-bottom:10px}
+.panel ul{margin:6px 0 0;padding-left:20px}
+.panel li{margin:4px 0}
+.spec-screen{margin-top:14px}
+.spec-screen>summary{cursor:pointer;font-weight:700;color:var(--text-strong);font-size:17px;padding:6px 0}
+.spec-screen dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 14px;font-size:14px;margin-top:12px}
+.spec-screen dt{font-weight:700;color:var(--text-strong)}
+.spec-screen dd{margin:0;color:var(--text-body);max-width:720px}
+.spec-screen dd ul{margin:0;padding-left:18px}
+.ba-grid{display:grid;gap:16px}
+.ba-grid.two{grid-template-columns:1fr}
+@media (min-width:1000px){.ba-grid.two{grid-template-columns:1fr 1fr}}
+.ba-card{background:var(--surface-card);border:1px solid var(--line-divider);border-radius:14px;padding:18px}
+.ba-card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.ba-card li{margin:4px 0}
+.ba-card .from{color:var(--text-tertiary);font-size:13px}
+.frame.w375 .spec-screen dl{grid-template-columns:1fr}
+@media (max-width:480px){.stepper{display:none}.compact-step{display:inline}.app-head{padding-top:16px}.stage{margin-top:12px}}
+</style>
+</head>
+<body>
+<header class="app-head">
+  <div>
+    <p class="eyebrow">Dev AI · Private Beta v0.3 · 상세 설계</p>
+    <h1 style="font-size:28px">첫 연결까지의 6화면 흐름</h1>
+    <p class="muted">정적 목업 · 구현 명세 포함 · 승인 전 · 서버 요청 없음 · 계약 확인 중 항목은 표시</p>
+  </div>
+  <div class="head-tags">
+    <span class="badge">예시 데이터 · 실제 계정 아님</span>
+    <span class="mk">브랜드 색 · 제안 — 미확정 (중립 slate)</span>
+  </div>
+</header>
+
+<section class="controls" aria-label="화면 설정">
+  <div class="ctl-group">
+    <span class="ctl-label" id="lbl-view">뷰포트</span>
+    <div class="seg" role="group" aria-labelledby="lbl-view" id="viewSeg"></div>
+  </div>
+  <div class="ctl-group">
+    <span class="ctl-label" id="lbl-theme">테마</span>
+    <div class="seg" role="group" aria-labelledby="lbl-theme">
+      <button type="button" data-theme="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <div class="ctl-group">
+    <span class="ctl-label" id="lbl-rule">폭 규칙</span>
+    <div class="seg" role="group" aria-labelledby="lbl-rule">
+      <button type="button" data-rule="cur" aria-pressed="true">현행 규칙</button>
+      <button type="button" data-rule="prop" aria-pressed="false">제안 (규칙 변경 필요)</button>
+    </div>
+  </div>
+  <div class="ctl-group" id="stateGroup">
+    <label class="ctl-label" for="stsel">상태</label>
+    <select id="stsel" class="sel"></select>
+  </div>
+</section>
+
+<nav class="stepper-wrap" aria-label="온보딩 여정 단계">
+  <ol class="stepper" id="stepper"></ol>
+  <div class="step-nav">
+    <button type="button" class="btn secondary sm" id="prev">이전 단계</button>
+    <span id="stepPos" aria-live="polite"></span>
+    <button type="button" class="btn secondary sm" id="next">다음 단계</button>
+  </div>
+</nav>
+
+<div class="tabs" role="tablist" aria-label="보기 선택" id="tabs"></div>
+
+<main id="main">
+  <div class="stage" id="stage"></div>
+  <div id="under"></div>
+</main>
+
+<script>
+/* ============ 상태 ============ */
+const VIEWS = ['375','768','1440','1920','2560'];
+const ST = { screen:0, tab:'screen', view:'1440', theme:'light', rule:'cur', s:[0,0,0,0,0,0] };
+
+/* ============ 공통 조각 ============ */
+function esc(t){ return t; }
+function btn(label, kind, attrs){ return '<button type="button" class="btn '+(kind||'secondary')+'" '+(attrs||'')+'>'+label+'</button>'; }
+function dem(label, kind, msg, dis){ return btn(label, kind, 'data-demo="'+msg+'"'+(dis?' disabled':'')); }
+function pill(t, k){ return '<span class="pill '+(k||'')+'">'+t+'</span>'; }
+function mk(t, k){ return '<span class="mk '+(k||'')+'">'+t+'</span>'; }
+function alertBox(t, k){ return '<p class="alert '+(k||'neutral')+'" role="'+(k==='bad'?'alert':'status')+'">'+t+'</p>'; }
+function codep(id, title, text){
+  return '<div class="codep"><div class="codep-head"><span>'+title+'</span>'
+    + '<span class="row"><button type="button" class="btn ghost sm" data-copy="'+id+'">복사</button>'
+    + '<span class="copy-msg" role="status" aria-live="polite" data-copy-msg></span></span></div>'
+    + '<pre id="'+id+'" tabindex="0" aria-label="'+title+'"><code>'+text+'</code></pre></div>';
+}
+function acc(title, body, open){ return '<details class="acc"'+(open?' open':'')+'><summary>'+title+'</summary><div>'+body+'</div></details>'; }
+function diagram(){
+  return '<svg viewBox="0 0 640 200" role="img" aria-labelledby="dg-t" style="width:100%">'
+  + '<title id="dg-t">AI 클라이언트가 MCP를 거쳐 Dev AI 서비스에 연결되는 3단계 개념도</title>'
+  + '<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" style="fill:var(--line-control)"/></marker></defs>'
+  + '<rect x="8" y="50" width="172" height="90" rx="12" style="fill:var(--surface-card);stroke:var(--line-border)"/>'
+  + '<text x="94" y="84" text-anchor="middle" style="fill:var(--text-strong);font-size:16px;font-weight:700">1 클라이언트</text>'
+  + '<text x="94" y="108" text-anchor="middle" style="fill:var(--text-tertiary);font-size:13px">Claude · ChatGPT</text>'
+  + '<rect x="234" y="50" width="172" height="90" rx="12" style="fill:var(--surface-card);stroke:var(--info-fg);stroke-width:2"/>'
+  + '<text x="320" y="84" text-anchor="middle" style="fill:var(--text-strong);font-size:16px;font-weight:700">2 MCP</text>'
+  + '<text x="320" y="108" text-anchor="middle" style="fill:var(--text-tertiary);font-size:13px">연결 규격 · 요청 전달</text>'
+  + '<rect x="460" y="50" width="172" height="90" rx="12" style="fill:var(--surface-card);stroke:var(--line-border)"/>'
+  + '<text x="546" y="84" text-anchor="middle" style="fill:var(--text-strong);font-size:16px;font-weight:700">3 우리 서비스</text>'
+  + '<text x="546" y="108" text-anchor="middle" style="fill:var(--text-tertiary);font-size:13px">개발 규칙 · 작업 기준</text>'
+  + '<line x1="182" y1="95" x2="230" y2="95" style="stroke:var(--line-control);stroke-width:2" marker-end="url(#ah)"/>'
+  + '<line x1="406" y1="95" x2="456" y2="95" style="stroke:var(--line-control);stroke-width:2" marker-end="url(#ah)"/>'
+  + '<text x="206" y="40" text-anchor="middle" style="fill:var(--text-secondary);font-size:13px">요청</text>'
+  + '<text x="431" y="40" text-anchor="middle" style="fill:var(--text-secondary);font-size:13px">결과</text>'
+  + '<text x="320" y="176" text-anchor="middle" style="fill:var(--text-secondary);font-size:13px">연결 전에 권한 동의(OAuth)를 거칩니다</text>'
+  + '</svg>';
+}
+const CFG_TEXT = '{\n  "mcpServers": {\n    "dev-ai": {\n      "url": "https://mcp.example.com"\n    }\n  }\n}';
+
+/* ============ 연결 상태 카드 (랜딩 미리보기 · 연결 홈 공용 마크업) ============ */
+const CONN = {
+  idle:{t:'미연결', k:'', sub:'아직 연결하지 않았습니다', reg:['대기','아직 등록 전','']},
+  warming:{t:'서버 준비 중', k:'warn', sub:'Wake 대기', reg:['대기','서버 준비 후 등록','']},
+  registered:{t:'연결 등록됨', k:'ok', sub:'등록 완료 · 첫 호출 미확인', reg:['완료','설정이 저장되었습니다','ok'], first:['대기','첫 요청 응답을 받으면 확인됩니다','warn']},
+  failed:{t:'연결 실패', k:'bad', sub:'등록을 끝내지 못했습니다', reg:['실패','권한 동의 또는 설정을 확인하세요','bad']},
+  noperm:{t:'권한 없음', k:'warn', sub:'Beta 승인 대기', reg:['불가','Beta 승인 전에는 연결할 수 없습니다','warn']}
+};
+function connectCard(st2, preview){
+  const c = CONN[st2];
+  let body = '';
+  if(st2==='warming') body = '<div class="bar" role="progressbar" aria-label="서버 준비 중" aria-valuetext="준비 중"></div><p class="muted" style="margin-top:10px">서버를 깨우는 중입니다. 보통 몇 초 걸립니다. 완료 시각은 예측하지 않습니다. 대기 상한은 계약 확인 중입니다.</p>';
+  if(st2==='failed') body = alertBox('권한 동의가 끝나지 않았거나 설정 주소가 다릅니다. 설정을 확인한 뒤 다시 연결하세요.','bad');
+  if(st2==='noperm') body = alertBox('Beta 승인 상태만으로는 연결을 열 수 없습니다. 승인 후 권한 동의 단계에서 연결을 허용합니다.','warn');
+  if(st2==='idle') body = '<p class="muted" style="margin-top:10px">사용 중인 클라이언트를 골라 연결을 시작하세요.</p>';
+  const rows = c.first
+    ? '<div class="rows" style="margin-top:14px">'
+      + '<div class="rowcard"><span><span class="nm">연결 등록</span><br><span class="muted">'+c.reg[1]+'</span></span>'+pill(c.reg[0], c.reg[2]==='ok'?'ok':'')+'</div>'
+      + '<div class="rowcard"><span><span class="nm">첫 호출</span><br><span class="muted">'+c.first[1]+'</span></span>'+pill(c.first[0], 'warn')+'</div></div>'
+    : '';
+  return '<div class="card" role="region" aria-label="연결 상태">'
+    + '<div class="row" style="justify-content:space-between"><span class="eyebrow">연결 상태 · 예시</span>'+mk('예시 데이터','')+'</div>'
+    + '<div class="row" style="justify-content:space-between;margin-top:8px"><h2 style="font-size:20px">'+c.t+'</h2>'+pill(c.sub, c.k)+'</div>'
+    + '<dl class="kv"><dt>마지막 상태 보고</dt><dd>'+(st2==='idle'?'없음':'2026-12-10 09:42 (예시)')+'</dd>'
+    + '<dt>연결 주소</dt><dd>https://mcp.example.com (예시)</dd></dl>'
+    + body + rows + '</div>';
+}
+function clientList(){
+  return '<ul class="list" aria-label="지원 클라이언트">'
+    + '<li><span><span class="nm">Claude</span><br><span class="muted">claude.ai · 허용 목록</span></span>'+mk('실제 지원 확인 필요','warn')+'</li>'
+    + '<li><span><span class="nm">ChatGPT</span><br><span class="muted">chatgpt.com · 허용 목록</span></span>'+mk('실제 지원 확인 필요','warn')+'</li></ul>'
+    + '<p class="muted" style="margin-top:10px">표기 기준: 확인됨 = 실제 호출 성공 기록이 있음 · 확인 필요 = 허용 목록에만 있음 · 미지원 = 확인 결과 안 됨. 지금은 모두 "확인 필요"입니다.</p>';
+}
+
+/* ============ 1. 랜딩 (Landing B · 상태 정직형, 추천) ============ */
+function landing(v){
+  const nav = '<div class="topnav"><span class="wordmark">Dev AI</span><nav aria-label="랜딩 메뉴">'
+    + '<button type="button" data-demo="작동 방식 섹션으로 이동 (시연)">작동 방식</button>'
+    + '<button type="button" data-demo="지원 클라이언트 섹션으로 이동 (시연)">지원 클라이언트</button></nav>'
+    + '<span class="grow"></span>'+dem('로그인','ghost','로그인 화면으로 이동 (시연)')+dem('Beta 신청','primary','Beta 신청 폼으로 이동 (시연)')+'</div>';
+  const pillRow = '<div class="row">'+pill('Private Beta','info')+mk('초대받은 개발자만','')+'</div>';
+  const headline = '<h1>Claude·ChatGPT에 개발 규칙과 작업 기준을 연결합니다.</h1>';
+  const lead = '<p class="lead" style="margin-top:16px">여러 AI 도구에서 같은 개발 규칙을 조회하려는 개발자를 위한 서비스입니다. 연결하면 AI 대화에서 규칙과 작업 기준을 불러올 수 있습니다.</p>';
+  const statusBox = '<dl class="status-box" aria-label="현재 제공 범위">'
+    + '<div><dt>지금 되는 것</dt><dd>지원이 확인된 원격 MCP 연결. 초대받은 개발자만 사용합니다.</dd></div>'
+    + '<div><dt>아직 안 되는 것</dt><dd>로컬 파일·Hook·Worker 연동, 결제, 공개 가입.</dd></div>'
+    + '<div><dt>대기 안내</dt><dd>신청 후 승인되면 초대 메일을 보냅니다. 대기 기간은 정해지지 않았습니다.</dd></div></dl>';
+  const cta = '<div class="cta-row">'+dem('Beta 신청','primary','Beta 신청 폼으로 이동 (시연)')+dem('작동 방식 보기','secondary','작동 방식 섹션으로 이동 (시연)')+'</div>';
+  const waitAlert = alertBox('신청이 많아 초대 발송이 늦어지고 있습니다. 신청한 이메일로 결과를 보내드립니다. 대기 기간은 정해지지 않았습니다.','warn');
+  const hero = '<section class="split hero" aria-labelledby="h-hero"><div class="prose">'+pillRow+'<div id="h-hero">'+headline+'</div>'+lead
+    + (v==='waitlist' ? waitAlert + '<div class="cta-row">'+dem('신청 상태 확인','secondary','신청 상태 확인 화면으로 이동 (시연)')+'</div>' : statusBox+cta)
+    + '</div>'
+    + '<div class="wrap-wide"><p class="eyebrow" style="margin-bottom:10px">제품 미리보기 · 연결 홈 (같은 마크업)</p>'+connectCard('registered', true)+'</div></section>';
+  const how = '<section class="band" aria-labelledby="h-how"><div class="band-grid"><div><h2 id="h-how">작동 방식</h2><p class="muted" style="margin-top:6px">클라이언트 → MCP → 우리 서비스 순서로 요청이 전달됩니다.</p>'+'<div style="margin-top:16px">'+diagram()+'</div></div>'
+    + '<div>'+codep('lp-cfg','클라이언트 연결 설정 예시 (토큰 없음)', CFG_TEXT)+'<p class="muted" style="margin-top:8px">주소만 넣습니다. 토큰은 권한 동의 후 클라이언트가 받으며, 여기에 붙여 넣지 않습니다.</p></div></div>'
+    + '<ol class="steps3"><li><span class="n">1</span><h3 style="margin-top:10px">클라이언트에 주소 추가</h3><p>위 설정을 클라이언트의 MCP 설정에 넣습니다.</p></li>'
+    + '<li><span class="n">2</span><h3 style="margin-top:10px">권한 동의</h3><p>요청 앱과 권한 범위를 확인하고 허용합니다. 거부하면 연결되지 않습니다.</p></li>'
+    + '<li><span class="n">3</span><h3 style="margin-top:10px">첫 호출 확인</h3><p>첫 요청에 응답이 와야 "첫 호출 확인됨"으로 표시합니다. 등록만으로는 완료가 아닙니다.</p></li></ol></section>';
+  const clients = '<section class="clients" aria-labelledby="h-cl"><h2 id="h-cl">지원 클라이언트</h2>'+'<div style="margin-top:14px;max-width:720px">'+clientList()+'</div></section>';
+  const foot = '<p class="foot-note">이 화면은 제안 — 계약 없음입니다. 카피와 구성은 설계 탐색용이며, 실제 지원 범위는 검증 후 바꿉니다. 요금 정보는 이번 범위에서 제외합니다.</p>';
+  return nav + hero + how + clients + foot;
+}
+
+/* ============ 2. 신청·초대 (RPL-464) ============ */
+function invite(v){
+  const flow = '<ol class="steps" style="margin-bottom:16px"><li><div><div class="st-t">확인 (GET)</div><div class="st-d">링크를 열면 초대 정보만 보여 줍니다. 상태를 바꾸지 않습니다.</div></div></li>'
+    + '<li><div><div class="st-t">수락 (POST, 1회)</div><div class="st-d">수락 버튼을 눌렀을 때만 소비됩니다. 같은 요청을 다시 보내도 계정은 한 번만 만들어집니다.</div></div></li></ol>';
+  const ctx = '<aside class="ctx" aria-label="초대 맥락"><div class="card"><h3>계약 확인 중 항목</h3><ul>'
+    + '<li>초대 유효 기간: 추천 72시간, 1회 사용 (RPL-464 결정 1, 계약 확인 중)</li>'
+    + '<li>재발급: 추천 Owner 승인 후에만 (RPL-464 결정 2, 계약 확인 중)</li>'
+    + '<li>메일 발송: SES 샌드박스 해제 전에는 실 데이터로 검증하지 않음 (RPL-426)</li></ul></div></aside>';
+  let main = '';
+  if(v==='pending'){
+    main = '<div class="card form"><h2>Beta 신청</h2><p class="muted" style="margin-top:6px">신청 항목은 아직 확정되지 않아 이름과 이메일만 예시로 둡니다.</p>'
+      + '<div class="field"><label for="i-name">이름</label><input id="i-name" value="예시 개발자" disabled></div>'
+      + '<div class="field"><label for="i-mail">이메일</label><input id="i-mail" value="user@example.com" disabled></div>'
+      + '<div class="card" style="margin-top:18px;background:var(--surface-inset)"><div class="row" style="justify-content:space-between"><h3>신청 접수됨</h3>'+pill('검토 대기 (pending)','warn')+'</div>'
+      + '<p class="muted" style="margin-top:8px">승인 결과가 나오면 초대 메일을 보냅니다. 승인 전에는 초대 링크가 없습니다.</p></div></div>';
+  } else if(v==='valid'){
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>Beta 초대를 확인하세요</h2>'+pill('유효 · 미사용','ok')+'</div>'
+      + '<dl class="kv"><dt>초대 대상</dt><dd>user@example.com (예시)</dd><dt>만료</dt><dd>2026-12-13 10:00 KST (예시) '+mk('계약 확인 중 · 추천 72h','info')+'</dd></dl>'
+      + '<p style="margin-top:14px">이 화면은 아무것도 바꾸지 않습니다. 계정은 아래 <b>초대 수락</b>을 눌러야 만들어집니다.</p>'
+      + '<div class="cta-row">'+dem('초대 수락','primary','초대 수락 요청 (시연 — 서버 요청 없음)')+btn('돌아가기','secondary')+'</div>'
+      + '<p class="muted" style="margin-top:12px">수락은 한 번만 처리됩니다. 네트워크 오류로 다시 눌러도 계정은 한 번만 만들어집니다.</p></div>';
+  } else if(v==='expired'){
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>초대 링크 기간이 지났습니다</h2>'+pill('만료','bad')+'</div>'
+      + '<p style="margin-top:12px">초대는 발급 후 72시간 동안만 쓸 수 있습니다 (추천값, 계약 확인 중). 만료 판정은 서버 시각 기준입니다.</p>'
+      + '<div class="cta-row">'+dem('재발급 요청 (Owner 승인 필요)','secondary','재발급 요청 접수 (시연 — 승인 전 처리되지 않음)')+'</div></div>';
+  } else if(v==='used'){
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>이미 사용된 초대입니다</h2>'+pill('이미 사용됨','')+'</div>'
+      + '<p style="margin-top:12px">이 링크로는 다시 가입할 수 없습니다. 계정이 있다면 로그인하세요.</p>'
+      + '<div class="cta-row">'+btn('로그인으로 이동','primary')+'</div></div>';
+  } else if(v==='revoked'){
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>이 링크는 더 이상 사용할 수 없습니다</h2>'+pill('재발급으로 무효화','warn')+'</div>'
+      + '<p style="margin-top:12px">새 초대가 발급되어 이전 링크가 무효화되었습니다. 가장 최근 메일의 링크를 사용하세요.</p></div>';
+  } else {
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>초대를 확인하지 못했습니다</h2>'+pill('오류','bad')+'</div>'
+      + alertBox('서버 응답을 받지 못했습니다. 처리 여부를 확인할 수 없어 상태를 추측하지 않습니다. 다시 시도해도 초대는 한 번만 사용됩니다.','bad')
+      + '<div class="cta-row">'+dem('다시 시도','danger','다시 시도 (시연 — 서버 요청 없음)')+'</div></div>';
+  }
+  return '<div class="split side">'+'<div>'+flow+main+'</div>'+ctx+'</div>';
+}
+
+/* ============ 3. 회원가입·로그인 (기존 Identity 재사용) ============ */
+function signup(v){
+  const login = (v==='suspended'||v==='badpw');
+  let top = '';
+  if(v==='dup') top = alertBox('이미 이 이메일로 가입된 계정이 있습니다. 로그인하거나 다른 이메일을 사용하세요.','warn');
+  if(v==='suspended') top = alertBox('이 계정은 정지되어 사용할 수 없습니다. 문의는 지원 메일로 (예시 경로).','bad');
+  if(v==='invite_expired') top = alertBox('초대 기간이 지나 가입할 수 없습니다. 새 초대를 요청하세요.','bad');
+  if(v==='done') top = alertBox('가입이 완료되었습니다. 연결 홈으로 이동할 수 있습니다.','ok');
+  const title = login ? '로그인' : '회원가입';
+  const emailErr = v==='dup' ? '<p class="errmsg" id="e-mail">이미 사용 중인 이메일입니다.</p>' : '';
+  const pwErr = v==='badpw' ? '<p class="errmsg" id="e-pw">이메일 또는 비밀번호가 맞지 않습니다.</p>' : '';
+  const nameField = login ? '' : '<div class="field"><label for="f-name">이름</label><input id="f-name" autocomplete="name" placeholder="예시 개발자"></div>';
+  const form = '<div class="card form"><h2>'+title+'</h2><p class="muted" style="margin-top:6px">기존 Dev AI 계정과 같은 화면입니다. 로그인 UI는 바꾸지 않습니다 (RPL-292).</p>'+top
+    + '<form onsubmit="return false" novalidate>'+nameField
+    + '<div class="field"><label for="f-mail">이메일</label><input id="f-mail" type="email" autocomplete="email" placeholder="user@example.com" value="'+(v==='dup'?'user@example.com':'')+'"'+(v==='dup'?' class="err" aria-invalid="true" aria-describedby="e-mail"':'')+'>'+emailErr+'</div>'
+    + '<div class="field"><label for="f-pw">'+(login?'비밀번호':'비밀번호 (8자 이상)')+'</label><input id="f-pw" type="password" autocomplete="'+(login?'current-password':'new-password')+'"'+(v==='badpw'?' class="err" aria-invalid="true" aria-describedby="e-pw"':'')+' placeholder="비밀번호 입력">'+pwErr+'</div>'
+    + '<div class="cta-row">'+dem(title,'primary',title+' 요청 (시연 — 서버 요청 없음)', v==='suspended'||v==='invite_expired'||v==='done')+'</div></form></div>';
+  const ctx = '<aside class="ctx" aria-label="가입 맥락"><div class="card"><h3>가입 뒤에 일어나는 일</h3><ul><li>초대를 수락한 계정만 기존 계정 체계로 만듭니다. 새 비밀번호 저장 방식은 만들지 않습니다.</li><li>정지 계정은 로그인과 Dev AI 진입이 모두 막힙니다 (RPL-447).</li><li>로그인해도 MCP 연결은 자동으로 열리지 않습니다. 베타 가입 권한과 연결 권한은 별개입니다.</li></ul></div></aside>';
+  return '<div class="split side">'+form+ctx+'</div>';
+}
+
+/* ============ 4. MCP 연결 홈 (제안 — 계약 없음) ============ */
+function connect(v){
+  const dis = (v==='noperm'||v==='warming');
+  const left = connectCard(v, false)
+    + '<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3>지원 클라이언트</h3>'+mk('허용 목록 기준','')+'</div><div style="margin-top:12px">'+clientList()+'</div></div>'
+    + '<div class="card" style="margin-top:16px"><h3>클라이언트 설정 예시</h3><p class="muted" style="margin-top:4px">토큰은 권한 동의 뒤 클라이언트가 받습니다. 여기에 토큰을 붙여 넣지 마세요.</p>'+codep('cn-code','설정 예시 (토큰 없음)', CFG_TEXT)+'</div>'
+    + '<div class="cta-row">'+dem('권한 동의로 이동','primary','권한 동의 화면으로 이동 (시연)', dis)+dem('연결 결과 보기','secondary','연결 결과 화면으로 이동 (시연)')+'</div>';
+  const right = '<aside class="ctx" aria-label="문서와 문제 해결"><div class="card"><h3>문서 · 문제 해결</h3>'
+    + acc('설정 주소는 무엇인가요?','<p>클라이언트가 Dev AI MCP 서버를 찾는 주소입니다. 이 예시 주소는 계정과 무관하며 토큰을 포함하지 않습니다.</p>', true)
+    + acc('토큰은 어디서 받나요?','<p>권한 동의를 허용하면 클라이언트가 받습니다. 이 화면이나 설정 파일에 직접 넣지 않습니다.</p>')
+    + acc('연결이 안 되면','<ul><li>설정 주소가 위 예시와 같은지 확인하세요.</li><li>권한 동의를 끝까지 마쳤는지 확인하세요.</li><li>서버 준비 중이면 몇 초 뒤 다시 시도하세요.</li></ul>')
+    + acc('지원 여부는 어떻게 정하나요?','<p>허용 목록에 있고 실제 호출 성공 기록이 있을 때만 "확인됨"으로 표시합니다. 지금은 확인 전입니다.</p>')
+    + '</div></aside>';
+  return '<div class="split side">'+'<div>'+left+'</div>'+right+'</div>';
+}
+
+/* ============ 5. OAuth 동의 (RPL-282) ============ */
+function consent(v){
+  const clientOk = v!=='unknown';
+  const clientBox = '<div class="inset" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><div><p class="box-label">요청 앱</p><p style="font-weight:700;color:var(--text-strong);margin-top:4px">'+(clientOk?'예시 클라이언트 (claude.ai)':'알 수 없는 클라이언트')+'</p><p class="muted">요청 주소: '+(clientOk?'claude.ai':'unknown.example.test (예시)')+'</p></div>'
+    + (clientOk ? mk('허용 목록 확인됨','ok') : mk('허용 목록에 없음','')) + '</div>';
+  const scopes = '<p class="box-label" style="margin-top:16px">요청하는 권한 (scope 이름은 예시, RPL-282 확정 전)</p>'
+    + '<ul class="scope"><li><b>개발 규칙 읽기</b><br><span class="muted">등록된 개발 규칙을 읽습니다.</span></li><li><b>작업 기준 조회</b><br><span class="muted">검증 방법 목록을 확인합니다.</span></li></ul>'
+    + '<p class="muted" style="margin-top:8px">요청 목록에 없는 권한은 부여되지 않습니다.</p>';
+  const split = '<div class="box-prod"><p class="box-label">제품 Beta 접근 · 계정 상태 (이 화면에서 바꾸지 않음)</p><p style="margin-top:6px">'+(v==='betapending'?pill('승인 대기','warn'):pill('승인됨 (예시)','ok'))+'</p></div>'
+    + '<div class="box-mcp"><p class="box-label">MCP 인가 · 이 화면에서 결정</p><p class="muted" style="margin-top:6px">이 클라이언트가 위 권한을 쓰도록 허용할지 정합니다.</p></div>';
+  const foot = '<p class="muted" style="margin-top:12px">MCP 토큰은 제품 로그인 토큰과 분리됩니다. 이 동의는 기존 제품 로그인 세션을 끊지 않습니다.</p>';
+  let main;
+  if(v==='login'){
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>로그인이 필요합니다</h2>'+pill('로그인 필요','info')+'</div><p style="margin-top:12px">로그인 후 이 동의 화면으로 돌아옵니다. 요청 내용은 그대로 유지됩니다.</p><div class="cta-row">'+dem('로그인','primary','로그인 화면으로 이동 (시연)')+'</div></div>';
+  } else if(v==='denied'){
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>연결을 거부했습니다</h2>'+pill('거부됨','')+'</div><p style="margin-top:12px">거부 결과가 클라이언트에 전달됩니다 (예시). 다시 연결하려면 클라이언트에서 새로 시작하세요.</p><div class="cta-row">'+btn('연결 홈으로','secondary')+'</div></div>';
+  } else if(v==='expired'){
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>요청 시간이 지났습니다</h2>'+pill('만료된 요청','warn')+'</div><p style="margin-top:12px">보안을 위해 인가 요청은 일정 시간 뒤 만료됩니다. 클라이언트에서 연결을 다시 시작하세요.</p><div class="cta-row">'+dem('허용','primary','만료된 요청은 허용할 수 없습니다',true)+btn('연결 홈으로','secondary')+'</div></div>';
+  } else {
+    let extra = '';
+    if(v==='unknown') extra = alertBox('허용 목록에 없는 클라이언트라 연결할 수 없습니다. 허용 목록에 있는 주소에서 연결을 다시 시작하세요.','bad');
+    if(v==='betapending') extra = alertBox('Beta 승인이 끝나야 연결을 허용할 수 있습니다. 승인 상태는 MCP 인가를 대신하지 않습니다.','warn');
+    main = '<div class="card form"><div class="row" style="justify-content:space-between"><h2>Dev AI 연결을 허용할까요?</h2>'+pill('동의 요청','info')+'</div>'
+      + '<div style="margin-top:14px">'+clientBox+'</div>'+scopes+extra+split
+      + '<div class="cta-row">'+dem('허용','primary','연결 허용 (시연 — 서버 요청 없음)', v==='unknown'||v==='betapending')+dem('거부','secondary','연결 거부 (시연 — 서버 요청 없음)')+'</div>'+foot+'</div>';
+  }
+  const ctx = '<aside class="ctx" aria-label="동의 맥락"><div class="card"><h3>누가 요청하나요</h3><p style="margin-top:6px;font-size:14px">요청 앱은 허용 목록의 주소로만 연결됩니다. 주소가 목록에 없으면 허용할 수 없습니다.</p></div>'
+    + '<div class="card"><h3>요청 권한이 뜻하는 것</h3><ul><li>개발 규칙 읽기: Dev AI에 저장된 규칙 문서를 조회합니다.</li><li>작업 기준 조회: 검증 방법 목록을 확인합니다.</li><li>권한 범위 이름과 세부 항목은 RPL-282 확정 뒤 바뀔 수 있습니다.</li></ul></div>'
+    + '<div class="card"><h3>이 동의가 하지 않는 것</h3><ul><li>Beta 초대 승인을 대신하지 않습니다.</li><li>로컬 파일, Hook, Worker 접근을 열지 않습니다.</li><li>기존 제품 로그인 세션을 끊지 않습니다.</li><li>로그인 방식(D2)은 RPL-448 spike 실측 후 확정됩니다. 이 화면은 그 전제를 따릅니다.</li></ul></div></aside>';
+  return '<div class="split side">'+'<div>'+main+'</div>'+ctx+'</div>';
+}
+
+/* ============ 6. 연결 결과·첫 사용 (제안 — 계약 없음) ============ */
+function result(v){
+  const reg = {registered:['완료','설정 저장됨 · 2026-12-10 09:42 (예시)','ok'], success:['완료','설정 저장됨 · 2026-12-10 09:42 (예시)','ok'], sending:['완료','설정 저장됨 · 2026-12-10 09:42 (예시)','ok'], failed:['완료','설정 저장됨 · 2026-12-10 09:42 (예시)','ok'], revoked:['해제됨','권한 해제 · 2026-12-10 09:55 (예시)','neutral'], warming:['대기','서버 준비 후 등록']}[v];
+  const first = {registered:['대기','첫 요청을 보내면 응답을 확인합니다.','warn'], sending:['응답 대기','요청은 보냈고 응답은 아직 없습니다. 확인 전입니다.','info'], success:['첫 호출 확인됨','응답을 받았습니다 (예시). 연결이 실제로 동작합니다.','ok'], failed:['확인 못함','응답을 받지 못했습니다. 아래 체크리스트를 보세요.','bad'], revoked:['사용 불가','권한이 해제되어 호출할 수 없습니다.','neutral'], warming:['대기','연결 등록 후 확인할 수 있습니다.','neutral']}[v];
+  const head = '<div class="rows">'
+    + '<div class="rowcard"><span><span class="nm">1 · 연결 등록</span><br><span class="muted">'+reg[1]+'</span></span>'+pill(reg[0], reg[2]==='ok'?'ok':(reg[2]==='bad'?'bad':''))+'</div>'
+    + '<div class="rowcard focus"><span><span class="nm">2 · 첫 호출</span><br><span class="muted">'+first[1]+'</span></span>'+pill(first[0], first[2])+'</div></div>'
+    + '<p class="muted" style="margin-top:8px">등록은 설정이 저장된 상태이고, 첫 호출은 실제 응답을 받은 뒤에만 확인됨으로 바꿉니다. 두 값은 따로 집계합니다.</p>';
+  const title = {registered:'연결 등록됨 · 첫 호출 대기', sending:'요청 전송됨 · 응답 대기', success:'첫 호출 확인됨', failed:'연결 확인 못함', revoked:'권한 해제됨', warming:'연결 준비 중'}[v];
+  const guide = '<div class="card"><h3>첫 사용 가이드</h3><ol class="steps" style="margin-top:12px">'
+    + '<li><div><div class="st-t">예시 프롬프트를 클라이언트에 보냅니다</div>'+codep('fu-code','예시 프롬프트','이 저장소의 개발 규칙을 세 줄로 요약해 줘.')+'</div></li>'
+    + '<li><div><div class="st-t">기대 응답</div><div class="st-d">개발 규칙 요약 세 줄이 옵니다 (예시). 내용은 저장소 상태에 따라 다릅니다.</div></div></li>'
+    + '<li><div><div class="st-t">서버 수신 확인</div><div class="st-d">응답이 오면 아래 기록에 수신 시각이 남고 "첫 호출 확인됨"으로 바뀝니다. 요청만 보내고 응답이 없으면 "응답 대기"입니다.</div>'
+    + (v==='success' ? '<div class="codep"><div class="codep-head"><span>서버 수신 기록 (예시)</span></div><pre tabindex="0" aria-label="서버 수신 기록 예시"><code>request_id  req-example-0001\nreceived    2026-12-10 09:50:12 (예시)\nresult      응답 전달됨 (예시)</code></pre></div>' : '<p class="muted" style="margin-top:8px">수신 기록: 아직 없음</p>')
+    + '</div></li></ol></div>';
+  const trouble = '<div class="card" style="margin-top:16px"><h3>문제 해결</h3>'
+    + acc('응답이 오지 않아요', '<ul><li>클라이언트가 설정 주소를 쓰는지 확인하세요.</li><li>몇 초 기다린 뒤 한 번 더 보내세요.</li><li>그래도 없으면 연결 홈에서 다시 연결하세요.</li></ul>', v==='failed')
+    + acc('권한 동의가 거부됐어요', '<p>연결 홈에서 권한 동의를 다시 시작하세요. 거부 기록은 남지만 다시 연결할 수 있습니다.</p>')
+    + acc('허용 목록 밖 클라이언트예요', '<p>허용 목록에 없는 주소는 연결되지 않습니다. 지원 클라이언트 목록을 확인하세요.</p>')
+    + acc('서버가 준비 중이에요', '<p>Wake 대기 중에는 첫 호출이 지연될 수 있습니다. 대기 상한은 계약 확인 중입니다.</p>')
+    + '</div>';
+  const revoke = '<div class="card" style="margin-top:16px"><h3>연결 권한 해제</h3><p class="muted" style="margin-top:6px">해제하면 이 클라이언트는 Dev AI를 호출할 수 없습니다. 다시 쓰려면 재연결이 필요합니다.</p>'
+    + '<div class="cta-row">'+(v==='revoked'?'':'<button type="button" class="btn danger" data-toggle="rv-confirm" aria-expanded="false" aria-controls="rv-confirm">연결 권한 해제</button>')+'</div>'
+    + '<div id="rv-confirm" class="hidden alert warn" role="group" aria-label="해제 확인"><p>정말 해제할까요? 시연에서는 실제로 해제되지 않습니다.</p><div class="cta-row">'+dem('해제 확인 (시연)','danger','권한 해제 확인 (시연 — 실제 해제 아님)')+btn('취소','secondary','data-toggle="rv-confirm"')+'</div></div></div>';
+  const side = '<aside class="ctx" aria-label="이 화면의 기준"><div class="card"><h3>이 화면이 말하는 것</h3><ul><li>등록 완료: 설정이 저장됐다는 뜻입니다.</li><li>첫 호출 확인됨: 응답을 받은 뒤에만 표시합니다.</li><li>수집되지 않은 값은 정상으로 보지 않습니다.</li></ul></div></aside>';
+  return '<div class="split side"><div><h2>'+title+'</h2><div style="margin-top:14px">'+head+'</div>'+guide+trouble+revoke+'</div>'+side+'</div>';
+}
+
+/* ============ 화면 정의 ============ */
+const SCREENS = [
+  { name:'Landing', short:'Landing', tag:'제안 — 계약 없음', states:[['B','기본 · 상태 정직형 (추천)'],['waitlist','신청 마감 · 대기 안내']], render: landing,
+    under:'Landing B(상태 정직형)를 추천합니다. 지금 되는 것과 안 되는 것을 히어로에 먼저 밝힙니다. 제품 미리보기는 연결 홈과 같은 마크업입니다.' },
+  { name:'Beta 신청·초대', short:'신청·초대', tag:'계약 확인 중 · RPL-464', states:[['pending','신청 접수됨'],['valid','초대 유효 · 확인 대기'],['expired','만료 (72시간 경과)'],['used','이미 사용됨'],['revoked','재발급으로 무효화'],['error','오류 · 다시 시도']], render: invite,
+    under:'GET 확인은 상태를 바꾸지 않고, 수락(POST)만 소비합니다. TTL 72시간과 재발급 승인은 추천값이며 계약 확인 중입니다.' },
+  { name:'회원가입·로그인', short:'가입·로그인', tag:'기존 Identity 재사용', states:[['signup','가입 기본'],['dup','이메일 중복'],['suspended','정지 계정 (로그인)'],['invite_expired','초대 만료로 가입 불가'],['badpw','비밀번호 오류 (로그인)'],['done','가입 완료']], render: signup,
+    under:'기존 Identity의 가입·로그인 필드를 그대로 씁니다. 새 필드는 없습니다. 오류 문구는 제안입니다.' },
+  { name:'MCP 연결 홈', short:'연결 홈', tag:'제안 — 계약 없음', states:[['idle','미연결'],['warming','Wake 대기 (서버 준비 중)'],['registered','연결 등록됨'],['failed','연결 실패'],['noperm','권한 없음 (Beta 대기)']], render: connect,
+    under:'지원 클라이언트는 허용 목록 기준입니다. 실제 지원은 검증 전이므로 "실제 지원 확인 필요"로 표시합니다.' },
+  { name:'OAuth 동의', short:'OAuth 동의', tag:'계약 확인 중 · RPL-282', states:[['consent','동의 요청 (기본)'],['login','로그인 필요'],['denied','거부됨'],['unknown','알 수 없는 클라이언트'],['expired','만료된 요청'],['betapending','Beta 승인 대기']], render: consent,
+    under:'로그인 방식은 D2 채택이지만 RPL-448 spike 실측 전입니다. scope 이름은 예시입니다.' },
+  { name:'연결 결과·첫 사용', short:'연결 결과', tag:'제안 — 계약 없음', states:[['registered','연결 등록됨 · 첫 호출 대기'],['sending','요청 전송됨 · 응답 대기'],['success','첫 호출 확인됨'],['failed','연결 확인 못함'],['revoked','권한 해제됨'],['warming','준비 중']], render: result,
+    under:'등록 완료와 첫 호출 확인은 두 행으로 나눕니다. 첫 호출 확인됨은 응답을 받은 상태에서만 표시합니다.' }
+];
+
+const BA = [
+  ['Landing','v0.2: 헤드라인 "AI에게 일을 맡기세요…", 3카드, 왼쪽 하단 빈 공간, 설정 코드 없음.','v0.3: 제공 범위(되는 것·안 되는 것) 먼저, 제품 미리보기, 작동 방식 3단계, 지원 클라이언트와 검증 표기, 설정 예시 복사.','근거: 50331651 §2·§4·§5'],
+  ['연결 홈','v0.2: 상태 카드 1장, 클라이언트 3행 중 2개, 설정 블록 한 개.','v0.3: 상태 카드에 등록·첫 호출 행 분리, 허용 목록 검증 표기, 복사 피드백, 우측 문서·문제 해결 아코디언, 1440 이상은 2열.','근거: 50331651 §7·§8, RPL-282'],
+  ['OAuth 동의','v0.2: 동의 카드 한 장, 상태 6개, 맥락 설명 없음.','v0.3: 폼 폭 고정 440px, 우측 맥락 패널(누가·권한 뜻·하지 않는 것), 제품 Beta 접근과 MCP 인가 분리 유지.','근거: RPL-282, RPL-464 인증·권한 분리']
+];
+
+/* ============ 구현 명세 ============ */
+const SPEC = [
+  {n:'Landing', purpose:'개발자가 무엇을 연결하는지, 누구를 위한지, 지금 되는 것을 3분 안에 판단하고 Beta를 신청하게 한다.',
+   info:'상단 메뉴 → 히어로(제공 범위, CTA) → 제품 미리보기 → 작동 방식(SVG 3단계 + 설정 코드) → 지원 클라이언트(검증 표기) → 제외 범위 안내.',
+   states:'기본(B) · 신청 마감·대기 안내.',
+   actions:'클릭: Beta 신청 → 신청 폼 · 작동 방식 보기 → 섹션 스크롤 · 복사 → 클립보드 + "복사됨" 상태 문구. 키보드: Tab 순서 메뉴 → CTA → 복사, Enter로 복사.',
+   resp:'375: 단일 열, 히어로 → 미리보기 → 3단계 세로. 768: 단일 열, 본문 폭 최대 720px. 1440 이상 (제안 규칙 모드): 히어로 2열(텍스트 + 미리보기), 3단계 가로 배치.',
+   comp:'Topnav(신규 후보) · Button primary/secondary/ghost(신규 후보, 기존 Foundation Button 확인 필요) · StatusBadge(신규 후보) · CodePanel(신규 후보, 42500098 §5.2 패턴 후보) · SVG 개념도(신규).',
+   tok:'bg.page, surface.card, text.strong/body/secondary/tertiary, line.border, status.info(Private Beta 배지), status.warning(확인 필요 배지).'},
+  {n:'Beta 신청·초대', purpose:'승인된 사람이 초대 링크로 들어와 확인 뒤 한 번만 수락해 가입으로 넘어간다.',
+   info:'단계 설명(GET 확인 · POST 수락) → 초대 카드(대상, 만료, 상태) → 맥락 패널(계약 확인 중 항목).',
+   states:'신청 접수됨(pending) · 초대 유효 · 만료 · 이미 사용됨 · 재발급으로 무효화 · 오류.',
+   actions:'클릭: 초대 수락(1회) · 재발급 요청(승인 필요, 시연) · 다시 시도. 키보드: 수락 버튼 자동 포커스 금지, 본문 순서 유지. 확인 화면 진입만으로는 아무 요청도 보내지 않는다.',
+   resp:'375: 맥락 패널은 폼 아래. 1440 이상: 폼 440px + 맥락 패널 360px.',
+   comp:'Steps(신규 후보) · Card(신규 후보) · StatusBadge · Alert(신규 후보). FE 저장소 미확인.',
+   tok:'bg.page, surface.card, text.strong/secondary, status.success/warning/danger(상태 배지), status.neutral.'},
+  {n:'회원가입·로그인', purpose:'초대를 수락한 사람이 기존 계정 체계로 가입·로그인한다.',
+   info:'폼(이름·이메일·비밀번호; 로그인은 이름 제외) → 맥락 패널(가입 뒤 일어나는 일).',
+   states:'가입 기본 · 이메일 중복 · 정지 계정 · 초대 만료 · 비밀번호 오류 · 가입 완료.',
+   actions:'Tab: 이름 → 이메일 → 비밀번호 → 제출. 오류 필드는 aria-describedby로 메시지 연결. 제출은 시연 버튼이며 요청을 보내지 않는다.',
+   resp:'375: 단일 열. 1440 이상: 폼 440px + 맥락 360px. 폼은 항상 440px 이하.',
+   comp:'Form field(신규 후보, 기존 Identity 화면 재사용 여부 확인 필요) · Alert · Card.',
+   tok:'surface.card, line.control(입력 테두리 3:1), status.danger(오류), text.secondary(라벨).'},
+  {n:'MCP 연결 홈', purpose:'클라이언트 연결을 시작하고, 현재 연결 상태(등록 · 대기 · 실패 · 권한 없음)를 정직하게 보여 준다.',
+   info:'상태 카드(등록·첫 호출 행 분리) → 지원 클라이언트(검증 표기) → 설정 코드 패널 → 다음 행동. 우측: 문서·문제 해결 아코디언.',
+   states:'미연결 · Wake 대기(진행 막대) · 연결 등록됨 · 연결 실패 · 권한 없음(Beta 대기).',
+   actions:'클릭: 권한 동의로 이동(상태에 따라 비활성) · 복사 · 아코디언 열기. 키보드: 아코디언은 summary에서 Enter/Space. Wake 진행 막대는 장식이 아니라 상태 표시(aria-valuetext).',
+   resp:'375: 단일 열, 문서 패널은 본문 아래. 1440 이상: 본문 + 360px 문서 패널. 진행 막대는 prefers-reduced-motion에서 정지.',
+   comp:'StatusCard(신규 후보) · CodePanel(신규 후보) · Accordion(네이티브 details, Radix/React Aria 재사용 후보 — 42500098 §3.2) · ProgressBar(신규 후보).',
+   tok:'surface.inset(코드), text.body(코드 본문), status.success/warning/danger(상태), line.divider.'},
+  {n:'OAuth 동의', purpose:'요청 앱과 권한 범위를 확인하고 MCP 인가를 허용하거나 거부한다. Beta 승인과 분리해 보여 준다.',
+   info:'요청 앱 신원 → 권한 목록(쉬운 말) → 제품 Beta 접근 박스(읽기 전용) · MCP 인가 박스(결정) → 허용/거부. 우측: 누가·권한 뜻·하지 않는 것.',
+   states:'동의 요청 · 로그인 필요 · 거부됨 · 허용 목록 밖 · 만료된 요청 · Beta 승인 대기.',
+   actions:'Tab 순서: 로그인/허용 목록 상태 → 허용 → 거부. 허용과 거부는 실제 button. 허용 목록 밖·만료·Beta 대기에서 허용은 disabled(포커스 불가). 거부 후 연결 홈으로 이동 버튼이 첫 포커스 대상.',
+   resp:'375: 단일 열, 맥락 패널은 동의 카드 아래. 768: 폼 440px 중앙 정렬. 1440 이상: 폼 440px 왼쪽 + 맥락 패널 오른쪽. 2560에서도 폼 폭은 440px.',
+   comp:'ConsentSheet(신규 후보, 42500098 패턴 후보) · ScopeList(신규) · Button · StatusBadge.',
+   tok:'surface.inset(요청 앱·제품 접근 박스), line.border(MCP 인가 박스 2px는 info 색), status.info(MCP 인가 강조), status.success(허용 목록 확인).'},
+  {n:'연결 결과·첫 사용', purpose:'연결 등록과 첫 호출 성공을 구분해 보여 주고, 첫 사용 안내와 문제 해결, 권한 해제를 제공한다.',
+   info:'두 행(연결 등록 · 첫 호출) → 첫 사용 가이드 3단계(프롬프트 · 기대 응답 · 서버 수신 확인) → 문제 해결 아코디언 → 권한 해제(확인 단계).',
+   states:'연결 등록됨·첫 호출 대기 · 요청 전송됨·응답 대기 · 첫 호출 확인됨 · 연결 확인 못함 · 권한 해제됨 · 준비 중.',
+   actions:'복사(프롬프트) · 권한 해제 → 확인 영역 열림 → 해제 확인(시연) 또는 취소. 확인 영역은 aria-controls로 연결하고 열리면 확인 버튼이 아니라 설명 문단으로 포커스를 이동하지 않는다(정보 탐색 유지).',
+   resp:'375: 단일 열. 1440 이상: 본문 + 360px 기준 패널.',
+   comp:'StatusRow(신규 후보) · Steps · CodePanel · Accordion · Button danger(해제).',
+   tok:'status.success(확인됨), status.info(응답 대기), status.warning(대기), status.danger(확인 못함), status.neutral(해제됨/사용 불가).'}
+];
+const TOKENS = [
+  ['bg.page','gray.100 #f2f4f6','gray-dark.0 #0f1114'],['surface.card','gray.0 #ffffff','gray-dark.50 #1a1d21'],['surface.inset','gray.100 #f2f4f6','gray-dark.100 #22262b'],['surface.control','gray.150 #e9ecef','gray-dark.150 #2a2f35'],
+  ['text.strong','gray.900 #191f28','gray-dark.900 #f2f4f6'],['text.body','gray.800 #333d4b','gray-dark.800 #d1d6db'],['text.secondary','gray.700 #4e5968','gray-dark.700 #b4bcc5'],['text.tertiary','gray.600 #5b6673','gray-dark.600 #98a2ad'],['text.disabled (비활성만)','gray.500 #8b95a1','gray-dark.400 #6b7580'],
+  ['line.divider','gray.200 #e5e8eb','gray-dark.150 #2a2f35'],['line.border','gray.300 #d1d6db','gray-dark.300 #3a4048'],['line.control','gray.550 #78838f','gray-dark.500 #7f8995'],
+  ['status.success','green.700 #0a6b3b / green.50 #e5f4ec','green.dark-fg #5fd08f / green.dark-bg #12301f'],['status.warning','orange.700 #8a4a00 / orange.50 #fff1d6','orange.dark-fg #f0b44c / orange.dark-bg #33260c'],
+  ['status.danger','red.700 #c42336 / red.50 #fdebed, solid on-solid #ffffff','red.dark-fg #ff8a95 / red.dark-bg #3a1519, solid #ff7a87 on #1a0508'],['status.conflict (미사용)','purple.700 #6b3fb4 / purple.50 #f0eafb','purple.dark-fg #b79cf0 / purple.dark-bg #261a40'],
+  ['status.info','indigo.700 #2a4f86 / indigo.50 #e9eff8','indigo.dark-fg #8fb2ea / indigo.dark-bg #172538'],['focus (semantic 없음 — 제안)','indigo.700 #2a4f86','indigo.dark-fg #8fb2ea'],
+  ['brand (미확정)','중립 slate 사용. 브랜드 색 아님','동일']
+];
+const CONTRACTS = [
+  ['초대 유효 기간 (TTL)','계약 확인 중 (RPL-464 결정 1)','추천: 72시간, 1회 사용. 버리는 것: 무기한 링크.'],
+  ['재발급','계약 확인 중 (RPL-464 결정 2)','추천: Owner 승인 후에만. 버리는 것: 자동 재발급 편의성.'],
+  ['계정 차단 방식','계약 확인 중 (RPL-464 결정 3, RPL-447)','추천: 상태 차단 + refresh 세션 삭제. 수동 절차 문서화.'],
+  ['OAuth 로그인 방식','계약 확인 중 (RPL-282, RPL-448 선행)','D2 채택. RPL-448 spike 실측 후 확정. FAIL이면 관리형 AS 재논의. 이 시안은 전제 상태.'],
+  ['클라이언트 등록','결정 기록 있음 (RPL-282, 2026-12-08)','CIMD + 허용 목록. 미리 등록만 받는 방식은 폐기.'],
+  ['로그인 UI 변경 금지 vs 동의 화면','계약 확인 중 (RPL-292 충돌 정리)','추천: 동의 화면은 별도 화면으로 두고 기존 로그인 화면은 그대로 둔다.'],
+  ['지원 클라이언트 검증','확인 필요 (검증 전)','claude.ai, chatgpt.com은 허용 목록에만 있음. 실제 호출 성공 기록 후 "확인됨".'],
+  ['첫 호출 확인됨의 정의','제안 — 계약 없음','제안: 응답을 받은 시점에만 표시. 요청 전송만으로는 표시하지 않음.']
+];
+
+/* ============ 렌더링 ============ */
+function frameWrap(inner, i){
+  const w = ST.view;
+  const cls = 'frame w'+w+(Number(w)>=1440?' lg':'')+(ST.rule==='prop'?' rule-prop':' rule-cur');
+  return '<div class="'+cls+'" id="frame" role="region" aria-label="'+SCREENS[i].name+' 미리보기 ('+w+')">'
+    + '<div class="ftop"><span class="badge">예시 데이터 · 실제 계정 아님</span><span class="row"><span class="mk">'+SCREENS[i].tag+'</span><span class="muted">뷰포트 '+w+'px</span></span></div>'
+    + '<div class="fbody"><div class="wrap">'+inner+'</div><p class="demo-msg" data-demo-out aria-live="polite"></p></div></div>';
+}
+function renderScreen(){
+  const sc = SCREENS[ST.screen];
+  const sel = document.getElementById('stsel');
+  sel.innerHTML = sc.states.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join('');
+  const key = sc.states[ST.s[ST.screen]][0];
+  sel.value = key;
+  document.getElementById('stage').innerHTML = frameWrap(sc.render(key), ST.screen);
+  document.getElementById('under').innerHTML = '<p class="muted" style="margin-top:12px;padding:0 12px"><b style="color:var(--text-strong)">현재 상태: '+sc.states[ST.s[ST.screen]][1]+'.</b> '+sc.under+'</p>';
+}
+function renderTabs(){
+  const tabs = [['before','Before → After'],['after','v0.2 → v0.3'],['spec','구현 명세']];
+  document.getElementById('tabs').innerHTML = tabs.map(t=>'<button type="button" role="tab" aria-selected="'+(ST.tab===t[0])+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+}
+function renderStepper(){
+  document.getElementById('stepper').innerHTML = SCREENS.map((s,i)=>
+    '<li><button type="button" data-step="'+i+'" '+(ST.screen===i&&ST.tab==='screen'?'aria-current="step"':'')+'><span class="num">'+(i+1)+'</span>'+s.short+'</button></li>').join('');
+  document.getElementById('stepPos').innerHTML = '<span class="compact-step" style="display:none"></span>'+(ST.screen+1)+'/6 · '+SCREENS[ST.screen].name;
+  document.getElementById('prev').disabled = ST.screen===0;
+  document.getElementById('next').disabled = ST.screen===5;
+}
+function renderViews(){
+  document.getElementById('viewSeg').innerHTML = VIEWS.map(v=>'<button type="button" data-view="'+v+'" aria-pressed="'+(ST.view===v)+'">'+v+'</button>').join('');
+  document.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.theme===ST.theme)));
+  document.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.rule===ST.rule)));
+  document.documentElement.classList.toggle('dark', ST.theme==='dark');
+}
+function renderBA(){
+  return '<section class="panel" aria-label="Before After"><h2>v0.2 → v0.3 변경 (3개 핵심 화면)</h2><div class="ba-grid two" style="margin-top:14px">'
+    + BA.map(r=>'<div class="ba-card"><h3>'+r[0]+'</h3><p class="from" style="margin-top:8px">'+r[1]+'</p><p style="margin-top:8px;font-size:14px">'+r[2]+'</p><p class="muted" style="margin-top:6px">'+r[3]+'</p></div>').join('')
+    + '</div><p class="muted" style="margin-top:14px">나머지 화면(신청·초대, 가입·로그인)은 구조만 정리했습니다. 상태 목록은 v0.2와 같습니다.</p></section>';
+}
+function renderAfter(){
+  return '<section class="panel" aria-label="v0.2 vs v0.3 표"><h2>화면별 변경 요약</h2><div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>화면</th><th>v0.2</th><th>v0.3</th></tr></thead><tbody>'
+    + '<tr><td>Landing</td><td>헤드라인 중심, 빈 공간</td><td>제공 범위 명시, 미리보기, 3단계, 지원 검증 표기</td></tr>'
+    + '<tr><td>신청·초대</td><td>상태 6개</td><td>단계 설명과 맥락 패널, 계약 확인 중 표기</td></tr>'
+    + '<tr><td>가입·로그인</td><td>폼 한 장</td><td>폼 440px + 맥락 패널</td></tr>'
+    + '<tr><td>연결 홈</td><td>상태 카드 1장</td><td>등록·첫 호출 행 분리, 문서·문제 해결 패널</td></tr>'
+    + '<tr><td>OAuth 동의</td><td>카드 한 장</td><td>고정 폭 폼 + 권한 뜻·하지 않는 것 패널</td></tr>'
+    + '<tr><td>연결 결과</td><td>상태 4개 + 시연 버튼</td><td>첫 사용 가이드, 서버 수신 확인, 문제 해결, 해제 확인</td></tr>'
+    + '</tbody></table></div></section>';
+}
+function renderSpec(){
+  const screens = SPEC.map(s=>'<details class="spec-screen" open><summary>'+s.n+'</summary><dl>'
+    + '<dt>목적</dt><dd>'+s.purpose+'</dd><dt>정보 구조</dt><dd>'+s.info+'</dd><dt>상태</dt><dd>'+s.states+'</dd>'
+    + '<dt>행동</dt><dd>'+s.actions+'</dd><dt>반응형</dt><dd>'+s.resp+'</dd><dt>컴포넌트</dt><dd>'+s.comp+'</dd><dt>토큰</dt><dd>'+s.tok+'</dd></dl></details>').join('');
+  const tok = '<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>의미 토큰</th><th>라이트 (palette)</th><th>다크 (palette)</th></tr></thead><tbody>'
+    + TOKENS.map(t=>'<tr><td>'+t[0]+'</td><td>'+t[1]+'</td><td>'+t[2]+'</td></tr>').join('')+'</tbody></table></div>';
+  const con = '<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>항목</th><th>상태</th><th>추천 (미확정)</th></tr></thead><tbody>'
+    + CONTRACTS.map(c=>'<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+'</td></tr>').join('')+'</tbody></table></div>';
+  return '<section class="panel" aria-label="구현 명세"><h2>구현 명세</h2><p class="muted" style="margin-top:6px">구현 핸드오프용 정리입니다. 승인된 API나 컴포넌트가 아니며, 신규 후보는 Dev AI FE 저장소 확인 뒤 확정합니다.</p>'
+    + '<h3 style="margin-top:18px">A. 화면별 명세</h3>'+screens
+    + '<h3 style="margin-top:22px">B. 계약 확인 항목 (결정하지 않음)</h3>'+con
+    + '<h3 style="margin-top:22px">C. 토큰 매핑 (foundation → semantic)</h3><p class="muted">브랜드 색은 제안 — 미확정입니다. 아래 색은 중립 slate 매핑이며 브랜드 색이 아닙니다. focus 색은 semantic 토큰이 없어 제안입니다.</p>'+tok
+    + '<h3 style="margin-top:22px">D. 폭 규칙 (규칙 ID · 현재 값 · 제안 값)</h3><div class="tbl-wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>규칙 ID</th><th>적용 대상</th><th>현재 값 (현행 규칙)</th><th>제안 값 (규칙 변경 필요)</th><th>이유</th></tr></thead><tbody>'
+    + '<tr><td>R3</td><td>Landing 틀</td><td>바깥 1024, 글 열 720</td><td>1200 (1440), 1520 (1920 이상), 글 열 720 유지</td><td>히어로 두 열과 미리보기가 1024에 들어가지 않음. 글 폭은 유지.</td></tr>'
+    + '<tr><td>R2 (인증 예외)</td><td>가입·로그인, 동의 화면</td><td>헤더 720 / 본문 560 (Carelog AuthLayout 예외 기준을 준용)</td><td>변경 없음. 맥락 패널 360을 옆에 두면 바깥 폭 944</td><td>권한·동의 맥락을 함께 보려면 두 칸이 필요함. 예외 적용 범위 확인 필요.</td></tr>'
+    + '<tr><td>R4</td><td>상세 읽기 (문서·문제 해결 패널, 구현 명세 본문)</td><td>720 (본문 672)</td><td>변경 없음 (구현 명세 본문 720 이하)</td><td>읽기 줄 길이 유지.</td></tr>'
+    + '<tr><td>1920 이상</td><td>전체</td><td>규칙 없음 (R1 권고 폭까지)</td><td>바깥 1520 (히어로 미리보기만)</td><td>규칙 공백. 추정: 2560에서 텍스트 폭은 넓히지 않음. 측정 없음.</td></tr>'
+    + '<tr><td>R5</td><td>QA 기준 폭</td><td>375와 1440 기본</td><td>375, 768, 1440, 1920, 2560 (확장 검증)</td><td>이번 목업은 5개 폭을 점검함. R5 기본 폭은 그대로 유지.</td></tr>'
+    + '</tbody></table></div><p class="muted" style="margin-top:10px">상단 "폭 규칙" 토글로 현행과 제안을 비교합니다. 제안 값은 규칙 변경 요청 전까지 적용하지 않습니다.</p>'
+    + '<h3 style="margin-top:22px">E. NOT_RUN</h3><ul><li>실제 로그인·메일·OAuth 호출 (NOT_RUN)</li><li>Dev AI FE 저장소의 기존 컴포넌트 확인 (NOT_RUN, 신규 후보로 표기)</li><li>Runtime별 지원 범위 최신 상태 (UNKNOWN)</li></ul></section>';
+}
+function render(){
+  renderViews(); renderTabs(); renderStepper();
+  document.getElementById('stateGroup').style.display = ST.tab==='screen' ? '' : 'none';
+  const stage = document.getElementById('stage');
+  if(ST.tab==='before'){ stage.innerHTML = renderBA(); document.getElementById('under').innerHTML=''; }
+  else if(ST.tab==='after'){ stage.innerHTML = renderAfter(); document.getElementById('under').innerHTML=''; }
+  else if(ST.tab==='spec'){ stage.innerHTML = renderSpec(); document.getElementById('under').innerHTML=''; }
+  else { renderScreen(); }
+  stage.style.overflowX = (Number(ST.view)>480 ? 'auto' : 'visible');
+  stage.scrollLeft = 0;
+  document.querySelectorAll('.compact-step').forEach(el=>{ el.style.display=''; el.textContent = SCREENS[ST.screen].name; });
+}
+function selectScreen(i){ ST.screen = i; ST.tab = 'screen'; render(); }
+
+/* ============ 복사 (Clipboard API → execCommand 대체, 실패 시 수동 안내) ============ */
+function copyFrom(id, msgEl){
+  const el = document.getElementById(id);
+  const text = el ? el.innerText : '';
+  const ok = ()=>{ msgEl.textContent = '복사됨 (시연) — 클립보드에 넣었습니다.'; msgEl.className = 'copy-msg ok'; };
+  const bad = ()=>{ msgEl.textContent = '복사하지 못했습니다. 코드 영역을 선택해 직접 복사하세요.'; msgEl.className = 'copy-msg'; };
+  const fallback = ()=>{
+    try{
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      const r = document.execCommand('copy'); ta.remove(); r ? ok() : bad();
+    }catch(e){ bad(); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fallback); }
+  else fallback();
+}
+
+/* ============ 이벤트 ============ */
+document.addEventListener('click', e=>{
+  const t = e.target.closest('button');
+  if(!t) return;
+  if(t.dataset.tab){ ST.tab = t.dataset.tab; render(); return; }
+  if(t.dataset.step!==undefined){ selectScreen(Number(t.dataset.step)); return; }
+  if(t.id==='prev' && ST.screen>0){ selectScreen(ST.screen-1); return; }
+  if(t.id==='next' && ST.screen<5){ selectScreen(ST.screen+1); return; }
+  if(t.dataset.view){ ST.view = t.dataset.view; render(); return; }
+  if(t.dataset.theme){ ST.theme = t.dataset.theme; render(); return; }
+  if(t.dataset.rule){ ST.rule = t.dataset.rule; render(); return; }
+  if(t.dataset.toggle){
+    const box = document.getElementById(t.dataset.toggle);
+    if(box){ const open = box.classList.toggle('hidden') === false; t.setAttribute('aria-expanded', String(open)); }
+    return;
+  }
+  if(t.dataset.demo!==undefined && !t.disabled){
+    const out = t.closest('.fbody') ? t.closest('.fbody').querySelector('[data-demo-out]') : null;
+    if(out) out.textContent = t.dataset.demo + ' — 시연 버튼이며 서버 요청을 보내지 않습니다.';
+    return;
+  }
+  if(t.dataset.copy){
+    const msg = t.parentElement.querySelector('[data-copy-msg]');
+    copyFrom(t.dataset.copy, msg);
+  }
+});
+document.getElementById('stsel').addEventListener('change', e=>{
+  ST.s[ST.screen] = SCREENS[ST.screen].states.findIndex(s=>s[0]===e.target.value);
+  render();
+});
+/* 점검용 훅 (정적 파일 내부, 네트워크 없음) */
+window.devSet = function(screen, stateKey, view, theme){
+  ST.screen = screen; ST.tab = 'screen'; ST.view = view; ST.theme = theme;
+  const idx = SCREENS[screen].states.findIndex(s=>s[0]===stateKey);
+  ST.s[screen] = idx < 0 ? 0 : idx;
+  render();
+};
+render();
+</script>
+</body>
+</html>
