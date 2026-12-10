@@ -29,3 +29,10 @@ v1.1.0은 `foundation.tokens.json`에 **새 토큰 3개만 더했어**: `motion.
 - **기존 값 보존 확인:** v1.1.0 `foundation.tokens.json`에서 `motion` 그룹을 빼고 값 지문을 만들면 v1.0.0 값 지문 `49b6e2fb…070ad3`과 같아(이 세션 실행).
 - 나머지 10개 토큰 파일은 v1.0.0과 바이트가 같아.
 - `preview/tokens.css` `:root`에 `--motion-duration-short|medium|long`을 더했고, `check.py`가 `ms` 값을 대조해.
+
+## RPL-498 갱신 (2026-12-10)
+
+장식 시트 전용 토큰을 더했어: `color.decor.sheet.back|mid|front`(`semantic.light`·`semantic.dark` 각 3개)와 primitive `palette.gray-dark.350`(`#48505a`). 기존 토큰의 값·이름은 그대로야.
+
+- `check.py`는 baseline의 `v1_0_0_strip`에 적힌 v1.1 추가분(`motion`, `palette.gray-dark.350`, `color.decor`)만 빼고 값 지문을 v1.0.0 지문과 대조해. `line.border`·`surface.control` 등 기존 값이 바뀌면 FAIL해.
+- 갱신한 sha256·값 지문은 `tokens-baseline.json`을 봐. `tokens/README.md` sha도 갱신했어.

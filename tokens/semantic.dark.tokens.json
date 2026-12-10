@@ -65,6 +65,22 @@
     "$description": "Input, checkbox, radio boundary. 3:1."
    }
   },
+  "decor": {
+   "sheet": {
+    "back": {
+     "$value": "{palette.gray-dark.150}",
+     "$description": "Decoration only (decoration.md §3). Back sheet of the stacked sheets. Never use for controls, borders or text."
+    },
+    "mid": {
+     "$value": "{palette.gray-dark.300}",
+     "$description": "Decoration only. Middle sheet. Adjacent sheets differ by 1.15:1 or more in dark."
+    },
+    "front": {
+     "$value": "{palette.gray-dark.350}",
+     "$description": "Decoration only. Front sheet. Do not reuse surface or line tokens for decoration sheets."
+    }
+   }
+  },
   "status": {
    "$description": "Independent of brand (D3). Always paired with text; color only supports.",
    "success": {

@@ -1038,7 +1038,14 @@ def check_tokens_hash():
             # v1.1.0 sha/지문을 같이 고쳐도 이 검사가 기존 non-motion 토큰 변경을 잡는다.
             with open(p, encoding='utf-8') as fh:
                 data = json.load(fh)
-            data.pop('motion', None)
+            # v1.1 추가분 경로(기본 motion, RPL-498은 color.decor·palette.gray-dark.350)를 baseline의 v1_0_0_strip에서 읽어 뺀다.
+            for strip in w.get('v1_0_0_strip', ['motion']):
+                node = data
+                keys = strip.split('.')
+                for k in keys[:-1]:
+                    node = node.get(k, {}) if isinstance(node, dict) else {}
+                if isinstance(node, dict):
+                    node.pop(keys[-1], None)
             fp_v1 = hashlib.sha256(json.dumps(_strip_description(data), sort_keys=True, ensure_ascii=False).encode()).hexdigest()
             ok = fp_v1 == w['v1_0_0_value_fingerprint']
             rec('tokens.v1_0_0 non-motion values ' + rel, 'PASS' if ok else 'FAIL',
