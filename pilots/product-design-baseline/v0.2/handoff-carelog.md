@@ -6,9 +6,9 @@
 
 ## (a) HTML·캡처 고정 경로
 
-- HTML: [carelog/index.html](https://github.com/ranikun-labs/design-system/blob/<SHA>/pilots/product-design-baseline/v0.2/carelog/index.html)
-- 대표 캡처: [care-schedule-mobile-light.png](https://github.com/ranikun-labs/design-system/blob/<SHA>/pilots/product-design-baseline/v0.2/carelog/captures/care-schedule-mobile-light.png)
-- 고정 SHA는 Main이 커밋 후 `<SHA>`를 채운다.
+- HTML: [carelog/index.html](https://github.com/ranikun-labs/design-system/blob/ac13f663d1a9cf49be211205e026e40ee429ae84/pilots/product-design-baseline/v0.2/carelog/index.html)
+- 대표 캡처: [care-schedule-mobile-light.png](https://github.com/ranikun-labs/design-system/blob/ac13f663d1a9cf49be211205e026e40ee429ae84/pilots/product-design-baseline/v0.2/carelog/captures/care-schedule-mobile-light.png)
+- 고정 SHA는 Main이 커밋 후 `ac13f663d1a9cf49be211205e026e40ee429ae84`를 채운다.
 
 ## (b) 승인된 방향 (2026-12-10)
 
