@@ -1,0 +1,14 @@
+# 표시용. 병합 강제는 owner-approval 검사 + 하네스 병합 규칙.
+verification/check.py @aixion1506
+verification/qa_static.py @aixion1506
+verification/interaction-test.js @aixion1506
+verification/run-gate.sh @aixion1506
+verification/decoration-assets.json @aixion1506
+verification/contrast-exceptions.json @aixion1506
+verification/literal-exceptions.json @aixion1506
+verification/tokens-baseline.json @aixion1506
+scripts/ci/check-owner-approval.mjs @aixion1506
+scripts/test-owner-approval.mjs @aixion1506
+.github/workflows/owner-approval.yml @aixion1506
+.github/workflows/manifest-integrity.yml @aixion1506
+.github/CODEOWNERS @aixion1506
