@@ -1,0 +1,72 @@
+From 5ebe4cf421d0b39879a70d34d461c805f348735b Mon Sep 17 00:00:00 2001
+From: Claude <[redacted]>
+Date: Fri, 11 Dec 2026 03:00:28 +0000
+Subject: [PATCH] =?UTF-8?q?docs:=20Carelog=20=EB=B0=98=EA=B2=BD=20?=
+ =?UTF-8?q?=EC=84=9C=EC=88=A0=EC=9D=84=202026-11-24=20=EC=8A=B9=EC=9D=B8?=
+ =?UTF-8?q?=20=EA=B0=92(16/10)=EA=B3=BC=20=EB=A7=9E=EC=B6=B0=20=EC=8B=9C?=
+ =?UTF-8?q?=EC=95=88=20=EC=9E=91=EC=97=85=EC=9E=90=EA=B0=80=20=EC=98=9B=20?=
+ =?UTF-8?q?=EA=B0=92=EC=9D=84=20=EB=94=B0=EB=A5=B4=EC=A7=80=20=EC=95=8A?=
+ =?UTF-8?q?=EA=B2=8C=20=ED=95=A8?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+AI_START_HERE의 충돌 우선순위 2번이 Carelog 반경을 옛 LOCK 값(카드 12, 컨트롤 8)으로
+적고 있어서, 시안 작업자가 승인된 값(카드 16, 컨트롤 10)과 다르게 따를 위험이 있었다.
+반경 서술만 승인 값으로 고치고, 원래 12/8에서 바뀐 이력을 남겼다.
+
+- AI_START_HERE.md: Carelog LOCK 반경을 16/10으로 정정하고 근거 문서(docs/02 §2 3번 행, docs/10 CM-3)를 표기
+- CHANGELOG.md: Unreleased 항목 1개 추가
+- MANIFEST.sha256: 두 파일 해시 갱신
+
+Co-Authored-By: Claude Haiku 5.5 <[redacted]>
+Claude-Session: https://claude.ai/code/session_01QY2ztcEdfzMVCWR3hu76bB
+---
+ AI_START_HERE.md | 2 +-
+ CHANGELOG.md     | 4 ++++
+ MANIFEST.sha256  | 4 ++--
+ 3 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/AI_START_HERE.md b/AI_START_HERE.md
+index 8c6b599..0d95236 100644
+--- a/AI_START_HERE.md
++++ b/AI_START_HERE.md
+@@ -29,7 +29,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문
+ ## 3. 충돌 우선순위
+ 
+ 1. **제품 기능 계약 정본**(아래 §5 SHA). 디자인 문서와 다르면 계약이 이겨. 차이는 보고만 해.
+-2. **제품 Host와 기존 LOCK.** Finance Tablet Portrait 상단 내비, Carelog DESIGN_SPRINT_FINAL_LOCK(카드 12, 컨트롤 8, 웜 배경, 가로 1100 이상 2단).
++2. **제품 Host와 기존 LOCK.** Finance Tablet Portrait 상단 내비, Carelog DESIGN_SPRINT_FINAL_LOCK(카드 16, 컨트롤 10, 웜 배경, 가로 1100 이상 2단). 반경은 원래 LOCK 12/8에서 2026-11-24 Owner 승인으로 16/10이 됐어(`docs/02-foundation.md` §2 3번 행, `docs/10-followups.md` CM-3).
+ 3. 토큰 파일(값)
+ 4. `docs/02` > `docs/rules/` > `docs/05` > `docs/04` > `docs/06`. `docs/rules/`는 같은 주제에서 `docs/04`·`docs/05`보다만 우선해(자세한 것은 `docs/rules/README.md`)
+ 5. v1.0.0 규범 화면(§4)
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0fa39f3..f0cc63f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,6 +2,10 @@
+ 
+ 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
+ 
++## Unreleased: AI_START_HERE의 Carelog 반경 서술을 2026-11-24 승인 값(카드 16, 컨트롤 10)과 맞춤 (patch 후보, 버전 표기는 릴리스 때)
++
++- **정합화:** `AI_START_HERE.md` §3 충돌 우선순위 2번의 Carelog LOCK 반경을 16/10으로 고치고, 원래 12/8이 승인으로 바뀐 이력을 남겼어. 토큰 값·LOCK의 다른 항목은 그대로야.
++
+ ## Unreleased (RPL-498): Dark 모드에서 홈 빈 화면 장식의 시트들이 구분되도록 장식 전용 색을 따로 둠 (minor 후보, 버전 표기는 릴리스 때)
+ 
+ - **해결할 문제:** 제품이 장식 시트 색을 컨트롤·테두리 토큰(`line.border`, `surface.control`)에 별칭으로 걸어 둬서, Dark에서 시트끼리 같은 색으로 보이는 일이 생겼어. 장식 색이 컨트롤 값에 묶여 있으면 어느 쪽을 고쳐도 다른 쪽이 깨져.
+diff --git a/MANIFEST.sha256 b/MANIFEST.sha256
+index 829b269..e0c1116 100644
+--- a/MANIFEST.sha256
++++ b/MANIFEST.sha256
+@@ -1,5 +1,5 @@
+-a17e8765b891bb684835cfceca514518d07ad5a6b6cbbbf6627793d78a7858c3  ./AI_START_HERE.md
+-26151bd6cddd437586660943d09f2ac60e30426925ae01a197436de84aa0368d  ./CHANGELOG.md
++394c2e034d8e80488e37a876593d47c81f2e383d4ee1d04970fe93025204ff4c  ./AI_START_HERE.md
++adef0869324402ac8a1d95293f522587ebf3aa925a9cab76c9ac8ba283426a26  ./CHANGELOG.md
+ a9a0b6c4434f6c0c0bf5651045dac4210329b4d0467b18ab94b290874b34a4bf  ./VERSION
+ 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
+ 926797c4cb823d64bc2704431d24e1b2cad8948839283cb507f662e1ace2311e  ./docs/02-foundation.md
+-- 
+2.43.0
+

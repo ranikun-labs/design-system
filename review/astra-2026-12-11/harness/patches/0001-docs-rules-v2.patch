@@ -1,0 +1,81 @@
+From c4baa86e9b44f94139d4fefc1c94d0a465c86716 Mon Sep 17 00:00:00 2001
+From: Claude <[redacted]>
+Date: Fri, 11 Dec 2026 01:55:04 +0000
+Subject: [PATCH] =?UTF-8?q?docs(rules):=20=EA=B7=BC=EA=B1=B0=20=EC=9D=B8?=
+ =?UTF-8?q?=EC=9A=A9=EC=9D=B4=20=EC=9E=98=EB=A0=A4=20=EA=B7=9C=EB=B2=94?=
+ =?UTF-8?q?=EC=9D=84=20=EB=91=90=20=EB=B2=88=20=EA=B3=A0=EC=B9=9C=20?=
+ =?UTF-8?q?=EB=AC=B8=EC=A0=9C=EB=A5=BC=20=EB=A7=89=EB=8F=84=EB=A1=9D=20?=
+ =?UTF-8?q?=EC=82=AC=EC=8B=A4=20=EA=B7=BC=EA=B1=B0=20=EC=9E=91=EC=84=B1=20?=
+ =?UTF-8?q?=EA=B8=B0=EC=A4=80=EC=9D=84=20=EB=8D=94=ED=95=A8?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+코드·제품 동작에 관한 사실 근거는 확인한 SHA, 파일 경로, 판단에 필요한
+정확한 원문 또는 재현 가능한 증거로 적는다. 생략 인용은 의미를 바꾸지 않는다.
+전체 문자열·전체 파일 인용은 강제하지 않는다.
+
+계기: #48·#49에서 ux-writing.md 근거 인용이 잘려 두 번 고침.
+docs/rules/README.md와 CHANGELOG.md를 바꾸고 MANIFEST 두 줄을 갱신했다.
+
+Co-Authored-By: Claude Haiku 5.5 <[redacted]>
+Claude-Session: https://claude.ai/code/session_01QY2ztcEdfzMVCWR3hu76bB
+---
+ MANIFEST.sha256         | 4 ++--
+ docs/rules/CHANGELOG.md | 4 ++++
+ docs/rules/README.md    | 9 +++++++++
+ 3 files changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/MANIFEST.sha256 b/MANIFEST.sha256
+index 829b269..38a3851 100644
+--- a/MANIFEST.sha256
++++ b/MANIFEST.sha256
+@@ -11,8 +11,8 @@ a9a0b6c4434f6c0c0bf5651045dac4210329b4d0467b18ab94b290874b34a4bf  ./VERSION
+ 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
+ 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
+ 9ad948bd9af4c696db6729ba587e10c13cb238d27f0e0c396198f9ae9a31b242  ./docs/10-followups.md
+-dd062c339d9f5e0889cb599b3535ad7fd22fe91fe8013702f4eab74942cad033  ./docs/rules/CHANGELOG.md
+-d6b68d02c877d1c5dca87d3fa670a9bb2c717896a84f82a8eea2bda163f27ee3  ./docs/rules/README.md
++f720d2513ebd17e9a6a0b5a3d2c9e4d0795c4713108fd0afc58a2b714a94ec5c  ./docs/rules/CHANGELOG.md
++cb798ec121b596515c9c6a566e460fd34aafe4e01b7c250e7d837b39ed5dcc8c  ./docs/rules/README.md
+ 93bb8454ccbac933fbe450e8074de5fdd0116f17df8c91fdb1ce35a49a49b669  ./docs/rules/assets/float-notice-375-dark.png
+ fefea3ae6bcf8a96a82cde7ff10165e923bcde854a7878db7a828185d1977524  ./docs/rules/assets/float-notice-375-light.png
+ 49c74d5492442c225af55a3d53579871b7897b0b5f4c9036df46a26100424e7b  ./docs/rules/assets/float-notice-preview.html
+diff --git a/docs/rules/CHANGELOG.md b/docs/rules/CHANGELOG.md
+index 4db48a0..7f71d04 100644
+--- a/docs/rules/CHANGELOG.md
++++ b/docs/rules/CHANGELOG.md
+@@ -2,6 +2,10 @@
+ 
+ v1.0.0 원본의 `CHANGELOG.md`는 MANIFEST 대상이라 바꾸지 않아. 규칙 층 변경은 여기에 적어.
+ 
++## 2026-12-11 (근거 작성 규칙)
++
++- **추가(README.md 근거 작성):** 코드·제품 동작에 관한 사실 근거는 확인한 SHA·파일 경로·판단에 필요한 정확한 원문 또는 재현 가능한 증거로 적는다는 작성 기준을 더했어. 생략 인용은 의미를 바꾸지 않게 하고, 전체 문자열·전체 파일 인용은 강제하지 않아. 계기: design-system #48·#49에서 근거 인용이 잘려 두 번 고침. Owner 승인(2026-12-11).
++
+ ## 2026-12-10 (RPL-498)
+ 
+ - **변경(decoration.md §3):** 겹친 시트 장식은 `color.decor.sheet.back|mid|front`만 쓴다는 문장을 더했어(Owner 결정 A안). Dark 인접 시트 대비 1.15:1 이상, Light는 기존 시각 유지. SVG·승인 지문은 바꾸지 않아.
+diff --git a/docs/rules/README.md b/docs/rules/README.md
+index 6e65090..0834546 100644
+--- a/docs/rules/README.md
++++ b/docs/rules/README.md
+@@ -38,6 +38,15 @@ v1.1부터 승격되는 공통 규칙은 이 폴더에 둬. 원본 문서(`docs/
+ - **UX 문구 등급 메모:** 필수는 §3 금지어, §2 상태별 틀, §4 내부 사정 숨김, 저장 결과·중복 방지 관련 요구, 그리고 U2(기술·내부 용어 금지, 명시 금지)야. 말투 U1(짧게)·U3(다음 행동 하나)·U4(사용자 탓 안 함)의 정성 판단만 권장으로 보고, 예외 근거는 화면 README에 남겨.
+ - **등급 근거:** 규칙 파일 안에 "권장" 또는 "선택"으로 표시된 규칙 항목은 없어. `motion.md` 104행의 "성공 아이콘(선택)"은 표현 선택이지 규칙 등급이 아니야.
+ 
++## 근거 작성
++
++규칙 문서와 사례에서 코드·제품 동작에 관한 사실을 근거로 쓸 때 아래를 지켜.
++
++- 확인한 저장소 SHA, 파일 경로(필요하면 줄 번호), 판단에 필요한 정확한 원문 또는 재현 가능한 증거(명령·검사 결과)를 함께 적어.
++- 원문을 줄여 인용할 때(`…`)는 의미가 바뀌지 않게 해. 판단에 쓰는 부분은 생략하지 마.
++- 모든 근거에 전체 문자열이나 전체 파일을 인용할 필요는 없어.
++- 확인하지 못한 사실은 `UNKNOWN`, 실행하지 않은 검증은 `NOT_RUN`으로 적어.
++
+ ## 변경 기록
+ 
+ `docs/rules/CHANGELOG.md`.
+-- 
+2.43.0
+

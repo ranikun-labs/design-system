@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carelog Direction Pilot — 거친 와이어프레임 (합성 데이터, 고품질 시안 아님)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#e9e9e6;color:#222;font-family:system-ui,-apple-system,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:13px;line-height:1.45}
+h1{font-size:18px;margin:0 0 4px}
+p.sub{margin:0 0 14px;color:#555;max-width:980px;font-size:12px}
+.cap{font-size:12px;font-weight:700;color:#333;margin:0 0 6px}
+.row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;margin-bottom:26px}
+.wrap{display:flex;flex-direction:column}
+.f{background:#fff;border:1.5px solid #555;position:relative;overflow:hidden;display:none;color:#222}
+.f.m{width:375px;height:760px;flex-direction:column}
+.f.d{width:1440px;height:900px;flex-direction:row}
+.show{display:flex !important}
+.note{font-size:10px;color:#555;background:#f1f1ee;border-bottom:1px dashed #999;text-align:center;padding:2px}
+.teal{color:#007974}
+.focus{position:absolute;top:6px;right:6px;background:#007974;color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;z-index:5}
+.bar{height:10px;background:#ddd;border-radius:2px;margin:6px 0}
+.btn{display:inline-block;border:1px solid #888;border-radius:4px;padding:5px 9px;background:#fff;font-size:12px;white-space:nowrap}
+.btn.pri{background:#007974;border-color:#007974;color:#fff;font-weight:700}
+.chip{display:inline-block;border:1px solid #aaa;border-radius:10px;padding:0 6px;font-size:11px;margin-right:4px;white-space:nowrap}
+.chip.late{border-color:#007974;color:#007974;font-weight:700}
+.muted{color:#777}
+.sel{background:#e6f3f2}
+.late-bg{background:#f4f4f4;border-left:3px solid #007974}
+.canc{text-decoration:line-through;color:#888}
+.row1{display:flex;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid #ddd}
+.row1 .t{width:44px;font-weight:700;flex:none}
+.row1 .n{flex:1}
+.hd{padding:10px 12px;border-bottom:1px solid #bbb;font-weight:700}
+.sec{font-size:11px;color:#555;font-weight:700;padding:8px 10px 4px;background:#fafafa}
+.ai{border:1.5px dashed #007974;background:#fff;border-radius:5px;padding:8px 10px;margin:8px 0;position:relative}
+.ai .lab{position:absolute;top:-9px;left:8px;background:#fff;color:#007974;font-size:10px;font-weight:700;padding:0 4px}
+.ai .pid{font-size:10px;color:#007974;font-weight:700}
+.ai .ver{font-size:10px;color:#555;margin-top:4px}
+.tlrow{display:flex;gap:8px;align-items:stretch;margin:0 0 6px}
+.tlrow .tm{width:40px;font-size:11px;color:#666;flex:none;padding-top:6px}
+.tlcard{flex:1;border:1px solid #999;border-radius:5px;padding:6px 8px;background:#fff;font-size:12px}
+.tlcard.late{background:#f4f4f4;border-left:4px solid #007974}
+.steps{display:flex;gap:4px;margin:6px 0;font-size:11px}
+.steps span{flex:1;text-align:center;border:1px solid #999;border-radius:3px;padding:3px 0;color:#666}
+.steps span.done{background:#eee;color:#333}
+.steps span.cur{background:#007974;color:#fff;border-color:#007974;font-weight:700}
+.tabs{display:flex;border-top:1px solid #999;flex:none}
+.tabs div{flex:1;text-align:center;padding:8px 0;color:#777}
+.tabs .on{color:#007974;font-weight:700;border-top:3px solid #007974;margin-top:-1px}
+.rail{width:200px;border-right:1px solid #999;padding:14px 12px;flex:none}
+.rail .it{padding:7px 8px;border:1px solid #bbb;border-radius:4px;margin:6px 0;font-size:12px}
+.rail .it.on{background:#e6f3f2;border-color:#007974;color:#007974;font-weight:700}
+.col{border-right:1px solid #bbb;flex:none;overflow:hidden;display:flex;flex-direction:column}
+.panel{flex:1;padding:14px 16px;overflow:hidden}
+.listbox{flex:1;overflow:hidden;min-height:0}
+.kv{display:flex;gap:10px;padding:3px 0;font-size:12px}
+.kv span:first-child{width:72px;color:#666;flex:none}
+input.w,textarea.w{width:100%;border:1px solid #999;border-radius:3px;font:inherit;font-size:12px;padding:4px 6px;background:#fff}
+textarea.w{height:46px;resize:none}
+.cnt{font-weight:400;color:#555}
+</style></head>
+<body>
+<h1>Carelog Direction Pilot — 거친 와이어프레임 (합성 데이터, 고품질 시안 아님)</h1>
+<p class="sub">대표 흐름: 지연 일정 확인 → 일정 처리(발생·취소·시각 조정) → 기록 작성 → 다음 일정 확인. 두 대안은 같은 데이터 배열(DATA)과 같은 화면 크기(375·1440)를 쓴다. 회색조 와이어 + Teal(#007974) 강조. 점선 테두리 + "제안·미구현" 라벨은 AI 보조 후보(P1 지난 기록 요약, P2 기록 초안, P3 다음 일정 제안)로, 실제 AI·기록 API가 있다고 가정하지 않는다. 고객명은 가명(고객 A01~A42), 연락처는 마스킹. 파라미터: ?alt=A|B&amp;w=375|1440&amp;s=detail (생략 시 전체 표시).</p>
+
+<!-- ===================== 대안 A: 작업 큐 ===================== -->
+<div class="row">
+ <div class="wrap">
+  <div class="cap">A · 작업 큐 · 1440 (레일·목록·상세 3열) — 시각 중심: 상세 패널에서 처리→기록 연속</div>
+  <div class="f d" id="A-1440" data-alt="A" data-w="1440" data-s="main">
+   <div class="focus">시각 중심</div>
+   <div class="rail">
+    <div class="teal" style="font-weight:700">Carelog</div>
+    <div class="it on" style="margin-top:14px">일정 <span class="chip late" data-late-count></span></div>
+    <div class="it">고객 <span class="cnt" data-cust-count></span></div>
+    <div style="position:absolute;bottom:14px;left:12px" class="muted">김예시 · 치료사</div>
+   </div>
+   <div class="col" style="width:400px">
+    <div class="hd">고객 <span data-cust-count></span>명 · 오늘 <span data-today-count></span>건</div>
+    <div class="listbox" data-list="A-1440"></div>
+   </div>
+   <div class="panel">
+    <div class="teal" style="font-size:11px;font-weight:700">선택한 일정 · 고객 A01</div>
+    <div style="font-size:18px;font-weight:700;margin:4px 0">09:00 예약 <span class="chip late">지연 1시간</span></div>
+    <div class="kv"><span>연락처</span><span>010-****-1201</span></div>
+    <div class="kv"><span>진행 단계</span><span>치료 중 (담당 김예시)</span></div>
+    <div class="sec" style="padding-left:0;background:none;margin-top:8px">① 처리</div>
+    <div class="kv"><span>발생 시각</span><span>(●) 지금 ( ) 09:00</span></div>
+    <div class="muted" style="font-size:11px">처리 후 5초 안에 되돌릴 수 있어요.</div>
+    <div style="margin:8px 0"><span class="btn">시각 조정</span> <span class="btn">취소</span> <span class="btn pri">발생 처리</span></div>
+    <div class="sec" style="padding-left:0;background:none;margin-top:8px">② 기록 작성 <span class="muted" style="font-weight:400">(처리 후 같은 패널에서 이어짐)</span></div>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P1 지난 기록 요약</span><div class="bar" style="width:90%"></div><div class="bar" style="width:70%"></div><div class="ver">근거 3건 · 원문 보기 (AI 초안)</div></div>
+    <input class="w" placeholder="제목 (예: 2회차 상담)"><div style="height:4px"></div><textarea class="w" placeholder="상담 메모(합성)"></textarea>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P2 기록 초안</span><div class="ver">AI 초안 · 검토 후 저장 · 적용 전 확인 필요</div><span class="btn" style="margin-top:4px">초안 보기</span></div>
+    <div style="margin-top:8px;text-align:right"><span class="btn pri">저장</span></div>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P3 다음 일정 제안</span><div class="ver">저장 후 표시 · 12.17 09:00 [추가]</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="cap">A · 작업 큐 · 375 (목록 → 상세 전체 화면)</div>
+  <div class="f m" id="A-375" data-alt="A" data-w="375" data-s="main">
+   <div class="note">합성 데이터 · 와이어 · 실제 기능 아님</div>
+   <div class="focus">시각 중심</div>
+   <div class="hd" style="display:flex;justify-content:space-between"><span class="teal">Carelog</span><span class="muted">김</span></div>
+   <div style="padding:8px 12px"><b style="font-size:16px">고객 <span data-cust-count></span>명 · 오늘 <span data-today-count></span>건</b></div>
+   <div style="display:flex;gap:4px;padding:0 10px 6px;font-size:11px"><span class="chip">8 월 2</span><span class="chip">9 화 1</span><span class="chip late">10 수 오늘 13</span><span class="chip">11 목 4</span><span class="muted">›</span></div>
+   <div class="listbox" data-list="A-375"></div>
+   <div class="tabs"><div class="on">일정</div><div>고객 <span data-cust-count></span></div></div>
+  </div>
+ </div>
+</div>
+<div class="row">
+ <div class="wrap">
+  <div class="cap">A · 작업 큐 · 375 상세 (처리 → 기록, ← 목록)</div>
+  <div class="f m" id="A-375-detail" data-alt="A" data-w="375" data-s="detail">
+   <div class="note">합성 데이터 · 와이어 · 실제 기능 아님</div>
+   <div class="focus">시각 중심</div>
+   <div class="hd" style="display:flex;justify-content:space-between"><span class="teal">← 목록</span><span class="muted">고객 A01</span></div>
+   <div style="padding:8px 12px;overflow:hidden">
+    <div style="font-size:17px;font-weight:700">09:00 예약 <span class="chip late">지연 1시간</span></div>
+    <div class="kv"><span>연락처</span><span>010-****-1201</span></div>
+    <div class="kv"><span>발생 시각</span><span>(●) 지금 ( ) 09:00</span></div>
+    <div style="margin:6px 0"><span class="btn">취소</span> <span class="btn">시각 조정</span> <span class="btn pri">발생 처리</span></div>
+    <div class="muted" style="font-size:11px">처리 후 5초 안에 되돌릴 수 있어요.</div>
+    <div class="sec" style="padding:8px 0 2px;background:none">② 기록 작성 · 처리 완료 후 이어서</div>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P1 지난 기록 요약</span><div class="bar" style="width:85%"></div><div class="ver">근거 3건 · 원문 보기</div></div>
+    <input class="w" placeholder="제목"><div style="height:4px"></div><textarea class="w" placeholder="상담 메모(합성)"></textarea>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P2 기록 초안</span><div class="ver">AI 초안 · 검토 후 저장</div></div>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P3 다음 일정 제안</span><div class="ver">저장 후 · 12.17 09:00 [추가]</div></div>
+   </div>
+   <div style="margin-top:auto;border-top:1px solid #bbb;padding:8px 10px;display:flex;gap:6px"><span class="btn">← 목록</span><span class="btn pri" style="flex:1;text-align:center">저장</span></div>
+  </div>
+ </div>
+</div>
+
+<!-- ===================== 대안 B: 타임라인 단계 ===================== -->
+<div class="row">
+ <div class="wrap">
+  <div class="cap">B · 타임라인 단계 · 1440 (시간축 + 오른쪽 작업 카드) — 시각 중심: 단계형 작업 카드</div>
+  <div class="f d" id="B-1440" data-alt="B" data-w="1440" data-s="main">
+   <div class="focus">시각 중심</div>
+   <div class="rail">
+    <div class="teal" style="font-weight:700">Carelog</div>
+    <div class="it on" style="margin-top:14px">일정 <span class="chip late" data-late-count></span></div>
+    <div class="it">고객 <span class="cnt" data-cust-count></span></div>
+   </div>
+   <div class="col" style="width:560px;padding:12px 10px">
+    <div class="hd" style="border:none;padding:0 0 6px">고객 <span data-cust-count></span>명 · 오늘 <span data-today-count></span>건 <span class="muted" style="font-weight:400">지연 먼저</span></div>
+    <div class="listbox" data-list="B-1440"></div>
+   </div>
+   <div class="panel" style="border-left:0">
+    <div class="teal" style="font-size:11px;font-weight:700">작업 카드 · 고객 A01 09:00</div>
+    <div style="font-size:17px;font-weight:700;margin:4px 0">단계 2/4 · 처리</div>
+    <div class="steps"><span class="done">① 확인 ✓</span><span class="cur">② 처리</span><span>③ 기록</span><span>④ 다음</span></div>
+    <div class="kv"><span>연락처</span><span>010-****-1201</span></div>
+    <div class="kv"><span>발생 시각</span><span>(●) 지금 ( ) 09:00</span></div>
+    <div style="margin:8px 0"><span class="btn">취소</span> <span class="btn">시각 조정</span> <span class="btn pri">발생 처리</span></div>
+    <div class="muted" style="font-size:11px">처리 후 5초 안에 되돌릴 수 있어요.</div>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P1 지난 기록 요약 (확인 단계에 표시)</span><div class="bar" style="width:85%"></div><div class="ver">근거 3건 · 원문 보기</div></div>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P2 기록 초안 (③ 기록 단계)</span><div class="ver">AI 초안 · 검토 후 저장</div></div>
+    <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P3 다음 일정 제안 (④ 다음 단계)</span><div class="ver">12.17 09:00 [추가]</div></div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap">
+  <div class="cap">B · 타임라인 단계 · 375 (시간축 카드 펼침, 처리 단계)</div>
+  <div class="f m" id="B-375" data-alt="B" data-w="375" data-s="main">
+   <div class="note">합성 데이터 · 와이어 · 실제 기능 아님</div>
+   <div class="focus">시각 중심</div>
+   <div class="hd" style="display:flex;justify-content:space-between"><span class="teal">Carelog</span><span class="muted">김</span></div>
+   <div style="padding:8px 12px"><b style="font-size:16px">고객 <span data-cust-count></span>명 · 오늘 <span data-today-count></span>건</b> <span class="chip late" data-late-count></span></div>
+   <div class="listbox" data-list="B-375" style="padding:0 10px 0 12px"></div>
+   <div class="tabs"><div class="on">일정</div><div>고객 <span data-cust-count></span></div></div>
+  </div>
+ </div>
+</div>
+<div class="row">
+ <div class="wrap">
+  <div class="cap">B · 타임라인 단계 · 375 기록 단계 (카드 펼침 ③ 기록 · P2 초안)</div>
+  <div class="f m" id="B-375-detail" data-alt="B" data-w="375" data-s="detail">
+   <div class="note">합성 데이터 · 와이어 · 실제 기능 아님</div>
+   <div class="focus">시각 중심</div>
+   <div class="hd" style="display:flex;justify-content:space-between"><span class="teal">Carelog</span><span class="muted">고객 <span data-cust-count></span>명 · 오늘 <span data-today-count></span>건</span></div>
+   <div style="padding:8px 12px;overflow:hidden">
+    <div class="tlcard late" style="margin:0 0 6px"><b>09:00 · 고객 A01</b> <span class="chip late">처리 완료 · 발생</span>
+     <div class="steps"><span class="done">확인✓</span><span class="done">처리✓</span><span class="cur">기록</span><span>다음</span></div>
+     <input class="w" placeholder="제목"><div style="height:4px"></div><textarea class="w" placeholder="상담 메모(합성)"></textarea>
+     <div class="ai"><span class="lab">제안·미구현</span><span class="pid">P2 기록 초안</span><div class="ver">AI 초안 · 검토 후 저장 (저장 전 원문 수정 가능)</div></div>
+     <div style="text-align:right"><span class="btn pri">저장</span></div>
+    </div>
+    <div class="ai" style="margin-top:4px"><span class="lab">제안·미구현</span><span class="pid">P3 다음 일정 제안</span><div class="ver">저장 후 · 12.17 09:00 [추가]</div></div>
+    <div class="row1 canc" style="padding-left:0"><span class="t">10:30</span><span class="n">고객 A07 · 지연 40분</span></div>
+   </div>
+   <div class="tabs"><div class="on">일정</div><div>고객 <span data-cust-count></span></div></div>
+  </div>
+ </div>
+</div>
+
+<script>
+// 두 대안이 공유하는 단일 데이터 (합성·가명). 고객 42명, 오늘 일정 13건 (지연 3 · 예정 5 · 완료 4 · 취소 1).
+var DATA = (function(){
+  var customers=[];
+  for(var i=1;i<=42;i++){
+    var id='A'+(i<10?'0':'')+i;
+    customers.push({id:id,name:'고객 '+id,phone:'010-****-12'+(i<10?'0':'')+i});
+  }
+  var ev=[
+    {t:'09:00',c:'A01',s:'late',d:'예약 · 1시간 지남'},
+    {t:'10:30',c:'A07',s:'late',d:'예약 · 40분 지남'},
+    {t:'11:00',c:'A12',s:'late',d:'예약 · 25분 지남'},
+    {t:'14:00',c:'A03',s:'plan',d:'예약 · 상담 중'},
+    {t:'14:30',c:'A18',s:'plan',d:'예약'},
+    {t:'15:30',c:'A22',s:'plan',d:'예약 · 치료 중'},
+    {t:'16:00',c:'A30',s:'plan',d:'예약'},
+    {t:'17:00',c:'A36',s:'plan',d:'예약'},
+    {t:'08:00',c:'A15',s:'done',d:'발생'},
+    {t:'08:30',c:'A20',s:'done',d:'발생'},
+    {t:'09:30',c:'A26',s:'done',d:'발생'},
+    {t:'10:00',c:'A33',s:'done',d:'발생'},
+    {t:'13:00',c:'A11',s:'canc',d:'예약 취소 · 예정 시각 보존'}
+  ];
+  var lateCount=ev.filter(function(e){return e.s==='late';}).length;
+  return {customers:customers,events:ev,lateCount:lateCount};
+})();
+function custName(id){ for(var k=0;k<DATA.customers.length;k++){ if(DATA.customers[k].id===id) return DATA.customers[k].name; } return '?'; }
+function evOrder(){ // 지연 → 예정 → 완료 → 취소 순으로 정렬 (지연 먼저)
+  var rank={late:0,plan:1,done:2,canc:3};
+  return DATA.events.slice().sort(function(a,b){return rank[a.s]-rank[b.s] || (a.t<b.t?-1:1);});
+}
+function groupTitle(s){ return {late:'지연 '+DATA.lateCount+'건 · 먼저 처리해요',plan:'예정 '+DATA.events.filter(function(e){return e.s==='plan';}).length+'건',done:'완료 '+DATA.events.filter(function(e){return e.s==='done';}).length+'건',canc:'취소 '+DATA.events.filter(function(e){return e.s==='canc';}).length+'건'}[s]; }
+function renderA(list){
+  var h='',last='';
+  evOrder().forEach(function(e){
+    if(e.s!==last){ h+='<div class="sec '+(e.s==='late'?'teal':'')+'">'+groupTitle(e.s)+'</div>'; last=e.s; }
+    var cls=e.s==='late'?'row1 late-bg':(e.s==='canc'?'row1 canc':(e.s==='done'?'row1 muted':'row1'));
+    var sel=(e.c==='A01'&&list==='A-1440')?' sel':'';
+    h+='<div class="'+cls+sel+'"><span class="t">'+e.t+'</span><span class="n">'+custName(e.c)+'<br><span class="muted">'+e.d+'</span></span>'+(e.s==='late'?'<span class="btn">'+(list==='A-375'?'›':'열기')+'</span>':'')+'</div>';
+  });
+  return h;
+}
+function renderB(list){
+  var h='';
+  if(list==='B-375'){
+    evOrder().slice(0,6).forEach(function(e){
+      if(e.c==='A01'){
+        h+='<div class="tlrow"><span class="tm">'+e.t+'</span><div class="tlcard late"><b>'+custName(e.c)+'</b> <span class="chip late">지연 1시간</span>'
+          +'<div class="steps"><span class="done">확인✓</span><span class="cur">처리</span><span>기록</span><span>다음</span></div>'
+          +'<div class="kv"><span>발생</span><span>(●)지금 ( )09:00</span></div><div style="margin:4px 0"><span class="btn">취소</span> <span class="btn pri">발생 처리</span></div><div class="muted" style="font-size:10px">5초 안 되돌리기 가능</div></div></div>';
+      } else {
+        h+='<div class="tlrow"><span class="tm">'+e.t+'</span><div class="tlcard '+(e.s==='late'?'late':'')+'"><b>'+custName(e.c)+'</b> '+(e.s==='late'?'<span class="chip late">'+e.d+'</span>':'<span class="muted">'+e.d+'</span>')+'</div></div>';
+      }
+    });
+    return h;
+  }
+  // B-1440: 시간축 행 (지연 먼저, 완료는 접힘)
+  evOrder().forEach(function(e){
+    if(e.s==='done') return;
+    var cls=e.s==='late'?'tlcard late':'tlcard';
+    var body=e.s==='canc'?'<span class="canc">'+custName(e.c)+' · 취소</span>':'<b>'+custName(e.c)+'</b> '+(e.s==='late'?'<span class="chip late">'+e.d+'</span>':'<span class="muted">'+e.d+'</span>');
+    if(e.c==='A01') body='<b>'+custName(e.c)+'</b> <span class="chip late">지연 1시간</span><div class="muted">예약 · 단계 2/4 처리</div>';
+    h+='<div class="tlrow"><span class="tm">'+e.t+'</span><div class="'+cls+'" style="'+(e.c==='A01'?'border-color:#007974':'')+'">'+body+'</div></div>';
+  });
+  h+='<div class="tlrow"><span class="tm">08~10</span><div class="tlcard" style="border-style:dashed;color:#666">완료 4건 (08:00 A15 외 3) · 접힘</div></div>';
+  return h;
+}
+(function(){
+  var q=new URLSearchParams(location.search), alt=q.get('alt'), w=q.get('w'), s=q.get('s')||'main';
+  var any=alt||w||q.get('s');
+  // 공유 데이터 바인딩
+  document.querySelectorAll('[data-cust-count]').forEach(function(n){n.textContent=DATA.customers.length;});
+  document.querySelectorAll('[data-today-count]').forEach(function(n){n.textContent=DATA.events.length;});
+  document.querySelectorAll('[data-late-count]').forEach(function(n){n.textContent='지연 '+DATA.lateCount;});
+  document.querySelectorAll('[data-list]').forEach(function(n){
+    var key=n.getAttribute('data-list');
+    n.innerHTML = key.indexOf('A-')===0 ? renderA(key) : renderB(key);
+  });
+  var frames=document.querySelectorAll('.f');
+  frames.forEach(function(f){
+    var ok=true;
+    if(alt && f.dataset.alt!==alt) ok=false;
+    if(w && f.dataset.w!==w) ok=false;
+    if(any && f.dataset.s!==s) ok=false;
+    f.classList.toggle('show', any ? ok : false);
+    if(!any) f.style.display='flex';
+  });
+  document.querySelectorAll('.wrap').forEach(function(wr){
+    var fr=wr.querySelector('.f'); wr.style.display=(fr && fr.classList.contains('show')||!any)?'':'none';
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finance — 검토 시안 v0.5 (A+C)</title>
+<style>
+/* 토큰: ds-rpl505 tokens/*.json 값만 사용 (foundation · semantic · brand.finance) */
+:root{
+  --color-bg-page:#f2f4f6;--color-surface-card:#ffffff;--color-surface-inset:#f2f4f6;--color-surface-control:#e9ecef;--color-surface-overlay:#ffffff;
+  --color-scrim:rgba(15,17,20,.52);
+  --color-text-strong:#191f28;--color-text-body:#333d4b;--color-text-secondary:#4e5968;--color-text-tertiary:#5b6673;--color-text-disabled:#8b95a1;
+  --color-line-divider:#e5e8eb;--color-line-border:#d1d6db;--color-line-control:#78838f;
+  --color-brand-strong:#1d64d8;--color-brand-deep:#174fb0;--color-brand-subtle:#e8f0fd;--color-brand-on-strong:#ffffff;--color-focus:#1d64d8;
+  --color-status-info-fg:#2a4f86;--color-status-info-bg:#e9eff8;
+  --color-status-warning-fg:#8a4a00;--color-status-warning-bg:#fff1d6;
+  --color-status-danger-fg:#c42336;--color-status-danger-bg:#fdebed;
+  --color-status-conflict-fg:#6b3fb4;--color-status-conflict-bg:#f0eafb;
+  --shadow-overlay:0 8px 28px rgba(15,17,20,.16);
+  --font-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","WenQuanYi Zen Hei",sans-serif;
+  --r-badge:6px;--r-control:10px;--r-inset:12px;--r-card:16px;--r-sheet:24px;
+  --dur-s:120ms;--dur-m:200ms;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --color-bg-page:#0f1114;--color-surface-card:#1a1d21;--color-surface-inset:#22262b;--color-surface-control:#2a2f35;--color-surface-overlay:#22262b;
+  --color-scrim:rgba(0,0,0,.64);
+  --color-text-strong:#f2f4f6;--color-text-body:#d1d6db;--color-text-secondary:#b4bcc5;--color-text-tertiary:#98a2ad;--color-text-disabled:#6b7580;
+  --color-line-divider:#2a2f35;--color-line-border:#3a4048;--color-line-control:#7f8995;
+  --color-brand-strong:#4f95ff;--color-brand-deep:#9cc2ff;--color-brand-subtle:#172a4d;--color-brand-on-strong:#0b1220;--color-focus:#4f95ff;
+  --color-status-info-fg:#8fb2ea;--color-status-info-bg:#172538;
+  --color-status-warning-fg:#f0b44c;--color-status-warning-bg:#33260c;
+  --color-status-danger-fg:#ff8a95;--color-status-danger-bg:#3a1519;
+  --color-status-conflict-fg:#b79cf0;--color-status-conflict-bg:#261a40;
+  --shadow-overlay:0 8px 28px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--color-bg-page);color:var(--color-text-body);font-family:var(--font-sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--color-brand-deep)}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed!important;left:12px;top:8px;width:auto;height:auto;clip:auto;z-index:80;padding:10px 14px;background:var(--color-surface-card);color:var(--color-brand-deep);border-radius:var(--r-control);outline:2px solid var(--color-focus)}
+.details summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+@media (max-width:1279px){html{scroll-padding-bottom:96px}}
+h1,h2,h3{color:var(--color-text-strong);margin:0;letter-spacing:-.01em}
+
+/* ── 데모 바 (제품 프레임 밖, 40px) ── */
+#demo{position:sticky;top:0;z-index:50;height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#191f28;color:#f2f4f6;font-size:12px;overflow-x:auto;white-space:nowrap}
+#demo b{color:#d1d6db;font-weight:600;margin-right:4px}
+#demo a{color:#f2f4f6;text-decoration:none;padding:4px 8px;border-radius:6px;border:1px solid #4e5968}
+#demo a[aria-current]{background:#f2f4f6;color:#191f28}
+#demo .sep{width:1px;height:18px;background:#4e5968;margin:0 4px}
+#demo .prop{color:#f0b44c}
+
+/* ── 앱 셸 ── */
+.shell{max-width:1360px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.appbar{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--color-line-divider);background:var(--color-bg-page)}
+.wm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--color-text-strong);text-decoration:none}
+.wm i{width:24px;height:24px;border-radius:7px;background:var(--color-brand-strong);display:grid;place-items:center}
+.wm i svg path{stroke:var(--color-brand-on-strong)}
+.appbar .sp{flex:1}
+.topnav{display:none;gap:4px}
+.navlink{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:var(--r-control);text-decoration:none;color:var(--color-text-secondary);font-weight:500}
+.navlink[aria-current]{background:var(--color-brand-subtle);color:var(--color-brand-deep);font-weight:600}
+.navlink svg{flex:none}
+.iconbtn{width:44px;height:44px;border:0;background:transparent;border-radius:var(--r-control);display:grid;place-items:center;color:var(--color-text-secondary);cursor:pointer}
+.body{flex:1;display:flex;min-width:0}
+.rail{display:none;width:224px;flex:none;padding:20px 16px;border-right:1px solid var(--color-line-divider)}
+.rail nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:20px}
+main{flex:1;min-width:0;padding:24px 20px 48px}
+.bottomnav{display:none}
+@media (min-width:768px){ .topnav{display:flex} main{padding:32px 32px 64px} }
+@media (min-width:1280px){ .topnav{display:none} .rail{display:block} main{padding:32px 20px 64px} }
+@media (max-width:767px){
+  .shell.with-tabs main{padding-bottom:96px}
+  .shell.with-tabs .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;height:64px;padding:0 8px env(safe-area-inset-bottom);background:var(--color-surface-card);border-top:1px solid var(--color-line-divider)}
+  .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;text-decoration:none;color:var(--color-text-tertiary);min-height:44px}
+  .bottomnav a[aria-current]{color:var(--color-brand-deep);font-weight:600}
+  .appbar{height:52px;padding:0 12px 0 20px}
+}
+
+/* ── 공통 부품 ── */
+.card{background:var(--color-surface-card);border-radius:var(--r-card)}
+.inset{background:var(--color-surface-inset);border-radius:var(--r-inset)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--r-control);border:0;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.strong{background:var(--color-brand-strong);color:var(--color-brand-on-strong)}
+.btn.subtle{background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+.btn.neutral{background:var(--color-surface-control);color:var(--color-text-strong)}
+.btn.small{min-height:44px;padding:0 14px;font-size:14px}
+.btn[disabled]{background:var(--color-surface-control);color:var(--color-text-disabled);cursor:not-allowed}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:var(--r-badge);font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+.b-fact{background:var(--color-status-info-bg);color:var(--color-status-info-fg)}
+.b-inf{background:transparent;color:var(--color-status-conflict-fg);box-shadow:inset 0 0 0 1px var(--color-status-conflict-fg);border-style:dashed}
+.b-inf{border:1px dashed var(--color-status-conflict-fg);box-shadow:none}
+.b-unk{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.b-neutral{background:var(--color-surface-control);color:var(--color-text-secondary)}
+.cap{font-size:13px;color:var(--color-text-tertiary)}
+.sec{scroll-margin-top:72px}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+.sec-h h2{font-size:18px;font-weight:700}
+.sec-help{margin:0 0 12px;font-size:14px;color:var(--color-text-secondary)}
+.disc{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--color-text-secondary);background:var(--color-surface-control);border-radius:var(--r-badge);padding:3px 8px}
+
+/* ── 검토 시작 ── */
+.start{max-width:660px;margin:0 auto}
+.start .eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.start h1{font-size:24px;line-height:1.35;font-weight:700}
+.start .lead{margin:8px 0 20px;color:var(--color-text-secondary);font-size:15px}
+.askcard{padding:20px;border:2px solid var(--color-brand-strong);box-shadow:0 0 0 4px var(--color-brand-subtle)}
+.askcard label{display:block;font-weight:600;color:var(--color-text-strong);font-size:14px;margin-bottom:8px}
+.askcard textarea{display:block;width:100%;min-height:112px;resize:vertical;border:0;background:transparent;font-size:18px;line-height:1.5;color:var(--color-text-strong);padding:0;outline:none}
+.askcard textarea::placeholder{color:var(--color-text-tertiary)}
+.askcard .foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--color-line-divider);flex-wrap:wrap}
+.askcard .foot .cap{max-width:360px}
+.askcard .err{color:var(--color-status-danger-fg);font-size:13px;font-weight:600;margin-top:6px}
+.askwrap:focus-within .askcard{box-shadow:0 0 0 4px var(--color-brand-subtle)}
+.examples{margin-top:28px}
+.examples h2,.recent h2{font-size:16px;font-weight:700;margin-bottom:10px}
+.exlist{display:grid;gap:8px}
+.ex{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;text-align:left;border:0;cursor:pointer;background:var(--color-surface-card);border-radius:var(--r-inset);color:var(--color-text-strong);font-size:15px}
+.ex .k{flex:none;font-size:12px;font-weight:600;color:var(--color-text-secondary);background:var(--color-surface-inset);border-radius:var(--r-badge);padding:2px 8px}
+.ex .t{flex:1;min-width:0}
+.ex .go{flex:none;color:var(--color-text-tertiary)}
+.ex:hover{background:var(--color-brand-subtle)}
+.recent{margin-top:28px}
+.rec{padding:16px;display:grid;gap:4px}
+.rec + .rec{border-top:1px solid var(--color-line-divider)}
+.rec .q{color:var(--color-text-strong);font-weight:600}
+.mkt{margin-top:20px;display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px dashed var(--color-line-border);border-radius:var(--r-inset);text-decoration:none;color:var(--color-text-body);min-height:56px}
+.mkt .t{flex:1;font-size:14px}
+.mkt b{color:var(--color-text-strong)}
+
+/* ── 검토 결과 ── */
+.rhost{max-width:760px;margin:0 auto}
+.rgrid{display:block}
+@media (min-width:1280px){
+  .rhost.result{max-width:1092px}
+  .rgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:32px;align-items:start}
+  .rgrid > aside{position:sticky;top:24px}
+}
+.rcol{display:flex;flex-direction:column;gap:28px;min-width:0}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px;margin-left:-4px;color:var(--color-text-secondary);text-decoration:none;font-weight:500;font-size:14px;border-radius:var(--r-control)}
+.rhead .eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
+.rhead .eyebrow .t{font-size:13px;font-weight:600;color:var(--color-text-secondary)}
+.rhead h1{font-size:24px;line-height:1.35;font-weight:700}
+.rhead .meta{margin-top:8px;font-size:13px;color:var(--color-text-tertiary)}
+.rhead .meta span + span::before{content:"·";margin:0 6px}
+.summary{margin-top:16px;padding:16px 20px;display:grid;gap:14px}
+.counts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.summary .keyline + .counts{padding-top:12px;border-top:1px solid var(--color-line-divider)}
+.cnt{position:relative;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:0 10px;border-radius:var(--r-control);background:var(--color-surface-inset);text-decoration:none;color:var(--color-text-body);font-size:14px}
+.cnt b{font-size:13px;font-weight:700;color:var(--color-text-strong)}
+.cnt::after{content:"";position:absolute;inset:-7px -2px}
+.counts .note{align-self:center;font-size:13px;color:var(--color-text-tertiary);margin-left:auto}
+.keyline{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+.keyline .lbl{font-size:13px;color:var(--color-text-secondary);width:100%}
+.keyline .v{font-size:24px;font-weight:700;color:var(--color-text-strong);line-height:1.2}
+.keyline .d{font-size:14px;font-weight:600;color:var(--color-text-body)}
+.keyline svg{margin-left:auto}
+.notice{padding:16px 20px;border-radius:var(--r-card);background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.notice h2{font-size:15px;color:inherit;margin-bottom:4px}
+.notice p{margin:2px 0;font-size:14px;color:var(--color-text-body)}
+
+/* 체크리스트 */
+.chk{padding:8px}
+.chk-row{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 12px;border:0;background:transparent;text-align:left;cursor:pointer;border-radius:var(--r-inset);color:var(--color-text-body);font-size:15px}
+.chk-row .box{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--color-line-control);display:grid;place-items:center}
+.chk-row[aria-pressed=true] .box{background:var(--color-brand-strong);border-color:var(--color-brand-strong)}
+.chk-row[aria-pressed=true] .box svg{display:block}
+.chk-row .box svg{display:none}
+.chk-row[aria-pressed=true] .tx{color:var(--color-text-secondary);text-decoration:line-through;text-decoration-color:var(--color-line-border)}
+.chk-prog{margin-left:auto;font-size:13px;color:var(--color-text-secondary);font-weight:600}
+@media (min-width:768px){ .chk-grid{display:grid;grid-template-columns:1fr 1fr} }
+
+/* 주장 행 (C 흡수) */
+.claims{overflow:hidden}
+.claim{border-top:1px solid var(--color-line-divider)}
+.claim:first-child{border-top:0}
+.claim-main{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;column-gap:20px;padding:16px 12px 16px 20px}
+.claim .val{min-width:96px}
+.claim .acts{gap:6px}
+.claim .ttl{display:flex;flex-direction:column;min-width:0}
+.claim .ttl button{all:unset;cursor:pointer;color:var(--color-text-strong);font-weight:600;font-size:15px;line-height:1.4;border-radius:4px}
+.claim .ttl button:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.claim .tl1{display:flex;align-items:center;gap:8px;min-width:0}
+.claim .prov{height:20px;font-size:12px;padding:0 6px}
+.claim .src{font-size:12px;color:var(--color-text-tertiary);margin-top:3px;white-space:normal;overflow:hidden;text-overflow:ellipsis}
+.claim .src .asof{white-space:nowrap}
+.claim .val{display:flex;flex-direction:column;align-items:flex-end;min-width:96px}
+.claim .val .v{font-size:18px;font-weight:700;color:var(--color-text-strong)}
+.claim .val .d{font-size:13px;color:var(--color-text-secondary);font-weight:600}
+.claim .spark{width:84px}
+.claim .acts{display:flex;align-items:center;gap:4px}
+.evn{min-width:32px;height:32px;padding:0 6px;border-radius:999px;border:1px solid var(--color-line-control);background:var(--color-surface-card);color:var(--color-text-strong);font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.evn::after{content:"";position:absolute;inset:-6px}
+.evn[aria-expanded=true]{background:var(--color-text-strong);color:var(--color-surface-card);border-color:var(--color-text-strong)}
+.pick{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:var(--r-control);cursor:pointer;font-size:13px;font-weight:600;color:var(--color-text-secondary);white-space:nowrap}
+.pick input{width:20px;height:20px;margin:0;accent-color:var(--color-brand-strong)}
+.pick:has(input:checked){color:var(--color-brand-deep);background:var(--color-brand-subtle)}
+.pick:has(input:focus-visible){outline:2px solid var(--color-focus);outline-offset:2px}
+.chev{width:44px;height:44px;border:0;background:transparent;border-radius:var(--r-control);cursor:pointer;display:grid;place-items:center;color:var(--color-text-secondary)}
+.chev svg{transition:transform var(--dur-m)}
+.chev[aria-expanded=true] svg{transform:rotate(180deg)}
+.claim.open{background:linear-gradient(var(--color-surface-card),var(--color-surface-card))}
+.claim-body{padding:0 20px 20px}
+.claim-body .grid2{display:grid;gap:16px}
+@media (min-width:1280px){ .claim-body .grid2.wide{grid-template-columns:minmax(0,1fr) 220px} }
+.chart{padding:12px 12px 8px;border-radius:var(--r-inset);background:var(--color-surface-inset)}
+.chart svg{display:block;width:100%;height:auto}
+.chart svg text{font-family:var(--font-sans)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--color-text-secondary);padding:6px 4px 0}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.formula{padding:14px 16px;font-size:13px;color:var(--color-text-body)}
+.formula dt{font-weight:600;color:var(--color-text-secondary);font-size:12px}
+.formula dd{margin:2px 0 10px}
+.formula dd:last-child{margin-bottom:0}
+.formula code{font-family:inherit;font-variant-numeric:tabular-nums;color:var(--color-text-strong)}
+.details{margin-top:12px;border-radius:var(--r-inset);border:1px solid var(--color-line-divider)}
+.details summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:14px;font-weight:600;color:var(--color-text-strong)}
+.details summary::-webkit-details-marker{display:none}
+.details summary .cap{margin-left:auto;font-weight:400}
+.details[open] summary svg{transform:rotate(180deg)}
+.tblwrap{overflow-x:auto;padding:0 4px 8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{padding:9px 10px;border-top:1px solid var(--color-line-divider);text-align:left;white-space:nowrap}
+thead th{border-top:0;font-size:12px;font-weight:600;color:var(--color-text-secondary)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.subject th,tr.subject td{color:var(--color-text-strong);font-weight:600}
+.miss{color:var(--color-status-warning-fg);font-weight:600}
+.evpanel{margin:0 20px 16px;padding:16px;border-radius:var(--r-inset);background:var(--color-surface-inset);border-left:3px solid var(--color-text-strong)}
+.ev-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-h b{color:var(--color-text-strong)}
+.quote{margin:10px 0;padding:10px 12px;background:var(--color-surface-card);border-radius:var(--r-control);font-size:14px;color:var(--color-text-body)}
+.tl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:start;font-size:13px;padding:4px 0;position:relative}
+.tl li::before{content:"";width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--color-surface-card);border:2px solid var(--color-line-control)}
+.tl li.cur::before{background:var(--color-text-strong);border-color:var(--color-text-strong)}
+.tl li.pend::before{border-style:dashed}
+.ev-close{margin-left:auto}
+
+/* 해석·모름 */
+.inf{padding:16px 20px;border:1px dashed var(--color-status-conflict-fg);background:var(--color-surface-card)}
+.inf + .inf{margin-top:10px}
+.inf p{margin:6px 0 8px;color:var(--color-text-strong);font-size:15px}
+.basis{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--color-text-secondary)}
+.basis a{display:inline-flex;align-items:center;min-height:32px;padding:0 8px;border-radius:var(--r-badge);background:var(--color-surface-inset);color:var(--color-text-strong);text-decoration:none;font-weight:600;font-size:13px}
+.unk{padding:4px 0}
+.unk li{display:flex;gap:12px;align-items:flex-start;padding:12px 20px;border-top:1px solid var(--color-line-divider)}
+.unk li:first-child{border-top:0}
+.unk ul{list-style:none;margin:0;padding:0}
+.unk .tx{color:var(--color-text-body);font-size:15px}
+.timeinfo{padding:16px 20px;font-size:13px;color:var(--color-text-secondary)}
+.timeinfo dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}
+.timeinfo dt{color:var(--color-text-tertiary)}
+.timeinfo dd{margin:0;color:var(--color-text-body)}
+
+/* 기록으로 이어가기 */
+.handoff{padding:20px}
+.handoff h2{font-size:17px}
+.handoff .desc{margin:6px 0 14px;font-size:14px;color:var(--color-text-secondary)}
+.picked{padding:12px 14px;margin-bottom:14px}
+.picked .h{font-size:13px;font-weight:600;color:var(--color-text-strong);display:flex;justify-content:space-between}
+.picked ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px;font-size:13px}
+.picked li{display:flex;gap:6px;align-items:center}
+.picked .empty{margin:6px 0 0;font-size:13px;color:var(--color-text-secondary)}
+.hcard{padding:14px 0;border-top:1px solid var(--color-line-divider)}
+.hcard h3{font-size:15px}
+.hcard p{margin:4px 0 10px;font-size:13px;color:var(--color-text-secondary)}
+.hcard .btn{width:100%}
+.stickybar{position:sticky;bottom:0;z-index:15;margin:0 -20px -48px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:var(--color-surface-card);border-top:1px solid var(--color-line-divider)}
+.stickybar .c{flex:1;font-size:14px;color:var(--color-text-secondary)}
+.stickybar .c b{color:var(--color-text-strong)}
+@media (min-width:768px){ .stickybar{margin:0 -32px -64px;padding-left:32px;padding-right:32px} }
+@media (min-width:1280px){ .stickybar{display:none} .rcol > .handoff-inline{display:none} }
+
+/* 시트 (모바일 근거) */
+.scrim{position:fixed;inset:0;background:var(--color-scrim);z-index:60}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:80vh;overflow:auto;background:var(--color-surface-overlay);border-radius:var(--r-sheet) var(--r-sheet) 0 0;box-shadow:var(--shadow-overlay);padding:8px 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--color-line-border);margin:4px auto 12px}
+.sheet .evpanel{margin:0;border-left:0;padding:0;background:transparent}
+
+/* 상태 */
+.loading{padding:28px 24px}
+.loading h1{font-size:20px;margin:6px 0 6px}
+.steps{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.steps li{display:flex;gap:10px;align-items:center;font-size:14px}
+.steps .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--color-line-control);flex:none}
+.steps li.done .dot{background:var(--color-brand-strong);border-color:var(--color-brand-strong)}
+.steps li.now .dot{border-color:var(--color-brand-strong);border-style:dashed}
+.skel{height:14px;border-radius:6px;background:var(--color-surface-control);margin:10px 0}
+.errbox{padding:24px;border-left:4px solid var(--color-status-danger-fg)}
+.errbox h1{font-size:20px;margin-bottom:8px}
+.errbox .q{margin:14px 0;padding:12px 14px}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:70;max-width:min(560px,calc(100vw - 32px));padding:12px 16px;border-radius:var(--r-control);background:var(--color-text-strong);color:var(--color-surface-card);font-size:14px;box-shadow:var(--shadow-overlay)}
+
+/* 좁은 폭에서 주장 행 재배치 */
+@media (max-width:767px){
+  .claim-main{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"b t t" "v v s" "a a a";row-gap:8px;padding:14px 12px 6px 16px}
+  .claim-main > .badge{grid-area:b;align-self:start;margin-top:1px}
+  .claim .ttl{grid-area:t}
+  .claim .src{white-space:normal}
+  .claim .val{grid-area:v;flex-direction:row;align-items:baseline;gap:10px;justify-content:flex-start}
+  .claim .spark{grid-area:s;align-self:center}
+  .claim .acts{grid-area:a;justify-content:flex-end;border-top:1px dashed var(--color-line-divider);padding-top:2px}
+  .claim-body{padding:0 12px 16px}
+  .evpanel{margin:0 12px 12px}
+  .counts .note{margin-left:0;width:100%;font-size:12px}
+  .keyline{gap:4px 12px}
+  .summary{padding:14px 16px}
+  .handoff,.inf,.timeinfo{padding:16px}
+  .unk li{padding:12px 16px}
+}
+@media (max-width:359px){ .cnt{padding:0 8px} .claim .spark{width:64px} }
+
+/* Spec */
+.spec{max-width:1040px;margin:0 auto;padding:24px 20px 64px}
+.spec h1{font-size:24px;margin-bottom:6px}
+.spec h2{font-size:18px;margin:28px 0 10px}
+.spec table{min-width:0;background:var(--color-surface-card);border-radius:var(--r-inset);overflow:hidden}
+.spec td,.spec th{white-space:normal;vertical-align:top;font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px}
+.t-pass{background:var(--color-status-info-bg);color:var(--color-status-info-fg)}
+.t-prop{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.t-fail{background:var(--color-status-danger-bg);color:var(--color-status-danger-fg)}
+.spec .card{padding:16px 20px}
+.spec ul{margin:6px 0;padding-left:20px}
+.spec li{margin:4px 0;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+'use strict';
+/* =========================================================
+   데이터: 합성(가상 기업). 단위 억 원. 차트·표·본문 수치는 모두 이 객체에서 파생.
+   ========================================================= */
+const QTRS=['24Q4','25Q1','25Q2','25Q3','25Q4','26Q1','26Q2','26Q3'];
+const DATA={
+  asOf:'2026.09.30',generatedAt:'2026.12.10 09:12',reviewedAt:'2026.12.10 09:12',
+  companies:{
+    hangyeol:{name:'한결반도체',subject:true,
+      rev:[9120,8840,9310,9760,10450,10980,11620,12480],
+      op:[1095,1012,null,1208,1356,1489,1662,1872],
+      ni:[842,770,905,931,1043,1139,1270,1428],
+      debt:[8210,8130,8350,8420,8390,8310,8260,8180],
+      equity:[9850,10020,10240,10480,10760,11050,11370,11720],
+      provisional:{'26Q3':true}},
+    nuri:{name:'누리메모리',
+      rev:[14200,13650,14100,14880,15320,15900,16410,17050],
+      op:[1990,1780,1850,1960,1990,2030,2050,2080],
+      ni:[1490,1320,1380,1450,1500,1530,1560,1580],
+      debt:[12100,12050,12200,12350,12400,12480,12520,12600],
+      equity:[13000,13150,13320,13480,13650,13820,13960,14100],provisional:{}},
+    sodam:{name:'소담전자',
+      rev:[5400,5250,5510,5600,5820,5950,6100,6280],
+      op:[410,380,430,455,470,500,520,540],
+      ni:[300,270,310,330,345,365,380,395],
+      debt:[4100,4080,4150,4200,4230,4260,4300,null],
+      equity:[5200,5260,5330,5400,5470,5540,5610,5690],provisional:{}}
+  }
+};
+const FLAT=0.05; // 보합: |변화| < 0.05%p (반올림 후 0.0%p)
+const qi=q=>QTRS.indexOf(q);
+const C=k=>DATA.companies[k];
+const ratio=(a,b)=>(a==null||b==null||b===0)?null:a/b*100;
+const M={ // 계산식 (data.md와 동일)
+  opm:(k,q)=>ratio(C(k).op[qi(q)],C(k).rev[qi(q)]),
+  npm:(k,q)=>ratio(C(k).ni[qi(q)],C(k).rev[qi(q)]),
+  debtRatio:(k,q)=>ratio(C(k).debt[qi(q)],C(k).equity[qi(q)]),
+  rev:(k,q)=>C(k).rev[qi(q)],
+  revYoY:(k,q)=>{const i=qi(q);return i<4?null:ratio(C(k).rev[i]-C(k).rev[i-4],C(k).rev[i-4]);}
+};
+const r1=v=>Math.round(v*10)/10;
+const fp=v=>v==null?'미확인':r1(v).toFixed(1)+'%';
+const fwon=v=>v==null?'미확인':Math.round(v).toLocaleString('ko-KR');
+const fjo=v=>{if(v==null)return'미확인';const jo=Math.floor(v/10000),r=Math.round(v%10000);return (jo?jo+'조 ':'')+(r?r.toLocaleString('ko-KR')+'억':'')+' 원';};
+function delta(a,b,unit){ // a-b, 부호 중심 표기
+  if(a==null||b==null)return{t:'비교 불가',s:'na',v:null};
+  const d=r1(r1(a)-r1(b));
+  if(Math.abs(d)<FLAT)return{t:'– 보합',s:'flat',v:0};
+  return{t:(d>0?'▲ ':'▼ ')+Math.abs(d).toFixed(1)+unit,s:d>0?'up':'down',v:d};
+}
+const series=(fn,k)=>QTRS.map(q=>fn(k,q));
+const LASTQ='26Q3',PREVQ='26Q2',YOYQ='25Q3';
+
+/* 근거 (합성) */
+const EV=[
+  {n:1,title:'가상 분기보고서 26Q3 (합성)',org:'한결반도체',date:'2026.11.13',kind:'잠정',
+   quote:()=>`당분기 매출액 ${fjo(M.rev('hangyeol','26Q3'))}, 영업이익 ${fjo(C('hangyeol').op[7])} (연결, 잠정). 확정치는 정기보고서 제출 시 바뀔 수 있음.`,
+   tl:[['25Q3 분기보고서','2025.11.14',''],['25Q4 사업보고서','2026.03.18',''],['26Q1 분기보고서','2026.05.15',''],['26Q2 반기보고서','2026.08.14',''],['26Q3 분기보고서 (잠정)','2026.11.13','cur'],['26Q3 확정치','미확인','pend']]},
+  {n:2,title:'가상 분기보고서 26Q3 (합성) · 동종 2곳',org:'누리메모리 · 소담전자',date:'2026.11.14',kind:'확정',
+   quote:()=>`누리메모리 매출 ${fjo(M.rev('nuri','26Q3'))}·영업이익 ${fjo(C('nuri').op[7])}, 소담전자 매출 ${fjo(M.rev('sodam','26Q3'))}·영업이익 ${fjo(C('sodam').op[7])}. 소담전자 26Q3 부채총계는 문서에서 확인하지 못함.`},
+  {n:3,title:'가상 분기보고서 26Q3 재무상태표 (합성)',org:'한결반도체',date:'2026.11.13',kind:'잠정',
+   quote:()=>`부채총계 ${fjo(C('hangyeol').debt[7])}, 자본총계 ${fjo(C('hangyeol').equity[7])} (2026.09.30 기준).`},
+  {n:4,title:'가상 반기보고서 25Q2 (합성)',org:'한결반도체',date:'2025.08.14',kind:'확정',
+   quote:()=>`25Q2 단독 분기 영업이익 기재가 없어 확인하지 못함(누적 값만 존재, 분기 값 산출 근거 부족).`}
+];
+const EVN=['①','②','③','④','⑤'];
+
+/* 주장(사실) */
+const FACTS=[
+  {id:'f-opm',title:'26Q3 영업이익률',ev:[1,4],
+   val:()=>fp(M.opm('hangyeol',LASTQ)),key:'opm|hangyeol|26Q3',
+   chg:()=>delta(M.opm('hangyeol',LASTQ),M.opm('hangyeol',YOYQ),'%p'),chgL:'전년 동기 대비',
+   spark:()=>series(M.opm,'hangyeol'),src:'① 가상 분기보고서 26Q3 (합성)',prov:true,
+   formula:'영업이익 ÷ 매출액 × 100',
+   calc:()=>`${fwon(C('hangyeol').op[7])} ÷ ${fwon(C('hangyeol').rev[7])} × 100 = ${fp(M.opm('hangyeol',LASTQ))}`,
+   chart:'combo'},
+  {id:'f-rank',title:'동종 3곳 중 26Q3 영업이익률 순위',ev:[2],
+   val:()=>rank()+'위',key:'rank|hangyeol|26Q3',
+   chg:()=>({t:'3곳 중',s:'na',v:null}),chgL:'',
+   spark:null,src:'② 가상 분기보고서 26Q3 (합성) · 동종 2곳',
+   formula:'26Q3 영업이익률 내림차순 정렬 (미확인 값은 순위 제외)',
+   calc:()=>['hangyeol','nuri','sodam'].map(k=>`${C(k).name} ${fp(M.opm(k,LASTQ))}`).join(' > '),
+   chart:'peer'},
+  {id:'f-debt',title:'26Q3 부채비율',ev:[3],
+   val:()=>fp(M.debtRatio('hangyeol',LASTQ)),key:'debt|hangyeol|26Q3',
+   chg:()=>delta(M.debtRatio('hangyeol',LASTQ),M.debtRatio('hangyeol',PREVQ),'%p'),chgL:'전 분기 대비',
+   spark:()=>series(M.debtRatio,'hangyeol'),src:'③ 가상 재무상태표 26Q3 (합성)',prov:true,
+   formula:'부채총계 ÷ 자본총계 × 100',
+   calc:()=>`${fwon(C('hangyeol').debt[7])} ÷ ${fwon(C('hangyeol').equity[7])} × 100 = ${fp(M.debtRatio('hangyeol',LASTQ))}`,
+   chart:'debt'},
+  {id:'f-rev',title:'26Q3 매출액',ev:[1],
+   val:()=>fwon(M.rev('hangyeol',LASTQ))+'억',key:'rev|hangyeol|26Q3',
+   chg:()=>{const v=M.revYoY('hangyeol',LASTQ);return{t:(v>0?'▲ ':'▼ ')+Math.abs(r1(v)).toFixed(1)+'%',s:v>0?'up':'down',v:r1(v)};},chgL:'전년 동기 대비',
+   spark:()=>series(M.rev,'hangyeol'),src:'① 가상 분기보고서 26Q3 (합성)',prov:true,
+   formula:'(26Q3 매출 − 25Q3 매출) ÷ 25Q3 매출 × 100',
+   calc:()=>`(${fwon(C('hangyeol').rev[7])} − ${fwon(C('hangyeol').rev[3])}) ÷ ${fwon(C('hangyeol').rev[3])} × 100 = ${r1(M.revYoY('hangyeol',LASTQ)).toFixed(1)}%`,
+   chart:'rev'}
+];
+function rank(){const arr=['hangyeol','nuri','sodam'].map(k=>[k,M.opm(k,LASTQ)]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);return arr.findIndex(x=>x[0]==='hangyeol')+1;}
+function streak(){ // 마지막 분기부터 거꾸로 연속 상승 분기 수 (결측 만나면 중단)
+  const s=series(M.opm,'hangyeol');let n=0;for(let i=s.length-1;i>0;i--){if(s[i]==null||s[i-1]==null)break;if(r1(s[i])>r1(s[i-1]))n++;else break;}return n;}
+const INFS=[
+  {id:'i1',text:()=>`영업이익률이 ${streak()}개 분기 연속 올랐어요. 다만 25Q2 값이 비어 있어 그 이전 흐름과 이어지는지는 확인하세요.`,basis:['f-opm']},
+  {id:'i2',text:()=>`매출이 늘면서 이익률도 함께 오른 구간이라, 고정비 부담이 줄었을 가능성이 있어요. 일회성 요인인지는 아직 모르는 것으로 남겨 두었어요.`,basis:['f-rev','f-opm']}
+];
+const UNKS=[
+  {tag:'확인 불가',text:'25Q2 영업이익 — 공시에서 분기 값을 확인하지 못했어요. 0으로 보지 않고 비워 두었어요. ④'},
+  {tag:'최신성 부족',text:'26Q3 수치는 잠정치예요. 확정치가 나오면 이익률이 바뀔 수 있어요.'},
+  {tag:'정보 부족',text:'이익률 개선에 일회성 이익이 섞였는지 알 수 있는 근거가 없어요.'}
+];
+const CHECKS=[
+  {id:'c1',t:'이익률 개선이 일회성 요인 때문인지'},
+  {id:'c2',t:'26Q3 잠정치가 확정치와 같은지'},
+  {id:'c3',t:'동종 기업과 비교한 이익률 수준'},
+  {id:'c4',t:'부채 구조가 함께 바뀌었는지'}
+];
+
+/* =========================================================
+   상태
+   ========================================================= */
+const P=new URLSearchParams(location.search);
+const S={screen:P.get('screen')||'start',state:P.get('state')||'',theme:P.get('theme')||'light',chrome:P.get('chrome')!=='0',mode:P.get('mode')||'',
+  question:'한결반도체의 이익률 개선이 앞으로도 이어질 수 있을까?',typed:P.get('state')==='typing'?'한결반도체 이익률이 계속 좋아질 수 있을지 확인하고 싶어요':'',
+  open:new Set(['f-opm']),ev:null,picked:new Set(),checks:new Set(),err:false,toast:'',peerOpen:false};
+if(P.get('open')){S.open=new Set(P.get('open').split(','));}
+if(P.get('ev')){const [f,n]=P.get('ev').split(':');S.ev={f,n:+n};}
+if(P.get('pick')){S.picked=new Set(P.get('pick').split(','));}
+document.documentElement.dataset.theme=S.theme==='dark'?'dark':'light';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const isPhone=()=>window.innerWidth<768;
+const isWide=()=>window.innerWidth>=1280;
+
+/* =========================================================
+   차트 (SVG 직접)
+   ========================================================= */
+function spark(vals,label){
+  const w=84,h=28,pad=3,vv=vals.filter(v=>v!=null),mn=Math.min(...vv),mx=Math.max(...vv),n=vals.length;
+  const x=i=>pad+i*(w-2*pad)/(n-1),y=v=>h-pad-(mx===mn?0.5:(v-mn)/(mx-mn))*(h-2*pad);
+  let segs=[],cur=[],gaps='';
+  vals.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[];if(i>0&&i<n-1&&vals[i-1]!=null&&vals[i+1]!=null)gaps+=`<line x1="${x(i-1).toFixed(1)}" y1="${y(vals[i-1]).toFixed(1)}" x2="${x(i+1).toFixed(1)}" y2="${y(vals[i+1]).toFixed(1)}" stroke="var(--color-text-tertiary)" stroke-width="1.25" stroke-dasharray="2 3"/>`;}else cur.push(`${x(i).toFixed(1)},${y(v).toFixed(1)}`);});
+  if(cur.length)segs.push(cur);
+  const L=vals[n-1];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${gaps}${segs.map(s=>`<polyline points="${s.join(' ')}" fill="none" stroke="var(--color-brand-deep)" stroke-width="1.75" stroke-linejoin="round"/>`).join('')}${L!=null?`<circle cx="${x(n-1).toFixed(1)}" cy="${y(L).toFixed(1)}" r="2.5" fill="var(--color-brand-deep)"/>`:''}</svg>`;
+}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));return Math.ceil(v/p)*p;}
+function comboChart(compact){
+  // 매출(막대, 왼쪽 축) + 영업이익률(선, 오른쪽 축). 결측은 점선 연결 + "미확인", 잠정은 점선 막대.
+  const k='hangyeol',idx=compact?[2,3,4,5,6,7]:[0,1,2,3,4,5,6,7];
+  const W=compact?340:700,H=compact?230:280,pad=compact?{l:8,r:8,t:30,b:54}:{l:52,r:44,t:30,b:34},n=idx.length,band=(W-pad.l-pad.r)/n;
+  const rev=series(M.rev,k),opm=series(M.opm,k);
+  const rMax=niceMax(Math.max(...rev)*1.15),oMax=20;
+  const yR=v=>pad.t+(1-v/rMax)*(H-pad.t-pad.b),yO=v=>pad.t+(1-v/oMax)*(H-pad.t-pad.b);
+  const xs=j=>pad.l+band*j+band/2;
+  let g='';
+  if(!compact){[0,.25,.5,.75,1].forEach((f,i)=>{const v=rMax*f;g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${yR(v).toFixed(1)}" y2="${yR(v).toFixed(1)}" stroke="${i?'var(--color-line-divider)':'var(--color-line-control)'}"/><text x="${pad.l-8}" y="${(yR(v)+4).toFixed(1)}" text-anchor="end">${fwon(v)}</text><text x="${W-pad.r+8}" y="${(yO(oMax*f)+4).toFixed(1)}">${oMax*f}%</text>`;});
+    g+=`<text x="${pad.l-8}" y="16" text-anchor="end">매출(억)</text><text x="${W-pad.r+8}" y="16">이익률</text>`;}
+  else g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}" stroke="var(--color-line-control)"/>`;
+  let bars='',xl='';
+  idx.forEach((i,j)=>{const v=rev[i],last=i===7,prov=C(k).provisional[QTRS[i]];const bw=band*(compact?0.5:0.56),x=xs(j)-bw/2,y=yR(v);
+    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${(H-pad.b-y).toFixed(1)}" rx="3" fill="var(--color-text-tertiary)" fill-opacity="${last?0.32:0.18}" stroke="var(--color-line-control)" stroke-width="1" ${prov?'stroke-dasharray="3 3"':''}><title>${QTRS[i]} 매출 ${fwon(v)}억 원${prov?' (잠정)':''}</title></rect>`;
+    xl+=`<text x="${xs(j).toFixed(1)}" y="${H-pad.b+18}" text-anchor="middle" ${last?'font-weight="700" fill="var(--color-text-strong)"':''}>${QTRS[i]}${prov?'*':''}</text>`;
+    if(compact)xl+=`<text x="${xs(j).toFixed(1)}" y="${H-pad.b+36}" text-anchor="middle" font-weight="600" fill="var(--color-text-strong)" data-key="rev|hangyeol|${QTRS[i]}">${fwon(v)}</text>`;
+  });
+  let segs='',cur=[],dots='',gap='';
+  idx.forEach((i,j)=>{const v=opm[i];
+    if(v==null){if(cur.length){segs+=`<polyline points="${cur.join(' ')}" fill="none" stroke="var(--color-brand-deep)" stroke-width="2.5" stroke-linejoin="round"/>`;cur=[];}
+      const pv=opm[i-1],nv=opm[i+1];
+      if(j>0&&j<n-1&&pv!=null&&nv!=null){gap+=`<line x1="${xs(j-1).toFixed(1)}" y1="${yO(pv).toFixed(1)}" x2="${xs(j+1).toFixed(1)}" y2="${yO(nv).toFixed(1)}" stroke="var(--color-text-tertiary)" stroke-width="1.5" stroke-dasharray="3 4"/>`;}
+      gap+=`<text x="${xs(j).toFixed(1)}" y="${(yO(((pv??nv)+(nv??pv))/2)-14).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--color-status-warning-fg)" data-null="opm|hangyeol|${QTRS[i]}">미확인</text>`;
+      return;}
+    cur.push(`${xs(j).toFixed(1)},${yO(v).toFixed(1)}`);const last=i===7;
+    dots+=`<circle cx="${xs(j).toFixed(1)}" cy="${yO(v).toFixed(1)}" r="${last?5:3.5}" fill="${last?'var(--color-brand-deep)':'var(--color-surface-card)'}" stroke="var(--color-brand-deep)" stroke-width="2" data-pt="opm|hangyeol|${QTRS[i]}"><title>${QTRS[i]} 영업이익률 ${fp(v)}</title></circle>`;
+    if(last||compact)dots+=`<text x="${xs(j).toFixed(1)}" y="${(yO(v)-11).toFixed(1)}" text-anchor="middle" font-size="${last?13:12}" font-weight="700" fill="var(--color-brand-deep)" data-key="opm|hangyeol|${QTRS[i]}">${fp(v)}</text>`;});
+  if(cur.length)segs+=`<polyline points="${cur.join(' ')}" fill="none" stroke="var(--color-brand-deep)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const span=`${QTRS[idx[0]]}–${QTRS[idx[n-1]]}`;
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="한결반도체 ${span} 매출(막대)과 영업이익률(선). 25Q2 영업이익률 미확인, 26Q3 잠정."><g font-size="12" fill="var(--color-text-tertiary)">${g}${xl}</g>${bars}${gap}${segs}${dots}</svg>
+  <div class="legend"><span><i style="background:var(--color-text-tertiary);opacity:.35"></i>매출 (억 원)${compact?' · 아래 숫자':''}</span><span><i style="background:var(--color-brand-deep);height:3px;vertical-align:3px"></i>영업이익률</span><span>* 잠정 · 점선 = 값 없음</span></div></div>`;
+}
+function lineChart(vals,key,label,unit,compact){
+  const W=compact?340:700,H=compact?170:200,pad={l:compact?10:44,r:compact?10:16,t:26,b:30},n=vals.length;
+  const vv=vals.filter(v=>v!=null),lo=Math.floor(Math.min(...vv)/5)*5-5,hi=Math.ceil(Math.max(...vv)/5)*5+5;
+  const x=i=>pad.l+(i+.5)*(W-pad.l-pad.r)/n,y=v=>pad.t+(1-(v-lo)/(hi-lo))*(H-pad.t-pad.b);
+  let g='';[lo,(lo+hi)/2,hi].forEach((v,i)=>{g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${i?'var(--color-line-divider)':'var(--color-line-control)'}"/>${compact?'':`<text x="${pad.l-8}" y="${(y(v)+4).toFixed(1)}" text-anchor="end">${v}${unit}</text>`}`;});
+  const pts=vals.map((v,i)=>v==null?null:`${x(i).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean).join(' ');
+  const labs=vals.map((v,i)=>`<text x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle" ${i===n-1?'font-weight="700" fill="var(--color-text-strong)"':''}>${compact?QTRS[i].slice(2):QTRS[i]}</text>`).join('');
+  const dots=vals.map((v,i)=>v==null?'':`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${i===n-1?4.5:3}" fill="${i===n-1?'var(--color-brand-deep)':'var(--color-surface-card)'}" stroke="var(--color-brand-deep)" stroke-width="2"><title>${QTRS[i]} ${label} ${fp(v)}</title></circle>`).join('');
+  const L=vals[n-1],F=vals[0];
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="한결반도체 ${label} 8분기 추이"><g font-size="12" fill="var(--color-text-tertiary)">${g}${labs}</g><polyline points="${pts}" fill="none" stroke="var(--color-brand-deep)" stroke-width="2.25"/>${dots}
+  <text x="${x(n-1).toFixed(1)}" y="${(y(L)-10).toFixed(1)}" text-anchor="end" font-size="13" font-weight="700" fill="var(--color-brand-deep)" data-key="${key}|hangyeol|26Q3">${fp(L)}</text>
+  <text x="${x(0).toFixed(1)}" y="${(y(F)-10).toFixed(1)}" text-anchor="start" font-size="12" fill="var(--color-text-secondary)" data-key="${key}|hangyeol|24Q4">${fp(F)}</text></svg></div>`;
+}
+function revChart(compact){
+  const k='hangyeol',rev=series(M.rev,k),W=compact?340:700,H=compact?180:200,pad={l:10,r:10,t:26,b:30},n=8,band=(W-pad.l-pad.r)/n,mx=niceMax(Math.max(...rev)*1.1);
+  const y=v=>pad.t+(1-v/mx)*(H-pad.t-pad.b);
+  const b=rev.map((v,i)=>{const bw=band*.56,x=pad.l+band*i+(band-bw)/2,prov=C(k).provisional[QTRS[i]],yoy=i===7||i===3;
+    return `<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(H-pad.b-y(v)).toFixed(1)}" rx="3" fill="${yoy?'var(--color-brand-deep)':'var(--color-text-tertiary)'}" fill-opacity="${yoy?(prov?.55:.85):.22}" stroke="${yoy?'var(--color-brand-deep)':'var(--color-line-control)'}" stroke-width="1" ${prov?'stroke-dasharray="3 3"':''}><title>${QTRS[i]} 매출 ${fwon(v)}억 원${prov?' (잠정)':''}</title></rect>${yoy?`<text x="${(x+bw/2).toFixed(1)}" y="${(y(v)-7).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--color-text-strong)" data-key="rev|hangyeol|${QTRS[i]}">${fwon(v)}</text>`:''}<text x="${(x+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--color-text-tertiary)">${compact?QTRS[i].slice(2):QTRS[i]}${prov?'*':''}</text>`;}).join('');
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="한결반도체 분기 매출. 진한 막대는 비교한 25Q3과 26Q3"><line x1="${pad.l}" x2="${W-pad.r}" y1="${H-pad.b}" y2="${H-pad.b}" stroke="var(--color-line-control)"/>${b}</svg><div class="legend"><span>진한 막대 = 비교한 두 분기 (억 원)</span><span>* 잠정</span></div></div>`;
+}
+function peerChart(compact){
+  const ks=['hangyeol','nuri','sodam'],W=compact?340:700,rowH=34,H=ks.length*rowH+12,lw=compact?84:110,mx=20;
+  const x=v=>lw+(v/mx)*(W-lw-60);
+  const rows=ks.map((k,i)=>{const v=M.opm(k,LASTQ),yy=6+i*rowH,sub=C(k).subject;
+    return `<text x="0" y="${yy+20}" font-size="13" ${sub?'font-weight="700" fill="var(--color-text-strong)"':'fill="var(--color-text-secondary)"'}>${C(k).name}</text><rect x="${lw}" y="${yy+6}" width="${(x(v)-lw).toFixed(1)}" height="20" rx="4" fill="${sub?'var(--color-brand-deep)':'var(--color-text-tertiary)'}" fill-opacity="${sub?.9:.35}" ${sub?'':'stroke="var(--color-line-control)" stroke-width="1"'}/><text x="${(x(v)+8).toFixed(1)}" y="${yy+21}" font-size="13" font-weight="700" fill="var(--color-text-strong)" data-key="opm|${k}|26Q3">${fp(v)}</text>`;}).join('');
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="26Q3 영업이익률 동종 비교">${rows}</svg></div>`;
+}
+function peerTable(){
+  const ks=['hangyeol','nuri','sodam'];
+  return `<details class="details" ${S.peerOpen?'open':''} data-act="peer"><summary><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>동종 비교 표 펼치기<span class="cap">26Q3 · 억 원</span></summary>
+  <div class="tblwrap" tabindex="0" role="region" aria-label="동종 비교 표, 가로로 밀어 더 보기"><table><caption class="sr">동종 3곳 26Q3 비교 (합성 데이터)</caption><thead><tr><th scope="col">기업</th><th class="n" scope="col">매출</th><th class="n" scope="col">영업이익률</th><th class="n" scope="col">순이익률</th><th class="n" scope="col">부채비율</th></tr></thead><tbody>
+  ${ks.map(k=>`<tr class="${C(k).subject?'subject':''}"><th scope="row">${C(k).name}${C(k).subject?' <span class="cap">(검토 대상)</span>':''}</th><td class="n" data-key="rev|${k}|26Q3">${fwon(M.rev(k,LASTQ))}</td><td class="n" data-key="opm|${k}|26Q3">${fp(M.opm(k,LASTQ))}</td><td class="n" data-key="npm|${k}|26Q3">${fp(M.npm(k,LASTQ))}</td><td class="n ${M.debtRatio(k,LASTQ)==null?'miss':''}" data-key="debt|${k}|26Q3">${fp(M.debtRatio(k,LASTQ))}</td></tr>`).join('')}
+  </tbody></table></div></details>`;
+}
+function quarterTable(){
+  const k='hangyeol';
+  return `<details class="details"><summary><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>8분기 값 표로 보기<span class="cap">억 원 · %</span></summary>
+  <div class="tblwrap" tabindex="0" role="region" aria-label="분기 값 표, 가로로 밀어 더 보기"><table><caption class="sr">한결반도체 분기 값 (합성 데이터)</caption><thead><tr><th scope="col">분기</th><th class="n" scope="col">매출</th><th class="n" scope="col">영업이익</th><th class="n" scope="col">영업이익률</th></tr></thead><tbody>
+  ${QTRS.map((q,i)=>`<tr><th scope="row">${q}${C(k).provisional[q]?' <span class="cap">잠정</span>':''}</th><td class="n" data-key="rev|${k}|${q}">${fwon(C(k).rev[i])}</td><td class="n ${C(k).op[i]==null?'miss':''}">${fwon(C(k).op[i])}</td><td class="n ${M.opm(k,q)==null?'miss':''}" data-key="opm|${k}|${q}">${fp(M.opm(k,q))}</td></tr>`).join('')}
+  </tbody></table></div></details>`;
+}
+
+/* =========================================================
+   화면 조각
+   ========================================================= */
+const ICON={
+  review:'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.8 10.2l2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  journal:'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  chev:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  back:'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  check:'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.2l2.6 2.6L11 4.4" fill="none" stroke="var(--color-brand-on-strong)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  theme:'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+};
+const navItems=()=>[['review','검토',S.screen!=='journal'],['journal','저널',false]];
+const navHtml=()=>navItems().map(([k,t,cur])=>`<a class="navlink" href="#" data-act="nav" data-v="${k}" ${cur?'aria-current="page"':''}>${ICON[k]}${t}</a>`).join('');
+const DISC='<span class="disc">합성 데이터 · 실제 기업 아님</span>';
+
+function startScreen(){
+  const typing=S.state==='typing'||S.typed.length>0;
+  return `<div class="start">
+  <div class="eyebrow"><span class="cap">검토 시작</span>${DISC}</div>
+  <h1 id="start-h">어떤 판단을 검토할까요?</h1>
+  <p class="lead">쉬운 말로 물어보세요. 확인할 항목, 출처가 붙은 사실, 아직 모르는 것을 나눠서 정리해 드려요.</p>
+  <form class="askwrap" data-act="submit" novalidate>
+   <div class="card askcard">
+    <label for="review-question">내가 한 질문</label>
+    <textarea id="review-question" name="q" placeholder="예) 보유 중인 반도체 ETF를 지금 추가 매수해도 될까?" aria-describedby="q-help${S.err?' q-err':''}" ${S.err?'aria-invalid="true"':''}>${esc(S.typed)}</textarea>
+    ${S.err?'<p class="err" id="q-err" role="alert">검토할 내용을 입력해 주세요.</p>':''}
+    <div class="foot"><p class="cap" id="q-help" style="margin:0">입력한 질문은 결과 화면 맨 위에 그대로 보여요. 매수·매도 추천이 아니라 판단에 필요한 근거를 정리해요. 이 시안은 고정 예시 결과를 보여줘요.</p>
+     <button class="btn strong" type="submit" ${typing?'':'aria-disabled="false"'}>검토 시작</button></div>
+   </div>
+  </form>
+  <section class="examples" aria-labelledby="ex-h"><h2 id="ex-h">이런 질문으로 시작해 보세요</h2>
+   <div class="exlist">
+    ${[['실적','한결반도체의 이익률 개선이 앞으로도 이어질 수 있을까?'],['ETF','보유 중인 반도체 ETF, 더 사기 전에 무엇을 확인해야 할까?'],['손실','손실 중인 종목을 계속 들고 갈지 판단하려면 무엇을 봐야 할까?']].map(([k,t])=>`<button type="button" class="ex" data-act="example" data-v="${esc(t)}"><span class="k">${k}</span><span class="t">${t}</span><span class="go">${ICON.chev.replace('M4.5 7l4.5 4.5L13.5 7','M7 4.5l4.5 4.5L7 13.5')}</span></button>`).join('')}
+   </div></section>
+  <section class="recent" aria-labelledby="rec-h"><h2 id="rec-h">최근 기록</h2>
+   <div class="card"><div class="rec"><span class="cap">예시 기록 · 본인 기록이 아니에요</span><span class="q">반도체 업황 회복을 근거로 관심 종목에 추가</span><span class="cap">판단 기록 · 2026.11.28</span></div>
+   <div class="rec"><span class="q">영업이익률과 순이익률 차이 정리</span><span class="cap">학습 노트 · 2026.11.20</span></div></div></section>
+  <a class="mkt" href="#" data-act="toast" data-v="시장 탐색은 선택 진입 링크 시안이에요. 전용 화면은 이번 범위가 아니에요."><span class="t"><b>질문이 아직 없다면</b> · 업종 흐름부터 둘러보기</span><span class="cap">선택</span>${ICON.chev.replace('M4.5 7l4.5 4.5L13.5 7','M7 4.5l4.5 4.5L7 13.5')}</a>
+  </div>`;
+}
+
+function headHtml(counts){
+  const f=FACTS[0],c=f.chg();
+  return `<div class="rhead">
+   <a class="back" href="#" data-act="back">${ICON.back}검토 시작</a>
+   <div class="eyebrow"><span class="t">검토 결과</span>${DISC}</div>
+   <h1 id="q-h">${esc(S.question)}</h1>
+   <p class="meta"><span>대상 한결반도체</span><span>기준일 ${DATA.asOf} (26Q3)</span><span>생성 ${DATA.generatedAt.slice(5)}</span></p>
+   <p class="cap" style="margin:0 0 10px">시연용 고정 예시예요. 입력한 질문을 실제로 분석하지 않고 같은 합성 결과를 보여줘요.</p>
+   ${counts?`<div class="card summary" aria-label="검토 구성 요약">
+    ${counts.f?`<div class="keyline"><span class="lbl">핵심 사실 · ${f.title}</span><span class="v num" data-key="${f.key}">${f.val()}</span><span class="d num">${c.t} <span class="cap">${f.chgL}</span></span>${spark(f.spark(),'영업이익률 8분기 추이, 25Q2 미확인')}</div>`:''}
+    <div class="counts"><a class="cnt" href="#sec-facts">사실 <b class="num">${counts.f}</b></a><a class="cnt" href="#sec-inf">해석 <b class="num">${counts.i}</b></a><a class="cnt" href="#sec-unk">아직 모르는 것 <b class="num">${counts.u}</b></a><span class="note">결론이 아니라 근거 현황이에요</span></div>
+   </div>`:''}
+  </div>`;
+}
+function checklistHtml(){
+  const n=S.checks.size;
+  return `<section class="sec" aria-labelledby="chk-h"><div class="sec-h"><h2 id="chk-h">확인할 항목</h2><span class="chk-prog" aria-live="polite">${n}/${CHECKS.length} 확인</span></div>
+  <p class="sec-help">직접 확인한 상태를 표시할 수 있어요.</p>
+  <div class="card chk"><div class="chk-grid">${CHECKS.map(c=>`<button type="button" class="chk-row" aria-pressed="${S.checks.has(c.id)}" data-act="check" data-v="${c.id}"><span class="box">${ICON.check}</span><span class="tx">${c.t}</span></button>`).join('')}</div></div></section>`;
+}
+function evPanel(fid,n,inSheet){
+  const e=EV[n-1];
+  return `<div class="evpanel" id="ev-${fid}-${n}" ${inSheet?'':'role="region"'} aria-label="근거 ${EVN[n-1]}">
+   <div class="ev-h"><span class="badge b-neutral">근거 ${EVN[n-1]}</span><b>${e.title}</b>${inSheet?'':`<button class="btn neutral small ev-close" type="button" data-act="evclose">닫기</button>`}</div>
+   <p class="cap" style="margin:6px 0 0">${e.org} · 공시 ${e.date} · ${e.kind}</p>
+   <blockquote class="quote">“${e.quote()}”</blockquote>
+   ${e.tl?`<p class="cap" style="margin:8px 0 0;font-weight:600;color:var(--color-text-secondary)">공시 흐름</p><ol class="tl">${e.tl.map(([t,d,c])=>`<li class="${c}"><span>${t}</span><span class="cap num">${d}</span></li>`).join('')}</ol>`:''}
+  </div>`;
+}
+function factRow(f,mode){
+  const open=S.open.has(f.id),c=f.chg(),compact=window.innerWidth<600,picked=S.picked.has(f.id);
+  const evOpen=S.ev&&S.ev.f===f.id&&!isPhone();
+  let chart='';
+  if(open){
+    if(f.chart==='combo')chart=comboChart(compact)+quarterTable();
+    if(f.chart==='peer')chart=peerChart(compact)+peerTable();
+    if(f.chart==='debt')chart=lineChart(f.spark(),'debt','부채비율','%',compact);
+    if(f.chart==='rev')chart=revChart(compact);
+  }
+  return `<li class="claim ${open?'open':''}" id="${f.id}">
+   <div class="claim-main">
+    <span class="badge b-fact">사실</span>
+    <div class="ttl"><span class="tl1"><button type="button" data-act="toggle" data-v="${f.id}" aria-expanded="${open}" aria-controls="${f.id}-body">${f.title}</button>${f.prov?'<span class="badge b-unk prov">잠정</span>':''}</span><span class="src" title="${f.src} · 기준일 ${DATA.asOf}">${f.src} · <span class="asof">기준일 <time datetime="2026-09-30">${DATA.asOf}</time></span></span></div>
+    <div class="val"><span class="v num" data-key="${f.key}">${f.val()}</span><span class="d num">${c.t}${f.chgL?` <span class="sr">${f.chgL}</span>`:''}</span></div>
+    <div class="spark">${f.spark?spark(f.spark(),f.title+' 8분기 추이'):'<span class="cap">—</span>'}</div>
+    <div class="acts">${f.ev.map(n=>`<button type="button" class="evn" data-act="ev" data-f="${f.id}" data-v="${n}" aria-expanded="${!!(S.ev&&S.ev.f===f.id&&S.ev.n===n)}" aria-label="근거 ${n}번 보기">${EVN[n-1]}</button>`).join('')}
+     <label class="pick"><input type="checkbox" data-act="pick" data-v="${f.id}" ${picked?'checked':''} aria-label="${f.title} 판단 기록에 담기">담기</label>
+     <button type="button" class="chev" data-act="toggle" data-v="${f.id}" aria-expanded="${open}" aria-label="${f.title} ${open?'접기':'펼치기'}">${ICON.chev}</button></div>
+   </div>
+   ${evOpen?evPanel(f.id,S.ev.n,false):''}
+   ${open?`<div class="claim-body" id="${f.id}-body"><div class="grid2 ${f.chart==='combo'?'':''}">
+     <div>${chart}</div>
+     <dl class="inset formula"><dt>계산식</dt><dd><code>${f.formula}</code></dd><dt>이번 값</dt><dd><code>${f.calc()}</code></dd><dt>${f.chgL||'비교'}</dt><dd class="num">${c.t}${c.s==='flat'?' (변화가 0.05%p 미만)':''}</dd></dl>
+   </div></div>`:''}
+  </li>`;
+}
+function factsHtml(facts){
+  return `<section class="sec" id="sec-facts" aria-labelledby="facts-h"><div class="sec-h"><h2 id="facts-h">사실</h2><span class="cap">${facts.length}개</span></div>
+  <p class="sec-help">각 사실에는 출처와 기준일을 함께 표시해요. 행을 펼치면 차트와 계산식, 번호를 누르면 근거 원문이 보여요.</p>
+  ${facts.length?`<ul class="card claims" style="list-style:none;margin:0;padding:0">${facts.map(f=>factRow(f)).join('')}</ul>`:
+  `<div class="card" style="padding:20px"><p style="margin:0;color:var(--color-text-strong);font-weight:600">확인한 사실이 없어요</p><p class="cap" style="margin:4px 0 0">근거를 찾지 못한 내용은 사실로 만들지 않았어요. 아래 '아직 모르는 것'을 확인하세요.</p></div>`}
+  </section>`;
+}
+function infHtml(){
+  return `<section class="sec" id="sec-inf" aria-labelledby="inf-h"><div class="sec-h"><h2 id="inf-h">해석</h2><span class="badge b-inf">사실이 아닌 추론이에요</span></div>
+  ${INFS.map(i=>`<div class="card inf"><p>${i.text()}</p><div class="basis">근거로 삼은 사실: ${i.basis.map(b=>{const f=FACTS.find(x=>x.id===b);return `<a href="#${b}" data-act="goto" data-v="${b}">${f.title}</a>`;}).join('')}</div></div>`).join('')}
+  </section>`;
+}
+function unkHtml(unks){
+  return `<section class="sec" id="sec-unk" aria-labelledby="unk-h"><div class="sec-h"><h2 id="unk-h">아직 모르는 것</h2><span class="cap">${unks.length}개</span></div>
+  <p class="sec-help">확인 불가 · 정보 부족 · 최신성 부족을 분리해요.</p>
+  <div class="card unk"><ul>${unks.map(u=>`<li><span class="badge b-unk">${u.tag}</span><span class="tx">${u.text}</span></li>`).join('')}</ul></div></section>`;
+}
+function timeHtml(){
+  return `<section class="sec" aria-labelledby="time-h"><div class="card timeinfo"><h2 id="time-h" style="font-size:14px">생성 및 검토 시각</h2>
+  <dl><dt>생성</dt><dd class="num">${DATA.generatedAt}</dd><dt>검토</dt><dd class="num">${DATA.reviewedAt}</dd><dt>데이터 기준일</dt><dd class="num">${DATA.asOf}</dd></dl>
+  <p style="margin:0">투자 자문이 아니며 매수·매도를 권하지 않아요. 판단과 기록은 직접 해요.</p></div></section>`;
+}
+function handoffHtml(inline){
+  const pk=FACTS.filter(f=>S.picked.has(f.id));
+  return `<section class="card handoff ${inline?'handoff-inline':''}" aria-labelledby="${inline?'ho-h-i':'review-handoff-heading'}">
+   <h2 id="${inline?'ho-h-i':'review-handoff-heading'}">기록으로 이어가기</h2>
+   <p class="desc">검토를 참고해 내 기록을 직접 작성해요. 자동으로 저장되지 않아요.</p>
+   <div class="inset picked" aria-live="polite"><div class="h"><span>판단 기록에 담은 사실</span><span class="num">${pk.length}/${FACTS.length}</span></div>
+    ${pk.length?`<ul>${pk.map(f=>`<li><span class="badge b-fact">사실</span><span>${f.title} <b class="num">${f.val()}</b></span></li>`).join('')}</ul>`:`<p class="empty">아직 고른 사실이 없어요. 사실 행의 '담기'로 가져갈 사실만 골라요. 고르지 않으면 질문과 확인 상태만 넘어가요.</p>`}
+   </div>
+   <div class="hcard"><h3>판단 기록 남기기</h3><p>내 판단과 이유는 직접 써요. ${pk.length?`질문, 확인 상태, 담은 사실 ${pk.length}개만 함께 넘어가요.`:'질문과 확인 상태만 넘어가요.'}</p><button class="btn strong" type="button" data-act="handoff" data-v="investment">판단 기록 남기기</button></div>
+   <div class="hcard"><h3>학습 노트로 남기기</h3><p>해석과 아직 모르는 것이 초안으로 들어가요. 저장 전에 고치거나 지울 수 있어요.</p><button class="btn subtle" type="button" data-act="handoff" data-v="study">학습 노트로 남기기</button></div>
+  </section>`;
+}
+function resultScreen(){
+  const st=S.state;
+  if(st==='loading')return `<div class="rhost">${`<a class="back" href="#" data-act="back">${ICON.back}검토 시작</a>`}<div class="card loading" role="status" aria-live="polite"><span class="cap">검토 중 · ${DISC}</span><h1>검토 결과를 정리하고 있어요</h1><p class="cap" style="font-size:14px;margin:0">질문을 유지한 채 확인 항목과 근거를 나눠 정리해요.</p>
+   <div class="inset" style="padding:12px 14px;margin-top:14px;color:var(--color-text-strong);font-weight:600">${esc(S.question)}</div>
+   <ol class="steps"><li class="done"><span class="dot"></span>질문을 확인 항목으로 정리</li><li class="now"><span class="dot"></span>확인 가능한 근거 찾기</li><li><span class="dot"></span>모르는 것 표시</li></ol>
+   <div class="skel" style="width:70%"></div><div class="skel" style="width:90%"></div><div class="skel" style="width:55%"></div>
+   <p class="cap" style="margin:14px 0 0">확인 가능한 근거만 사실로 제시해요. 확인하지 못한 것은 ‘모르는 것’으로 남겨 둬요.</p></div></div>`;
+  if(st==='error')return `<div class="rhost"><a class="back" href="#" data-act="back">${ICON.back}검토 시작</a><div class="card errbox" role="alert"><span class="cap">${DISC}</span><h1 style="margin-top:8px">검토를 완성하지 못했어요</h1><p style="margin:0;font-size:14px">일부 근거를 확인하지 못한 것과는 달라요 — 검토 자체가 처리되지 못했어요. 입력한 질문은 그대로 남아 있어요.</p>
+   <div class="inset q"><span class="cap">내가 한 질문</span><div style="color:var(--color-text-strong);font-weight:600">${esc(S.question)}</div></div>
+   <div class="row-btns"><button class="btn strong" type="button" data-act="retry">다시 시도</button><button class="btn neutral" type="button" data-act="edit">질문 수정</button></div></div></div>`;
+  let facts=FACTS,infs=true,unks=UNKS.slice(),notice='';
+  if(st==='partial'){facts=FACTS.filter(f=>f.id==='f-opm'||f.id==='f-rev');infs=false;
+    unks=[{tag:'확인 불가',text:'동종 기업 비교 — 동종 2곳의 26Q3 문서를 확인하지 못해 순위를 사실로 두지 않았어요.'},{tag:'확인 불가',text:'26Q3 부채비율 — 재무상태표를 확인하지 못했어요.'},...UNKS];
+    notice=`<div class="notice" role="status"><h2>근거를 일부만 확인했어요</h2><p>확인되지 않은 내용은 사실로 승격하지 않았어요. 필요한 경우 추론을 생략하고 모르는 것으로 남겼어요.</p><p class="cap" style="color:var(--color-text-secondary)">부분 결과는 오류가 아니라 정상적인 불완전 결과예요.</p></div>`;}
+  if(st==='noevidence'){facts=[];infs=false;
+    unks=[{tag:'확인 불가',text:'질문과 연결되는 공시 문서를 찾지 못했어요. 기업 이름이나 기간을 바꿔 다시 물어보세요.'},{tag:'정보 부족',text:'이익률 추이를 계산할 분기 값이 없어요.'}];
+    notice=`<div class="notice" role="status"><h2>확인할 수 있는 근거를 찾지 못했어요</h2><p>근거 없이 만든 사실이나 해석은 보여 드리지 않아요. 확인할 항목과 모르는 것만 남겼어요.</p></div>`;}
+  const counts={f:facts.length,i:infs?INFS.length:0,u:unks.length};
+  const main=`${headHtml(counts)}${notice}${checklistHtml()}${factsHtml(facts)}${infs?infHtml():''}${unkHtml(unks)}${timeHtml()}${handoffHtml(true)}`;
+  return `<div class="rhost result"><div class="rgrid"><div class="rcol" id="rcol">${main}</div>${isWide()?`<aside aria-labelledby="review-handoff-heading">${handoffHtml(false)}</aside>`:''}</div>
+   <div class="stickybar"><span class="c">담은 사실 <b class="num">${S.picked.size}</b>개</span><button class="btn strong" type="button" data-act="handoff" data-v="investment">판단 기록 남기기</button></div></div>`;
+}
+
+function sheetHtml(){
+  if(!(S.ev&&isPhone()))return '';
+  return `<div class="scrim" data-act="evclose"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-h"><div class="grab"></div><h2 id="sheet-h" class="sr">근거 ${EVN[S.ev.n-1]}</h2>${evPanel(S.ev.f,S.ev.n,true)}<button class="btn neutral" style="width:100%;margin-top:14px" type="button" data-act="evclose">닫기</button></div>`;
+}
+
+/* ── Spec 패널 (제품 밖) ── */
+function specHtml(){
+  const T=(s)=>s==='PASS'?'<span class="tag t-pass">PASS</span>':s==='제안'?'<span class="tag t-prop">제안</span>':'<span class="tag t-fail">FAIL</span>';
+  const rows=[
+   ['Primary IA 검토/저널 2개 · 1280+ rail · 768–1279 헤더 탭 · 폰 /app만 하단 탭','PASS','nav-map L52·L73-74, BottomNavigation L48-49'],
+   ['/app/ask 폰: 하단 탭 없음, 상단 "← 검토 시작", 주 행동 하단 sticky','PASS','AskPage L612-618, L541-547'],
+   ['본문 760 · 1280+ 보조 열 300 + gap 32 (host 1132)','PASS','layout.ts L31·L37·L40·L43'],
+   ['보조 열 내용 = "기록으로 이어가기" 하나','PASS','AskPage L523-531. 근거·목차를 보조 열로 옮기는 안은 아래 제안 P1 (현행 계약은 handoff 블록만 — Finance Main 결정 필요)'],
+   ['3-pane · 질문|결과 2-pane 없음','PASS','nav-map L76-77'],
+   ['섹션 순서: 머리 → 부분 고지 → 확인할 항목 → 사실 → 해석 → 모르는 것 → 생성 시각 → 기록으로','PASS','AskPage L266-445. 머리에 근거 현황 요약(사실 n·해석 n·모르는 것 n)과 핵심 사실 한 줄을 더함 = 제안 P2'],
+   ['핸드오프: 사용자가 고른 사실만 (기본 선택 0)','PASS','ux-delta L57-58·L107-109·L174. 현행 코드는 includedEvidenceIds 미전달로 전체 포함 → FE 불일치 후보 (AskPage L202, decisionContext.ts L39)'],
+   ['이어서 묻기·다중 대화 없음','PASS','제품 화면에 그리지 않음. 제안 P5로만 기록'],
+   ['검토 시작 입력 = 자유 텍스트 1개 + 예시 3개(클릭 즉시 제출)','PASS','HomePage L311-351. 기업 선택·관점 칩 추가 안 함'],
+   ['시장 탐색 = 선택 진입 링크만, 탭 아님','제안','검토 시작 하단 점선 링크 1개. 시장 탐색 계약 없음 → 제안 P4'],
+   ['금지: 매수·매도 권유, 종목 추천, 목표가, 실시간 시세, 수익 보장','PASS','문구 점검. 등락은 부호(▲▼)+숫자, 색 의미 없음'],
+   ['사실/해석/미확인 분리 · 출처·기준일 · 미확인을 0으로 그리지 않음','PASS','결측 25Q2는 점선·"미확인", 표는 "미확인" 글자'],
+   ['Light / Dark','PASS','?theme=dark, ds 토큰 semantic.dark + brand.finance.dark'],
+   ['근거 없음 상태','제안','현행 코드에 없음 (contracts.md "no-evidence NOT FOUND")'],
+   ['검토 시작 버튼 문구 "검토 시작"','제안','현행 "예시 검토 시작"(fixture 단계 문구). 실제 분석 연결 시 바꾸는 안']
+  ];
+  return `<div class="spec"><h1>Spec — Finance 검토 A+C 대표 시안 v0.5</h1><p class="cap">제품 밖 패널. 합성 데이터 · 실제 기업 아님. 기준: finance-harness-fe 5a1b65b, finance-harness-docs 8d0a951.</p>
+  <h2>상태 전환</h2><div class="card"><ul>
+   <li>검토 시작: <a href="?screen=start">빈 상태</a> · <a href="?screen=start&state=typing">입력 중</a></li>
+   <li>검토 결과: <a href="?screen=result">정상</a> · <a href="?screen=result&state=loading">응답 대기</a> · <a href="?screen=result&state=partial">부분 결과</a> · <a href="?screen=result&state=error">실패</a> · <a href="?screen=result&state=noevidence">근거 없음 (제안)</a></li>
+   <li>Clean Product Preview: 아무 주소에 <code>&chrome=0</code></li></ul></div>
+  <h2>계약 대조</h2><table><thead><tr><th>항목</th><th>판정</th><th>근거·메모</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${T(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
+  <h2>제안 목록 (계약 없음 — 결정 전까지 제품에 넣지 않음)</h2><div class="card"><ul>
+   <li><b>P1 보조 열 확장</b>: 1280+ 보조 열에 "이 검토의 구성(목차)"과 "근거 목록 ①–④"를 handoff 위에 둔다. 현행 계약은 handoff 블록만 — Finance Main 결정 필요.</li>
+   <li><b>P2 머리 요약</b>: 질문 아래 근거 현황(사실 n·해석 n·모르는 것 n)과 핵심 사실 1줄 + 미니 추이. 결론처럼 보이지 않게 "결론이 아니라 근거 현황" 문구 고정.</li>
+   <li><b>P3 순서 변경</b>: 확인할 항목을 사실 뒤로 옮기면 폰 첫 화면에 핵심 사실·차트가 들어온다. 현행 순서는 유지했다.</li>
+   <li><b>P4 시장 탐색 진입</b>: 검토 시작 하단 선택 링크 1개. 탭·전용 화면 아님.</li>
+   <li><b>P5 이어서 묻기</b>: 결과 아래 후속 질문 입력. 계약 없음 — 이번 시안 제품 화면에 그리지 않음.</li>
+   <li><b>P6 근거 없음 상태</b>: 사실 0개일 때 전용 안내. 현행 코드에 없음.</li>
+   <li><b>P7 해석→사실 연결</b>: 해석의 "근거로 삼은 사실"을 사실 행 링크로. 현행 fixture의 basis는 자유 텍스트 1줄(fact id 참조 없음) → 데이터 계약 필요.</li>
+   <li><b>P8 사실별 근거 번호·원문 발췌·계산식</b>: 현행 ReviewFactFixture는 source 텍스트 + asOf뿐. evidence id·발췌·식 필드 필요.</li></ul></div>
+  <h2>Finance Main 결정 사항</h2><div class="card"><ul>
+   <li>D1 보조 열에 근거·목차를 둘지 (P1).</li>
+   <li>D2 등락 색 관례: 이번 시안은 중립(부호 ▲▼ + 숫자, 색 의미 없음). 국내 관례(빨강 상승)·국제 관례(초록 상승)·중립 중 결정 필요. 브랜드 파랑과는 분리.</li>
+   <li>D3 핸드오프 기본 선택: 문서 계약(고른 사실만)대로 갈지, 현행 코드(전체 포함)를 고칠지 — FE 불일치 후보.</li>
+   <li>D4 확인할 항목 위치 (P3).</li>
+   <li>D5 데이터 출처: 실제 공시 재이용 조건 확인 전까지 합성 데이터 유지 (pd06/data/README.md: 완전한 행 0, 조건 불명확).</li>
+   <li>D6 결과 화면에 표시할 생성 시각 표기와 "예시" 라벨 처리.</li></ul></div>
+  <h2>데이터 정의</h2><div class="card"><ul>
+   <li>합성 기업 3곳(한결반도체·누리메모리·소담전자) × 8분기(24Q4–26Q3), 단위 억 원. 기준일 2026.09.30.</li>
+   <li>영업이익률 = 영업이익 ÷ 매출 × 100 · 순이익률 = 순이익 ÷ 매출 × 100 · 부채비율 = 부채총계 ÷ 자본총계 × 100 · 매출 증가율 = (당기 − 전년 동기) ÷ 전년 동기 × 100.</li>
+   <li>보합: 소수 첫째 자리 반올림 후 |변화| &lt; 0.05%p. 표기 "– 보합". 상승 "▲", 하락 "▼" + 절댓값.</li>
+   <li>결측: 한결 25Q2 영업이익, 소담 26Q3 부채총계 (null → "미확인", 차트 점선). 잠정: 한결 26Q3.</li>
+   <li>상세는 data.md.</li></ul></div></div>`;
+}
+
+/* ── 렌더 ── */
+function demoBar(){
+  const q=(o)=>{const p=new URLSearchParams(location.search);Object.entries(o).forEach(([k,v])=>v==null?p.delete(k):p.set(k,v));return '?'+p.toString();};
+  const cur=(k,v)=>((P.get(k)||'')===v)?'aria-current="true"':'';
+  return `<div id="demo" role="navigation" aria-label="시안 전환 (제품 밖)"><b>시안 v0.5</b>
+   <a href="${q({screen:'start',state:null,mode:null})}" ${S.screen==='start'&&!S.mode?'aria-current="true"':''}>검토 시작</a>
+   <a href="${q({screen:'result',state:null,mode:null})}" ${S.screen==='result'&&!S.state&&!S.mode?'aria-current="true"':''}>결과</a>
+   ${S.screen==='result'?['loading','partial','error'].map(s=>`<a href="${q({state:s,mode:null})}" ${cur('state',s)}>${{loading:'대기',partial:'부분',error:'실패'}[s]}</a>`).join('')+`<a class="prop" href="${q({state:'noevidence',mode:null})}" ${cur('state','noevidence')}>근거 없음(제안)</a>`:`<a href="${q({state:'typing',mode:null})}" ${cur('state','typing')}>입력 중</a>`}
+   <span class="sep"></span><a href="${q({theme:S.theme==='dark'?'light':'dark'})}">${S.theme==='dark'?'Light':'Dark'}</a>
+   <a href="${q({mode:S.mode==='spec'?null:'spec'})}" ${S.mode==='spec'?'aria-current="true"':''}>Spec</a>
+   <a href="${q({chrome:'0'})}">Clean</a></div>`;
+}
+function render(){
+  const ae=document.activeElement,focusKey=ae&&ae.dataset?[ae.dataset.act,ae.dataset.v,ae.dataset.f,ae.className].join('|'):null;
+  const ta=document.getElementById('review-question');if(ta)S.typed=ta.value;
+  const root=document.getElementById('root');
+  if(S.mode==='spec'){root.innerHTML=(S.chrome?demoBar():'')+specHtml();return;}
+  const withTabs=S.screen==='start';
+  root.innerHTML=(S.chrome?demoBar():'')+`<a class="sr skip" href="#main">본문으로 건너뛰기</a><div class="shell ${withTabs?'with-tabs':''}">
+   <header class="appbar"><a class="wm" href="#" data-act="nav" data-v="review"><i><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 11 L5.5 6.5 L8 8.5 L12 3" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Finance</a>
+    <nav class="topnav" aria-label="주 메뉴">${navHtml()}</nav><span class="sp"></span><button class="iconbtn" type="button" aria-label="테마: 시스템 설정" data-act="toast" data-v="테마 전환(system/light/dark)은 제품에 있어요. 시안은 ?theme=로 전환해요.">${ICON.theme}</button></header>
+   <div class="body"><aside class="rail"><nav aria-label="주 메뉴">${navHtml()}</nav></aside>
+    <main id="main" tabindex="-1">${S.screen==='result'?resultScreen():startScreen()}</main></div>
+   ${withTabs?`<nav class="bottomnav" aria-label="주 메뉴">${navItems().map(([k,t,cur])=>`<a href="#" data-act="nav" data-v="${k}" ${cur?'aria-current="page"':''}>${ICON[k]}${t}</a>`).join('')}</nav>`:''}
+  </div>${sheetHtml()}${S.toast?`<div class="toast" role="status">${esc(S.toast)}</div>`:''}`;
+  if(focusKey){const el=[...document.querySelectorAll('[data-act]')].find(e=>[e.dataset.act,e.dataset.v,e.dataset.f,e.className].join('|')===focusKey);if(el)el.focus();}
+  const sh=document.querySelector('.sheet button[data-act=evclose]');if(sh&&!document.querySelector('.sheet').contains(document.activeElement))sh.focus();
+}
+function go(screen,state){S.screen=screen;S.state=state||'';S.ev=null;render();window.scrollTo(0,0);const m=document.getElementById('main');if(m)m.focus({preventScroll:true});}
+let toastT=null;
+function toast(t){S.toast=t;render();clearTimeout(toastT);toastT=setTimeout(()=>{S.toast='';render();},2600);}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,v=t.dataset.v;
+  if(a==='pick'||a==='peer')return;
+  if(t.tagName==='A'||t.tagName==='BUTTON'&&t.type!=='submit'||t.classList.contains('scrim'))e.preventDefault();
+  if(a==='nav'){if(v==='journal')toast('저널 화면은 이번 시안 범위가 아니에요.');else go('start');}
+  else if(a==='back'||a==='edit'){go('start');}
+  else if(a==='example'){S.question=v;startReview();}
+  else if(a==='retry'){startReview();}
+  else if(a==='toggle'){S.open.has(v)?S.open.delete(v):S.open.add(v);render();}
+  else if(a==='ev'){const n=+v,f=t.dataset.f;S.ev=(S.ev&&S.ev.f===f&&S.ev.n===n)?null:{f,n};render();}
+  else if(a==='evclose'){closeEv();}
+  else if(a==='check'){S.checks.has(v)?S.checks.delete(v):S.checks.add(v);render();}
+  else if(a==='goto'){S.open.add(v);render();const el=document.getElementById(v);if(el){el.scrollIntoView({block:'start'});el.querySelector('.ttl button').focus({preventScroll:true});}}
+  else if(a==='handoff'){toast(v==='investment'?`판단 기록 작성으로 이동 (시안 범위 밖). 질문·확인 상태·담은 사실 ${S.picked.size}개만 넘겨요.`:'학습 노트 작성으로 이동 (시안 범위 밖). 해석과 모르는 것이 초안으로 들어가요.');}
+  else if(a==='toast'){toast(v);}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.act==='pick'){t.checked?S.picked.add(t.dataset.v):S.picked.delete(t.dataset.v);render();}});
+document.addEventListener('toggle',e=>{if(e.target.dataset&&e.target.dataset.act==='peer')S.peerOpen=e.target.open;},true);
+document.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('review-question').value.trim();if(!v){S.err=true;S.typed='';render();document.getElementById('review-question').focus();return;}S.err=false;S.question=v;startReview();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&S.ev){e.preventDefault();closeEv();}
+  if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id==='review-question'){e.preventDefault();document.querySelector('.askwrap').requestSubmit();}
+});
+// 근거 패널·시트를 닫고 연 번호 버튼으로 포커스 복귀 (WCAG 2.4.3)
+function closeEv(){const f=S.ev&&S.ev.f,n=S.ev&&S.ev.n;S.ev=null;render();const b=document.querySelector(`.evn[data-f="${f}"][data-v="${n}"]`);if(b)b.focus();}
+function startReview(){S.typed='';go('result','loading');setTimeout(()=>{if(S.state==='loading'){S.state='';render();}},550);}
+let rz=null;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(render);});
+window.__FIN={DATA,M,QTRS,fp,fwon,FACTS,rank,streak};
+render();
+</script>
+</body>
+</html>

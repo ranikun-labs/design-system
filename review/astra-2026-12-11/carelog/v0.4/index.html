@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carelog v0.4 미리보기 (예시 데이터)</title>
+<!--
+토큰 밖 값 (제안 — 미확정). 색은 모두 v0.3 토큰 hex 재사용, 새 토큰 없음.
+| 값 | 쓰임 | 상태 |
+| rail 232px (≥1024) | 앱 레일 폭 | 제안 — v0.3 --rail-width 80px 대체 |
+| 상세 패널 min(560px, 40%) | 일정·고객 2단 우측 | 제안 |
+| content max 1680px (≥1920 중앙 정렬, 좌우 bg-page) | 대형 화면 | 제안 (--content-max-proposed 1440 은 v0.3 제안값) |
+| 로그인 폼 400px | --auth-body-proposed | 제안 (v0.3 값 유지) |
+| 로그인 브랜드 면 비율 1440 46% / 1920+ 55% | 로그인 | 제안 |
+| 행 높이 52px(일정)/48px(고객) | 목록 | 제안 |
+| #9fcfcb / #2a6b65 brand border | 정본 충돌 (c), 열린 결정 | v0.3 그대로 |
+-->
+<style>
+:root{
+  --color-bg-page:#f2f4f6; --color-surface-card:#ffffff; --color-surface-inset:#f2f4f6; --color-surface-control:#e9ecef;
+  --color-text-strong:#191f28; --color-text-body:#333d4b; --color-text-secondary:#4e5968; --color-text-tertiary:#5b6673;
+  --color-line-divider:#e5e8eb; --color-line-border:#d1d6db; --color-line-control:#8b95a1;
+  --color-brand-strong:#007974; --color-brand-deep:#00605c; --color-brand-subtle:#d9f1ef;
+  --color-brand-border:#9fcfcb; /* (c) 정본 충돌: 열린 결정 */
+  --color-brand-on-strong:#ffffff; --color-focus:#007974;
+  --color-status-success-fg:#0a6b3b; --color-status-success-bg:#e5f4ec;
+  --color-status-warning-fg:#8a4a00; --color-status-warning-bg:#fff1d6;
+  --color-status-danger-fg:#c42336;  --color-status-danger-bg:#fdebed;
+  --color-status-info-fg:#2a4f86;    --color-status-info-bg:#e9eff8;
+  --color-status-conflict-fg:#6b3fb4; --color-status-conflict-bg:#f0eafb;
+  --color-status-neutral-fg:#4e5968; --color-status-neutral-bg:#e9ecef;
+  --radius-card:16px; --radius-control:10px; --radius-badge:6px;
+  --rail:232px; /* 제안 */
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg-page);color:var(--color-text-body);font:400 14px/21px system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+/* type scale: 28 / 20 / 15 / 13 / 12 */
+.t-hero{font:700 28px/36px system-ui,sans-serif;letter-spacing:-.02em;color:var(--color-text-strong)}
+.t-title{font:700 20px/28px system-ui,sans-serif;letter-spacing:-.015em;color:var(--color-text-strong)}
+.t-body{font:600 15px/22px system-ui,sans-serif;color:var(--color-text-strong)}
+.t-sub{font:400 13px/19px system-ui,sans-serif;color:var(--color-text-secondary)}
+.t-cap{font:600 12px/17px system-ui,sans-serif;color:var(--color-text-tertiary)}
+
+/* demo bar (outside product) */
+.demo{position:sticky;top:0;z-index:50;height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#191f28;color:#f2f4f6;font-size:12px;overflow-x:auto;white-space:nowrap}
+.demo button{background:transparent;border:1px solid #5b6673;color:#f2f4f6;border-radius:8px;padding:4px 10px;min-height:32px;font-size:12px}
+.demo button[aria-pressed=true]{background:#f2f4f6;color:#191f28}
+.demo .sp{flex:1}
+body.nochrome .demo{display:none}
+.notice{font:600 12px/17px system-ui,sans-serif;color:var(--color-status-warning-fg);background:var(--color-status-warning-bg);padding:4px 12px;text-align:center}
+
+/* app shell */
+.app{display:flex;min-height:calc(100vh - 25px)}
+body:not(.nochrome) .app{min-height:calc(100vh - 69px)}
+.rail{width:var(--rail);flex:none;background:var(--color-surface-card);border-right:1px solid var(--color-line-divider);display:flex;flex-direction:column;padding:20px 14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px/24px system-ui,sans-serif;letter-spacing:-.02em;color:var(--color-text-strong)}
+.logo svg{flex:none}
+.ws{margin:18px 0 14px;padding:10px 12px;border:1px solid var(--color-line-divider);border-radius:var(--radius-control);display:flex;justify-content:space-between;align-items:center}
+.nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:var(--radius-control);color:var(--color-text-secondary);text-decoration:none;font-weight:600}
+.nav a[aria-current=page]{background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+.nav .cnt{margin-left:auto;font-size:12px;color:var(--color-status-warning-fg);background:var(--color-status-warning-bg);border-radius:var(--radius-badge);padding:0 6px}
+.user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--color-line-divider)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--color-brand-subtle);color:var(--color-brand-deep);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.wrap{flex:1;display:flex;min-height:0;max-width:1680px;width:100%}
+.tabbar{display:none}
+@media (max-width:1023px){
+  .rail{display:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:60px;background:var(--color-surface-card);border-top:1px solid var(--color-line-divider);z-index:40}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px/16px system-ui,sans-serif;color:var(--color-text-tertiary);text-decoration:none}
+  .tabbar a[aria-current=page]{color:var(--color-brand-deep)}
+  .main{padding-bottom:60px}
+  .mtop{display:flex!important}
+}
+.mtop{display:none;align-items:center;justify-content:space-between;height:52px;padding:0 16px;background:var(--color-surface-card);border-bottom:1px solid var(--color-line-divider)}
+
+/* list + detail */
+.list{flex:1;min-width:0;padding:28px 32px 40px}
+.detail{width:min(560px,40%);flex:none;background:var(--color-surface-card);border-left:1px solid var(--color-line-divider);padding:28px 28px 32px;display:flex;flex-direction:column}
+@media (max-width:1023px){.list{padding:20px 16px 24px}.detail{display:none}}
+@media (min-width:1920px){.wrap{max-width:1680px}}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.btn{min-height:44px;padding:0 16px;border-radius:var(--radius-control);border:1px solid var(--color-line-border);background:var(--color-surface-card);color:var(--color-text-strong);font-weight:600}
+.btn.primary{background:var(--color-brand-strong);border-color:var(--color-brand-strong);color:var(--color-brand-on-strong)}
+.btn.primary:hover{background:var(--color-brand-deep)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--color-brand-deep)}
+
+/* week segmented */
+.weekwrap{position:relative;margin-bottom:24px}
+.week{display:flex;background:var(--color-surface-control);border-radius:12px;padding:3px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.week::-webkit-scrollbar{display:none}
+.week button{flex:1 0 64px;min-height:48px;border:0;background:transparent;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:16px;color:var(--color-text-secondary)}
+.week button b{font:600 13px/18px system-ui,sans-serif;color:var(--color-text-strong)}
+.week button small{font-size:12px;color:var(--color-text-tertiary)}
+.week button[aria-pressed=true]{background:var(--color-surface-card);box-shadow:0 1px 3px rgba(25,31,40,.12)}
+.week button[aria-pressed=true] b{color:var(--color-brand-deep)}
+.cue{display:none}
+@media (max-width:767px){
+  .week button{flex:0 0 72px}
+  .cue{display:flex;position:absolute;right:0;top:0;bottom:0;width:56px;align-items:center;justify-content:flex-end;padding-right:6px;border-radius:0 12px 12px 0;background:linear-gradient(90deg,rgba(233,236,239,0),var(--color-surface-control) 60%);pointer-events:none;font-size:16px;color:var(--color-text-secondary)}
+}
+
+/* schedule rows */
+.group{font:600 12px/17px system-ui,sans-serif;color:var(--color-text-tertiary);margin:20px 0 6px;display:flex;gap:6px}
+.group.warn{color:var(--color-status-warning-fg)}
+.rows{background:var(--color-surface-card);border-radius:var(--radius-card);overflow:hidden}
+.row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-bottom:1px solid var(--color-line-divider)}
+.row:last-child{border-bottom:0}
+.row.late{background:var(--color-status-warning-bg)}
+.row.sel{box-shadow:inset 3px 0 0 var(--color-brand-strong)}
+.row .tm{font:700 16px/22px system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--color-text-strong)}
+.row .nm{font:700 16px/22px system-ui,sans-serif;color:var(--color-text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ds{font-size:13px;line-height:18px;color:var(--color-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.late .ds{color:var(--color-status-warning-fg);font-weight:600}
+.row.cancel .tm,.row.cancel .nm{color:var(--color-text-tertiary);text-decoration:line-through;font-weight:600}
+.row .act{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--color-line-border);background:var(--color-surface-card);font-weight:600;font-size:13px;color:var(--color-text-strong)}
+.pill{display:inline-block;font:600 12px/18px system-ui,sans-serif;padding:1px 8px;border-radius:var(--radius-badge);background:var(--color-status-neutral-bg);color:var(--color-status-neutral-fg)}
+.pill.info{background:var(--color-status-info-bg);color:var(--color-status-info-fg)}
+.pill.ok{background:var(--color-status-success-bg);color:var(--color-status-success-fg)}
+.pill.warn{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.pill.brand{background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+
+/* detail panel sections */
+.sec{padding:20px 0;border-top:1px solid var(--color-line-divider)}
+.sec:first-of-type{border-top:0}
+.kv{display:grid;grid-template-columns:96px 1fr;row-gap:10px;font-size:14px}
+.kv dt{color:var(--color-text-tertiary)}
+.kv dd{margin:0;color:var(--color-text-strong);font-weight:600}
+.choice{display:flex;gap:8px;margin-top:10px}
+.choice label{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--color-line-border);border-radius:var(--radius-control);font-weight:600}
+.choice label.on{border-color:var(--color-brand-strong);background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--color-line-divider);font-size:14px}
+.tl li:last-child{border-bottom:0}
+.tl .d{font-variant-numeric:tabular-nums;color:var(--color-text-tertiary)}
+.foot{margin-top:auto;display:flex;gap:8px;padding-top:20px}
+.foot .btn{flex:1}
+
+/* customers */
+.search{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:var(--color-surface-card);border:1px solid var(--color-line-border);border-radius:12px}
+.search input{border:0;outline:0;flex:1;font-size:15px;background:transparent;min-width:0}
+.chips{display:flex;gap:8px;margin:12px 0 16px;flex-wrap:wrap}
+.chip{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--color-line-border);background:var(--color-surface-card);font-weight:600;font-size:13px}
+.chip[aria-pressed=true]{background:var(--color-text-strong);color:#fff;border-color:var(--color-text-strong)}
+.crow{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;min-height:60px;padding:8px 16px;border-bottom:1px solid var(--color-line-divider)}
+.crow:last-child{border-bottom:0}
+.crow.sel{background:var(--color-brand-subtle)}
+.crow .nm{font:700 15px/21px system-ui,sans-serif;color:var(--color-text-strong);display:flex;gap:8px;align-items:center}
+.crow .mt{font-size:13px;line-height:18px;color:var(--color-text-secondary);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .nx{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;color:var(--color-text-secondary)}
+.crow .nx b{display:block;color:var(--color-text-strong);font-size:14px}
+.crow .nx b.late{color:var(--color-status-warning-fg)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
+.stages i{height:6px;border-radius:3px;background:var(--color-surface-control)}
+.stages i.done{background:var(--color-brand-border)}
+.stages i.cur{background:var(--color-brand-strong)}
+.stl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;font-size:12px;color:var(--color-text-tertiary)}
+.stl .cur{color:var(--color-brand-deep);font-weight:700}
+.stat{display:flex;gap:28px;margin-top:10px}
+.stat div{font-size:12px;color:var(--color-text-tertiary)}
+.stat b{display:block;font:700 20px/28px system-ui,sans-serif;color:var(--color-text-strong);font-variant-numeric:tabular-nums}
+
+/* login */
+.auth{display:grid;grid-template-columns:46% 1fr;min-height:calc(100vh - 25px)}
+body:not(.nochrome) .auth{min-height:calc(100vh - 69px)}
+@media (min-width:1920px){.auth{grid-template-columns:55% 1fr}}
+.brandside{background:var(--color-brand-deep);color:#fff;padding:48px 56px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.brandside .logo{color:#fff}.brandside,.mbrand{--mk:#00605c}
+.brandside .claim{margin:auto 0;max-width:560px}
+@media (min-width:1920px){.brandside{padding:64px 96px}.brandside .claim h2{font-size:40px;line-height:52px}.preview{max-width:520px}}
+.brandside .claim h2{font:700 32px/42px system-ui,sans-serif;letter-spacing:-.02em}
+.brandside .claim p{margin-top:12px;font-size:15px;line-height:23px;color:var(--color-brand-subtle)}
+.preview{margin-top:36px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius-card);padding:16px 18px;max-width:440px}
+.preview .pr{display:flex;gap:14px;font-size:13px;line-height:20px;padding:6px 0;border-top:1px solid rgba(255,255,255,.12);color:#fff}
+.preview .pr:first-of-type{border-top:0}
+.preview .pr b{font-variant-numeric:tabular-nums;width:44px}
+.preview .lt{color:var(--color-status-warning-bg);font-weight:600}
+.brandside .legal{font-size:12px;color:var(--color-brand-subtle)}
+.brandside .ring{position:absolute;right:-160px;top:-160px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.brandside .ring.r2{right:-60px;top:-60px;width:320px;height:320px}
+.formside{background:var(--color-surface-card);display:flex;flex-direction:column;padding:32px 48px}
+.formtop{display:flex;justify-content:space-between;align-items:center}
+.formtop a{font-size:13px;color:var(--color-text-tertiary);text-decoration:none}
+.form{width:100%;max-width:400px;margin:auto}
+.form h1{font:700 28px/36px system-ui,sans-serif;letter-spacing:-.02em;color:var(--color-text-strong)}
+.form .lead{margin-top:8px;font-size:15px;color:var(--color-text-secondary)}
+.field{margin-top:20px}
+.field label{display:block;font:600 13px/18px system-ui,sans-serif;color:var(--color-text-secondary);margin-bottom:6px}
+.field .in{display:flex;align-items:center;height:52px;border:1px solid var(--color-line-control);border-radius:12px;padding:0 14px;font-size:15px;color:var(--color-text-strong)}
+.field .in input{border:0;outline:0;flex:1;background:transparent;font-size:15px}
+.form .btn.primary{width:100%;height:52px;margin-top:28px;font-size:16px;border-radius:12px}
+.form .alt{margin-top:18px;text-align:center;font-size:14px;color:var(--color-text-secondary)}
+.form .alt a{color:var(--color-brand-deep);font-weight:600}
+.mbrand{display:none}
+@media (max-width:1023px){
+  .auth{grid-template-columns:1fr}
+  .brandside{display:none}
+  .formside{padding:0}
+  .mbrand{display:block;background:var(--color-brand-deep);color:#fff;padding:20px 20px 28px}
+  .mbrand .logo{color:#fff}
+  .mbrand p{margin-top:16px;font:700 20px/28px system-ui,sans-serif;letter-spacing:-.015em}
+  .formtop{padding:12px 20px}
+  .form{margin:8px 0 0;padding:0 20px 32px;max-width:none}
+  .form h1{font-size:24px;line-height:32px}
+}
+
+/* spec mode */
+.spec{display:none;background:#fff;border-top:4px solid #191f28;padding:24px 32px 48px;color:var(--color-text-body)}
+body.specmode .spec{display:block}
+.spec h2{font-size:18px;margin:20px 0 8px;color:var(--color-text-strong)}
+.spec .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.spec .card{border:1px dashed var(--color-line-control);border-radius:12px;padding:14px}
+.spec .card h3{font-size:14px;margin-bottom:4px}
+.spec li{margin:4px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="demo" role="toolbar" aria-label="데모 컨트롤 (제품 아님)">
+  <strong>Carelog v0.4 미리보기</strong>
+  <button data-s="schedule">일정</button><button data-s="customers">고객</button><button data-s="login">로그인</button>
+  <span class="sp"></span>
+  <button id="specbtn" aria-pressed="false">Spec 모드</button>
+</div>
+<div class="notice">예시 데이터 · 실제 미지원 기능 포함</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M8 15.5l4 4 8-10" stroke="var(--mk,#fff)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+
+<!-- ============ APP (schedule / customers) ============ -->
+<div class="app" id="app">
+  <aside class="rail" aria-label="주 메뉴">
+    <div class="logo"><svg width="28" height="28" style="color:var(--color-brand-strong)"><use href="#mark"/></svg>Carelog</div>
+    <div class="ws"><div><div class="t-cap">워크스페이스</div><div style="font-weight:600;color:var(--color-text-strong)">예시 재활센터</div></div><span aria-hidden="true">⌄</span></div>
+    <nav class="nav">
+      <a href="#" data-nav="schedule"><svg width="20" height="20"><use href="#i-cal"/></svg>일정<span class="cnt num">지연 2</span></a>
+      <a href="#" data-nav="customers"><svg width="20" height="20"><use href="#i-user"/></svg>고객</a>
+    </nav>
+    <div class="user"><span class="avatar">김</span><div><div style="font-weight:600;color:var(--color-text-strong)">김예시</div><div class="t-cap">치료사</div></div></div>
+  </aside>
+  <div class="main">
+    <div class="mtop"><div class="logo"><svg width="24" height="24" style="color:var(--color-brand-strong)"><use href="#mark"/></svg>Carelog</div><span class="avatar">김</span></div>
+    <div class="wrap">
+
+    <!-- schedule -->
+    <section class="list" data-screen="schedule" aria-labelledby="h-s">
+      <div class="head">
+        <div><p class="t-cap">12월 10일 수요일</p><h1 id="h-s" class="t-hero">오늘 일정 <span class="num" style="color:var(--color-text-tertiary);font-weight:600">5</span></h1></div>
+      </div>
+      <div class="weekwrap">
+        <div class="week" role="group" aria-label="이번 주">
+          <button aria-pressed="false"><b>8일 월</b><small class="num">2건</small></button>
+          <button aria-pressed="false"><b>9일 화</b><small class="num">1건</small></button>
+          <button aria-pressed="true"><b>10일 수</b><small class="num">오늘 · 5건</small></button>
+          <button aria-pressed="false"><b>11일 목</b><small class="num">4건</small></button>
+          <button aria-pressed="false"><b>12일 금</b><small class="num">3건</small></button>
+          <button aria-pressed="false"><b>13일 토</b><small class="num">1건</small></button>
+          <button aria-pressed="false"><b>14일 일</b><small>없음</small></button>
+        </div>
+        <span class="cue" aria-hidden="true">›</span>
+      </div>
+
+      <div class="group warn">지연 2건 · 먼저 처리해요</div>
+      <div class="rows">
+        <div class="row late sel"><span class="tm">09:00</span><div style="min-width:0"><div class="nm">고객 A</div><div class="ds">예약 · 1시간 지남</div></div><button class="act">발생 처리</button></div>
+        <div class="row late"><span class="tm">11:00</span><div style="min-width:0"><div class="nm">고객 C</div><div class="ds">예약 · 25분 지남</div></div><button class="act">발생 처리</button></div>
+      </div>
+      <div class="group">오후 예정 2건</div>
+      <div class="rows">
+        <div class="row"><span class="tm">14:00</span><div style="min-width:0"><div class="nm">고객 D</div><div class="ds">예약 · 상담 중</div></div><button class="act">발생 처리</button></div>
+        <div class="row"><span class="tm">15:30</span><div style="min-width:0"><div class="nm">고객 B</div><div class="ds">예약 · 치료 중</div></div><button class="act">발생 처리</button></div>
+      </div>
+      <div class="group">취소 1건</div>
+      <div class="rows">
+        <div class="row cancel"><span class="tm">16:00</span><div style="min-width:0"><div class="nm">고객 E</div><div class="ds">예약 취소 · 예정 시각 보존</div></div><span class="pill">취소</span></div>
+      </div>
+    </section>
+    <aside class="detail" data-screen="schedule" aria-labelledby="h-sd">
+      <p class="t-cap">선택한 일정</p>
+      <h2 id="h-sd" class="t-title" style="margin-top:4px">고객 A · 09:00 예약</h2>
+      <div style="margin-top:8px;display:flex;gap:6px"><span class="pill warn">지연 1시간</span><span class="pill info">예정</span></div>
+      <div class="sec" style="margin-top:12px">
+        <dl class="kv"><dt>예정 시각</dt><dd class="num">2026.12.10 (수) 09:00</dd><dt>상태</dt><dd>예정 · 발생 처리 전</dd><dt>진행 단계</dt><dd>치료 중</dd><dt>담당</dt><dd>김예시</dd></dl>
+      </div>
+      <div class="sec">
+        <h3 class="t-body">발생 시각</h3>
+        <div class="choice"><label class="on"><input type="radio" name="occ" checked> 지금</label><label><input type="radio" name="occ"> 예정 시각 09:00</label></div>
+        <p class="t-sub" style="margin-top:8px">처리 후 5초 안에 되돌릴 수 있어요.</p>
+      </div>
+      <div class="sec">
+        <h3 class="t-body">최근 기록</h3>
+        <ul class="tl" style="margin-top:6px">
+          <li><span class="d">12.09</span><span>다음 일정 조정을 요청해요.</span></li>
+          <li><span class="d">12.02</span><span>상태 변화 없음.</span></li>
+          <li><span class="d">11.24</span><span style="color:var(--color-text-tertiary)">예약 취소 · 발생 기록 없음</span></li>
+        </ul>
+      </div>
+      <div class="foot"><button class="btn">고객 상세</button><button class="btn">기록 작성</button><button class="btn primary">발생 처리</button></div>
+    </aside>
+
+    <!-- customers -->
+    <section class="list" data-screen="customers" aria-labelledby="h-c" hidden>
+      <div class="head"><div><p class="t-cap">담당 고객</p><h1 id="h-c" class="t-hero">고객 <span class="num" style="color:var(--color-text-tertiary);font-weight:600">4</span></h1></div></div>
+      <label class="search"><svg width="20" height="20" style="color:var(--color-text-tertiary)"><use href="#i-search"/></svg><input placeholder="고객 이름으로 찾기" aria-label="고객 이름 검색"></label>
+      <div class="chips"><button class="chip" aria-pressed="true">최근 연락순</button><button class="chip" aria-pressed="false">다음 일정 있음</button><button class="chip" aria-pressed="false">지연 있음</button></div>
+      <div class="rows">
+        <div class="crow sel"><span class="avatar">A</span><div style="min-width:0"><div class="nm">고객 A <span class="pill brand">치료 중</span></div><div class="mt">최근 연락 2일 전</div></div><div class="nx"><b class="late">12.10 09:00</b>지연</div></div>
+        <div class="crow"><span class="avatar">B</span><div style="min-width:0"><div class="nm">고객 B <span class="pill info">상담 중</span></div><div class="mt">최근 연락 오늘</div></div><div class="nx"><b>12.11 15:30</b>다음 일정</div></div>
+        <div class="crow"><span class="avatar">C</span><div style="min-width:0"><div class="nm">고객 C <span class="pill">관심</span></div><div class="mt">최근 연락 9일 전</div></div><div class="nx"><b style="color:var(--color-text-tertiary)">—</b>일정 없음</div></div>
+        <div class="crow"><span class="avatar">D</span><div style="min-width:0"><div class="nm">고객 D <span class="pill ok">종결</span></div><div class="mt">최근 연락 3주 전</div></div><div class="nx"><b style="color:var(--color-text-tertiary)">—</b>종결</div></div>
+      </div>
+    </section>
+    <aside class="detail" data-screen="customers" aria-labelledby="h-cd" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div><h2 id="h-cd" class="t-hero">고객 A</h2><p class="t-sub num" style="margin-top:4px">010-****-12 · 19**.**.** (마스킹)</p></div>
+        <button class="btn ghost">수정</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px"><button class="btn primary" style="flex:1">기록 작성</button><button class="btn" style="flex:1">AI에게 묻기</button></div>
+      <div class="sec" style="margin-top:20px">
+        <div style="display:flex;justify-content:space-between"><h3 class="t-body">진행 단계</h3><span class="t-cap">3 / 4</span></div>
+        <div class="stages" aria-label="진행 단계: 치료 중"><i class="done"></i><i class="done"></i><i class="cur"></i><i></i></div>
+        <div class="stl"><span>관심</span><span>상담 중</span><span class="cur">치료 중</span><span>종결</span></div>
+      </div>
+      <div class="sec">
+        <h3 class="t-body">다음 일정</h3>
+        <ul class="tl" style="margin-top:6px">
+          <li><span class="d" style="color:var(--color-status-warning-fg);font-weight:600">12.10 09:00</span><span>예약 · <b style="color:var(--color-status-warning-fg)">예정 시각 지남</b></span></li>
+          <li><span class="d">12.16 14:00</span><span>예약 · 예정</span></li>
+        </ul>
+      </div>
+      <div class="sec">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h3 class="t-body">최근 8주 기록 수</h3><span class="t-cap">주 단위</span></div>
+        <div class="stat"><div><b>1.5건</b>주 평균</div><div><b>3건</b>최다 (6주 전)</div><div><b>1회</b>기록 없는 주</div></div>
+        <svg viewBox="0 0 480 140" width="100%" role="img" aria-label="최근 8주 기록 수: 1,3,2,1,0,2,1,2건" style="margin-top:12px;overflow:visible">
+          <g font-size="11" fill="#5b6673" font-family="system-ui">
+            <line x1="28" x2="480" y1="110" y2="110" stroke="#d1d6db"/>
+            <line x1="28" x2="480" y1="74" y2="74" stroke="#e5e8eb"/><line x1="28" x2="480" y1="38" y2="38" stroke="#e5e8eb"/>
+            <line x1="28" x2="480" y1="83" y2="83" stroke="#007974" stroke-dasharray="4 4"/>
+            <text x="478" y="78" text-anchor="end" fill="#00605c" font-weight="600">평균 1.5</text>
+            <text x="0" y="114">0</text><text x="0" y="78">1.5</text><text x="0" y="42">3</text>
+          </g>
+          <g fill="#9fcfcb">
+            <rect x="40" y="86" width="36" height="24" rx="4"/><rect x="96" y="38" width="36" height="72" rx="4" fill="#007974"/><rect x="152" y="62" width="36" height="48" rx="4"/><rect x="208" y="86" width="36" height="24" rx="4"/><rect x="264" y="108" width="36" height="2"/><rect x="320" y="62" width="36" height="48" rx="4"/><rect x="376" y="86" width="36" height="24" rx="4"/><rect x="432" y="62" width="36" height="48" rx="4"/>
+          </g>
+          <g font-size="11" fill="#5b6673" text-anchor="middle" font-family="system-ui"><text x="58" y="128">10.19</text><text x="114" y="128">10.26</text><text x="170" y="128">11.02</text><text x="226" y="128">11.09</text><text x="282" y="128">11.16</text><text x="338" y="128">11.23</text><text x="394" y="128">11.30</text><text x="450" y="128" font-weight="700" fill="#191f28">12.07</text>
+          <text x="114" y="32" font-weight="700" fill="#00605c">3</text><text x="282" y="102">0</text></g>
+        </svg>
+      </div>
+      <div class="sec">
+        <h3 class="t-body">타임라인</h3>
+        <ul class="tl" style="margin-top:6px">
+          <li><span class="d">12.09</span><span>기록 · 다음 일정 조정을 요청해요.</span></li>
+          <li><span class="d">12.02</span><span>기록 · 상태 변화 없음.</span></li>
+          <li><span class="d">11.24</span><span style="color:var(--color-text-tertiary)">예약 취소 · 예정 시각 보존</span></li>
+        </ul>
+      </div>
+    </aside>
+    </div>
+  </div>
+  <nav class="tabbar" aria-label="주 메뉴">
+    <a href="#" data-nav="schedule"><svg width="22" height="22"><use href="#i-cal"/></svg>일정</a>
+    <a href="#" data-nav="customers"><svg width="22" height="22"><use href="#i-user"/></svg>고객</a>
+  </nav>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div class="auth" id="auth" hidden>
+  <section class="brandside" aria-label="Carelog 소개">
+    <span class="ring"></span><span class="ring r2"></span>
+    <div class="logo"><svg width="32" height="32" style="color:#fff;--x:0"><use href="#mark"/></svg>Carelog</div>
+    <div class="claim">
+      <h2>지연된 일정부터,<br>처리까지 한 화면에서</h2>
+      <p>예정·발생·취소 상태가 한눈에 보여요.<br>기록 초안은 검토한 뒤에만 저장돼요.</p>
+      <div class="preview" aria-hidden="true">
+        <div class="pr"><b>09:00</b><span>고객 A</span><span class="lt" style="margin-left:auto">지연</span></div>
+        <div class="pr"><b>11:00</b><span>고객 C</span><span class="lt" style="margin-left:auto">지연</span></div>
+        <div class="pr"><b>14:00</b><span>고객 D</span><span style="margin-left:auto;opacity:.8">예정</span></div>
+      </div>
+    </div>
+    <p class="legal">화면 데이터는 모두 예시예요.</p>
+  </section>
+  <section class="formside">
+    <div class="mbrand"><div class="logo"><svg width="28" height="28" style="color:#fff"><use href="#mark"/></svg>Carelog</div><p>지연된 일정부터, 처리까지 한 화면에서</p></div>
+    <div class="formtop"><a href="#">← 처음으로</a><a href="#">EN</a></div>
+    <form class="form" onsubmit="return false" aria-labelledby="h-l">
+      <h1 id="h-l">로그인</h1>
+      <p class="lead">워크스페이스 계정으로 로그인해 주세요.</p>
+      <div class="field"><label for="em">이메일</label><div class="in"><input id="em" type="email" value="[redacted]"></div></div>
+      <div class="field"><label for="pw">비밀번호</label><div class="in"><input id="pw" type="password" value="password12"><button type="button" class="btn ghost" style="min-height:36px;padding:0 4px">표시</button></div></div>
+      <button class="btn primary" type="submit">로그인</button>
+      <p class="alt">계정이 없나요? <a href="#">회원가입</a></p>
+    </form>
+  </section>
+</div>
+
+<!-- ============ SPEC (outside product frame) ============ -->
+<section class="spec" aria-label="구현 명세 (제품 아님)">
+  <h2>상태 견본 (정상 화면에서 분리됨)</h2>
+  <div class="grid">
+    <div class="card"><h3>일정 · 로딩</h3><p>1초 넘으면 스켈레톤. 지연 기준: 계약 확인 중 (Carelog Main).</p></div>
+    <div class="card"><h3>일정 · 빈 상태</h3><p>오늘 예정된 일정이 없어요. 다음 예정은 목요일 14:00이에요. [예정 일정 추가]</p></div>
+    <div class="card"><h3>일정 · 오류</h3><p>일정을 불러오지 못했어요. [다시 시도]</p></div>
+    <div class="card"><h3>일정 · 오프라인</h3><p>연결이 없어요. 마지막으로 본 일정을 보여 드려요. (설계 의도. 오프라인 저장은 계약 없음)</p></div>
+    <div class="card"><h3>일정 · 권한 없음</h3><p>이 고객 일정은 담당자만 볼 수 있어요.</p></div>
+    <div class="card"><h3>고객 · 검색 결과 없음</h3><p>"검색어"와 일치하는 고객이 없어요. 철자를 확인하거나 새 고객을 등록해요.</p></div>
+    <div class="card"><h3>고객 상세 · 부분 실패</h3><p>일부 기록을 불러오지 못했어요. 표시된 내용은 오래됐을 수 있어요. 입력 중인 메모는 그대로 남아요. [다시 불러오기]</p></div>
+    <div class="card"><h3>로그인 · 오류</h3><p>이메일 또는 비밀번호가 맞지 않아요. 입력한 이메일은 그대로 남아요.</p></div>
+  </div>
+  <h2>열린 계약 항목 (Carelog Main 확인 중)</h2>
+  <ul>
+    <li>발생 시각 기본값 — 화면은 v0.3 추천 "지금 + 되돌리기"를 기본 선택으로 표시. 계약 확인 중.</li>
+    <li>고객 검색 범위 — 이름만 (연락처·생년월일·주소는 암호화되어 검색 불가). 계약 확인 중.</li>
+    <li>정렬·필터 범위 — 추천: 최근 연락순 기본값 유지. 계약 확인 중.</li>
+    <li>AI 초안 진입점 — 고객 상세 "AI에게 묻기"만 유지. 계약 확인 중.</li>
+    <li>768 rail 여부 — v0.4는 &lt;1024 하단 탭(제안). responsive-layout R1과 다름, 확인 필요.</li>
+  </ul>
+  <h2>폭 · 토큰 (제안 — 미확정)</h2>
+  <ul><li>레일 232px, 상세 패널 min(560px, 40%), 콘텐츠 최대 1680px, 로그인 폼 400px, 브랜드 면 46%/55% — 모두 제안.</li>
+  <li>정본 충돌 2건 유지: Light brand border #9fcfcb, Dark brand border #2a6b65 (열린 결정).</li></ul>
+</section>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('chrome')==='0') document.body.classList.add('nochrome');
+  if(q.get('mode')==='spec') document.body.classList.add('specmode');
+  function show(s){
+    document.getElementById('auth').hidden = s!=='login';
+    document.getElementById('app').hidden = s==='login';
+    document.querySelectorAll('[data-screen]').forEach(function(e){e.hidden=e.dataset.screen!==s;});
+    document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===s) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');});
+    document.querySelectorAll('.demo [data-s]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===s));});
+  }
+  document.addEventListener('click',function(e){
+    var n=e.target.closest('[data-nav]'); if(n){e.preventDefault();show(n.dataset.nav);}
+    var d=e.target.closest('.demo [data-s]'); if(d) show(d.dataset.s);
+    if(e.target.id==='specbtn'){var on=document.body.classList.toggle('specmode');e.target.setAttribute('aria-pressed',String(on));}
+  });
+  show(q.get('screen')||'schedule');
+})();
+</script>
+</body>
+</html>

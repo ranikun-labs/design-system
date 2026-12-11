@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dev AI MCP · v0.4 대표 화면 (Landing · 연결 홈)</title>
+<!--
+  토큰 출처: tokens/foundation.tokens.json palette + semantic.light 매핑값 재사용. 새 토큰 파일 없음.
+  | 값 | 출처 | 상태 |
+  | accent #1d64d8 / hover #174fb0 / subtle #e8f0fd | foundation palette.blue.500/600/50 | 제안 — 미확정 (Dev AI 브랜드 토큰 없음) |
+  | slate 중립 #191f28 ~ #f2f4f6 | semantic.light text/line/surface | 토큰 값 |
+  | 상태 ok/warn/bad/info | semantic.light status.* | 토큰 값 |
+  | 헤드라인 52px / 40px / 30px | font.size 스케일 밖 | 제안 — 미확정 |
+  | 데모 바 높이 44px, 사이드바 232px, 콘텐츠 최대 1200px(1920+) | 레이아웃 | 제안 — 미확정 |
+  | 그림자 0 24px 48px -12px rgba(15,23,42,.18) | elevation 토큰 없음 | 제안 — 미확정 |
+  | mono 스택 ui-monospace, SFMono-Regular, Menlo, Consolas | font.family.mono 토큰 없음 | 제안 — 미확정 |
+-->
+<style>
+:root{color-scheme:light;
+--bg-page:#f2f4f6;--surface:#ffffff;--inset:#f7f8fa;--inset2:#f2f4f6;
+--t1:#191f28;--t2:#333d4b;--t3:#4e5968;--t4:#5b6673;
+--line:#e5e8eb;--border:#d1d6db;
+--ok:#0a6b3b;--ok-bg:#e5f4ec;--warn:#8a4a00;--warn-bg:#fff1d6;--bad:#c42336;--bad-bg:#fdebed;--info:#2a4f86;--info-bg:#e9eff8;
+--accent:#1d64d8;--accent-h:#174fb0;--accent-bg:#e8f0fd;
+--sans:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:var(--t2);background:var(--surface);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,select{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+code,.mono{font-family:var(--mono);font-size:.92em}
+h1,h2,h3{color:var(--t1);margin:0;letter-spacing:-0.02em}
+p{margin:0}
+.nb{white-space:nowrap}
+
+/* ---------- 데모 바 (제품 밖, 1줄 ≤48px) ---------- */
+.demo{position:sticky;top:0;z-index:50;height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#191f28;color:#d1d6db;font-size:13px;overflow-x:auto;white-space:nowrap}
+.demo b{color:#fff;font-weight:600;margin-right:4px}
+.demo .sep{width:1px;height:20px;background:#3a4048;margin:0 4px}
+.demo button,.demo select{height:28px;border:1px solid #3a4048;background:transparent;color:#d1d6db;border-radius:6px;padding:0 10px;cursor:pointer}
+.demo select{background:#22262b}
+.demo button[aria-pressed=true]{background:#f2f4f6;color:#191f28;border-color:#f2f4f6}
+.demo .hint{color:#98a2ad;margin-left:auto}
+body.nochrome .demo{display:none}
+
+/* ---------- 고지 띠 (화면당 1회) ---------- */
+.notice{font-size:12px;color:var(--warn);background:var(--warn-bg);text-align:center;padding:5px 12px;border-bottom:1px solid #f3dfb5}
+
+/* ---------- 공통 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:8px;border:1px solid transparent;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-h)}
+.btn.primary:disabled{background:var(--border);color:var(--t4);cursor:not-allowed}
+.btn.secondary{background:var(--surface);color:var(--t1);border-color:var(--border)}
+.btn.ghost{background:transparent;color:var(--t2)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.neutral{background:var(--inset2);color:var(--t3)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.info{background:var(--accent-bg);color:var(--accent-h)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--t4)}
+.dot.ok{background:var(--ok)}.dot.warn{background:#c97a00}.dot.bad{background:var(--bad)}.dot.idle{background:#8b95a1}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--t1);letter-spacing:-0.02em;font-size:16px}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--t1);display:grid;place-items:center;color:#fff;font-style:normal;font-family:var(--mono);font-size:11px}
+.logo small{font-weight:500;color:var(--t4);font-size:13px;letter-spacing:0}
+
+/* 코드 블록 */
+.code{border:1px solid var(--line);border-radius:10px;background:var(--inset);overflow:hidden;position:relative}
+.code header{display:flex;align-items:center;justify-content:space-between;height:40px;padding:0 8px 0 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--t4)}
+.code pre{margin:0;padding:14px;font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--t1);white-space:pre-wrap;overflow-wrap:anywhere}
+.code .k{color:var(--accent-h)}.code .s{color:var(--ok)}
+
+/* ---------- LANDING ---------- */
+.lp-nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;border-bottom:1px solid var(--line);max-width:1440px;margin:0 auto}
+.lp-nav nav{display:flex;gap:4px;align-items:center}
+.lp-nav nav a{color:var(--t3);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px}
+.lp-wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center;padding:80px 0 88px}
+.eyebrow{display:flex;gap:8px;align-items:center;margin-bottom:20px}
+.hero h1{font-size:52px;line-height:1.15;font-weight:700;letter-spacing:-0.025em}
+.hero .lead{margin-top:20px;font-size:17px;color:var(--t3);max-width:30em}
+.cta{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.cta .btn{height:44px;padding:0 20px}
+.honest{margin-top:32px;border-top:1px solid var(--line);font-size:14px}
+.honest div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.honest dt{color:var(--t1);font-weight:600;display:flex;align-items:center;gap:8px}
+.honest dd{margin:0;color:var(--t3)}
+/* 앱 스크린샷 프레임 */
+.shot{border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 24px 48px -12px rgba(15,23,42,.18),0 2px 6px rgba(15,23,42,.05);overflow:hidden}
+.shot .bar{height:32px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--inset)}
+.shot .bar span{width:9px;height:9px;border-radius:50%;background:#d1d6db}
+.shot .bar em{margin-left:10px;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--t4)}
+.shot .in{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:300px}
+.shot aside{border-right:1px solid var(--line);background:var(--inset);padding:14px 10px;font-size:12px}
+.shot aside .logo{font-size:13px;margin-bottom:14px}.shot aside .logo i{width:18px;height:18px;font-size:9px}
+.shot aside p{padding:6px 8px;border-radius:6px;color:var(--t3)}
+.shot aside p.on{background:var(--surface);color:var(--t1);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.shot .main{padding:18px 20px}
+.shot .crumb{font-size:12px;color:var(--t4)}
+.shot .st{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.shot .st .row1{display:flex;align-items:center;gap:8px}
+.shot .st .name{font-size:20px;font-weight:700;color:var(--t1);letter-spacing:-0.02em}
+.shot .kv{margin-top:10px;font-size:12px}
+.shot .kv div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.shot .kv span:first-child{color:var(--t4)}
+.shot .kv span:last-child{color:var(--t1)}
+/* 작동 방식 흐름도 */
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.sec-head h2{font-size:30px;line-height:1.25}
+.sec-head p{color:var(--t3);font-size:15px;max-width:34em;margin-top:8px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.flow li{list-style:none;padding:22px 24px;position:relative;background:var(--surface)}
+.flow li+li{border-left:1px solid var(--line)}
+.flow li+li::before{content:"→";position:absolute;left:-12px;top:22px;width:22px;height:22px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--t4)}
+.flow .n{font-family:var(--mono);font-size:12px;color:var(--accent-h);font-weight:600}
+.flow h3{font-size:17px;margin-top:6px}
+.flow .who{font-size:13px;color:var(--t4);font-family:var(--mono);margin-top:2px}
+.flow p{font-size:14px;color:var(--t3);margin-top:10px}
+.flow-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.flow-foot .note{font-size:14px;color:var(--t3)}
+.flow-foot .note b{color:var(--t1)}
+/* 지원 클라이언트 표 */
+.ctable{width:100%;border-collapse:collapse;font-size:14px}
+.ctable th{font-size:12px;color:var(--t4);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--border)}
+.ctable td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);color:var(--t2)}
+.ctable td.nm{font-weight:600;color:var(--t1)}
+.ctable td .mono{color:var(--t3)}
+.legend{font-size:13px;color:var(--t4);margin-top:12px}
+.lp-foot{padding:28px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--t4);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- 연결 홈 (앱 셸) ---------- */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 25px);background:var(--bg-page)}
+body:not(.nochrome) .app{min-height:calc(100vh - 69px)}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.side .logo{padding:4px 8px 16px}
+.side a{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:6px;color:var(--t3);text-decoration:none;font-size:14px}
+.side a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.side a[aria-current=page]{background:var(--inset2);color:var(--t1);font-weight:600}
+.side .grow{flex:1}
+.side .ws{border-top:1px solid var(--line);padding:12px 8px 0;font-size:12px;color:var(--t4)}
+.top{height:56px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.top .crumb{font-size:14px;color:var(--t4)}.top .crumb b{color:var(--t1);font-weight:600}
+.acct{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--t3)}
+.ws-sel{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:6px;color:var(--t1);background:var(--surface)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--info-bg);color:var(--info);display:grid;place-items:center;font-weight:700;font-size:12px}
+.page{padding:28px;max-width:1360px}
+.page h1{font-size:24px;line-height:1.3}
+.page .sub{color:var(--t3);font-size:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;margin-top:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.panel>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.panel>header h2{font-size:16px}
+.panel .pad{padding:20px}
+/* 상태 카드 (주인공) */
+.status{padding:24px;border-left:4px solid var(--state-c,#8b95a1)}
+.status .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.status .lbl{font-size:13px;color:var(--t4);display:flex;align-items:center;gap:8px}
+.status .state{display:flex;align-items:center;gap:12px;margin-top:6px}
+.status .state .dot{width:12px;height:12px;box-shadow:0 0 0 4px var(--state-bg,#f2f4f6)}
+.status .state b{font-size:30px;line-height:1.2;color:var(--t1);letter-spacing:-0.02em;font-weight:700}
+.status .desc{margin-top:8px;color:var(--t3);font-size:14px}
+.status .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.kv2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--line)}
+.kv2 div{padding:12px 16px 0 0}
+.kv2 dt{font-size:12px;color:var(--t4)}
+.kv2 dd{margin:2px 0 0;font-size:14px;color:var(--t1);font-weight:500}
+.steprows{margin-top:16px;border-top:1px solid var(--line)}
+.steprows div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.steprows span{color:var(--t3)}
+.alert{margin-top:16px;padding:10px 14px;border-radius:8px;font-size:14px}
+.alert.warn{background:var(--warn-bg);color:var(--warn)}.alert.bad{background:var(--bad-bg);color:var(--bad)}
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;height:56px;padding:0 20px;border-bottom:1px solid var(--line)}
+.crow:last-of-type{border-bottom:0}
+.crow b{color:var(--t1);font-weight:600;font-size:14px;display:block;line-height:1.3}
+.crow .mono{font-size:12px;color:var(--t4)}
+.foot-legend{padding:12px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--t4)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;padding:14px 20px;font-size:14px;font-weight:600;color:var(--t1);list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--t4)}
+.faq details[open] summary::after{content:"–"}
+.faq .ans{padding:0 20px 14px;font-size:14px;color:var(--t3)}
+.faq ul{margin:0;padding-left:18px}
+.tabbar{display:none}
+
+/* ---------- 넓은 화면 (제안) ---------- */
+@media (min-width:1800px){
+  .hero h1{font-size:60px}
+  .lp-wrap{max-width:1440px}
+  .lp-nav{max-width:1600px}
+  .page{max-width:1480px}
+  .grid{grid-template-columns:minmax(0,1fr) 380px}
+}
+@media (min-width:2400px){
+  body.lp{background:linear-gradient(var(--inset),var(--inset)) no-repeat; }
+  .lp-wrap{max-width:1600px}
+  .hero{padding:120px 0}
+}
+
+/* ---------- 태블릿 이하 ---------- */
+@media (max-width:1080px){
+  .hero{grid-template-columns:1fr;gap:40px}
+  .grid,.twocol{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .lp-nav{padding:0 16px}.lp-nav nav a{display:none}
+  .lp-wrap{padding:0 16px}
+  .hero{padding:40px 0 48px}
+  .hero h1{font-size:32px}
+  .hero .lead{font-size:15px}
+  .cta .btn{flex:1}
+  .honest div{grid-template-columns:1fr;gap:2px}
+  .shot .in{grid-template-columns:1fr}.shot aside{display:none}
+  .sec{padding:48px 0}
+  .sec-head{display:block}.sec-head h2{font-size:24px}
+  .flow{grid-template-columns:1fr}
+  .flow li+li{border-left:0;border-top:1px solid var(--line)}
+  .flow li+li::before{content:"↓";left:24px;top:-12px}
+  .flow-foot{grid-template-columns:1fr}
+  .ctable th:nth-child(2),.ctable td:nth-child(2){display:none}
+  /* 앱 셸: 사이드바 → 하단 탭 */
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:0 16px}.top .crumb{display:none}.top .mlogo{display:inline-flex!important}
+  .acct .ws-sel{white-space:nowrap}.acct .ws-sel span.wsname{display:inline-block;max-width:84px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+  .page{padding:20px 16px}
+  .page h1{font-size:22px}
+  .status{padding:18px}
+  .status .head{flex-direction:column}
+  .status .acts{justify-content:flex-start;width:100%}.status .acts .btn{flex:1}
+  .status .state b{font-size:26px}
+  .kv2{grid-template-columns:1fr}
+  .kv2 div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .kv2 dd{margin:0;text-align:right}
+  .crow{padding:0 16px}
+  .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;bottom:0;left:0;right:0;height:60px;background:var(--surface);border-top:1px solid var(--line);z-index:10}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--t4);text-decoration:none;gap:2px}
+  .tabbar a[aria-current=page]{color:var(--accent-h);font-weight:600}
+  .tabbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+}
+.mlogo{display:none!important}
+
+/* ---------- Spec 모드 (제품 밖 패널) ---------- */
+.spec{display:none;background:#f7f8fa;border-top:4px solid #191f28;padding:32px;font-size:14px}
+body.specmode .spec{display:block}
+.spec h2{font-size:18px;margin:0 0 12px}
+.spec h3{font-size:15px;margin:20px 0 8px}
+.spec table{border-collapse:collapse;width:100%;max-width:1100px;background:#fff}
+.spec th,.spec td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.spec th{background:var(--inset2);color:var(--t1)}
+.spec .prop{display:inline-block;font-size:12px;border:1px dashed var(--t4);border-radius:6px;padding:0 6px;color:var(--t3)}
+</style>
+</head>
+<body>
+<div class="demo" role="toolbar" aria-label="데모 컨트롤 (제품 아님)">
+  <b>Dev AI · v0.4 데모</b>
+  <button data-screen="landing">Landing</button>
+  <button data-screen="home">연결 홈</button>
+  <span class="sep"></span>
+  <label for="st">상태</label>
+  <select id="st">
+    <option value="idle">미연결</option>
+    <option value="warming">서버 준비 중</option>
+    <option value="registered">연결 등록됨 · 첫 호출 대기</option>
+    <option value="failed">연결 실패</option>
+    <option value="noperm">권한 없음</option>
+  </select>
+  <span class="sep"></span>
+  <button id="specbtn">Spec 패널</button>
+  <span class="hint">브랜드 강조색 = 제안 — 미확정 · ?chrome=0 숨김</span>
+</div>
+
+<div id="product"></div>
+
+<section class="spec" id="spec" aria-label="구현 명세 (제품 밖)"></section>
+
+<script>
+const Q = new URLSearchParams(location.search);
+const ST = { screen: Q.get('screen')||'landing', state: Q.get('state')||'idle', spec: Q.get('mode')==='spec' };
+if(Q.get('chrome')==='0') document.body.classList.add('nochrome');
+
+const NOTICE = '<div class="notice" role="note">예시 데이터 · 실제 미지원 기능 포함</div>';
+const CFG = '{\n  <span class="k">"mcpServers"</span>: {\n    <span class="k">"dev-ai"</span>: {\n      <span class="k">"url"</span>: <span class="s">"https://mcp.example.com"</span>\n    }\n  }\n}';
+const ICON = {
+  link:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+  doc:'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'
+};
+function codeBlock(title){
+  return '<div class="code"><header><span>'+title+'</span><button class="btn secondary sm" type="button">복사</button></header><pre aria-label="설정 예시">'+CFG+'</pre></div>';
+}
+
+/* 상태 정의 — v0.3 CONN과 동일 의미. 중복 배지 제거: 상태명 1개 + 설명 1줄 */
+const CONN = {
+  idle:{t:'미연결', c:'idle', col:'#8b95a1', bg:'#f2f4f6', d:'사용 중인 클라이언트를 골라 연결을 시작하세요.', last:'없음'},
+  warming:{t:'서버 준비 중', c:'warn', col:'#c97a00', bg:'#fff1d6', d:'서버를 깨우는 중입니다. 보통 몇 초 걸리며, 완료 시각은 예측하지 않습니다.', last:'2026-12-10 09:42'},
+  registered:{t:'연결 등록됨', c:'ok', col:'#0a6b3b', bg:'#e5f4ec', d:'설정이 저장되었습니다. 첫 요청에 응답이 와야 연결이 확인됩니다.', last:'2026-12-10 09:42'},
+  failed:{t:'연결 실패', c:'bad', col:'#c42336', bg:'#fdebed', d:'등록을 끝내지 못했습니다.', last:'2026-12-10 09:42'},
+  noperm:{t:'권한 없음', c:'warn', col:'#c97a00', bg:'#fff1d6', d:'Beta 승인 전에는 연결할 수 없습니다.', last:'없음'}
+};
+
+/* ================= LANDING ================= */
+function landing(){
+  const shot = '<figure class="shot" aria-label="제품 화면 미리보기: 연결 홈" style="margin:0">'
+    + '<div class="bar" aria-hidden="true"><span></span><span></span><span></span><em>app.devai.example / connect</em></div>'
+    + '<div class="in"><aside aria-hidden="true"><div class="logo"><i>&gt;_</i>Dev AI</div><p class="on">연결</p><p>문서</p><p>설정</p></aside>'
+    + '<div class="main"><div class="crumb">연결 · Claude</div>'
+    + '<div class="st"><div class="row1"><span class="dot ok"></span><span class="name">연결 등록됨</span></div>'
+    + '<div class="kv"><div><span>연결 주소</span><span class="mono">mcp.example.com</span></div>'
+    + '<div><span>연결 등록</span><span>완료</span></div>'
+    + '<div><span>첫 호출</span><span>응답 대기</span></div></div></div>'
+    + '<div style="margin-top:12px">'+codeBlock('설정 예시 (토큰 없음)').replace('btn secondary sm','btn secondary sm" tabindex="-1')+'</div>'
+    + '</div></div></figure>';
+
+  return NOTICE
+  + '<header class="lp-nav"><div class="logo"><i>&gt;_</i>Dev AI <small>MCP</small></div>'
+  + '<nav aria-label="랜딩"><a href="#how">작동 방식</a><a href="#clients">지원 클라이언트</a><button class="btn ghost sm">로그인</button><button class="btn primary sm">Beta 신청</button></nav></header>'
+  + '<main class="lp-wrap">'
+  + '<section class="hero"><div>'
+  +   '<div class="eyebrow"><span class="tag info">Private Beta</span><span style="font-size:13px;color:var(--t4)">초대받은 개발자만</span></div>'
+  +   '<h1><span class="nb">개발 규칙과 작업 기준을</span><br><span class="nb">Claude·ChatGPT에</span> <span class="nb">연결합니다</span></h1>'
+  +   '<p class="lead">여러 AI 도구에서 같은 개발 규칙을 조회하려는 개발자를 위한 서비스입니다. 연결하면 AI 대화에서 규칙과 작업 기준을 불러올 수 있습니다.</p>'
+  +   '<div class="cta"><button class="btn primary">Beta 신청</button><button class="btn secondary">작동 방식 보기</button></div>'
+  +   '<dl class="honest" aria-label="지금 상태">'
+  +     '<div><dt><span class="dot ok"></span>지금 되는 것</dt><dd>지원이 확인된 원격 MCP 연결. 초대받은 개발자만 사용합니다.</dd></div>'
+  +     '<div><dt><span class="dot idle"></span>아직 안 되는 것</dt><dd>로컬 파일·Hook·Worker 연동, 결제, 공개 가입.</dd></div>'
+  +     '<div><dt><span class="dot idle"></span>대기 안내</dt><dd>승인되면 초대 메일을 보냅니다. 대기 기간은 정해지지 않았습니다.</dd></div>'
+  +   '</dl></div>'
+  +   shot
+  + '</section>'
+
+  + '<section class="sec" id="how"><div class="sec-head"><div><h2>작동 방식</h2><p>클라이언트 → MCP → 우리 서비스 순서로 요청이 전달됩니다. 연결 전에 권한 동의(OAuth)를 거칩니다.</p></div></div>'
+  +   '<ol class="flow" style="margin:0;padding:0" aria-label="연결 흐름 3단계">'
+  +     '<li><div class="n">01 · 주소 추가</div><h3>클라이언트</h3><div class="who">Claude · ChatGPT</div><p>설정 주소를 클라이언트의 MCP 설정에 넣습니다. 토큰은 넣지 않습니다.</p></li>'
+  +     '<li><div class="n">02 · 권한 동의</div><h3>MCP</h3><div class="who">연결 규격 · 요청 전달</div><p>요청 앱과 권한 범위를 확인하고 허용합니다. 거부하면 연결되지 않습니다.</p></li>'
+  +     '<li><div class="n">03 · 첫 호출 확인</div><h3>우리 서비스</h3><div class="who">개발 규칙 · 작업 기준</div><p>첫 요청에 응답이 와야 "첫 호출 확인됨"으로 표시합니다. 등록만으로는 완료가 아닙니다.</p></li>'
+  +   '</ol>'
+  +   '<div class="flow-foot">'+codeBlock('클라이언트 연결 설정 예시 (토큰 없음)')
+  +     '<p class="note"><b>주소만 넣습니다.</b> 토큰은 권한 동의 후 클라이언트가 받으며, 설정 파일에 붙여 넣지 않습니다.</p></div>'
+  + '</section>'
+
+  + '<section class="sec" id="clients"><div class="sec-head"><div><h2>지원 클라이언트</h2><p>허용 목록 기준입니다. 실제 호출 성공 기록이 있어야 "확인됨"으로 바뀝니다.</p></div></div>'
+  +   '<table class="ctable"><thead><tr><th style="width:28%">클라이언트</th><th>요청 주소</th><th style="width:22%">상태</th></tr></thead><tbody>'
+  +     '<tr><td class="nm">Claude</td><td><span class="mono">claude.ai</span></td><td><span class="tag warn">실제 지원 확인 필요</span></td></tr>'
+  +     '<tr><td class="nm">ChatGPT</td><td><span class="mono">chatgpt.com</span></td><td><span class="tag warn">실제 지원 확인 필요</span></td></tr>'
+  +   '</tbody></table>'
+  +   '<p class="legend">확인됨 = 실제 호출 성공 기록 있음 · 확인 필요 = 허용 목록에만 있음 · 미지원 = 확인 결과 안 됨</p>'
+  + '</section>'
+  + '<footer class="lp-foot"><span class="logo" style="font-size:14px"><i>&gt;_</i>Dev AI</span><span>요금 정보는 이번 범위에서 제외합니다.</span></footer>'
+  + '</main>';
+}
+
+/* ================= 연결 홈 ================= */
+function home(){
+  const s = ST.state, c = CONN[s];
+  const dis = (s==='noperm'||s==='warming');
+  let extra = '';
+  if(s==='registered') extra = '<div class="steprows"><div><span>연결 등록</span><span class="tag ok">완료</span></div><div><span>첫 호출 · 첫 요청 응답을 받으면 확인됩니다</span><span class="tag warn">응답 대기</span></div></div>';
+  if(s==='failed') extra = '<div class="alert bad" role="alert">권한 동의가 끝나지 않았거나 설정 주소가 다릅니다. 설정을 확인한 뒤 다시 연결하세요.</div>';
+  if(s==='noperm') extra = '<div class="alert warn">Beta 승인 상태만으로는 연결을 열 수 없습니다. 승인 후 권한 동의 단계에서 연결을 허용합니다.</div>';
+  const primary = s==='failed' ? '다시 연결' : '권한 동의로 이동';
+
+  const status = '<section class="panel status" style="--state-c:'+c.col+';--state-bg:'+c.bg+'" aria-labelledby="stname">'
+    + '<div class="head"><div><div class="lbl">연결 상태</div>'
+    + '<div class="state"><span class="dot '+c.c+'" aria-hidden="true"></span><b id="stname">'+c.t+'</b></div>'
+    + '<p class="desc">'+c.d+'</p></div>'
+    + '<div class="acts"><button class="btn secondary">연결 결과 보기</button><button class="btn primary"'+(dis?' disabled':'')+'>'+primary+'</button></div></div>'
+    + '<dl class="kv2"><div><dt>연결 주소</dt><dd class="mono">mcp.example.com</dd></div>'
+    + '<div><dt>마지막 상태 보고</dt><dd class="mono">'+c.last+'</dd></div>'
+    + '<div><dt>클라이언트</dt><dd>Claude · ChatGPT</dd></div>'
+    + '<div><dt>인증</dt><dd>권한 동의(OAuth) 후 발급</dd></div></dl>'
+    + extra + '</section>';
+
+  const clients = '<section class="panel"><header><h2>지원 클라이언트</h2><span style="font-size:12px;color:var(--t4)">허용 목록 기준</span></header>'
+    + '<div class="crow"><div><b>Claude</b><span class="mono">claude.ai</span></div><span class="tag warn">실제 지원 확인 필요</span></div>'
+    + '<div class="crow"><div><b>ChatGPT</b><span class="mono">chatgpt.com</span></div><span class="tag warn">실제 지원 확인 필요</span></div>'
+    + '<div class="foot-legend">호출 성공 기록이 있어야 "확인됨"으로 바뀝니다.</div></section>';
+
+  const cfg = '<section class="panel"><header><h2>클라이언트 설정</h2></header><div class="pad">'
+    + '<p style="font-size:14px;color:var(--t3);margin-bottom:12px">토큰은 권한 동의 뒤 클라이언트가 받습니다. 여기에 붙여 넣지 마세요.</p>'
+    + codeBlock('설정 예시 (토큰 없음)') + '</div></section>';
+
+  const faq = '<aside class="panel faq" aria-label="문서 · 문제 해결"><header><h2>문서 · 문제 해결</h2></header>'
+    + '<details open><summary>설정 주소는 무엇인가요?</summary><div class="ans">클라이언트가 Dev AI MCP 서버를 찾는 주소입니다. 이 예시 주소는 계정과 무관하며 토큰을 포함하지 않습니다.</div></details>'
+    + '<details><summary>토큰은 어디서 받나요?</summary><div class="ans">권한 동의를 허용하면 클라이언트가 받습니다. 이 화면이나 설정 파일에 직접 넣지 않습니다.</div></details>'
+    + '<details><summary>연결이 안 되면</summary><div class="ans"><ul><li>설정 주소가 예시와 같은지 확인하세요.</li><li>권한 동의를 끝까지 마쳤는지 확인하세요.</li><li>서버 준비 중이면 몇 초 뒤 다시 시도하세요.</li></ul></div></details>'
+    + '<details><summary>지원 여부는 어떻게 정하나요?</summary><div class="ans">허용 목록에 있고 실제 호출 성공 기록이 있을 때만 "확인됨"으로 표시합니다. 지금은 확인 전입니다.</div></details>'
+    + '</aside>';
+
+  const nav = (tag)=> '<a href="#" aria-current="page">'+ICON.link+(tag?'<span>연결</span>':'연결')+'</a><a href="#">'+ICON.doc+(tag?'<span>문서</span>':'문서')+'</a><a href="#">'+ICON.gear+(tag?'<span>설정</span>':'설정')+'</a>';
+
+  return NOTICE + '<div class="app">'
+    + '<nav class="side" aria-label="주 메뉴"><div class="logo"><i>&gt;_</i>Dev AI</div>'+nav(false)+'<div class="grow"></div><div class="ws">Private Beta</div></nav>'
+    + '<div><header class="top"><div class="crumb"><span class="mlogo logo"><i>&gt;_</i></span>내 워크스페이스 / <b>연결</b></div><span class="mlogo logo"><i>&gt;_</i>Dev AI</span>'
+    + '<div class="acct"><span class="ws-sel"><span class="wsname">개인 워크스페이스</span> ▾</span><span class="avatar" aria-label="계정: [redacted]">U</span></div></header>'
+    + '<main class="page"><h1>MCP 연결</h1><p class="sub">AI 클라이언트에 Dev AI를 연결하고 상태를 확인합니다.</p>'
+    + '<div class="grid"><div>'+status+'<div class="twocol">'+clients+cfg+'</div></div>'+faq+'</div></main></div>'
+    + '</div><nav class="tabbar" aria-label="주 메뉴 (모바일)">'+nav(true)+'</nav>';
+}
+
+/* ================= Spec 패널 (v0.3 명세·계약 이동, 제품 밖) ================= */
+const CONTRACTS = [
+  ['초대 유효 기간 (TTL)','계약 확인 중 (RPL-464 결정 1)','추천: 72시간, 1회 사용. 버리는 것: 무기한 링크.'],
+  ['재발급','계약 확인 중 (RPL-464 결정 2)','추천: Owner 승인 후에만.'],
+  ['계정 차단 방식','계약 확인 중 (RPL-464 결정 3, RPL-447)','추천: 상태 차단 + refresh 세션 삭제.'],
+  ['OAuth 로그인 방식','계약 확인 중 (RPL-282, RPL-448 선행)','D2 채택. RPL-448 spike 실측 후 확정. 이 시안은 전제 상태.'],
+  ['클라이언트 등록','결정 기록 있음 (RPL-282, 2026-12-08)','CIMD + 허용 목록.'],
+  ['로그인 UI 변경 금지 vs 동의 화면','계약 확인 중 (RPL-292)','추천: 동의 화면은 별도, 기존 로그인 그대로.'],
+  ['지원 클라이언트 검증','확인 필요 (검증 전)','claude.ai, chatgpt.com은 허용 목록에만 있음.'],
+  ['첫 호출 확인됨의 정의','제안 — 계약 없음','응답을 받은 시점에만 표시. 요청 전송만으로는 표시하지 않음.']
+];
+function spec(){
+  return '<h2>구현 명세 · 계약 메모 (제품 화면 아님)</h2>'
+  + '<p>v0.3 명세·상태 견본을 제품 프레임 밖으로 옮겼습니다. 화면: Landing(상태 정직형) · MCP 연결 홈 <span class="prop">제안 — 계약 없음</span></p>'
+  + '<h3>연결 홈 상태</h3><table><tr><th>상태</th><th>표시</th><th>주요 행동</th></tr>'
+  + Object.entries(CONN).map(([k,v])=>'<tr><td class="mono">'+k+'</td><td>'+v.t+' — '+v.d+'</td><td>'+((k==='noperm'||k==='warming')?'권한 동의 비활성':(k==='failed'?'다시 연결':'권한 동의로 이동'))+'</td></tr>').join('')
+  + '</table><p style="margin-top:8px">등록 완료와 첫 호출 확인은 두 행으로 나눕니다. "첫 호출 확인됨"은 응답을 받은 뒤에만 표시합니다(연결 결과 화면 담당). 대기 상한은 계약 확인 중.</p>'
+  + '<h3>계약 상태</h3><table><tr><th>항목</th><th>상태</th><th>추천 / 메모</th></tr>'
+  + CONTRACTS.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('') + '</table>'
+  + '<h3>토큰</h3><table><tr><th>역할</th><th>값</th><th>상태</th></tr>'
+  + '<tr><td>강조(accent)</td><td>palette.blue.500 #1d64d8 / 600 #174fb0 / 50 #e8f0fd</td><td><span class="prop">제안 — 미확정</span></td></tr>'
+  + '<tr><td>중립</td><td>semantic.light slate (text/line/surface)</td><td>토큰 값</td></tr>'
+  + '<tr><td>헤드라인 52/60px, 사이드바 232px, 그림자, mono 스택</td><td>토큰 없음</td><td><span class="prop">제안 — 미확정</span></td></tr></table>';
+}
+
+function render(){
+  document.getElementById('product').innerHTML = ST.screen==='home' ? home() : landing();
+  document.body.classList.toggle('lp', ST.screen!=='home');
+  document.body.classList.toggle('specmode', ST.spec);
+  document.getElementById('spec').innerHTML = spec();
+  document.querySelectorAll('[data-screen]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.screen===ST.screen));
+  document.getElementById('specbtn').setAttribute('aria-pressed', ST.spec);
+  const sel = document.getElementById('st'); sel.value = ST.state; sel.disabled = ST.screen!=='home';
+}
+document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>{ST.screen=b.dataset.screen;render();});
+document.getElementById('st').onchange=e=>{ST.state=e.target.value;render();};
+document.getElementById('specbtn').onclick=()=>{ST.spec=!ST.spec;render();};
+render();
+</script>
+</body>
+</html>

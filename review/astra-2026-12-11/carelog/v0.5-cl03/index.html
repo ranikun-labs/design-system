@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carelog 일정 작업 큐 시안 v0.5 (예시 데이터)</title>
+<!-- v0.4 일정 화면 발전안. 색은 v0.4 Teal 값 + design-system carelog-b·semantic 토큰 값만. 새 색·새 토큰 없음. 토큰 밖 값은 NOTES.md 참고. -->
+<style>
+:root{
+  --color-bg-page:#f2f4f6; --color-surface-card:#ffffff; --color-surface-inset:#f2f4f6; --color-surface-control:#e9ecef;
+  --color-text-strong:#191f28; --color-text-body:#333d4b; --color-text-secondary:#4e5968; --color-text-tertiary:#5b6673;
+  --color-line-divider:#e5e8eb; --color-line-border:#d1d6db; --color-line-control:#8b95a1;
+  --color-brand-strong:#007974; --color-brand-deep:#00605c; --color-brand-subtle:#d9f1ef; --color-brand-on-strong:#ffffff; --color-focus:#007974;
+  --color-status-success-fg:#0a6b3b; --color-status-success-bg:#e5f4ec;
+  --color-status-warning-fg:#8a4a00; --color-status-warning-bg:#fff1d6;
+  --color-status-info-fg:#2a4f86; --color-status-info-bg:#e9eff8;
+  --color-status-neutral-fg:#4e5968; --color-status-neutral-bg:#e9ecef;
+  --radius-card:16px; --radius-control:10px; --radius-badge:6px; --rail:232px;
+  --seg-shadow:0 1px 3px rgba(25,31,40,.12);
+}
+:root[data-theme=dark]{
+  --color-bg-page:#0f1114; --color-surface-card:#1a1d21; --color-surface-inset:#22262b; --color-surface-control:#2a2f35;
+  --color-text-strong:#f2f4f6; --color-text-body:#d1d6db; --color-text-secondary:#b4bcc5; --color-text-tertiary:#98a2ad;
+  --color-line-divider:#2a2f35; --color-line-border:#3a4048; --color-line-control:#7f8995;
+  --color-brand-strong:#3cb7ab; --color-brand-deep:#8fe0d6; --color-brand-subtle:#0f2e2c; --color-brand-on-strong:#0b1220; --color-focus:#3cb7ab;
+  --color-status-success-fg:#5fd08f; --color-status-success-bg:#12301f;
+  --color-status-warning-fg:#f0b44c; --color-status-warning-bg:#33260c;
+  --color-status-info-fg:#8fb2ea; --color-status-info-bg:#172538;
+  --color-status-neutral-fg:#b4bcc5; --color-status-neutral-bg:#2a2f35;
+  --seg-shadow:0 0 0 1px #3a4048;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--color-bg-page);color:var(--color-text-body);font:400 14px/21px "Pretendard Variable",system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.t-hero{font:700 28px/36px "Pretendard Variable",system-ui,sans-serif;letter-spacing:-.02em;color:var(--color-text-strong)}
+.t-title{font:700 20px/28px "Pretendard Variable",system-ui,sans-serif;letter-spacing:-.015em;color:var(--color-text-strong)}
+.t-sub{font:400 13px/19px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-secondary)}
+.t-cap{font:600 12px/17px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-tertiary)}
+.notice{font:600 12px/17px "Pretendard Variable",system-ui,sans-serif;color:var(--color-status-warning-fg);background:var(--color-status-warning-bg);padding:4px 12px;text-align:center}
+
+.app{display:flex;min-height:calc(100vh - 25px)}
+.rail{width:var(--rail);flex:none;background:var(--color-surface-card);border-right:1px solid var(--color-line-divider);display:flex;flex-direction:column;padding:20px 14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px/24px "Pretendard Variable",system-ui,sans-serif;letter-spacing:-.02em;color:var(--color-text-strong)}
+.ws{margin:18px 0 14px;padding:10px 12px;border:1px solid var(--color-line-divider);border-radius:var(--radius-control);display:flex;justify-content:space-between;align-items:center}
+.nav a{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:var(--radius-control);color:var(--color-text-secondary);text-decoration:none;font-weight:600}
+.nav a[aria-current=page]{background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+.nav .cnt{margin-left:auto;font-size:12px;color:var(--color-status-warning-fg);background:var(--color-status-warning-bg);border-radius:var(--radius-badge);padding:0 6px}
+.user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--color-line-divider)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--color-brand-subtle);color:var(--color-brand-deep);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.wrap{flex:1;display:flex;min-height:0;max-width:1680px;width:100%}
+.tabbar,.mtop,.back{display:none}
+
+.list{flex:1;min-width:0;padding:28px 32px 40px}
+.detail{width:min(560px,40%);flex:none;background:var(--color-surface-card);border-left:1px solid var(--color-line-divider);padding:28px 28px 24px;display:flex;flex-direction:column}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.prog{display:flex;gap:16px;font-size:13px;color:var(--color-text-secondary)}
+.prog b{font:700 16px/22px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-strong);display:block}
+.prog .w b{color:var(--color-status-warning-fg)}
+.btn{min-height:44px;padding:0 16px;border-radius:var(--radius-control);border:1px solid var(--color-line-border);background:var(--color-surface-card);color:var(--color-text-strong);font-weight:600}
+.btn.primary{background:var(--color-brand-strong);border-color:var(--color-brand-strong);color:var(--color-brand-on-strong)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--color-brand-deep)}
+
+.weekwrap{position:relative;margin-bottom:24px}
+.week{display:flex;background:var(--color-surface-control);border-radius:var(--radius-control);padding:3px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.week::-webkit-scrollbar{display:none}
+.week button{flex:1 0 64px;min-height:48px;border:0;background:transparent;border-radius:var(--radius-badge);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:16px}
+.week button b{font:600 13px/18px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-strong)}
+.week button small{font-size:12px;color:var(--color-text-tertiary)}
+.week button[aria-pressed=true]{background:var(--color-surface-card);box-shadow:var(--seg-shadow)}
+.week button[aria-pressed=true] b{color:var(--color-brand-deep)}
+.cue{display:none}
+
+.group{font:600 12px/17px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-tertiary);margin:20px 0 6px;display:flex;gap:6px}
+.group.warn{color:var(--color-status-warning-fg)}
+.rows{background:var(--color-surface-card);border-radius:var(--radius-card);overflow:hidden}
+.row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border-bottom:1px solid var(--color-line-divider);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row.late{background:var(--color-status-warning-bg)}
+.row.sel{box-shadow:inset 3px 0 0 var(--color-brand-strong)}
+.row .tm{font:700 16px/22px "Pretendard Variable",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--color-text-strong)}
+.row .nm{font:700 16px/22px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ds{font-size:13px;line-height:18px;color:var(--color-text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.late .ds{color:var(--color-status-warning-fg);font-weight:600}
+.row.done .tm,.row.done .nm{color:var(--color-text-secondary)}
+.row.cancel .tm,.row.cancel .nm{color:var(--color-text-tertiary);text-decoration:line-through;font-weight:600}
+.row .act{min-height:44px;padding:0 14px;border-radius:var(--radius-control);border:1px solid var(--color-line-border);background:var(--color-surface-card);font-weight:600;font-size:13px;color:var(--color-text-strong)}
+.pill{display:inline-block;font:600 12px/18px "Pretendard Variable",system-ui,sans-serif;padding:1px 8px;border-radius:var(--radius-badge);background:var(--color-status-neutral-bg);color:var(--color-status-neutral-fg);white-space:nowrap}
+.pill.info{background:var(--color-status-info-bg);color:var(--color-status-info-fg)}
+.pill.ok{background:var(--color-status-success-bg);color:var(--color-status-success-fg)}
+.pill.warn{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.more{display:block;width:100%;min-height:44px;border:0;background:transparent;color:var(--color-brand-deep);font-weight:600;font-size:13px}
+
+/* detail: work steps */
+.steps{display:flex;gap:6px;margin-top:16px;list-style:none;padding:0}
+.steps li{flex:1;font:600 12px/17px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-tertiary);padding-top:8px;border-top:3px solid var(--color-surface-control)}
+.steps li.done{color:var(--color-text-secondary);border-top-color:var(--color-line-control)}
+.steps li.cur{color:var(--color-brand-deep);border-top-color:var(--color-brand-strong)}
+.sec{padding:20px 0;border-top:1px solid var(--color-line-divider)}
+.sec.first{border-top:0;padding-top:16px}
+.sec h3{font:700 15px/22px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-strong);display:flex;align-items:center;gap:8px}
+.kv{display:grid;grid-template-columns:96px 1fr;row-gap:8px;font-size:14px;margin-top:16px}
+.kv dt{color:var(--color-text-tertiary)} .kv dd{margin:0;color:var(--color-text-strong);font-weight:600}
+.choice{display:flex;gap:8px;margin-top:10px}
+.choice label{flex:1;display:flex;min-width:0;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--color-line-border);border-radius:var(--radius-control);font-weight:600;cursor:pointer}
+.choice label.on{border-color:var(--color-brand-strong);background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+.choice input{accent-color:var(--color-brand-strong)}
+.sugg{font:600 12px/18px "Pretendard Variable",system-ui,sans-serif;color:var(--color-brand-deep);background:var(--color-brand-subtle);border-radius:var(--radius-badge);padding:1px 8px;white-space:nowrap}
+.summary{margin-top:10px;font-size:14px;line-height:22px;color:var(--color-text-body)}
+.summary a,.link{color:var(--color-brand-deep);font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.field{margin-top:12px}
+.field label{display:block;font:600 13px/18px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-secondary);margin-bottom:6px}
+.field textarea,.field input{width:100%;border:1px solid var(--color-line-control);border-radius:var(--radius-control);background:var(--color-surface-card);padding:10px 12px;font-size:14px;line-height:22px;color:var(--color-text-strong);resize:vertical}
+.field input{min-height:44px}
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{margin-top:6px;font-size:12px;line-height:17px;color:var(--color-text-tertiary)}
+.next{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;margin-top:10px;padding:10px 14px;background:var(--color-surface-inset);border-radius:var(--radius-control);min-height:56px}
+.next .tm{font:700 16px/22px "Pretendard Variable",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--color-text-strong)}
+.locked{opacity:1}
+.locked .body{display:none}
+.pv{font-size:13px;line-height:19px;color:var(--color-text-tertiary);margin-top:4px}
+.locked .pv{display:block}.pv{display:none}
+.kv2{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 12px;margin-top:14px;font-size:13px}
+.kv2 dt{color:var(--color-text-tertiary)}.kv2 dd{margin:0;color:var(--color-text-strong);font-weight:600}
+.locked h3{color:var(--color-text-tertiary)}
+.foot{margin-top:auto;display:flex;gap:8px;padding-top:16px;border-top:1px solid var(--color-line-divider);position:sticky;bottom:0;background:var(--color-surface-card)}
+.foot .btn{flex:1}
+.status{font-size:13px;color:var(--color-text-secondary);margin-top:8px;min-height:19px}
+
+@media (max-width:1023px){
+  .rail{display:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;height:60px;background:var(--color-surface-card);border-top:1px solid var(--color-line-divider);z-index:40}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:600 12px/16px "Pretendard Variable",system-ui,sans-serif;color:var(--color-text-tertiary);text-decoration:none}
+  .tabbar a[aria-current=page]{color:var(--color-brand-deep)}
+  .main{padding-bottom:60px}
+  .mtop{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 16px;background:var(--color-surface-card);border-bottom:1px solid var(--color-line-divider)}
+  .list{padding:20px 16px 24px}
+  .detail{display:none;width:100%;border-left:0;padding:16px 16px 16px}
+  body.mdetail .list{display:none}
+  body.mdetail .detail{display:flex}
+  .foot{position:static}
+  .back{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 4px -4px;padding:0 4px;border:0;background:transparent;color:var(--color-brand-deep);font-weight:600}
+  .head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:14px}
+  .prog{gap:14px}.prog b{display:inline;margin-right:4px}
+}
+@media (max-width:767px){
+  .week button{flex:0 0 72px}
+  .cue{display:flex;position:absolute;right:0;top:0;bottom:0;width:56px;align-items:center;justify-content:flex-end;padding-right:6px;border-radius:0 var(--radius-control) var(--radius-control) 0;background:linear-gradient(90deg,transparent,var(--color-surface-control) 60%);pointer-events:none;font-size:16px;color:var(--color-text-secondary)}
+  .fieldrow{grid-template-columns:1fr}
+}
+
+.spec{display:none;background:var(--color-surface-card);border-top:4px solid var(--color-text-strong);padding:24px 32px 48px}
+body.specmode .spec{display:block}
+.spec h2{font-size:18px;margin:20px 0 8px;color:var(--color-text-strong)}
+.spec table{border-collapse:collapse;width:100%;font-size:13px}
+.spec td,.spec th{border-bottom:1px solid var(--color-line-divider);padding:6px 8px;text-align:left;vertical-align:top}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="notice">예시 데이터 · 실제 미지원 기능 포함</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="currentColor"/><path d="M8 15.5l4 4 8-10" stroke="var(--color-brand-on-strong)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20c1.2-4 4-5.5 7.5-5.5s6.3 1.5 7.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <aside class="rail" aria-label="주 메뉴">
+    <div class="logo"><svg width="28" height="28" style="color:var(--color-brand-strong)"><use href="#mark"/></svg>Carelog</div>
+    <div class="ws"><div><div class="t-cap">워크스페이스</div><div style="font-weight:600;color:var(--color-text-strong)">예시 재활센터</div></div><span aria-hidden="true">⌄</span></div>
+    <nav class="nav">
+      <a href="#" aria-current="page"><svg width="20" height="20"><use href="#i-cal"/></svg>일정<span class="cnt num" id="navlate">지연 3</span></a>
+      <a href="#"><svg width="20" height="20"><use href="#i-user"/></svg>고객<span class="t-cap num" style="margin-left:auto">42</span></a>
+    </nav>
+    <div class="user"><span class="avatar">김</span><div><div style="font-weight:600;color:var(--color-text-strong)">김예시</div><div class="t-cap">치료사</div></div></div>
+  </aside>
+  <div class="main">
+    <div class="mtop"><div class="logo"><svg width="24" height="24" style="color:var(--color-brand-strong)"><use href="#mark"/></svg>Carelog</div><span class="avatar">김</span></div>
+    <div class="wrap">
+      <section class="list" aria-labelledby="h-s">
+        <div class="head">
+          <div><p class="t-cap">12월 10일 수요일</p><h1 id="h-s" class="t-hero">오늘 일정 <span class="num" style="color:var(--color-text-tertiary);font-weight:600">13</span></h1></div>
+          <div class="prog num" aria-label="오늘 진행"><div class="w"><b id="c-late">3</b>지연</div><div><b id="c-plan">5</b>예정</div><div><b id="c-done">4</b>완료</div></div>
+        </div>
+        <div class="weekwrap">
+          <div class="week" role="group" aria-label="이번 주">
+            <button aria-pressed="false"><b>8일 월</b><small class="num">9건</small></button>
+            <button aria-pressed="false"><b>9일 화</b><small class="num">11건</small></button>
+            <button aria-pressed="true"><b>10일 수</b><small class="num">오늘 · 13건</small></button>
+            <button aria-pressed="false"><b>11일 목</b><small class="num">12건</small></button>
+            <button aria-pressed="false"><b>12일 금</b><small class="num">10건</small></button>
+            <button aria-pressed="false"><b>13일 토</b><small class="num">4건</small></button>
+            <button aria-pressed="false"><b>14일 일</b><small>없음</small></button>
+          </div>
+          <span class="cue" aria-hidden="true">›</span>
+        </div>
+        <div id="groups"></div>
+      </section>
+
+      <aside class="detail" aria-labelledby="h-sd" id="detail">
+        <button class="back" id="back">‹ 일정 목록</button>
+        <p class="t-cap">선택한 일정 · <span id="qpos" class="num"></span></p>
+        <h2 id="h-sd" class="t-title" style="margin-top:4px"></h2>
+        <div style="display:flex;gap:6px;margin-top:8px" id="badges"></div>
+        <dl class="kv2 num"><dt>연락처</dt><dd id="ph"></dd><dt>진행 단계</dt><dd id="stg"></dd><dt>담당</dt><dd>김예시</dd><dt>최근 방문</dt><dd>12.03</dd></dl>
+        <ol class="steps" aria-label="처리 단계"><li id="st1">1 발생 처리</li><li id="st2">2 기록 작성</li><li id="st3">3 다음 일정</li></ol>
+
+        <div class="sec first">
+          <h3>지난 기록 요약 <span class="sugg num">제안 · 기록 3건 근거</span></h3>
+          <p class="summary" id="sum"></p>
+          <a class="link" href="#">원문 기록 3건 보기 ›</a>
+        </div>
+
+        <div class="sec" id="s-occur">
+          <h3>발생 시각</h3>
+          <div class="choice" role="radiogroup">
+            <label class="on"><input type="radio" name="t" checked>지금 <span class="num" style="font-weight:400">10:12</span></label>
+            <label><input type="radio" name="t"><span>예정 시각 <span class="num" id="sched"></span></span></label>
+          </div>
+          <p class="status" id="occst" role="status" aria-live="polite">발생 처리 후 이 자리에서 바로 기록을 써요.</p>
+        </div>
+
+        <div class="sec" id="s-rec">
+          <h3>기록 작성</h3>
+          <p class="pv">발생 처리 후 열려요: 방문일 자동 입력 · 제안 초안 · 제목</p>
+          <div class="body">
+            <div class="fieldrow">
+              <div class="field"><label for="f-date">방문일</label><input id="f-date" class="num" value="2026. 12. 10. 10:12"></div>
+              <div class="field"><label for="f-t">제목</label><input id="f-t" value="정기 재활 세션"></div>
+            </div>
+            <div class="field">
+              <label for="f-body" style="display:flex;justify-content:space-between;align-items:center"><span>내용</span><span class="sugg num">제안 초안 · 기록 3건 근거</span></label>
+              <textarea id="f-body" rows="4">어깨 가동 범위 운동 20분 진행. 지난주 대비 통증 호소 줄어듦. 다음 세션에서 강도 한 단계 올릴 예정.</textarea>
+              <p class="hint" id="hint">제안 초안은 아직 저장되지 않았어요. 고친 뒤 저장해야 기록으로 남아요.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec" id="s-next">
+          <h3>다음 일정 <span class="sugg">제안 · 주 1회 주기</span></h3>
+          <p class="pv">기록 저장 후: 다음 예약 제안 · 이어서 처리할 일정</p>
+          <div class="body">
+            <div class="next"><span class="tm">12.17</span><div><div style="font-weight:700;color:var(--color-text-strong)" id="nxname"></div><div class="t-sub num">12월 17일 수요일 <span id="nxtm"></span> · 예약</div></div><button class="btn ghost">일정 만들기</button></div>
+            <p class="hint">이어서 처리할 일정: <b id="qnext" style="color:var(--color-text-strong)"></b></p>
+          </div>
+        </div>
+
+        <div class="foot">
+          <button class="btn" id="b-sec">고객 상세</button>
+          <button class="btn primary" id="b-main">발생 처리</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<nav class="tabbar" aria-label="주 메뉴"><a href="#" aria-current="page"><svg width="22" height="22"><use href="#i-cal"/></svg>일정</a><a href="#"><svg width="22" height="22"><use href="#i-user"/></svg>고객</a></nav>
+
+<section class="spec" aria-label="계약 메모 (제품 화면 아님)">
+  <h2>계약 상태 (Spec 모드 · 제품 화면 아님)</h2>
+  <table>
+    <tr><th>항목</th><th>시안 표현</th><th>실제 상태</th></tr>
+    <tr><td>발생 처리</td><td>지금/예정 시각 선택 후 처리</td><td>재사용 후보: <code>/occur</code> (direction.md 인용, 이번에 재확인 안 함)</td></tr>
+    <tr><td>기록 저장</td><td>같은 패널에서 저장</td><td>기존 journal API 재사용 <b>후보</b>: <code>POST /relations/{id}/journals</code>. FE 없음. 저장 성공·충돌·결과 모름 응답 코드 미확인</td></tr>
+    <tr><td>저장 충돌·결과 미확인 표현</td><td>시안에 없음</td><td>미구현. design-system save-outcome 규칙 적용 예정</td></tr>
+    <tr><td>되돌리기</td><td>문구 없음(v0.4의 "5초 되돌리기" 제거)</td><td>되돌리기 API 확인 못 함</td></tr>
+    <tr><td>AI 요약·초안·다음 일정 제안</td><td>"제안" 라벨 + 근거 건수</td><td>AI 계약 없음. 고정 예시 문장. 건강 정보 전송 범위 Owner 결정 전</td></tr>
+    <tr><td>다음 일정 만들기</td><td>제안 1건 + 버튼</td><td>생성 API 재사용 후보, 제안 기준 미정</td></tr>
+    <tr><td>발생 전 기록 허용</td><td>발생 처리 전엔 기록 접힘</td><td>제품 결정 필요</td></tr>
+  </table>
+</section>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  document.documentElement.dataset.theme=q.get('theme')==='dark'?'dark':'light';
+  if(q.get('mode')==='spec') document.body.classList.add('specmode');
+  var notes=['지난주 대비 통증 감소, 가동 범위 운동 위주','보행 훈련 진행, 피로 호소 있음','상담 후 치료 계획 조정 요청','균형 운동 반복, 변화 적음'];
+  var D=[
+   {t:'09:00',c:'고객 A07',s:'late',d:'예약 · 1시간 12분 지남',st:'치료 중'},
+   {t:'09:30',c:'고객 A15',s:'late',d:'예약 · 42분 지남',st:'치료 중'},
+   {t:'10:00',c:'고객 A22',s:'late',d:'예약 · 12분 지남',st:'상담 중'},
+   {t:'11:00',c:'고객 A03',s:'plan',d:'예약 · 치료 중'},
+   {t:'13:00',c:'고객 A31',s:'plan',d:'예약 · 상담 중'},
+   {t:'14:00',c:'고객 A11',s:'plan',d:'예약 · 치료 중'},
+   {t:'15:30',c:'고객 A26',s:'plan',d:'예약 · 치료 중'},
+   {t:'17:00',c:'고객 A40',s:'plan',d:'예약 · 관심'},
+   {t:'08:00',c:'고객 A02',s:'done',d:'발생 08:04 · 기록 저장됨'},
+   {t:'08:30',c:'고객 A18',s:'done',d:'발생 08:31 · 기록 저장됨'},
+   {t:'08:40',c:'고객 A29',s:'done',d:'발생 08:45 · 기록 없음'},
+   {t:'08:50',c:'고객 A35',s:'done',d:'발생 08:52 · 기록 저장됨'},
+   {t:'12:00',c:'고객 A09',s:'cancel',d:'예약 취소 · 예정 시각 보존'}];
+  var sel=0, step=q.get('step')==='record'?2:1, showDone=false;
+  var DRAFT=document.getElementById('f-body').value, HINT=document.getElementById('hint').textContent;
+  function row(e,i){
+    var cls='row'+(e.s==='late'?' late':'')+(e.s==='done'?' done':'')+(e.s==='cancel'?' cancel':'')+(i===sel?' sel':'');
+    var tail=e.s==='done'?'<span class="pill ok">완료</span>':e.s==='cancel'?'<span class="pill">취소</span>':'<button class="act" data-i="'+i+'">'+(i===sel?'처리 중':'처리')+'</button>';
+    return '<div class="'+cls+'" data-i="'+i+'" tabindex="0" role="button" aria-pressed="'+(i===sel)+'"><span class="tm num">'+e.t+'</span><div style="min-width:0"><div class="nm">'+e.c+'</div><div class="ds num">'+e.d+'</div></div>'+tail+'</div>';
+  }
+  function render(){
+    var g={late:[],plan:[],done:[],cancel:[]};D.forEach(function(e,i){g[e.s].push([e,i]);});
+    var h='';
+    if(g.late.length) h+='<div class="group warn num">지연 '+g.late.length+'건 · 먼저 처리해요</div><div class="rows">'+g.late.map(function(x){return row(x[0],x[1]);}).join('')+'</div>';
+    h+='<div class="group num">이어서 예정 '+g.plan.length+'건</div><div class="rows">'+g.plan.map(function(x){return row(x[0],x[1]);}).join('')+'</div>';
+    var dn=showDone?g.done:g.done.slice(0,2);
+    h+='<div class="group num">완료 '+g.done.length+'건</div><div class="rows">'+dn.map(function(x){return row(x[0],x[1]);}).join('')+(showDone?'':'<button class="more num" id="more">완료 '+(g.done.length-2)+'건 더 보기</button>')+'</div>';
+    h+='<div class="group num">취소 '+g.cancel.length+'건</div><div class="rows">'+g.cancel.map(function(x){return row(x[0],x[1]);}).join('')+'</div>';
+    document.getElementById('groups').innerHTML=h;
+    ['late','plan','done'].forEach(function(k){document.getElementById('c-'+k).textContent=g[k].length;});
+    document.getElementById('navlate').textContent='지연 '+g.late.length;
+    var e=D[sel];
+    document.getElementById('h-sd').textContent=e.c+' · '+e.t+' 예약';
+    document.getElementById('sched').textContent=e.t;
+    var open=g.late.concat(g.plan).map(function(x){return x[1];});
+    var pos=open.indexOf(sel);
+    document.getElementById('qpos').textContent=open.length?'남은 '+open.length+'건 중 '+(pos+1)+'번째':'남은 일정 없음';
+    document.getElementById('badges').innerHTML=(e.s==='late'?'<span class="pill warn">'+e.d.split(' · ')[1].replace(' 지남','')+' 지연</span>':'')+(step>1?'<span class="pill ok">발생 처리됨</span>':'<span class="pill info">예정</span>');
+    document.getElementById('sum').textContent='최근 3회: '+notes[sel%4]+'. 12.03 기록에서 다음 세션 강도 조정 언급.';
+    var nx=open.length?open[(pos+1)%open.length]:-1;
+    document.getElementById('qnext').textContent=nx<0?'없음':D[nx].t+' '+D[nx].c+(D[nx].s==='late'?' (지연)':'');
+    document.getElementById('nxname').textContent=e.c; document.getElementById('nxtm').textContent=e.t;
+    document.getElementById('st1').className=step>1?'done':'cur';
+    document.getElementById('st2').className=step===2?'cur':'';
+    document.getElementById('st3').className=step===2?'':'';
+    document.getElementById('s-occur').hidden=step>1;
+    document.getElementById('s-rec').classList.toggle('locked',step<2);
+    document.getElementById('s-next').classList.toggle('locked',step<2);
+    document.getElementById('ph').textContent='010-****-12'+String(10+sel).slice(-2);document.getElementById('stg').textContent=e.st||e.d.split(' · ')[1];
+    var bm=document.getElementById('b-main');bm.disabled=e.s==='done';bm.textContent=e.s==='done'?'처리 완료':(step<2?'발생 처리':'기록 저장 후 다음 일정');
+    document.getElementById('b-sec').textContent=step<2?'고객 상세':'나중에 쓰기';
+  }
+  document.addEventListener('click',function(ev){
+    if(ev.target.id==='more'){showDone=true;render();return;}
+    if(ev.target.id==='back'){document.body.classList.remove('mdetail');return;}
+    if(ev.target.id==='b-main'){
+      if(step<2){step=2;}
+      else{D[sel].s='done';D[sel].d='발생 10:12 · 기록 저장됨';var o=D.map(function(e,i){return [e,i];}).filter(function(x){return x[0].s==='late'||x[0].s==='plan';});sel=o.length?o[0][1]:sel;step=1;}
+      render();return;
+    }
+    var r=ev.target.closest('.row[data-i]');
+    if(r){var i=+r.dataset.i; if(D[i].s==='late'||D[i].s==='plan'){if(i!==sel){sel=i;step=1;var ta=document.getElementById('f-body');var dirty=ta.value!==DRAFT;ta.value=DRAFT;document.getElementById('hint').textContent=dirty?'저장하지 않은 기록은 남지 않아요. 입력 중이던 내용은 지워졌어요.':HINT;}document.body.classList.add('mdetail');render();}}
+  });
+  document.addEventListener('change',function(ev){if(ev.target.name==='t'){document.querySelectorAll('.choice label').forEach(function(l){l.classList.toggle('on',l.contains(ev.target));});}});
+  if(q.get('s')==='detail') document.body.classList.add('mdetail');
+  render();
+})();
+</script>
+</body>
+</html>
