@@ -17,11 +17,13 @@
 | Carelog | v0.5 승인본 (78e1) | `carelog/v0.5-approved/index.html` | Owner가 시각 방향을 승인한 원본 |
 | devai(oh-my-ai) | v0.4 | `devai/v0.4/index.html`, `devai/captures/v0.4-cap-home-1440.png`, `devai/captures/v0.4-cap-landing-1440.png`, `devai/captures/v0.4-cap-home-375.png`, `devai/captures/v0.4-cap-landing-375.png` | 랜딩·홈 캡처 |
 
+Carelog는 범용 고객·일정·기록 CRM이며, 물리치료는 첫 적용 사례다.
+
 ## 2. 자료 표
 
 구분 값: 승인 정본 / 연구 후보 / 시안 / 검증 / 검수 기록 / 로컬 전용 patch.
 sha256은 이 폴더에 **실제로 들어간 파일**의 앞 12자리다. 개인정보 치환을 거친 파일은 원본 해시가 다르다(비고 참고).
-이 폴더 안 파일은 상대경로로 본다. 커밋 후 SHA 고정 URL은 PR이 없으므로 브랜치 HEAD 기준(`claude/astra-design-review`)으로 연다.
+이 폴더 안 파일은 상대경로로 본다. 원격에서 열 때는 브랜치명(이동 가능)이 아니라 이 패키지가 들어간 커밋 전체 SHA로 고정한 주소를 쓴다.
 
 | 구분 | 제품 | 파일 | sha256 | 비고 |
 |------|------|------|--------|------|
@@ -39,7 +41,7 @@ sha256은 이 폴더에 **실제로 들어간 파일**의 앞 12자리다. 개�
 | 검증 | Carelog | `carelog/verify/cl03-verify.md`, `carelog/verify/cl04-verify.md` | (md) | cl03·cl04 측정 결과 |
 | 검증 | Carelog | `carelog/verify/wireframe-visual-regression-case.md`, `carelog/verify/contract-candidates.md` | (md) | 와이어 회귀 사례, 계약 후보 |
 | 연구 후보 (우리 분석) | 공통 | `research/01-confluence-research-draft.md`, `research/02-skill-and-jira-proposal.md`, `research/research-README.md` | (md) | 외부 사이트 화면 캡처 없이 우리 분석만 |
-| 기준 v0.1 (승인된 기준선) | devai | `devai/v0.1/ranikun-product-baseline.html`, `devai/v0.1/baseline-handoff.md` | 4da55e635703 | 원본 a26099a380 |
+| 탐색 기준선(승인 미확인) | devai | `devai/v0.1/ranikun-product-baseline.html`, `devai/v0.1/baseline-handoff.md` | 4da55e635703 | 원본 a26099a380(업로드 원본 해시 일치). 승인 근거 없음: handoff 상태 'Owner 검토 전', design-system 로그(`--all --grep`)에 승인 커밋 없음 |
 | 시안 v0.2 | devai | `devai/v0.2/index.html` | c69f8d34f52f | 원본 41953eef829b |
 | 시안 v0.4 | devai | `devai/v0.4/index.html`, `devai/v0.4/BRIEF-v04.md`, `devai/v0.4/NOTES.md` | c71970a2df54 | 원본 607a5d5e5aa0 |
 | 원격 정본 (design-system) | 공통 | 아래 3절 링크 | (원격) | origin/dev 기준 |
@@ -50,6 +52,8 @@ sha256은 이 폴더에 **실제로 들어간 파일**의 앞 12자리다. 개�
 | 검수 결과 | Finance | `finance/decision/review-v05-result.md`, `finance/decision/delta-v05-result.md`, `finance/decision/delta-r1-result.md` | (md) | 상세 3절 |
 | 검수 결과 | 공통 | `reviews/results/design-review-v03-result.md`, `reviews/results/design-review-v04-result.md` | (md) | 3개 제품 v0.3·v0.4 디자인 검수 |
 | 검수 결과 | 공통 | `reviews/results/batch1-summary-result.md` | (md) | 묶음 1 종합 |
+| 외부 GPT 독립 Review 결과 | 공통 | `reviews/results/art-direction-gpt-review-result.md` | (md) | 대상 ab54fcc. CHANGES_REQUIRED (BLOCKER 0 / MAJOR 4 / MINOR 5 / NOTE 2) |
+| 전략 검토 v2 (독립 검수 아님, PASS 아님) | 공통 | `reviews/results/design-strategy-review-v2-result.md` | (md) | 읽기 전용 전략 검토 1회 |
 
 비공개 제외 목록은 6절.
 
@@ -66,7 +70,8 @@ design-system 저장소는 비공개다. 링크를 열려면 저장소 읽기 �
 | 검증 게이트 | 위와 같음 | `.../blob/8bf6fad5157e17f92fd11c175819dbccbce035f3/verification/run-gate.sh` |
 | 버전·변경 기록 | 위와 같음 | `.../blob/8bf6fad5157e17f92fd11c175819dbccbce035f3/VERSION`, `.../CHANGELOG.md` |
 | 기준선 v0.1·v0.2 (product-design) | `8bb7896aea551516415e4e67d56f3d820bcc00a2` (branch `claude/product-design-v02`) | `https://github.com/ranikun-labs/design-system/blob/8bb7896aea551516415e4e67d56f3d820bcc00a2/pilots/product-design-baseline/README.md` |
-| PR #50 (Art Direction 분석) | PR head는 `02da23913126df143ad27c5718e60f40fef30d7b`(gh 확인). 브랜치 `claude/devai-art-direction-analysis`는 `ab54fcc635ca419975a2884ea1c756b6f06a3eb6` | `https://github.com/ranikun-labs/design-system/pull/50` |
+| PR #50 (Finance 비규범 사례 PR) | PR head `02da23913126df143ad27c5718e60f40fef30d7b`(gh 확인). Finance Direction Pilot 효과·한계를 비규범 사례 4건으로 정리 | `https://github.com/ranikun-labs/design-system/pull/50` |
+| Art Direction 연구 (별도 커밋, PR #50과 무관) | `ab54fcc635ca419975a2884ea1c756b6f06a3eb6`(브랜치 `claude/devai-art-direction-analysis`). ab54fcc와 PR #50 head는 조상 관계가 아니며, 이는 정상이다. 외부 검수 결과는 ab54fcc 대상이다 | `https://github.com/ranikun-labs/design-system/commit/ab54fcc635ca419975a2884ea1c756b6f06a3eb6` |
 | oh-my-ai 디자인 검사기·스킬 (master) | `a85046cceb12002aa5cf77353f7008fe8c66f4ff` | `https://github.com/ranikun-labs/oh-my-ai/blob/a85046cceb12002aa5cf77353f7008fe8c66f4ff/scripts/design-evidence-check.mjs`, `.../skills/design/SKILL.md` |
 
 원격에서 찾지 못한 항목은 "원격 미발견"으로 적는다. 현재 확인된 것은 없다.
@@ -84,8 +89,10 @@ oh-my-ai 원격 브랜치 `claude/rpl-503-design-case-index`(`8fe452ba`)와 `fea
 | Finance Delta R1 (`finance/decision/delta-r1-result.md`) | Finance v0.5.1 | READY_FOR_OWNER | 1440 출처 줄 말줄임 지적은 닫힘 | 375 고지 줄바꿈 MINOR 1건은 알려진 한계 |
 | 묶음 1 종합 (`reviews/results/batch1-summary-result.md`) | 규칙 v1.1 초안 + 앱 2개 | 묶음 상태 BLOCKED(날짜 결정 1건) | UNKNOWN | 눈 확인 항목은 NOT_RUN |
 | Codex 검수 #71·#75·#75-77·#78-89·#86, Delta #71·#73 | carelog-fe·finance-harness-fe PR | 결과 원문 미발견 (UNKNOWN). 이 폴더에는 요청 프롬프트만 있다 | UNKNOWN | `reviews/prompts/` 참고 |
-| Fable·Astra 전략·컨셉·반응형 검토 | design-system·Carelog 컨셉 | 결과 원문 미발견 (UNKNOWN) | UNKNOWN | 프롬프트만 `reviews/prompts/` |
-| 외부 GPT Art Direction 검수 (ab54fcc 대상) | design-system PR #50 | 결과 로컬 미발견 (UNKNOWN) | UNKNOWN | 원격 PR 댓글 확인 필요 |
+| Fable·Astra 전략·컨셉·반응형 검토 | design-system·Carelog 컨셉 | 전략 검토 v2 원문은 아래 행. 컨셉·반응형 결과는 미발견 (UNKNOWN) | UNKNOWN | 프롬프트만 `reviews/prompts/` |
+| 외부 GPT Art Direction 검수 (ab54fcc 대상) | design-system 커밋 ab54fcc (PR #50과 무관) | 원문은 아래 행 | UNKNOWN | 원격 PR 댓글 확인은 불필요 |
+| 외부 GPT 독립 Review (`reviews/results/art-direction-gpt-review-result.md`) | design-system 커밋 ab54fcc | CHANGES_REQUIRED · BLOCKER 0 / MAJOR 4 / MINOR 5 / NOTE 2 | UNKNOWN (MAJOR 4건 대응 여부 미확인) | 대상 SHA 고정 |
+| 전략 검토 v2 (`reviews/results/design-strategy-review-v2-result.md`) | design-system·Carelog 방향 | 전략 검토 1회: 시안 순서 수정 권고. 독립 검수 아님, PASS 아님 | UNKNOWN (후속 검수 없음) | 읽기 전용 검토 |
 | 원격 인계 문서 (`handoff/FABLE_REVIEW.md`, `SOL_REVIEW.md`, `DELTA_REVIEW_rc2.md`, `FINDING_CLOSURE_rc2.md`) | design-system origin/dev | 이번 작업에서 본문 미검토 (UNKNOWN) | UNKNOWN | 원격 링크만 확인 |
 
 ## 5. 현재 상태: 가능한 일, 이번 변경, 아직 안 되는 일
@@ -117,12 +124,14 @@ Owner 결정 (이미 내려진 것):
 
 ## 6. 검증 결과와 NOT_RUN
 
-검증 명령: `bash verification/run-gate.sh` (design-system 저장소, 로컬 HEAD = origin/dev `8bf6fad`). 실행 1회.
+검증 명령: `bash verification/run-gate.sh`. 실행 대상은 커밋 `c703775`(origin/dev `8bf6fad` 위) 작업 트리다. 이번 작업 중 1회 실행.
 
 | 항목 | 결과 |
 |------|------|
 | 전체 게이트 | 종료 코드 0 (GATE exit 0) |
 | 체크 요약 | PASS 112 / FAIL 0 / ERROR 0 / NOT_RUN 0 / MISSING 0 / WARN 2 |
+| 이 수치의 뜻 | 기존 Foundation 게이트 실행 근거일 뿐이다. 패키지 HTML 전체 검증이나 시각 품질 PASS가 아니다 |
+| 원격 CI | 패키지 HEAD `c703775398f8464d8166d5f32d3290728fe1b7f3` 기준 push Workflow 조회 0건. CI 실행 없음(NOT_RUN). PASS로 기록하지 않는다 |
 | 토큰 비교 (TASK1) | 조합 6개 모두 실패 0, DTCG→CSS 누락 0, 해석 오류 0 |
 | 글자 간격·굵기 (TASK1b) | 108 검사 FAIL 0 |
 | 대비 (TASK2) | 36쌍 × 6조합 216 검사. 실제 실패 0, 알려진 한계 1건 |
@@ -164,13 +173,18 @@ NOT_RUN (이번에 하지 않은 것):
 - 계정 식별자(accountId 패턴 `712020:`): 0건 검출.
 - 토큰(`Bearer`, `token=`, `ghp_`, `sk-`): 0건 검출.
 
-치환으로 해시가 바뀐 파일 (원본 → 패키지):
-- `carelog/v0.4/index.html`: 024d4ed8c4ca → d52c7af02f1b
-- `devai/v0.1/ranikun-product-baseline.html`: a26099a3802c → 4da55e635703
-- `devai/v0.2/index.html`: 41953eef829b → c69f8d34f52f
-- `devai/v0.4/index.html`: 607a5d5e5aa0 → c71970a2df54
+원본 → 패키지 sha256 (앞 12자리). 기존 캡처는 원본 HTML 기준 렌더이며 비식별화 전 화면이다.
 
-한계: 자동 검사는 이메일·계정 ID·경로·토큰 패턴만 본다. 실명은 자동 검사로 잡지 못했다(NOT_RUN). 커밋 전 사람 눈으로 한 번 더 본다.
+| 파일 | 원본 | 패키지 | 상태 |
+|------|------|--------|------|
+| `carelog/v0.4/index.html` | 024d4ed8c4ca | d52c7af02f1b | 치환 있음. 원본은 업로드 zip 대조 일치 |
+| `devai/v0.1/ranikun-product-baseline.html` | a26099a3802c | 4da55e635703 | 치환 있음. 원본은 업로드 원본 대조 일치 |
+| `devai/v0.2/index.html` | 41953eef829b | c69f8d34f52f | 치환 있음. 원본 파일 미보유, 재계산 UNKNOWN |
+| `devai/v0.4/index.html` | 607a5d5e5aa0 | c71970a2df54 | 치환 있음. 원본은 업로드 zip 대조 일치 |
+| `finance/v0.4/index.html` | 45cd1248da4d | 45cd1248da4d | 치환 없음. zip 원본 대조 일치 |
+| `carelog/v0.5-approved`, `v0.5-final`, `v0.5-cl03`, `v0.5-cl01-failed/wireframes.html`, `finance/v0.5`, `finance/v0.5.1` | (재계산 UNKNOWN) | 2절 값 | 원본 파일 미보유. 기존 README 기록을 따르며 재계산하지 않음 |
+
+한계: 자동 검사는 이메일·계정 ID·경로·토큰 패턴만 본다. 실명 검사: 이번 커밋에서는 담당자 실명·계정명 문자열 grep을 실행하지 않았다(검사 문자열 미제공 → NOT_RUN). 전수 실명 검사도 NOT_RUN이다. 커밋 전 사람 눈으로 한 번 더 본다.
 
 ## 9. 파일 규모와 검수 요청 범위
 
