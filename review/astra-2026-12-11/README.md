@@ -172,6 +172,7 @@ NOT_RUN (이번에 하지 않은 것):
 - 로컬 경로: 36건 → `<local>`.
 - 계정 식별자(accountId 패턴 `712020:`): 0건 검출.
 - 토큰(`Bearer`, `token=`, `ghp_`, `sk-`): 0건 검출.
+- Claude 모델 ID 문자열: 3건 → `모델 ID 비공개` (finance/v0.4, carelog/v0.4, devai/v0.4의 NOTES.md).
 
 원본 → 패키지 sha256 (앞 12자리). 기존 캡처는 원본 HTML 기준 렌더이며 비식별화 전 화면이다.
 
@@ -184,7 +185,12 @@ NOT_RUN (이번에 하지 않은 것):
 | `finance/v0.4/index.html` | 45cd1248da4d | 45cd1248da4d | 치환 없음. zip 원본 대조 일치 |
 | `carelog/v0.5-approved`, `v0.5-final`, `v0.5-cl03`, `v0.5-cl01-failed/wireframes.html`, `finance/v0.5`, `finance/v0.5.1` | (재계산 UNKNOWN) | 2절 값 | 원본 파일 미보유. 기존 README 기록을 따르며 재계산하지 않음 |
 
-한계: 자동 검사는 이메일·계정 ID·경로·토큰 패턴만 본다. 실명 검사: 이번 커밋에서는 담당자 실명·계정명 문자열 grep을 실행하지 않았다(검사 문자열 미제공 → NOT_RUN). 전수 실명 검사도 NOT_RUN이다. 커밋 전 사람 눈으로 한 번 더 본다.
+한계: 자동 검사는 이메일·계정 ID·경로·토큰·모델 ID 패턴만 본다.
+실명 검사: 담당자 실명·Owner 계정명 문자열 git grep 1회 결과 0건(Main 실행, b3e06633 기준. 이 커밋 작성자는 문자열을 제공받지 않아 재실행하지 못함). 전수 실명 검사는 NOT_RUN이다. 커밋 전 사람 눈으로 한 번 더 본다.
+
+알려진 한계 (원본 보존 때문에 그대로 둔 항목):
+- `harness/patches/`와 `harness/local-only-unpushed/`의 patch 4개에 있는 Claude-Session trailer URL(`session_` 포함)은 patch 원본 보존을 위해 그대로 둔다.
+- `devai/v0.1/ranikun-product-baseline.html`(3행)과 `devai/v0.1/baseline-handoff.md`(37~40행)의 `blob/dev/` 링크는 기준선 원본 보존을 위해 그대로 둔다. 브랜치 기준 링크라 시간이 지나면 가리키는 내용이 바뀐다.
 
 ## 9. 파일 규모와 검수 요청 범위
 

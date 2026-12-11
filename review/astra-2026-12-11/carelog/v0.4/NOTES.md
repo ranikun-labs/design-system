@@ -38,4 +38,4 @@
 - 외부 의존·localStorage·setInterval 0건.
 
 ## 모델/강도
-Opus 5.5 (claude-opus-5-5), 강도 Low(브리프 기준, 런타임 실측 UNKNOWN).
+Opus 5.5 (모델 ID 비공개), 강도 Low(브리프 기준, 런타임 실측 UNKNOWN).
