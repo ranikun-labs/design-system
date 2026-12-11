@@ -1,0 +1,550 @@
+{
+ "method": {
+  "chromatic": "캡처 PNG 360px 축소, HSV 채도>=0.25·명도>=0.2 픽셀 비율",
+  "fontSteps": "첫 화면 내 직접 텍스트 노드를 가진 요소의 computed font-size 고유값",
+  "focal": "첫 화면 교차 면적 상위 3개(svg·h1/h2·배경 있는 요소)",
+  "bordered": "첫 화면 내 border>0 또는 inset box-shadow 요소 수",
+  "clickUnder44": "페이지 전체 a/button 중 높이 또는 너비<44px",
+  "token": "<style>+인라인 SVG의 var(--) 수 vs 색 리터럴(#hex, rgb[a]() ) 수"
+ },
+ "results": [
+  {
+   "version": "A",
+   "screen": "home",
+   "viewport": "1440x900",
+   "png": "cap/A-home-1440.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "15px",
+    "17px",
+    "24px",
+    "56px"
+   ],
+   "focal": [
+    {
+     "el": "svg",
+     "text": "",
+     "area": 176299
+    },
+    {
+     "el": "h1",
+     "text": "맡기면 일하고,\n검수까지 거쳐 돌려드려요",
+     "area": 70892
+    },
+    {
+     "el": "h2",
+     "text": "두 가지 길로 시작해요",
+     "area": 44226
+    }
+   ],
+   "borderedInViewport": 4,
+   "clickUnder44": [],
+   "chromatic_area_pct": 1.4,
+   "fontSizeStepCount": 5,
+   "token": {
+    "var_refs": 98,
+    "var_refs_candidate": 13,
+    "hardcoded_color_literals": 6,
+    "of_which_candidate_definitions": 6
+   }
+  },
+  {
+   "version": "A",
+   "screen": "home",
+   "viewport": "375x812",
+   "png": "cap/A-home-375.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "15px",
+    "17px",
+    "24px",
+    "40px"
+   ],
+   "focal": [
+    {
+     "el": "svg",
+     "text": "",
+     "area": 64284
+    },
+    {
+     "el": "h1",
+     "text": "맡기면 일하고,\n검수까지 거쳐 돌려드려요",
+     "area": 48556
+    },
+    {
+     "el": "h2",
+     "text": "두 가지 길로 시작해요",
+     "area": 13168
+    }
+   ],
+   "borderedInViewport": 2,
+   "clickUnder44": [],
+   "chromatic_area_pct": 3.7,
+   "fontSizeStepCount": 5,
+   "token": {
+    "var_refs": 98,
+    "var_refs_candidate": 13,
+    "hardcoded_color_literals": 6,
+    "of_which_candidate_definitions": 6
+   }
+  },
+  {
+   "version": "A",
+   "screen": "connect",
+   "viewport": "1440x900",
+   "png": "cap/A-connect-1440.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "15px",
+    "17px",
+    "24px",
+    "40px"
+   ],
+   "focal": [
+    {
+     "el": "section.now",
+     "text": "예시 상태예요. 실제 계정 상태가 아니에요.",
+     "area": 355950
+    },
+    {
+     "el": "svg",
+     "text": "",
+     "area": 56000
+    },
+    {
+     "el": "h2",
+     "text": "클라이언트 지원",
+     "area": 44226
+    }
+   ],
+   "borderedInViewport": 6,
+   "clickUnder44": [],
+   "chromatic_area_pct": 0.2,
+   "fontSizeStepCount": 5,
+   "token": {
+    "var_refs": 98,
+    "var_refs_candidate": 13,
+    "hardcoded_color_literals": 6,
+    "of_which_candidate_definitions": 6
+   }
+  },
+  {
+   "version": "A",
+   "screen": "connect",
+   "viewport": "375x812",
+   "png": "cap/A-connect-375.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "15px",
+    "17px",
+    "24px",
+    "40px"
+   ],
+   "focal": [
+    {
+     "el": "section.now",
+     "text": "예시 상태예요. 실제 계정 상태가 아니에요.",
+     "area": 133454
+    },
+    {
+     "el": "svg",
+     "text": "",
+     "area": 23141
+    },
+    {
+     "el": "h1",
+     "text": "Remote MCP 연결",
+     "area": 14413
+    }
+   ],
+   "borderedInViewport": 5,
+   "clickUnder44": [],
+   "chromatic_area_pct": 0.5,
+   "fontSizeStepCount": 5,
+   "token": {
+    "var_refs": 98,
+    "var_refs_candidate": 13,
+    "hardcoded_color_literals": 6,
+    "of_which_candidate_definitions": 6
+   }
+  },
+  {
+   "version": "B",
+   "screen": "home",
+   "viewport": "1440x900",
+   "png": "cap/B-home-1440.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "13.8px",
+    "14px",
+    "15px",
+    "16px",
+    "17px",
+    "20px",
+    "30px",
+    "60px"
+   ],
+   "focal": [
+    {
+     "el": "svg",
+     "text": "",
+     "area": 242323
+    },
+    {
+     "el": "article.way.w1",
+     "text": "Local Harness\n지금 사용 가능 ·",
+     "area": 147881
+    },
+    {
+     "el": "article.way.w2",
+     "text": "Remote MCP\nBeta · 승인 후 연",
+     "area": 125838
+    }
+   ],
+   "borderedInViewport": 0,
+   "clickUnder44": [],
+   "chromatic_area_pct": 7.5,
+   "fontSizeStepCount": 9,
+   "token": {
+    "var_refs": 102,
+    "var_refs_candidate": 17,
+    "hardcoded_color_literals": 15,
+    "of_which_candidate_definitions": 9
+   }
+  },
+  {
+   "version": "B",
+   "screen": "home",
+   "viewport": "375x812",
+   "png": "cap/B-home-375.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "16px",
+    "17px",
+    "30px",
+    "38px"
+   ],
+   "focal": [
+    {
+     "el": "svg",
+     "text": "",
+     "area": 69544
+    },
+    {
+     "el": "h1",
+     "text": "맡기면 일하고,\n검수까지 거쳐 돌려드려요",
+     "area": 43781
+    },
+    {
+     "el": "h2",
+     "text": "두 가지 길로 시작해요",
+     "area": 16464
+    }
+   ],
+   "borderedInViewport": 0,
+   "clickUnder44": [],
+   "chromatic_area_pct": 11.0,
+   "fontSizeStepCount": 5,
+   "token": {
+    "var_refs": 102,
+    "var_refs_candidate": 17,
+    "hardcoded_color_literals": 15,
+    "of_which_candidate_definitions": 9
+   }
+  },
+  {
+   "version": "B",
+   "screen": "connect",
+   "viewport": "1440x900",
+   "png": "cap/B-connect-1440.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "14px",
+    "15px",
+    "15.64px",
+    "16px",
+    "17px",
+    "20px",
+    "26px",
+    "42px"
+   ],
+   "focal": [
+    {
+     "el": "section.now",
+     "text": "예시 상태예요. 실제 계정 상태가 아니에요.",
+     "area": 370008
+    },
+    {
+     "el": "svg",
+     "text": "",
+     "area": 69544
+    },
+    {
+     "el": "h2",
+     "text": "지금 상태: 서버 준비 중\n약 2분",
+     "area": 45254
+    }
+   ],
+   "borderedInViewport": 0,
+   "clickUnder44": [],
+   "chromatic_area_pct": 1.9,
+   "fontSizeStepCount": 9,
+   "token": {
+    "var_refs": 102,
+    "var_refs_candidate": 17,
+    "hardcoded_color_literals": 15,
+    "of_which_candidate_definitions": 9
+   }
+  },
+  {
+   "version": "B",
+   "screen": "connect",
+   "viewport": "375x812",
+   "png": "cap/B-connect-375.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "13px",
+    "14px",
+    "15px",
+    "15.64px",
+    "16px",
+    "17px",
+    "26px",
+    "30px"
+   ],
+   "focal": [
+    {
+     "el": "section.now",
+     "text": "예시 상태예요. 실제 계정 상태가 아니에요.",
+     "area": 137254
+    },
+    {
+     "el": "svg",
+     "text": "",
+     "area": 25034
+    },
+    {
+     "el": "h2",
+     "text": "지금 상태: 서버 준비 중\n약 2분",
+     "area": 12603
+    }
+   ],
+   "borderedInViewport": 0,
+   "clickUnder44": [],
+   "chromatic_area_pct": 3.2,
+   "fontSizeStepCount": 8,
+   "token": {
+    "var_refs": 102,
+    "var_refs_candidate": 17,
+    "hardcoded_color_literals": 15,
+    "of_which_candidate_definitions": 9
+   }
+  },
+  {
+   "version": "v04",
+   "screen": "home",
+   "viewport": "1440x900",
+   "png": "baseline-v04/v04-home-1440.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "9px",
+    "11px",
+    "11.04px",
+    "12px",
+    "13px",
+    "14px",
+    "16px",
+    "17px",
+    "20px",
+    "30px",
+    "52px"
+   ],
+   "focal": [
+    {
+     "el": "div.code",
+     "text": "설정 예시 (토큰 없음)\n복사\n{\n  \"mc",
+     "area": 95013
+    },
+    {
+     "el": "h1",
+     "text": "개발 규칙과 작업 기준을\nClaude·Cha",
+     "area": 94587
+    },
+    {
+     "el": "aside",
+     "text": ">_\nDev AI\n\n연결\n\n문서\n\n설정",
+     "area": 69593
+    }
+   ],
+   "borderedInViewport": 21,
+   "clickUnder44": [
+    "작동 방식 75x38",
+    "지원 클라이언트 114x38",
+    "로그인 62x32",
+    "Beta 신청 82x32",
+    "복사 50x32",
+    "복사 50x32"
+   ],
+   "chromatic_area_pct": 0.8,
+   "fontSizeStepCount": 11,
+   "token": {
+    "var_refs": 147,
+    "var_refs_candidate": 0,
+    "hardcoded_color_literals": 45,
+    "of_which_candidate_definitions": 0
+   }
+  },
+  {
+   "version": "v04",
+   "screen": "home",
+   "viewport": "375x812",
+   "png": "baseline-v04/v04-home-375.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "11px",
+    "12px",
+    "13px",
+    "14px",
+    "15px",
+    "16px",
+    "32px"
+   ],
+   "focal": [
+    {
+     "el": "h1",
+     "text": "개발 규칙과 작업 기준을\nClaude·Cha",
+     "area": 37864
+    },
+    {
+     "el": "div.notice",
+     "text": "예시 데이터 · 실제 미지원 기능 포함",
+     "area": 11098
+    },
+    {
+     "el": "div.bar",
+     "text": "app.devai.example / conn",
+     "area": 10912
+    }
+   ],
+   "borderedInViewport": 12,
+   "clickUnder44": [
+    "로그인 62x32",
+    "Beta 신청 82x32",
+    "복사 50x32",
+    "복사 50x32"
+   ],
+   "chromatic_area_pct": 3.7,
+   "fontSizeStepCount": 7,
+   "token": {
+    "var_refs": 147,
+    "var_refs_candidate": 0,
+    "hardcoded_color_literals": 45,
+    "of_which_candidate_definitions": 0
+   }
+  },
+  {
+   "version": "v04",
+   "screen": "connect",
+   "viewport": "1440x900",
+   "png": "baseline-v04/v04-connect-1440.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "11px",
+    "12px",
+    "13px",
+    "14px",
+    "16px",
+    "24px",
+    "30px"
+   ],
+   "focal": [
+    {
+     "el": "div.app",
+     "text": ">_\nDev AI\n연결\n문서\n설정\nPriva",
+     "area": 1253385
+    },
+    {
+     "el": "div.code",
+     "text": "설정 예시 (토큰 없음)\n복사\n{\n  \"mc",
+     "area": 73297
+    },
+    {
+     "el": "div.notice",
+     "text": "예시 데이터 · 실제 미지원 기능 포함",
+     "area": 42615
+    }
+   ],
+   "borderedInViewport": 24,
+   "clickUnder44": [
+    "연결 207x36",
+    "문서 207x36",
+    "설정 207x36",
+    "연결 결과 보기 118x40",
+    "권한 동의로 이동 131x40",
+    "복사 50x32"
+   ],
+   "chromatic_area_pct": 0.7,
+   "fontSizeStepCount": 7,
+   "token": {
+    "var_refs": 147,
+    "var_refs_candidate": 0,
+    "hardcoded_color_literals": 45,
+    "of_which_candidate_definitions": 0
+   }
+  },
+  {
+   "version": "v04",
+   "screen": "connect",
+   "viewport": "375x812",
+   "png": "baseline-v04/v04-connect-375.png",
+   "errors": [],
+   "fontSizeSteps": [
+    "11px",
+    "12px",
+    "13px",
+    "14px",
+    "16px",
+    "22px",
+    "26px"
+   ],
+   "focal": [
+    {
+     "el": "div.app",
+     "text": ">_\nDev AI\n개인 워크스페이스\n▾\nU\n",
+     "area": 293402
+    },
+    {
+     "el": "div.notice",
+     "text": "예시 데이터 · 실제 미지원 기능 포함",
+     "area": 11098
+    },
+    {
+     "el": "h1",
+     "text": "MCP 연결",
+     "area": 9808
+    }
+   ],
+   "borderedInViewport": 17,
+   "clickUnder44": [
+    "연결 결과 보기 147x40",
+    "권한 동의로 이동 147x40",
+    "복사 50x32"
+   ],
+   "chromatic_area_pct": 2.6,
+   "fontSizeStepCount": 7,
+   "token": {
+    "var_refs": 147,
+    "var_refs_candidate": 0,
+    "hardcoded_color_literals": 45,
+    "of_which_candidate_definitions": 0
+   }
+  }
+ ]
+}
