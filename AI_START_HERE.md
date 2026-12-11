@@ -29,7 +29,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 ## 3. 충돌 우선순위
 
 1. **제품 기능 계약 정본**(아래 §5 SHA). 디자인 문서와 다르면 계약이 이겨. 차이는 보고만 해.
-2. **제품 Host와 기존 LOCK.** Finance Tablet Portrait 상단 내비, Carelog DESIGN_SPRINT_FINAL_LOCK(카드 12, 컨트롤 8, 웜 배경, 가로 1100 이상 2단).
+2. **제품 Host와 기존 LOCK.** Finance Tablet Portrait 상단 내비, Carelog DESIGN_SPRINT_FINAL_LOCK(카드 16, 컨트롤 10, 웜 배경, 가로 1100 이상 2단). 반경은 원래 LOCK 12/8에서 2026-11-24 Owner 승인으로 16/10이 됐어(`docs/02-foundation.md` §2 3번 행, `docs/10-followups.md` CM-3).
 3. 토큰 파일(값)
 4. `docs/02` > `docs/rules/` > `docs/05` > `docs/04` > `docs/06`. `docs/rules/`는 같은 주제에서 `docs/04`·`docs/05`보다만 우선해(자세한 것은 `docs/rules/README.md`)
 5. v1.0.0 규범 화면(§4)
