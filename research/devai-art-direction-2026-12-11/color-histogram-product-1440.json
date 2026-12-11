@@ -1,0 +1,184 @@
+{
+ "definition": {
+  "quantization": "채널당 값 >> 5 (8단계, 총 512 bin), bin 대표색 = 단계*32+16",
+  "neutral_rule_hsl": "HSL 채도 S < 0.12 이면 중립 (이력 기준, 밝은 회색 과대 판정 있음)",
+  "neutral_rule_chroma": "max-min < 16/255 이면 무채색 (면적 해석 우선 기준)",
+  "saturation": "mx==mn 이면 0; L>0.5 이면 (mx-mn)/(2-mx-mn); 아니면 (mx-mn)/(mx+mn)",
+  "area_meaning": "색 구간이 차지한 픽셀 비율. 그래픽 객체 면적이 아님",
+  "python": "numpy + Pillow (실행 시 python3 -I)"
+ },
+ "images": [
+  {
+   "file": "v02-product-1440-top.png",
+   "sha256": "529eba935bdd912e2a050a04d4fa22e91f005d55c0b6245dc5fd4a4a166a3889",
+   "width": 1440,
+   "height": 900,
+   "sampled_px": 1296000,
+   "top_bins": [
+    {
+     "bin_index": 511,
+     "rgb_center": [
+      240,
+      240,
+      240
+     ],
+     "area_pct": 95.401
+    },
+    {
+     "bin_index": 510,
+     "rgb_center": [
+      240,
+      240,
+      208
+     ],
+     "area_pct": 0.878
+    },
+    {
+     "bin_index": 1,
+     "rgb_center": [
+      16,
+      16,
+      48
+     ],
+     "area_pct": 0.81
+    },
+    {
+     "bin_index": 438,
+     "rgb_center": [
+      208,
+      208,
+      208
+     ],
+     "area_pct": 0.606
+    },
+    {
+     "bin_index": 292,
+     "rgb_center": [
+      144,
+      144,
+      144
+     ],
+     "area_pct": 0.206
+    },
+    {
+     "bin_index": 365,
+     "rgb_center": [
+      176,
+      176,
+      176
+     ],
+     "area_pct": 0.206
+    },
+    {
+     "bin_index": 219,
+     "rgb_center": [
+      112,
+      112,
+      112
+     ],
+     "area_pct": 0.144
+    },
+    {
+     "bin_index": 147,
+     "rgb_center": [
+      80,
+      80,
+      112
+     ],
+     "area_pct": 0.137
+    }
+   ],
+   "neutral_hsl_area_pct": 19.117,
+   "neutral_chroma_area_pct": 97.74,
+   "chromatic_chroma_area_pct": 2.26,
+   "mean_saturation": 0.1643,
+   "mean_lightness": 0.9459
+  },
+  {
+   "file": "v04-product-1440-top.png",
+   "sha256": "f250a172575e04b2ff8c9ca221ff558b9ead639c52c16adadf6ea598f73bcca8",
+   "width": 1440,
+   "height": 900,
+   "sampled_px": 1296000,
+   "top_bins": [
+    {
+     "bin_index": 511,
+     "rgb_center": [
+      240,
+      240,
+      240
+     ],
+     "area_pct": 92.1
+    },
+    {
+     "bin_index": 510,
+     "rgb_center": [
+      240,
+      240,
+      208
+     ],
+     "area_pct": 3.162
+    },
+    {
+     "bin_index": 1,
+     "rgb_center": [
+      16,
+      16,
+      48
+     ],
+     "area_pct": 1.625
+    },
+    {
+     "bin_index": 438,
+     "rgb_center": [
+      208,
+      208,
+      208
+     ],
+     "area_pct": 0.624
+    },
+    {
+     "bin_index": 30,
+     "rgb_center": [
+      16,
+      112,
+      208
+     ],
+     "area_pct": 0.472
+    },
+    {
+     "bin_index": 365,
+     "rgb_center": [
+      176,
+      176,
+      176
+     ],
+     "area_pct": 0.268
+    },
+    {
+     "bin_index": 292,
+     "rgb_center": [
+      144,
+      144,
+      144
+     ],
+     "area_pct": 0.238
+    },
+    {
+     "bin_index": 147,
+     "rgb_center": [
+      80,
+      80,
+      112
+     ],
+     "area_pct": 0.237
+    }
+   ],
+   "neutral_hsl_area_pct": 79.699,
+   "neutral_chroma_area_pct": 95.305,
+   "chromatic_chroma_area_pct": 4.695,
+   "mean_saturation": 0.0779,
+   "mean_lightness": 0.9648
+  }
+ ]
+}

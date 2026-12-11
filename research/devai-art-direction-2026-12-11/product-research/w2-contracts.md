@@ -2,9 +2,10 @@
 
 - 조사일: 2026-12-11, 읽기 전용 (커밋·푸시·Jira 수정·브랜치 변경 없음)
 - 기준 SHA
-  - oh-my-ai: `origin/master` 23a414f (기본 브랜치). `origin/dev` 38a0d9a는 master의 조상이 아니다(분기됨). 근거 대부분은 master 기준이고, dev만 가진 파일은 따로 표시한다.
-  - platform-services: `origin/dev` 03b4cee (기본 브랜치)
-  - platform-infra: `origin/main`
+  - oh-my-ai: `origin/master` 23a414f8149fefe03a5ddde71d066012dcb7b125 (기본 브랜치). `origin/dev` 38a0d9a8112c7740ae4d0012325c1c1126740d52는 master의 조상이 아니다(분기됨). 근거 대부분은 master 기준이고, dev만 가진 파일은 따로 표시한다.
+  - platform-services: `origin/dev` 03b4cee0961246f47e4270b8de09c2b3b2598e4a (기본 브랜치)
+  - platform-infra: `origin/main` (조사 시점 전체 SHA 미기록 → UNKNOWN. 현재 로컬 ref를 가져다 쓰지 않는다)
+- 고정 링크: 위 전체 SHA로 고정한 경로만 근거로 쓴다. `origin/main`·`origin/dev` 같은 이동 가능한 참조는 재현 근거가 아니다.
 - 표기: `[코드]` 파일에서 직접 확인, `[문서]` 설계 문서만, `UNKNOWN` 확인 못 함, `없음` 코드·문서 모두 없음
 
 ## 핵심 6줄
@@ -13,7 +14,7 @@
 2. "로그인해서 쓴다"는 아직 증명되지 않았다. OAuth 토큰 검증과 AS 코드는 있지만, 로그인·동의 화면 연결점은 주입하지 않으면 503 `LoginUnavailable`로 닫힌다. 배포 연결은 문서에 NOT_RUN으로 적혀 있다.
 3. 클라이언트 지원은 확정 근거가 없다. Claude 웹·Claude Code·Codex는 문서상 "가능 또는 조건부(Owner 실측 필요)"이고, ChatGPT 웹은 BLOCKED다.
 4. 베타 여정(신청→승인→초대→가입→MCP 연결→동의)은 platform-services 코드에 신청·승인·초대 API가 없다. 관련 Jira는 모두 "할 일"이다.
-5. 로컬 하네스(훅·파일·Worker·세션) 기능은 `capabilities/runtime-capabilities.json`에서 Claude Code·Codex 모두 대부분 supported다. 단 세션 재개(`session.resume`)는 Claude만 unsupported다.
+5. 로컬 하네스(훅·파일·Worker·세션) 기능은 `capabilities/runtime-capabilities.json`에서 Claude Code·Codex 모두 대부분 **정적 선언상 supported**다. 선언은 실행 증거가 아니다. 단 세션 재개(`session.resume`)는 Claude만 unsupported다.
 6. "등록 성공"과 "호출 성공"을 구분하는 서버 신호는 있다(`structuredContent` 응답, 401 `WWW-Authenticate`). 그러나 실제 클라이언트에서 1회 호출한 증거는 없다(RPL-292 문서: "NOT_RUN").
 
 ---
@@ -30,20 +31,23 @@
 - `knowledge_resolve`는 허용 레포 4개의 고정 커밋 SHA 기준 읽기 전용이다. `knowledge_init`(쓰기)은 설계 초안 단계이고 구현되지 않았다 `[문서]` `docs/architecture/knowledge-mcp-tools.md:3`.
 - 확인: `server/src/app.mjs:16` `SERVER_NAME = "oh-my-ai-remote-harness"`, `SERVER_VERSION = "0.1.0"`.
 
-## 2. 지원 Runtime/클라이언트 표
+## 2. 지원 Runtime/클라이언트 표 (단계별 독립 상태)
 
-| 대상 | 상태 | 근거 |
-|---|---|---|
-| Claude Code (로컬 하네스 기능) | 확정 (capability 표) | `capabilities/runtime-capabilities.json:6-13` `advertised_support: true`, 단 "V1 P0 static declaration" 범위 (`:4-5`) |
-| Codex (로컬 하네스 기능) | 확정 (capability 표) | `capabilities/runtime-capabilities.json:435-442` |
-| Claude Code (원격 MCP 연결) | 문서만 (가능, Owner 실행 필요) | `docs/architecture/remote-harness-client-check.md:17` (표 1행). 공식 문서 원문은 "재확인 필요" 표기 |
-| Claude 웹·데스크톱 커스텀 커넥터 (원격 MCP) | 문서만 (가능, Owner 실행 필요) | `remote-harness-client-check.md:18`. 실제 호출 1회 증거 없음 |
-| Codex CLI (원격 MCP) | UNKNOWN (조건부) | `remote-harness-client-check.md:19`. 정적 Bearer와 기본 OAuth 공존 동작 미확인 |
-| ChatGPT 웹 | BLOCKED | `remote-harness-client-check.md:20` |
-| Claude 앱 OAuth 로그인 전체 흐름 | UNKNOWN | RPL-282 "할 일"(Jira), 로그인 연결점 미주입 (§4) |
+- 원칙: 한 칸에 "지원됨"을 묶어 쓰지 않는다. 정적 선언, 설치, 등록, 인증, 실제 호출 성공은 각각 근거가 있을 때만 성공으로 적는다.
+- 표기: `OK` 근거 있음 / `NOT_RUN` 실행 안 함 또는 증거 없음 / `N/A` 해당 단계 없음 / `BLOCKED` 문서상 막힘 / `UNKNOWN` 확인 못 함.
 
-- 주의: capability JSON은 **로컬 Runtime**(Claude Code·Codex) 능력 표다. Claude 웹 커넥터 지원을 뒷받침하지 않는다. `capabilities/runtime-capabilities.json`에는 claude.ai 항목이 없다.
-- 로컬 CLI 설치 경로: `install.sh`, `Makefile`의 `make install-shared`, `make doctor` (README). `[코드]` 확인했으나 설치 시나리오 실행은 안 했다 (테스트 실행 생략).
+| 대상 | 정적 선언 | 설치 | 등록 | 인증 | 실제 호출 성공 | 근거 |
+|---|---|---|---|---|---|---|
+| Claude Code (로컬 하네스 기능) | OK: `capabilities/runtime-capabilities.json:6-13` (V1 P0 static declaration) | NOT_RUN (`install.sh`·`make install-shared` 경로는 코드로만 확인) | N/A | N/A | NOT_RUN | 선언은 실행 증거가 아님 |
+| Codex (로컬 하네스 기능) | OK: `capabilities/runtime-capabilities.json:435-442` | NOT_RUN | N/A | N/A | NOT_RUN | 동일 |
+| Claude Code (원격 MCP 연결) | 없음 (문서만: `docs/architecture/remote-harness-client-check.md:17`, "가능, Owner 실행 필요") | NOT_RUN | NOT_RUN (사람이 붙여보는 절차, 실행 기록 없음) | NOT_RUN (OAuth 검증 코드 있음, 실제 토큰 검증 증거 없음) | NOT_RUN | 공식 문서 원문은 "재확인 필요" 표기 |
+| Claude 웹·데스크톱 커스텀 커넥터 (원격 MCP) | 없음 (문서: `remote-harness-client-check.md:18`) | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | 실제 호출 1회 증거 없음 |
+| Codex CLI (원격 MCP) | UNKNOWN (`remote-harness-client-check.md:19`, 조건부) | NOT_RUN | NOT_RUN | UNKNOWN (정적 Bearer와 기본 OAuth 공존 동작 미확인) | NOT_RUN | 조건부 |
+| ChatGPT 웹 | BLOCKED (`remote-harness-client-check.md:20`) | N/A | BLOCKED | BLOCKED | BLOCKED | 실제 지원 확정 표현 금지 |
+| Claude 앱 OAuth 로그인 전체 흐름 | N/A | N/A | UNKNOWN (RPL-282 "할 일") | NOT_RUN (로그인 연결점 미주입, §4) | NOT_RUN | |
+
+- **401 응답은 등록 성공의 증거가 아니다.** 401은 "엔드포인트가 살아 있고 인증을 요구한다"는 신호일 뿐이다. 클라이언트가 등록됐는지, 토큰이 있는지, 계정이 승인됐는지는 401만으로 알 수 없다. 서버 로그에서는 `no_token`, `account_not_active` 등으로 구분되지만 클라이언트에는 401로 뭉개진다(`server/src/lambda.mjs:98,117`).
+- 주의: capability JSON은 **로컬 Runtime**(Claude Code·Codex) 선언 표다. Claude 웹 커넥터 지원을 뒷받침하지 않는다. `capabilities/runtime-capabilities.json`에는 claude.ai 항목이 없다.
 
 ## 3. Local Harness로만 가능한 것 vs Remote MCP로 가능한 것
 
@@ -89,7 +93,7 @@
 - 서버 쪽: 도구 성공 시 `content` + `structuredContent` 반환 (`server/src/app.mjs:~100`, "결과 성공"과 "계약 위반 시 전달 안 함"을 분리). 출력 검증 실패는 `isError`로 간다.
 - 인증 쪽: 등록만 된 상태(토큰 없음)는 `no_token`/401, 토큰 있으나 계정 미승인은 `account_not_active` 또는 `dev_ai_access_not_granted`로 갈린다. 이 둘은 서버 로그상 구분된다. 단 클라이언트로 반환되는 사유는 401로 뭉개진다(`lambda.mjs:98,117`).
 - 원칙 근거: `remote-harness-server.md:277` "클라이언트 보고를 실행 사실로 오인"을 가장 큰 위험으로 적었고, 관찰값에 `client_reported` 같은 확인 수준을 붙이라고 한다.
-- 결론: 서버 코드로 "등록"과 "호출"을 구분할 수 있다. 단 사용자 화면 문구 근거로 쓰려면 실제 클라이언트 1회 호출 기록이 필요하고, 그 기록은 아직 없다(NOT_RUN).
+- 결론: 서버 코드로 "등록"과 "호출"을 구분할 수 있다. 단 사용자 화면 문구 근거로 쓰려면 실제 클라이언트 1회 호출 기록이 필요하고, 그 기록은 아직 없다(NOT_RUN). 401은 이 판단에서 등록 성공 근거로 쓰지 않는다(2절).
 
 ## 7. Jira 표와 디자인 Primary 후보
 
@@ -118,7 +122,7 @@ Drift
 1. `remote-harness-client-check.md`(master)는 "인증은 고정 Bearer 하나, OAuth 없음"이라고 쓴다(상단 서버 조건). 그러나 코드에는 OAuth 모드가 있다: `server/src/lambda.mjs:75` "OAuth 모드: 토큰 검사는 verifyAccess가 맡는다", `lambda.mjs:214` verifyAccess 없으면 misconfigured. 둘 다 master에 있다. 두 문서·코드 중 최신 상태를 정하지 않으면 화면 문구가 틀어진다.
 2. `knowledge-mcp-tools.md`는 "Draft, 구현 승인 아님"이지만 `knowledge_resolve`는 코드에 구현되어 있다(`knowledge-resolve.mjs:155`). 상태는 "읽기 구현됨, 쓰기 Draft"로 나눠 써야 한다.
 3. `remote-harness-server.md`의 "설치기·훅·MCP 연결 설정 로컬" 목표 구조는 `install.sh`와 `capabilities/`로 일부 구현되어 있다. 원격 MCP 설정 자동화는 코드에 없다.
-4. dev vs master: `origin/dev`(38a0d9a)는 master의 조상이 아니다. dev에만 있는 파일 중 `docs/architecture/jira-work-item-hierarchy.md`는 master에도 있다. 다른 차이는 조사 안 함.
+4. dev vs master: `origin/dev`(38a0d9a8112c7740ae4d0012325c1c1126740d52)는 master의 조상이 아니다. dev에만 있는 파일 중 `docs/architecture/jira-work-item-hierarchy.md`는 master에도 있다. 다른 차이는 조사 안 함.
 5. platform-services의 `dev`는 베타·초대 코드가 없다. Jira RPL-464·426은 "V2"로 표기되고 `ops` 브랜치나 다른 레포 설계에 있을 수 있다 (UNKNOWN, 확인 안 함).
 
 UNKNOWN (확인 못 함)

@@ -8,12 +8,12 @@
 
 ## A. Carelog 시연 1경로 (기록 작성 → 저장 → 다음 고객 이동)
 - 상태: PASS (재현 안 됨)
-- 근거: $S/cl03/rerun/result-switch-cl03.json
+- 근거: 작성자 로컬 작업 폴더/cl03/rerun/result-switch-cl03.json
   - 고객 전환 후 기록 영역 숨김, 안내 문구 "입력 중이던 내용은 지워졌어요."
   - 다음 고객 입력란: 원본 기본 메모, 이전 테스트 문자열 없음 (mixed=false)
   - 페이지 오류 0건
-- 흐름 측정: $S/cl03/rerun/result-flow-cl03.json, 375·1440 모두 16단계 오류 0건
-- cl04 HTML 복사: 안 함 (재현 안 됨). 측정 기록만 $S/cl04/verify.md
+- 흐름 측정: 작성자 로컬 작업 폴더/cl03/rerun/result-flow-cl03.json, 375·1440 모두 16단계 오류 0건
+- cl04 HTML 복사: 안 함 (재현 안 됨). 측정 기록만 작성자 로컬 작업 폴더/cl04/verify.md
 - cl03/index.html sha256 변경 없음 (8369dc41...313d1)
 
 ## B. design-system
@@ -22,13 +22,13 @@
   - head 02da23913126df143ad27c5718e60f40fef30d7b
   - 리뷰: 0건 (reviews 조회 결과 비어 있음)
 - 열린 PR 2건 (per_page 100 기준)
-  - #50 claude/upbeat-gauss-lia2t3 (draft 아님)
+  - #50 작업 브랜치(비식별) (draft 아님)
   - #44 claude/rpl-505-owner-approval (draft)
-- /home/user/ds-m48 로컬 브랜치 (읽기만)
-  - local/a2-evidence: c4baa86 (docs(rules): 사실 근거 작성 기준)
-  - local/radius-align: 5ebe4cf (Carelog 반경 16/10 정합)
+- 로컬 브랜치 (읽기만, 이름 비식별)
+  - 로컬 브랜치(비식별): c4baa86 (docs(rules): 사실 근거 작성 기준)
+  - 로컬 브랜치(비식별): 5ebe4cf (Carelog 반경 16/10 정합)
 
-## C. Jira (cloud 4d35e8b0-...)
+## C. Jira (cloud ID 비식별)
 | 항목 | 상태 | 근거 |
 |---|---|---|
 | RPL-516 상태 | 할 일 (FAIL 아님, 정보) | 필드 조회 |
@@ -43,7 +43,7 @@
 
 ## D. 세션 수신 확인
 - 상태: UNKNOWN
-- 대상: session_01QY2zte22StgUhseqF3At25
+- 대상: [세션 ID 비식별]
 - 조회: list_events, kinds user/assistant/result, limit 100 (구조 확인 결과 47건, 2026-12-11 04:36:51Z ~ 04:43:17Z)
 - 결과
   - Carelog Main, Finance, Dev AI Main 수신 응답 문구 없음

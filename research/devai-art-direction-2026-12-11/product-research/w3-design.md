@@ -7,12 +7,12 @@
 - 이번 작업은 읽기 전용이다. 원본 HTML, ds-m48 저장소는 수정하지 않았다. 새 캡처도 찍지 않았고, 기존 캡처 2장만 눈으로 확인했다.
 
 ## 입력 확인
-- 기준 v0.1: `/root/.claude/uploads/b9c04077-db4f-5650-a029-2eb799cdc18c/125e0295-ranikun-product-baseline.html` (화면 내용은 JS 렌더, 정적 텍스트 291자), `5012881e-ranikun-product-baseline-handoff.md`
-- v0.2: `/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/pd02/devai-v0.2.html` (sha256 41953eef… 일치)
-- v0.4: `.../scratchpad/pd04/devai/index.html` (sha256 607a5d5e… 일치), `pd04/devai/NOTES.md`, `pd04/BRIEF-v04.md`, `pd04/review-v04/design-review-v04.md`
-- 캡처 확인: `.../scratchpad/pd04/devai/cap-landing-1440.png`, `.../cap-home-1440.png`
-- v0.3: `.../scratchpad/pd03/devai-v0.3.html` (참고만)
-- 디자인 시스템: `/home/user/ds-m48`. 작업 트리는 브랜치 `claude/upbeat-gauss-lia2t3`, HEAD `02da239`, 변경 없음. 브리프의 `8bf6fad`는 커밋으로 존재하지만 체크아웃된 HEAD가 아니다. 값은 작업 트리 기준으로 읽었다.
+- 기준 v0.1: `업로드 원본(저장소 미포함)/125e0295-ranikun-product-baseline.html` (화면 내용은 JS 렌더, 정적 텍스트 291자), `5012881e-ranikun-product-baseline-handoff.md`
+- v0.2: `작성자 로컬 작업 폴더/pd02/devai-v0.2.html` (sha256 41953eef… 일치)
+- v0.4: `작성자 로컬 작업 폴더/pd04/devai/index.html` (sha256 607a5d5e… 일치), `pd04/devai/NOTES.md`, `pd04/BRIEF-v04.md`, `pd04/review-v04/design-review-v04.md`
+- 캡처 확인: `작성자 로컬 작업 폴더/pd04/devai/cap-landing-1440.png`, `작성자 로컬 작업 폴더/cap-home-1440.png`
+- v0.3: `작성자 로컬 작업 폴더/pd03/devai-v0.3.html` (참고만)
+- 디자인 시스템: `로컬 DS 작업 트리(경로 생략)`. 작업 트리는 브랜치 비식별, HEAD `02da239`, 변경 없음. 브리프의 `8bf6fad`는 커밋으로 존재하지만 체크아웃된 HEAD가 아니다. 값은 작업 트리 기준으로 읽었다.
 - 교훈 원본: `pilot cl-case/carelog-wireframe-visual-regression.md`, `cl03/verify.md`, `fin-spec/finance-data-display-spec.md`(요약)
 
 ## 1. v0.2 사용자 여정 화면·상태 (6화면 31상태)

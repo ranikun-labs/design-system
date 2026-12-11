@@ -1,0 +1,125 @@
+{
+ "condition": {
+  "viewport": "1440x900",
+  "deviceScaleFactor": 1,
+  "query": "?chrome=0",
+  "fonts": "Pretendard 미설치 환경 → 폴백 글꼴로 렌더 (NOT_RUN: 실제 Pretendard 렌더)"
+ },
+ "v02": {
+  "region_rect": {
+   "x": 0,
+   "y": 16,
+   "w": 1440,
+   "h": 959
+  },
+  "roles": {
+   "heading": "h2.hero-h (제품 히어로 제목, 영역 내 h1 없음)",
+   "body": "p.lead (히어로 리드 문단)",
+   "cta": "button.btn.primary (히어로 주 버튼)"
+  },
+  "heading": {
+   "tag": "h2",
+   "cls": "hero-h",
+   "text": "Claude·ChatGPT에 개발 규칙과\n작업 기준을 연결합니다.",
+   "fs": "30px",
+   "fw": "700",
+   "lh": "37.5px",
+   "ls": "normal",
+   "ff": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \""
+  },
+  "body": {
+   "tag": "p",
+   "cls": "lead",
+   "text": "연결하면 AI 대화에서 개발 규칙과 작업 기준을 조회할 수 있습니다. 지",
+   "fs": "16px",
+   "fw": "400",
+   "lh": "24px",
+   "ls": "normal",
+   "ff": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \""
+  },
+  "primary_cta": {
+   "tag": "button",
+   "cls": "btn primary",
+   "text": "Beta 신청",
+   "fs": "15px",
+   "fw": "600",
+   "lh": "22.5px",
+   "ls": "normal",
+   "ff": "system-ui, -apple-system, \"Apple SD Gothic Neo\", \""
+  },
+  "font_size_kinds": 5,
+  "font_sizes": [
+   "12px",
+   "13px",
+   "14px",
+   "15px",
+   "16px"
+  ],
+  "bordered_elements": 8,
+  "box_shadow_elements": 0,
+  "card_like_class_count": 4,
+  "page_errors": []
+ },
+ "v04": {
+  "region_rect": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1996
+  },
+  "roles": {
+   "heading": "section.hero h1 (제품 히어로 제목)",
+   "body": "p.lead (히어로 리드 문단)",
+   "cta": ".hero .cta button.btn.primary (히어로 주 버튼)"
+  },
+  "heading": {
+   "tag": "h1",
+   "cls": "",
+   "text": "개발 규칙과 작업 기준을\nClaude·ChatGPT에 연결합니다",
+   "fs": "52px",
+   "fw": "700",
+   "lh": "59.8px",
+   "ls": "-1.3px",
+   "ff": "\"Pretendard Variable\", Pretendard, -apple-system, "
+  },
+  "body": {
+   "tag": "p",
+   "cls": "lead",
+   "text": "여러 AI 도구에서 같은 개발 규칙을 조회하려는 개발자를 위한 서비스입니",
+   "fs": "17px",
+   "fw": "400",
+   "lh": "26.35px",
+   "ls": "normal",
+   "ff": "\"Pretendard Variable\", Pretendard, -apple-system, "
+  },
+  "primary_cta": {
+   "tag": "button",
+   "cls": "btn primary",
+   "text": "Beta 신청",
+   "fs": "14px",
+   "fw": "600",
+   "lh": "21.7px",
+   "ls": "normal",
+   "ff": "\"Pretendard Variable\", Pretendard, -apple-system, "
+  },
+  "font_size_kinds": 12,
+  "font_sizes": [
+   "9px",
+   "11px",
+   "11.04px",
+   "12px",
+   "12.88px",
+   "13px",
+   "14px",
+   "15px",
+   "17px",
+   "20px",
+   "30px",
+   "52px"
+  ],
+  "bordered_elements": 18,
+  "box_shadow_elements": 2,
+  "card_like_class_count": 2,
+  "page_errors": []
+ }
+}

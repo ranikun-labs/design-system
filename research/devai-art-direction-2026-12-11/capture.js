@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
-const S = '/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad';
+// 출력 루트는 환경변수로 받는다(저장소에 작업 경로를 남기지 않는다). 예: CAPTURE_OUT=/path/to/out node capture.js
+const S = process.env.CAPTURE_OUT || './capture-out';
 const OUT = S + '/ad/ref';
 const SITES = [
   ['pickle', 'https://www.pickle.com/'],
@@ -42,7 +43,7 @@ const HIST_FN = async (dataUrl) => new Promise((resolve, reject) => {
   img.src = dataUrl;
 });
 (async () => {
-  const browser = await chromium.launch({ args: ['--no-sandbox'], proxy: { server: process.env.HTTPS_PROXY || 'http://127.0.0.1:46727', bypass: 'localhost,127.0.0.1' } });
+  const browser = await chromium.launch({ args: ['--no-sandbox'], proxy: process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined
   const result = {};
   const histPage = await browser.newPage();
   for (const [slug, url] of SITES) {
