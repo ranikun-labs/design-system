@@ -1,0 +1,97 @@
+{
+ "v02": {
+  "h1": {
+   "tag": "H1",
+   "text": "첫 연결까지의 6화면 흐름",
+   "fs": "22px",
+   "fw": "700",
+   "lh": "33px",
+   "ls": "normal",
+   "ff": "system-ui, -apple-system, \"Apple SD Goth"
+  },
+  "body_p": {
+   "tag": "P",
+   "text": "DEV AI · PRIVATE BETA v0.2 · 설계 탐색",
+   "fs": "12px",
+   "fw": "600",
+   "lh": "18px",
+   "ls": "0.48px",
+   "ff": "system-ui, -apple-system, \"Apple SD Goth"
+  },
+  "primary_cta": {
+   "text": "2Beta 신청·초대",
+   "fs": "15px",
+   "fw": "400",
+   "bg": "rgb(255, 255, 255)",
+   "color": "rgb(78, 89, 104)",
+   "radius": "999px",
+   "pad": "6px 10px"
+  },
+  "bordered_elements": 27,
+  "box_shadow_elements": 0,
+  "card_like_class_count": 11,
+  "leaf_text_font_sizes": [
+   "12px",
+   "13px",
+   "14px",
+   "15px",
+   "16px",
+   "20px",
+   "22px"
+  ],
+  "h1_lines": 1,
+  "page_height": 1775,
+  "page_errors": [],
+  "dark_media_rules": 0
+ },
+ "v04": {
+  "h1": {
+   "tag": "H1",
+   "text": "개발 규칙과 작업 기준을Claude·ChatGPT에 연결합니다",
+   "fs": "52px",
+   "fw": "700",
+   "lh": "59.8px",
+   "ls": "-1.3px",
+   "ff": "\"Pretendard Variable\", Pretendard, -appl"
+  },
+  "body_p": {
+   "tag": "P",
+   "text": "여러 AI 도구에서 같은 개발 규칙을 조회하려는 개발자를 위한 서비스입니",
+   "fs": "17px",
+   "fw": "400",
+   "lh": "26.35px",
+   "ls": "normal",
+   "ff": "\"Pretendard Variable\", Pretendard, -appl"
+  },
+  "primary_cta": {
+   "text": "Beta 신청",
+   "fs": "13px",
+   "fw": "600",
+   "bg": "rgb(29, 100, 216)",
+   "color": "rgb(255, 255, 255)",
+   "radius": "8px",
+   "pad": "0px 12px"
+  },
+  "bordered_elements": 18,
+  "box_shadow_elements": 2,
+  "card_like_class_count": 2,
+  "leaf_text_font_sizes": [
+   "11.04px",
+   "11px",
+   "12.88px",
+   "12px",
+   "13px",
+   "14px",
+   "15px",
+   "17px",
+   "20px",
+   "30px",
+   "52px",
+   "9px"
+  ],
+  "h1_lines": 3,
+  "page_height": 1996,
+  "page_errors": [],
+  "dark_media_rules": 0
+ }
+}

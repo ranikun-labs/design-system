@@ -1,0 +1,750 @@
+{
+ "pickle": {
+  "url": "https://www.pickle.com/",
+  "status": "OK",
+  "pageHeight": 5242,
+  "style": {
+   "title": "Pickle: Your own AI agent",
+   "body": {
+    "text": "Pickle\nResearch\nPrivacy\nGet the app\nEN\nMeet your own Pickle\n",
+    "fontFamily": "\"Times New Roman\"",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h1": {
+    "text": "Where AI and people\nbecome true friends",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "56px",
+    "fontWeight": "590",
+    "lineHeight": "72.8px",
+    "letterSpacing": "-1.68px",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h2": {
+    "text": "Meet your own Pickle\ntoday.",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "44px",
+    "fontWeight": "590",
+    "lineHeight": "61.6px",
+    "letterSpacing": "-0.44px",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "p": {
+    "text": "© 2026 Pickle, Inc.",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "21px",
+    "letterSpacing": "normal",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "cta": {
+    "text": "Get the app",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "17px",
+    "fontWeight": "510",
+    "lineHeight": "20.4px",
+    "letterSpacing": "-0.34px",
+    "color": "rgb(255, 255, 255)",
+    "background": "rgb(0, 0, 0)",
+    "bgImage": null,
+    "radius": "90px"
+   },
+   "ctaCount": 2
+  },
+  "histTop": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 25.6
+    },
+    {
+     "rgb": "rgb(240,208,208)",
+     "areaPct": 12.1
+    },
+    {
+     "rgb": "rgb(208,208,240)",
+     "areaPct": 10.7
+    },
+    {
+     "rgb": "rgb(240,208,176)",
+     "areaPct": 9.4
+    },
+    {
+     "rgb": "rgb(240,240,208)",
+     "areaPct": 8
+    },
+    {
+     "rgb": "rgb(208,208,176)",
+     "areaPct": 6.3
+    },
+    {
+     "rgb": "rgb(208,176,176)",
+     "areaPct": 4.1
+    },
+    {
+     "rgb": "rgb(208,48,48)",
+     "areaPct": 2.6
+    }
+   ],
+   "meanSaturation": 0.413,
+   "meanLightness": 0.789,
+   "neutralAreaPct": 17.4,
+   "sampledPx": 324000
+  },
+  "histFull": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 48.7
+    },
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 28
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 2.7
+    },
+    {
+     "rgb": "rgb(240,208,208)",
+     "areaPct": 2.1
+    },
+    {
+     "rgb": "rgb(240,208,176)",
+     "areaPct": 1.7
+    },
+    {
+     "rgb": "rgb(240,240,208)",
+     "areaPct": 1.4
+    },
+    {
+     "rgb": "rgb(208,208,176)",
+     "areaPct": 1.1
+    },
+    {
+     "rgb": "rgb(208,208,240)",
+     "areaPct": 1.1
+    }
+   ],
+   "meanSaturation": 0.104,
+   "meanLightness": 0.638,
+   "neutralAreaPct": 80.8,
+   "sampledPx": 1887120
+  },
+  "files": [
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/pickle-top.png",
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/pickle-full.png"
+  ]
+ },
+ "pickle-presskit": {
+  "url": "https://www.pickle.com/press-kit",
+  "status": "OK",
+  "pageHeight": 3207,
+  "style": {
+   "title": "Press kit | Pickle",
+   "body": {
+    "text": "Pickle\nResearch\nPrivacy\nGet the app\nEN\nMeet your own Pickle\n",
+    "fontFamily": "\"Times New Roman\"",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "normal",
+    "letterSpacing": "normal",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h1": {
+    "text": "Press kit",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "52px",
+    "fontWeight": "590",
+    "lineHeight": "63.44px",
+    "letterSpacing": "-1.04px",
+    "color": "rgb(29, 29, 31)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h2": {
+    "text": "Meet your own Pickle\ntoday.",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "44px",
+    "fontWeight": "590",
+    "lineHeight": "61.6px",
+    "letterSpacing": "-0.44px",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "p": {
+    "text": "© 2026 Pickle, Inc.",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "lineHeight": "21px",
+    "letterSpacing": "normal",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "cta": {
+    "text": "Get the app",
+    "fontFamily": "-apple-system, BlinkMacSystemFont, \"SF Pro Display\", \"SF Pro\", \"Helvetica Neue\", system-ui, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+    "fontSize": "17px",
+    "fontWeight": "510",
+    "lineHeight": "20.4px",
+    "letterSpacing": "-0.34px",
+    "color": "rgb(255, 255, 255)",
+    "background": "rgb(0, 0, 0)",
+    "bgImage": null,
+    "radius": "90px"
+   },
+   "ctaCount": 3
+  },
+  "histTop": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 92.5
+    },
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 5
+    },
+    {
+     "rgb": "rgb(16,208,80)",
+     "areaPct": 0.5
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(144,144,144)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(176,176,176)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(48,48,48)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(80,80,80)",
+     "areaPct": 0.2
+    }
+   ],
+   "meanSaturation": 0.021,
+   "meanLightness": 0.939,
+   "neutralAreaPct": 99,
+   "sampledPx": 324000
+  },
+  "histFull": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 86.4
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 3.3
+    },
+    {
+     "rgb": "rgb(16,208,80)",
+     "areaPct": 2
+    },
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 1.7
+    },
+    {
+     "rgb": "rgb(176,176,176)",
+     "areaPct": 0.7
+    },
+    {
+     "rgb": "rgb(240,208,176)",
+     "areaPct": 0.4
+    },
+    {
+     "rgb": "rgb(16,176,48)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(240,208,16)",
+     "areaPct": 0.3
+    }
+   ],
+   "meanSaturation": 0.075,
+   "meanLightness": 0.931,
+   "neutralAreaPct": 91.8,
+   "sampledPx": 1154880
+  },
+  "files": [
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/pickle-presskit-top.png",
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/pickle-presskit-full.png"
+  ]
+ },
+ "muse": {
+  "url": "https://muse.ai/",
+  "status": "OK",
+  "pageHeight": 900,
+  "style": {
+   "title": "Muse — Your Personal AI Agent from Meta",
+   "body": {
+    "text": "Download apps\nMuse, AI that gets it done for you\nMuse\n, AI t",
+    "fontFamily": "optimisticAI, \"optimisticAI Fallback\", Optimistic, system-ui, sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "color": "rgb(17, 17, 18)",
+    "background": "rgb(252, 252, 252)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h1": {
+    "text": "Muse, AI that gets it done for you",
+    "fontFamily": "optimisticAI, \"optimisticAI Fallback\", Optimistic, system-ui, sans-serif",
+    "fontSize": "62.445px",
+    "fontWeight": "500",
+    "lineHeight": "68.6895px",
+    "letterSpacing": "-0.62445px",
+    "color": "rgb(17, 17, 18)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h2": {
+    "text": "Log in or create an account",
+    "fontFamily": "optimisticAI, \"optimisticAI Fallback\", Optimistic, system-ui, sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "22px",
+    "letterSpacing": "normal",
+    "color": "rgba(0, 4, 9, 0.59)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "p": {
+    "text": "You may receive SMS notifications from us by using your mobi",
+    "fontFamily": "optimisticAI, \"optimisticAI Fallback\", Optimistic, system-ui, sans-serif",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "lineHeight": "16px",
+    "letterSpacing": "normal",
+    "color": "rgba(0, 4, 9, 0.59)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "cta": null,
+   "ctaCount": 0
+  },
+  "histTop": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 96.4
+    },
+    {
+     "rgb": "rgb(16,112,208)",
+     "areaPct": 1.3
+    },
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 0.7
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(176,176,176)",
+     "areaPct": 0.2
+    },
+    {
+     "rgb": "rgb(16,112,240)",
+     "areaPct": 0.2
+    },
+    {
+     "rgb": "rgb(144,144,144)",
+     "areaPct": 0.2
+    },
+    {
+     "rgb": "rgb(48,48,48)",
+     "areaPct": 0.1
+    }
+   ],
+   "meanSaturation": 0.018,
+   "meanLightness": 0.967,
+   "neutralAreaPct": 98,
+   "sampledPx": 324000
+  },
+  "histFull": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 96.4
+    },
+    {
+     "rgb": "rgb(16,112,208)",
+     "areaPct": 1.3
+    },
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 0.7
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(176,176,176)",
+     "areaPct": 0.2
+    },
+    {
+     "rgb": "rgb(16,112,240)",
+     "areaPct": 0.2
+    },
+    {
+     "rgb": "rgb(144,144,144)",
+     "areaPct": 0.2
+    },
+    {
+     "rgb": "rgb(48,48,48)",
+     "areaPct": 0.1
+    }
+   ],
+   "meanSaturation": 0.018,
+   "meanLightness": 0.967,
+   "neutralAreaPct": 98,
+   "sampledPx": 324000
+  },
+  "files": [
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/muse-top.png",
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/muse-full.png"
+  ]
+ },
+ "linear": {
+  "url": "https://linear.app/",
+  "status": "OK",
+  "pageHeight": 8819,
+  "style": {
+   "title": "Linear – Plan, build, and review software",
+   "body": {
+    "text": "Skip to content →\nIntroducing the new Linear\nThe place where",
+    "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "color": "rgb(247, 248, 248)",
+    "background": "rgb(255, 255, 255)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h1": {
+    "text": "Where your teams plan,\nbuild, and review software",
+    "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+    "fontSize": "44px",
+    "fontWeight": "590",
+    "lineHeight": "44px",
+    "letterSpacing": "-0.44px",
+    "color": "rgb(247, 248, 248)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h2": null,
+   "p": {
+    "text": "Improvements to the trip summary card whole en-route",
+    "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+    "fontSize": "15px",
+    "fontWeight": "400",
+    "lineHeight": "16px",
+    "letterSpacing": "-0.165px",
+    "color": "rgb(247, 248, 248)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "cta": {
+    "text": "Sign up",
+    "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+    "fontSize": "13px",
+    "fontWeight": "510",
+    "lineHeight": "32px",
+    "letterSpacing": "normal",
+    "color": "rgb(8, 9, 10)",
+    "background": "rgb(229, 229, 230)",
+    "bgImage": null,
+    "radius": "9999px"
+   },
+   "ctaCount": 7
+  },
+  "histTop": {
+   "top8": [
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 86.8
+    },
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 8.5
+    },
+    {
+     "rgb": "rgb(48,48,48)",
+     "areaPct": 1.8
+    },
+    {
+     "rgb": "rgb(80,80,80)",
+     "areaPct": 0.6
+    },
+    {
+     "rgb": "rgb(112,112,112)",
+     "areaPct": 0.4
+    },
+    {
+     "rgb": "rgb(176,176,176)",
+     "areaPct": 0.4
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(144,144,144)",
+     "areaPct": 0.3
+    }
+   ],
+   "meanSaturation": 0.078,
+   "meanLightness": 0.146,
+   "neutralAreaPct": 96.3,
+   "sampledPx": 324000
+  },
+  "histFull": {
+   "top8": [
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 84.8
+    },
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 10.5
+    },
+    {
+     "rgb": "rgb(240,240,48)",
+     "areaPct": 1.5
+    },
+    {
+     "rgb": "rgb(48,48,48)",
+     "areaPct": 0.9
+    },
+    {
+     "rgb": "rgb(144,144,144)",
+     "areaPct": 0.5
+    },
+    {
+     "rgb": "rgb(80,80,80)",
+     "areaPct": 0.5
+    },
+    {
+     "rgb": "rgb(112,112,112)",
+     "areaPct": 0.3
+    },
+    {
+     "rgb": "rgb(176,176,176)",
+     "areaPct": 0.2
+    }
+   ],
+   "meanSaturation": 0.136,
+   "meanLightness": 0.157,
+   "neutralAreaPct": 93.9,
+   "sampledPx": 3175200
+  },
+  "files": [
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/linear-top.png",
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/linear-full.png"
+  ]
+ },
+ "granola": {
+  "url": "https://www.granola.ai/",
+  "status": "OK",
+  "pageHeight": 15078,
+  "style": {
+   "title": "Granola: The AI notepad for back-to-back meetings",
+   "body": {
+    "text": "Features\n\nNotepad\n\nThe AI notepad for people in back-to-back",
+    "fontFamily": "melange, \"melange Fallback\"",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "color": "rgb(41, 41, 41)",
+    "background": "rgb(255, 255, 255)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h1": {
+    "text": "The AI notepad for back-to-back meetings",
+    "fontFamily": "quadrant, \"quadrant Fallback\"",
+    "fontSize": "86.4px",
+    "fontWeight": "400",
+    "lineHeight": "80.352px",
+    "letterSpacing": "-1.728px",
+    "color": "rgb(41, 41, 41)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "h2": {
+    "text": "OK with Cookies?",
+    "fontFamily": "quadrant, \"quadrant Fallback\"",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "25.2px",
+    "letterSpacing": "normal",
+    "color": "rgb(0, 0, 0)",
+    "background": "rgb(255, 255, 255)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "p": {
+    "text": "Notepad",
+    "fontFamily": "melange, \"melange Fallback\"",
+    "fontSize": "14px",
+    "fontWeight": "500",
+    "lineHeight": "18px",
+    "letterSpacing": "0.14px",
+    "color": "rgb(41, 41, 41)",
+    "background": "rgba(0, 0, 0, 0)",
+    "bgImage": null,
+    "radius": "0px"
+   },
+   "cta": {
+    "text": "Download for free",
+    "fontFamily": "melange, \"melange Fallback\"",
+    "fontSize": "16px",
+    "fontWeight": "430",
+    "lineHeight": "18px",
+    "letterSpacing": "0.16px",
+    "color": "rgb(252, 252, 248)",
+    "background": "rgb(91, 111, 0)",
+    "bgImage": null,
+    "radius": "3.35544e+07px"
+   },
+   "ctaCount": 3
+  },
+  "histTop": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 81.8
+    },
+    {
+     "rgb": "rgb(208,208,80)",
+     "areaPct": 2.9
+    },
+    {
+     "rgb": "rgb(48,48,48)",
+     "areaPct": 2.6
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 2.2
+    },
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 1.5
+    },
+    {
+     "rgb": "rgb(144,144,144)",
+     "areaPct": 1
+    },
+    {
+     "rgb": "rgb(176,176,176)",
+     "areaPct": 0.8
+    },
+    {
+     "rgb": "rgb(112,112,112)",
+     "areaPct": 0.7
+    }
+   ],
+   "meanSaturation": 0.086,
+   "meanLightness": 0.889,
+   "neutralAreaPct": 71.4,
+   "sampledPx": 324000
+  },
+  "histFull": {
+   "top8": [
+    {
+     "rgb": "rgb(240,240,240)",
+     "areaPct": 69.5
+    },
+    {
+     "rgb": "rgb(48,48,48)",
+     "areaPct": 11
+    },
+    {
+     "rgb": "rgb(208,208,208)",
+     "areaPct": 3.3
+    },
+    {
+     "rgb": "rgb(176,208,80)",
+     "areaPct": 2.8
+    },
+    {
+     "rgb": "rgb(16,16,16)",
+     "areaPct": 1.3
+    },
+    {
+     "rgb": "rgb(176,176,80)",
+     "areaPct": 0.9
+    },
+    {
+     "rgb": "rgb(80,80,80)",
+     "areaPct": 0.8
+    },
+    {
+     "rgb": "rgb(144,144,144)",
+     "areaPct": 0.7
+    }
+   ],
+   "meanSaturation": 0.093,
+   "meanLightness": 0.813,
+   "neutralAreaPct": 70.8,
+   "sampledPx": 5428080
+  },
+  "files": [
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/granola-top.png",
+   "/tmp/claude-0/-home-user/b9c04077-db4f-5650-a029-2eb799cdc18c/scratchpad/ad/ref/granola-full.png"
+  ]
+ },
+ "gamma": {
+  "url": "https://gamma.app/",
+  "status": "NOT_RUN",
+  "reason": "Cloudflare challenge page (Just a moment...) - measurement discarded, captures deleted"
+ }
+}
