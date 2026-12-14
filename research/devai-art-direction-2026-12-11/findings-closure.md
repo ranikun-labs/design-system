@@ -19,6 +19,13 @@
 | NOTE01 | 축약 SHA를 전체 SHA로 바꾸고 이동 가능한 참조를 근거에서 제외. platform-infra `origin/main`은 조사 시점 SHA가 기록되지 않아 UNKNOWN | `product-research/w2-contracts.md:5-8` | FIXED (platform-infra는 UNKNOWN) | oh-my-ai 23a414f…, 38a0d9a…, platform-services 03b4cee… 전체 SHA 기재 |
 | NOTE02 | Slate는 기존 v0.1 기준의 임시안이며 최종 브랜드 색 확정과 분리 | `ours-analysis.md:118-121` | FIXED | 최적 색상 증거는 없음 |
 
+## 잔여 MAJOR 2차 보완 (HEAD 1454f21 이후)
+
+| Finding ID | 처리 | 근거 파일:줄 | 상태 | 확인 |
+|---|---|---|---|---|
+| MAJOR01 | 측정 셀렉터·영역·역할을 0절에 명시. v0.2 22px은 `header.app-head` 탐색 도구 제목 값이며 제품 지표가 아니라고 표시. 같은 스크립트·같은 원본으로 재실행해 산출 JSON과 PNG 2장이 커밋본과 바이트 동일함을 확인 | `ours-analysis.md:9-13`(영역), `:18-37`(재측정 표·재현), `ours-analysis.md:41`, `measure-product.js:4-18`, `measure-product-out.json` | FIXED | 재실행 diff 0, cmp 일치 (2026-12-14). 다크·375·1920·2560·Pretendard 실렌더는 NOT_RUN |
+| MAJOR04 | 클라이언트 행을 문서 주장과 실행 증거로 분리. Claude 웹·Claude Code는 "문서상 가능(Owner 실행 필요)", 실제 호출 NOT_RUN. Codex는 UNKNOWN(조건부). ChatGPT 웹은 BLOCKED. 정적 선언과 401은 등록·호출 성공 근거가 아니라고 명시 | `product-research/w2-contracts.md:15`, `:18`, `:44-45`, `:49` (근거 원문: oh-my-ai `docs/architecture/remote-harness-client-check.md:17-20`) | FIXED | 실제 호출 성공 칸은 전 행 NOT_RUN 또는 BLOCKED |
+
 ## 게이트 및 검증 (조치 후)
 
 - `bash verification/run-gate.sh`: exit 0 (check 112 PASS / 2 WARN, qa_static 96 PASS, interaction 259 PASS). `verification/gate-summary.md`는 실행 후 원본으로 복구.

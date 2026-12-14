@@ -12,10 +12,10 @@
 
 1. MCP 도구는 실제로 3개다: `model_policy`, `tech_hive_check_draft`, `knowledge_resolve`. 베타 모드(`OH_MY_AI_BETA_MODE` 켜짐)에서는 `knowledge_resolve` 하나만 목록에 남는다.
 2. "로그인해서 쓴다"는 아직 증명되지 않았다. OAuth 토큰 검증과 AS 코드는 있지만, 로그인·동의 화면 연결점은 주입하지 않으면 503 `LoginUnavailable`로 닫힌다. 배포 연결은 문서에 NOT_RUN으로 적혀 있다.
-3. 클라이언트 지원은 확정 근거가 없다. Claude 웹·Claude Code·Codex는 문서상 "가능 또는 조건부(Owner 실측 필요)"이고, ChatGPT 웹은 BLOCKED다.
+3. 클라이언트 지원은 확정 근거가 없다. 문서상 Claude 웹·Claude Code는 "가능(Owner 실행 필요)"이고 실제 호출은 NOT_RUN이다. Codex는 UNKNOWN(조건부), ChatGPT 웹은 BLOCKED다.
 4. 베타 여정(신청→승인→초대→가입→MCP 연결→동의)은 platform-services 코드에 신청·승인·초대 API가 없다. 관련 Jira는 모두 "할 일"이다.
 5. 로컬 하네스(훅·파일·Worker·세션) 기능은 `capabilities/runtime-capabilities.json`에서 Claude Code·Codex 모두 대부분 **정적 선언상 supported**다. 선언은 실행 증거가 아니다. 단 세션 재개(`session.resume`)는 Claude만 unsupported다.
-6. "등록 성공"과 "호출 성공"을 구분하는 서버 신호는 있다(`structuredContent` 응답, 401 `WWW-Authenticate`). 그러나 실제 클라이언트에서 1회 호출한 증거는 없다(RPL-292 문서: "NOT_RUN").
+6. 서버에는 응답 형식(`structuredContent`)과 인증 실패 표지(401 `WWW-Authenticate`)가 있다. 둘 다 등록·호출 성공의 증거가 아니다. 실제 클라이언트에서 1회 호출한 기록은 없다(RPL-292 문서: "NOT_RUN").
 
 ---
 
@@ -41,11 +41,12 @@
 | Claude Code (로컬 하네스 기능) | OK: `capabilities/runtime-capabilities.json:6-13` (V1 P0 static declaration) | NOT_RUN (`install.sh`·`make install-shared` 경로는 코드로만 확인) | N/A | N/A | NOT_RUN | 선언은 실행 증거가 아님 |
 | Codex (로컬 하네스 기능) | OK: `capabilities/runtime-capabilities.json:435-442` | NOT_RUN | N/A | N/A | NOT_RUN | 동일 |
 | Claude Code (원격 MCP 연결) | 없음 (문서만: `docs/architecture/remote-harness-client-check.md:17`, "가능, Owner 실행 필요") | NOT_RUN | NOT_RUN (사람이 붙여보는 절차, 실행 기록 없음) | NOT_RUN (OAuth 검증 코드 있음, 실제 토큰 검증 증거 없음) | NOT_RUN | 공식 문서 원문은 "재확인 필요" 표기 |
-| Claude 웹·데스크톱 커스텀 커넥터 (원격 MCP) | 없음 (문서: `remote-harness-client-check.md:18`) | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | 실제 호출 1회 증거 없음 |
-| Codex CLI (원격 MCP) | UNKNOWN (`remote-harness-client-check.md:19`, 조건부) | NOT_RUN | NOT_RUN | UNKNOWN (정적 Bearer와 기본 OAuth 공존 동작 미확인) | NOT_RUN | 조건부 |
+| Claude 웹·데스크톱 커스텀 커넥터 (원격 MCP) | 없음 (문서상 "가능(Owner 실행 필요)", `remote-harness-client-check.md:18`) | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | 문서 주장은 실행 증거가 아님. 실제 호출 1회 기록 없음 |
+| Codex CLI (원격 MCP) | UNKNOWN (문서상 "조건부(실측 필요)", `remote-harness-client-check.md:19`) | NOT_RUN | NOT_RUN | UNKNOWN (정적 Bearer와 기본 OAuth 공존 동작 미확인) | NOT_RUN | 조건부 |
 | ChatGPT 웹 | BLOCKED (`remote-harness-client-check.md:20`) | N/A | BLOCKED | BLOCKED | BLOCKED | 실제 지원 확정 표현 금지 |
 | Claude 앱 OAuth 로그인 전체 흐름 | N/A | N/A | UNKNOWN (RPL-282 "할 일") | NOT_RUN (로그인 연결점 미주입, §4) | NOT_RUN | |
 
+- **정적 capability 선언과 401 응답은 "등록됨" 또는 "호출 성공"의 근거가 아니다.** 근거가 없는 칸은 NOT_RUN 또는 UNKNOWN으로 둔다.
 - **401 응답은 등록 성공의 증거가 아니다.** 401은 "엔드포인트가 살아 있고 인증을 요구한다"는 신호일 뿐이다. 클라이언트가 등록됐는지, 토큰이 있는지, 계정이 승인됐는지는 401만으로 알 수 없다. 서버 로그에서는 `no_token`, `account_not_active` 등으로 구분되지만 클라이언트에는 401로 뭉개진다(`server/src/lambda.mjs:98,117`).
 - 주의: capability JSON은 **로컬 Runtime**(Claude Code·Codex) 선언 표다. Claude 웹 커넥터 지원을 뒷받침하지 않는다. `capabilities/runtime-capabilities.json`에는 claude.ai 항목이 없다.
 
