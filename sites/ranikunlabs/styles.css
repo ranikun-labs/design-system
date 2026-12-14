@@ -1,9 +1,19 @@
 /*
- * Ranikun Labs 소개 페이지. 값은 tokens/ 정본에서 옮겼다 (새 색·크기 창작 없음).
- * 색: palette.gray.* / blue.* / semantic.light. 반경: radius.card 16, radius.control 10.
- * 글자: typography.* 역할(page-title 24, section-title 18, content-title 16, body 15, supporting 14, meta 13).
- * 간격: layout.* (gutter 16, section-gap 40, title-gap 12, card-padding 20, item-gap 8).
- * 외부 폰트·CDN 없음. font.family.sans 스택에서 Pretendard는 설치돼 있을 때만 쓰인다.
+ * Ranikun Labs 소개 페이지 스타일.
+ *
+ * [DS 토큰에서 복사한 값]
+ * - 색: palette.gray.* / blue.* / semantic.light (tokens/ 정본)
+ * - 글꼴: font.family.sans 스택, typography 역할(page-title 24, section-title 18, content-title 16, body 15, supporting 14, meta 13)
+ * - 반경: radius.card 16, radius.badge 6 (control 10은 현재 쓰지 않음)
+ * - 간격: layout(gutter 16, section-gap 40, title-gap 12, card-padding 20, item-gap 8)
+ * - Pretendard는 설치된 기기에서만 쓰인다. 웹폰트를 로드하지 않는다.
+ *
+ * [이 페이지 전용 값 - DS 토큰이 아니다]
+ * - focus 반경 4px, 본문 최대 폭 960px, 배지 세로 간격 2px
+ * - 카드 그리드 breakpoint 720px
+ * - 제품 랜딩 규칙(1024/720)과는 별개다. 회사 소개 페이지 안에서만 맞춘 값이다.
+ *
+ * 값을 바꿀 때는 위 구분을 먼저 확인한다. 토큰 값은 tokens/ 정본을 따르고, 전용 값은 이 페이지 안에서만 바꾼다.
  */
 :root {
   --color-bg-page: #f2f4f6;          /* palette.gray.100 = color.bg.page */

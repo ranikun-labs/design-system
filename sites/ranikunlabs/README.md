@@ -18,7 +18,7 @@
 | 파일 | 역할 |
 |---|---|
 | `index.html` | 소개 페이지 본문 |
-| `styles.css` | 스타일. 값은 `tokens/` 정본에서 옮겼다 |
+| `styles.css` | 스타일. 색·글꼴·반경(16/6)·간격은 `tokens/` 정본 복사, focus 반경 4px·최대 폭 960px·배지 간격 2px·breakpoint 720px은 이 페이지 전용 값(제품 랜딩 규칙 1024/720과 별개) |
 | `_headers` | Cloudflare Pages 응답 헤더(nosniff, Referrer-Policy, X-Frame-Options, CSP) |
 
 ## 로컬 미리보기
