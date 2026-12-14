@@ -1,0 +1,212 @@
+/*
+ * Ranikun Labs 소개 페이지. 값은 tokens/ 정본에서 옮겼다 (새 색·크기 창작 없음).
+ * 색: palette.gray.* / blue.* / semantic.light. 반경: radius.card 16, radius.control 10.
+ * 글자: typography.* 역할(page-title 24, section-title 18, content-title 16, body 15, supporting 14, meta 13).
+ * 간격: layout.* (gutter 16, section-gap 40, title-gap 12, card-padding 20, item-gap 8).
+ * 외부 폰트·CDN 없음. font.family.sans 스택에서 Pretendard는 설치돼 있을 때만 쓰인다.
+ */
+:root {
+  --color-bg-page: #f2f4f6;          /* palette.gray.100 = color.bg.page */
+  --color-surface-card: #ffffff;     /* palette.gray.0 = color.surface.card */
+  --color-surface-control: #e9ecef;  /* palette.gray.150 = color.surface.control */
+  --color-text-strong: #191f28;      /* palette.gray.900 = color.text.strong */
+  --color-text-body: #333d4b;        /* palette.gray.800 = color.text.body */
+  --color-text-secondary: #4e5968;   /* palette.gray.700 = color.text.secondary */
+  --color-line-divider: #e5e8eb;     /* palette.gray.200 = color.line.divider */
+  --color-brand-strong: #1d64d8;     /* palette.blue.500 = color.brand.strong, focus */
+  --color-brand-deep: #174fb0;       /* palette.blue.600 = color.brand.deep, 링크 */
+  --color-brand-subtle: #e8f0fd;     /* palette.blue.50 = color.brand.subtle */
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-40: 40px;
+  --space-48: 48px;
+
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-body);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--color-brand-deep);
+  text-underline-offset: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-brand-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-16);
+  min-width: 0;
+}
+
+/* 헤더 */
+.site-header {
+  background: var(--color-surface-card);
+  border-bottom: 1px solid var(--color-line-divider);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+.wordmark {
+  color: var(--color-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* 히어로 */
+.hero {
+  padding: var(--space-48) 0 var(--space-40);
+  background: var(--color-surface-card);
+}
+
+.hero h1 {
+  color: var(--color-text-strong);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.333;
+  letter-spacing: -0.48px;
+}
+
+.lead {
+  margin-top: var(--space-16);
+  font-size: 16px;
+  line-height: 1.688;
+  color: var(--color-text-secondary);
+}
+
+.lead-en {
+  margin-top: var(--space-8);
+  font-size: 14px;
+  line-height: 1.429;
+  color: var(--color-text-secondary);
+}
+
+/* 섹션 */
+.section {
+  padding: var(--space-40) 0;
+}
+
+.section-alt {
+  background: var(--color-surface-card);
+  border-top: 1px solid var(--color-line-divider);
+  border-bottom: 1px solid var(--color-line-divider);
+}
+
+.section h2 {
+  color: var(--color-text-strong);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.444;
+  letter-spacing: -0.18px;
+  margin-bottom: var(--space-12);
+}
+
+.section p + p {
+  margin-top: var(--space-8);
+}
+
+/* 서비스 카드 */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+.card {
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-line-divider);
+  border-radius: var(--radius-card);
+  padding: var(--space-20);
+  min-width: 0;
+}
+
+.card h3 {
+  margin-top: var(--space-12);
+  color: var(--color-text-strong);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.card p {
+  margin-top: var(--space-8);
+  font-size: 14px;
+  line-height: 1.429;
+  color: var(--color-text-secondary);
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.385;
+}
+
+.badge-beta {
+  background: var(--color-brand-subtle);
+  color: var(--color-brand-deep);
+}
+
+.badge-dev {
+  background: var(--color-surface-control);
+  color: var(--color-text-secondary);
+}
+
+/* 푸터 */
+.site-footer {
+  padding: var(--space-20) 0 var(--space-40);
+  font-size: 13px;
+  line-height: 1.385;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 720px) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
