@@ -22,7 +22,7 @@
 
 | 근거 | Finance | Carelog |
 |---|---|---|
-| U1~U4 적용 | 로그인·가입 문구 정리: `testBadge` '테스트', `referenceUserId` '이메일', `signupAction` '가입하기', `signupPasswordRule` '10자 이상, 영문과 숫자 포함', `signupTooLong` '비밀번호가 너무 길어요.'(`src/i18n/messages/ko.ts:88-105`, #89 `6acc113`·#90 `073cdf8`. 단 :86-87 '인증 연결', :104 '요청' 제외, 미충족) | Assistant 미연결 전용 안내 화면(carelog-fe #80, Main 확인). 문구 원문 **NOT_RUN, Main 대조 필요** |
+| U1~U4 적용 | 로그인·가입 문구 정리: `testBadge` '테스트', `referenceUserId` '이메일', `signupAction` '가입하기', `signupPasswordRule` '10자 이상, 영문과 숫자 포함', `signupTooLong` '비밀번호가 너무 길어요.'(`src/i18n/messages/ko.ts:89-106`, #89 `6acc113`·#90 `073cdf8`. '인증 연결'·'요청' 문구는 PR #107 `85a2561`에서 해결, 2026-12-10 확인) | Assistant 미연결 전용 안내 화면(carelog-fe #80, Main 확인). 문구 원문 **NOT_RUN, Main 대조 필요** |
 
 ## 2. 상태별 문구 틀 (정식 행)
 
@@ -43,9 +43,9 @@
 |---|---|---|
 | 성공 알림 | 해당 없음(잠깐 뜨는 알림 없음) | `EventSavedNotice.tsx` "{{when}} 일정을 저장했어요."(ko.ts:327, Main 확인) |
 | 거절 4xx | `journalEdit.conflict` "다른 기기에서 기록이 변경되어 저장하지 않았어요. 최신 기록을 다시 읽은 뒤 수정해 주세요."(ko.ts:24-25) — 상한(40자) 초과, 알려진 미충족 | NOT_RUN, Main 대조 필요 |
-| 불러오기 실패 | `app.journalList.error.title` "저널을 불러오지 못했어요"(ko.ts:332) | NOT_RUN, Main 대조 필요 |
-| 빈 화면 | `app.home.empty.title` "아직 기록이 없어요"(ko.ts:173) | NOT_RUN, Main 대조 필요 |
-| 확인창 | `newSubmissionConfirmTitle` 등 공통 확인창 사용 — 문구는 §3 미충족(아래) | NOT_RUN, Main 대조 필요 |
+| 불러오기 실패 | `app.journalList.error.title` "저널을 불러오지 못했어요"(ko.ts:334) | NOT_RUN, Main 대조 필요 |
+| 빈 화면 | `app.home.empty.title` "아직 기록이 없어요"(ko.ts:175) | NOT_RUN, Main 대조 필요 |
+| 확인창 | `newSubmissionConfirmTitle` "새로 시작할까요?" 해결(PR #107). 본문 `newSubmissionConfirm`(ko.ts:464-465)은 §3 Owner 결정 예외(아래) | NOT_RUN, Main 대조 필요 |
 | 표면 1곳 | `JournalNewPage.tsx:457` 폼 안 `role="alert"`만 | 폼 안 Notice `tone=danger`, 전역은 401만(Main 확인, `save-outcome-and-next-action.md` §9와 같음) |
 
 ## 3. 금지어 (정식)
@@ -64,15 +64,17 @@
 
 - `[grep]` 제품 문구 파일 대상(정책 문구는 사람이 제외): `rg -n '서버|세션|응답|요청|형식이 올바르지|데이터|보존|오류 코드|중복|두 번|식별자|제출 키|재요청|토큰|합성 계정|비운영|DEV' src/i18n/messages/ko.ts`
 - 근거(적용): Finance 로그인·가입에서 "합성 계정", "비운영 참조", "DEV 계정" 제거(#89·#90, finance-harness-fe `151de2c`에서 0건).
-- **알려진 미충족(Finance finance-harness-fe `151de2c`, 이 세션 확인):** `app.journalList.loading.description`(:329 '서버에서…'), `app.journalList.invalidRequest.*`(:337-338 '요청 형식이 올바르지…'), `app.journalList.invalidResult.*`(:342-343 '서버 응답 형식…'), `saveFlowNotice`(:445 '서버에 저장돼요'), `invalidResult`(:454), `invalidRequest`(:455), `idempotencyConflict`(:457 '제출 키…'), `networkError`(:458 '재요청'), `newSubmissionConfirmTitle`·`newSubmissionKeep`·`newSubmission`(:459-461 '요청'), `app.journalDetail.loading`·`invalidRequest`·`invalidResult`(:592, :600-601, :605-606). `journalNew.form.newSubmissionConfirm`(:463-464 '추가로 생성될 수 있어요' — §4 위험 노출), `auth.entry.unavailable`·`unavailableDescription`(:86-87 '인증 연결'), `signupDone`(:104 '요청'). 제품 후속 **RPL-370**.
-- 알려진 미충족(Finance `151de2c`, 띄어쓰기·길이, 이 세션 재확인): "~해 주세요"·"~해 보세요" 띄어쓰기 미충족 :128, :174, :333, :337, :365, :465, :470, :486, :516, :534, :596, :600, :748. 빈 화면 설명 30자 초과 :174. 제품 후속 RPL-370.
+- **해결(Finance, PR #107 `85a2561`, 근거 https://github.com/ranikun-labs/finance-harness-fe/pull/107):** `app.journalList.loading.description`, `app.journalList.invalidRequest.*`, `app.journalList.invalidResult.*`, `saveFlowNotice`, `invalidResult`, `invalidRequest`, `idempotencyConflict`, `networkError`, `newSubmissionConfirmTitle`·`newSubmissionKeep`·`newSubmission`, `app.journalDetail.loading`·`invalidRequest`·`invalidResult`, `auth.entry.unavailable`·`unavailableDescription`, `signupDone`.
+- **알려진 미충족(Finance `85a2561` origin/dev, 2026-12-10 재확인, 제품 후속 RPL-370):** `app.journalDetail.notFound`(:613 '요청한 기록이 없거나…'), `app.journalReview.notFound`(:690, 같은 문구), DART 분석 문구 `resultStatus.INVALID_REQUEST`(:786 '조회 요청이 올바르지 않습니다.'), `query.httpError`(:830 '조회 요청이 처리되지 않았습니다. 잠시 후 다시 시도해 주세요.'), `query.malformedResponse`(:831 '응답 형식을 확인할 수 없어…'). 85a2561 ko.ts에는 '요청·응답' 문자열이 없다(검색 0건). 그래서 위 항목은 키와 실제 문자열로 적었다.
+- **Owner 결정 예외([RPL-370](https://ranikunlabs.atlassian.net/browse/RPL-370) RESUME, finance-harness-fe#107 `85a2561`):** `journalNew.form.newSubmissionConfirm`(ko.ts:464-465) "같은 내용의 기록이 하나 더 생길 수 있어요". 중복 생성 경고는 Owner 결정으로 복원했다. 확인창은 새 시작 준비만 하고 사용자가 이후 다시 저장하므로 경고가 필요하다. 이 항목은 §3·§4 위반으로 세지 않는 예외다.
+- 알려진 미충족(Finance `85a2561`, 띄어쓰기·길이, 2026-12-10 재확인, 제품 후속 RPL-370): "~해 주세요"·"~해 보세요" 띄어쓰기 미충족 :129, :176, :335, :367, :467, :472, :488, :518, :536, :598, :750. 빈 화면 설명 30자 초과 :176(31자).
 - **알려진 미충족(Carelog `8bd0f1d` `src/i18n/messages/ko.ts`, Main 독립 검수 확인):** :192 '세션', :193 '데이터는 보존돼요', :194 '요청한 … 존재하지 않아요', :196 '서비스가 잠시 응답하지 않아요', :204 `loadProtocol` '서버 응답을 이해할 수 없어', :48-52 '고객 데이터 연결', :139·:145 '요청', :147 '중복', :157·:159·:164·:169·:173·:175·:180·:186 '세션', :170-171, :204-206, :338, :371. 제품 후속 **RPL-369**.
 
 ## 4. 내부 사정은 시스템이 해결한다 (정식)
 
 - 중복 저장 위험은 **문구가 아니라 중복 방지**(`Idempotency-Key`)로 막아. 화면에는 사용자가 할 일만 말하고, "두 번 저장될 수 있어요" 같은 위험이나 "데이터는 보존돼요" 같은 장담을 쓰지 않아.
 - 결과 모름의 상태·다음 행동(생성은 같은 키로 다시 시도, 수정은 다시 불러온 뒤)은 `save-outcome-and-next-action.md` §3.6을 따라. 이 문서에서 다시 정하지 않아.
-- 근거(적용): Finance `saveUnconfirmed`(ko.ts:452-453) "기록이 저장됐는지 확인하지 못했어요. 같은 제출을 다시 시도해 주세요. 입력한 내용은 그대로 남아 있어요." — 위험을 말하지 않음(단 '제출'은 §3 경계 단어, 후속 검토).
+- 근거(적용, PR #107 `85a2561`): Finance `saveUnconfirmed`(ko.ts:454-455) "기록이 저장됐는지 확인하지 못했어요. 입력을 바꾸지 말고 다시 저장해 주세요. 입력한 내용은 그대로 남아 있어요." — 위험을 말하지 않음. 이전 '제출' 표현은 제거돼 해결.
 - **알려진 미충족(Carelog):** `network`(ko.ts:197-198)와 `protocol`(ko.ts:199-200) 문구가 "다시 저장하면 두 번 저장될 수 있어요" 성격 → §4 위반. **RPL-345**로 기록, RPL-255 BE 이후 처리 예정. 규칙 충족으로 세지 않아.
 
 ## 5. UX 피드백 ①~⑥ 처리
