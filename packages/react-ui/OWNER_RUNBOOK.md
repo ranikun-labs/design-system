@@ -193,8 +193,8 @@
 1. `packages/react-ui/package.json`에서 `"private": true`를 제거합니다.
 2. `packages/react-ui/CHANGELOG.md`의 `0.1.0 (미게시)` 항목에 날짜 자리 표시(`YYYY-MM-DD`)를 넣습니다. 실제 날짜는 게시 직전에 정합니다.
 3. 라이선스: Owner가 둘 중 하나를 고릅니다.
-   - (a) `LICENSE`를 그대로 둡니다.
-   - (b) 명확화 문장을 추가합니다. 후보: "Ranikun Labs 자체 제품의 빌드 결과물에 포함해 사용자에게 제공하는 것은 재배포가 아닌 허용된 내부 사용입니다." ([PUBLISHING.md §2](PUBLISHING.md))
+   - (a) `LICENSE`를 그대로 둡니다. 현재 `LICENSE`는 All rights reserved이며, 패키지 한정 예외 단락이 자체 제품 번들 배포를 허용합니다.
+   - (b) 예외 단락의 문구를 바꿉니다. 현재 문구는 `packages/react-ui/LICENSE`를 확인합니다. ([PUBLISHING.md §2](PUBLISHING.md))
 
 **PR에 넣지 않을 것:** 버전 올림(결정하지 않는 한), 워크플로 변경, 다른 파일.
 
