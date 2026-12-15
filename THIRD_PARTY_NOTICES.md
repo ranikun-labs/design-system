@@ -38,8 +38,21 @@ OFL 1.1 조건 요약 (전문이 우선합니다):
 |---|---|
 | Playwright (`require('playwright')`) | `images/sheet.js`, `preview/shoot.js`, `verification/interaction-test.js` |
 
-## 3. 확인하지 못한 항목
+## 3. Lucide 아이콘 (인라인 SVG)
 
-- **인라인 SVG 아이콘** (`preview/screens/*.html`)
-  - 출처: UNKNOWN. 원본 문서에 아이콘 출처 기록이 없습니다.
-  - 서드파티 아이콘 세트에서 왔다면 해당 라이선스 고지를 추가해야 합니다.
+`preview/screens/*.html`, `preview/candidates/*.html`, `docs/rules/assets/float-notice-preview.html`과 이를 만드는 `preview/screens/_build.py`, `preview/candidates/build_candidates.py`의 인라인 SVG 아이콘은 Lucide의 아이콘 path를 쓴다.
+
+| 항목 | 내용 |
+|---|---|
+| 이름 | Lucide (`lucide-static` 0.468.0 아이콘 정의를 기준으로 가져옴) |
+| 라이선스 | ISC License. Feather(MIT) 유래 부분은 Cole Bemis 2013-2022 저작권 고지가 포함된다 |
+| 라이선스 전문 | [`licenses/Lucide-ISC-LICENSE.txt`](licenses/Lucide-ISC-LICENSE.txt). `lucide-static` 패키지의 `LICENSE` 원문 그대로다 |
+| 쓰는 아이콘 | `chevron-left`(뒤로), `chevron-right`(셰브런), `check`, `plus`, `pencil`(검토 탭), `book`(저널 탭), `calendar`(일정 탭), `user`(고객 탭), `trash`, `info` |
+| 수정 | 같은 요소의 path를 한 `d`로 합치거나 그리는 순서를 바꾼 곳이 있다(`plus`, `calendar`, `pencil`, `trash`, `info`). 모양은 같다. 크기(`width`·`height`)와 선 속성(`stroke-width` 등)은 기존 시안 값을 유지한다 |
+
+- 이전에는 이 아이콘들의 출처가 UNKNOWN이었다. 확인하지 못해 위 Lucide 아이콘으로 교체했다. 교체 이유와 조사 결과는 `CHANGELOG.md`의 해당 항목에 있다.
+- 장식 그래픽(`data-ds-decor`, `pilots/rpl-445/` 등의 SVG)은 이 저장소에서 만든 것이며 이 목록에 포함하지 않는다.
+
+## 4. 확인하지 못한 항목
+
+- 없음. (인라인 SVG 아이콘 출처는 위 3절 Lucide로 교체해 해소했다.)

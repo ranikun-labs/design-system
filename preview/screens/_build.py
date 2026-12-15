@@ -1,9 +1,9 @@
 import os
 OUT=os.path.dirname(os.path.abspath(__file__))
-BACK='<button class="iconbtn" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>'
-CHEV='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
-CK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
-PLUS='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+BACK='<button class="iconbtn" aria-label="뒤로"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
+CHEV='<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'
+CK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
+PLUS='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>'
 CSS='''[hidden]{display:none!important}html,body{margin:0;background:var(--color-bg-page)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 textarea.input,input.input{display:block;width:100%;border:0;font-family:inherit}textarea.input{resize:none}input.input::placeholder{color:var(--color-text-tertiary)}
 .chips{display:flex;flex-wrap:wrap;gap:var(--space-8)}.check-btn{appearance:none;border:0;background:transparent;text-align:left;font:inherit;color:var(--color-text-strong);padding:var(--space-8) 0;min-height:var(--touch-min);cursor:pointer;width:100%}.check-btn .mark{margin-top:0}
@@ -17,7 +17,7 @@ def doc(title,prod,mode,dens,body,desk=False):
 def sec(title,inner,meta=None,right=None):
     r = f'<span class="t-meta">{meta}</span>' if meta else (right or '')
     return f'<section class="section"><div class="section-head"><h2 class="t-section-title">{title}</h2>{r}</div>{inner}</section>'
-NAVI={"검토":'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',"저널":'<path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/>',"일정":'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',"고객":'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>'}
+NAVI={"검토":'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"/>',"저널":'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>',"일정":'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',"고객":'<circle cx="12" cy="7" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>'}
 def tabbar(l,on):
     ic=lambda t:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+NAVI[t]+'</svg>'
     return '<nav class="tabbar" aria-label="주 메뉴">'+''.join(f'<a class="tab{" on" if t==on else ""}"{" aria-current=\"page\"" if t==on else ""}>{ic(t)}{t}</a>' for t in l)+'</nav>'
@@ -184,7 +184,7 @@ def fin_journal_d(mode,empty=False):
 
 FACTS=[("매출이 3개 분기 연속 늘었어요.","사업보고서 요약 (예시)"),("영업이익률이 직전 분기보다 낮아졌어요.","분기 실적 요약 (예시)")]
 FACTS6=[("매출이 3개 분기 연속 늘었어요.","사업보고서 요약 (예시)"),("영업이익률이 직전 분기보다 낮아졌어요.","분기 실적 요약 (예시)"),("부문별 비중이 한 분기 사이 달라졌어요.","부문별 실적 표 (예시)"),("재고 자산이 직전 분기보다 늘었어요.","재무제표 주석 (예시)"),("연구개발비가 3개 분기 연속 늘었어요.","사업보고서 요약 (예시)"),("배당을 이전 수준으로 유지했어요.","배당 공시 (예시)")]
-TICK='<svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+TICK='<svg class="tick" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 def factrow(n,claim,src,pressed,cls="select-chip"):
     return f"""<div class="between" style="align-items:flex-start"><div class="stack-4" style="min-width:0"><p class="t-body t-strong" id="fact-{n}-text">{claim}</p><span class="t-meta">출처 {src} · 기준일 2026. 09. 30.</span></div>
   <button class="{cls}" type="button" aria-pressed="{pressed}" data-testid="chip-{n}" id="chip-{n}" aria-labelledby="chip-{n}-label fact-{n}-text">{TICK}<span id="chip-{n}-label">함께 남기기</span></button></div>"""

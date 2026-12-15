@@ -1,7 +1,7 @@
 # Haiku 검증 리포트: Design System 캔버스 v1.0.0 (읽기 전용)
 
 - 실행 모델: claude-haiku-5-5 (Haiku 5.5)
-- 대상: https://claude.ai/artifact/BT6c7c5PNY8RQYLaxWuXgU, 버전 1795520200-aa00, 파일 156개
+- 대상: 비공개 정본 참조, 버전 1795520200-aa00, 파일 156개
 - 사용 도구: Artifact(list/read)만. 게시·삭제·고정 없음. STAGE/PUB/LIVE_OLD는 읽기만 함.
 - 작업 폴더: <scratch>/haiku-canvas/
 - 요청된 리포트 경로(scratchpad 루트)는 "W 아래에만 쓴다" 규칙에 따라 여기에 씀: .../haiku-canvas/HAIKU_CANVAS_CHECK_v1.0.0.md
