@@ -1,7 +1,7 @@
 # 서드파티 고지 (Third-Party Notices)
 
 이 저장소에 포함된 서드파티 자산과 그 라이선스를 적습니다.
-서드파티 자산에는 `LICENSE`의 Ranikun Labs 내부 전용 고지가 적용되지 않습니다. 각 자산의 원 라이선스를 따릅니다.
+서드파티 자산에는 `LICENSE`의 Ranikun Labs 저작권 고지(All rights reserved)가 적용되지 않습니다. 각 자산의 원 라이선스를 따릅니다.
 이 파일과 `licenses/`는 v1.0.0 원본 밖에 추가한 등록용 관리 파일입니다. 원본 파일은 바꾸지 않았습니다.
 
 ## 1. Pretendard Variable (폰트)

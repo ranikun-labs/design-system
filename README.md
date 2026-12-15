@@ -82,7 +82,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
   - `prompts/sonnet-apply.md:7`
   - `verification/canvas-apply/HAIKU_CANVAS_CHECK_v1.0.0.md:4`
 - **공유 범위:** 원본 기록(`handoff/archive/SOL_REVIEW_before-rc1.md:117`)에는 이 캔버스가 "링크가 있는 사람 누구나 읽기 가능"으로 표시됐다고 적혀 있습니다. 2026-11-24 등록 세션의 첫 조회에서도 "shared with anyone with the link"였습니다.
-- 이후 Owner가 공유 범위를 변경했습니다. 2026-11-24 등록 세션에서 다시 조회한 결과는 **private**(소유자 전용)입니다. 아래 내부 전용 정책과 맞습니다.
+- 이후 Owner가 공유 범위를 변경했습니다. 2026-11-24 등록 세션에서 다시 조회한 결과는 **private**(소유자 전용)입니다. 아래 라이선스(All rights reserved) 정책과 맞습니다.
 - 앞으로 공유 범위를 넓히려면 Owner 승인이 필요합니다.
 
 ## 규칙 작성 원칙 (AI·기여자)
@@ -97,6 +97,6 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 ## 라이선스
 
-- **자체 자산:** 이 저장소의 Ranikun Labs 자체 디자인 자산은 **Ranikun Labs 내부 전용 비공개 자산**입니다. **외부 재배포 권리는 부여하지 않습니다.** 외부 공개, 재배포, 제3자 제공은 Owner 승인 없이 할 수 없습니다. 자세한 내용은 [`LICENSE`](LICENSE)에 있습니다.
+- **자체 자산:** 이 저장소의 Ranikun Labs 자체 디자인 자산은 **Ranikun Labs의 저작물이며 모든 권리를 보유합니다(All rights reserved)**. 저장소를 공개해도 **사용·복제·수정·배포·상업적 이용 권리를 부여하지 않습니다.** GitHub 이용약관이 허용하는 열람과 fork는 그 약관 범위로만 허용됩니다. 자세한 내용은 [`LICENSE`](LICENSE)에 있습니다.
 - **서드파티 자산:** 각 자산의 공식 라이선스를 따릅니다. 예: `preview/PretendardVariable.woff2`는 SIL Open Font License 1.1입니다. 목록과 고지는 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 있습니다.
 - 원본 묶음 자체에는 라이선스 파일이 없습니다. 위 고지 파일은 원본 밖에 추가했습니다.
