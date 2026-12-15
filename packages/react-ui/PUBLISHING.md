@@ -1,12 +1,11 @@
-# 게시 준비 (아직 게시하지 않음)
+# 게시 준비와 게시 이력
 
 `@ranikun-labs/react-ui`를 GitHub Packages(Private)로 게시하고, 제품이 설치해 쓰기까지 필요한 것을 정리합니다.
 
-- **현재 상태:** 게시하지 않았습니다. 잠금은 두 가지이고 둘 다 **Private 유지**가 현재 결정입니다(Owner 결정 B, 2026-11-25).
-  - (a) `package.json`의 `"private": true`: **npm publish만** 막습니다. 제거는 Owner 승인 사항입니다.
-  - (b) GitHub Packages의 **패키지 가시성**(private/internal/public): GitHub 쪽 설정입니다. 한 번 공개하면 되돌릴 수 없다는 점은 아래 4절의 Owner 제공 사실을 봅니다.
+- **현재 상태:** `package.json`의 `"private": true`는 이미 제거되어 있습니다(커밋 `0fbe171`). 패키지 가시성(private/internal/public)은 GitHub 쪽 설정이며 **Private 유지**가 현재 결정입니다(Owner 결정 B, 2026-11-25). 한 번 공개하면 되돌릴 수 없다는 점은 아래 4절의 Owner 제공 사실을 봅니다.
+  - 게시 이력 [직접 확인, Actions API]: 2026-11-30 `React UI publish` 수동 실행 4건 중 1건은 실패이고 3건은 성공입니다. 성공 3건 중 마지막(run 46340720045, 02:24 UTC)만 "게시 후 버전·integrity 사후 검사" 단계가 success이고, 앞의 두 건은 이 단계가 skipped입니다. 따라서 마지막 실행에서 실제 게시가 이뤄졌을 가능성이 높습니다.
+  - 패키지의 실제 존재 여부, 게시된 버전, 현재 가시성은 UNKNOWN입니다(Packages API가 403이라 확인하지 못했습니다).
 - **승인 경계:** 아래는 모두 별도 Owner 승인이 필요합니다. 이 문서 작성 시점(2026-11-25)의 승인 범위에 들어 있지 않습니다.
-  - `private: true` 제거 (잠금 (a))
   - 패키지 가시성을 Public으로 전환 (잠금 (b), 현재 결정은 Private 유지)
   - 실제 publish
   - 태그 생성
@@ -45,7 +44,7 @@
   - 글꼴·이미지·`preview/` 등 디자인 자산은 **없습니다**(목록 8개로 확인).
   - `packages/react-ui/LICENSE`는 저장소 루트 `LICENSE`(All rights reserved, 공개해도 사용·복제·수정·배포 권리 미부여)와 같은 고지에 패키지 한정 예외 단락을 더한 것입니다. THIRD_PARTY 고지는 번들된 서드파티 코드가 없으므로 필요하지 않습니다(의존성은 소비자가 설치합니다).
   - 소비자 Vite 프로덕션 빌드는 sourcemap을 내지 않습니다 [직접 확인: fixture `dist/assets`에 `.map` 없음]. 따라서 제품의 공개 번들에는 패키지 원본이 아니라 minify된 코드만 들어갑니다.
-  - 패킹된 `package.json`에는 아직 `"private": true`가 있습니다. 게시 전 제거가 필요합니다(잠금 (a)).
+  - 패킹된 `package.json`에는 `"private": true`가 없습니다(`0fbe171`에서 제거).
 - **라이선스:** 루트·패키지 `LICENSE`는 "저장소를 공개해도 사용·복제·수정·배포·상업적 이용 권리를 부여하지 않는다(All rights reserved)"고 적고 있습니다. 제품이 사용자에게 제공하는 빌드 결과물에 minify된 패키지 코드가 들어가는 것은 패키지 `LICENSE`의 "패키지 한정 예외" 단락이 Ranikun Labs 자체 제품에 한해 허용합니다. 소스 공개, 패키지 단독 재배포, 서브라이선스, 외부 제품 사용은 허용하지 않습니다.
 - 같은 tarball을 저장소 밖 프로젝트에 설치해 검증하는 `pnpm verify:pack`이 CI에서 돕니다. React 19.2.8과 19.3.1 두 경우를 봅니다.
 
@@ -153,9 +152,9 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 - [x] tarball 감사(2절) [직접 확인]
 - [x] CHANGELOG 0.1.0 (기준 Foundation v1.0.0) 작성, 패키지에 포함 [직접 확인]
 - [ ] 4절 공식 문서 사실 원문 확인 — [NOT_VERIFIED] (이 세션에서 열 수 없음) [Owner 제공]
-- [ ] 라이선스 명확화 문장 결정 (2절, 13절) — Owner
+- [ ] 라이선스 예외 결정 (2절, 13절): Owner가 기존 예외를 유지할지, 문구를 바꿀지 결정한다 — Owner
 - [x] 패키지 가시성 Private 유지 (잠금 (b)) — Owner 결정 B [Owner 제공]
-- [ ] `private: true` 제거 승인 (잠금 (a)) — Owner, 별도 PR
+- [x] `private: true` 제거 (`0fbe171`에서 반영)
 - [ ] 소비 경로 결정 (10절, Actions 설치 포함) — Owner
 - [ ] 저장소 변수 `REACT_UI_PUBLISHER`에 Owner 로그인명 설정 (12.1, 13절) — 실제 게시 전 [NOT_RUN]
 - [ ] main의 `React UI`·`Manifest integrity` CI 통과 — 머지 후 확인 [NOT_RUN]
@@ -332,16 +331,15 @@ exit=1; pnpm-lock.yaml changed: false; pnpm-workspace.yaml changed by the instal
 2. **RPF:** 공개 스타터로 유지합니다. 내부 패키지 사용은 기본 템플릿과 분리된 옵트인입니다. RPF 변경은 별도 PR입니다.
 3. **공개 저장소에 패키지 접근 권한을 직접 주지 않습니다.** 과거 공개 이력, 포크, 클론, 캐시는 비공개 전환 후에도 공개 상태로 남습니다. 소급 비공개 전환이 아닙니다.
 4. **패키지 가시성:** Private 유지입니다([Owner 제공] 공개 전환은 되돌릴 수 없음).
-5. **라이선스 명확화 문장:** 2절의 후보 문장을 넣을지, 문구는 어떻게 할지. 파일은 지금 바꾸지 않습니다.
+5. **라이선스 예외:** Owner가 기존 예외를 유지할지, 문구를 바꿀지 결정한다. 2절을 봅니다. 파일은 지금 바꾸지 않습니다.
 6. **포크 PR 정책:** 포크 PR이 패키지를 읽을 수 있는지 정책을 정합니다. 포크 차단은 완료된 보안 검증이 아닙니다 [NOT_VERIFIED].
-7. **`private: true` 제거:** 별도 PR, 별도 승인.
+7. **`private: true` 제거:** 완료(`0fbe171`).
 
 **Owner만 할 수 있는 작업 (이 작업에서 하지 않았습니다):**
 - 저장소 변수 `REACT_UI_PUBLISHER`에 Owner의 GitHub 로그인명을 설정합니다. 실제 게시 전에 필요합니다(12.1). 저장소 collaborator는 `aixion1506` 한 명(admin)입니다 [직접 확인 2026-11-26].
 - 읽기 전용 토큰 발급(로컬 개발자용, Cloudflare용). 게시용 토큰과 같은 것을 쓰지 않습니다. classic PAT의 `read:packages`는 범위가 넓고, fine-grained 토큰의 GitHub Packages npm 지원은 [NOT_VERIFIED].
 - Cloudflare 프로젝트에 암호화 빌드 변수 `NODE_AUTH_TOKEN` 설정(경로 2 전환 뒤).
 - 패키지 설정에서 소비 저장소에 읽기 권한 부여(경로 2 전환과 영향 확인 뒤).
-- `private: true` 제거 PR 승인과 머지.
 - 워크플로 실행: dry run 먼저, 그다음 실제 게시. 태그 생성은 별도 승인입니다.
 
 ## 14. 판정
@@ -360,7 +358,7 @@ Owner가 처음 소비까지 밟을 순서입니다. 각 단계는 앞 단계가
 1. PR #6 머지 (검증 게이트 통과 확인 후).
 2. 조직 플랜과 결제 확인: Settings → Billing에서 private 저장소의 Actions 분·저장소 용량, 보호 규칙, 보안 기능 제공 여부를 확인합니다 [NOT_VERIFIED].
 3. 저장소 변수 `REACT_UI_PUBLISHER`에 Owner 로그인명을 설정합니다.
-4. private 해제를 담은 PR을 Owner가 승인·머지합니다. 라이선스 명확화 문장을 넣을지도 이때 결정합니다.
+4. Owner가 기존 예외를 유지할지, 문구를 바꿀지 결정한다. 2절을 봅니다.
 5. `main`에서 dry run을 수동 실행합니다. 아티팩트 sha256과 검사 결과를 확인합니다.
 6. 실제 게시를 수동 실행합니다. 사후 검사(버전과 integrity)를 확인합니다.
 7. 패키지 설정에서 가시성이 Private인지 확인합니다.
