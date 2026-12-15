@@ -82,7 +82,8 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
   - `prompts/sonnet-apply.md:7`
   - `verification/canvas-apply/HAIKU_CANVAS_CHECK_v1.0.0.md:4`
 - **공유 범위:** 원본 기록(`handoff/archive/SOL_REVIEW_before-rc1.md:117`)에는 이 캔버스가 "링크가 있는 사람 누구나 읽기 가능"으로 표시됐다고 적혀 있습니다. 2026-11-24 등록 세션의 첫 조회에서도 "shared with anyone with the link"였습니다.
-- 이후 Owner가 공유 범위를 변경했습니다. 2026-11-24 등록 세션에서 다시 조회한 결과는 **private**(소유자 전용)입니다. 아래 라이선스(All rights reserved) 정책과 맞습니다.
+- 이후 Owner가 공유 범위를 변경했습니다. 2026-11-24 등록 세션에서 다시 조회한 결과는 **private**(소유자 전용)입니다. 이는 캔버스의 열람 범위(가시성)에 관한 기록입니다.
+- 저작권 정책은 가시성과 별개입니다. 공유 범위가 private이든 public이든 권리 범위는 [`LICENSE`](LICENSE)(All rights reserved)가 정합니다. 가시성을 바꿔도 사용·복제·수정·배포·상업적 이용 권리가 생기지 않습니다.
 - 앞으로 공유 범위를 넓히려면 Owner 승인이 필요합니다.
 
 ## 규칙 작성 원칙 (AI·기여자)
