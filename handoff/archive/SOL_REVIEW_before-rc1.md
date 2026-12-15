@@ -86,7 +86,7 @@
 
 ## 1. A: 게시본 v1.1 결과
 
-- 캔버스: https://claude.ai/artifact/BT6c7c5PNY8RQYLaxWuXgU , 버전 id `1795500023-8f64`
+- 캔버스: 비공개 정본 참조 , 버전 id `1795500023-8f64`
 - 바꾼 파일: 26개 + 인덱스 `lastChange`
   - `02-token-contrast.md`, `03-components.md`, `06-screens.md`, `08-decision-log.md`, `README.md`
   - `components/bundle.css`

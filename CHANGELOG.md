@@ -2,6 +2,17 @@
 
 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
 
+## Unreleased (RPL-519): 출처를 확인하지 못한 인라인 SVG 아이콘을 Lucide(ISC)로 교체하고 비공개 캔버스 파일 ID를 현재 파일에서 제거 (patch 후보, 버전 표기는 릴리스 때)
+
+- **해결할 문제:** 저장소를 공개하려면 포함된 아이콘의 출처와 라이선스가 설명돼야 하는데, 시안의 인라인 SVG는 출처를 확인하지 못했다.
+- **조사 결과(2026-12-15):** 최초 커밋 `4d6e1bf`부터 `preview/screens/_build.py`의 문자열로 들어 있었고 커밋 메시지·주석·`handoff/`·`prompts/`·`verification/` 어디에도 출처 기록이 없다. Lucide 0.468.0, Tabler 3.26.0, Heroicons 2.2.0, Feather 4.29.2, Material Design Icons 0.14.13의 아이콘 path와 비교했다. 체크·탭 4종·휴지통·정보는 어느 세트와도 같지 않았다. 셰브런 2종과 더하기는 Tabler와 기하가 같으나, 두 선분 또는 십자 같은 단순 도형이라 출처 증거로 쓰지 않았다. 출처는 확정하지 못해 UNKNOWN으로 두고 교체했다.
+- **바꾼 것:** 기능 아이콘 4종, 탭 아이콘 4종, 후보 시안·규칙 미리보기의 휴지통·정보 아이콘 path를 Lucide 것으로 바꿨다. `width`·`height`·선 속성은 그대로다. `verification/interaction-test.js`의 D1-c 허용 목록(`D1_FUNCTIONAL`, `D1_TAB`)을 새 path에 맞췄다. 허용 아이콘의 종류와 개수 규칙은 그대로다.
+- **차트 SVG:** `fin-result-*` 화면에는 아이콘 외의 차트 SVG가 없다(체크·셰브런 표식뿐). 그래서 별도 교체 대상이 없다.
+- **고지:** `THIRD_PARTY_NOTICES.md` 3절과 `licenses/Lucide-ISC-LICENSE.txt`를 추가했다.
+- **캔버스 파일 ID:** 현재 파일 4개의 캔버스 주소를 "비공개 정본 참조"로 바꿨다(`handoff/APPLY_RESULT_v1.0.0.md`, `handoff/archive/SOL_REVIEW_before-rc1.md`, `prompts/sonnet-apply.md`, `verification/canvas-apply/HAIKU_CANVAS_CHECK_v1.0.0.md`). Git 이력에는 이전 값이 남아 있다. 이력은 다시 쓰지 않았다. 캔버스 버전 id(`...-8f64` 등)는 그대로다.
+- **바꾸지 않은 것:** 토큰, 규칙 본문, 아이콘 종류·개수, `fin-result-*` 구조, 장식 SVG.
+- **보이는 차이:** 탭 아이콘 4종과 체크 모양이 Lucide 모양으로 바뀌어 Owner 눈 확인이 필요하다. 달력·사람 아이콘은 기존보다 24 격자를 더 채운다(달력 16x15 → 18x18).
+
 ## Unreleased: AI_START_HERE의 Carelog 반경 서술을 2026-11-24 승인 값(카드 16, 컨트롤 10)과 맞춤 (patch 후보, 버전 표기는 릴리스 때)
 
 - **정합화:** `AI_START_HERE.md` §3 충돌 우선순위 2번의 Carelog LOCK 반경을 16/10으로 고치고, 원래 12/8이 승인으로 바뀐 이력을 남겼어. 토큰 값·LOCK의 다른 항목은 그대로야.

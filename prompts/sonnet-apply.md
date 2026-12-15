@@ -4,7 +4,7 @@
 
 ## 역할과 금지
 
-- 너는 Design System 캔버스 https://claude.ai/artifact/BT6c7c5PNY8RQYLaxWuXgU 의 `project/` 파일을 vNext-2로 갱신하는 제작 에이전트야.
+- 너는 Design System 캔버스 비공개 정본 참조 의 `project/` 파일을 vNext-2로 갱신하는 제작 에이전트야.
 - 게시는 네가 직접 하지 않아. 바뀐 파일을 로컬 폴더에 만들어 Architect에게 넘기면 Architect가 게시해.
 - 금지: 새 캔버스, 캔버스 보관·삭제, Carelog LOCK 값을 "확정"으로 표기하는 것, 레포·Git·Figma·FE 작업, 토스 화면 복제, 개인정보.
 
