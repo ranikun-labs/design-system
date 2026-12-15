@@ -1,23 +1,21 @@
-Copyright (c) 2026 Ranikun Labs. All rights reserved.
+Copyright Ranikun Labs. All rights reserved.
 
 Ranikun Labs Design System (Ranikun Labs Design Foundation v1.0.0 and later)
 
-이 저장소의 Ranikun Labs 자체 디자인 자산은 Ranikun Labs 내부 전용 비공개 자산입니다.
+이 저장소의 Ranikun Labs 자체 디자인 자산은 Ranikun Labs의 저작물이며 모든 권리를 보유합니다.
 - 자체 디자인 자산: 토큰, 문서, 명세, 시안, 이미지, 검증 도구
-- 사용 가능한 사람: Owner가 접근을 승인한 사람
-- 사용 가능한 범위: Ranikun Labs 내부 업무
-- 외부 재배포 권리는 부여하지 않습니다.
-- 외부 공개, 재배포, 제3자 제공, 서브라이선스는 Owner의 승인 없이 할 수 없습니다.
+- 저장소를 공개(public)해도 사용·복제·수정·배포·상업적 이용 권리를 부여하지 않습니다.
+- 이 저장소의 공개 여부와 관계없이, Ranikun Labs의 서면 허락 없이는 위 권리를 행사할 수 없습니다.
+- GitHub 이용약관이 허용하는 열람(view)과 fork는 그 약관이 정하는 범위로만 허용되며, 이 범위를 넘는 권리는 부여하지 않습니다.
 
-This repository's Ranikun Labs design assets are an internal-only, private asset of Ranikun Labs.
+This repository's Ranikun Labs design assets are copyrighted works of Ranikun Labs, with all rights reserved.
 - Assets: tokens, documents, specifications, mockups, images, verification tools
-- Who may use them: people whose access the Owner has approved
-- For what: Ranikun Labs internal work only
-- No external redistribution rights are granted.
-- No publication, redistribution, disclosure to third parties or sublicensing without the Owner's approval.
+- Making the repository public does not grant any right to use, copy, modify, distribute or use commercially.
+- Regardless of the repository's visibility, none of those rights may be exercised without Ranikun Labs' prior written permission.
+- Viewing and forking that the GitHub Terms of Service permit are allowed only within the scope of those Terms; no right beyond that scope is granted.
 
-이 고지는 서드파티 자산에 적용되지 않습니다. 서드파티 자산은 각자의 원 라이선스를 따릅니다. 목록은 THIRD_PARTY_NOTICES.md에 있습니다.
-This notice does not apply to third-party assets, which remain under their own licenses. See THIRD_PARTY_NOTICES.md.
+이 고지는 서드파티 자산에 적용되지 않습니다. 서드파티 자산은 각자의 원 라이선스를 따릅니다. 목록은 THIRD_PARTY_NOTICES.md와 licenses/에 있습니다.
+This notice does not apply to third-party assets, which remain under their own licenses. See THIRD_PARTY_NOTICES.md and licenses/.
 
 패키지 한정 예외 / Package-specific exception
 

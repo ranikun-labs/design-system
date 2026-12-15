@@ -43,10 +43,10 @@
   - `dist/index.js`는 clsx, tailwind-merge, react, react/jsx-runtime을 **import로 참조**하고 인라인하지 않습니다.
   - 비밀값 검사(`ghp_`, `github_pat_`, `npm_` 토큰 형식, `_authToken`, `PRIVATE KEY`, `password`): 0건.
   - 글꼴·이미지·`preview/` 등 디자인 자산은 **없습니다**(목록 8개로 확인).
-  - `packages/react-ui/LICENSE`는 저장소 루트 `LICENSE`와 같은 내부 전용 고지입니다. THIRD_PARTY 고지는 번들된 서드파티 코드가 없으므로 필요하지 않습니다(의존성은 소비자가 설치합니다).
+  - `packages/react-ui/LICENSE`는 저장소 루트 `LICENSE`(All rights reserved, 공개해도 사용·복제·수정·배포 권리 미부여)와 같은 고지에 패키지 한정 예외 단락을 더한 것입니다. THIRD_PARTY 고지는 번들된 서드파티 코드가 없으므로 필요하지 않습니다(의존성은 소비자가 설치합니다).
   - 소비자 Vite 프로덕션 빌드는 sourcemap을 내지 않습니다 [직접 확인: fixture `dist/assets`에 `.map` 없음]. 따라서 제품의 공개 번들에는 패키지 원본이 아니라 minify된 코드만 들어갑니다.
   - 패킹된 `package.json`에는 아직 `"private": true`가 있습니다. 게시 전 제거가 필요합니다(잠금 (a)).
-- **라이선스 (Owner 결정 필요, 파일은 바꾸지 않음):** 루트·패키지 `LICENSE`는 "외부 공개, 재배포, 제3자 제공은 Owner 승인 없이 할 수 없다"고 적고 있습니다. 제품이 사용자에게 제공하는 빌드 결과물에 minify된 패키지 코드가 들어가는 것이 "재배포"로 읽힐 수 있습니다. 명확화 문장 후보(Owner가 결정): "Ranikun Labs 자체 제품의 빌드 결과물에 포함해 사용자에게 제공하는 것은 재배포가 아닌 허용된 내부 사용입니다." 이 문장을 넣을지 여부와 문구는 Owner가 정합니다.
+- **라이선스:** 루트·패키지 `LICENSE`는 "저장소를 공개해도 사용·복제·수정·배포·상업적 이용 권리를 부여하지 않는다(All rights reserved)"고 적고 있습니다. 제품이 사용자에게 제공하는 빌드 결과물에 minify된 패키지 코드가 들어가는 것은 패키지 `LICENSE`의 "패키지 한정 예외" 단락이 Ranikun Labs 자체 제품에 한해 허용합니다. 소스 공개, 패키지 단독 재배포, 서브라이선스, 외부 제품 사용은 허용하지 않습니다.
 - 같은 tarball을 저장소 밖 프로젝트에 설치해 검증하는 `pnpm verify:pack`이 CI에서 돕니다. React 19.2.8과 19.3.1 두 경우를 봅니다.
 
 ## 3. 게시 권한
