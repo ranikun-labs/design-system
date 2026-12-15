@@ -76,7 +76,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 ## 게시본(캔버스) 링크
 
-- 원본 문서 4곳에 Claude 캔버스(Design System 게시본) 링크가 있습니다. 원본이므로 링크는 수정하지 않았습니다.
+- 원본 문서 4곳에 Claude 캔버스(Design System 게시본) 링크가 있었습니다. 공개 전환을 위해 현재 파일에서는 이 링크를 "비공개 정본 참조"로 대체했습니다(RPL-519 #57). 이전 값은 Git 이력에 남아 있습니다.
   - `handoff/APPLY_RESULT_v1.0.0.md:5`
   - `handoff/archive/SOL_REVIEW_before-rc1.md:89`
   - `prompts/sonnet-apply.md:7`
@@ -100,4 +100,5 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 - **자체 자산:** 이 저장소의 Ranikun Labs 자체 디자인 자산은 **Ranikun Labs의 저작물이며 모든 권리를 보유합니다(All rights reserved)**. 저장소를 공개해도 **사용·복제·수정·배포·상업적 이용 권리를 부여하지 않습니다.** GitHub 이용약관이 허용하는 열람과 fork는 그 약관 범위로만 허용됩니다. 자세한 내용은 [`LICENSE`](LICENSE)에 있습니다.
 - **서드파티 자산:** 각 자산의 공식 라이선스를 따릅니다. 예: `preview/PretendardVariable.woff2`는 SIL Open Font License 1.1입니다. 목록과 고지는 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 있습니다.
+- **알려진 한계:** 기존 PNG 캡처 이미지(예: `images/`)의 출처 검증은 미완료입니다. 이 저장소의 시안에서 만든 캡처로 보이나 확인하지 않았습니다.
 - 원본 묶음 자체에는 라이선스 파일이 없습니다. 위 고지 파일은 원본 밖에 추가했습니다.

@@ -3,8 +3,8 @@
 `@ranikun-labs/react-ui`를 GitHub Packages(Private)로 게시하고, 제품이 설치해 쓰기까지 필요한 것을 정리합니다.
 
 - **현재 상태:** `package.json`의 `"private": true`는 이미 제거되어 있습니다(커밋 `0fbe171`). 패키지 가시성(private/internal/public)은 GitHub 쪽 설정이며 **Private 유지**가 현재 결정입니다(Owner 결정 B, 2026-11-25). 한 번 공개하면 되돌릴 수 없다는 점은 아래 4절의 Owner 제공 사실을 봅니다.
-  - 게시 이력 [직접 확인, Actions API]: 2026-11-30 `React UI publish` 수동 실행 4건 중 1건은 실패이고 3건은 성공입니다. 성공 3건 중 마지막(run 46340720045, 02:24 UTC)만 "게시 후 버전·integrity 사후 검사" 단계가 success이고, 앞의 두 건은 이 단계가 skipped입니다. 따라서 마지막 실행에서 실제 게시가 이뤄졌을 가능성이 높습니다.
-  - 패키지의 실제 존재 여부, 게시된 버전, 현재 가시성은 UNKNOWN입니다(Packages API가 403이라 확인하지 못했습니다).
+  - 게시 이력 [직접 확인, Actions API와 실행 로그]: 2026-11-30 `React UI publish` 수동 실행(`workflow_dispatch`) 4건 중 1건은 실패이고 3건은 성공입니다. 마지막 성공 실행(run 46340720045, 02:24 UTC)의 로그에서 `DRY_RUN: false`, `npm publish` 출력의 `+ @ranikun-labs/react-ui@0.1.0`, 게시 후 버전·integrity 사후 검사 success를 확인했습니다. 앞의 두 건은 사후 검사 단계가 skipped입니다.
+  - 따라서 2026-11-30 run 46340720045에서 0.1.0의 실제 게시(`dry_run=false`)와 버전·integrity 사후 검사가 성공한 것을 확인했습니다. 현재 패키지 존재 여부, 버전 목록, 가시성은 UNKNOWN입니다(Packages API가 403이라 확인하지 못했습니다). Private 유지 결정이 지켜지는지도 확인하지 못했습니다.
 - **승인 경계:** 아래는 모두 별도 Owner 승인이 필요합니다. 이 문서 작성 시점(2026-11-25)의 승인 범위에 들어 있지 않습니다.
   - 패키지 가시성을 Public으로 전환 (잠금 (b), 현재 결정은 Private 유지)
   - 실제 publish
@@ -44,7 +44,7 @@
   - 글꼴·이미지·`preview/` 등 디자인 자산은 **없습니다**(목록 8개로 확인).
   - `packages/react-ui/LICENSE`는 저장소 루트 `LICENSE`(All rights reserved, 공개해도 사용·복제·수정·배포 권리 미부여)와 같은 고지에 패키지 한정 예외 단락을 더한 것입니다. THIRD_PARTY 고지는 번들된 서드파티 코드가 없으므로 필요하지 않습니다(의존성은 소비자가 설치합니다).
   - 소비자 Vite 프로덕션 빌드는 sourcemap을 내지 않습니다 [직접 확인: fixture `dist/assets`에 `.map` 없음]. 따라서 제품의 공개 번들에는 패키지 원본이 아니라 minify된 코드만 들어갑니다.
-  - 패킹된 `package.json`에는 `"private": true`가 없습니다(`0fbe171`에서 제거).
+  - 2026-11-25 감사 시점의 패킹 결과입니다. 패킹된 `package.json`에는 `"private": true`가 없습니다(`0fbe171`에서 제거). 이후 2026-11-30 실제 게시 이력은 상단 "현재 상태"를 봅니다. 이 줄은 현재 레지스트리에 올라간 tarball의 내용을 확인한 것이 아닙니다.
 - **라이선스:** 루트·패키지 `LICENSE`는 "저장소를 공개해도 사용·복제·수정·배포·상업적 이용 권리를 부여하지 않는다(All rights reserved)"고 적고 있습니다. 제품이 사용자에게 제공하는 빌드 결과물에 minify된 패키지 코드가 들어가는 것은 패키지 `LICENSE`의 "패키지 한정 예외" 단락이 Ranikun Labs 자체 제품에 한해 허용합니다. 소스 공개, 패키지 단독 재배포, 서브라이선스, 외부 제품 사용은 허용하지 않습니다.
 - 같은 tarball을 저장소 밖 프로젝트에 설치해 검증하는 `pnpm verify:pack`이 CI에서 돕니다. React 19.2.8과 19.3.1 두 경우를 봅니다.
 
@@ -53,7 +53,7 @@
 | 주체 | 필요한 것 | 비고 |
 |---|---|---|
 | 게시를 실행하는 사람 | `ranikun-labs/design-system` 쓰기 권한, 패키지 쓰기 권한이 있는 토큰 | 개인 토큰은 로컬에서만 쓰고 저장소에 넣지 않습니다 |
-| GitHub Actions에서 게시 | 워크플로 `permissions: packages: write`, `contents: read`. 인증은 `GITHUB_TOKEN` | [메인 확인] `GITHUB_TOKEN`으로 같은 저장소에 연결된 패키지 게시 가능. 게시 워크플로 `react-ui-publish.yml`(수동 실행 전용)을 준비했지만 실행하지 않았습니다 [NOT_RUN]. 12절 |
+| GitHub Actions에서 게시 | 워크플로 `permissions: packages: write`, `contents: read`. 인증은 `GITHUB_TOKEN` | [메인 확인] `GITHUB_TOKEN`으로 같은 저장소에 연결된 패키지 게시 가능. [2026-11-25 시점 이력] 게시 워크플로 `react-ui-publish.yml`(수동 실행 전용)을 준비했지만 그때는 실행하지 않았습니다 [NOT_RUN]. 2026-11-30 실행 이력은 상단 "현재 상태"를 봅니다. 12절 |
 
 - 게시 워크플로를 만든다면 지금의 검증 워크플로(`.github/workflows/react-ui.yml`)와 **분리**하세요. 검증 워크플로는 `contents: read`만 가지며 secret을 쓰지 않습니다.
 - 게시 트리거는 사람이 승인하는 방식(수동 실행 또는 보호된 환경의 승인)을 권장합니다. PR이나 push가 자동으로 게시하지 않게 합니다.
@@ -227,7 +227,7 @@ Owner가 조직 Settings와 Billing에서 확인합니다. 아래는 모두 [NOT
 
 ## 12. 게시 워크플로와 리허설 결과
 
-### 12.1 `react-ui-publish.yml` (수동 실행 전용, 실행하지 않음 [NOT_RUN])
+### 12.1 `react-ui-publish.yml` (수동 실행 전용. 2026-11-25 시점에는 실행하지 않음 [NOT_RUN]. 2026-11-30 실행 이력은 상단 "현재 상태")
 
 두 job입니다.
 
@@ -242,7 +242,7 @@ Owner가 조직 Settings와 Billing에서 확인합니다. 아래는 모두 [NOT
 
 **승인 모델 (2026-11-26 Owner 결정):**
 1. 실제 게시는 Owner(저장소의 유일한 collaborator `aixion1506`, [직접 확인 2026-11-26])가 `main`에서 수동으로 실행합니다.
-2. 실행 전에 두 가지가 필요합니다: (a) private 해제를 담은 별도 Owner 승인 PR 머지, (b) 저장소 변수 `REACT_UI_PUBLISHER`에 Owner 로그인명 설정. 첫 단계가 위 실행자·새 실행 조건을 검사합니다.
+2. [이력: 2026-11-26 결정 시점의 조건] 실행 전에 두 가지가 필요했습니다: (a) private 해제를 담은 별도 Owner 승인 PR 머지(`0fbe171`로 반영됨), (b) 저장소 변수 `REACT_UI_PUBLISHER`에 Owner 로그인명 설정(현재 값은 확인하지 못함, UNKNOWN). 첫 단계가 위 실행자·새 실행 조건을 검사합니다. 다음 게시에도 같은 조건이 필요합니다.
 3. 환경 보호 규칙(required reviewers)은 쓰지 않습니다. Free·Pro·Team의 private 저장소에서는 제공되지 않습니다 [Owner 제공]. 조직의 실제 플랜은 [NOT_VERIFIED](Owner가 Settings → Billing에서 확인).
 4. 이 게이트는 실수 방지와 기록입니다. 저장소 쓰기 권한자는 워크플로 파일을 바꿔 조건을 지울 수 있으므로 보안 경계가 아닙니다.
 
@@ -346,7 +346,7 @@ exit=1; pnpm-lock.yaml changed: false; pnpm-workspace.yaml changed by the instal
 
 | 항목 | 판정 | 근거 (라벨) |
 |---|---|---|
-| 패키지 게시 준비 (기술) | **준비 완료, HOLD** (Owner 승인 대기: REACT_UI_PUBLISHER 설정, private 해제 PR) | 검증 게이트 통과 [직접 확인]. 실제 GitHub Packages 게시·인증·사전·사후 검사는 [NOT_RUN] |
+| 패키지 게시 준비 (기술) | [2026-11-25 판정, 이력] **준비 완료, HOLD** (Owner 승인 대기: REACT_UI_PUBLISHER 설정, private 해제 PR). **현재:** 2026-11-30 run 46340720045에서 게시와 사후 검사가 성공했습니다. 가시성 확인과 Owner 승인의 완료 여부는 UNKNOWN입니다(완료로 표시하지 않음) | 검증 게이트 통과 [직접 확인]. 당시 실제 GitHub Packages 게시·인증·사전·사후 검사는 [NOT_RUN]이었고, 이후 run 46340720045 로그로 게시와 사후 검사 성공을 확인했습니다 |
 | 실제 제품 소비 | **HOLD** (Finance·Carelog 비공개 전환 승인과 영향 확인 대기) | 경로 2 방향 결정 [Owner 제공]. 조직 플랜 [NOT_VERIFIED]. 제품 CI·Cloudflare는 [NOT_RUN]. 소비 실증은 16절 |
 
 라벨은 문서 상단 표기 규칙과 같습니다.

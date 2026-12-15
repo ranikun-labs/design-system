@@ -10,7 +10,7 @@
 - **[NOT_RUN]** 아직 실행하지 않음
 - **[NOT_VERIFIED]** 근거가 없어 확인하지 않음
 
-**현재 상태 (2026-11-26):** 패키지는 `private: true`이며 게시하지 않았습니다. 워크플로(`.github/workflows/react-ui-publish.yml`)는 한 번도 실행하지 않았습니다 [NOT_RUN]. 저장소 collaborator는 `aixion1506` 한 명(admin)입니다 [직접 확인 2026-11-26].
+**[2026-11-26 시점 이력]** 당시 패키지는 `private: true`이며 게시하지 않았습니다. 워크플로(`.github/workflows/react-ui-publish.yml`)는 그때까지 실행하지 않았습니다 [NOT_RUN]. 이후 `private: true`는 제거되었고(`0fbe171`) 2026-11-30에 0.1.0이 게시되었습니다. 현재 상태와 확인 범위는 [PUBLISHING.md](PUBLISHING.md) 상단 "현재 상태"를 봅니다. 아래 절차는 이 이력 위에서 읽습니다. 저장소 collaborator는 `aixion1506` 한 명(admin)입니다 [직접 확인 2026-11-26].
 
 ---
 
@@ -67,7 +67,7 @@
 
 **테스트 (순서대로):**
 1. Actions 탭 → React UI publish → **Run workflow** → Branch `main`, `dry_run` = `true` → 실행. 변수 없이도 **통과해야 합니다**(업로드하지 않음).
-2. `main`의 `package.json`에 `private: true`가 있는 동안에만 `dry_run` = `false`로 가드를 확인합니다. 변수가 없으면 실행자 확인에서, 변수를 설정한 Owner의 새 실행이면 private 가드에서 실패해야 합니다. 어느 단계에서 실패했는지 기록합니다.
+2. [이력: 지금은 실행하지 않음] `main`의 `package.json`에 `private: true`가 있는 동안에만 `dry_run` = `false`로 가드를 확인하는 테스트였습니다. `private: true`는 이미 제거되어 이 테스트는 더 할 수 없습니다(`dry_run` = `false`는 실제 게시입니다). 당시 기대 동작: 변수가 없으면 실행자 확인에서, 변수를 설정한 Owner의 새 실행이면 private 가드에서 실패해야 합니다. 어느 단계에서 실패했는지 기록합니다.
 
 **결과 기록**
 | 테스트 | 실행 번호 | 결과 (통과/실패) | 실패 단계 |
@@ -203,7 +203,7 @@
 | CI 통과 (커밋) | |
 | 독립 검토자 / 결과 | |
 
-**남는 한계:** 머지 뒤에도 게시는 일어나지 않습니다. 게시는 §8 이후 dispatch 한 번으로만 일어납니다.
+**남는 한계:** 머지 뒤에도 게시는 일어나지 않습니다. 게시는 dispatch 한 번으로만 일어납니다. 승인과 게시 순서는 [PUBLISHING.md §15](PUBLISHING.md)를 봅니다. 이 문서의 §8은 게시 뒤에 하는 검증 단계입니다.
 
 ---
 
