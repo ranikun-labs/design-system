@@ -2,7 +2,7 @@
 
 - 작성: Design Architect 세션, 2026-11-24
 - 승인: Owner가 이 세션에서 직접 승인했어. 내용은 Fable Delta Review PASS에 따른 v1 확정, v1.0.0 스탬프, `APPLY_AND_REVERIFY_rc2.md` 절차로 게시본 적용·재검증이야. Sol Delta Review는 생략했어.
-- 대상 캔버스: https://claude.ai/artifact/BT6c7c5PNY8RQYLaxWuXgU. 새 캔버스는 만들지 않았어.
+- 대상 캔버스: 비공개 정본 참조. 새 캔버스는 만들지 않았어.
 
 ## 1. 버전
 
