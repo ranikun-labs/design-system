@@ -44,7 +44,7 @@
   - 글꼴·이미지·`preview/` 등 디자인 자산은 **없습니다**(목록 8개로 확인).
   - `packages/react-ui/LICENSE`는 저장소 루트 `LICENSE`(All rights reserved, 공개해도 사용·복제·수정·배포 권리 미부여)와 같은 고지에 패키지 한정 예외 단락을 더한 것입니다. THIRD_PARTY 고지는 번들된 서드파티 코드가 없으므로 필요하지 않습니다(의존성은 소비자가 설치합니다).
   - 소비자 Vite 프로덕션 빌드는 sourcemap을 내지 않습니다 [직접 확인: fixture `dist/assets`에 `.map` 없음]. 따라서 제품의 공개 번들에는 패키지 원본이 아니라 minify된 코드만 들어갑니다.
-  - 2026-11-25 감사 시점의 패킹 결과입니다. 패킹된 `package.json`에는 `"private": true`가 없습니다(`0fbe171`에서 제거). 이후 2026-11-30 실제 게시 이력은 상단 "현재 상태"를 봅니다. 이 줄은 현재 레지스트리에 올라간 tarball의 내용을 확인한 것이 아닙니다.
+  - 2026-11-25 감사 당시 패킹된 package.json에는 `"private": true`가 있었다. 이후 2026-11-30 커밋 `0fbe171`에서 해당 필드를 제거했다. 실제 게시 및 사후 검사 결과는 상단 현재 상태를 참조한다.
 - **라이선스:** 루트·패키지 `LICENSE`는 "저장소를 공개해도 사용·복제·수정·배포·상업적 이용 권리를 부여하지 않는다(All rights reserved)"고 적고 있습니다. 제품이 사용자에게 제공하는 빌드 결과물에 minify된 패키지 코드가 들어가는 것은 패키지 `LICENSE`의 "패키지 한정 예외" 단락이 Ranikun Labs 자체 제품에 한해 허용합니다. 소스 공개, 패키지 단독 재배포, 서브라이선스, 외부 제품 사용은 허용하지 않습니다.
 - 같은 tarball을 저장소 밖 프로젝트에 설치해 검증하는 `pnpm verify:pack`이 CI에서 돕니다. React 19.2.8과 19.3.1 두 경우를 봅니다.
 
@@ -146,7 +146,7 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 
 ## 9. 게시 직전 점검표
 
-게시는 아래가 모두 끝난 뒤의 마지막 단계입니다. 칸 옆에 현재 상태를 적었습니다.
+[2026-11-25 시점 점검표] 게시는 아래가 모두 끝난 뒤의 마지막 단계입니다. 칸 옆에 적은 상태는 그 시점 기준입니다. 2026-11-30 최초 게시(run 46340720045) 이력은 상단 "현재 상태"를 봅니다. 향후 게시마다 이 점검을 다시 적용합니다.
 
 - [x] 패키지 검증 게이트: typecheck, test, `verify:consumer`, `verify:bundle-check`, `verify:react-mismatch`, `verify:pack`, `verify:publish-rehearsal`, `verify:manifest` [직접 확인]
 - [x] tarball 감사(2절) [직접 확인]
@@ -160,6 +160,7 @@ Private 패키지는 설치할 때도 읽기 권한이 필요합니다. 어떤 �
 - [ ] main의 `React UI`·`Manifest integrity` CI 통과 — 머지 후 확인 [NOT_RUN]
 - [ ] 게시 워크플로 dry run 성공 — private 상태에서도 exit 0이므로 성공은 게시 가능성을 뜻하지 않음 (12.1) [NOT_RUN]
 - [ ] 사전·사후 버전 검사가 GitHub Packages에서 동작 확인 (12.1) [NOT_RUN]
+- [이력] 위 점검표의 [ ]와 [NOT_RUN]은 2026-11-25 시점 상태입니다. 2026-11-30 run 46340720045에서 `dry_run=false` 게시와 사후 검사가 success였지만, 이 칸들을 완료로 바꾸지 않았습니다. 현재 `REACT_UI_PUBLISHER` 값과 패키지 가시성은 UNKNOWN이며, 향후 게시마다 점검을 다시 적용합니다.
 - [ ] 소비 저장소 설치 인증 설정 (4·5·11절) — Owner 결정 후 [NOT_RUN]
 - [ ] 첫 소비 제품의 Cloudflare 설치 인증 확인 (5절) [NOT_RUN]
 
@@ -254,7 +255,7 @@ Owner가 조직 Settings와 Billing에서 확인합니다. 아래는 모두 [NOT
   - 이유: 워크플로는 `npm publish <tgz>`로 게시합니다. 사전 검사는 이중 안전장치입니다. 이미 있는 버전을 npm과 GitHub Packages가 어떻게 거부하는지는 [NOT_VERIFIED]입니다. 참고로 pnpm은 이미 있는 버전을 실패시키지 않고 "There are no new packages that should be published"를 출력한 뒤 exit 0으로 끝났습니다 [직접 확인]. 리뷰어도 로컬 서버에서 같은 동작을 재현했습니다 [기존 보고].
 - **사후 검사(비-dry run):** `--expect-present --expect-integrity <sha512>`로 버전이 있고, 레지스트리 packument의 `dist.integrity`가 publish job이 SHA-256 대조를 통과한 tarball에서 계산한 SHA-512 값과 같은지 확인합니다. 다르면 exit 1, 값이 없으면 exit 2입니다. 리허설 f가 일치·불일치·값 없음·잘못된 조합을 확인했습니다 [직접 확인].
 - **한계:** 토큰이 패키지를 읽지 못하면 GitHub가 404를 줄 수 있습니다. 그러면 사전 검사는 통과하고 재게시 거부는 레지스트리에 맡겨집니다. 또 GitHub Packages가 요청 경로 형식 `/@ranikun-labs%2freact-ui`(npm·pnpm이 쓰는 형식, `@`는 그대로)를 받는지 [NOT_VERIFIED]. 리허설은 이 형식의 요청을 로컬 레지스트리에서 보내고 기록을 확인했습니다(12.2 f).
-- **리허설 f**(12.2)가 사전·사후 검사 로직을 로컬 레지스트리에서 실행했습니다 [직접 확인]. GitHub Packages에 대한 실행은 [NOT_RUN]입니다.
+- **리허설 f**(12.2)가 사전·사후 검사 로직을 로컬 레지스트리에서 실행했습니다 [직접 확인]. GitHub Packages에 대한 실행은 [NOT_RUN]입니다. [이력] 이후 2026-11-30 run 46340720045에서 GitHub Packages에 대한 사전·사후 검사 단계가 success였습니다. 이 칸의 [NOT_RUN]은 2026-11-25 시점 표기입니다.
 
 **artifact와 액션 고정 (m2):** 액션은 커밋 SHA로 고정했습니다. 확인 명령은 `git ls-remote https://github.com/actions/<name> refs/tags/<tag>`입니다 [직접 확인, 이 세션].
 
@@ -310,7 +311,7 @@ exit=1; pnpm-lock.yaml changed: false; pnpm-workspace.yaml changed by the instal
 - **strict 관찰 (검사 아님):** `minimumReleaseAgeStrict: true`, 예외 없음 → exit 1, `[ERR_PNPM_NO_MATURE_MATCHING_VERSION] 1 version does not meet the minimumReleaseAge constraint: @ranikun-labs/react-ui@0.1.0 was published at 2026-11-26T01:32:18.636Z, within the minimumReleaseAge cutoff (2026-11-25T01:32:31.479Z)`. 즉 strict 모드는 게시 직후 버전을 설치에서 막습니다. cutoff는 **설치 시각에서 24시간을 뺀 값**입니다(관찰: 설치 시각 기준 전날 같은 시각).
 - **e:** 무결성 값은 pack마다 달라질 수 있습니다. 이 최종 실행의 tarball은 npm dry run의 `integrity: sha512-LUGrJl9ZGq7sd[...]SxopiKqbHOKaw==`과 같은 바이트입니다. 앞선 실행(`sha512-nG0mfG…`)과는 다른 빌드였습니다.
 
-리허설은 실제 GitHub Packages가 아니므로 다음은 [NOT_RUN]입니다: GitHub의 토큰 검사, 권한 없는 토큰의 응답(404 여부), 같은 버전 재게시 거부, 사전·사후 검사의 실제 GitHub 응답.
+[2026-11-25 리허설 시점] 리허설은 실제 GitHub Packages가 아니므로 다음은 [NOT_RUN]이었습니다: GitHub의 토큰 검사, 권한 없는 토큰의 응답(404 여부), 같은 버전 재게시 거부, 사전·사후 검사의 실제 GitHub 응답. [이력] 2026-11-30 run 46340720045에서 사전·사후 검사의 실제 실행은 success였습니다. 나머지(토큰 검사, 권한 없는 토큰의 응답, 같은 버전 재게시 거부)는 확인하지 않았습니다.
 
 ### 12.3 실행 환경별 상태
 
@@ -319,7 +320,7 @@ exit=1; pnpm-lock.yaml changed: false; pnpm-workspace.yaml changed by the instal
 | 개발자 로컬 | [NOT_RUN] | 사용자 수준 `~/.npmrc`에 읽기 전용 토큰. 실제 설치는 확인하지 않음 |
 | Claude Code 클라우드 세션(이 세션) | [직접 확인] 로컬 목 레지스트리 리허설만 | 토큰을 쓴다면 세션 프록시가 `npm.pkg.github.com`에 주입하는 네트워크 secret으로만 둡니다(저장소와 채팅에 값을 두지 않음) [NOT_VERIFIED] |
 | Codex | [NOT_RUN] | 이 세션에서 실행하지 않음 |
-| GitHub Actions | [기존 보고] `setup-node`의 `registry-url`이 사용자 수준 `.npmrc`를 만듦. 워크플로 실행은 [NOT_RUN] | 12.1 |
+| GitHub Actions | [기존 보고] `setup-node`의 `registry-url`이 사용자 수준 `.npmrc`를 만듦. [2026-11-25 시점] 워크플로 실행은 [NOT_RUN]이었고, 2026-11-30 run 46340720045로 실행되었습니다(이력) | 12.1 |
 | Cloudflare DEV 빌드 | [NOT_RUN] | 암호화 빌드 변수 미설정 |
 
 **이 로컬 목 레지스트리 리허설은 GitHub Packages 게시 성공이 아닙니다.** 실제 게시와 설치의 증거는 16절의 첫 실제 게시 후 확인 항목입니다.
@@ -353,7 +354,7 @@ exit=1; pnpm-lock.yaml changed: false; pnpm-workspace.yaml changed by the instal
 
 ## 15. 승인 순서
 
-Owner가 처음 소비까지 밟을 순서입니다. 각 단계는 앞 단계가 끝난 뒤에만 합니다.
+[이력 포함] Owner가 처음 소비까지 밟을 순서입니다. 각 단계는 앞 단계가 끝난 뒤에만 합니다. 5·6단계에 해당하는 실행(dry run과 실제 게시)이 2026-11-30에 있었습니다(run 46340720045). 향후 게시마다 3~7단계를 다시 적용합니다. 각 단계의 현재 완료 여부(`REACT_UI_PUBLISHER` 값, 패키지 가시성 확인, 향후 게시 승인)는 UNKNOWN이며 완료로 표시하지 않습니다.
 
 1. PR #6 머지 (검증 게이트 통과 확인 후).
 2. 조직 플랜과 결제 확인: Settings → Billing에서 private 저장소의 Actions 분·저장소 용량, 보호 규칙, 보안 기능 제공 여부를 확인합니다 [NOT_VERIFIED].
