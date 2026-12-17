@@ -12,6 +12,7 @@ export const PACKAGE_TARBALL_FILES = [
   'dist/index.js.map',
   'package.json',
   'source.css',
+  'theme-bridge.css',
 ];
 
 // Returns entry paths without the leading `package/` directory, sorted.
