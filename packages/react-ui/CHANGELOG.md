@@ -2,6 +2,10 @@
 
 이 패키지의 버전은 Foundation 계약 버전(v1.0.0)과 다른 축입니다. 각 항목에 기준 Foundation 버전을 함께 적습니다.
 
+## Unreleased
+
+- **Pilot 후보(미게시, 버전 변경 없음):** `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog` 추가. 색·반경은 Theme CSS 변수만 사용. `Dialog`는 Finance의 의존성 없는 native `<dialog>` 구현을 옮김. 사용처: `pilots/ds-v2-pilot`(RPL-148). 게시·버전 올림은 Owner Gate.
+
 ## 0.1.0 (게시 준비 완료, 게시 대기)
 
 - **기준 Foundation 버전:** v1.0.0 (`tokens/`, `docs/` 동결본)

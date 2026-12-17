@@ -1,0 +1,58 @@
+import * as React from 'react';
+
+import { cn } from '../lib/cn';
+
+type InputProps = Omit<React.ComponentProps<'input'>, 'id'> & {
+  id?: string;
+  label: React.ReactNode;
+  /** 도움말. 오류가 없을 때 보인다. */
+  hint?: React.ReactNode;
+  /** 있으면 오류 상태. aria-invalid와 aria-describedby가 연결된다. */
+  error?: React.ReactNode;
+};
+
+/** label 연결·도움말·오류를 한 묶음으로 가진 텍스트 입력. 문구는 호출부가 넘긴다. */
+function Input({ id, label, hint, error, className, ...props }: InputProps) {
+  const autoId = React.useId();
+  const inputId = id ?? autoId;
+  const messageId = `${inputId}-message`;
+  const hasError = Boolean(error);
+  const message = hasError ? error : hint;
+
+  return (
+    <div data-slot="input" className="flex min-w-0 flex-col gap-1.5">
+      <label htmlFor={inputId} className="type-label text-foreground">
+        {label}
+      </label>
+      <input
+        id={inputId}
+        aria-invalid={hasError || undefined}
+        aria-describedby={message ? messageId : undefined}
+        className={cn(
+          'h-(--layout-control-height) w-full min-w-0 rounded-control border bg-card px-3 type-body text-foreground',
+          'placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+          'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
+          hasError ? 'border-destructive' : 'border-input',
+          className,
+        )}
+        {...props}
+      />
+      {message ? (
+        <p
+          id={messageId}
+          role={hasError ? 'alert' : undefined}
+          className={cn(
+            'type-supporting wrap-anywhere',
+            hasError ? 'text-[var(--color-status-danger-fg)]' : 'text-muted-foreground',
+          )}
+        >
+          {hasError ? <span aria-hidden="true">! </span> : null}
+          {message}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export { Input };
+export type { InputProps };

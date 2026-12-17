@@ -1,0 +1,65 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import * as React from 'react';
+import { describe, expect, it } from 'vitest';
+
+import { Dialog } from './dialog';
+
+function Harness({ destructive = false }: { destructive?: boolean }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)}>
+        열기
+      </button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="연결을 해제할까요?"
+        description="언제든 다시 연결할 수 있어요."
+        cancelLabel="취소"
+        confirmLabel="해제"
+        onConfirm={() => setOpen(false)}
+        destructive={destructive}
+      />
+    </>
+  );
+}
+
+describe('Dialog', () => {
+  it('names the dialog by its title and uses alertdialog when destructive', () => {
+    render(<Harness destructive />);
+    fireEvent.click(screen.getByText('열기'));
+    const dialog = screen.getByRole('alertdialog', { hidden: true });
+    expect(dialog).toHaveAccessibleName('연결을 해제할까요?');
+    expect(dialog).toHaveAccessibleDescription('언제든 다시 연결할 수 있어요.');
+  });
+
+  it('focuses cancel first when destructive, traps Tab, closes on Esc and restores focus', () => {
+    render(<Harness destructive />);
+    const trigger = screen.getByText('열기');
+    trigger.focus();
+    fireEvent.click(trigger);
+    const cancel = screen.getByRole('button', { name: '취소', hidden: true });
+    const confirm = screen.getByRole('button', { name: '해제', hidden: true });
+    expect(document.activeElement).toBe(cancel);
+
+    confirm.focus();
+    fireEvent.keyDown(confirm, { key: 'Tab' });
+    expect(document.activeElement).toBe(cancel);
+    fireEvent.keyDown(cancel, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(confirm);
+
+    const dialog = screen.getByRole('alertdialog', { hidden: true });
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(screen.queryByText('연결을 해제할까요?')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('locks body scroll while open and releases it on close', () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByText('열기'));
+    expect(document.body.style.overflow).toBe('hidden');
+    fireEvent.click(screen.getByRole('button', { name: '취소', hidden: true }));
+    expect(document.body.style.overflow).not.toBe('hidden');
+  });
+});
