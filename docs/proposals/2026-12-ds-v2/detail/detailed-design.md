@@ -159,7 +159,7 @@
 | 다크 | 앱에 `.dark` 토글 코드 없음(main.tsx·index.html grep 0건) → 다크는 현재 라이브 표면 아님 [추정] | |
 | 라우트 안 공통 컴포넌트 | `Input`·`Textarea`(BetaApplyPage·LoginPage 등)는 `.beta-landing` 안에서 `--ring`을 읽어 **녹색** | |
 
-**제안(정리 순서)**: ① (구조) 전역 `:root`의 `--primary`·`--ring`을 **파랑에서 Theme 토큰 참조로** 바꾼다(값 직접 정의 제거 → `[data-product="devai"]` Theme이 정의). `.beta-landing`의 덮어쓰기는 "임시 브리지"로 두었다가 Theme 전환 후 삭제. ② (시점) **Dialog 계열 도입 전 반드시** 완료(Portal 노출 방지) — 이것이 Phase 3 진입 조건. ③ (검증) 라우트 12개 + 미라우팅 파일 grep으로 "파랑 리터럴 0" 확인, 렌더는 NOT_RUN→Pilot에서 수행. ④ 같은 정리에서 `#191f28`·`#8b95a1`·`#4e5968`·`#f04452` 직접 값도 Semantic 토큰 참조로 치환(출처 단정 없이 "Foundation 토큰이 아닌 리터럴"이라는 이유만 사용). 순서를 지키면 **V0.1 화면에 변화 0**(녹색은 이미 적용 중).
+**제안(정리 순서)**: ① (구조) 전역 `:root`의 `--primary`·`--ring`을 **파랑에서 Theme 토큰 참조로** 바꾼다(값 직접 정의 제거 → `[data-product="devai"]` Theme이 정의). `.beta-landing`의 덮어쓰기는 "임시 브리지"로 두었다가 Theme 전환 후 삭제. ② (시점) **Dev AI 제품에 Dialog 계열을 실제 적용하기 전에 반드시** 완료(Portal 노출 방지). 이 조건은 Dev AI 제품 적용에만 걸린다. 공통 React UI의 Dialog 설계·개발(Phase 3)은 이 정리에 종속시키지 않는다(Owner 승인 2026-12-17, 방향 승인·제안 기록). ③ (검증) 라우트 12개 + 미라우팅 파일 grep으로 "파랑 리터럴 0" 확인, 렌더는 NOT_RUN→Pilot에서 수행. ④ 같은 정리에서 `#191f28`·`#8b95a1`·`#4e5968`·`#f04452` 직접 값도 Semantic 토큰 참조로 치환(출처 단정 없이 "Foundation 토큰이 아닌 리터럴"이라는 이유만 사용). 순서를 지키면 **V0.1 화면에 변화 0**(녹색은 이미 적용 중).
 
 **주의**: `beta-landing.css`에는 한쪽 4px 테두리(`:584,:868,:1032`)·상단 2px 선(`:719,:983`)이 **현재 존재**한다. 한쪽 테두리는 `docs/06` D1-b(카드 테두리 4변 0)와 긴장하지만 이 CSS는 DS 게이트 입력이 아니라서 **기계가 못 잡는 영역**이다(§6 행 2).
 
@@ -475,7 +475,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | 3 | **Badge** | 3곳 | Foundation "상태에만" 규칙이 구현에 박힘. 반복 배지 축소와 함께 |
 | 4 | **Input/TextField(+Textarea)** | Finance `text-field`·Carelog `text-field`·Dev AI `input`·`textarea` | 3곳. 입력 테두리 3:1 문제(Dev AI)가 여기서 해결 |
 | 5 | Notice·FieldMessage·ErrorState | Finance·Carelog 2곳씩 | 2/3. 오류 문구 틀(`ux-writing.md §2`)과 묶어서 |
-| 6 | Dialog·ConfirmDialog | Finance만(`dialog`·`confirm-dialog`) | 1/3이지만 **접근성 위험이 큼**(포커스 트랩·Portal·ESC). Radix 판단 필요 → Dev AI 전역 파랑 정리(§4.1) **이후** |
+| 6 | Dialog·ConfirmDialog | Finance만(`dialog`·`confirm-dialog`) | 1/3이지만 **접근성 위험이 큼**(포커스 트랩·Portal·ESC). Radix 판단 필요. 공통 컴포넌트 설계·개발은 Dev AI 전역 파랑 정리에 종속시키지 않음. **Dev AI 제품의 실제 Dialog 적용만** 전역 파랑 정리(§4.1)·검증 완료 **이후**(Phase 5) |
 | 7 | SectionHeader·InfoRow·SelectChip | Finance·Carelog 2곳 | 도메인 색이 짙음 → 후순위 |
 | — | **Select·Switch·Tabs·Tooltip·Alert·Skeleton·Table primitives** | Select/Switch/Tabs/Tooltip: **사본 0**. Skeleton: Finance `PageSkeleton`·Carelog `AgendaSkeleton`(도메인 모양). Table: Finance `FinancialComparisonTable` 1개 | **[과설계 → 근거 생길 때까지 보류].** "shadcn에 있으니까"는 근거가 아님 |
 | — | Checkbox | Finance만 | 1/3, 보류 |
@@ -652,7 +652,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 |---|---|---|---|---|---|---|---|
 | **1** | 철학·계약 정합화 | **RPL-148 범위 보강**(상태 정리 요청, Feature 유지) · **신규 후보 A**: 디자인 Epic(RPL-148·146의 **상위**, Create Governance 승인 필요) | ① D1·D3 Owner 결정 기록 ② 충돌표 문구 개정 PR 병합은 C4·C6·C9만(제안·미승인). C12는 Dev AI Light Comfortable **후보 등록**만 하고 공식 지원 조합 발효(`docs/02:23` D2 개정)는 Phase 1 완료 조건이 아님(§6.3-4) ③ `tokens-baseline` **불변** 확인 ④ Apple×Toss 기준·이름 정합 문구 반영 | Owner 승인 | **중**(게이트·보호 규칙 변경) | `run-gate.sh` + 독립 검수(게이트 변경은 끝까지) + MANIFEST 재생성 | 개정 병합 + 게이트 PASS |
 | **2** | Token·Theme·React UI 소비 계약 | **신규 후보 B**: Theme 매핑 계약+생성기 · **RPL-165 범위 보강**(소비 계약 P0) · RPL-454 **기술 선행 분리**(§12.3) | ① 매핑표 병합 ② 생성기가 Finance·Carelog **현행 값과 변수 단위 동일** 출력(해시 일치는 적용값 일치가 아님. Pilot에서 computed value 확인, §6.3-6) ③ react-ui P0 5항 문서·구현 ④ **Dev AI 샘플에서 Card 렌더**(미승인 후보 Theme로 검증. 공식 지원 조합 발효가 아님, 제안, §6.3-4) ⑤ 버전 표기 규칙 | P1 + D4 | **중** | 생성물 vs 제품 변수 diff 0, vitest, 샘플 렌더(현재 NOT_RUN) | 수용 기준 통과 + 소비 계약 병합 |
-| **3** | 컴포넌트·Pattern 확장 | **신규 후보 C~F**(컴포넌트·Pattern 1개당 1): Button → Badge → Input → EmptyState → Notice. **RPL-165 연결** | 각: 사본 차이표 + 계약(§8.3) + 테스트 + 제품 1곳 소비 + 사본 삭제 | P2 | 낮음~중 | 컴포넌트 테스트, 독립 검수 | **Dialog 전에 Dev AI 전역 파랑 정리 완료**(§4.1) |
+| **3** | 컴포넌트·Pattern 확장 | **신규 후보 C~F**(컴포넌트·Pattern 1개당 1): Button → Badge → Input → EmptyState → Notice. **RPL-165 연결** | 각: 사본 차이표 + 계약(§8.3) + 테스트 + 제품 1곳 소비 + 사본 삭제 | P2 | 낮음~중 | 컴포넌트 테스트, 독립 검수 | 컴포넌트별 수용 기준 통과. Dialog 설계·개발은 Dev AI 파랑 정리에 종속되지 않음. **Dev AI 제품의 Dialog 적용만** Phase 5 전역 파랑 정리·검증 완료 이후(§4.1) |
 | **4** | Skill·Validator·CI 보강 | **RPL-444 범위 보강** · **RPL-454 범위 보강**(재정의) · RPL-232 재사용(접근성 CI) · RPL-507 기준선 | ① Skill이 새 경로 안내(복사 없이) ② **신규** 제품 CI 스텝(생성물 일치·헤더 버전·파랑 리터럴)만 **경고 모드**. DS 기존 필수 Gate 유지 ③ 오탐률·관측 기간 확인 후 차단 승격(결정권자 Owner, 오탐 시 경고로 복구, §6.3-5) | P2 + **제품 세션 쓰기 승인(권한)** | 중 | 제품 CI dry-run | 경고→차단 승격 기준 충족 |
 | **5** | Dev AI Pilot | **신규 후보 G**(RPL-519와 **relates만**, V0.1 범위 불변) | ① `brand.devai.*` 토큰 병합(후보→정본)과 **Dev AI Light Comfortable 공식 지원 조합 발효를 같은 변경 단위로 묶음**(제안·미승인). 완료 조건: `docs/02:23` D2, FG-1(`docs/10:40`), 관련 검사, QA 조합 목록 동시 갱신(§6.3-4) ② 5화면(랜딩·로그인·연결·동의·설정) C안 적용 ③ 전역 파랑 제거 ④ 대비·포커스·모바일 390 검사 ⑤ 독립 Visual Review PASS | P2, P3(Button·Input), D2·D6, **RPL-519 릴리즈 판단 이후**(병행은 Owner 별도 승인, `beta-landing.css` 동시 수정 금지) | **높음**(공개 랜딩) | 렌더 캡처 비교 + 독립 Review | Pilot PASS + Owner |
 | **6** | Finance·Carelog 점진 | **RPL-146 재사용**(Finance) · **RPL-165 재사용**(Carelog) — 각 제품 세션 승인 | 컴포넌트 **1개씩** 사본 삭제, Theme를 **생성물 import**로 전환(값 동일, 회귀 0). Rail·Data 밀도는 **조건부**(§4.2·4.3 트리거 충족 시) | P3~P5 | **높음** | 제품별 독립 PR, 현행 값 동일 diff | 제품별 독립 |
@@ -686,7 +686,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | **D3** | **Foundation 개정 방식**: "금지 승격" 없이 4개 문구만 개정(브랜드 면 정의·상태 아이콘 3종·랜딩 display 예외·Dev AI 조합) | **승인** — 토큰 값 변경 0, 게이트 데이터 변경은 독립 검수. **4건은 각각 개별 승인·구현 검증**(§6.3, 단순 문구 변경 아님) | 일괄 규칙 재작성, 새 금지 신설 |
 | **D4** | **Token·Theme 연결**: 작은 CSS 생성 스크립트(B) 채택, 제품 전환은 Phase 6 | **승인** — Style Dictionary·Component Token 보류 | 수작업+Drift 유지(A) |
 | **D5** | **Carelog Status Rail**: 계약 **유지**하고, 대체 표현 비교 시안은 Phase 6에서 Carelog 세션이 결정 | **승인(유지)** | 지금 계약 변경 |
-| **D6** | **Dev AI 전역 파랑 정리**를 Pilot(Phase 5)에서 수행하고 **Dialog 계열 도입 전 완료를 조건**으로 둠 | **승인** | V0.1 안에서 정리(범위 확장) |
+| **D6** | **Dev AI 전역 파랑 정리**를 Pilot(Phase 5)에서 수행. 공통 Dialog 설계·개발(Phase 3)은 이에 종속시키지 않고, **Dev AI 제품의 실제 Dialog 적용만** 파랑 정리·검증 완료 이후로 제한 | **조건부 승인(Owner 2026-12-17, 방향 승인)** | V0.1 안에서 정리(범위 확장) |
 | **D7** | **Phase 1~2 착수 + Confluence 허브 신설·Git 신규 문서 2개 반영** 승인 | **승인(1~2만).** Pilot 이후는 별도 | 전 Phase 일괄 승인 |
 
 *(Finance Data 밀도 `density.data`는 결정 대상이 아니라 **[향후 seam]이며 트리거 조건만 기록**했다.)*
