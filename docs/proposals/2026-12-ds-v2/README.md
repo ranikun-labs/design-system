@@ -15,6 +15,8 @@
 | `landing/` | Dev AI 랜딩 시각 방향 보강 시안(v3)과 현행 대비. 실제 기능·연결 성공을 꾸미지 않는 표현 검토 | `landing-v3.html`, `landing-notes.md`, `png/`, `verify.js` |
 | `detail/` | L1~L6 상세 설계, 구조도, Dev AI 상세 시안(C안) | `detailed-design.md`, `diagrams.html`, `arch-layers.png`, `token-flow.png`, `skill-validator-flow.png`, `roadmap.png`, `html/dev-ai-detail.html` |
 
+`owner-decisions.md`는 Owner 결정(D1~D7, CT1~CT6)과 미확정 후보를 한 표로 모은 문서다(제안·미승인).
+
 `HASHES.sha256`는 이 폴더 안 모든 파일의 sha256이다. 폴더 안에서 `sha256sum -c HASHES.sha256`로 확인한다.
 
 ## 검증 결과의 의미
