@@ -1,0 +1,28 @@
+{
+ "$description": "미승인 후보 — 정본 아님. Dev AI Light 브랜드 5토큰 후보(Owner 방향 승인 D2: 후보 등록만, 공식 지원 조합·Token 확정 아님). 값 출처: design-system 제안 폴더 detail/detailed-design.md §4.1 후보 팔레트(Primary #216247)와 detail/html/dev-ai-detail.html 의 theme-compare(--t-deep, --t-subtle). tokens/ 에 두지 않는다. 제품 적용·병합은 Pilot 측정 후 Owner 결정.",
+ "color": {
+  "$type": "color",
+  "brand": {
+   "strong": {
+    "$value": { "colorSpace": "srgb", "components": [0.1294, 0.3843, 0.2784], "hex": "#216247" },
+    "$description": "후보. 행동·링크·선택. 흰 글자 7.23:1."
+   },
+   "deep": {
+    "$value": { "colorSpace": "srgb", "components": [0.1294, 0.3843, 0.2784], "hex": "#216247" },
+    "$description": "후보. 시안에서 strong과 같은 값(--t-deep)."
+   },
+   "subtle": {
+    "$value": { "colorSpace": "srgb", "components": [0.9059, 0.9255, 0.8902], "hex": "#e7ece3" },
+    "$description": "후보. 시안의 --t-subtle."
+   },
+   "on-strong": {
+    "$value": { "colorSpace": "srgb", "components": [1.0, 1.0, 1.0], "hex": "#ffffff" },
+    "$description": "후보. 주 버튼 글자는 흰색만."
+   }
+  },
+  "focus": {
+   "$value": "{color.brand.strong}",
+   "$description": "후보. Focus ring 2px + 2px offset."
+  }
+ }
+}
