@@ -19,7 +19,7 @@ V1(Foundation v1.1.8)을 폐기하거나 메이저 버전을 정하지 않는다
 |---|---|
 | 지금 가능 | 기존 Foundation 문서·토큰·DS 내부 게이트 |
 | 이번 변경 | 이 계약 문서 1개 추가(문서만) |
-| 아직 안 됨 | Theme 생성, Dev AI 토큰, 공통 Dialog, Foundation C4·C6·C9·C12 개정, 콘텐츠 검사 |
+| 아직 안 됨 | Foundation C6·C9·C12 개정, Dev AI 토큰(후보), 공통 Dialog, 콘텐츠 검사, 제품 Theme 전환(미착수) |
 
 ## 1. L1~L6 계층과 의존 방향
 
@@ -29,7 +29,7 @@ V1(Foundation v1.1.8)을 폐기하거나 메이저 버전을 정하지 않는다
 |---|---|---|---|
 | L1 철학·품질 기준 | 왜, 무엇을 지키나 | `docs/02`, `docs/04` | 공통 |
 | L2 Foundation | Primitive·Semantic·Mode·Density·접근성 규칙과 토큰 | `tokens/*.tokens.json`, `docs/02·04·05·06`, `docs/rules/*` | 공통(값 하나) |
-| L3 Brand·Theme | 제품 정체성(색, 허용 위치, Density)을 제품별 CSS 변수로 | `tokens/brand.<product>.<mode>.tokens.json` + Theme 계약(예정) | 구조 공통, 값은 제품 |
+| L3 Brand·Theme | 제품 정체성(색, 허용 위치, Density)을 제품별 CSS 변수로 | `tokens/brand.<product>.<mode>.tokens.json` + Theme 계약([`themes/theme-contract.md`](../themes/theme-contract.md)) | 구조 공통, 값은 제품 |
 | L4 공통 React UI | 접근성·상태·키보드가 보장된 컴포넌트 | `packages/react-ui` | 공통 |
 | L5 Patterns | 컴포넌트 조합·화면 구조 가이드 | `docs/`, 조합 코드는 중복 근거가 생기면 react-ui | 구조 공통, 업무 흐름은 제품 |
 | L6 제품 FE·경험 | 업무 로직·화면·제품 용어·라우팅 | 각 제품 저장소 | 제품 |
@@ -189,7 +189,7 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 | Tailwind v4 전 제품 사용 | UNKNOWN |
 | 실제 한국어 폰트 줄바꿈·굵기(실기기) | UNKNOWN |
 | 카드 중첩 자동 검사 존재 여부 | UNKNOWN |
-| 이 문서 전체의 독립 검수 | 이 PR에서 요청 예정 |
+| 이 문서 전체의 독립 검수 | #60 독립 검수 완료(MERGE_READY) |
 
 ## 11. 알려진 한계
 
