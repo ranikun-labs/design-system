@@ -1,0 +1,197 @@
+[
+  {
+    "theme": "finance-light",
+    "element": "body",
+    "expected": {
+      "bg": "#f2f4f6",
+      "fg": "#191f28"
+    },
+    "actual": {
+      "bg": "rgb(242, 244, 246)",
+      "fg": "rgb(25, 31, 40)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "finance-light",
+    "element": "card",
+    "expected": {
+      "bg": "#ffffff",
+      "fg": "#191f28"
+    },
+    "actual": {
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(25, 31, 40)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "finance-light",
+    "element": "button-primary",
+    "expected": {
+      "bg": "#1d64d8",
+      "fg": "#ffffff"
+    },
+    "actual": {
+      "bg": "rgb(29, 100, 216)",
+      "fg": "rgb(255, 255, 255)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "finance-dark",
+    "element": "body",
+    "expected": {
+      "bg": "#0f1114",
+      "fg": "#f2f4f6"
+    },
+    "actual": {
+      "bg": "rgb(15, 17, 20)",
+      "fg": "rgb(242, 244, 246)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "finance-dark",
+    "element": "card",
+    "expected": {
+      "bg": "#1a1d21",
+      "fg": "#f2f4f6"
+    },
+    "actual": {
+      "bg": "rgb(26, 29, 33)",
+      "fg": "rgb(242, 244, 246)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "finance-dark",
+    "element": "button-primary",
+    "expected": {
+      "bg": "#4f95ff",
+      "fg": "#0b1220"
+    },
+    "actual": {
+      "bg": "rgb(79, 149, 255)",
+      "fg": "rgb(11, 18, 32)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "carelog-light",
+    "element": "body",
+    "expected": {
+      "bg": "#f2f4f6",
+      "fg": "#191f28"
+    },
+    "actual": {
+      "bg": "rgb(242, 244, 246)",
+      "fg": "rgb(25, 31, 40)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "carelog-light",
+    "element": "card",
+    "expected": {
+      "bg": "#ffffff",
+      "fg": "#191f28"
+    },
+    "actual": {
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(25, 31, 40)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "carelog-light",
+    "element": "button-primary",
+    "expected": {
+      "bg": "#007974",
+      "fg": "#ffffff"
+    },
+    "actual": {
+      "bg": "rgb(0, 121, 116)",
+      "fg": "rgb(255, 255, 255)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "carelog-dark",
+    "element": "body",
+    "expected": {
+      "bg": "#0f1114",
+      "fg": "#f2f4f6"
+    },
+    "actual": {
+      "bg": "rgb(15, 17, 20)",
+      "fg": "rgb(242, 244, 246)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "carelog-dark",
+    "element": "card",
+    "expected": {
+      "bg": "#1a1d21",
+      "fg": "#f2f4f6"
+    },
+    "actual": {
+      "bg": "rgb(26, 29, 33)",
+      "fg": "rgb(242, 244, 246)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "carelog-dark",
+    "element": "button-primary",
+    "expected": {
+      "bg": "#3cb7ab",
+      "fg": "#0b1220"
+    },
+    "actual": {
+      "bg": "rgb(60, 183, 171)",
+      "fg": "rgb(11, 18, 32)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "devai-light",
+    "element": "body",
+    "expected": {
+      "bg": "#f2f4f6",
+      "fg": "#191f28"
+    },
+    "actual": {
+      "bg": "rgb(242, 244, 246)",
+      "fg": "rgb(25, 31, 40)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "devai-light",
+    "element": "card",
+    "expected": {
+      "bg": "#ffffff",
+      "fg": "#191f28"
+    },
+    "actual": {
+      "bg": "rgb(255, 255, 255)",
+      "fg": "rgb(25, 31, 40)"
+    },
+    "pass": true
+  },
+  {
+    "theme": "devai-light",
+    "element": "button-primary",
+    "expected": {
+      "bg": "#216247",
+      "fg": "#ffffff"
+    },
+    "actual": {
+      "bg": "rgb(33, 98, 71)",
+      "fg": "rgb(255, 255, 255)"
+    },
+    "pass": true
+  }
+]

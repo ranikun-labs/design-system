@@ -1,0 +1,170 @@
+[
+  {
+    "theme": "finance-light",
+    "screen": "landing",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "finance-light",
+    "screen": "connections",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "finance-light",
+    "screen": "landing",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "finance-light",
+    "screen": "connections",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "finance-dark",
+    "screen": "landing",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "finance-dark",
+    "screen": "connections",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "finance-dark",
+    "screen": "landing",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "finance-dark",
+    "screen": "connections",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "landing",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "connections",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "landing",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "connections",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "carelog-dark",
+    "screen": "landing",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "carelog-dark",
+    "screen": "connections",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "carelog-dark",
+    "screen": "landing",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "carelog-dark",
+    "screen": "connections",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "devai-light",
+    "screen": "landing",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "devai-light",
+    "screen": "connections",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "devai-light",
+    "screen": "landing",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "devai-light",
+    "screen": "connections",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "landing(long)",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "connections(long)",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "landing(long)",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  },
+  {
+    "theme": "carelog-light",
+    "screen": "connections(long)",
+    "width": 390,
+    "scrollWidth": 390,
+    "ok": true
+  }
+]

@@ -1,0 +1,387 @@
+[
+  {
+    "theme": "finance-light",
+    "item": "본문",
+    "fg": "rgb(25, 31, 40)",
+    "bg": "rgb(242, 244, 246)",
+    "ratio": 15.02
+  },
+  {
+    "theme": "finance-light",
+    "item": "주 버튼",
+    "fg": "rgb(255, 255, 255)",
+    "bg": "rgb(29, 100, 216)",
+    "ratio": 5.43
+  },
+  {
+    "theme": "finance-light",
+    "item": "보조 버튼",
+    "fg": "rgb(25, 31, 40)",
+    "bg": "rgb(242, 244, 246)",
+    "ratio": 15.02
+  },
+  {
+    "theme": "finance-light",
+    "item": "Badge warning",
+    "fg": "rgb(138, 74, 0)",
+    "bg": "rgb(255, 241, 214)",
+    "ratio": 6.15
+  },
+  {
+    "theme": "finance-light",
+    "item": "Badge success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
+  },
+  {
+    "theme": "finance-light",
+    "item": "Badge info",
+    "fg": "rgb(42, 79, 134)",
+    "bg": "rgb(233, 239, 248)",
+    "ratio": 7.09
+  },
+  {
+    "theme": "finance-light",
+    "item": "Badge danger",
+    "fg": "rgb(196, 35, 54)",
+    "bg": "rgb(253, 235, 237)",
+    "ratio": 5.02
+  },
+  {
+    "theme": "finance-light",
+    "item": "StatusNotice info",
+    "fg": "rgb(42, 79, 134)",
+    "bg": "rgb(233, 239, 248)",
+    "ratio": 7.09
+  },
+  {
+    "theme": "finance-light",
+    "item": "StatusNotice success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
+  },
+  {
+    "theme": "finance-light",
+    "item": "StatusNotice warning",
+    "fg": "rgb(138, 74, 0)",
+    "bg": "rgb(255, 241, 214)",
+    "ratio": 6.15
+  },
+  {
+    "theme": "finance-light",
+    "item": "StatusNotice error",
+    "fg": "rgb(196, 35, 54)",
+    "bg": "rgb(253, 235, 237)",
+    "ratio": 5.02
+  },
+  {
+    "theme": "finance-dark",
+    "item": "본문",
+    "fg": "rgb(242, 244, 246)",
+    "bg": "rgb(15, 17, 20)",
+    "ratio": 17.15
+  },
+  {
+    "theme": "finance-dark",
+    "item": "주 버튼",
+    "fg": "rgb(11, 18, 32)",
+    "bg": "rgb(79, 149, 255)",
+    "ratio": 6.31
+  },
+  {
+    "theme": "finance-dark",
+    "item": "보조 버튼",
+    "fg": "rgb(242, 244, 246)",
+    "bg": "rgb(34, 38, 43)",
+    "ratio": 13.8
+  },
+  {
+    "theme": "finance-dark",
+    "item": "Badge warning",
+    "fg": "rgb(240, 180, 76)",
+    "bg": "rgb(51, 38, 12)",
+    "ratio": 7.97
+  },
+  {
+    "theme": "finance-dark",
+    "item": "Badge success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
+  },
+  {
+    "theme": "finance-dark",
+    "item": "Badge info",
+    "fg": "rgb(143, 178, 234)",
+    "bg": "rgb(23, 37, 56)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "finance-dark",
+    "item": "Badge danger",
+    "fg": "rgb(255, 138, 149)",
+    "bg": "rgb(58, 21, 25)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "finance-dark",
+    "item": "StatusNotice info",
+    "fg": "rgb(143, 178, 234)",
+    "bg": "rgb(23, 37, 56)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "finance-dark",
+    "item": "StatusNotice success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
+  },
+  {
+    "theme": "finance-dark",
+    "item": "StatusNotice warning",
+    "fg": "rgb(240, 180, 76)",
+    "bg": "rgb(51, 38, 12)",
+    "ratio": 7.97
+  },
+  {
+    "theme": "finance-dark",
+    "item": "StatusNotice error",
+    "fg": "rgb(255, 138, 149)",
+    "bg": "rgb(58, 21, 25)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "carelog-light",
+    "item": "본문",
+    "fg": "rgb(25, 31, 40)",
+    "bg": "rgb(242, 244, 246)",
+    "ratio": 15.02
+  },
+  {
+    "theme": "carelog-light",
+    "item": "주 버튼",
+    "fg": "rgb(255, 255, 255)",
+    "bg": "rgb(0, 121, 116)",
+    "ratio": 5.27
+  },
+  {
+    "theme": "carelog-light",
+    "item": "보조 버튼",
+    "fg": "rgb(25, 31, 40)",
+    "bg": "rgb(242, 244, 246)",
+    "ratio": 15.02
+  },
+  {
+    "theme": "carelog-light",
+    "item": "Badge warning",
+    "fg": "rgb(138, 74, 0)",
+    "bg": "rgb(255, 241, 214)",
+    "ratio": 6.15
+  },
+  {
+    "theme": "carelog-light",
+    "item": "Badge success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
+  },
+  {
+    "theme": "carelog-light",
+    "item": "Badge info",
+    "fg": "rgb(42, 79, 134)",
+    "bg": "rgb(233, 239, 248)",
+    "ratio": 7.09
+  },
+  {
+    "theme": "carelog-light",
+    "item": "Badge danger",
+    "fg": "rgb(196, 35, 54)",
+    "bg": "rgb(253, 235, 237)",
+    "ratio": 5.02
+  },
+  {
+    "theme": "carelog-light",
+    "item": "StatusNotice info",
+    "fg": "rgb(42, 79, 134)",
+    "bg": "rgb(233, 239, 248)",
+    "ratio": 7.09
+  },
+  {
+    "theme": "carelog-light",
+    "item": "StatusNotice success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
+  },
+  {
+    "theme": "carelog-light",
+    "item": "StatusNotice warning",
+    "fg": "rgb(138, 74, 0)",
+    "bg": "rgb(255, 241, 214)",
+    "ratio": 6.15
+  },
+  {
+    "theme": "carelog-light",
+    "item": "StatusNotice error",
+    "fg": "rgb(196, 35, 54)",
+    "bg": "rgb(253, 235, 237)",
+    "ratio": 5.02
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "본문",
+    "fg": "rgb(242, 244, 246)",
+    "bg": "rgb(15, 17, 20)",
+    "ratio": 17.15
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "주 버튼",
+    "fg": "rgb(11, 18, 32)",
+    "bg": "rgb(60, 183, 171)",
+    "ratio": 7.63
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "보조 버튼",
+    "fg": "rgb(242, 244, 246)",
+    "bg": "rgb(34, 38, 43)",
+    "ratio": 13.8
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "Badge warning",
+    "fg": "rgb(240, 180, 76)",
+    "bg": "rgb(51, 38, 12)",
+    "ratio": 7.97
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "Badge success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "Badge info",
+    "fg": "rgb(143, 178, 234)",
+    "bg": "rgb(23, 37, 56)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "Badge danger",
+    "fg": "rgb(255, 138, 149)",
+    "bg": "rgb(58, 21, 25)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "StatusNotice info",
+    "fg": "rgb(143, 178, 234)",
+    "bg": "rgb(23, 37, 56)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "StatusNotice success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "StatusNotice warning",
+    "fg": "rgb(240, 180, 76)",
+    "bg": "rgb(51, 38, 12)",
+    "ratio": 7.97
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "StatusNotice error",
+    "fg": "rgb(255, 138, 149)",
+    "bg": "rgb(58, 21, 25)",
+    "ratio": 7.16
+  },
+  {
+    "theme": "devai-light",
+    "item": "본문",
+    "fg": "rgb(25, 31, 40)",
+    "bg": "rgb(242, 244, 246)",
+    "ratio": 15.02
+  },
+  {
+    "theme": "devai-light",
+    "item": "주 버튼",
+    "fg": "rgb(255, 255, 255)",
+    "bg": "rgb(33, 98, 71)",
+    "ratio": 7.23
+  },
+  {
+    "theme": "devai-light",
+    "item": "보조 버튼",
+    "fg": "rgb(25, 31, 40)",
+    "bg": "rgb(242, 244, 246)",
+    "ratio": 15.02
+  },
+  {
+    "theme": "devai-light",
+    "item": "Badge warning",
+    "fg": "rgb(138, 74, 0)",
+    "bg": "rgb(255, 241, 214)",
+    "ratio": 6.15
+  },
+  {
+    "theme": "devai-light",
+    "item": "Badge success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
+  },
+  {
+    "theme": "devai-light",
+    "item": "Badge info",
+    "fg": "rgb(42, 79, 134)",
+    "bg": "rgb(233, 239, 248)",
+    "ratio": 7.09
+  },
+  {
+    "theme": "devai-light",
+    "item": "Badge danger",
+    "fg": "rgb(196, 35, 54)",
+    "bg": "rgb(253, 235, 237)",
+    "ratio": 5.02
+  },
+  {
+    "theme": "devai-light",
+    "item": "StatusNotice warning",
+    "fg": "rgb(138, 74, 0)",
+    "bg": "rgb(255, 241, 214)",
+    "ratio": 6.15
+  },
+  {
+    "theme": "devai-light",
+    "item": "StatusNotice info",
+    "fg": "rgb(42, 79, 134)",
+    "bg": "rgb(233, 239, 248)",
+    "ratio": 7.09
+  },
+  {
+    "theme": "devai-light",
+    "item": "StatusNotice success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
+  },
+  {
+    "theme": "devai-light",
+    "item": "StatusNotice error",
+    "fg": "rgb(196, 35, 54)",
+    "bg": "rgb(253, 235, 237)",
+    "ratio": 5.02
+  }
+]
