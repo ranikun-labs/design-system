@@ -135,7 +135,7 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 - 작은 CSS 생성 스크립트로 Foundation·Brand Token에서 Theme CSS를 만든다. 수작업 복사와 Drift를 줄이는 것이 목적이다.
 - Style Dictionary, Component Token, 별도 플랫폼은 도입하지 않는다(필요가 입증되기 전까지).
 - 기존 tokens-baseline과 필수 CI Gate는 보존한다.
-- 상세 계약은 `tokens/theme-contract.md`(**예정**, 별도 작업에서 작성 중)에 둔다. 이 문서는 내용을 복제하지 않는다.
+- 상세 계약은 `themes/theme-contract.md`(**예정**, 별도 작업에서 작성 중)에 둔다. 이 문서는 내용을 복제하지 않는다.
 - 제품 Theme의 실제 전환과 화면 적용은 Phase 6 이후이며 이번 승인 범위 밖이다. Finance·Carelog 기존 적용값은 보존한다.
 
 ## 6. Dev AI 후보 팔레트 (D2)
@@ -194,6 +194,6 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 ## 11. 알려진 한계
 
 - 이 문서는 설계 원문의 요약 계약이며 규범이 아직 아니다. 정본 규칙 개정은 §4의 별도 PR에서 이뤄진다.
-- `tokens/theme-contract.md`는 아직 없다. 링크가 아닌 예정 표기다.
+- `themes/theme-contract.md`는 아직 없다. 링크가 아닌 예정 표기다.
 - `MANIFEST.sha256` 대상 문서가 아니므로 이 문서는 해시 보호를 받지 않는다. MANIFEST 편입 여부는 Owner Gate에서 정한다.
 - README·AI_START_HERE에서 이 문서로 연결하는 링크는 추가하지 않았다(범위 밖). 필요 여부는 별도 판단이다.
