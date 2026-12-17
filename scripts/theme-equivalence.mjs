@@ -61,20 +61,24 @@ function compare(label, productCss, mode, product) {
   const pScopes = mode === 'dark' ? ['dark', 'root'] : ['root'];
   const pNames = new Set([...P.root.keys(), ...(mode === 'dark' ? P.dark.keys() : [])]);
   const gv = (n) => val(n, ['gen'], gs);
-  const rows = { match: [], diff: [], noName: [], outOfScope: [] };
-  for (const n of [...pNames].sort()) {
-    const pv = val(n, pScopes, P); const inA = PREFIX.test(n) || ALIAS.has(n);
-    let target = null;
-    const tw = /^--color-(.+)$/.exec(n)?.[1]; // Tailwind @theme 별칭(--color-primary 등)은 같은 뜻의 짧은 이름 대응으로 비교
-    if (inA && G.has(n)) target = n; else if (MAP[n]) target = MAP[n];
-    else if (tw && TW[tw]) target = TW[tw]; else if (tw && (MAP[`--${tw}`] || ALIAS.has(`--${tw}`))) target = MAP[`--${tw}`] ?? `--${tw}`;
-    if (!target) { (inA ? rows.noName : rows.outOfScope).push(n); continue; }
-    let g, p = pv;
+  // A(같은 이름)와 B(의미 매핑)는 서로 독립으로 비교하고 따로 센다. 같은 이름인데 값이 다르면 A의 "이름 충돌"이며 B 일치로 가리지 않는다.
+  const rows = { aMatch: [], aConflict: [], bMatch: [], bDiff: [], noName: [], outOfScope: [] };
+  const cmp = (n, target, kind) => {
+    let g; let p = val(n, pScopes, P);
     if (target.startsWith('LH:')) { // 제품은 px 줄 높이, 정본은 글자 크기 비율
       const t = target.slice(3); g = `${Math.round(parseFloat(gv(`--typography-${t}-font-size`)) * parseFloat(gv(`--typography-${t}-line-height`)))}px`;
     } else g = gv(target);
-    p = p ?? '(해결 불가)'; const same = norm(p) === norm(g ?? '');
-    (same ? rows.match : rows.diff).push({ n, target, kind: n === target ? 'A(이름 동일)' : 'B(매핑)', p, g });
+    p = p ?? '(해결 불가)';
+    return { n, target, kind, p, g, same: norm(p) === norm(g ?? '') };
+  };
+  for (const n of [...pNames].sort()) {
+    const inA = PREFIX.test(n) || ALIAS.has(n);
+    const tw = /^--color-(.+)$/.exec(n)?.[1]; // Tailwind @theme 별칭(--color-primary 등)은 같은 뜻의 짧은 이름 대응(B)
+    const bt = MAP[n] ?? (tw && (TW[tw] ?? MAP[`--${tw}`] ?? (ALIAS.has(`--${tw}`) ? `--${tw}` : null))) ?? null;
+    const aHit = inA && G.has(n);
+    if (aHit) { const r = cmp(n, n, 'A'); (r.same ? rows.aMatch : rows.aConflict).push(r); }
+    if (bt && bt !== n) { const r = cmp(n, bt, 'B'); (r.same ? rows.bMatch : rows.bDiff).push(r); }
+    if (!aHit && !(bt && bt !== n)) (inA ? rows.noName : rows.outOfScope).push(n);
   }
   const genOnly = [...G.keys()].filter((k) => !pNames.has(k) && !Object.values(MAP).includes(k) && !Object.keys(MAP).some((m) => MAP[m] === k));
   return { label, rows, genOnlyCount: genOnly.length, genTotal: G.size, productTotal: pNames.size };
@@ -88,10 +92,17 @@ for (const [repo, product] of [[fin, 'finance'], [care, 'carelog']]) {
   const { sha, css } = show(repo);
   for (const mode of ['light', 'dark']) {
     const r = compare(`${product} ${mode}`, css, mode, product);
-    const A = r.rows.match.filter((x) => x.kind[0] === 'A').length, B = r.rows.match.filter((x) => x.kind[0] === 'B').length;
+    const R = r.rows;
     out.push(`### ${product} ${mode} (제품 origin/dev ${sha.slice(0, 8)})`, '',
-      `- 일치 ${r.rows.match.length} (이름 동일 ${A} + 매핑 ${B}) / 불일치 ${r.rows.diff.length} / 제품에만 있는 변수: 정본 범위 접두사인데 생성물에 같은 이름 없음·매핑 없음 ${r.rows.noName.length}, 접두사 밖·매핑 없음 ${r.rows.outOfScope.length} / 생성물 변수 ${r.genTotal}개 중 제품에서 대응 못 찾은 것 ${r.genOnlyCount}`, '');
-    if (r.rows.diff.length) { out.push('불일치:', '', '| 제품 변수 | 정본 대응 | 제품 값 | 생성물 값 | 비교 |', '|---|---|---|---|---|'); for (const d of r.rows.diff) out.push(`| \`${d.n}\` | \`${d.target.replace('LH:', 'line-height:')}\` | \`${d.p}\` | \`${d.g}\` | ${d.kind} |`); out.push(''); }
+      `- A 같은 이름 비교: 일치 ${R.aMatch.length} / 이름 충돌(같은 이름, 다른 값) ${R.aConflict.length}`,
+      `- B 의미 매핑 비교: 일치 ${R.bMatch.length} / 불일치 ${R.bDiff.length}`,
+      `- A와 B는 합산하지 않는다(같은 변수가 양쪽에 셀 수 있음). 제품에만 있는 변수: 접두사 안·대응 없음 ${R.noName.length}, 접두사 밖·매핑 없음 ${R.outOfScope.length}. 생성물 변수 ${r.genTotal}개 중 제품에서 대응 못 찾은 것 ${r.genOnlyCount}`, '');
+    for (const [title, list] of [['A 이름 충돌', R.aConflict], ['B 매핑 불일치', R.bDiff]]) {
+      if (!list.length) continue;
+      out.push(`${title}:`, '', '| 제품 변수 | 정본 대응 | 제품 값 | 생성물 값 |', '|---|---|---|---|');
+      for (const d of list) out.push(`| \`${d.n}\` | \`${d.target.replace('LH:', 'line-height:')}\` | \`${d.p}\` | \`${d.g}\` |`);
+      out.push('');
+    }
     out.push(`제품에만 있음(접두사 안, 이름·매핑 없음): ${r.rows.noName.map((x) => `\`${x}\``).join(' ') || '-'}`, '', `제품에만 있음(접두사 밖, 매핑 없음): ${r.rows.outOfScope.map((x) => `\`${x}\``).join(' ') || '-'}`, '');
   }
 }

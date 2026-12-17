@@ -16,7 +16,7 @@ export const SUPPORTED = {
 };
 const BRAND_KEYS = ['color.brand.strong', 'color.brand.deep', 'color.brand.subtle', 'color.brand.on-strong', 'color.focus'];
 const CAND_DIR = 'pilots/devai-candidate';
-// §7.2 shadcn 별칭. 표에 없는 *-foreground 4개는 shadcn 필수 변수라 값만 최소 매핑(계약 문서에 명시).
+// §7.2 shadcn 별칭. 표에 없는 *-foreground 5개는 shadcn 필수 변수라 값만 최소 매핑(계약 문서에 명시).
 export const SHADCN = {
   background: 'color.bg.page', foreground: 'color.text.strong',
   card: 'color.surface.card', 'card-foreground': 'color.text.strong',
@@ -183,6 +183,7 @@ function main(argv) {
   }
   const candidate = a.candidate ? resolve(a.candidate) : null;
   const text = generate({ product: a.product, mode: a.mode, density: a.density, tokensDir, candidate });
+  if (candidate && !a.out) fail(`후보 생성은 --out 이 필수이며 ${CAND_DIR}/ 안만 허용한다(stdout 출력 없음)`);
   if (!a.out) { process.stdout.write(text); return; }
   const out = resolve(a.out);
   if (candidate && !(out + sep).startsWith(join(ROOT, CAND_DIR) + sep)) fail(`후보 생성물은 ${CAND_DIR}/ 안에만 쓴다`);

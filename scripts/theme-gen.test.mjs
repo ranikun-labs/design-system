@@ -92,12 +92,20 @@ for (const [k, want] of Object.entries(PINNED)) {
     assert.equal(v(css, '--color-focus'), want[0]);
   });
 }
-test('동등성(전체): 제품 origin/dev 와 변수 단위 비교 — 결과표는 themes/theme-contract.md 부록', (t) => {
+// 이 테스트가 보장하는 범위: 비교 도구가 4개 조합을 실제로 돌고, 브랜드 4토큰·ring·Carelog 타입 변수가 A 충돌/B 불일치 표에 나오지 않는다.
+// 보장하지 않는 범위: 알려진 불일치 7개(themes/theme-contract.md 부록)는 Owner 결정 전이라 차단도 PASS 처리도 하지 않는다. 전체 변수 일치를 보장하지 않는다.
+test('동등성(비교 도구 실행): 4조합 출력 + 브랜드·ring·타입 변수는 불일치 표에 없음', (t) => {
   const fin = process.env.FINANCE_REPO ?? '/home/user/finance-harness-fe', care = process.env.CARELOG_REPO ?? '/home/user/carelog-fe';
   try { for (const r of [fin, care]) execFileSync('git', ['-C', r, 'rev-parse', 'origin/dev'], { stdio: 'pipe' }); }
   catch { return t.skip('제품 저장소 origin/dev 없음 (NOT_RUN)'); }
   const out = execFileSync(process.execPath, [join(ROOT, 'scripts/theme-equivalence.mjs'), fin, care], { encoding: 'utf8' });
   assert.equal([...out.matchAll(/^### /gm)].length, 4);
-  // 브랜드 5토큰·typography·layout·status 는 불일치 목록에 나타나면 안 된다(알려진 불일치는 부록에 목록화).
+  assert.equal([...out.matchAll(/^- A 같은 이름 비교: 일치 \d+ \/ 이름 충돌/gm)].length, 4);
+  assert.equal([...out.matchAll(/^- B 의미 매핑 비교: 일치 \d+ \/ 불일치/gm)].length, 4);
   assert.doesNotMatch(out, /\| `--(primary|primary-foreground|brand-deep|brand-subtle|ring|type-[\w-]+)` \|/);
+});
+
+test('후보 CLI: --out 없이는 FAIL(stdout 출력 없음)', () => {
+  const r = run('--product', 'devai', '--mode', 'light', '--candidate', CAND);
+  assert.equal(r.status, 1); assert.match(r.stderr, /--out 이 필수/); assert.equal(r.stdout, '');
 });

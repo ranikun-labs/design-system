@@ -36,7 +36,9 @@
 1. `brand.<product>.<mode>` 5토큰(`strong·deep·subtle·on-strong·focus`) 중 하나라도 없으면 FAIL.
 2. 대비: `on-strong` on `strong` 4.5:1, `focus` 3.0:1(`bg.page`·`surface.card`·`brand.subtle` 위, `verification/check.py` 비텍스트 기준과 같음). 미달 FAIL.
 3. 지원 조합(`docs/02-foundation.md` §2) 밖 요청 FAIL: Finance Compact, Carelog Comfortable, **Dev AI Dark**, 알 수 없는 제품, 후보 플래그 없는 Dev AI.
-4. 런타임 폴백 없음. 제품 앱은 빌드 때 실패한다.
+4. 런타임 폴백 없음.
+   - 지금 있는 동작: 위 1~3 에서 생성기(`scripts/theme-gen.mjs`)가 오류 메시지와 함께 비 0 종료하고 출력 파일을 쓰지 않는다.
+   - 앞으로의 계약(아직 연결 안 됨, NOT_RUN): 제품 앱 빌드가 이 생성기 실패 또는 `--all --check` 불일치에서 실패하도록 연결한다. 제품 빌드 연결은 이번 범위에 없다.
 
 ## 4. 버전 표기 (§7.4)
 
@@ -45,7 +47,7 @@
 ## 5. Dev AI 후보 (D2: 미승인 후보로만)
 
 - 후보 브랜드 5토큰: `pilots/devai-candidate/brand.devai.light.candidate.tokens.json`. `tokens/` 에 넣지 않는다. 파일 설명과 생성물 헤더에 "미승인 후보 — 정본 아님".
-- 생성: `node scripts/theme-gen.mjs --product devai --mode light --candidate <후보 파일> --out pilots/devai-candidate/theme.devai.light.candidate.css`. `--out` 이 `pilots/devai-candidate/` 밖이면 FAIL.
+- 생성: `node scripts/theme-gen.mjs --product devai --mode light --candidate <후보 파일> --out pilots/devai-candidate/theme.devai.light.candidate.css`. 후보 CLI 는 `--out` 이 필수이고(없으면 FAIL, stdout 출력 없음) `pilots/devai-candidate/` 밖이면 FAIL. 라이브러리 `generate()` 는 문자열만 돌려주며 파일을 쓰지 않는다.
 - 값은 제안 폴더 §4.1 후보 팔레트의 Primary `#216247` 와 시안의 `--t-deep`·`--t-subtle` 에서 옮긴 것이며 Pilot 측정 전이다. Deep Green·Lime·Paper 는 브랜드 5토큰 밖이라 넣지 않았다(랜딩 한정 후보, H1~H3 보류).
 - 공식 지원 조합 표는 바뀌지 않는다. Dev AI Dark 는 계속 지원 밖이다.
 
@@ -59,14 +61,16 @@
 - B: 이름이 다른 변수는 `scripts/theme-equivalence.mjs` 의 매핑표(제품 이름 → Foundation 대응)로 비교. 매핑은 이름 의미와 제품 CSS 주석에 근거한 작성자 판단이다.
 제품의 `var()` 는 해석해서, 줄 높이는 `글자 크기 × 비율` 을 반올림한 px 로 비교했다. Tailwind `--color-x` 별칭은 짧은 이름과 같은 값이면 일치로 센다.
 
-| 조합 | 일치 | 불일치(변수) | 제품에만 있음(접두사 안) | 제품에만 있음(접두사 밖) |
-|---|---|---|---|---|
-| Finance Light | 91 (A 33 + B 58) | 7 | 5 | 5 |
-| Finance Dark | 85 (A 30 + B 55) | 13 | 5 | 5 |
-| Carelog Light | 114 (A 31 + B 83) | 9 | 22 | 18 |
-| Carelog Dark | 108 (A 28 + B 80) | 15 | 22 | 18 |
+| 조합 | A 일치 | A 이름 충돌 | B 일치 | B 불일치 | 제품에만 있음(접두사 안) | 제품에만 있음(접두사 밖) |
+|---|---|---|---|---|---|---|
+| Finance Light | 33 | 3 | 58 | 4 | 5 | 5 |
+| Finance Dark | 30 | 6 | 55 | 7 | 5 | 5 |
+| Carelog Light | 31 | 5 | 85 | 4 | 22 | 18 |
+| Carelog Dark | 28 | 8 | 82 | 7 | 22 | 18 |
 
-일치에는 브랜드 5토큰(`--primary`·`--primary-foreground`·`--brand-deep`·`--brand-subtle`·`--ring`), 중립 면·글자·선, 상태색 12개, 반경, 터치 최소·컨트롤 높이, 움직임 시간, Carelog 타입 18개(크기·줄 높이)가 포함된다. **불일치 변수는 아래 7개 원인으로 묶인다.** 토큰 값은 바꾸지 않았고 아래는 Owner 결정 사항이다.
+A와 B는 합산하지 않는다. 같은 변수가 양쪽에 셀 수 있다(예: Tailwind `--color-muted` 는 B, `--muted` 는 A 이고 같은 원인). **Carelog `--space-4`·`--space-8` 은 A 이름 충돌로 센다.** B 는 같은 변수를 번호 의미(`--space-4`=16px ↔ 정본 `--space-16`)로 따로 맞춰 본 것이며 A 충돌을 지우지 않는다.
+
+A·B 일치에는 브랜드 5토큰(`--primary`·`--primary-foreground`·`--brand-deep`·`--brand-subtle`·`--ring`), 중립 면·글자·선, 상태색 12개, 반경, 터치 최소·컨트롤 높이, 움직임 시간, Carelog 타입 18개(크기·줄 높이)가 포함된다. **불일치 변수는 아래 7개 원인으로 묶인다.** 토큰 값은 바꾸지 않았고 아래는 Owner 결정 사항이다.
 
 | # | 원인 | 제품 현행 | 생성물(§7.2 표) | 영향 |
 |---|---|---|---|---|
@@ -84,5 +88,5 @@
 **한계.**
 - 해시·변수 값 일치는 "정본 JSON에서 만든 파일이 제품 CSS 선언과 같다"는 뜻이다. **화면 적용값(computed value) 일치가 아니다.** 브라우저 computed value 확인은 NOT_RUN(Pilot 몫).
 - 제품 `globals.css` 한 파일만 읽었다. 컴포넌트 CSS·인라인 값·Tailwind 빌드 결과는 보지 않았다.
-- 매핑표(B)는 작성자 판단이라 독립 검수 대상이다. A만 인정하면 일치 수는 위 표의 A 열이다.
+- 매핑표(B)는 작성자 판단이라 독립 검수 대상이다. A만 인정하면 위 표의 A 열이 전부다.
 - 제품 전환(import 교체)은 하지 않았다. Phase 6 이후이며 위 7개 원인의 결정 뒤에 한다.
