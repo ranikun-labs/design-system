@@ -4,20 +4,26 @@
 > 세션 임시 폴더의 유실을 막으려고 옮겨 둔 것이며, 정본(`docs/01~10`, `docs/rules/`, `tokens/`, `packages/`)을 바꾸지 않는다.
 > 충돌하면 항상 정본이 이긴다. 내용은 독립 검수 전이다.
 
-원본 작업일: 2026-12-14 ~ 2026-12-17 (기준 정본: main `feadbae`).
+원본: 2026-12 세션 산출물 (기준 정본: main `feadbae`).
 
 ## 폴더별 역할
 | 폴더 | 역할 | 주요 파일 |
 |---|---|---|
 | `v2/` | 통합 설계 방향·브랜드 아트 디렉션·Confluence 게시용 초안·정합성/진단 기록 | `confluence-draft.md`, `brand-art-direction.md`, `ds-v2.html`, `ALIGN.md`, `DIAG.md`, `PLAN.md`, `PREVIEW.md` |
 | `explore/` | A/B/C 방향 탐색(Dev AI 화면 비교)과 기술 설계 | `exploration.md`, `design-exploration.html`, `tech/tech-design.md`, `src/` |
+| `content/` | Content System(글·UX Writing) 보강 설계: 책임과 L1~L6 연결, 슬롯·반응형 길이, 문자열 소유권·i18n 계약, Dev AI 화면별 콘텐츠 계약, 비교 시안 | `content-system.md`, `content-compare.html`, `summary.md`, `png/`, `verify.js` |
+| `landing/` | Dev AI 랜딩 시각 방향 보강 시안(v3)과 현행 대비. 실제 기능·연결 성공을 꾸미지 않는 표현 검토 | `landing-v3.html`, `landing-notes.md`, `png/`, `verify.js` |
 | `detail/` | L1~L6 상세 설계, 구조도, Dev AI 상세 시안(C안) | `detailed-design.md`, `diagrams.html`, `arch-layers.png`, `token-flow.png`, `skill-validator-flow.png`, `roadmap.png`, `html/dev-ai-detail.html` |
 
 `HASHES.sha256`는 이 폴더 안 모든 파일의 sha256이다. 폴더 안에서 `sha256sum -c HASHES.sha256`로 확인한다.
 
+## 검증 결과의 의미
+`verify.js` 계열의 자동 검사(가로 넘침, 말줄임, 대비, JS 오류)가 PASS여도 **시각 품질 PASS도, 콘텐츠 품질 PASS도 아니다.** 의미·톤·완성도는 사람 판단과 독립 검수가 필요하다.
+`content/` 시안 1회 렌더 요약(light/dark x 1440/390): 페이지 가로 넘침 0, 필수 표시 슬롯 말줄임 0, 대비 최소 6.29(light)/8.00(dark), JS 오류 0. 원시 `verify-results.json`은 뺐다. 실제 글꼴, 실기기, 스크린리더, 타 브라우저, 영어 실제 번역 길이는 NOT_RUN이고 슬롯별 권장 글자 수는 측정 전 추정이다.
+
 ## 의도적으로 뺀 것
 - `v2/src/`: main의 사본(`git archive`)이라 중복이다.
-- `verify/render-results.json` 등 원시 렌더 덤프: `explore/verify/`, `detail/html/verify/`에는 스크립트와 요약만 둔다.
+- `render-results.json`·`verify-results.json` 등 원시 렌더 덤프: `explore/verify/`, `detail/html/verify/`에는 스크립트와 요약만 둔다.
 - 공개 가입·인증 설계: 디자인 시스템과 분리해 다른 정본 저장소에서 보관한다.
 - 외부 사이트(Apple·Toss) 캡처 원본은 포함하지 않았다.
 
