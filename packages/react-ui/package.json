@@ -13,11 +13,13 @@
       "import": "./dist/index.js"
     },
     "./source.css": "./source.css",
+    "./theme-bridge.css": "./theme-bridge.css",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "source.css",
+    "theme-bridge.css",
     "LICENSE",
     "CHANGELOG.md"
   ],

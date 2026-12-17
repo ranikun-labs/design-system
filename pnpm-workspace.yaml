@@ -1,6 +1,7 @@
 packages:
   - packages/react-ui
   - fixtures/*
+  - pilots/ds-v2-pilot
 
 # pnpm 11 blocks dependency build scripts until each is listed here.
 # - esbuild: tsup's bundler; its postinstall places the platform binary. Allowed.
