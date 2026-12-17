@@ -5,7 +5,7 @@
 > 이름 주의: Confluence 54427649의 "Dev AI Design v2"는 Dev AI 화면 릴리즈 기록이다. 이 작업과 다르다.
 > 근거 표기: **[실제]** 저장소에서 읽은 값(`저장소@SHA:경로:줄`) · **[계산]** 이 세션 계산 · **[추정]** 간접 근거 · **UNKNOWN/NOT_RUN** 확인 못함.
 > 항목 분류 태그: **[기존 계약]**(이미 정본에 있음) · **[필수 구현]**(없으면 목표 불가) · **[시니어 제안]**(근거 있는 제안, 승인 필요) · **[제품 결정 필요]**(Owner/제품 세션 결정) · **[향후 seam]**(자리만 예약, 지금 구현 안 함) · **[과설계]**(지금 하지 않음).
-> 정본 기준점: design-system `feadbae`(main, Foundation v1.1.8), oh-my-ai-fe `origin/dev 53c744c`, finance-harness-fe `origin/dev 8dd9d01`, carelog-fe `origin/dev 7bd2bac`, react-product-foundation `c0aa5db`.
+> 정본 기준점: design-system `feadbae`(main, Foundation v1.1.8), oh-my-ai-fe `origin/dev 53c744c`(기준 저장소 확인: `ranikun-labs/oh-my-ai-fe`에서 `53c744c` 존재 확인, Content System이 쓴 omai-bplus `ce6d089`는 같은 저장소에서 존재하며 `53c744c`의 3커밋 이전 조상. omai-bplus 자체는 접근 불가(HTTP 403)라 이름 변경 여부는 UNKNOWN, 추정 안 함), finance-harness-fe `origin/dev 8dd9d01`, carelog-fe `origin/dev 7bd2bac`, react-product-foundation `c0aa5db`.
 
 ## 0. 30초 요약
 
@@ -503,7 +503,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | 패턴 | 유형 | 공통으로 두는 것 | 제품이 소유 | 근거·비고 |
 |---|---|---|---|---|
 | 로그인·가입·인증 | **가이드 + 조합 Pattern** | 필드·오류·비밀번호 표시 규칙, 간결한 폼 | 인증 방식·가입 심사·정책 | **인증·세션·보안 계약은 재정의하지 않는다** |
-| OAuth 연결·동의 | **가이드** | 요청 앱·권한 표시 구조, 서버 검증값 없으면 허용 비활성(Dev AI `OAuthPages.tsx` 현행 원칙) | OAuth 스코프·동의 정책 | **보안 계약 불변.** 시각·문구만 |
+| OAuth 연결·동의 | **가이드** | 요청 앱·권한 표시 구조(의미는 Identity/OAuth 도메인이, 표현은 Product+Design System 계약이 소유. 허용·미허용 범위·보안 경고·필수 동의는 전체 표시, `content/content-system.md` §3.3·§8.2), 서버 검증값 없으면 허용 비활성(Dev AI `OAuthPages.tsx` 현행 원칙) | OAuth 스코프·동의 정책 | **보안 계약 불변.** 시각·문구만 |
 | 설정·계정 | 조합 Pattern | 항목 행·토글 구조 | 항목·권한 | |
 | 폼·검증 | **컴포넌트(TextField·FieldMessage) + 가이드** | 라벨·오류 문장 위치(무슨 일/왜/다음 행동), 입력 보존 | 필드·검증 규칙 | `docs/02:126` |
 | 목록·상세 | 조합 Pattern | 행 구조, 선택 상태, 폰=새 화면/데스크톱=2칸 | 행 내용 | `docs/02:123`, `wide-layout.md` |
