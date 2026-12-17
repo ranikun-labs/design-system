@@ -1,6 +1,22 @@
 # Owner 결정 통합표 (제안·미승인)
 
-> 이 표는 결정을 대신하지 않는다. 승인된 것은 없다.
+## 0. Owner 승인 기록 (2026-12-17)
+
+방향 승인이다. 정본 발효·Token 확정·Validator/CI 변경·Source Merge·배포 승인이 아니다.
+- 묶음 A(D7·D1·D3·D4·D2): 추천 방향 승인. Phase 1~2까지만 착수한다.
+  - C4·C6·C9는 각각 개정 PR, 독립 검수, Owner Gate를 유지한다.
+  - C12는 Phase 1 후보 등록만 허용한다. 발효 여부는 Phase 5에서 D2와 함께 결정한다.
+  - Dev AI 팔레트는 미승인 후보로만 등록한다.
+- 묶음 B(CT1~CT6): 추천 방향 승인. 차단 승격은 별도 Owner 승인이다.
+- 묶음 C: D5 승인(Carelog Status Rail 현행 계약 유지). D6은 아래 순서로 조건부 승인한다.
+  - Phase 3 공통 Dialog 컴포넌트 설계·개발은 Dev AI 전역 파랑 정리에 종속시키지 않는다.
+  - Dev AI 제품의 실제 Dialog 적용만 Phase 5 전역 파랑 정리·검증 완료 이후로 제한한다.
+  - V0.1 출시 범위는 변경하지 않는다.
+- 후보: H1·H2·H3 보류(Pilot 시안과 측정 결과를 본 뒤 결정). H4는 D2에 흡수하며 별도 승인하지 않는다.
+- 후보 상태를 Foundation 준수 또는 제품 적용 승인으로 해석하지 않는다.
+- Phase 3 이후는 자동 착수하지 않는다.
+
+> 이 표는 결정을 대신하지 않는다. 아래 "Owner 승인 기록"의 방향 승인 외 실행 승인은 없다.
 > 원문은 각 출처 줄이다. 내용이 다르면 출처가 우선이다.
 > 정본·토큰·검사기·CI는 바뀌지 않는다.
 
@@ -19,7 +35,7 @@
 | D3 | Foundation 개정 방식: 4개 문구만 개정(C4·C6·C9·C12) | 승인(토큰 값 변경 0). 4건은 개별 승인·구현 검증 | 일괄 규칙 재작성, 새 금지 신설 | 전 제품 Foundation. 게이트 데이터(`interaction-test.js`, `literal-exceptions.json`) | `detailed-design.md:686` |
 | D4 | Token·Theme 연결: 작은 CSS 생성 스크립트 채택, 제품 전환은 Phase 6 | 승인(Style Dictionary·Component Token 보류) | 수작업+Drift 유지 | 세 제품 Theme | `detailed-design.md:687` |
 | D5 | Carelog Status Rail 계약 유지 | 승인(유지) | 지금 계약 변경 | Carelog | `detailed-design.md:688` |
-| D6 | Dev AI 전역 파랑 정리를 Pilot에서 수행, Dialog 계열 도입 전 완료 조건 | 승인 | V0.1 안 정리(범위 확장) | Dev AI | `detailed-design.md:689` |
+| D6 | Dev AI 전역 파랑 정리를 Pilot(Phase 5)에서 수행. 공통 Dialog 설계·개발(Phase 3)은 종속시키지 않고 Dev AI 제품의 실제 Dialog 적용만 파랑 정리·검증 완료 이후로 제한 | 조건부 승인(순서 보정) | V0.1 안 정리(범위 확장) | Dev AI | `detailed-design.md:689` |
 | D7 | Phase 1~2 착수와 Confluence 허브·Git 문서 2개 반영 | 승인(1~2만) | 전 Phase 일괄 승인 | 문서·Jira | `detailed-design.md:690` |
 | CT1 | Content 규범 정본 위치: `docs/rules/` 확장 vs 새 `docs/content/` | `docs/rules/` 확장 | 폴더 분리의 탐색 편의 | 문서 구조 | `content-system.md:502` |
 | CT2 | 금지어를 Dev AI 개발자 연결 안내 영역에 한해 variant로 둘지 | variant 허용(일반 화면은 금지 유지) | 금지어 완전 일관성 | Dev AI, `ux-writing.md` 금지어 검사 | `content-system.md:503` |
