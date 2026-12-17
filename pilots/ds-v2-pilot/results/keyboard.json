@@ -1,0 +1,23 @@
+{
+  "reachedTriggerByTab": {
+    "pass": true,
+    "tabs": 9
+  },
+  "opened": {
+    "pass": true,
+    "modal": "alertdialog",
+    "focusInside": true,
+    "focusText": "취소",
+    "bodyOverflow": "hidden"
+  },
+  "focusTrap": {
+    "pass": true,
+    "note": "Tab 6회 + Shift+Tab 6회 모두 dialog 안"
+  },
+  "scrollLock": {
+    "pass": true
+  },
+  "escClosesAndRestoresFocus": {
+    "pass": true
+  }
+}
