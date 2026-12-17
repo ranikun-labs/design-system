@@ -11,13 +11,13 @@ a9a0b6c4434f6c0c0bf5651045dac4210329b4d0467b18ab94b290874b34a4bf  ./VERSION
 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
 9ad948bd9af4c696db6729ba587e10c13cb238d27f0e0c396198f9ae9a31b242  ./docs/10-followups.md
-f720d2513ebd17e9a6a0b5a3d2c9e4d0795c4713108fd0afc58a2b714a94ec5c  ./docs/rules/CHANGELOG.md
+08aa85735c1fb8f830925fa2a286d23d09e3d501f8c03352277dd2f56f579971  ./docs/rules/CHANGELOG.md
 cb798ec121b596515c9c6a566e460fd34aafe4e01b7c250e7d837b39ed5dcc8c  ./docs/rules/README.md
 93bb8454ccbac933fbe450e8074de5fdd0116f17df8c91fdb1ce35a49a49b669  ./docs/rules/assets/float-notice-375-dark.png
 fefea3ae6bcf8a96a82cde7ff10165e923bcde854a7878db7a828185d1977524  ./docs/rules/assets/float-notice-375-light.png
 51775ba8b8b405941e7661e41b9a2ac312f34b5b26243d7a25e4ab21d24695c6  ./docs/rules/assets/float-notice-preview.html
 a4e2a88633df82e4d19641e2b56afef890948d60c17c0ccf750a1306ab57920b  ./docs/rules/date-display.md
-4a6fc58c37a4f1ca0e111f45b725ce4a0fa3614d7fd22d00c63b60c03abbafe2  ./docs/rules/decoration.md
+07b1187c0ad74171e3089325868ae4f574f42fa8bfa42831e067550397fe362c  ./docs/rules/decoration.md
 702fde3415a2ce96932d5a42c0c5bc1162e3c3f1f4f048b934400c115e5688dd  ./docs/rules/motion.md
 1fc4f564d1e6337023449ae5d70bc3378274a65074895470353fd7ba38566147  ./docs/rules/responsive-layout.md
 77b6da73c6ba0948fc3730b0bf1654551ae28be002f732bd11fcbd1ebd700bee  ./docs/rules/save-outcome-and-next-action.md
