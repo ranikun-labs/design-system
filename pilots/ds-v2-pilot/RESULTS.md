@@ -25,8 +25,8 @@ pnpm --filter ds-v2-pilot verify         # 빌드 후 검증 + 스크린샷 + re
 | 키보드: Dialog 포커스 이동·가두기 | PASS | 열면 `취소`로 포커스(alertdialog). Tab 6회·Shift+Tab 6회 모두 dialog 안 |
 | 키보드: 스크롤 잠금 | PASS | body overflow hidden |
 | 키보드: Esc 닫기 + 포커스 복귀 | PASS | 트리거로 복귀 |
-| 대비 (본문, 주 버튼, 보조 버튼, Badge, StatusNotice) | PASS | neutral Badge 5건을 포함해 55건 모두 4.5:1 이상. 최솟값 5.02 (danger 계열). 대비 FAIL 없음. `results/contrast.json` |
-| 대비: neutral Badge | PASS | 연결 해제 후 실제 Badge를 측정. 4.5:1 이상: finance-light 6.00, finance-dark 7.03, carelog-light 6.00, carelog-dark 7.03, devai-light 6.00. Badge 매핑 변경 없음. `results/contrast.json` |
+| 대비 (본문, 주 버튼, 보조 버튼, Badge, StatusNotice) | PASS | Badge success·neutral을 Theme 5종 모두 포함해 60건 모두 4.5:1 이상. 최솟값 5.02 (danger 계열). 대비 FAIL 없음. `results/contrast.json` |
+| 대비: neutral Badge | PASS | 연결 해제 후 실제 Badge를 측정(success는 해제 전에 따로 측정). success: finance-light 5.81, finance-dark 7.43, carelog-light 5.81, carelog-dark 7.43, devai-light 5.81. 4.5:1 이상: finance-light 6.00, finance-dark 7.03, carelog-light 6.00, carelog-dark 7.03, devai-light 6.00. Badge 매핑 변경 없음. `results/contrast.json` |
 | 대비: 비활성 버튼 | NOT_RUN | WCAG 예외 대상이라 측정 제외. 스크린샷으로만 확인 |
 | 브라우저 콘솔 오류 | PASS | 0건 |
 | 긴 문자열 (버튼·제목·Badge·오류) | PASS(육안) | 줄바꿈 확인. 연결 이름만 2줄 말줄임(전체는 title). 오류·권한 문구는 자르지 않음 |
