@@ -54,6 +54,8 @@ type DialogProps = {
  * - 닫힐 때 열기 전 포커스 요소(트리거)로 복귀
  * - 열린 동안 body 스크롤 잠금, 내용은 내부 스크롤(overscroll-contain)
  * `showModal`이 없는 환경(jsdom 등)에서는 `open` 속성 폴백으로 같은 키보드 동작을 유지한다.
+ * 중첩 Dialog(Dialog 안에서 Dialog 열기)는 지원 패턴이 아니다. 그래도 열리면 ESC 한 번에 가장 위
+ * Dialog만 닫히고, 스크롤 잠금은 마지막 Dialog가 닫힐 때 풀리며, 포커스는 각자 연 트리거로 돌아간다.
  * 닫기는 항상 취소 버튼/ESC만 — 배경 클릭으로는 닫지 않는다(작성 중 데이터 보호).
  */
 function Dialog({
@@ -110,6 +112,8 @@ function Dialog({
   }, [open, destructive]);
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDialogElement>) {
+    // 중첩 Dialog의 키 입력이 바깥 Dialog로 버블링돼 함께 처리되지 않게 한다.
+    if (event.target instanceof Element && event.target.closest('dialog') !== event.currentTarget) return;
     if (event.key === 'Escape' && !nativeModal.current) {
       event.preventDefault();
       onClose();
@@ -145,6 +149,8 @@ function Dialog({
       tabIndex={-1}
       // native ESC: 기본 닫힘을 막고 부모 상태로 닫는다(제어 컴포넌트와 상태 일치).
       onCancel={(event) => {
+        // 중첩 시 안쪽 Dialog의 cancel이 바깥으로 전달돼도 가장 위 Dialog만 닫는다.
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         onClose();
       }}

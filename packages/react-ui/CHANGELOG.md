@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- **Dialog 중첩은 지원 패턴이 아닙니다.** 그래도 열리면 Esc 한 번에 가장 위 Dialog만 닫히고, 스크롤 잠금은 마지막 Dialog가 닫힐 때 풀리며, 포커스는 각 Dialog를 연 트리거로 돌아갑니다.
 - **Pilot 후보(미게시, 버전 변경 없음):** `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog` 추가. 색·반경은 Theme CSS 변수만 사용. `Dialog`는 Finance의 의존성 없는 native `<dialog>` 구현을 옮김. 사용처: `pilots/ds-v2-pilot`(RPL-148). 게시·버전 올림은 Owner Gate.
 
 ## 0.1.0 (게시 준비 완료, 게시 대기)
