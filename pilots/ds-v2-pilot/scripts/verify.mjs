@@ -145,6 +145,11 @@ for (const theme of THEMES) {
           if (c) summary.contrast.push({ theme: theme.id, item: name, fg: c.fg, bg: c.bg, ratio: +ratio(c.fg, c.bg).toFixed(2) });
         }
       } else {
+        // 기본 상태에는 neutral Badge가 없다. 연결 하나를 해제해 실제 neutral Badge를 만든 뒤 측정한다(스크린샷 이후라 영향 없음).
+        await page.getByRole('button', { name: '연결 해제', exact: true }).first().click();
+        await page.getByRole('button', { name: '해제', exact: true }).click();
+        await page.waitForSelector('[data-slot="badge"][data-tone="neutral"]');
+        await page.waitForTimeout(350);
         // Badge 5종 + StatusNotice 4종
         const items = await page.evaluate(() => {
           const out = [];
@@ -240,7 +245,10 @@ for (const size of SIZES) {
 await browser.close();
 server.close();
 
+const neutralThemes = new Set(summary.contrast.filter((c) => c.item === 'Badge neutral').map((c) => c.theme));
+const neutralMissing = THEMES.filter((t) => !neutralThemes.has(t.id)).map((t) => t.id);
 summary.pass = {
+  neutralBadgeMeasured: neutralMissing.length === 0,
   computed: summary.computed.every((c) => c.pass),
   contrastFails: summary.contrast.filter((c) => c.ratio < 4.5),
   overflow: summary.overflow.every((o) => o.ok),
@@ -253,3 +261,9 @@ writeFileSync(join(results, 'overflow.json'), JSON.stringify(summary.overflow, n
 writeFileSync(join(results, 'console.json'), JSON.stringify(summary.console, null, 2));
 console.log(JSON.stringify({ pass: summary.pass, computed: `${summary.computed.filter((c) => c.pass).length}/${summary.computed.length}`, contrastFailCount: summary.pass.contrastFails.length, screenshots: summary.screenshots.length, console: summary.console.length }, null, 2));
 if (summary.pass.contrastFails.length) console.log('CONTRAST FAIL', JSON.stringify(summary.pass.contrastFails));
+if (neutralMissing.length) console.log('NEUTRAL BADGE NOT MEASURED', JSON.stringify(neutralMissing));
+// 어떤 검사든 FAIL이면 non-zero로 종료한다(CI가 실패를 감지하도록).
+const failed = Object.entries(summary.pass).filter(([k, v]) => (k === 'contrastFails' ? v.length > 0 : v !== true)).map(([k]) => k);
+if (summary.console.length) failed.push('console');
+if (failed.length) console.log('VERIFY FAIL', JSON.stringify(failed));
+process.exitCode = failed.length ? 1 : 0;
