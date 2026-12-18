@@ -29,10 +29,10 @@
   },
   {
     "theme": "finance-light",
-    "item": "Badge neutral",
-    "fg": "rgb(78, 89, 104)",
-    "bg": "rgb(233, 236, 239)",
-    "ratio": 6
+    "item": "Badge success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
   },
   {
     "theme": "finance-light",
@@ -50,17 +50,17 @@
   },
   {
     "theme": "finance-light",
-    "item": "StatusNotice success",
-    "fg": "rgb(10, 107, 59)",
-    "bg": "rgb(229, 244, 236)",
-    "ratio": 5.81
-  },
-  {
-    "theme": "finance-light",
     "item": "StatusNotice info",
     "fg": "rgb(42, 79, 134)",
     "bg": "rgb(233, 239, 248)",
     "ratio": 7.09
+  },
+  {
+    "theme": "finance-light",
+    "item": "StatusNotice success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
   },
   {
     "theme": "finance-light",
@@ -75,6 +75,13 @@
     "fg": "rgb(196, 35, 54)",
     "bg": "rgb(253, 235, 237)",
     "ratio": 5.02
+  },
+  {
+    "theme": "finance-light",
+    "item": "Badge neutral",
+    "fg": "rgb(78, 89, 104)",
+    "bg": "rgb(233, 236, 239)",
+    "ratio": 6
   },
   {
     "theme": "finance-dark",
@@ -106,10 +113,10 @@
   },
   {
     "theme": "finance-dark",
-    "item": "Badge neutral",
-    "fg": "rgb(180, 188, 197)",
-    "bg": "rgb(42, 47, 53)",
-    "ratio": 7.03
+    "item": "Badge success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
   },
   {
     "theme": "finance-dark",
@@ -127,17 +134,17 @@
   },
   {
     "theme": "finance-dark",
-    "item": "StatusNotice success",
-    "fg": "rgb(95, 208, 143)",
-    "bg": "rgb(18, 48, 31)",
-    "ratio": 7.43
-  },
-  {
-    "theme": "finance-dark",
     "item": "StatusNotice info",
     "fg": "rgb(143, 178, 234)",
     "bg": "rgb(23, 37, 56)",
     "ratio": 7.16
+  },
+  {
+    "theme": "finance-dark",
+    "item": "StatusNotice success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
   },
   {
     "theme": "finance-dark",
@@ -152,6 +159,13 @@
     "fg": "rgb(255, 138, 149)",
     "bg": "rgb(58, 21, 25)",
     "ratio": 7.16
+  },
+  {
+    "theme": "finance-dark",
+    "item": "Badge neutral",
+    "fg": "rgb(180, 188, 197)",
+    "bg": "rgb(42, 47, 53)",
+    "ratio": 7.03
   },
   {
     "theme": "carelog-light",
@@ -183,10 +197,10 @@
   },
   {
     "theme": "carelog-light",
-    "item": "Badge neutral",
-    "fg": "rgb(78, 89, 104)",
-    "bg": "rgb(233, 236, 239)",
-    "ratio": 6
+    "item": "Badge success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
   },
   {
     "theme": "carelog-light",
@@ -204,17 +218,17 @@
   },
   {
     "theme": "carelog-light",
-    "item": "StatusNotice success",
-    "fg": "rgb(10, 107, 59)",
-    "bg": "rgb(229, 244, 236)",
-    "ratio": 5.81
-  },
-  {
-    "theme": "carelog-light",
     "item": "StatusNotice info",
     "fg": "rgb(42, 79, 134)",
     "bg": "rgb(233, 239, 248)",
     "ratio": 7.09
+  },
+  {
+    "theme": "carelog-light",
+    "item": "StatusNotice success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
   },
   {
     "theme": "carelog-light",
@@ -229,6 +243,13 @@
     "fg": "rgb(196, 35, 54)",
     "bg": "rgb(253, 235, 237)",
     "ratio": 5.02
+  },
+  {
+    "theme": "carelog-light",
+    "item": "Badge neutral",
+    "fg": "rgb(78, 89, 104)",
+    "bg": "rgb(233, 236, 239)",
+    "ratio": 6
   },
   {
     "theme": "carelog-dark",
@@ -260,10 +281,10 @@
   },
   {
     "theme": "carelog-dark",
-    "item": "Badge neutral",
-    "fg": "rgb(180, 188, 197)",
-    "bg": "rgb(42, 47, 53)",
-    "ratio": 7.03
+    "item": "Badge success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
   },
   {
     "theme": "carelog-dark",
@@ -281,17 +302,17 @@
   },
   {
     "theme": "carelog-dark",
-    "item": "StatusNotice success",
-    "fg": "rgb(95, 208, 143)",
-    "bg": "rgb(18, 48, 31)",
-    "ratio": 7.43
-  },
-  {
-    "theme": "carelog-dark",
     "item": "StatusNotice info",
     "fg": "rgb(143, 178, 234)",
     "bg": "rgb(23, 37, 56)",
     "ratio": 7.16
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "StatusNotice success",
+    "fg": "rgb(95, 208, 143)",
+    "bg": "rgb(18, 48, 31)",
+    "ratio": 7.43
   },
   {
     "theme": "carelog-dark",
@@ -306,6 +327,13 @@
     "fg": "rgb(255, 138, 149)",
     "bg": "rgb(58, 21, 25)",
     "ratio": 7.16
+  },
+  {
+    "theme": "carelog-dark",
+    "item": "Badge neutral",
+    "fg": "rgb(180, 188, 197)",
+    "bg": "rgb(42, 47, 53)",
+    "ratio": 7.03
   },
   {
     "theme": "devai-light",
@@ -337,10 +365,10 @@
   },
   {
     "theme": "devai-light",
-    "item": "Badge neutral",
-    "fg": "rgb(78, 89, 104)",
-    "bg": "rgb(233, 236, 239)",
-    "ratio": 6
+    "item": "Badge success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
   },
   {
     "theme": "devai-light",
@@ -365,13 +393,6 @@
   },
   {
     "theme": "devai-light",
-    "item": "StatusNotice success",
-    "fg": "rgb(10, 107, 59)",
-    "bg": "rgb(229, 244, 236)",
-    "ratio": 5.81
-  },
-  {
-    "theme": "devai-light",
     "item": "StatusNotice info",
     "fg": "rgb(42, 79, 134)",
     "bg": "rgb(233, 239, 248)",
@@ -379,9 +400,23 @@
   },
   {
     "theme": "devai-light",
+    "item": "StatusNotice success",
+    "fg": "rgb(10, 107, 59)",
+    "bg": "rgb(229, 244, 236)",
+    "ratio": 5.81
+  },
+  {
+    "theme": "devai-light",
     "item": "StatusNotice error",
     "fg": "rgb(196, 35, 54)",
     "bg": "rgb(253, 235, 237)",
     "ratio": 5.02
+  },
+  {
+    "theme": "devai-light",
+    "item": "Badge neutral",
+    "fg": "rgb(78, 89, 104)",
+    "bg": "rgb(233, 236, 239)",
+    "ratio": 6
   }
 ]

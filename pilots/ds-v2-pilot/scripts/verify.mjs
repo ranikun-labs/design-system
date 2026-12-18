@@ -145,30 +145,34 @@ for (const theme of THEMES) {
           if (c) summary.contrast.push({ theme: theme.id, item: name, fg: c.fg, bg: c.bg, ratio: +ratio(c.fg, c.bg).toFixed(2) });
         }
       } else {
-        // 기본 상태에는 neutral Badge가 없다. 연결 하나를 해제해 실제 neutral Badge를 만든 뒤 측정한다(스크린샷 이후라 영향 없음).
+        // Badge 5종 + StatusNotice 4종. 기본 상태에는 neutral Badge가 없고 success Badge는 해제하면 사라진다.
+        // 그래서 해제 전에 한 번, 연결 하나를 해제해 neutral Badge를 만든 뒤(스크린샷 이후라 영향 없음) 한 번 더 측정한다.
+        const seen = new Set();
+        const measure = async () => {
+          const items = await page.evaluate(() => {
+            const out = [];
+            document.querySelectorAll('[data-slot="badge"]').forEach((el) => {
+              const c = getComputedStyle(el);
+              out.push({ item: `Badge ${el.dataset.tone}`, fg: c.color, bg: c.backgroundColor });
+            });
+            document.querySelectorAll('[data-slot="status-notice"]').forEach((el) => {
+              const c = getComputedStyle(el);
+              out.push({ item: `StatusNotice ${el.dataset.tone}`, fg: c.color, bg: c.backgroundColor });
+            });
+            return out;
+          });
+          for (const it of items) {
+            if (seen.has(it.item) || it.bg === 'rgba(0, 0, 0, 0)') continue;
+            seen.add(it.item);
+            summary.contrast.push({ theme: theme.id, ...it, ratio: +ratio(it.fg, it.bg).toFixed(2) });
+          }
+        };
+        await measure();
         await page.getByRole('button', { name: '연결 해제', exact: true }).first().click();
         await page.getByRole('button', { name: '해제', exact: true }).click();
         await page.waitForSelector('[data-slot="badge"][data-tone="neutral"]');
         await page.waitForTimeout(350);
-        // Badge 5종 + StatusNotice 4종
-        const items = await page.evaluate(() => {
-          const out = [];
-          document.querySelectorAll('[data-slot="badge"]').forEach((el) => {
-            const c = getComputedStyle(el);
-            out.push({ item: `Badge ${el.dataset.tone}`, fg: c.color, bg: c.backgroundColor });
-          });
-          document.querySelectorAll('[data-slot="status-notice"]').forEach((el) => {
-            const c = getComputedStyle(el);
-            out.push({ item: `StatusNotice ${el.dataset.tone}`, fg: c.color, bg: c.backgroundColor });
-          });
-          return out;
-        });
-        const seen = new Set();
-        for (const it of items) {
-          if (seen.has(it.item) || it.bg === 'rgba(0, 0, 0, 0)') continue;
-          seen.add(it.item);
-          summary.contrast.push({ theme: theme.id, ...it, ratio: +ratio(it.fg, it.bg).toFixed(2) });
-        }
+        await measure();
       }
     }
     await ctx.close();
@@ -245,10 +249,15 @@ for (const size of SIZES) {
 await browser.close();
 server.close();
 
-const neutralThemes = new Set(summary.contrast.filter((c) => c.item === 'Badge neutral').map((c) => c.theme));
-const neutralMissing = THEMES.filter((t) => !neutralThemes.has(t.id)).map((t) => t.id);
+// Badge success·neutral이 Theme 5종 모두에서 측정되지 않으면 실패한다(총계가 같아 누락이 가려지는 것 방지).
+const neutralMissing = [];
+for (const item of ['Badge success', 'Badge neutral']) {
+  for (const t of THEMES) {
+    if (!summary.contrast.some((c) => c.theme === t.id && c.item === item)) neutralMissing.push(`${t.id}:${item}`);
+  }
+}
 summary.pass = {
-  neutralBadgeMeasured: neutralMissing.length === 0,
+  badgeSuccessNeutralMeasured: neutralMissing.length === 0,
   computed: summary.computed.every((c) => c.pass),
   contrastFails: summary.contrast.filter((c) => c.ratio < 4.5),
   overflow: summary.overflow.every((o) => o.ok),
@@ -261,7 +270,7 @@ writeFileSync(join(results, 'overflow.json'), JSON.stringify(summary.overflow, n
 writeFileSync(join(results, 'console.json'), JSON.stringify(summary.console, null, 2));
 console.log(JSON.stringify({ pass: summary.pass, computed: `${summary.computed.filter((c) => c.pass).length}/${summary.computed.length}`, contrastFailCount: summary.pass.contrastFails.length, screenshots: summary.screenshots.length, console: summary.console.length }, null, 2));
 if (summary.pass.contrastFails.length) console.log('CONTRAST FAIL', JSON.stringify(summary.pass.contrastFails));
-if (neutralMissing.length) console.log('NEUTRAL BADGE NOT MEASURED', JSON.stringify(neutralMissing));
+if (neutralMissing.length) console.log('BADGE success/neutral NOT MEASURED', JSON.stringify(neutralMissing));
 // 어떤 검사든 FAIL이면 non-zero로 종료한다(CI가 실패를 감지하도록).
 const failed = Object.entries(summary.pass).filter(([k, v]) => (k === 'contrastFails' ? v.length > 0 : v !== true)).map(([k]) => k);
 if (summary.console.length) failed.push('console');
