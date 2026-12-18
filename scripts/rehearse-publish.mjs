@@ -3,7 +3,7 @@
 // Nothing is published. A tiny registry runs on 127.0.0.1 (random port) and serves ONLY
 // @ranikun-labs/react-ui: a packument and the supplied tarball (or a local pack when run standalone). Every
 // request needs `Authorization: Bearer <token>`. Temp consumers (outside the repo) pin
-// "@ranikun-labs/react-ui": "0.1.0". The project .npmrc holds only the scope registry line; the
+// "@ranikun-labs/react-ui": "0.2.0". The project .npmrc holds only the scope registry line; the
 // credential sits in a user-level .npmrc (pnpm 11 ignores ${NODE_AUTH_TOKEN} in a project .npmrc).
 // Other packages still come from the real npm registry.
 //
@@ -44,8 +44,8 @@ import { tarballFile } from './lib/tarball.mjs';
 import { checkVersion } from './publish-version-check.mjs';
 
 const PKG = '@ranikun-labs/react-ui';
-const VERSION = '0.1.0';
-const NEXT_VERSION = '0.2.0';
+const VERSION = '0.2.0';
+const NEXT_VERSION = '0.3.0';
 const TOKEN = 'rehearsal-dummy-token';
 const WRONG_TOKEN = 'rehearsal-wrong-token';
 const AGE_EXCLUDE = `${PKG}@${VERSION}`;
@@ -233,7 +233,7 @@ try {
   if (!suppliedTarball) {
     pnpm(['--filter', PKG, 'pack', '--pack-destination', tmp], root, { quiet: true });
   }
-  const tgz = suppliedTarball ? resolve(suppliedTarball) : join(tmp, 'ranikun-labs-react-ui-0.1.0.tgz');
+  const tgz = suppliedTarball ? resolve(suppliedTarball) : join(tmp, 'ranikun-labs-react-ui-0.2.0.tgz');
   const manifest = JSON.parse(tarballFile(tgz, 'package.json'));
   if (manifest.name !== PKG) throw new Error(`packed name ${manifest.name} != ${PKG}`);
   if (manifest.version !== VERSION) throw new Error(`packed version ${manifest.version} != ${VERSION}`);
@@ -366,10 +366,10 @@ try {
   // Integrity of the verified tarball, as the workflow computes it: sha512-<base64>.
   const verifiedIntegrity = registry.integrity;
   await checkVersion({ registry: registry.base, name: PKG, version: VERSION, token: TOKEN, expectPresent: true, expectIntegrity: verifiedIntegrity })
-    .then((r) => fCases.push({ label: 'post 0.1.0 integrity equals verified tarball', code: r.code, expect: 0, detail: r.detail }));
+    .then((r) => fCases.push({ label: 'post 0.2.0 integrity equals verified tarball', code: r.code, expect: 0, detail: r.detail }));
   const otherIntegrity = `sha512-${createHash('sha512').update('not the verified tarball').digest('base64')}`;
   await checkVersion({ registry: registry.base, name: PKG, version: VERSION, token: TOKEN, expectPresent: true, expectIntegrity: otherIntegrity })
-    .then((r) => fCases.push({ label: 'post 0.1.0 integrity differs', code: r.code, expect: 1, detail: r.detail }));
+    .then((r) => fCases.push({ label: 'post 0.2.0 integrity differs', code: r.code, expect: 1, detail: r.detail }));
   await checkVersion({ registry: registry.base, name: '@ranikun-labs/nointegrity', version: VERSION, token: TOKEN, expectPresent: true, expectIntegrity: verifiedIntegrity })
     .then((r) => fCases.push({ label: 'post version without dist.integrity', code: r.code, expect: 2, detail: r.detail }));
   await checkVersion({ registry: registry.base, name: PKG, version: VERSION, token: TOKEN, expectIntegrity: verifiedIntegrity })

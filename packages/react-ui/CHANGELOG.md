@@ -2,15 +2,30 @@
 
 이 패키지의 버전은 Foundation 계약 버전(v1.0.0)과 다른 축입니다. 각 항목에 기준 Foundation 버전을 함께 적습니다.
 
-## Unreleased
+## 0.2.0 (게시 전)
 
+- **기준 Foundation 버전:** v1.0.0
+- **상태:** 아직 게시하지 않았습니다. 게시는 Owner Gate입니다. 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다.
+
+### 추가
+
+- 새 컴포넌트: `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog` (타입 `ButtonProps`, `InputProps`, `BadgeProps`, `StatusNoticeProps`). 색·반경은 Theme CSS 변수만 참조합니다. `Dialog`는 Finance의 의존성 없는 native `<dialog>` 구현을 옮긴 것입니다.
+- 새 export `@ranikun-labs/react-ui/theme-bridge.css`: 제품 Theme의 CSS 변수를 Tailwind v4 토큰으로 잇는 CSS(`source.css`와 별도로 import).
+
+### 변경 (제품에 영향 있음)
+
+- **Dialog `cancelLabel`은 필수 prop입니다.** 취소 버튼 문구를 제품이 직접 넘깁니다.
 - **Dialog 중첩은 지원 패턴이 아닙니다.** 그래도 열리면 Esc 한 번에 가장 위 Dialog만 닫히고, 스크롤 잠금은 마지막 Dialog가 닫힐 때 풀리며, 포커스는 각 Dialog를 연 트리거로 돌아갑니다.
-- **Pilot 후보(미게시, 버전 변경 없음):** `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog` 추가. 색·반경은 Theme CSS 변수만 사용. `Dialog`는 Finance의 의존성 없는 native `<dialog>` 구현을 옮김. 사용처: `pilots/ds-v2-pilot`(RPL-148). 게시·버전 올림은 Owner Gate.
+- **ESM 전용입니다.** `exports`에 `require` 조건이 없습니다(0.1.0과 같음, 명시 유지).
 
-## 0.1.0 (게시 준비 완료, 게시 대기)
+### 변경 없음 (Git 이력 대조, 0.1.0 게시 커밋 `0fbe171` 기준)
+
+- `cn`, `FOUNDATION_*` export, `source.css`의 `@source` 경로, 의존성 목록(`class-variance-authority`는 처음부터 없음)은 0.1.0과 같습니다.
+
+## 0.1.0 (2026-11-30 게시)
 
 - **기준 Foundation 버전:** v1.0.0 (`tokens/`, `docs/` 동결본)
-- **상태:** 게시 준비가 완료되었으며 아직 게시하지 않았습니다. 게시 절차는 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
+- **상태:** run 46340720045에서 게시되었습니다. 현재 패키지 존재·가시성은 Packages API 403으로 확인하지 못했습니다(UNKNOWN). 게시 절차는 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
 
 ### 포함
 
