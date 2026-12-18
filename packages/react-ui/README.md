@@ -2,8 +2,8 @@
 
 Ranikun Labs 제품이 함께 쓰는 **React UI 구현체**입니다. Design Foundation v1.0.0의 디자인 계약을 코드로 옮긴 것이고, 계약 정본은 이 저장소 루트(`tokens/`, `docs/`)입니다.
 
-- **상태: S1 (최소 구축).** `Card`와 `cn` 두 가지만 들어 있습니다.
-- **아직 게시하지 않았습니다.** `private: true`이고, 실제 publish는 별도 승인이 필요합니다. 게시 준비 사항은 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
+- **현재 버전 0.2.0 (게시 전).** `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `cn`과 `theme-bridge.css`가 들어 있습니다.
+- **게시 상태:** 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다. 현재 패키지 존재·가시성은 Packages API 403이라 확인하지 못했습니다(UNKNOWN). 0.2.0은 게시 전이며 실제 publish는 Owner Gate입니다. 게시 준비 사항은 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
 
 ## 이 패키지가 하는 일과 하지 않는 일
 
@@ -78,7 +78,7 @@ cn('tracking-tight', 'type-page-title');        // 'type-page-title'
 
 > 제품이 `type-*`라는 이름을 쓰는 이유도 같은 문제입니다. `text-*`로 두면 tailwind-merge가 색으로 취급해 `text-foreground`와 서로 지웁니다(`globals.css` 주석).
 
-## 포함 내용 (S1)
+## 포함 내용 (0.1.0 Card·cn 출처. 0.2.0 추가분은 CHANGELOG 참조)
 
 | 대상 | 출처 |
 |---|---|
@@ -88,9 +88,9 @@ cn('tracking-tight', 'type-page-title');        // 'type-page-title'
 - 확인: Finance `2ae32e3`와 Carelog `9c3a028`의 `card.tsx`는 출처 주석 1줄을 빼면 본문이 **같습니다**.
 - `card.test.tsx`도 두 제품이 같고, 그 시험을 그대로 가져왔습니다(시각·동작 회귀 가드).
 
-**이번에 넣지 않은 것:** `section-header`, `info-row`, `select-chip`, `error-state`, `text-field`, `field-message`, `notice`. `Button`과 `Badge`는 제품별 수정본이 있어 동일 컴포넌트로 취급하지 않습니다.
+**아직 넣지 않은 것:** `section-header`, `info-row`, `select-chip`, `error-state`, `text-field`, `field-message`, `notice`. 실제 제품 적용에서 필요성이 확인될 때만 추가합니다.
 
-**`class-variance-authority`는 아직 의존성에 넣지 않았습니다.** S1 코드는 CVA를 쓰지 않으므로, 넣으면 소비자에게 불필요한 의존성이 생깁니다. variant가 있는 컴포넌트(`Button`, `Badge` 등)를 옮길 때 추가합니다.
+**`class-variance-authority`는 의존성에 없습니다.** `Button`·`Badge`도 CVA 없이 구현되어 있습니다.
 
 ## 번들 크기 (tree shaking)
 
