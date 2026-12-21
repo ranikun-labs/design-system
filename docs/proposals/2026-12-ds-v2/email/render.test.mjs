@@ -357,3 +357,24 @@ test("Variation Selector: 이모지 표시 선택자 U+FE0F가 든 displayName�
   assert.throws(() => renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "지은\u{E0101}" } }), EmailTemplateError);
   assert.throws(() => validateLine("값\u{E0101}", "title", 80), EmailTemplateError);
 });
+
+// 선택자 운반 방지 (RPL-592 MINOR). 단일 선택자만 허용한다. 연속 선택자와 글자 없이 앞에 오는 선택자는
+// 문자당 여러 비트를 실을 수 있어 거부한다.
+test("선택자: 연속 선택자는 validateLine·URL·렌더 모두 거부한다", () => {
+  const run = "\uFE00\uFE01\uFE0E\uFE0F".repeat(20);
+  assert.throws(() => validateLine(`Jieun${run}`, "displayName", 400), EmailTemplateError);
+  assert.throws(() => validateHttpsUrl(`https://a.com/x\uFE00\uFE01`, "verifyUrl"), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: `지은${run}` } }), EmailTemplateError);
+});
+
+test("선택자: 글자 없이 맨 앞이나 공백 뒤에 오는 선택자는 거부한다", () => {
+  assert.throws(() => renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "\uFE0F지은" } }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "지은 \uFE0F" } }), EmailTemplateError);
+});
+
+test("선택자: 단일 선택자가 글자 뒤에 붙은 정상 이모지 3종은 통과한다", () => {
+  for (const name of ["지은\u2764\uFE0F", "\u{1F1F0}\u{1F1F7}", "1\uFE0F\u20E3", "지은❤️"]) {
+    const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: name } });
+    assert.ok(r.html.includes(name), `${name} 가 그대로 렌더돼야 함`);
+  }
+});

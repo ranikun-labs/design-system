@@ -18,10 +18,15 @@ const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
 // 비가시·방향 제어 문자: 제목·preheader·변수·URL에서 글자 순서를 뒤집거나 숨겨 사람이 보는 값과 실제 값을 어긋나게 한다.
 // U+FEFF는 String.prototype.trim()이 지우므로 trim 전 원본에서 따로 검사한다.
 // 범위: Default_Ignorable_Code_Point(soft hyphen, 한글 filler, 태그 문자 등) + Bidi 제어 U+061C + U+FFF9–FFFB.
-// U+FE00–FE0F(VS1–16, 이모지 표시 선택자)는 위조에 쓰이지 않고 정상 이모지(❤️)를 깨뜨리므로 제외한다.
+// U+FE00–FE0F(VS1–16)는 여기서 빼고 SELECTOR_MISUSE에서 따로 본다(단일 선택자만 허용).
 // U+E0100–E01EF(VS17–256)는 숨은 데이터를 실을 수 있어 DCP로 계속 거부한다.
 // U+FFF9–FFFB는 DCP에 없어서 따로 넣는다(Node 22 ICU 기준 확인). DCP 집합은 Unicode 버전에 따라 바뀔 수 있다.
 const INVISIBLE = /(?![\uFE00-\uFE0F])[\p{Default_Ignorable_Code_Point}\u061C\uFFF9-\uFFFB]/u;
+// 선택자 운반 방지: 선택자 2개 이상 연속, 또는 글자 없이 문자열 맨 앞·공백 뒤에 오는 선택자는 거부한다.
+// 단일 선택자(❤️, 1️⃣ 등)는 허용한다. 연속·선행 선택자는 문자당 여러 비트를 실을 수 있어 숨은 데이터 운반 경로가 된다.
+const SELECTOR_MISUSE = /[\uFE00-\uFE0F]{2,}|(?:^|\s)[\uFE00-\uFE0F]/u;
+// 비가시 문자와 선택자 오용을 함께 본다. validateLine과 validateHttpsUrl이 같은 검사를 쓴다.
+const hiddenChar = (value) => INVISIBLE.test(value) || SELECTOR_MISUSE.test(value);
 const FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Noto Sans KR', Arial, sans-serif";
 
 // HTML 텍스트·속성 값 escaping (텍스트·속성 모두 같은 규칙으로 처리)
@@ -59,7 +64,7 @@ export function validateLine(value, field, max) {
   const v = value.trim();
   if (v.length === 0) fail(field, "비어 있으면 안 됩니다");
   if (v.length > max) fail(field, `${max}자를 넘으면 안 됩니다`);
-  if (CONTROL.test(v) || INVISIBLE.test(value)) fail(field, "개행·제어문자·비가시 문자를 넣을 수 없습니다");
+  if (CONTROL.test(v) || hiddenChar(value)) fail(field, "개행·제어문자·비가시 문자를 넣을 수 없습니다");
   return v;
 }
 
@@ -68,7 +73,7 @@ export function validateLine(value, field, max) {
 export function validateHttpsUrl(value, field, { allowedHosts = null, fragment = null } = {}) {
   if (typeof value !== "string") fail(field, "문자열 URL이어야 합니다");
   if (value.length > 2048) fail(field, "URL 길이 상한을 넘었습니다");
-  if (/[\s"'<>\\`]/.test(value) || CONTROL.test(value) || INVISIBLE.test(value)) fail(field, "URL에 허용되지 않는 문자가 있습니다");
+  if (/[\s"'<>\\`]/.test(value) || CONTROL.test(value) || hiddenChar(value)) fail(field, "URL에 허용되지 않는 문자가 있습니다");
   // 원본이 https:// 로 시작해야 한다. new URL은 "https:evil.com"·"https:///evil.com"을 너그럽게 고쳐 파싱하므로 파서에 맡기지 않는다.
   if (!/^https:\/\//i.test(value)) fail(field, "https:// 로 시작하는 URL만 허용합니다");
   const authority = value.slice("https://".length).split(/[/?#]/, 1)[0];
