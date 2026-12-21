@@ -504,7 +504,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | 패턴 | 유형 | 공통으로 두는 것 | 제품이 소유 | 근거·비고 |
 |---|---|---|---|---|
 | 로그인·가입·인증 | **가이드 + 조합 Pattern** | 필드·오류·비밀번호 표시 규칙, 간결한 폼 | 인증 방식·가입 심사·정책 | **인증·세션·보안 계약은 재정의하지 않는다** |
-| OAuth 연결·동의 | **가이드** | 요청 앱·권한 표시 구조(의미는 Identity/OAuth 도메인이, 표현은 Product+Design System 계약이 소유. 허용·미허용 범위·보안 경고·필수 동의는 전체 표시, `content/content-system.md` §3.3·§8.2), 서버 검증값 없으면 허용 비활성(Dev AI `OAuthPages.tsx` 현행 원칙) | OAuth 스코프·동의 정책 | **보안 계약 불변.** 시각·문구만 |
+| OAuth 연결·동의 | **가이드** | 요청 앱·권한 표시 구조(의미는 Identity/OAuth 도메인이, 표현은 Product+Design System 계약이 소유. 허용·미허용 범위·보안 경고·필수 동의는 전체 표시, `content/content-system.md` §3.3·§7.2, `content/responsive-content-layout.md` §3.6), 서버 검증값 없으면 허용 비활성(Dev AI `OAuthPages.tsx` 현행 원칙) | OAuth 스코프·동의 정책 | **보안 계약 불변.** 시각·문구만 |
 | 설정·계정 | 조합 Pattern | 항목 행·토글 구조 | 항목·권한 | |
 | 폼·검증 | **컴포넌트(TextField·FieldMessage) + 가이드** | 라벨·오류 문장 위치(무슨 일/왜/다음 행동), 입력 보존 | 필드·검증 규칙 | `docs/02:126` |
 | 목록·상세 | 조합 Pattern | 행 구조, 선택 상태, 폰=새 화면/데스크톱=2칸 | 행 내용 | `docs/02:123`, `wide-layout.md` |
