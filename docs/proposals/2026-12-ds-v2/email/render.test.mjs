@@ -198,3 +198,27 @@ test("premium: 다크 규칙은 head에만 있고 premium 규칙이 포함된다
   const headEnd = r.html.indexOf("</head>");
   assert.ok(r.html.indexOf(".rl-slot-face") < headEnd && r.html.indexOf(".rl-slot-face") > 0);
 });
+
+test("premium: 면은 bgcolor 단색이 기준이고 그라디언트는 background-image로만 덧입힌다", () => {
+  for (const product of PRODUCT_IDS) {
+    const r = renderEmail({ product, type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium" } });
+    const face = r.html.match(/<td class="rl-slot-face"[^>]*>/)[0];
+    assert.match(face, /bgcolor="#[0-9a-f]{6}"/i, "bgcolor fallback 필요");
+    assert.match(face, /background-color:#[0-9a-f]{6};background-image:linear-gradient/i);
+  }
+});
+
+test("premium: 상단 4px 브랜드 띠를 없애고 minimal은 유지한다", () => {
+  const base = { product: "finance", type: "welcome", locale: "ko", vars: { displayName: "홍길동" } };
+  assert.ok(renderEmail(base).html.includes("border-top:4px solid #1d64d8"));
+  const pre = renderEmail({ ...base, options: { variant: "premium" } }).html;
+  assert.ok(!pre.includes("border-top:4px solid"), "premium 카드에 4px 띠가 남으면 안 됨");
+  assert.ok(pre.includes("border-top:0;"));
+});
+
+test("premium 제목: 끝 3어절을 nowrap으로 묶어 '오신 / 것을 환영해요' 분리를 막는다", () => {
+  const r = renderEmail({ product: "finance", type: "welcome", locale: "ko", vars: { displayName: "홍길동" }, options: { variant: "premium" } });
+  assert.ok(r.html.includes('<span style="white-space:nowrap;">오신 것을 환영해요</span>'));
+  const min = renderEmail({ product: "finance", type: "welcome", locale: "ko", vars: { displayName: "홍길동" } });
+  assert.ok(!min.html.includes("오신 것을 환영해요</span>"), "minimal 제목 묶음은 기존 2어절 규칙을 유지");
+});
