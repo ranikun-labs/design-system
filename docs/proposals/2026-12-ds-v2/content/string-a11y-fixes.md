@@ -15,12 +15,13 @@
 | S-7 | 제품 제목 `truncate`가 "말줄임 금지" 원칙과 반대 | Finance·Carelog·RPF `PageHeader.tsx:25` [실제] | 제품 Writer | 제목은 줄바꿈 계약(keep-all, break-word, balance) 적용, `truncate` 제거 | 제품 PR 리뷰, 시각 확인 | 320·1440 측정에서 제목 잘림 0, 고립 0 |
 | S-8 | DS 지침과 RPF SHA 고정 drift | DS `AI_START_HERE.md:56`(RPF SHA 고정), `fable/product-handoff.md` Track E | DS(포인터 정정), 제품 Writer(지침) | 고정 SHA 대신 "현재 기준은 저장소 조회로 확인" 포인터로 교체 | DS 정본 변경 Owner Gate | `git grep` 에서 SHA 고정 문장 0건 |
 | S-9 | Dialog 행동 버튼 가로 배치 200% 넘침(시안 측정) | `RESULTS.md` §2 (After 4건) | DS 계약 + react-ui 릴리즈 Gate | 행동 버튼은 좁은 폭·확대 시 세로 쌓기 | react-ui 변경은 Gate | 320·200%에서 버튼 가로 넘침 0 |
-| S-10 | Hero/Page 제목 영어 마지막 1단어 고립(200%) | `RESULTS.md` §2 | 제품 Writer(카피) | 영어 제목 문구를 줄여 마지막 줄이 2단어 이상 되게 | 제품 리뷰 | 200%·320에서 영어 고립 0 |
+| S-10 | Hero/Page 제목 영어 마지막 1단어 고립(200%) | `RESULTS.md` §2 (page en "weighting") | 제품 Writer(카피) | 영어 제목 문구를 줄여 마지막 줄이 2단어 이상 되게 | 제품 리뷰 | 200%·320에서 영어 고립 0 |
+| S-12 | Dialog 영어 제목 "Allow this connection?"이 200%(320, 박스 208px)에서 3줄, 마지막 줄 "?"만 남음(고립). 원인: keep-all + break-word에서 단어가 줄 폭을 넘으면 비상 분할로 문장부호가 떨어짐 | `RESULTS.md` §2 (dialog en title) | DS 계약 + 제품 Writer(카피) | 제목 폭 여유 확보(세로 배치 전환과 함께), 문장부호가 단독으로 남지 않게 카피 조정. 개선 후보로만 기록 | 계약 보강은 Owner Gate | 200%·320에서 제목 마지막 줄이 2자 이상 |
 | S-11 | react-ui 기본 `wrap-anywhere`가 한국어 어절을 끊음 | r2 인벤토리(badge·dialog·input·state-view·status-notice 등) | react-ui 릴리즈 Gate | 제목·본문은 keep-all + break-word, 동적 값만 anywhere(`responsive-content-layout.md` §2.1) | react-ui 변경 Gate | 소비 제품 줄 수 측정 Before/After, 회귀 없음 |
 
 ## 정리
 - 지금 바로 할 수 있는 것: S-2(제품 1곳 선정), S-4 DEFER 기록, S-8 문서 포인터(DS, 정본 변경이면 Owner Gate).
-- 제품 Writer 몫: S-3, S-7, S-10, S-6 측정(제품별 PR).
+- 제품 Writer 몫: S-3, S-7, S-10, S-12, S-6 측정(제품별 PR).
 - react-ui 릴리즈 Gate 몫: S-1, S-9, S-11. 게시는 별도 승인이며 이번 범위 밖.
 - 우선순위 추천: S-1(접근성·영어 화면) → S-7(제목 잘림) → S-11(줄바꿈 계약). 근거: S-1은 사용자 접근 이름이 틀린 결함, S-7은 정보 손실, S-11은 측정 후 영향이 커서 마지막.
 - 숨은 비용: react-ui 기본값을 바꾸면 소비 제품 전부의 줄 수·높이가 바뀐다. 제품별 측정 없이 일괄 승격하지 않는다.

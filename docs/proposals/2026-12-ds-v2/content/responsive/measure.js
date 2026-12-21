@@ -1,8 +1,8 @@
 // Responsive Content Layout 측정 스크립트 (1회 실행용). 설계 초안 부속 도구이며 제품·CI에 연결하지 않는다.
 //
 // 실행: NODE_PATH=<playwright가 설치된 node_modules 경로> node measure.js
-//   예) NODE_PATH=/opt/node-tools/node_modules node measure.js
-//   playwright는 설치하지 않는다. 이미 설치된 chromium을 쓴다(PLAYWRIGHT_BROWSERS_PATH 환경변수 사용 가능).
+//   예) NODE_PATH=$(npm root -g) node measure.js
+//   playwright는 설치하지 않는다(이미 설치된 패키지 경로를 NODE_PATH로 지정). 이미 설치된 chromium을 쓴다(PLAYWRIGHT_BROWSERS_PATH 환경변수 사용 가능).
 //
 // 산출물(이 파일과 같은 폴더):
 //   results.json   폭·변형·케이스별 요소 단위 측정값 (줄 수, 마지막 줄 글자 수, 가로 넘침, 말줄임, 글꼴 크기)

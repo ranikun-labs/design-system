@@ -108,7 +108,7 @@
 | 역할 | comfortable 크기/행간 | 굵기 | 자간 | compact 크기/행간 | 쓰는 패턴 |
 |---|---|---|---|---|---|
 | page-title | 24/32 | 700 | -0.48px | 22/30 | Page Title, Hero(폴백) |
-| section-title | 18/26 | 700 | -0.18px | 18/26 | Section Title, Dialog 제목, Error 제목, Empty 제목 |
+| section-title | 18/26 | 700 | -0.18px | 18/26 | Section Title, Dialog 제목. Error·Empty 제목은 현재 react-ui 값 content-title(16/24 w600)이며 section-title 적용은 [제안] |
 | content-title | 16/24 | 600 | 0 | 15/22 | Card 제목, Notice 제목 |
 | body | 15/24 | 400 | 0 | 14/21 | Dialog 본문, Empty·Error 설명, CTA 라벨 기준 |
 | supporting | 14/20 | 400 | 0 | 13/19 | Card 설명, Notice 본문 |
@@ -126,18 +126,18 @@
 
 | 패턴 | Typography Role | 정렬 | 제목–설명 여백 | 강조 |
 |---|---|---|---|---|
-| Hero | page-title 폴백 / Hero fluid 후보 | 시작 정렬(중앙 금지, 긴 문장 가독성) | 제목→설명 12px(`--layout-title-gap` comfortable) | 제목 한 곳 또는 키워드 1개(굵기 또는 색 중 하나) |
+| Hero | page-title 폴백 / Hero fluid 후보 | 시작 정렬(§4 기준, 중앙 정렬 없음) | 제목→설명 12px(`--layout-title-gap` comfortable) | 제목 한 곳 또는 키워드 1개(굵기 또는 색 중 하나) |
 | Banner | section-title(제목) + supporting(설명) | 시작 정렬, 아이콘 있으면 왼쪽 | 8px | 강조 0~1곳 |
 | Page Title | page-title (`h1`) | 시작 정렬 | 제목→부제 8px, 제목→첫 섹션 40px(`--layout-section-gap`) | 없음(제목 자체가 강조) |
 | Section Title | section-title (`h2`) | 시작 정렬 | 제목→내용 12px | 없음 |
 | Card | content-title(제목) + supporting(설명) | 시작 정렬 | 제목→설명 4~8px [후보] | 제목 1개 |
-| CTA | 버튼 라벨(react-ui Button md = body 굵기 600, 현재 `h-(--layout-control-height)` 고정 높이) | 가운데 정렬 | 제목/설명과 CTA 사이 16~24px | 주 CTA 1개(solid), 보조는 ghost |
+| CTA | 버튼 라벨(react-ui Button md = body 굵기 600, 현재 `h-(--layout-control-height)` 고정 높이) | 버튼 안 가운데(버튼 라벨 기준, 문단 정렬 아님) | 제목/설명과 CTA 사이 16~24px | 주 CTA 1개(solid), 보조는 ghost |
 | Dialog | section-title(제목) + body(설명) | 시작 정렬 | 제목→설명 8px, 설명→버튼 24px | 파괴적 행동은 색으로만 구분하지 않고 문구로 |
-| Empty | section-title(제목) + body(설명) | 가운데 또는 시작(영역 기준 통일) | 제목→설명 8px, 설명→행동 16px | 첫 행동 1개 |
-| Error | section-title(제목) + body(설명) | 시작 정렬 | 제목→설명 8px, 설명→다시 시도 16px | 다시 시도 1개 |
+| Empty | 현재 content-title(제목, react-ui 값) / [제안] section-title + body(설명) | 시작 정렬 | 제목→설명 8px, 설명→행동 16px | 첫 행동 1개 |
+| Error | 현재 content-title(제목, react-ui 값) / [제안] section-title + body(설명) | 시작 정렬 | 제목→설명 8px, 설명→다시 시도 16px | 다시 시도 1개 |
 | Notice(+) | content-title(제목, 선택) + supporting(본문) | 시작 정렬, 아이콘 왼쪽 | 4px | 아이콘+문구(색만으로 상태 금지) |
 
-- 주의: **react-ui Button md는 고정 높이**다(r2/origin/main `button.tsx:21`). 2줄 라벨은 높이를 넘는다. CTA 라벨은 1줄 전제 + 긴 라벨 금지(글자 예산으로 막는다), 또는 최소 높이·자동 높이로 전환하는 변경은 릴리즈 Gate. 시안 CTA Before는 이 고정 높이 상태를 재현하지 않고 줄 수만 본다(NOT_RUN: 고정 높이 실제 렌더).
+- 주의: **react-ui Button md는 고정 높이**다(origin/main `button.tsx:21`, `h-(--layout-control-height)`). 2줄 라벨은 높이를 넘는다. 시안 CTA Before는 이 고정 높이(`height: var(--layout-control-height, 48px)`)를 재현하며, 200%에서 세로 넘침 8건으로 측정됐다(RESULTS.md §2). **재현 차이**: 실제 react-ui Button은 `break-keep`(`button.tsx:52`)을 쓰므로, 시안 Before의 줄바꿈 방식(wrap-anywhere)은 실제와 다르다. 높이 재현만 실제와 같다. CTA 라벨은 1줄 전제 + 긴 라벨 금지(글자 예산)이며, 높이 자동 전환은 react-ui 릴리즈 Gate다.
 
 ### 3.5 패턴 표 B — 글자·줄 예산과 1→2줄 전환 [후보, 측정 전]
 
@@ -151,7 +151,8 @@
 | Section Title | ≤18자, 1~2줄 | ≤24자, 1줄 | ≤28자, 1줄 | 없음 | 1줄 초과 시 2줄 허용. 3줄 금지 |
 | Card(제목) | ≤16자, 2줄 이하 | ≤20자, 1~2줄 | 동일 | 고유명사 예외 | 2줄 초과 금지(말줄임 대신 카피 축약) |
 | Card(설명) | ≤60자, 3줄 이하 | ≤80자, 3줄 | 동일 | — | 3줄 초과 → 카피 축약(상세에서 전체) |
-| CTA(주 행동) | ≤8자, 1줄 | ≤8자, 1줄 | ≤10자, 1줄 | 비활성형 "· 준비 중" ≤14자 2줄 허용(정책 제안 `content-system.md` §8.2) | 1줄 초과 금지(고정 높이 때문에 §3.4 주의) |
+| CTA(주 행동, ko) | ≤8자, 1줄 | ≤8자, 1줄 | ≤10자, 1줄 | 비활성형 "· 준비 중" ≤14자 2줄 허용(§3.6) | 1줄 초과 금지(고정 높이 때문에 §3.4 주의) |
+| CTA(주 행동, en) | ≤18자, 1줄 | ≤22자, 1줄 | ≤22자, 1줄 | 긴 라벨 2줄 허용(높이 자동, §3.6). 고정 높이 금지 | 2줄 초과 금지 |
 | Dialog(제목) | ≤20자, 1~2줄 | ≤24자, 1줄 | 동일 | — | 2줄 허용, 3줄 금지 |
 | Dialog(본문) | ≤60자, 4줄 이하 | ≤90자, 3줄 | 동일 | **보안·권한·동의 정보는 길이 예외(삭제 금지, §5)** | 4줄 넘으면 본문 정보 재배치(목록화) |
 | Empty(제목) | ≤20자, 1~2줄 | ≤24자, 1줄 | 동일 | — | 2줄 허용 |
@@ -165,10 +166,32 @@
 
 ---
 
+### 3.6 옛 content-system §8.2 슬롯 정책 이전분 [제안 — 추정값, 실제 렌더 판정]
+
+이전 전 `content-system.md` §8.2(커밋 70e61f8 기준)의 행을 이 계약으로 옮겼다. 글자 수는 경고 기준이고 통과 판정은 §6 렌더로 한다.
+
+| 슬롯 | 언어 | 권장(경고) | 줄바꿈 | 말줄임 | 전체 표시 필수 |
+|---|---|---|---|---|---|
+| title(h1) 영어 | en | 360 ≤36자 3줄 / 768 ≤50자 2줄 / 1024+ ≤60자 2줄 | 허용 | 금지 | 예 |
+| lead | ko | 360 ≤60자 4줄 / 768 ≤90자 3줄 | 허용 | 금지 | 예 |
+| lead | en | 360 ≤120자 4줄 / 768 ≤170자 | 허용 | 금지 | 예 |
+| status | ko | "현재 상태/다음 행동" 각 ≤30자(360), ≤40자(768 이상), 2줄 | 허용 | 금지 | 예(실제 상태를 가리면 안 됨) |
+| status | en | 각 ≤60자(360), ≤80자(768 이상) | 허용 | 금지 | 예 |
+| field.label | ko/en | ≤12자 / ≤24자 | 허용(위쪽 배치, 1~2줄) | 금지 | 예 |
+| field.error / notice | ko | 제목 20자 + 설명 30~40자(`ux-writing` §2) | 허용 | 금지 | 예. 보안·권한·동의·오류 정보는 삭제·말줄임 금지 |
+| meta(날짜) | ko | `date-display.md` 형식 고정 | **날짜 중간 줄바꿈 금지**(`nowrap`) | 금지 | 예 |
+| 숫자 + 단위 | any | — | **값과 단위 사이 줄바꿈 금지**(`nowrap` 또는 nbsp) | — | 예 |
+| 코드·주소(서버 주소 등) | any | — | 별도 code 블록, 줄바꿈 허용 | — | 값이 있을 때만 복사 버튼 |
+| dynamic: 요청 앱 이름 | any | 임의 | 허용(`overflow-wrap: anywhere`) | 금지(무엇을 허용하는지 보여야 함) | 예 |
+| dynamic: 허용·미허용 권한 목록(OAuth) | any | 임의 | 허용 | 금지, 전체 표시 | 예 |
+| dynamic: 목록 행의 연결 이름(보조 줄) | any | 1줄 | 금지 | 허용(끝 말줄임 + 상세·접근 이름에 전체) | 상세에서 전체 |
+| table.cell | any | — | 허용 | 식별 값만 허용 | 상태 값은 예 |
+| notice: 보안 경고 / consent: 필수 동의 | ko/en | notice 정책과 같음 | 허용 | 금지, 전체 표시 | 예 |
+
 ## 4. 강조·정렬·Locale 규칙 [제안]
 
 - **강조(S8)**: 한 문장에 1곳. 굵기(600~700) 또는 색(`--color-text-strong`) 중 하나. 문장 앞쪽 어절에 둔다. 문장 중간 강조는 읽기 흐름을 끊는다. 강조는 장식이 아니라 상태·행동 신호에만 쓴다.
-- **정렬**: 시작 정렬 기본. 가운데 정렬은 Empty 한 패턴과 Hero 짧은 문장(1~2줄)에만 허용. 긴 문단은 가운데 정렬 금지(줄 시작 위치가 흔들려 읽기 어렵다).
+- **정렬**: 시작 정렬로 통일한다(Hero 포함, Empty 포함). 가운데 정렬은 쓰지 않는다. 버튼 안 라벨만 가운데. 긴 문단은 가운데 정렬 금지(줄 시작 위치가 흔들려 읽기 어렵다).
 - **Locale(S9)**: `<html lang>`을 화면 언어와 맞춘다(Finance `I18nContext.test.tsx:55-67` 선례, [실제 r2]). 영어는 단어 경계, 한국어는 어절 경계. 영어 제목에 nbsp는 쓰지 않는다(마지막 두 단어 고립 방지는 `text-wrap: balance`와 카피 수정으로).
 
 ---
@@ -187,11 +210,11 @@
 
 ### 5.2 금지
 - 무조건 폰트 축소(본문·버튼·라벨 포함) — 가독성과 WCAG 1.4.4 위반 소지.
-- 말줄임(`text-overflow: ellipsis`, `line-clamp`) — **시스템이 쓴 문구·제목·설명·CTA에 금지**. 허용: 사용자·서버가 만든 **목록 행의 보조 식별 값**(§8.2 `content-system.md`의 정책과 같다). 말줄임 값은 전체 텍스트를 접근 가능한 이름이나 상세에 둔다.
+- 말줄임(`text-overflow: ellipsis`, `line-clamp`) — **시스템이 쓴 문구·제목·설명·CTA에 금지**. 허용: 사용자·서버가 만든 **목록 행의 보조 식별 값**(§3.6 "동적 값" 행과 같다). 말줄임 값은 전체 텍스트를 접근 가능한 이름이나 상세에 둔다.
 - 고정 높이(`height` 고정 값 + 글 포함) — 200% 확대·번역에서 잘린다(WCAG 1.4.4 F69 실패 유형, [r1 §3]). `min-height`만 허용.
 - `<br>` 강제 줄바꿈 남용(번역·폭 변화에 취약). 한 패턴에 1곳 정도의 의도된 줄바꿈만 허용.
 - 자간·단어 간격으로 줄 수 맞추기(WCAG 1.4.12 F104 소지).
-- **보안·법적 고지·동의·오류 문구는 길이 때문에 의미를 삭제하지 않는다**(§3.5 예외 칸, `content-system.md` §8.2 "길이 상한과 필수 정보"). 줄 수가 늘어도 레이아웃으로 수용한다.
+- **보안·법적 고지·동의·오류 문구는 길이 때문에 의미를 삭제하지 않는다**(§3.5 예외 칸, §3.6 "길이 상한과 필수 정보"). 줄 수가 늘어도 레이아웃으로 수용한다.
 
 ---
 
@@ -262,7 +285,7 @@ AI(또는 작성자)가 화면 문구를 만들거나 고칠 때 따르는 순�
 
 ## 9. 미검증·UNKNOWN·NOT_RUN
 
-- **NOT_RUN**: 실제 Pretendard 설치 환경(번들 woff2 사용, 시스템 대체 글꼴 미포함), Safari·Firefox 렌더, iOS·Android 실기기, Capacitor WebView, 사용자 설정 글자 크기(브라우저 확대), 스크린리더, 영어 실제 번역 길이, Hero clamp 실제 적용, react-ui 고정 높이 Button의 2줄 렌더, 독립 검수.
+- **NOT_RUN(Banner·Notice 시안 미측정 포함)**: 실제 Pretendard 설치 환경(번들 woff2 사용, 시스템 대체 글꼴 미포함), Safari·Firefox 렌더, iOS·Android 실기기, Capacitor WebView, 사용자 설정 글자 크기(브라우저 확대), 스크린리더, 영어 실제 번역 길이, Hero clamp 실제 적용, react-ui 실제 Button(break-keep)의 2줄 렌더(시안은 높이만 재현), 독립 검수.
 - **UNKNOWN**: clamp 지원 버전, `cqi` 지원 버전, `balance` 줄 수 제한의 엔진별 실제값(MDN 6/10 vs WebKit 4), Capacitor WebView 최소 버전, keep-all의 한국어 어절 동작 근거(MDN 본문 미확인, 측정으로만 확인).
 - **추정**: 한글 1em·영문 0.5em, 1줄 글자 수(§3.5), 영어 +40~100% 확장률, 768 이상 gutter 24, 제품 패딩 값.
 - 외부 출처: `responsive/` 시안은 외부 사이트 캡처·외부 브랜드 문구를 쓰지 않는다. 예시 값은 모두 가상이다.

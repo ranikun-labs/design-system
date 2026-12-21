@@ -5,11 +5,11 @@ cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/cont
 59f8bb725eb5f3b2541da900617067d5e6b3799d8b1b25b31f7ab6efc4d1dff9  ./content/png/content-compare-dark-390.png
 51a932bdea22336fd82f5bf2e777b5c2ada29c2341f2e1bd609183bd67c8d817  ./content/png/content-compare-light-1440.png
 63a63a7287f5346943fe1f865ad9efeeeb8b9b03eb934aa5fe495fc17054a825  ./content/png/content-compare-light-390.png
-694d612736830b089583f41a32ab1c5ee46d7c260b44860202585d487f8aa630  ./content/responsive-content-layout.md
+38934ce92a161631f16604be44a74450d1827d548434b63cb16c2968f569abb0  ./content/responsive-content-layout.md
 9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4  ./content/responsive/PretendardVariable.woff2
-805a11d4870ee19b101a6bb6473d28f5f71fba758641315cad35f630a746cbf1  ./content/responsive/RESULTS.md
+7165421534b165ca6c7fdba5d3d7533f5fd97dcde51599e58cdaa5463f8bf91a  ./content/responsive/RESULTS.md
 5bb72b7f829800aaf5ffa46d0b680329dc189bfbeac87f20f6e9afa07879c605  ./content/responsive/index.html
-dd0f217df4ff39349c132849435ad00c24a5fdb26efcd14c5dc07cf411f707dd  ./content/responsive/measure.js
+0619de654daa5c87622b28e4c143a71f12f053c91a349a3b987c7f112e606530  ./content/responsive/measure.js
 6d76376f9a520915a0334331c4c06ad7a2eaf2fb096795a10aed6b00bbee387c  ./content/responsive/results.json
 5eb2fee6d023bff37e89cfec428aa345b0cf2d7ceac289b75e0d15087c1c73a7  ./content/responsive/shots/w1024-dsf1.png
 efdd96159718c836a09c56ad58ad0eb8bc37ea6618138119d056c3893744cfe0  ./content/responsive/shots/w1440-dsf2.png
@@ -20,8 +20,8 @@ efdd96159718c836a09c56ad58ad0eb8bc37ea6618138119d056c3893744cfe0  ./content/resp
 763af77ad52db9f8d6efe5118d218655d1b50d4b86e14c8d93ef5d948ef289cd  ./content/responsive/tokens.css
 6387a2a249452125666066b6682f3adbe09c82c5c1af1bc27a4357e42bbb98fc  ./content/roadmap.md
 92adae3cb2b262f811e1d5e83bbc4021666f52a410dbdd6c40db08dde1de45df  ./content/rpf-starter-optional-ui.md
-fed07c22eacd1d3ef5ecdb2f0a5cca93cfa5fda5de343f8f415657917ad7f5e5  ./content/string-a11y-fixes.md
-32f05f671139584980b6e0afffa998cecf36ca428ac3b060809b869fc1703060  ./content/summary.md
+180e9332d1580058d97187c87e46cbffa9e55d059d389cc11f3c4bd3662af0fe  ./content/string-a11y-fixes.md
+219d056111432d0d48ff62471d38d04c356dcfe3e8c9fb9098893c8da2f6d9eb  ./content/summary.md
 d74017aee18a579b6a40fe63bb2306d3fd7dd952103806a5919f415d15c7bb93  ./content/verify.js
 70405c3960799ed65c3292730cb23b3f37e4dbe103ab9fa6bbbe04c0f1af21f0  ./detail/arch-layers.png
 946cbbf5a4e124d6f0bbef9eddb8b9da279b3263e9e37e7f24a901968d8e0412  ./detail/detailed-design.md
