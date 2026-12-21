@@ -293,3 +293,29 @@ test("premium 제목: 끝 3어절을 nowrap으로 묶어 '오신 / 것을 환영
   const min = renderEmail({ product: "finance", type: "welcome", locale: "ko", vars: { displayName: "홍길동" } });
   assert.ok(!min.html.includes("오신 것을 환영해요</span>"), "minimal 제목 묶음은 기존 2어절 규칙을 유지");
 });
+
+// 숨은 문자 범위 확장 (RPL-592 후속). Default_Ignorable_Code_Point + 누락된 U+FFF9–FFFB를 거부한다.
+test("숨은 문자 확장: U+061C·U+00AD·U+034F·U+3164·U+180E·U+FFF9–FFFB·태그 문자(U+E0001)를 거부한다", () => {
+  const chars = ["\u061C", "\u00AD", "\u034F", "\u115F", "\u3164", "\u180E", "\uFFF9", "\uFFFB", "\u{E0001}", "\u{E0041}"];
+  for (const ch of chars) {
+    const cp = ch.codePointAt(0).toString(16).toUpperCase();
+    for (const [field, value] of [["title", `안녕${ch}세요`], ["body", `본문${ch}입니다`]]) {
+      let err;
+      try {
+        renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "제목", body: "본문", [field]: value } });
+      } catch (e) {
+        err = e;
+      }
+      assert.ok(err instanceof EmailTemplateError, `${field}에 U+${cp} 허용됨`);
+      assert.ok(!err.message.includes(ch), "오류 메시지에 문자 값이 있으면 안 됨");
+    }
+    assert.throws(() => validateHttpsUrl(`https://example.com/a${ch}b`, "verifyUrl"), EmailTemplateError, `URL에 U+${cp} 허용됨`);
+  }
+});
+
+test("숨은 문자 확장: 정상 한국어·영어 문구와 문장부호는 거부하지 않는다", () => {
+  const ok = renderEmail({ product: "finance", type: "notice", locale: "ko", vars: { title: "예약이 내일 오전 9시예요", body: "잊지 않도록 미리 확인해 보세요. 궁금한 점은 support@example.com 으로 알려 주세요." } });
+  assert.ok(ok.html.includes("예약이"));
+  const en = renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "Your visit is tomorrow (9 AM)", body: "Please review the details, then reply if anything looks wrong." } });
+  assert.ok(en.text.includes("Please review"));
+});
