@@ -1,19 +1,79 @@
-// 대표 화면 3곳 Before/After 재현 시안 측정 (1회 실행). 스크래치 전용, 제품·CI에 연결하지 않는다.
-// 로직 출처: docs/proposals/2026-12-ds-v2/content/responsive/measure.js (collect·판정 규칙을 복제해 화면 3개·KO/EN으로 확장).
-// 실행: NODE_PATH=$(npm root -g) node measure-v2.js
-// 산출: results.json(요소 단위), summary.json(집계), shots/*.png(360·1440, dsf1, KO)
+// 대표 화면 Before/After 재현 시안 측정 (1회 실행). 스크래치 전용, 제품·CI에 연결하지 않는다.
+// 로직 출처: docs/proposals/2026-12-ds-v2/content/responsive/measure.js (collect·판정 규칙을 복제해 화면·언어·폭을 설정으로 받는다).
+//
+// 실행(설정 없음 = 기존 1회 실행과 동일: 시안 3개, KO/EN, 7폭, 200% 텍스트, 360·1440 스크린샷):
+//   NODE_PATH=$(npm root -g) node measure-v2.js
+// 실행(설정 파일 + 출력 경로 지정, 기존 원자료를 덮어쓰지 않으려면 --out에 새 폴더를 준다):
+//   NODE_PATH=$(npm root -g) node measure-v2.js --config <설정.json> --out <새 출력 폴더>
+//
+// 설정 JSON 필드(모두 선택, 없으면 기본값):
+//   targets      [{ "id": "이름", "src": "절대 경로 | file:// | http(s)://" }]  기본: 이 폴더의 시안 3개
+//                상대 경로 src는 설정 파일 폴더 기준으로 해석한다.
+//   langs        ["ko","en"]   URL 해시(#ko, #en)로 전달한다
+//   widths       [320, ...]    CSS px 폭 목록
+//   zoomFactor   2             텍스트 전용 확대 배율(측정 요소 font-size·line-height에 곱함). 브라우저 확대 아님
+//   zoomWidth    320           확대 측정 폭
+//   shotsDir     "shots"      스크린샷 폴더(출력 폴더 기준 상대 또는 절대 경로)
+//   shotWidths   [360, 1440]   스크린샷을 찍을 폭(KO만)
+//   shotDsf      1             스크린샷 deviceScaleFactor
+//   shots        true          false면 스크린샷을 찍지 않는다
+// 출력(출력 폴더 기준): results.json(요소 단위), summary.json(집계 {browser, summary}).
+//
 // 판정 규칙(자동만): orphan(마지막 줄 KO ≤2자 / EN 1단어, 줄이 2개 이상일 때), hOverflow(scrollWidth > clientWidth+1),
 //                  ellipsis(computed text-overflow 또는 line-clamp), clipped(오른쪽 경계 밖 글자 수). 의미·균형은 판정하지 않는다.
+// 측정 키: `${id}|${lang}|${width}|100%` 와 `${id}|${lang}|${zoomWidth}|text-${zoomFactor}x`.
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require('playwright');
 
 const DIR = __dirname;
-const PAGES = ['dev-ai-landing', 'finance-home', 'carelog-schedule'];
-const LANGS = ['ko', 'en'];
-const WIDTHS = [320, 360, 390, 430, 768, 1024, 1440];
-const SHOT_WIDTHS = new Set([360, 1440]);
+const DEFAULT_TARGETS = ['dev-ai-landing', 'finance-home', 'carelog-schedule'].map((n) => ({ id: n, src: path.join(DIR, n + '.html') }));
+const DEFAULTS = {
+  targets: DEFAULT_TARGETS,
+  langs: ['ko', 'en'],
+  widths: [320, 360, 390, 430, 768, 1024, 1440],
+  zoomFactor: 2,
+  zoomWidth: 320,
+  shotsDir: 'shots',
+  shotWidths: [360, 1440],
+  shotDsf: 1,
+  shots: true,
+};
 
+function parseArgs(argv) {
+  const out = { config: null, out: DIR };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--config') out.config = path.resolve(argv[++i]);
+    else if (argv[i] === '--out') out.out = path.resolve(argv[++i]);
+    else throw new Error('알 수 없는 인자: ' + argv[i]);
+  }
+  return out;
+}
+
+function loadConfig(args) {
+  const cfg = { ...DEFAULTS };
+  let baseDir = DIR;
+  if (args.config) {
+    const raw = JSON.parse(fs.readFileSync(args.config, 'utf8'));
+    baseDir = path.dirname(args.config);
+    Object.assign(cfg, raw);
+  }
+  cfg.targets = cfg.targets.map((t) => {
+    const src = /^(file:|https?:)/.test(t.src) || path.isAbsolute(t.src) ? t.src : path.resolve(baseDir, t.src);
+    return { id: t.id, src };
+  });
+  const outDir = args.out;
+  cfg.outDir = outDir;
+  cfg.shotsPath = path.isAbsolute(cfg.shotsDir) ? cfg.shotsDir : path.join(outDir, cfg.shotsDir);
+  return cfg;
+}
+
+function urlOf(src, lang) {
+  const base = /^(file:|https?:)/.test(src) ? src : 'file://' + src;
+  return base + '#' + lang;
+}
+
+// 브라우저 안에서 실행되는 측정 함수 (measure.js와 동일 판정)
 function collect() {
   const items = [];
   const fontOk = document.fonts.check('16px "Pretendard Variable"');
@@ -81,13 +141,13 @@ function collect() {
   return { items, pageOverflow, fontOk };
 }
 
-// 200% 텍스트 전용 확대(측정 요소 font-size·line-height ×2, 브라우저 확대 아님)
-function zoomText2x() {
+// 텍스트 전용 확대(측정 요소 font-size·line-height × factor, 브라우저 확대 아님)
+function zoomText(factor) {
   document.querySelectorAll('[data-m]').forEach((el) => {
     if (el.getClientRects().length === 0) return;
     const cs = getComputedStyle(el);
-    el.style.fontSize = parseFloat(cs.fontSize) * 2 + 'px';
-    el.style.lineHeight = parseFloat(cs.lineHeight) * 2 + 'px';
+    el.style.fontSize = parseFloat(cs.fontSize) * factor + 'px';
+    el.style.lineHeight = parseFloat(cs.lineHeight) * factor + 'px';
   });
 }
 
@@ -104,46 +164,47 @@ function summarize(items) {
 }
 
 (async () => {
-  fs.mkdirSync(path.join(DIR, 'shots'), { recursive: true });
+  const cfg = loadConfig(parseArgs(process.argv.slice(2)));
+  fs.mkdirSync(cfg.outDir, { recursive: true });
+  if (cfg.shots) fs.mkdirSync(cfg.shotsPath, { recursive: true });
   const browser = await chromium.launch();
   const version = browser.version();
-  const results = { generatedBy: 'measure-v2.js', browser: version, widths: WIDTHS, pages: PAGES, langs: LANGS, runs: [] };
+  const results = { generatedBy: 'measure-v2.js', browser: version, config: { ...cfg, targets: cfg.targets, outDir: undefined, shotsPath: undefined }, runs: [] };
   const summary = {};
 
-  for (const pg of PAGES) {
-    for (const lang of LANGS) {
-      const url = 'file://' + path.join(DIR, pg + '.html') + '#' + lang;
-      for (const w of WIDTHS) {
-        const dsf = 1;
-        const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: dsf });
+  for (const t of cfg.targets) {
+    for (const lang of cfg.langs) {
+      const url = urlOf(t.src, lang);
+      for (const w of cfg.widths) {
+        const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: cfg.shotDsf });
         const page = await ctx.newPage();
         await page.goto(url);
         await page.evaluate(() => document.fonts.ready);
         const r = await page.evaluate(collect);
-        const key = `${pg}|${lang}|${w}|100%`;
-        results.runs.push({ page: pg, lang, width: w, zoom: '100%', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
+        const key = `${t.id}|${lang}|${w}|100%`;
+        results.runs.push({ page: t.id, lang, width: w, zoom: '100%', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
         summary[key] = { ...summarize(r.items), pageOverflow: r.pageOverflow };
-        if (lang === 'ko' && SHOT_WIDTHS.has(w)) {
-          await page.screenshot({ path: path.join(DIR, 'shots', `${pg}-w${w}-ko.png`), fullPage: true });
+        if (cfg.shots && lang === 'ko' && cfg.shotWidths.includes(w)) {
+          await page.screenshot({ path: path.join(cfg.shotsPath, `${t.id}-w${w}-ko.png`), fullPage: true });
         }
         await ctx.close();
       }
-      // 200% 텍스트 확대 (320 폭)
-      const ctx = await browser.newContext({ viewport: { width: 320, height: 900 }, deviceScaleFactor: 1 });
+      // 텍스트 확대 (zoomWidth 폭)
+      const ctx = await browser.newContext({ viewport: { width: cfg.zoomWidth, height: 900 }, deviceScaleFactor: 1 });
       const page = await ctx.newPage();
       await page.goto(url);
       await page.evaluate(() => document.fonts.ready);
-      await page.evaluate(zoomText2x);
+      await page.evaluate(zoomText, cfg.zoomFactor);
       const r = await page.evaluate(collect);
-      const key = `${pg}|${lang}|320|text-2x`;
-      results.runs.push({ page: pg, lang, width: 320, zoom: 'text-2x', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
+      const key = `${t.id}|${lang}|${cfg.zoomWidth}|text-${cfg.zoomFactor}x`;
+      results.runs.push({ page: t.id, lang, width: cfg.zoomWidth, zoom: `text-${cfg.zoomFactor}x`, pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
       summary[key] = { ...summarize(r.items), pageOverflow: r.pageOverflow };
       await ctx.close();
     }
   }
 
   await browser.close();
-  fs.writeFileSync(path.join(DIR, 'results.json'), JSON.stringify(results, null, 1));
-  fs.writeFileSync(path.join(DIR, 'summary.json'), JSON.stringify({ browser: version, summary }, null, 1));
-  console.log('runs', results.runs.length, 'elements', results.runs.reduce((a, r) => a + r.items.length, 0));
+  fs.writeFileSync(path.join(cfg.outDir, 'results.json'), JSON.stringify(results, null, 1));
+  fs.writeFileSync(path.join(cfg.outDir, 'summary.json'), JSON.stringify({ browser: version, summary }, null, 1));
+  console.log('runs', results.runs.length, 'elements', results.runs.reduce((a, r) => a + r.items.length, 0), 'keys', Object.keys(summary).length);
 })().catch((e) => { console.error(e); process.exit(1); });
