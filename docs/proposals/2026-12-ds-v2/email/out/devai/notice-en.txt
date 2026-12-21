@@ -1,0 +1,9 @@
+Dev AI
+
+예약 시간이 다가와요
+
+오늘 오후 3시에 예정된 일정이 있어요. 미리 확인해 보세요.
+
+일정 확인하기: https://example.com/schedule
+
+This email was sent automatically by Dev AI.
