@@ -1,0 +1,121 @@
+# 공통 이메일 템플릿 (Email Design) — RPL-592
+
+상태: 제안 (Owner 디자인 승인 전). 실제 SES 발송 코드는 바꾸지 않았다.
+
+## 1. 목적과 책임 경계
+
+- 목적: Dev AI·Finance·Carelog가 같은 이메일 골격과 구현 자산을 재사용한다. 제품마다 HTML을 복제하지 않는다.
+- Design System(이 문서): 공통 레이아웃, 타이포, 간격, 인증번호·CTA·보안 안내·푸터, HTML·Plain Text 렌더러.
+- 제품: 서비스명, 브랜드 색, 콘텐츠 문구, 서비스 링크, 인증번호 길이·유효시간·URL 계약 값.
+- Notification (RPL-577·RPL-581 SES Dispatch): 발송·전달·재시도. 이 작업 범위 밖.
+- Identity: 인증번호 발급·만료·검증 정책. 이 작업은 정책을 정하지 않고 변수로만 받는다.
+
+## 2. 구현 방식 비교와 결론
+
+- 일반 HTML(table + inline CSS): 메일 클라이언트 호환성을 직접 통제한다. 채택.
+- React Email: 의존성과 빌드 단계가 늘고 현재 규모에 비해 크다. 채택 안 함.
+- MJML: 새 도구 체인이 필요하다. 채택 안 함.
+- 결론: 의존성 0인 Node ESM 함수(`render.mjs`) 하나로 충분하다. 새 패키지·package.json은 만들지 않았다.
+
+## 3. 파일 구성
+
+| 파일 | 역할 |
+|---|---|
+| `render.mjs` | 공통 렌더러. `renderEmail({ product, type, locale, vars, options })` → `{ subject, preheader, html, text }` |
+| `brands.mjs` | 제품 Brand Profile 3개 (정본·후보 상태와 근거 경로 포함) |
+| `content.mjs` | 유형별 문구(ko/en)와 변수 스키마 |
+| `render.test.mjs` | `node --test` 단위 테스트 12개 |
+| `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (36개) |
+| `measure.mjs` | Playwright Chromium 렌더 측정 (`require('playwright')`, 설치 없음) |
+| `index.html` | Email Design Playground (정적 한 장) |
+| `out/` | build 결과 (제품 3 × 유형 6 × ko/en) |
+| `shots/` | 측정 스크린샷과 `results.json` |
+
+## 4. 공통 자산과 제품 자산
+
+공통 자산: Email Foundation, Layout(600px, 본문 table width), Brand Header(4px 띠 + 심벌 + 이름), Typography·간격, 인증번호 블록, CTA(table 셀 + bgcolor + `<a>` + Outlook VML roundrect), 보안 안내, 정보 행(Content Pattern), 푸터, Plain Text.
+
+제품 자산: `brands.mjs`의 서비스명(ko/en), 브랜드 색(light·dark), 상태, 근거. 링크 호스트 허용 목록은 호출자 `options.allowedHosts`로 받는다.
+
+## 5. 유형 (5개, 인증은 method로 선택)
+
+1. 이메일 인증: `type: "verify"`, `vars.method: "code" | "link"`. 한 이메일에 두 방식을 동시에 넣지 않는다. 다른 방식의 변수가 같이 들어오면 거부한다.
+2. 가입 환영 (`welcome`)
+3. 베타 초대 (`beta-invite`): 기존 Plain Text 구조와 같은 정보(승인 안내, 링크, 유효시간·1회 사용, 문의처)를 담는다. 문구는 해요체로 바꿨다.
+4. 보안 알림 (`security-alert`): 시간·기기·위치는 변수. 정책 문구는 추정하지 않았다.
+5. 일반 알림·리마인더 (`notice`)
+
+## 6. 타이포·간격·색 수치 (근거 토큰)
+
+| 항목 | 값 | 근거 |
+|---|---|---|
+| 제목 | 22px / 30px, 700, 자간 -0.44px | `density.compact` page-title (22px, -0.44px) |
+| 본문 | 15px / 24px, 400 | `density.comfortable` body·reading 크기 15·16 중 15 선택 |
+| 보조 | 13px, 600 라벨 / 14px 정보 값 | `typography.supporting`, `label` |
+| 간격 | 32px 카드 패딩 (모바일 24px), 12·24·28px 단계 | `space.*` 토큰 (4·8·12·16·20·24·32·40) |
+| 반경 | 카드 16px, 박스·CTA 12px, 심벌 7px | `radius.card`·`radius.inset`·`radius.control` |
+| 본문 폭 | 600px (table width) | 기존 Layout 기준 |
+| 중립 글자 | body #333d4b, 보조 #4e5968, 메타 #5b6673 | `palette.gray.800/700/600` |
+| 바탕·표면 | 페이지 #f2f4f6, 카드 #ffffff, 안내 박스 #f7f8fa | `palette.gray.100`, `gray.0`, `gray.50` |
+
+웹폰트는 쓰지 않는다. 글꼴 스택: `-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif`. 한국어 줄바꿈은 `word-break: keep-all`.
+
+## 7. 브랜드 프로필: 정본과 후보
+
+| 제품 | 서비스명 | 브랜드 색 (light strong) | 색 상태 | 근거 |
+|---|---|---|---|---|
+| Dev AI | Dev AI (후보) | `#191f28` 중립 잉크 | 후보 | 색 미정. 파란색을 새로 도입하지 않음. 근거 없음 |
+| Finance | Finance (후보) | `#1d64d8` (blue.500) | 정본 (토큰) | `tokens/brand.finance.light.tokens.json`, dark는 `brand.finance.dark.tokens.json` |
+| Carelog | Carelog (후보) | `#007974` (teal.500) | 정본 (Owner 확정 2026-12-09) | `tokens/brand.carelog-b.light.tokens.json`, `products.md` |
+
+- 서비스명은 세 제품 모두 정식 확정 전이라 "후보"다. 제품 정본에서 확인해야 한다.
+- 제품 정본 색 대조: Finance·Carelog 토큰 값은 이 정본에서 옮겼다. 제품 코드의 값과 Drift 대조는 NOT_RUN.
+
+## 8. 보안 계약 (구현 완료 항목과 한계)
+
+- 문맥별 escaping: 텍스트·속성 모두 `& < > " '` 이스케이프 (`escapeHtml`).
+- CTA URL: https만 허용. `javascript:`, `data:`, `http:`, 자격증명, 공백·따옴표·제어문자 거부. 허용 호스트 목록 옵션 지원. 호스트 목록 미지정 시 제품 계약에서 받아야 한다.
+- 제목·preheader: CR/LF·제어문자(U+2028, U+2029 포함) 거부, 길이 상한 (제목 120, preheader 160).
+- 필수 변수 누락: `EmailTemplateError`로 명확히 실패. 빈 값을 채우지 않는다.
+- 로그: 렌더러는 console을 쓰지 않는다. 테스트가 console 호출 0건을 확인한다.
+- 오류 메시지: 필드 이름만 담는다. 인증번호·토큰 값은 넣지 않는다 (테스트 확인).
+- 인증번호: 영문자·숫자만 허용, 길이는 `codeLength`와 일치해야 한다. 길이·유효시간을 디자인 작업에서 정하지 않는다. 시안 값은 예시(`482913`, 10분)다.
+- 한계: 인증번호·토큰은 발송 메일 본문에 들어간다. 보관·로그 금지는 발송 측(SES·Identity) 계약이다. 렌더러 출력은 저장하지 않는다.
+
+## 9. 클라이언트 호환 전략
+
+- 다크 모드: 기본은 밝은 색을 inline으로 지정. `@media (prefers-color-scheme: dark)`는 `<style>` head에만 두고 `!important`로 덮는다 (Apple Mail 등).
+- `color-scheme: light only` 강제는 하지 않는다. 이 결정은 Owner 결정 후보다.
+- Outlook: CTA는 mso 조건부 VML `v:roundrect`, 본문 폭은 mso 조건부 table 600px.
+- 이미지 차단: 외부 이미지 0개. 심벌과 워드마크는 CSS 도형과 텍스트. 이미지가 없어도 완성된 모습이다.
+- 인증번호는 이미지가 아닌 텍스트다.
+- 렌더 측정은 Chromium만 수행했다. Gmail·Outlook·Apple Mail 실수신은 NOT_RUN.
+
+## 10. Owner 결정 후보
+
+1. 다크 모드 강제 여부 (`color-scheme: light only` 강제 안 함이 현재 기본).
+2. Dev AI 정식 브랜드 색 (현재 중립 잉크 후보). 파란색 도입 여부.
+3. 인증 방식 Q3 (링크형 vs 인증번호형). 현재 두 방식 모두 지원하고, 제품이 method를 고른다.
+4. 제품별 정식 서비스명 (세 제품 모두 후보).
+5. 링크 호스트 허용 목록 (제품 계약 값).
+
+## 11. SES 담당 인계 (실제 소비 방식 확인, 코드 변경 없음)
+
+읽기만 한 파일: `/home/user/wt-skill-connect/server/beta/ses-sender.mjs`, `mail-templates.mjs` (수정 안 함).
+
+- 런타임: Node ESM (`"type": "module"`, `engines` Node 22 계열). 이 렌더러도 ESM, 내장 모듈만 쓴다.
+- 현재 발송 함수: `createSesSender({ client, SendEmailCommand, fromAddress, fromDisplayName, configurationSet, replyTo, inviteBaseUrl, serviceName, supportContact, tag })` → `sendInvite({ to, token, expiresAt })`.
+- 템플릿 소비: `renderInviteMail({ inviteUrl, expiresHours, serviceName, supportContact })` → `{ subject, text }`. 발송 입력은 `Content.Simple.Subject`와 `Content.Simple.Body.Text`만 쓴다.
+- text/plain만 보낸다. HTML 파트는 아직 없다.
+- HTML 추가 가능 여부: SESv2 `SendEmail`의 `Simple` 형식은 `Body.Html`과 `Body.Text`를 함께 받을 수 있으므로, HTML 파트는 `Simple`에 `Body.Html`을 추가하는 방식으로 Raw 전환 없이 붙일 수 있다. 실제 SES 호출로 확인하지 않았으므로 NOT_RUN.
+- SES API 형태: 현재 `SendEmailCommand` + `Simple`. `Raw`는 쓰지 않는다.
+- 이번 작업에서 SES 코드는 바꾸지 않았다. 기존 Plain Text 발송 경로는 그대로다.
+- 인계 항목: (a) 렌더러 호출 시그니처 `renderEmail({ product:"devai", type:"beta-invite", locale, vars })`, (b) 베타 초대 vars는 현재 발송 함수와 같은 값(`inviteUrl`, `expiresHours`, `supportContact`) 사용, (c) `renderEmail`의 `text`를 `Body.Text`로, `html`을 `Body.Html`로 넘기는 것은 Owner 디자인 승인 후 SES 담당이 결정.
+- 발송 전 확인: 인증번호·토큰이 로그에 남지 않는지, 발송 실패 시 재시도 정책 (RPL-577·581).
+
+## 12. NOT_RUN
+
+- Gmail·Outlook(Windows Word 엔진)·Apple Mail 실수신 호환성: NOT_RUN (실제 계정과 발송 없음)
+- 실제 SES 발송·수신·Bounce 처리: NOT_RUN (발송 금지 범위)
+- 제품 코드 색 Drift 대조: NOT_RUN
+- 320·375·390·430·1280 외 기기, 실제 Dark 기기: NOT_RUN (Chromium emulation만)

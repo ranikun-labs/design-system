@@ -1,0 +1,6448 @@
+{
+ "browser": "158.0.8127.36",
+ "rows": [
+  {
+   "key": "devai/verify-code/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 15.02,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-code/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 13.8,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/verify-link/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/welcome/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/beta-invite/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/security-alert/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 16.56,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "devai/notice/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 17.15,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.58,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-code/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 7.85,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/verify-link/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/welcome/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/beta-invite/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/security-alert/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.43,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "finance/notice/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 6.31,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-code/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": 1
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/verify-link/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/welcome/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/beta-invite/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/security-alert/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/ko",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 390,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 430,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 1280,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "cta": 5.27,
+    "meta": 5.84
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 390,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 390,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 430,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 430,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  },
+  {
+   "key": "carelog/notice/en",
+   "width": 1280,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 1280,
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "cta": 7.63,
+    "meta": 6.53
+   },
+   "contrastWorst": {},
+   "orphans": [],
+   "codeLines": null
+  }
+ ],
+ "failures": [],
+ "longCases": [
+  {
+   "name": "carelog-long-security-ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   }
+  },
+  {
+   "name": "carelog-long-security-ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   }
+  },
+  {
+   "name": "carelog-long-security-ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   }
+  },
+  {
+   "name": "carelog-long-security-ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   }
+  },
+  {
+   "name": "carelog-long-code-ko",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": 1,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   }
+  },
+  {
+   "name": "carelog-long-code-ko",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": 1,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   }
+  },
+  {
+   "name": "carelog-long-code-ko",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": 1,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "code": 6.29,
+    "meta": 5.84,
+    "notice": 6.69,
+    "info": 16.56
+   }
+  },
+  {
+   "name": "carelog-long-code-ko",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": 1,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "code": 9.53,
+    "meta": 6.53,
+    "notice": 10.4,
+    "info": 6.53
+   }
+  }
+ ],
+ "playground": {
+  "iframes": 2,
+  "products": 3,
+  "types": 6,
+  "pageErrors": []
+ },
+ "totalRows": 360,
+ "failCount": 0
+}
