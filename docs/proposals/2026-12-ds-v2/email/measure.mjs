@@ -78,6 +78,14 @@ const MEASURE = `(() => {
       for (const el of els) { const ll = lastLine(el); if (ll.lines > 1 && ll.last.replace(/\\s/g, '').length <= 2) out.orphans.push({ k, last: ll.last, lines: ll.lines }); }
     }
   }
+  // 첫 화면 위계: 인증번호 박스 위쪽(문서 기준 CSS px), 제목 줄 수, 제목 끝 묶음(nowrap span)의 줄 수
+  const linesOf = (el) => { if (!el) return null; const rg = document.createRange(); rg.selectNodeContents(el); return new Set([...rg.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top))).size; };
+  const cb = document.querySelector('td.rl-code-box');
+  out.codeTop = cb ? Math.round(cb.getBoundingClientRect().top + window.scrollY) : null;
+  const h1 = document.querySelector('h1.rl-title');
+  out.titleLines = linesOf(h1);
+  out.tailSpanLines = h1 && h1.querySelector('span[style*="nowrap"]') ? linesOf(h1.querySelector('span[style*="nowrap"]')) : null;
+  out.faceH = (() => { const f = document.querySelector('td.rl-slot-face'); return f ? Math.round(f.getBoundingClientRect().height) : null; })();
   const code = document.querySelector('div.rl-code');
   if (code) { const r = code.getBoundingClientRect(); out.codeLines = Math.round(r.height / 40); out.codeWidth = Math.round(r.width); out.codeCellWidth = Math.round(code.parentElement.getBoundingClientRect().width); }
   return out;
@@ -111,7 +119,7 @@ for (const job of jobs) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(pathToFileURL(pfile).href, { waitUntil: "load" });
       const m = await page.evaluate(MEASURE);
-      const row = { variant: "premium", key: job.key, width: w, scheme, overflowX: m.overflowX, scrollW: m.scrollW, minContrast: Object.fromEntries(Object.entries(m.contrast).map(([k, v]) => [k, v.min])), contrastWorst: Object.fromEntries(Object.entries(m.contrast).filter(([, v]) => v.min < 4.5).map(([k, v]) => [k, v.worst])), orphans: m.orphans, codeLines: m.codeLines };
+      const row = { variant: "premium", key: job.key, width: w, scheme, codeTop: m.codeTop, titleLines: m.titleLines, tailSpanLines: m.tailSpanLines, faceH: m.faceH, overflowX: m.overflowX, scrollW: m.scrollW, minContrast: Object.fromEntries(Object.entries(m.contrast).map(([k, v]) => [k, v.min])), contrastWorst: Object.fromEntries(Object.entries(m.contrast).filter(([, v]) => v.min < 4.5).map(([k, v]) => [k, v.worst])), orphans: m.orphans, codeLines: m.codeLines };
       results.premiumRows.push(row);
       if (m.overflowX) results.premiumFailures.push({ key: job.key, width: w, scheme, type: "가로 넘침" });
       if (m.orphans.length) results.premiumFailures.push({ key: job.key, width: w, scheme, type: "끝 줄 고립", detail: m.orphans });
