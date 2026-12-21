@@ -4,11 +4,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { StateView } from './state-view';
 
 describe('StateView', () => {
-  it('loading announces politely, is busy, and never shows actions', () => {
-    render(<StateView kind="loading" title="일정을 불러오고 있어요" action={{ label: '다시' }} />);
+  it('loading announces politely (no aria-busy), and never shows actions', () => {
+    render(<StateView kind="loading" title="일정을 불러오고 있어요" action={{ label: '다시', onClick: () => {} }} />);
     const el = screen.getByRole('status');
     expect(el).toHaveAttribute('aria-live', 'polite');
-    expect(el).toHaveAttribute('aria-busy', 'true');
+    expect(el).not.toHaveAttribute('aria-busy');
     expect(el).toHaveTextContent('일정을 불러오고 있어요');
     expect(screen.queryByRole('button')).toBeNull();
     expect(el.querySelector('[data-slot="state-view-spinner"]')?.className).toContain(
@@ -33,7 +33,7 @@ describe('StateView', () => {
   });
 
   it('renders no button when action is omitted, even with secondaryAction', () => {
-    render(<StateView kind="empty" title="없어요" secondaryAction={{ label: '닫기' }} />);
+    render(<StateView kind="empty" title="없어요" secondaryAction={{ label: '닫기', onClick: () => {} }} />);
     expect(screen.queryByRole('button')).toBeNull();
   });
 
@@ -44,7 +44,7 @@ describe('StateView', () => {
         kind="error"
         title="실패"
         action={{ label: '다시 시도', onClick }}
-        secondaryAction={{ label: '나중에' }}
+        secondaryAction={{ label: '나중에', onClick: () => {} }}
       />,
     );
     const buttons = screen.getAllByRole('button');
@@ -55,7 +55,7 @@ describe('StateView', () => {
   });
 
   it('uses theme variables only (no literal colors)', () => {
-    const { container } = render(<StateView kind="error" title="x" action={{ label: 'y' }} />);
+    const { container } = render(<StateView kind="error" title="x" action={{ label: 'y', onClick: () => {} }} />);
     expect(container.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgb\(|blue/);
   });
 });
