@@ -1,0 +1,101 @@
+import * as React from 'react';
+
+import { cn } from '../lib/cn';
+import { Button } from './button';
+
+type StateViewAction = {
+  label: React.ReactNode;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+};
+
+type StateViewProps = Omit<React.ComponentProps<'div'>, 'title'> & {
+  /** 화면이 지금 어떤 상태인지. loading=불러오는 중, empty=보여줄 것이 없음, error=불러오지 못함. */
+  kind: 'loading' | 'empty' | 'error';
+  /** 현재 상태 한 줄. 제품이 문구를 넘긴다(패키지에 제품 문구 없음). */
+  title: React.ReactNode;
+  /** 이유나 안내 한 문장. */
+  description?: React.ReactNode;
+  /** 다음 행동 1개. 항상 primary로 그려져 주 행동이 둘이 될 수 없다. loading에서는 그리지 않는다. */
+  action?: StateViewAction;
+  /** 보조 행동(ghost). action이 있을 때만 그려진다. loading에서는 그리지 않는다. */
+  secondaryAction?: StateViewAction;
+  /** empty에서 쓰는 장식 아이콘(스크린리더에서 숨김). */
+  icon?: React.ReactNode;
+};
+
+/**
+ * 로딩·빈 화면·오류를 "현재 상태 1 + 설명 1 + 다음 행동 1" 한 형식으로 보여준다.
+ * - loading: role=status, aria-live=polite, aria-busy. 스피너는 reduced motion에서 멈춘다.
+ * - error: role=alert(알리기만 하고 포커스를 옮기지 않는다). 색 + 표식 + "오류" 텍스트.
+ * - empty: 정적 안내(역할 없음).
+ * 색은 Theme CSS 변수만 참조한다.
+ */
+function StateView({
+  kind,
+  title,
+  description,
+  action,
+  secondaryAction,
+  icon,
+  className,
+  ...props
+}: StateViewProps) {
+  const isLoading = kind === 'loading';
+  const isError = kind === 'error';
+  return (
+    <div
+      data-slot="state-view"
+      data-kind={kind}
+      role={isLoading ? 'status' : isError ? 'alert' : undefined}
+      aria-live={isLoading ? 'polite' : undefined}
+      aria-busy={isLoading || undefined}
+      className={cn('flex flex-col items-center gap-3 px-6 py-10 text-center', className)}
+      {...props}
+    >
+      {isLoading ? (
+        <span
+          aria-hidden="true"
+          data-slot="state-view-spinner"
+          className="size-6 shrink-0 animate-spin rounded-full border-2 border-text-secondary border-t-transparent motion-reduce:animate-none"
+        />
+      ) : isError ? (
+        <span
+          aria-hidden="true"
+          className="type-label flex size-6 shrink-0 items-center justify-center rounded-full border border-current text-[var(--color-status-danger-fg)]"
+        >
+          !
+        </span>
+      ) : icon ? (
+        <div aria-hidden="true" className="text-text-secondary">
+          {icon}
+        </div>
+      ) : null}
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <p className="type-content-title text-foreground wrap-anywhere">
+          {isError ? <span className="sr-only">오류: </span> : null}
+          {title}
+        </p>
+        {description ? (
+          <p className="type-supporting text-text-secondary max-w-prose wrap-anywhere">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {!isLoading && action ? (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Button variant="primary" onClick={action.onClick}>
+            {action.label}
+          </Button>
+          {secondaryAction ? (
+            <Button variant="ghost" onClick={secondaryAction.onClick}>
+              {secondaryAction.label}
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export { StateView };
+export type { StateViewProps, StateViewAction };

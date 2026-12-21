@@ -18,3 +18,4 @@ export { Input, type InputProps } from './components/input';
 export { Badge, type BadgeProps } from './components/badge';
 export { StatusNotice, type StatusNoticeProps } from './components/status-notice';
 export { Dialog } from './components/dialog';
+export { StateView, type StateViewProps, type StateViewAction } from './components/state-view';
