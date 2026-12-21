@@ -27,6 +27,9 @@ export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
+// 이 길이를 넘는 단어는 공백 없는 긴 이름으로 보고 nowrap 묶음에서 제외한다(꼬리 묶음이 칸을 넘기지 않게).
+const LONG_TOKEN = 20;
+
 // 의미 단위 줄바꿈: 문장마다 줄을 나누고, 문장 끝 두 단어(동사구)를 nowrap으로 묶어 "알려주지 / 마세요" 같은 분리를 막는다.
 // 텍스트는 먼저 escape한 뒤 감싼다. 한두 글자 고립도 끝 두 단어가 함께 내려가 줄여준다.
 export function meaningBreakHtml(text, tailWords = 2) {
@@ -35,6 +38,8 @@ export function meaningBreakHtml(text, tailWords = 2) {
     .map((sentence) => {
       const words = sentence.split(" ");
       if (words.length <= tailWords) return escapeHtml(sentence);
+      // 꼬리에 긴 단어(공백 없는 이름 등)가 있으면 묶지 않는다. nowrap 안에서는 overflow-wrap도 깨지지 않아 칸을 넘친다.
+      if (words.slice(-tailWords).some((w) => w.length > LONG_TOKEN)) return escapeHtml(sentence);
       const head = words.slice(0, -tailWords).join(" ");
       const tail = words.slice(-tailWords).join(" ");
       return `${escapeHtml(head)} <span style="white-space:nowrap;">${escapeHtml(tail)}</span>`;
@@ -149,9 +154,9 @@ function headerHtml(brand, locale) {
 
 function titleHtml(text, premium = false) {
   if (premium) {
-    return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><h1 class="rl-title rl-title-p" style="margin:0;font-family:${FONT};font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.6px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text, 3)}</h1></td></tr>`;
+    return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><h1 class="rl-title rl-title-p" style="margin:0;font-family:${FONT};font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.6px;color:#191f28;word-break:keep-all;overflow-wrap:anywhere;">${meaningBreakHtml(text, 3)}</h1></td></tr>`;
   }
-  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text)}</h1></td></tr>`;
+  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;overflow-wrap:anywhere;">${meaningBreakHtml(text)}</h1></td></tr>`;
 }
 
 // Visual Slot (premium 전용, 본문 위 브랜드 면). 이미지 없이 표 셀 배경색·텍스트 글리프만 쓴다.

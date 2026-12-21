@@ -6795,6 +6795,130 @@
     "notice": 10.4,
     "info": 6.53
    }
+  },
+  {
+   "name": "carelog-long-welcome-en-minimal",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "meta": 5.84,
+    "notice": 6.69
+   }
+  },
+  {
+   "name": "carelog-long-welcome-en-minimal",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "meta": 6.53,
+    "notice": 10.4
+   }
+  },
+  {
+   "name": "carelog-long-welcome-en-minimal",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "meta": 5.84,
+    "notice": 6.69
+   }
+  },
+  {
+   "name": "carelog-long-welcome-en-minimal",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "meta": 6.53,
+    "notice": 10.4
+   }
+  },
+  {
+   "name": "carelog-long-welcome-en-premium",
+   "width": 320,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "meta": 5.84,
+    "notice": 6.69,
+    "slot": 7.43
+   }
+  },
+  {
+   "name": "carelog-long-welcome-en-premium",
+   "width": 320,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 320,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "meta": 6.53,
+    "notice": 10.4,
+    "slot": 11.12
+   }
+  },
+  {
+   "name": "carelog-long-welcome-en-premium",
+   "width": 375,
+   "scheme": "light",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 16.56,
+    "body": 7.11,
+    "meta": 5.84,
+    "notice": 6.69,
+    "slot": 7.43
+   }
+  },
+  {
+   "name": "carelog-long-welcome-en-premium",
+   "width": 375,
+   "scheme": "dark",
+   "overflowX": false,
+   "scrollW": 375,
+   "codeLines": null,
+   "orphans": [],
+   "minContrast": {
+    "title": 15.34,
+    "body": 11.56,
+    "meta": 6.53,
+    "notice": 10.4,
+    "slot": 11.12
+   }
   }
  ],
  "premiumRows": [
