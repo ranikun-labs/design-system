@@ -1,6 +1,24 @@
 {
  "generatedBy": "measure-v2.js",
  "browser": "158.0.8127.36",
+ "widths": [
+  320,
+  360,
+  390,
+  430,
+  768,
+  1024,
+  1440
+ ],
+ "pages": [
+  "dev-ai-landing",
+  "finance-home",
+  "carelog-schedule"
+ ],
+ "langs": [
+  "ko",
+  "en"
+ ],
  "config": {
   "targets": [
    "dev-ai-landing",
