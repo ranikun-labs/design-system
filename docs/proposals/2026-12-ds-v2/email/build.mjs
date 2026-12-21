@@ -46,6 +46,25 @@ for (const product of Object.keys(BRANDS)) {
   }
 }
 
+// premium 변형: out/premium/ 아래 같은 파일 규칙으로 생성한다. minimal 결과(out/ 루트)는 바이트 동일하게 둔다.
+const PREMIUM_ITEMS = {};
+let premiumCount = 0;
+for (const product of Object.keys(BRANDS)) {
+  mkdirSync(join(OUT, "premium", product), { recursive: true });
+  for (const type of TYPE_IDS) {
+    for (const locale of ["ko", "en"]) {
+      const spec = SAMPLE_VARS[type].type ? SAMPLE_VARS[type] : { type, vars: SAMPLE_VARS[type] };
+      const r = renderEmail({ product, type: spec.type, locale, vars: spec.vars, options: { variant: "premium" } });
+      const base = `${type}-${locale}`;
+      writeFileSync(join(OUT, "premium", product, `${base}.html`), r.html, "utf8");
+      writeFileSync(join(OUT, "premium", product, `${base}.txt`), r.text, "utf8");
+      PREMIUM_ITEMS[`${product}|${type}|${locale}`] = { subject: r.subject, html: r.html, text: r.text, file: `premium/${product}/${base}.html`, textFile: `premium/${product}/${base}.txt` };
+      premiumCount += 1;
+    }
+  }
+}
+writeFileSync(join(OUT, "premium", "manifest.js"), "window.EMAIL_BUILD_PREMIUM = " + JSON.stringify({ items: PREMIUM_ITEMS }).replace(/</g, "\\u003c") + ";\n", "utf8");
+
 const data = {
   products: Object.fromEntries(Object.values(BRANDS).map((b) => [b.id, { name: b.serviceName, nameStatus: b.nameStatus, colorStatus: b.colorStatus, colorBasis: b.colorBasis, sources: b.sources, strong: b.light.strong, subtle: b.light.subtle }])),
   types: TYPE_IDS,
@@ -53,4 +72,4 @@ const data = {
 };
 const js = "window.EMAIL_BUILD = " + JSON.stringify(data).replace(/</g, "\\u003c") + ";\n";
 writeFileSync(join(OUT, "manifest.js"), js, "utf8");
-console.log(`built ${count} email variants (3 products x ${TYPE_IDS.length} types x ko/en) into ${OUT}`);
+console.log(`built ${count} minimal + ${premiumCount} premium email variants (3 products x ${TYPE_IDS.length} types x ko/en) into ${OUT}`);

@@ -1,0 +1,15 @@
+Finance
+
+베타 신청이 승인됐어요
+
+아래 링크에서 가입을 이어서 진행해 주세요.
+
+가입 이어가기: https://example.com/invite#t=sample_TOKEN-1
+
+유효시간: 72시간, 한 번만 사용할 수 있어요
+
+신청하지 않으셨다면 이 메일을 무시해 주세요.
+
+문의: support@example.com
+
+이 메일은 Finance에서 자동으로 보냈어요.

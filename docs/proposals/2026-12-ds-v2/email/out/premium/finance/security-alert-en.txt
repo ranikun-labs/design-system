@@ -1,0 +1,15 @@
+Finance
+
+New device sign-in
+
+Your account was signed in at 2026-12-21 09:00 from Example Browser on Linux.
+
+Time: 2026-12-21 09:00
+Device: Example Browser on Linux
+Location: 서울
+
+If this was not you, change your password and review the devices you signed in on.
+
+Review account: https://example.com/security
+
+This email was sent automatically by Finance.
