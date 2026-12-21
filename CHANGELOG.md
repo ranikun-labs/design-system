@@ -2,6 +2,12 @@
 
 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
 
+## Unreleased (RPL-148 문서 Drift 정정): 공통 React UI 게시 상태·규칙 개수·게이트 범위·외부 Skill 상태를 실제 사실로 맞춤 (patch 후보)
+
+- **해결할 문제:** 문서마다 react-ui 게시 상태(게시 전/게시됨), 규칙 개수(7/8), 게이트 범위("전체 게이트"), 외부 Skill 상태가 달라 AI가 잘못 판단할 수 있었다.
+- **바꾼 것(사실 정정):** `packages/react-ui` README·PUBLISHING·CHANGELOG의 0.2.0 게시 상태, CHANGELOG의 `aria-busy` 설명(코드에서 제거됨), `AI_START_HERE` §2 규칙 개수, §8 게이트 범위, 외부 Skill 상태, `products.md` 게시 현황.
+- **바꾸지 않은 것:** 승격 기준, 검사 강도, 토큰, 규칙 본문, 게이트 스크립트 이름, 제품 저장소.
+
 ## Unreleased (RPL-148): AI_START_HERE에 공통 React UI·Theme 사용 안내를 더하고 react-product-foundation의 오래된 설명을 바로잡음 (patch 후보, 버전 표기는 릴리스 때)
 
 - **해결할 문제:** AI가 `@ranikun-labs/react-ui`와 Theme 파일의 존재를 이 문서에서 알 수 없었고, react-product-foundation을 "공통 컴포넌트"로 읽을 수 있었다.

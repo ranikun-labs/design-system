@@ -4,8 +4,8 @@
 적용 버전을 바꾸면 이 표도 함께 갱신하세요.
 
 - 표기: "미적용"은 해당 HEAD에서 v1.0.0을 적용한 흔적이 없다는 뜻입니다.
-- 정본 버전: **v1.1.8** (`VERSION`). v1.0.0 원본에 v1.1 규칙 층 `docs/rules/`(정식 규칙 8개)과 움직임 시간 토큰 3개(`motion.duration.*`)를 더한 판입니다. 토큰 값·이름은 v1.0.0과 같습니다.
-- 소비 방식: 임시로 수작업 복사합니다. 이 정본 대비 Drift 검사는 없습니다(계획). carelog-fe에는 Finance 복사본 대비 Drift 시험이 있습니다. 패키지 배포는 하지 않습니다. 자세한 내용은 `README.md` "소비 방식"을 보세요.
+- 정본 버전: **v1.1.8** (`VERSION`). v1.0.0 원본에 v1.1 규칙 층 `docs/rules/`(정식 규칙 7개 파일)과 움직임 시간 토큰 3개(`motion.duration.*`)를 더한 판입니다. 토큰 값·이름은 v1.0.0과 같습니다.
+- 소비 방식: 공통 React UI(`@ranikun-labs/react-ui`)는 GitHub Packages(비공개)에 게시되어 있고, 제품은 자기 `package.json` 의존으로 설치합니다. 이 정본 대비 Drift 검사는 없습니다(계획). carelog-fe에는 Finance 복사본 대비 Drift 시험이 있습니다. 공개 배포는 하지 않습니다. 자세한 내용은 `README.md` "소비 방식"을 보세요.
 - 확인 시점: 2026-12-08(제품 2곳 재확인, 읽기 전용 `git fetch origin` 후 `origin/dev`의 `src/styles/globals.css` 머리 주석과 HEAD). 2026-11-24 기록은 아래에 남겨 둡니다.
 
 ## 적용 현황
@@ -19,7 +19,10 @@
 | Carelog | carelog-fe dev `ba28587` (2026-12-08 재확인, origin/dev HEAD) | carelog · light/dark · compact (brand.carelog Teal) | 헤더 표기 v1.0.0(머리 주석 "Foundation v1.0.0 — Carelog"). 토큰 값 적용은 미검증(NOT_RUN) | `c4d67d49…` (2026-11-24 기록) |
 | Carelog (2026-11-24 기록) | carelog-fe dev `963f173` (PR #37 병합) | 위와 같음 | v1.0.0 (2026-11-24 기록, 재확인 안 함) | `c4d67d49…` |
 | Carelog | carelog-fe main `c4d67d49` (2026-11-24 기록) | 위와 같음 | **미적용** (2026-11-24 기준). 2026-12-08에는 main을 확인하지 않아 UNKNOWN | `c4d67d49…` |
-| React 공통 | react-product-foundation main `0b821ea1` | 해당 없음 (이관 단계) | **미적용** (v1.0.0 표기 없음) | `0b821ea1…` |
+| React 공통 | react-product-foundation main `0b821ea1` | 해당 없음 (Starter 정본. 이관 단계 표기는 옛 설명, 공통 React UI 정본은 이 저장소 `packages/react-ui`) | **미적용** (v1.0.0 표기 없음) | `0b821ea1…` |
+
+- **공통 React UI 게시 상태(`packages/react-ui`):** 0.2.0은 private GitHub Packages에 게시되어 있습니다 [Owner 제공, 2026-12-21 레지스트리 GET 200 기록. 이 세션에서 직접 재확인하지 못함(NOT_RUN). 게시 run ID 미기록]. StateView는 미게시 후보이며 게시는 Owner Gate입니다.
+- **제품별 의존 현황:** Finance·Carelog가 0.1.0 Card를 쓴다는 기록은 있으나, 이 세션의 로컬 체크아웃 `package.json`에서는 `@ranikun-labs/react-ui` 문자열을 확인하지 못했습니다(UNKNOWN). 제품 `package.json`이 정본이며 재확인은 각 제품 Writer 책임입니다. Dev AI `/connect` Pilot 연결 PR 번호는 이 저장소에서 확인하지 못했습니다(UNKNOWN).
 
 - **2026-12-08 재확인(읽기 전용):** Finance `origin/dev` `17d0076`(2026-12-08 커밋), Carelog `origin/dev` `ba28587`(2026-12-08 커밋). 두 머리 주석 모두 "Foundation v1.0.0"이고 v1.1.x 표기는 없습니다. 토큰 값 대조와 움직임 토큰(`motion.duration.*`) 적용 여부는 NOT_RUN입니다. 제품 저장소는 수정하지 않았습니다.
 - **Carelog Teal 확정(2026-12-09, Owner):** 브랜드 Teal이 확정됐습니다. 근거는 canon `carelog-architecture` `4e777ac`의 `contracts/carelog-brand-color.md`(PR #14)이고, 구현 기준은 carelog-fe dev `606d3be`입니다. carelog-fe main은 근거로 쓰지 않습니다.

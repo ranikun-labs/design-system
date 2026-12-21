@@ -1,5 +1,3 @@
-94397fc6e950c5b036a906fe2844e313d0532ca506fef9810e2fa443b0a1656c  ./AI_START_HERE.md
-8e875d5fbcf9049779cb94fa74bff1594f650a2dc608d2cabf1d72cb5158f1cd  ./CHANGELOG.md
 a9a0b6c4434f6c0c0bf5651045dac4210329b4d0467b18ab94b290874b34a4bf  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
 926797c4cb823d64bc2704431d24e1b2cad8948839283cb507f662e1ace2311e  ./docs/02-foundation.md
@@ -232,3 +230,5 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 2f9ba3aca644c957a7946bf2e420637b90cde749934bab7a4dc141d80d3062ff  ./verification/token-compare.md
 6d1bfc19441e0f7f2112e8adf564a9a8230bea3406d737adf98f6698f4c7306e  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
+9ad7d9ed669c1fe0db37cf0cbb411b033b760cb32304e9c5b4b0fd8d8ccffbae  ./AI_START_HERE.md
+fa43189569c4545c479ac320ced254b8db12a47e7a25ed9f01e8f7a01c8f9930  ./CHANGELOG.md

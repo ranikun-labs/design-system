@@ -16,7 +16,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 |---|---|---|
 | 1 | `tokens/*.tokens.json` + `tokens/README.md` | 값의 정본(DTCG 2025.10). **동결**(v1.1.0은 `motion.duration.*` 3개 추가만). 바꾸려면 근거와 영향부터 Owner에게. 기준선 `verification/tokens-baseline.json` |
 | 2 | `docs/02-foundation.md` | 계층, 해석 순서, 네이밍, 레이어, 스케일, 타이포 역할, §7 행동 강도(세 질문), §10 표현 강도(B·C) |
-| 3 | `docs/rules/README.md` → `docs/rules/*.md` | **v1.1 정식 규칙 8개:** 저장 결과와 다음 행동, 움직임(시간·감소 모드·화면 요소 전환·화면 이동), 반응형 레이아웃, UX 문구, 날짜 표기, 넓은 화면 두 칸 동작, 장식 그래픽(`decoration.md`, 빈 화면·온보딩·제품 소개·프로모션 전용 화면에만 허용). 각 문서의 "다음 단계 계획(비규범)" 절은 규칙이 아니야 |
+| 3 | `docs/rules/README.md` → `docs/rules/*.md` | **v1.1 정식 규칙 7개 파일(규칙 행 8개, `motion.md`에 2개 규칙):** 저장 결과와 다음 행동, 움직임(시간·감소 모드·화면 요소 전환·화면 이동), 반응형 레이아웃, UX 문구, 날짜 표기, 넓은 화면 두 칸 동작, 장식 그래픽(`decoration.md`, 빈 화면·온보딩·제품 소개·프로모션 전용 화면에만 허용). 각 문서의 "다음 단계 계획(비규범)" 절은 규칙이 아니야 |
 | 4 | `docs/05-specs.md` | Button, Modal, Checkbox·Status Display·Select Chip, 기록 흐름(§3b), Guest 복귀(§3c), 초안 충돌(§4), Carelog 상태·시간(§5) |
 | 5 | `docs/04-guidelines.md` | 문구·용어, 날짜·숫자, 반응형(권고), 리터럴 예외 |
 | 6 | `docs/06-qa-checklist.md` | 44항목. 자동 판정과 사람 판정 구분 |
@@ -79,8 +79,8 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 - **Theme:** `themes/theme.{finance,carelog}.{light,dark}.css`야. `scripts/theme-gen.mjs`가 토큰에서 생성하니 손으로 고치지 마. 선택자는 `[data-product][data-mode]`이고 규칙은 `themes/theme-contract.md`에 있어.
 - **Tailwind v4:** `packages/react-ui/theme-bridge.css`가 Theme 변수를 Tailwind 토큰 클래스로 이어 줘.
 - **후보는 정본이 아니야:** `pilots/devai-candidate/`는 Dev AI Theme 후보야. 승인 전에는 따라 쓰지 마.
-- **제품이 이미 쓰는지:** 각 제품의 `package.json`에서 먼저 확인해. `products.md`는 아직 react-ui 기준으로 갱신되지 않았어(후속 갱신 예정). 작성 시점 2026-12-21: Finance·Carelog는 react-ui 0.1.0의 Card 사용, Dev AI는 아직 의존하지 않음.
-- **작업 방법:** AI 디자인 Skill은 공개 저장소 `ranikun-labs/oh-my-ai`의 `skills/design/`에 있어. Skill은 "어떻게 일할지"이고, 무엇이 맞는지는 이 저장소의 문서·토큰이 정본이야.
+- **제품이 이미 쓰는지:** 각 제품의 `package.json`에서 먼저 확인해. `products.md`에 2026-12-21 기준 react-ui 게시 상태를 적었어. 제품 의존은 각 제품 `package.json`이 정본이고, 이 세션 로컬 체크아웃에서는 Finance·Carelog의 react-ui 의존을 확인하지 못했어(UNKNOWN). Dev AI 의존은 확인하지 않았어.
+- **작업 방법:** 외부 사용자용 AI 디자인 Skill은 **입출력 계약 초안 · 실행 경로 없음 · 공개·활성화 보류** 상태야. `ranikun-labs/oh-my-ai`의 `skills/design/` 존재는 이 작업 세션에서 확인하지 못했어(UNKNOWN). Skill은 "어떻게 일할지"이고, 무엇이 맞는지는 이 저장소의 문서·토큰이 정본이야.
 - 공통 UI에 없는 요소가 필요하면 §7 기준으로 올려. 제품 안에 복사본을 새로 만들지 마.
 
 ## 7. 새 요소를 공통에 올리는 기준
@@ -93,7 +93,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 ## 8. 검증 실행
 
 ```
-bash verification/run-gate.sh        # 전체 게이트. exit 0만 PASS
+bash verification/run-gate.sh        # check.py·qa_static.py·interaction-test.js만 실행(시안·preview 검사). react-ui는 .github/workflows/react-ui.yml이 따로 검증. exit 0만 PASS
 bash verification/fault-inject.sh    # 게이트가 실패를 잡는지 확인(임시 복사본에서)
 ```
 
