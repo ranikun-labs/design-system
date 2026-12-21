@@ -272,7 +272,7 @@ function finance() {
 .after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 /* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular), 쉼표 뒤에서만 줄바꿈. 문구 불변 */
 .after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
-/* 3차: 320~389 구간 제목 22/30(보조 조정 후보, 토큰 24/32 이탈이므로 Owner 확인) */
+/* 3차: 320~389 구간 제목 22/30 = page-title compact 값(responsive-content-layout §3.2). Owner 확인 필요 */
 @media (max-width: 389px) { .after .fh1 { font-size: 22px; line-height: 30px; } }
 /* 공통 장치 */
 .eyebrow .t { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--color-brand-deep); letter-spacing: 0.04em; }

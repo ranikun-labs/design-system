@@ -3,11 +3,11 @@ d57541caa87e9d0d01a03776134e2d03b160996981756c8c57df8cd54286c392  ./README.md
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
 950e00e39a31f07f32e6f98106c1ae2f4a8657894f2566391c91061dcffd58a2  ./content/design/rule-execution-map.md
-b24f280b69e0a127c96ed099548ea331ab2badadc47cd2c0bf8d8faf26cb697a  ./content/mockups-v2/RESULTS.md
-a42d9c4185c3ed8df0dfbb5a8ad2fa90bf879bcbbd34dc6c617a643d15de30e9  ./content/mockups-v2/build.js
+2601e16ba4f72cdccfcf9a5d2e84e3530bad6ae8cfecd0cb538baef9844b7df2  ./content/mockups-v2/RESULTS.md
+2c8d3c027707a3968406630cbbb0b0b66d59f6ca1b60677d53064f114983d07d  ./content/mockups-v2/build.js
 d159b59d523047b45e477c86d9d5fad4022034ef50d52162a4e85fb298f09da1  ./content/mockups-v2/carelog-schedule.html
 1248385440e83c4781b44c141e094b1f57c30c2257f27cf2f16d7072cd95b812  ./content/mockups-v2/dev-ai-landing.html
-20bad80e6441f8080eb6aed424ba7ae21cb502f53ba4d6cfbeb11f5a055a2b75  ./content/mockups-v2/finance-home.html
+ae47b6800857265aa437aac40a38dc1f3fc907f7b64d5572124dd5c36f17abe1  ./content/mockups-v2/finance-home.html
 a69eb9f5af58c660abf86abd3c74d523114ce988a95904f5db0cf1c3d46a0332  ./content/mockups-v2/index.html
 c70c347ee43e9acc66b4d30fe522473bd2ea14d1f4d44ee6d26139ff76cb20ea  ./content/mockups-v2/measure-v2.js
 588341455f08a63b37ff5e740b3e705daa1a34805813c1c23356ef5187f3502a  ./content/mockups-v2/mock.css
@@ -34,6 +34,7 @@ aa7b3d06e8c1aa6fb7ecf6af520cdd753119f6a9425765905360e5c2c9c883b1  ./content/rese
 f27c2a4f924717e7aaad519ef5a65d9f4b0e4c1895af52e8c04f6d02960356e0  ./content/research/psd/track-l.md
 c7341b5140056d55115a9ec0ece2199b886dc8f018e869764eecce0dfa7b929b  ./content/research/psd/track-m.md
 6e0882e7bf5fe8dcf5cc3273e012dc50458b6d4addb0a5d9e2bfabddcfc34d7c  ./content/research/psd/track-n.md
+b28e5ac12bc9278f46dac77d950ce8022d90dab5595be2bd5a7466c292c603cb  ./content/research/psd/workflow-reuse-check.md
 5858e6fe7904a93d886fb33c9871c5d94dc919614d2a17ef5db1c664fe4062b3  ./content/research/ranikun-gap.md
 afbccdfa2b3087fa7b10ef05d1916f68b5a48b50d6eabe032bdf5db92abc38e4  ./content/research/sources.md
 351afa325fbe3e6a84da96a7503e2557b006317a4a97b191d5000b7b9c9c8b25  ./content/research/workflows.md
@@ -53,7 +54,7 @@ efdd96159718c836a09c56ad58ad0eb8bc37ea6618138119d056c3893744cfe0  ./content/resp
 6387a2a249452125666066b6682f3adbe09c82c5c1af1bc27a4357e42bbb98fc  ./content/roadmap.md
 92adae3cb2b262f811e1d5e83bbc4021666f52a410dbdd6c40db08dde1de45df  ./content/rpf-starter-optional-ui.md
 180e9332d1580058d97187c87e46cbffa9e55d059d389cc11f3c4bd3662af0fe  ./content/string-a11y-fixes.md
-cc35963050c3f12f4025378054e107c9f4b7254a69710d0b0aaa8028e8862ae9  ./content/summary.md
+4dea1363ebb53d40d9d906da3d1b9b00f6bb9de16f057795aa924f3e872074fa  ./content/summary.md
 d74017aee18a579b6a40fe63bb2306d3fd7dd952103806a5919f415d15c7bb93  ./content/verify.js
 70405c3960799ed65c3292730cb23b3f37e4dbe103ab9fa6bbbe04c0f1af21f0  ./detail/arch-layers.png
 92f20ccb1d047ba38af8a87b0e00f4ba8e7f42ef72e40e3833635848e0011a82  ./detail/detailed-design.md
@@ -114,7 +115,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-832c22f3ce5c6cad23bf4ba6ee6a485bff9261d3caed1159e0c494011a82f1a6  ./index.html
+f7bafe05b03707466980575d496f6145db51fee9efeebd03ac787b8d87f26036  ./index.html
 e7e2f5108133fda59ca174eb8ecb5389b4daed7cbeddeffd45fcf76b4552b51d  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
