@@ -1,0 +1,136 @@
+// node --test email/render.test.mjs  (의존성 0, 내장 node:test 사용)
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { renderEmail, escapeHtml, validateHttpsUrl, EmailTemplateError } from "./render.mjs";
+import { PRODUCT_IDS } from "./brands.mjs";
+
+const CODE = "482913";
+const codeVars = { method: "code", codeLength: 6, code: CODE, expiresMinutes: 10, supportContact: "support@example.com" };
+
+test("escaping: 텍스트와 속성 값에서 HTML 특수문자를 이스케이프한다", () => {
+  assert.equal(escapeHtml(`<script>"'&`), "&lt;script&gt;&quot;&#39;&amp;");
+  const r = renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "<script>alert(1)</script>", body: `a "b" & c's` } });
+  assert.ok(!r.html.includes("<script>alert"), "script 태그가 그대로 나오면 안 됨");
+  assert.ok(r.html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+  assert.ok(r.html.includes("a &quot;b&quot; &amp; c&#39;s"));
+});
+
+test("URL 거부: javascript:, data:, http:, 자격증명, 따옴표, 공백, 제어문자", () => {
+  const bad = [
+    "javascript:alert(1)",
+    "data:text/html,<b>x</b>",
+    "http://example.com/x",
+    "https://user:pw@example.com/",
+    'https://example.com/"onclick=',
+    "https://example.com/ a",
+    "https://example.com/\u0007",
+    "https://example.com/'x",
+    "not a url",
+  ];
+  for (const u of bad) assert.throws(() => validateHttpsUrl(u, "verifyUrl"), EmailTemplateError, u);
+});
+
+test("URL 허용: https 정상 URL, 허용 호스트 목록, 토큰 fragment 요구", () => {
+  assert.equal(validateHttpsUrl("https://example.com/verify?x=1", "verifyUrl"), "https://example.com/verify?x=1");
+  assert.throws(() => validateHttpsUrl("https://evil.example.net/", "verifyUrl", { allowedHosts: ["example.com"] }), EmailTemplateError);
+  assert.equal(validateHttpsUrl("https://example.com/invite#t=abc_DEF-1", "inviteUrl", { fragment: "#t=" }).length > 0, true);
+  assert.throws(() => validateHttpsUrl("https://example.com/invite", "inviteUrl", { fragment: "#t=" }), EmailTemplateError);
+});
+
+test("제목·preheader CRLF injection 거부", () => {
+  assert.throws(() => renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "안녕\r\nBcc: a@example.com", body: "본문" } }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "제목", body: "줄\n바꿈" } }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "a\u2028b", body: "본문" } }), EmailTemplateError);
+});
+
+test("필수 변수 누락: 명확한 오류, 오류 메시지에 인증번호 값이 없다", () => {
+  let err;
+  try {
+    renderEmail({ product: "carelog", type: "verify", locale: "ko", vars: { method: "code", codeLength: 6, expiresMinutes: 10 } });
+  } catch (e) {
+    err = e;
+  }
+  assert.ok(err instanceof EmailTemplateError);
+  assert.match(err.message, /code/);
+  assert.ok(!err.message.includes(CODE));
+  // 코드 값이 들어왔지만 길이가 다르면 값 없이 실패
+  try {
+    renderEmail({ product: "carelog", type: "verify-code", locale: "ko", vars: { method: "code", ...codeVars, code: "12345" } });
+    assert.fail("길이 불일치가 통과하면 안 됨");
+  } catch (e) {
+    assert.ok(e instanceof EmailTemplateError);
+    assert.ok(!e.message.includes("12345"));
+  }
+});
+
+test("빈 값을 조용히 채우지 않는다 (필수 공백)", () => {
+  assert.throws(() => renderEmail({ product: "devai", type: "beta-invite", locale: "ko", vars: { inviteUrl: "https://example.com/i#t=ab", expiresHours: 24, supportContact: "   " } }), EmailTemplateError);
+});
+
+test("text에 code와 유효시간이 포함된다, HTML에도 코드가 있다", () => {
+  const r = renderEmail({ product: "carelog", type: "verify", locale: "ko", vars: codeVars });
+  assert.ok(r.text.includes(CODE));
+  assert.ok(r.text.includes("10분"));
+  assert.ok(r.html.includes(CODE));
+  const en = renderEmail({ product: "finance", type: "verify", locale: "en", vars: codeVars });
+  assert.ok(en.text.includes(CODE) && en.text.includes("10 minutes"));
+});
+
+test("링크 변형: CTA와 plain text 링크가 같은 https URL을 쓴다", () => {
+  const url = "https://example.com/verify?t=abc123";
+  const r = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: url, expiresMinutes: 30 } });
+  assert.ok(r.html.includes(`href="${url}"`));
+  assert.ok(r.text.includes(url));
+  assert.ok(r.html.includes("<!--[if mso]><v:roundrect"), "Outlook VML 포함");
+});
+
+test("console 호출 0건 (spy)", async () => {
+  const calls = [];
+  const methods = ["log", "info", "warn", "error", "debug", "trace"];
+  const orig = {};
+  for (const m of methods) {
+    orig[m] = console[m];
+    console[m] = (...a) => calls.push([m, a]);
+  }
+  try {
+    for (const p of PRODUCT_IDS) renderEmail({ product: p, type: "verify", locale: "ko", vars: codeVars });
+    assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { ...codeVars, code: "" } }));
+  } finally {
+    for (const m of methods) console[m] = orig[m];
+  }
+  assert.equal(calls.length, 0);
+});
+
+test("15개 이상 조합 렌더 성공: 제품 3 × 유형 6 변형 × ko/en", () => {
+  const vars = {
+    "verify-code": { type: "verify", vars: codeVars },
+    "verify-link": { type: "verify", vars: { method: "link", verifyUrl: "https://example.com/v?x=1", expiresMinutes: 10 } },
+    welcome: { type: "welcome", vars: { displayName: "테스터" } },
+    "beta-invite": { type: "beta-invite", vars: { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" } },
+    "security-alert": { type: "security-alert", vars: { eventTime: "2026-12-21 09:00", deviceName: "Example Browser on Linux", locationText: "서울" } },
+    notice: { type: "notice", vars: { title: "예약이 내일 오전 9시예요", body: "잊지 않도록 미리 확인해 보세요.", ctaLabel: "확인하기", ctaUrl: "https://example.com/n" } },
+  };
+  let n = 0;
+  for (const p of PRODUCT_IDS)
+    for (const [, spec] of Object.entries(vars))
+      for (const locale of ["ko", "en"]) {
+        const r = renderEmail({ product: p, type: spec.type ?? "x", locale, vars: spec.vars ?? spec });
+        assert.ok(r.html.startsWith("<!doctype html>") && r.text.length > 0 && r.subject && r.preheader);
+        n += 1;
+      }
+  assert.equal(n, 36);
+});
+
+test("다크 모드 CSS는 head 스타일에만 있고 본문 style 블록은 없다", () => {
+  const r = renderEmail({ product: "carelog", type: "verify", locale: "ko", vars: codeVars });
+  const headEnd = r.html.indexOf("</head>");
+  assert.ok(r.html.indexOf("prefers-color-scheme: dark") < headEnd);
+  assert.equal((r.html.match(/<style/g) || []).length, 1);
+  assert.ok(!/<script/i.test(r.html));
+});
+
+test("알 수 없는 제품·유형·언어는 거부", () => {
+  assert.throws(() => renderEmail({ product: "unknown", type: "notice", locale: "ko", vars: {} }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "devai", type: "nope", locale: "ko", vars: {} }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "devai", type: "notice", locale: "jp", vars: {} }), EmailTemplateError);
+});
