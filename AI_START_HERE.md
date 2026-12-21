@@ -79,7 +79,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 - **Theme:** `themes/theme.{finance,carelog}.{light,dark}.css`야. `scripts/theme-gen.mjs`가 토큰에서 생성하니 손으로 고치지 마. 선택자는 `[data-product][data-mode]`이고 규칙은 `themes/theme-contract.md`에 있어.
 - **Tailwind v4:** `packages/react-ui/theme-bridge.css`가 Theme 변수를 Tailwind 토큰 클래스로 이어 줘.
 - **후보는 정본이 아니야:** `pilots/devai-candidate/`는 Dev AI Theme 후보야. 승인 전에는 따라 쓰지 마.
-- **제품이 이미 쓰는지:** 제품별 사용 버전과 적용 상태는 이 문서에 적지 않아. 각 제품의 `package.json`과 `products.md`로 확인해(작성 시점 2026-12-21: Finance·Carelog는 react-ui 0.1.0의 Card 사용, Dev AI는 아직 의존하지 않음).
+- **제품이 이미 쓰는지:** 각 제품의 `package.json`에서 먼저 확인해. `products.md`는 아직 react-ui 기준으로 갱신되지 않았어(후속 갱신 예정). 작성 시점 2026-12-21: Finance·Carelog는 react-ui 0.1.0의 Card 사용, Dev AI는 아직 의존하지 않음.
 - **작업 방법:** AI 디자인 Skill은 공개 저장소 `ranikun-labs/oh-my-ai`의 `skills/design/`에 있어. Skill은 "어떻게 일할지"이고, 무엇이 맞는지는 이 저장소의 문서·토큰이 정본이야.
 - 공통 UI에 없는 요소가 필요하면 §7 기준으로 올려. 제품 안에 복사본을 새로 만들지 마.
 
