@@ -53,7 +53,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 | finance-harness-docs | `855053fa9c1782a9f557f734a0a11918e5a9320b` | Finance UX 계약(용어 "판단 기록"·"학습 노트", CTA "판단 기록 남기기"·"학습 노트로 남기기", Decision Context, Guest 복귀) |
 | finance-harness-fe | `db97f7f370276c036c8f3eea57c1b6a73bb12006` | 현재 Finance UI 문자열·DTO(Decision Context 필드 없음) |
 | carelog-fe | `c4d67d4986fb0fabcf2014e73753b19f4ce0334d` | Carelog LOCK, CustomerEvent 시간 의미 |
-| react-product-foundation | `0b821ea1a19ebe43218e074622551cf529e7f99d` | React 공통 컴포넌트(이관 단계) |
+| react-product-foundation | `0b821ea1a19ebe43218e074622551cf529e7f99d` | React 제품 시작 틀(Starter). 지금은 UI를 복사해 두고 `@ranikun-labs/react-ui`에 의존하지 않아. 공통 React UI의 정본은 이 저장소의 `packages/react-ui`야(§6a) |
 
 계약 내용은 독립 검수자(Fable·Sol)의 인용을 기준으로 반영했고, Fable Delta Review가 위 세 저장소(docs·fe·carelog-fe)와 대조해 일치를 확인했어. carelog-fe는 Architect 세션도 직접 대조했어. 구현 전에는 원문을 다시 확인하고, 이후 커밋과의 차이(Drift)를 구분해.
 
@@ -67,6 +67,21 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 6. Light·Dark, 320·375·393을 렌더해 확인해.
 7. `bash verification/run-gate.sh`를 실행하고 exit 0을 확인해.
 8. 독립 검수를 받아.
+
+## 6a. 공통 UI와 Theme 사용
+
+화면을 코드로 만들 때 UI를 새로 만들거나 복사하기 전에 아래를 먼저 확인해.
+
+- **공통 React UI:** 이 저장소의 `packages/react-ui`이고, 패키지 이름은 `@ranikun-labs/react-ui`야(GitHub Packages 비공개, ESM 전용).
+- **들어 있는 것:** `Card` 계열, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `cn`, `FOUNDATION_*` 상수, `theme-bridge.css`.
+- **필수 prop:** `Input`은 `label`, `Dialog`는 `cancelLabel`이 필수야. 정확한 목록은 `packages/react-ui/src/index.ts`와 `packages/react-ui/README.md`가 정본이야.
+- **설치와 인증:** `packages/react-ui/README.md`(소비하는 법)와 `packages/react-ui/PUBLISHING.md` §5를 따라. 여기에 복사하지 않아.
+- **Theme:** `themes/theme.{finance,carelog}.{light,dark}.css`야. `scripts/theme-gen.mjs`가 토큰에서 생성하니 손으로 고치지 마. 선택자는 `[data-product][data-mode]`이고 규칙은 `themes/theme-contract.md`에 있어.
+- **Tailwind v4:** `packages/react-ui/theme-bridge.css`가 Theme 변수를 Tailwind 토큰 클래스로 이어 줘.
+- **후보는 정본이 아니야:** `pilots/devai-candidate/`는 Dev AI Theme 후보야. 승인 전에는 따라 쓰지 마.
+- **제품이 이미 쓰는지:** 제품별 사용 버전과 적용 상태는 이 문서에 적지 않아. 각 제품의 `package.json`과 `products.md`로 확인해(작성 시점 2026-12-21: Finance·Carelog는 react-ui 0.1.0의 Card 사용, Dev AI는 아직 의존하지 않음).
+- **작업 방법:** AI 디자인 Skill은 공개 저장소 `ranikun-labs/oh-my-ai`의 `skills/design/`에 있어. Skill은 "어떻게 일할지"이고, 무엇이 맞는지는 이 저장소의 문서·토큰이 정본이야.
+- 공통 UI에 없는 요소가 필요하면 §7 기준으로 올려. 제품 안에 복사본을 새로 만들지 마.
 
 ## 7. 새 요소를 공통에 올리는 기준
 
