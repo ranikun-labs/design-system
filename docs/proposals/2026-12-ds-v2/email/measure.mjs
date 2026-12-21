@@ -28,7 +28,7 @@ const longCodeHtml = longCases["carelog-long-code-ko"];
 for (const [name, html] of Object.entries(longCases)) writeFileSync(join(OUT, "long", `${name}.html`), html, "utf8");
 
 const browser = await chromium.launch();
-const results = { browser: browser.version(), rows: [], failures: [], longCases: [] };
+const results = { browser: browser.version(), rows: [], failures: [], longCases: [], premiumRows: [], premiumFailures: [] };
 
 // 페이지 안에서 실행되는 측정 함수 (인라인 문자열로 주입)
 const MEASURE = `(() => {
@@ -46,7 +46,7 @@ const MEASURE = `(() => {
     return { lines: tops.length, last };
   };
   let tops = [];
-  const sel = { title: 'h1.rl-title', body: 'p.rl-body', code: 'div.rl-code', cta: 'a.rl-cta-a', meta: 'p.rl-meta', notice: 'td.rl-inset', info: 'td.rl-strong' };
+  const sel = { title: 'h1.rl-title', body: 'p.rl-body', code: 'div.rl-code', cta: 'a.rl-cta-a', meta: 'p.rl-meta', notice: 'td.rl-inset', info: 'td.rl-strong', slot: 'p.rl-kicker' };
   const out = { overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth, contrast: {}, orphans: [], codeLines: null, codeWidth: null };
   for (const [k, s] of Object.entries(sel)) {
     const els = [...document.querySelectorAll(s)];
@@ -77,10 +77,27 @@ for (const job of jobs) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(pathToFileURL(job.file).href, { waitUntil: "load" });
       const m = await page.evaluate(MEASURE);
-      const row = { key: job.key, width: w, scheme, overflowX: m.overflowX, scrollW: m.scrollW, minContrast: Object.fromEntries(Object.entries(m.contrast).map(([k, v]) => [k, v.min])), contrastWorst: Object.fromEntries(Object.entries(m.contrast).filter(([, v]) => v.min < 4.5).map(([k, v]) => [k, v.worst])), orphans: m.orphans, codeLines: m.codeLines };
+      const row = { variant: 'minimal', key: job.key, width: w, scheme, overflowX: m.overflowX, scrollW: m.scrollW, minContrast: Object.fromEntries(Object.entries(m.contrast).map(([k, v]) => [k, v.min])), contrastWorst: Object.fromEntries(Object.entries(m.contrast).filter(([, v]) => v.min < 4.5).map(([k, v]) => [k, v.worst])), orphans: m.orphans, codeLines: m.codeLines };
       results.rows.push(row);
       if (m.overflowX) results.failures.push({ key: job.key, width: w, scheme, type: "가로 넘침" });
       if (m.orphans.length) results.failures.push({ key: job.key, width: w, scheme, type: "끝 줄 고립", detail: m.orphans });
+    }
+  }
+}
+
+// premium 변형: 같은 조건(제품 3 × 유형 6 × ko/en × 폭 5 × 테마 2)으로 측정한다. minimal과 비교한다.
+for (const job of jobs) {
+  const pfile = join(OUT, "premium", job.p, `${job.t}-${job.l}.html`);
+  for (const scheme of SCHEMES) {
+    for (const w of WIDTHS) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.goto(pathToFileURL(pfile).href, { waitUntil: "load" });
+      const m = await page.evaluate(MEASURE);
+      const row = { variant: "premium", key: job.key, width: w, scheme, overflowX: m.overflowX, scrollW: m.scrollW, minContrast: Object.fromEntries(Object.entries(m.contrast).map(([k, v]) => [k, v.min])), contrastWorst: Object.fromEntries(Object.entries(m.contrast).filter(([, v]) => v.min < 4.5).map(([k, v]) => [k, v.worst])), orphans: m.orphans, codeLines: m.codeLines };
+      results.premiumRows.push(row);
+      if (m.overflowX) results.premiumFailures.push({ key: job.key, width: w, scheme, type: "가로 넘침" });
+      if (m.orphans.length) results.premiumFailures.push({ key: job.key, width: w, scheme, type: "끝 줄 고립", detail: m.orphans });
     }
   }
 }
@@ -112,6 +129,30 @@ await shot(join(OUT, "devai", "verify-code-ko.html"), 1280, "light", "devai-veri
 await shot(join(OUT, "devai", "verify-code-ko.html"), 320, "light", "devai-verify-code-ko-w320-light.png");
 for (const p of PRODUCTS) await shot(join(OUT, p, "verify-code-ko.html"), 375, "light", `compare-${p}-verify-code-ko-w375-light.png`);
 
+// Minimal vs Premium 비교 쌍: 제품 3 × 유형 3(인증 인증번호형·환영·초대), w375 Light ko, deviceScaleFactor 2
+mkdirSync(join(SHOTS, "premium"), { recursive: true });
+const page2 = await browser.newPage({ deviceScaleFactor: 2 });
+const shot2 = async (file, width, scheme, name, { stripBg = false } = {}) => {
+  await page2.setViewportSize({ width, height: 900 });
+  await page2.emulateMedia({ colorScheme: scheme });
+  await page2.goto(pathToFileURL(file).href, { waitUntil: "load" });
+  if (stripBg) await page2.addStyleTag({ content: "*{background:none !important;background-color:transparent !important;}" });
+  await page2.screenshot({ path: join(SHOTS, "premium", name), fullPage: true });
+};
+for (const p of PRODUCTS) for (const t of ["verify-code", "welcome", "beta-invite"]) {
+  await shot2(join(OUT, p, `${t}-ko.html`), 375, "light", `pair-${p}-${t}-ko-w375-light-minimal.png`);
+  await shot2(join(OUT, "premium", p, `${t}-ko.html`), 375, "light", `pair-${p}-${t}-ko-w375-light-premium.png`);
+}
+// Dev AI 인증 1건의 추가 상태: w320, w600, Dark, 배경 차단(이미지·색 면 제거 상태)
+for (const v of [["minimal", join(OUT, "devai", "verify-code-ko.html")], ["premium", join(OUT, "premium", "devai", "verify-code-ko.html")]]) {
+  await shot2(v[1], 320, "light", `extra-devai-verify-code-ko-w320-${v[0]}.png`);
+  await shot2(v[1], 600, "light", `extra-devai-verify-code-ko-w600-${v[0]}.png`);
+  await shot2(v[1], 375, "dark", `extra-devai-verify-code-ko-w375-dark-${v[0]}.png`);
+  await shot2(v[1], 375, "light", `extra-devai-verify-code-ko-w375-bgblocked-${v[0]}.png`, { stripBg: true });
+}
+await page2.close();
+
+
 // Playground 로드 확인
 const pg = await browser.newPage({ deviceScaleFactor: 1 });
 const pgErrors = [];
@@ -124,7 +165,9 @@ results.playground = { ...pgInfo, pageErrors: pgErrors };
 
 await browser.close();
 results.totalRows = results.rows.length;
+results.premiumTotalRows = results.premiumRows.length;
+results.premiumFailCount = results.premiumFailures.length;
 results.failCount = results.failures.length;
 writeFileSync(join(SHOTS, "results.json"), JSON.stringify(results, null, 1), "utf8");
-console.log(JSON.stringify({ browser: results.browser, totalRows: results.totalRows, failCount: results.failCount, playground: results.playground, longCases: results.longCases.length }));
+console.log(JSON.stringify({ browser: results.browser, totalRows: results.totalRows, failCount: results.failCount, premiumTotalRows: results.premiumTotalRows, premiumFailCount: results.premiumFailCount, playground: results.playground, longCases: results.longCases.length }));
 console.log(JSON.stringify(results.failures.slice(0, 20)));
