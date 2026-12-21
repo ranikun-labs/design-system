@@ -2,15 +2,16 @@ d57541caa87e9d0d01a03776134e2d03b160996981756c8c57df8cd54286c392  ./README.md
 133d18a0d2f3d538d5152ea56401baf3726e4093405822b966a35d17be1d8fdd  ./content/content-compare.html
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
-defb7e4e06cb414c3d203faa16ba00cba3bf73391101eb1a0081cb6571e1a541  ./content/mockups-v2/RESULTS.md
-b73664e5d08a0ad68ae88aa0acc4c4b6a4f529e1c1368c8e453b14f55bd78d9b  ./content/mockups-v2/build.js
+b24f280b69e0a127c96ed099548ea331ab2badadc47cd2c0bf8d8faf26cb697a  ./content/mockups-v2/RESULTS.md
+a42d9c4185c3ed8df0dfbb5a8ad2fa90bf879bcbbd34dc6c617a643d15de30e9  ./content/mockups-v2/build.js
 d159b59d523047b45e477c86d9d5fad4022034ef50d52162a4e85fb298f09da1  ./content/mockups-v2/carelog-schedule.html
 1248385440e83c4781b44c141e094b1f57c30c2257f27cf2f16d7072cd95b812  ./content/mockups-v2/dev-ai-landing.html
-6d971d9237f672b0fde6736a9fc19d785a4f2d446b892b9c411b04f21fba9814  ./content/mockups-v2/finance-home.html
+20bad80e6441f8080eb6aed424ba7ae21cb502f53ba4d6cfbeb11f5a055a2b75  ./content/mockups-v2/finance-home.html
 a69eb9f5af58c660abf86abd3c74d523114ce988a95904f5db0cf1c3d46a0332  ./content/mockups-v2/index.html
 c70c347ee43e9acc66b4d30fe522473bd2ea14d1f4d44ee6d26139ff76cb20ea  ./content/mockups-v2/measure-v2.js
 588341455f08a63b37ff5e740b3e705daa1a34805813c1c23356ef5187f3502a  ./content/mockups-v2/mock.css
 80d72601f73306ff5f86ddd1742b8aa64099978b6e3b3c249547a715ebf96961  ./content/mockups-v2/results-r2.json
+331f6fc0c6f7b22100ee229c0bc751b96cfe8c77a46fbb875d39679c99cbe8cd  ./content/mockups-v2/results-r3.json
 4d2a801db2ee15ebb0cdf87f7dd52d149ad8552e0939fae95b30823d7b9eaaaf  ./content/mockups-v2/results.json
 f26e3a8728c91f8004e2ba7baededb93a73b11a1b6b5aef761491a63d142dd7c  ./content/mockups-v2/shots/carelog-schedule-w1440-ko.png
 8af240e4100b49f97e5041857bdebb78b3f3febb69710c611d2fa67527d307f2  ./content/mockups-v2/shots/carelog-schedule-w360-ko.png
@@ -19,6 +20,7 @@ f26e3a8728c91f8004e2ba7baededb93a73b11a1b6b5aef761491a63d142dd7c  ./content/mock
 40d4cd650f797da12e3f8367eae3744a479e3d03efd8fa99cf058d1f47259503  ./content/mockups-v2/shots/finance-home-w1440-ko.png
 61c6a0b291fd399d32aedc2796e4735b0d3c93f6977da599aec4572d1b5b0b8e  ./content/mockups-v2/shots/finance-home-w360-ko.png
 235efafcf11628e7072ef92857026c9b137c5473575b30c9a12b300d6676e8d7  ./content/mockups-v2/summary-r2.json
+09770e4e2523f65e37d2243770407b3aeada25696393500d8d660850f25402b1  ./content/mockups-v2/summary-r3.json
 9adcf065e534afe0b54eb21cd3d0b36bc1db9dd66c0e453936ee42217687cf45  ./content/mockups-v2/summary.json
 590f80bdf27ed7f6464f4cc5e0b756f407203550888b186fa3966d0c68f66a7a  ./content/png/content-compare-dark-1440.png
 59f8bb725eb5f3b2541da900617067d5e6b3799d8b1b25b31f7ab6efc4d1dff9  ./content/png/content-compare-dark-390.png

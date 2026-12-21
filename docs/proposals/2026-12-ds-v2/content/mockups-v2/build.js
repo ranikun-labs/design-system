@@ -215,6 +215,8 @@ function finance() {
   };
   // 2차 렌더: 의미 단위 묶음 span은 After 열에만 넣는다. Before 열과 법적 문구 원문은 그대로.
   const KU = { etf: '추가 매수해도 될까?', earn: '무엇일까?', loss: '확인해야 할까?' };
+  // After 열만: 금액의 천 단위 쉼표 뒤에 줄바꿈 기회(<wbr>)를 둔다. 보이는 글자는 같다.
+  const amtWrap = (v, s) => (v === 'after' ? s.replace(/(\d),(?=\d)/g, '$1,<wbr>') : s);
   const exKo = (v, k) => (v === 'after' ? EX[k][0].replace(KU[k], `<span class="ku">${KU[k]}</span>`) : EX[k][0]);
   const policyKo = (v) => (v === 'after' ? LEGAL.policy[0].replace('모르는 것으로', '<span class="ku">모르는 것으로</span>') : LEGAL.policy[0]);
   const block = (v, h1, cta, examplesCls, dynCls) => `
@@ -235,7 +237,7 @@ function finance() {
 <div class="recent-h">${T(P, 'recent-head', v, '최근 기록', 'Recent records')}</div>
 <div class="rec">
 <div class="rec-title">${T(P, 'dyn-record', v, '가상 기록: 보유 중인 가상 반도체 펀드 SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02 평가 변동 확인 질문', 'Sample record: review of the value change of the sample semiconductor fund SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02', { cls: 'dyn-val' })}</div>
-<div class="rec-amt">${T(P, 'dyn-amount', v, '가상 금액 ₩1,234,567,890,123,456원 (테스트 값)', 'Sample amount ₩1,234,567,890,123,456 (test value)', { cls: 'dyn-val' })}</div>
+<div class="rec-amt">${T(P, 'dyn-amount', v, amtWrap(v, '가상 금액 ₩1,234,567,890,123,456원 (테스트 값)'), amtWrap(v, 'Sample amount ₩1,234,567,890,123,456 (test value)'), { cls: 'dyn-val' })}</div>
 </div>`;
 
   const before = block(
@@ -268,6 +270,10 @@ function finance() {
 .after .cta { min-height: 48px; height: auto; font-size: 15px; font-weight: 700; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
 .after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
 .after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+/* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular), 쉼표 뒤에서만 줄바꿈. 문구 불변 */
+.after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
+/* 3차: 320~389 구간 제목 22/30(보조 조정 후보, 토큰 24/32 이탈이므로 Owner 확인) */
+@media (max-width: 389px) { .after .fh1 { font-size: 22px; line-height: 30px; } }
 /* 공통 장치 */
 .eyebrow .t { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--color-brand-deep); letter-spacing: 0.04em; }
 .fh1 { color: var(--color-text-strong); }
