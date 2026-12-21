@@ -71,7 +71,7 @@
 <div class="recent-h"><span class="ko t" data-m data-p="finance" data-c="recent-head" data-v="after" data-l="ko">최근 기록</span><span class="en t" data-m data-p="finance" data-c="recent-head" data-v="after" data-l="en">Recent records</span></div>
 <div class="rec">
 <div class="rec-title"><span class="ko t dyn-val" data-m data-p="finance" data-c="dyn-record" data-v="after" data-l="ko">가상 기록: 보유 중인 가상 반도체 펀드 SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02 평가 변동 확인 질문</span><span class="en t dyn-val" data-m data-p="finance" data-c="dyn-record" data-v="after" data-l="en">Sample record: review of the value change of the sample semiconductor fund SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02</span></div>
-<div class="rec-amt"><span class="ko t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="after" data-l="ko">가상 금액 ₩1,<wbr>234,<wbr>567,<wbr>890,<wbr>123,<wbr>456원 (테스트 값)</span><span class="en t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="after" data-l="en">Sample amount ₩1,<wbr>234,<wbr>567,<wbr>890,<wbr>123,<wbr>456 (test value)</span></div>
+<div class="rec-amt"><span class="ko t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="after" data-l="ko">가상 금액 <span class="nw">₩1,234,567,890,123,456원</span> (테스트 값)</span><span class="en t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="after" data-l="en">Sample amount <span class="nw">₩1,234,567,890,123,456</span> (test value)</span></div>
 </div>
 </div>
 </section>
@@ -136,6 +136,8 @@
 .after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 /* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular), 쉼표 뒤에서만 줄바꿈. 문구 불변 */
 .after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
+/* 4차: 금액 숫자 덩어리는 줄 중간에서 끊지 않는다(nowrap). 금액 줄은 라벨과 분리된 줄에 둔다 */
+.after .rec-amt .nw { white-space: nowrap; }
 /* 3차: 320~389 구간 제목 22/30 = page-title compact 값(responsive-content-layout §3.2). Owner 확인 필요 */
 @media (max-width: 389px) { .after .fh1 { font-size: 22px; line-height: 30px; } }
 /* 공통 장치 */
