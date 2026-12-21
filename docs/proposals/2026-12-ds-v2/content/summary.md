@@ -2,7 +2,7 @@
 > 상세 설계(제안, 정본 아님): `design/content-design-system.md` — 8개 영역 절차, 공통 구조 8개, 패턴 규칙, Design Skill 절차, 내부·외부 경계, 로드맵, Owner 결정.
 > 연구 산출물(요약 근거, 수정 없이 반입): `research/` — ranikun-gap·sources·workflows 3종.
 > 대표 화면 3곳 재현 시안과 측정 결과(제품 아님): `mockups-v2/index.html`, 결과 `mockups-v2/RESULTS.md`.
-> PSD 상위 체계 통합 제안(제안 문서, 정본 발효는 별도 Owner 승인): `research/psd/psd-integration.md` — Track J–N 근거 포함.
+> PSD 상위 체계 통합 제안(제안 문서, 정본 발효는 별도 Owner 승인): `research/psd/psd-integration.md` — Track J–N 근거 포함. 적용 예시: `research/psd/application-examples.md`.
 
 1. 핵심 발견: 글 규칙 정본이 이미 있다(`docs/rules/ux-writing.md`·`date-display.md`·`responsive-layout.md`). 새 정본을 만들지 않고 재사용·연결했다.
 2. 새로 더한 것 5가지: Content System 책임과 L1~L6 연결, 슬롯·반응형 길이 정책, 문자열 소유권·i18n 계약, Dev AI 화면 9개 콘텐츠 계약, 자동/경고/사람 3층 검증.
