@@ -16,8 +16,9 @@ function T(p, c, v, ko, en, o = {}) {
   return one('ko', ko) + one('en', en);
 }
 
-const head = (title) => `<!doctype html>
-<html lang="ko" data-lang="ko" data-mode="light" data-density="comfortable">
+// product는 선택 항목. 넘기면 data-product를 넣어 제품 브랜드 토큰이 적용되게 한다(없으면 기존 출력과 같다).
+const head = (title, product) => `<!doctype html>
+<html lang="ko" data-lang="ko"${product ? ` data-product="${product}"` : ''} data-mode="light" data-density="comfortable">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,8 +43,8 @@ ${lines.map((l) => `<p>${l}</p>`).join('\n')}
 <p><a href="#ko">한국어 보기</a> · <a href="#en">English 보기 (시안 번역, 제품 영문 아님 — 화면별 노트 참조)</a> · <a href="index.html">목차</a></p>
 </header>`;
 
-const page = (file, { title, styleExtra, introLines, beforeHtml, afterHtml, notesHtml, screenClass }) => {
-  const html = `${head(title)}
+const page = (file, { title, product, styleExtra, introLines, beforeHtml, afterHtml, notesHtml, screenClass }) => {
+  const html = `${head(title, product)}
 <body>
 ${intro(title, introLines)}
 <main class="compare">
@@ -338,6 +339,7 @@ function finance() {
 
   page('finance-home.html', {
     title: 'Finance 검토 홈 (/app) Before / After 재현 시안',
+    product: 'finance',
     styleExtra,
     screenClass: 'finance-screen',
     introLines: [
