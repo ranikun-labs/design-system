@@ -8,12 +8,12 @@
 
 ### 추가
 
-- `StateView`(타입 `StateViewProps`, `StateViewAction`): 로딩·빈 화면·오류를 "현재 상태 + 설명 + 다음 행동 1개" 한 형식으로 보여주는 Pattern 후보. `kind`, `title`은 필수이고 문구는 제품이 넘깁니다. 행동은 `action`(항상 primary 1개)과 `secondaryAction`(ghost)이며 loading에서는 그리지 않습니다. loading은 `role="status"`·`aria-live="polite"`·`aria-busy`, error는 `role="alert"`(포커스를 옮기지 않음)이며 스피너는 reduced motion에서 멈춥니다.
+- `StateView`(타입 `StateViewProps`, `StateViewAction`): 로딩·빈 화면·오류를 "현재 상태 + 설명 + 다음 행동 1개" 한 형식으로 보여주는 Pattern 후보. `kind`, `title`은 필수이고 문구는 제품이 넘깁니다. 행동은 `action`(항상 primary 1개)과 `secondaryAction`(ghost)이며 loading에서는 그리지 않습니다. loading은 `role="status"`·`aria-live="polite"`(`aria-busy`는 쓰지 않으며, 필요하면 제품의 내용 컨테이너에 둡니다), error는 `role="alert"`(포커스를 옮기지 않음)이며 스피너는 reduced motion에서 멈춥니다.
 
-## 0.2.0 (게시 전)
+## 0.2.0 (private 게시 2026-12-21)
 
 - **기준 Foundation 버전:** v1.0.0
-- **상태:** 아직 게시하지 않았습니다. 게시는 Owner Gate입니다. 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다.
+- **상태:** 2026-12-21 private GitHub Packages에 게시되었습니다 [Owner 제공, 레지스트리 GET 200 기록, 게시 run ID 미기록]. 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다.
 
 ### 추가
 

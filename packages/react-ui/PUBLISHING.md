@@ -2,7 +2,7 @@
 
 `@ranikun-labs/react-ui`를 GitHub Packages(Private)로 게시하고, 제품이 설치해 쓰기까지 필요한 것을 정리합니다.
 
-- **현재 상태:** 0.2.0은 게시 전입니다(게시는 Owner Gate). `package.json`의 `"private": true`는 이미 제거되어 있습니다(커밋 `0fbe171`). 패키지 가시성(private/internal/public)은 GitHub 쪽 설정이며 **Private 유지**가 현재 결정입니다(Owner 결정 B, 2026-11-25). 한 번 공개하면 되돌릴 수 없다는 점은 아래 4절의 Owner 제공 사실을 봅니다.
+- **현재 상태:** 0.2.0은 2026-12-21 private GitHub Packages에 게시되었습니다 [Owner 제공, 레지스트리 GET 200 기록, 게시 run ID 미기록]. 다음 게시와 가시성 변경은 Owner Gate입니다. `package.json`의 `"private": true`는 이미 제거되어 있습니다(커밋 `0fbe171`). 패키지 가시성(private/internal/public)은 GitHub 쪽 설정이며 **Private 유지**가 현재 결정입니다(Owner 결정 B, 2026-11-25). 한 번 공개하면 되돌릴 수 없다는 점은 아래 4절의 Owner 제공 사실을 봅니다.
   - 게시 이력 [직접 확인, Actions API와 실행 로그]: 2026-11-30 `React UI publish` 수동 실행(`workflow_dispatch`) 4건 중 1건은 실패이고 3건은 성공입니다. 마지막 성공 실행(run 46340720045, 02:24 UTC)의 로그에서 `DRY_RUN: false`, `npm publish` 출력의 `+ @ranikun-labs/react-ui@0.1.0`, 게시 후 버전·integrity 사후 검사 success를 확인했습니다. 앞의 두 건은 사후 검사 단계가 skipped입니다.
   - 따라서 2026-11-30 run 46340720045에서 0.1.0의 실제 게시(`dry_run=false`)와 버전·integrity 사후 검사가 성공한 것을 확인했습니다. 현재 패키지 존재 여부, 버전 목록, 가시성은 UNKNOWN입니다(Packages API가 403이라 확인하지 못했습니다). Private 유지 결정이 지켜지는지도 확인하지 못했습니다.
 - **승인 경계:** 아래는 모두 별도 Owner 승인이 필요합니다. 이 문서 작성 시점(2026-11-25)의 승인 범위에 들어 있지 않습니다.
