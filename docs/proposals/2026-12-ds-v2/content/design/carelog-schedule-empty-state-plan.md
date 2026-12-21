@@ -9,7 +9,7 @@
 - **지금 적용할 수 없다.** 차단 이유는 두 가지다.
   - 차단 1: `@ranikun-labs/react-ui`의 `StateView`는 아직 게시되지 않았다. dev 0.1.0에는 Card·cn·FOUNDATION만 있다.
   - 차단 2: `StateView.action`은 `{label, onClick}`만 받는다. 현재 빈 상태의 `Link` CTA를 옮길 수 없다.
-- 차단 1 해제에는 패키지 게시 Owner Gate가 필요하다.
+- 차단 1 해제에는 패키지 게시 **OWNER_GATE**가 필요하다.
 - 이번 적용에서는 로컬 `EmptyState`를 유지한다. 바꾸는 시점은 차단 1, 2가 모두 풀린 뒤다.
 
 ## 2. 목적
@@ -55,14 +55,14 @@
 
 - 주의 1: `action`이 primary 버튼으로 그려진다. 현재 B는 subtle이라 시각이 바뀐다.
 - 주의 2: `Link`가 `Button onClick`으로 바뀌면 중클릭·새 탭 열기와 `href`가 사라진다. 접근성 이름(`aria-label`)도 `action`에 없다.
-- 주의 3: `data-schedule-first-customer-cta`는 `...props`로 wrapper에만 붙는다. 버튼을 찾는 테스트 셀렉터가 깨질 수 있다 (UNKNOWN).
+- 주의 3: `data-schedule-first-customer-cta`는 `...props`로 wrapper에만 붙는다. 셀렉터를 쓰는 e2e가 있다. carelog-fe `origin/dev`의 `e2e/customer-lifecycle.spec.ts:214-219`가 `[data-schedule-first-customer-cta]`의 `href`가 `/app/customers/new`인지 검사하고 클릭 후 URL을 확인한다. A를 버튼(`onClick`)으로 바꾸면 이 e2e가 깨진다.
 - 권장: 이번 적용에서는 A·B를 바꾸지 않는다.
 
 ## 5. 적용 조건 (모두 충족 전에는 적용 금지)
 
 1. react-ui에 `StateView`가 포함된 버전이 게시된다. **Owner Gate** (패키지 게시).
 2. `StateView` 액션이 링크(`href`) 또는 동등한 이동 수단을 지원한다. 지원하지 않으면 A·B는 로컬 `EmptyState`를 유지한다.
-3. Carelog가 react-ui 버전을 올리고 A·B를 교체한다. **Carelog 승인 필요** (코드 변경은 Carelog 제품 범위).
+3. Carelog가 react-ui 버전을 올리고 A·B를 교체한다. **OWNER_GATE** (Carelog 제품 승인, 코드 변경은 Carelog 제품 범위).
 4. 교체 뒤 §6 전후 측정을 한다.
 
 ## 6. 전후 측정 계획 (실행 주체: Carelog Writer)
@@ -88,15 +88,15 @@
 
 ## 8. 권장 순서
 
-1. (DS) `StateView`를 포함한 react-ui 버전 게시. **Owner Gate.**
+1. (DS) `StateView`를 포함한 react-ui 버전 게시. **OWNER_GATE.**
 2. (DS) `StateView` 액션의 링크 지원 여부 결정. 없으면 A·B는 로컬 유지.
 3. (Carelog) react-ui 버전 올리고 A·B 교체, 전후 측정.
 
 ## 9. 미확인 (UNKNOWN 유지)
 
-- react-ui 0.2.0 npm 배포에 `StateView`가 실제로 있는지. CHANGELOG는 `StateView`를 "Unreleased 후보"로 표기한다. 레지스트리 직접 확인은 하지 않았다.
-- 0.1.0 export에 `EmptyState`가 없다는 판단은 `main` 기준 추정이다. 0.1.0 태그 소스는 확인하지 못했다.
-- `data-schedule-first-customer-cta`를 쓰는 테스트 파일 위치.
+- `packages/react-ui` CHANGELOG(main) 기준으로 0.2.0(private GitHub Packages)에는 `StateView`가 없다. `StateView`는 Unreleased 후보다. 레지스트리 직접 확인은 NOT_RUN.
+- dev(0.1.0) `packages/react-ui/src/index.ts` 확인 사실: `StateView`·`EmptyState` export가 없고 cn·FOUNDATION·Card만 있다.
+- `data-schedule-first-customer-cta` 셀렉터 e2e 위치는 확인했다: carelog-fe `origin/dev`의 `e2e/customer-lifecycle.spec.ts:214-219` (`gh api` 읽기 1회). 이 테스트의 실행 결과는 NOT_RUN.
 - 요청서의 3번째 빈 상태(L381)는 해당 파일에 없다. 다른 컴포넌트에 있는지 확인하지 않았다.
 - 디자인 토큰(`type-content-title`, `bg-card`, `rounded-card`)이 Carelog 테마에 있는지 확인하지 않았다.
 
