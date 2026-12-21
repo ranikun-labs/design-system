@@ -372,8 +372,8 @@ test("선택자: 글자 없이 맨 앞이나 공백 뒤에 오는 선택자는 �
   assert.throws(() => renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "지은 \uFE0F" } }), EmailTemplateError);
 });
 
-test("선택자: 단일 선택자가 글자 뒤에 붙은 정상 이모지 3종은 통과한다", () => {
-  for (const name of ["지은\u2764\uFE0F", "\u{1F1F0}\u{1F1F7}", "1\uFE0F\u20E3", "지은❤️"]) {
+test("선택자: 단일 선택자가 글자·기호 뒤에 붙은 정상 이모지 4종은 통과한다", () => {
+  for (const name of ["지은\u2764\uFE0F", "\u{1F1F0}\u{1F1F7}", "1\uFE0F\u20E3", "\u263A\uFE0E"]) {
     const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: name } });
     assert.ok(r.html.includes(name), `${name} 가 그대로 렌더돼야 함`);
   }

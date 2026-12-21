@@ -60,7 +60,7 @@
 
 ## 5. 적용 조건 (모두 충족 전에는 적용 금지)
 
-1. react-ui에 `StateView`가 포함된 버전이 게시된다. **Owner Gate** (패키지 게시).
+1. react-ui에 `StateView`가 포함된 버전이 게시된다. **OWNER_GATE** (패키지 게시).
 2. `StateView` 액션이 링크(`href`) 또는 동등한 이동 수단을 지원한다. 지원하지 않으면 A·B는 로컬 `EmptyState`를 유지한다.
 3. Carelog가 react-ui 버전을 올리고 A·B를 교체한다. **OWNER_GATE** (Carelog 제품 승인, 코드 변경은 Carelog 제품 범위).
 4. 교체 뒤 §6 전후 측정을 한다.
