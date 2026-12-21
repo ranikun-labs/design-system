@@ -17,9 +17,11 @@ const VARIANTS = ["minimal", "premium"];
 const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
 // 비가시·방향 제어 문자: 제목·preheader·변수·URL에서 글자 순서를 뒤집거나 숨겨 사람이 보는 값과 실제 값을 어긋나게 한다.
 // U+FEFF는 String.prototype.trim()이 지우므로 trim 전 원본에서 따로 검사한다.
-// 범위: Default_Ignorable_Code_Point(soft hyphen, 한글 filler, 태그 문자, VS16 등) + Bidi 제어 U+061C + U+FFF9–FFFB.
+// 범위: Default_Ignorable_Code_Point(soft hyphen, 한글 filler, 태그 문자 등) + Bidi 제어 U+061C + U+FFF9–FFFB.
+// U+FE00–FE0F(VS1–16, 이모지 표시 선택자)는 위조에 쓰이지 않고 정상 이모지(❤️)를 깨뜨리므로 제외한다.
+// U+E0100–E01EF(VS17–256)는 숨은 데이터를 실을 수 있어 DCP로 계속 거부한다.
 // U+FFF9–FFFB는 DCP에 없어서 따로 넣는다(Node 22 ICU 기준 확인). DCP 집합은 Unicode 버전에 따라 바뀔 수 있다.
-const INVISIBLE = /[\p{Default_Ignorable_Code_Point}\u061C\uFFF9-\uFFFB]/u;
+const INVISIBLE = /(?![\uFE00-\uFE0F])[\p{Default_Ignorable_Code_Point}\u061C\uFFF9-\uFFFB]/u;
 const FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Noto Sans KR', Arial, sans-serif";
 
 // HTML 텍스트·속성 값 escaping (텍스트·속성 모두 같은 규칙으로 처리)
