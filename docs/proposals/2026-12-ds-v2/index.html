@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디자인 시스템 v2 제안 자료 모음</title>
+<link rel="stylesheet" href="../../../preview/tokens.css">
+<style>
+/* 허브 전용 최소 스타일. 외부 CDN·웹폰트 없음. 색은 tokens.css의 neutral 토큰만 사용. */
+body { margin: 0; font-family: var(--font-sans); background: var(--color-bg-page); color: var(--color-text-body); font-size: 15px; line-height: 24px; }
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--color-text-strong); margin: 0 0 8px; }
+.notice { border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); background: var(--color-surface-card); padding: 12px 16px; margin: 0 0 20px; color: var(--color-text-strong); font-weight: 600; }
+.notice p { margin: 0; font-weight: 400; color: var(--color-text-secondary); }
+table { width: 100%; border-collapse: collapse; background: var(--color-surface-card); border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--color-line-divider); }
+th { font-size: 13px; line-height: 18px; color: var(--color-text-secondary); font-weight: 600; }
+td { font-size: 14px; line-height: 21px; }
+td.name { font-weight: 600; color: var(--color-text-strong); width: 22%; }
+.badge { display: inline-block; margin: 0 6px 4px 0; padding: 0 8px; border-radius: var(--radius-full); font-size: 12px; line-height: 20px; font-weight: 600; border: 1px solid var(--color-line-control); color: var(--color-text-strong); background: var(--color-surface-control); white-space: nowrap; }
+.ev { list-style: none; margin: 0; padding: 0; }
+.ev li { margin: 0 0 2px; word-break: break-all; }
+.note { font-size: 13px; line-height: 19px; color: var(--color-text-secondary); margin-top: 4px; }
+a { color: var(--color-text-strong); }
+@media (max-width: 720px) {
+  table, thead, tbody, tr, th, td { display: block; width: 100%; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--color-line-divider); padding: 8px 0; }
+  td { border: 0; padding: 4px 12px; }
+  td.name { width: auto; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>디자인 시스템 v2 제안 자료 모음</h1>
+<div class="notice">
+<p>제안 자료 모음, 정본 발효 아님.</p>
+<p>이 페이지는 자료 위치를 모아 둔 목차다. 여기 적힌 제안은 Owner 승인 전이며, 제품 코드와 정본 문서는 바꾸지 않았다.</p>
+</div>
+
+<p class="note">상태 뜻: <span class="badge">정본(발효)</span> 저장소에 발효되어 기준으로 쓰는 자료 · <span class="badge">제안</span> 검토용 초안 · <span class="badge">미구현</span> 코드가 아직 없음 · <span class="badge">문서만</span> 설명 문서만 있고 화면·코드는 없음</p>
+
+<table>
+<thead>
+<tr><th>주제</th><th>상태</th><th>근거 자료 (이 저장소 안)</th></tr>
+</thead>
+<tbody>
+<tr>
+<td class="name">1. 전체 디자인 아키텍처</td>
+<td><span class="badge">문서만</span></td>
+<td>
+<ul class="ev">
+<li><a href="detail/diagrams.html">detail/diagrams.html</a>: 구조도</li>
+<li><a href="detail/detailed-design.md">detail/detailed-design.md</a>: L1~L6 상세 설계</li>
+<li><a href="v2/ds-v2.html">v2/ds-v2.html</a>: 통합 설계 방향</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td class="name">2. 제품·서비스 설계 Workflow</td>
+<td><span class="badge">제안</span></td>
+<td>
+<ul class="ev">
+<li><a href="content/research/psd/psd-integration.md">content/research/psd/psd-integration.md</a>: 상위 체계 통합 제안</li>
+<li><a href="content/research/psd/application-examples.md">content/research/psd/application-examples.md</a>: Finance·Carelog 적용 예시</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td class="name">3. Foundation·Token·Theme</td>
+<td><span class="badge">정본(발효)</span><span class="badge">제안</span></td>
+<td>
+<ul class="ev">
+<li><a href="../../../tokens/README.md">tokens/README.md</a>: 토큰 단일 데이터 정본 안내</li>
+<li><a href="../../../tokens/foundation.tokens.json">tokens/foundation.tokens.json</a>: Foundation 값</li>
+<li><a href="../../../preview/tokens.css">preview/tokens.css</a>: 미리보기용 수기 매핑 (제안 단계)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td class="name">4. 공통 React UI·Pattern</td>
+<td><span class="badge">미구현</span></td>
+<td>
+<ul class="ev">
+<li><a href="../../../packages/react-ui/src/index.ts">packages/react-ui/src/index.ts</a>: 현재 export는 Card와 cn 유틸뿐</li>
+</ul>
+<p class="note">Pattern 컴포넌트는 아직 없다.</p>
+</td>
+</tr>
+<tr>
+<td class="name">5. 브랜드·마케팅·Content Design</td>
+<td><span class="badge">제안</span></td>
+<td>
+<ul class="ev">
+<li><a href="content/design/content-design-system.md">content/design/content-design-system.md</a>: Content Design System 상세 설계</li>
+<li><a href="v2/brand-art-direction.md">v2/brand-art-direction.md</a>: 브랜드 아트 디렉션</li>
+<li><a href="landing/landing-v3.html">landing/landing-v3.html</a>: Dev AI 랜딩 시안 (v3)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td class="name">6. UX Copywriting·Text·String·Typography</td>
+<td><span class="badge">정본(발효)</span><span class="badge">제안</span></td>
+<td>
+<ul class="ev">
+<li><a href="../../../docs/rules/ux-writing.md">docs/rules/ux-writing.md</a>: UX 문구 규칙 (정본)</li>
+<li><a href="content/responsive-content-layout.md">content/responsive-content-layout.md</a>: 반응형 텍스트 상세 설계 (제안)</li>
+</ul>
+<p class="note">String 계약과 Typography 후보 규칙은 제안 단계다.</p>
+</td>
+</tr>
+<tr>
+<td class="name">7. 반응형 Before/After</td>
+<td><span class="badge">제안</span></td>
+<td>
+<ul class="ev">
+<li><a href="content/responsive/index.html">content/responsive/index.html</a>: 반응형 텍스트 측정 결과</li>
+<li><a href="content/mockups-v2/index.html">content/mockups-v2/index.html</a>: 대표 화면 3곳 Before/After 시안과 측정 (RESULTS.md 포함)</li>
+</ul>
+</td>
+</tr>
+<tr>
+<td class="name">8. 제품별 대표 화면</td>
+<td><span class="badge">제안</span></td>
+<td>
+<ul class="ev">
+<li><a href="explore/design-exploration.html">explore/design-exploration.html</a>: A/B/C 방향 탐색 (Dev AI 화면)</li>
+<li><a href="v2/screen-devai.png">v2/screen-devai.png</a>, <a href="v2/screen-finance.png">v2/screen-finance.png</a>, <a href="v2/screen-carelog.png">v2/screen-carelog.png</a>: 화면 캡처</li>
+</ul>
+<p class="note">Finance·Carelog 제품 코드는 이 저장소에 없고 바꾸지 않았다.</p>
+</td>
+</tr>
+<tr>
+<td class="name">9. 구현·제안·미구현 상태</td>
+<td><span class="badge">문서만</span></td>
+<td>
+<ul class="ev">
+<li><a href="owner-decisions.md">owner-decisions.md</a>: Owner 결정과 미확정 후보</li>
+<li><a href="content/summary.md">content/summary.md</a>: Content System 요약과 목차</li>
+<li><a href="README.md">README.md</a>: 폴더 역할과 검증 의미</li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body>
+</html>
