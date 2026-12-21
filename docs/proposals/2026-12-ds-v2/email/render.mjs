@@ -14,11 +14,26 @@ export class EmailTemplateError extends Error {
 }
 
 const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
-const FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif";
+const FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Noto Sans KR', Arial, sans-serif";
 
 // HTML 텍스트·속성 값 escaping (텍스트·속성 모두 같은 규칙으로 처리)
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+// 의미 단위 줄바꿈: 문장마다 줄을 나누고, 문장 끝 두 단어(동사구)를 nowrap으로 묶어 "알려주지 / 마세요" 같은 분리를 막는다.
+// 텍스트는 먼저 escape한 뒤 감싼다. 한두 글자 고립도 끝 두 단어가 함께 내려가 줄여준다.
+export function meaningBreakHtml(text) {
+  return String(text)
+    .split(/(?<=[.!?。])\s+/)
+    .map((sentence) => {
+      const words = sentence.split(" ");
+      if (words.length < 3) return escapeHtml(sentence);
+      const head = words.slice(0, -2).join(" ");
+      const tail = words.slice(-2).join(" ");
+      return `${escapeHtml(head)} <span style="white-space:nowrap;">${escapeHtml(tail)}</span>`;
+    })
+    .join("<br>");
 }
 
 function fail(field, reason) {
@@ -108,7 +123,6 @@ function resolveBrand(product) {
 function headerHtml(brand, locale) {
   const name = escapeHtml(brand.serviceName[locale]);
   return `
-<tr><td class="rl-band" height="4" style="height:4px;line-height:4px;font-size:0;background-color:${brand.light.strong};">&nbsp;</td></tr>
 <tr><td class="rl-pad" style="padding:28px 32px 0 32px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td class="rl-symbol-bg" width="24" height="24" style="width:24px;height:24px;background-color:${brand.light.strong};border-radius:7px;font-size:0;line-height:0;" align="center" valign="middle">
@@ -120,11 +134,11 @@ function headerHtml(brand, locale) {
 }
 
 function titleHtml(text) {
-  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;">${escapeHtml(text)}</h1></td></tr>`;
+  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text)}</h1></td></tr>`;
 }
 
 function bodyHtml(text) {
-  return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;font-weight:400;color:#4e5968;word-break:keep-all;">${escapeHtml(text)}</p></td></tr>`;
+  return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
 }
 
 function codeHtml(label, code, brand) {
@@ -160,7 +174,7 @@ function infoHtml(rows) {
 }
 
 function noticeHtml(text) {
-  return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-inset" style="background-color:#f7f8fa;border-radius:12px;padding:14px 16px;font-family:${FONT};font-size:13px;line-height:20px;color:#4e5968;word-break:keep-all;">${escapeHtml(text)}</td></tr></table></td></tr>`;
+  return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-inset" style="background-color:#f7f8fa;border-radius:12px;padding:14px 16px;font-family:${FONT};font-size:13px;line-height:20px;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</td></tr></table></td></tr>`;
 }
 
 function metaHtml(text) {
@@ -177,7 +191,7 @@ export function darkCss(brand) {
   return [
     `.rl-outer,.rl-page{background-color:#0f1114 !important;}`,
     `.rl-card{background-color:#1a1d21 !important;}`,
-    `.rl-band{background-color:${d.strong} !important;}`,
+    `.rl-band-top{border-top-color:${d.strong} !important;}`,
     `.rl-symbol-bg{background-color:${d.strong} !important;}`,
     `.rl-symbol-dot{background-color:${d.onStrong} !important;}`,
     `.rl-brand-name,.rl-title,.rl-strong{color:#f2f4f6 !important;}`,
@@ -222,7 +236,7 @@ ${dark}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-page" bgcolor="#f2f4f6" style="background-color:#f2f4f6;">
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-card" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:16px;overflow:hidden;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-card rl-band-top" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border-top:4px solid ${brand.light.strong};border-left:0;border-right:0;border-bottom:0;border-radius:16px;overflow:hidden;">
 ${bodyRows}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
