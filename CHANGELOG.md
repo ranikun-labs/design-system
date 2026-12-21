@@ -2,6 +2,12 @@
 
 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
 
+## Unreleased (RPL-148): AI_START_HERE에 공통 React UI·Theme 사용 안내를 더하고 react-product-foundation의 오래된 설명을 바로잡음 (patch 후보, 버전 표기는 릴리스 때)
+
+- **해결할 문제:** AI가 `@ranikun-labs/react-ui`와 Theme 파일의 존재를 이 문서에서 알 수 없었고, react-product-foundation을 "공통 컴포넌트"로 읽을 수 있었다.
+- **바꾼 것:** §6a "공통 UI와 Theme 사용"을 추가하고 §5의 react-product-foundation 설명을 Starter로 고쳤다.
+- **바꾸지 않은 것:** 토큰, 규칙, Theme, 패키지 코드와 버전, 제품 계약 SHA.
+
 ## Unreleased (RPL-519): 출처를 확인하지 못한 인라인 SVG 아이콘을 Lucide(ISC)로 교체하고 비공개 캔버스 파일 ID를 현재 파일에서 제거 (patch 후보, 버전 표기는 릴리스 때)
 
 - **해결할 문제:** 저장소를 공개하려면 포함된 아이콘의 출처와 라이선스가 설명돼야 하는데, 시안의 인라인 SVG는 출처를 확인하지 못했다.
