@@ -101,7 +101,7 @@
 
 ## 11. SES 담당 인계 (실제 소비 방식 확인, 코드 변경 없음)
 
-읽기만 한 파일: `/home/user/wt-skill-connect/server/beta/ses-sender.mjs`, `mail-templates.mjs` (수정 안 함).
+읽기만 한 파일: Dev AI 베타 서버 코드의 `server/beta/ses-sender.mjs`, `mail-templates.mjs` (oh-my-ai 작업 브랜치, 수정 안 함).
 
 - 런타임: Node ESM (`"type": "module"`, `engines` Node 22 계열). 이 렌더러도 ESM, 내장 모듈만 쓴다.
 - 현재 발송 함수: `createSesSender({ client, SendEmailCommand, fromAddress, fromDisplayName, configurationSet, replyTo, inviteBaseUrl, serviceName, supportContact, tag })` → `sendInvite({ to, token, expiresAt })`.
