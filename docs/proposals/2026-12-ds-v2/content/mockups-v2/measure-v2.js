@@ -169,7 +169,7 @@ function summarize(items) {
   if (cfg.shots) fs.mkdirSync(cfg.shotsPath, { recursive: true });
   const browser = await chromium.launch();
   const version = browser.version();
-  const results = { generatedBy: 'measure-v2.js', browser: version, config: { ...cfg, targets: cfg.targets, outDir: undefined, shotsPath: undefined }, runs: [] };
+  const results = { generatedBy: 'measure-v2.js', browser: version, config: { targets: cfg.targets.map((t) => t.id), langs: cfg.langs, widths: cfg.widths, zoomFactor: cfg.zoomFactor, zoomWidth: cfg.zoomWidth, shotWidths: cfg.shotWidths, shotDsf: cfg.shotDsf }, runs: [] };
   const summary = {};
 
   for (const t of cfg.targets) {

@@ -185,7 +185,7 @@ function summarize(items) {
   fs.mkdirSync(cfg.outDir, { recursive: true });
   if (shotDsf.size) fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch();
-  const results = { generatedBy: 'measure.js', browser: browser.version(), config: { ...cfg, outDir: undefined, shotsPath: undefined }, widths: cfg.widths, runs: [] };
+  const results = { generatedBy: 'measure.js', browser: browser.version(), config: { target: path.basename(cfg.src), id: cfg.id, langs: cfg.langs, widths: cfg.widths, zoomFactor: cfg.zoomFactor, zoomWidth: cfg.zoomWidth, shots: cfg.shots }, widths: cfg.widths, runs: [] };
   const summaryOut = {};
   const langs = cfg.langs || [null];
 
