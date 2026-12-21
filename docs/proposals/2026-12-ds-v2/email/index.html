@@ -42,7 +42,7 @@ a{color:#191f28}
 <body>
 <header>
 <h1>Email Design Playground</h1>
-<p class="sub">공통 이메일 템플릿 1개를 제품 프로필로 바꿔 보는 정적 미리보기입니다. 실제 메일 클라이언트 수신 결과가 아니라 브라우저 렌더링입니다.</p>
+<p class="sub">공통 이메일 템플릿 1개를 제품 프로필로 바꿔 보는 정적 미리보기입니다. Minimal은 기존 시안, Premium은 브랜드 면을 더한 개선안입니다. 실제 메일 클라이언트 수신 결과가 아니라 브라우저 렌더링입니다. 최종 시각 승인은 Owner 몫입니다.</p>
 </header>
 <main>
 <section class="panel" aria-label="선택">
@@ -50,6 +50,7 @@ a{color:#191f28}
 <div><label for="product">제품</label><select id="product"></select></div>
 <div><label for="type">이메일 유형</label><select id="type"></select></div>
 <div><label for="locale">언어</label><select id="locale"><option value="ko">한국어 (ko)</option><option value="en">English (en)</option></select></div>
+<div><label>시안 변형</label><div class="seg" id="variant"><button type="button" data-v="minimal" aria-pressed="true">Minimal</button><button type="button" data-v="premium" aria-pressed="false">Premium</button></div></div>
 <div><label>미리보기 테마</label><div class="seg" id="theme"><button type="button" data-v="light" aria-pressed="true">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button></div></div>
 <div><label>보기</label><div class="seg" id="view"><button type="button" data-v="both" aria-pressed="true">모바일·데스크톱</button><button type="button" data-v="text" aria-pressed="false">Plain Text</button></div></div>
 </div>
@@ -78,10 +79,12 @@ a{color:#191f28}
 </section>
 </main>
 <script src="out/manifest.js"></script>
+<script src="out/premium/manifest.js"></script>
 <script>
 (function () {
   var B = window.EMAIL_BUILD;
-  var state = { theme: "light", view: "both" };
+  var state = { theme: "light", view: "both", variant: "minimal" };
+  var PREM = window.EMAIL_BUILD_PREMIUM ? window.EMAIL_BUILD_PREMIUM.items : {};
   var $ = function (id) { return document.getElementById(id); };
   var typeLabels = { "verify-code": "이메일 인증 (인증번호)", "verify-link": "이메일 인증 (링크)", welcome: "가입 환영", "beta-invite": "베타 초대", "security-alert": "보안 알림 (새 기기 로그인)", notice: "일반 알림·리마인더" };
 
@@ -101,6 +104,7 @@ a{color:#191f28}
 
   function current() {
     var key = $("product").value + "|" + $("type").value + "|" + $("locale").value;
+    if (state.variant === "premium" && PREM[key]) return PREM[key];
     return B.items[key];
   }
 
@@ -113,7 +117,7 @@ a{color:#191f28}
   function render() {
     var item = current();
     var p = B.products[$("product").value];
-    var status = "제품 색: " + (p.colorStatus) + " · 서비스명: " + p.nameStatus + " (" + p.colorBasis + ")";
+    var status = "시안: " + (state.variant === "premium" ? "Premium (Visual Slot)" : "Minimal") + " · 제품 색: " + (p.colorStatus) + " · 서비스명: " + p.nameStatus + " (" + p.colorBasis + ")";
     $("status").textContent = status + " · 제목: " + item.subject;
     $("file-links").innerHTML = "";
     var a = document.createElement("a");
@@ -157,6 +161,7 @@ a{color:#191f28}
     });
   }
   bindSeg("theme", "theme");
+  bindSeg("variant", "variant");
   bindSeg("view", "view");
   ["product", "type", "locale"].forEach(function (id) { $(id).addEventListener("change", render); });
   $("product").value = "devai";
