@@ -319,3 +319,13 @@ test("숨은 문자 확장: 정상 한국어·영어 문구와 문장부호는 �
   const en = renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "Your visit is tomorrow (9 AM)", body: "Please review the details, then reply if anything looks wrong." } });
   assert.ok(en.text.includes("Please review"));
 });
+
+// 포트 제한 (RPL-592 후속). 기본 443만 허용한다. URL 파서가 :443을 정규화하므로 :443은 통과하고 그 밖의 포트는 거부한다.
+test("포트 제한: 443 이외의 명시 포트는 거부하고 기본 포트는 정규화해 허용한다", () => {
+  for (const u of ["https://a.com:8443/x", "https://a.com:80/x", "https://a.com:444/", "https://a.com:0/"]) {
+    assert.throws(() => validateHttpsUrl(u, "verifyUrl"), EmailTemplateError, u);
+    assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: u, expiresMinutes: 30 } }), EmailTemplateError, u);
+  }
+  assert.equal(validateHttpsUrl("https://a.com:443/x", "verifyUrl"), "https://a.com/x");
+  assert.equal(validateHttpsUrl("https://a.com/x", "verifyUrl"), "https://a.com/x");
+});
