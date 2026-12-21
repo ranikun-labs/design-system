@@ -5,7 +5,7 @@ cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/cont
 59f8bb725eb5f3b2541da900617067d5e6b3799d8b1b25b31f7ab6efc4d1dff9  ./content/png/content-compare-dark-390.png
 51a932bdea22336fd82f5bf2e777b5c2ada29c2341f2e1bd609183bd67c8d817  ./content/png/content-compare-light-1440.png
 63a63a7287f5346943fe1f865ad9efeeeb8b9b03eb934aa5fe495fc17054a825  ./content/png/content-compare-light-390.png
-4460e10704d21c8c99afbb3afe3866499615a63cdfac9226ebb6acd4a5ee90a1  ./content/responsive-content-layout.md
+abeaa3ae63ef982f6c6092a1717440e97f9f6da17e837c26744dc8e18b01616a  ./content/responsive-content-layout.md
 9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4  ./content/responsive/PretendardVariable.woff2
 ee06afaa24a571a8a3eb34a07043520de1ffa78dd609b3cb38a87e1365e82f29  ./content/responsive/RESULTS.md
 5bb72b7f829800aaf5ffa46d0b680329dc189bfbeac87f20f6e9afa07879c605  ./content/responsive/index.html
@@ -120,7 +120,7 @@ fd38c9cf19efaffb3fb2688c488edb69739d4f09764fa771f936fe5996ffd03c  ./v2/component
 7731d46ddf4939509b0d95da17e7bc67e64d966ac92b251e2b503e23573dd0b0  ./v2/screen-carelog.png
 5e09d27b375a60353f2fef4db86027dfa43b7b17deee10cca27f4e7cf0a85ea7  ./v2/screen-devai.png
 c490ff8bdbc6221ddc1e3eb3042c56f949f71bf55fdba55f5ac9b98275265bea  ./v2/screen-finance.png
-71540fe51ce26d238e29bb70aaae88f667e55d42b31de2dd8c3951d6ed56d534  ./content/design/content-design-system.md
+1f94a8479e7efa567cfcdb8e9ac70e6cd22ed237f288a7cdf9133a34b5669bc3  ./content/design/content-design-system.md
 4725edf0bbb723969a97cc21ee1ba5ebbfdb20c92aa7108d1d02444a7524a23d  ./content/mockups-v2/RESULTS.md
 cfa0f058d1b5d8bb9fd309e7f7bec435cb56d0ce9e41dcf97b93c7a308df7f74  ./content/mockups-v2/build.js
 f019bc060f4606a526cf0996a6155bfd960d515f05a6f2a7a0785ada41ef4c33  ./content/mockups-v2/carelog-schedule.html
