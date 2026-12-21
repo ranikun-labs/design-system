@@ -55,10 +55,11 @@ test("필수 변수 누락: 명확한 오류, 오류 메시지에 인증번호 �
   assert.ok(!err.message.includes(CODE));
   // 코드 값이 들어왔지만 길이가 다르면 값 없이 실패
   try {
-    renderEmail({ product: "carelog", type: "verify-code", locale: "ko", vars: { method: "code", ...codeVars, code: "12345" } });
+    renderEmail({ product: "carelog", type: "verify", locale: "ko", vars: { ...codeVars, code: "12345" } });
     assert.fail("길이 불일치가 통과하면 안 됨");
   } catch (e) {
     assert.ok(e instanceof EmailTemplateError);
+    assert.ok(e.message.startsWith("code:"), `오류가 code 필드에서 나야 함: ${e.message}`);
     assert.ok(!e.message.includes("12345"));
   }
 });

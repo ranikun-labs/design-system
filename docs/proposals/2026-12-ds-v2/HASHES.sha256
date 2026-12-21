@@ -163,7 +163,7 @@ fd38c9cf19efaffb3fb2688c488edb69739d4f09764fa771f936fe5996ffd03c  ./v2/component
 7731d46ddf4939509b0d95da17e7bc67e64d966ac92b251e2b503e23573dd0b0  ./v2/screen-carelog.png
 5e09d27b375a60353f2fef4db86027dfa43b7b17deee10cca27f4e7cf0a85ea7  ./v2/screen-devai.png
 c490ff8bdbc6221ddc1e3eb3042c56f949f71bf55fdba55f5ac9b98275265bea  ./v2/screen-finance.png
-14fe1fb98f1c2bd0d53f38147e5d4a9a527b87ee8378175fb54c11ee878e19cd  ./email/DESIGN.md
+87b94f4a6eaf3c33ea1cd80d7f5f774367d9c8f8644658decf0babb6aa809c4a  ./email/DESIGN.md
 57b3ee6fbeaa389cc8b92faf2df1420b386b76fee6901aca8f890c0eee21d80e  ./email/RESULTS.md
 fdec35959d232797ee91b9d47eb9432ec9ba74b3cbdda4b42bddb2fe4a02fa03  ./email/brands.mjs
 8dfe47c344eb48a386b847edf081e76d3fc6b792f883109709d958bb79ad2b5a  ./email/build.mjs
@@ -246,7 +246,7 @@ b0e9c450201a17482508366d653f123538a3ce416ec071bdbaec07a231986a1d  ./email/out/fi
 60198a6b209d9303e2da66cd4e488ee8752da14c0bd9b8b47f03330efd366fb6  ./email/out/long/carelog-long-security-ko.html
 b3cb2894299a20e46225564d74f31a5fc320b38e64341b67210a1a8fc94d80f9  ./email/out/manifest.js
 8ed27ffb24545e5d1386ad2e36e9c5846b45fa8f525aa753b094b0bc4c9f3e73  ./email/render.mjs
-8ed4554598e099f649f4e3281255acb8547ff5377edfde0feffb9a5bb6d60d62  ./email/render.test.mjs
+b2dd76958faccc9b3c921604b3550f4427673bdab904139cfca6ec3246409098  ./email/render.test.mjs
 9bbdcea702bff3f8a2e044e227466e541d33a21ab312fadf59cdccefb0033f82  ./email/shots/compare-carelog-verify-code-ko-w375-light.png
 33188b500cd3f9496953408a69b4bb677ea5fc4f130396f2690f515f9112776c  ./email/shots/compare-devai-verify-code-ko-w375-light.png
 c2a1a32534423b067c96590156b481d91a88b6dd1d0ce78a86d26082055ed305  ./email/shots/compare-finance-verify-code-ko-w375-light.png
