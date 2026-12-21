@@ -14,6 +14,9 @@ export class EmailTemplateError extends Error {
 }
 
 const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
+// 비가시·방향 제어 문자: 제목·preheader·변수·URL에서 글자 순서를 뒤집거나 숨겨 사람이 보는 값과 실제 값을 어긋나게 한다.
+// U+FEFF는 String.prototype.trim()이 지우므로 trim 전 원본에서 따로 검사한다.
+const INVISIBLE = /[\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/;
 const FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Noto Sans KR', Arial, sans-serif";
 
 // HTML 텍스트·속성 값 escaping (텍스트·속성 모두 같은 규칙으로 처리)
@@ -46,15 +49,20 @@ export function validateLine(value, field, max) {
   const v = value.trim();
   if (v.length === 0) fail(field, "비어 있으면 안 됩니다");
   if (v.length > max) fail(field, `${max}자를 넘으면 안 됩니다`);
-  if (CONTROL.test(v)) fail(field, "개행·제어문자를 넣을 수 없습니다");
+  if (CONTROL.test(v) || INVISIBLE.test(value)) fail(field, "개행·제어문자·비가시 문자를 넣을 수 없습니다");
   return v;
 }
 
-// https URL 검증. 스킴·자격증명·공백·따옴표·제어문자·호스트 허용 목록을 확인한다.
+// https URL 검증. 반환값은 파싱 결과(url.href)다. 검증한 값과 HTML·텍스트에 출력하는 값이 같아야 하므로
+// 원본 문자열을 그대로 돌려주지 않는다.
 export function validateHttpsUrl(value, field, { allowedHosts = null, fragment = null } = {}) {
   if (typeof value !== "string") fail(field, "문자열 URL이어야 합니다");
   if (value.length > 2048) fail(field, "URL 길이 상한을 넘었습니다");
-  if (/[\s"'<>\\`]/.test(value) || CONTROL.test(value)) fail(field, "URL에 허용되지 않는 문자가 있습니다");
+  if (/[\s"'<>\\`]/.test(value) || CONTROL.test(value) || INVISIBLE.test(value)) fail(field, "URL에 허용되지 않는 문자가 있습니다");
+  // 원본이 https:// 로 시작해야 한다. new URL은 "https:evil.com"·"https:///evil.com"을 너그럽게 고쳐 파싱하므로 파서에 맡기지 않는다.
+  if (!/^https:\/\//i.test(value)) fail(field, "https:// 로 시작하는 URL만 허용합니다");
+  const authority = value.slice("https://".length).split(/[/?#]/, 1)[0];
+  if (!authority || authority.includes("@")) fail(field, "호스트가 없거나 자격증명이 포함된 URL은 허용하지 않습니다");
   let url;
   try {
     url = new URL(value);
@@ -63,9 +71,10 @@ export function validateHttpsUrl(value, field, { allowedHosts = null, fragment =
   }
   if (url.protocol !== "https:") fail(field, "https URL만 허용합니다");
   if (url.username || url.password) fail(field, "자격증명이 포함된 URL은 허용하지 않습니다");
+  if (!url.hostname) fail(field, "호스트가 없습니다");
   if (allowedHosts && !allowedHosts.includes(url.hostname)) fail(field, "허용되지 않은 호스트입니다");
-  if (fragment && !value.includes(fragment)) fail(field, `${fragment} 조각이 필요합니다`);
-  return value;
+  if (fragment && !url.hash.startsWith(fragment)) fail(field, `${fragment} 조각이 필요합니다`);
+  return url.href;
 }
 
 // 변수 검증. 필수값 누락은 필드명만 담아 던진다. 빈 값을 조용히 채우지 않는다.

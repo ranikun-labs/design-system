@@ -1,7 +1,7 @@
 // node --test email/render.test.mjs  (의존성 0, 내장 node:test 사용)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderEmail, escapeHtml, validateHttpsUrl, meaningBreakHtml, EmailTemplateError } from "./render.mjs";
+import { renderEmail, escapeHtml, validateHttpsUrl, validateLine, meaningBreakHtml, EmailTemplateError, BRANDS } from "./render.mjs";
 import { PRODUCT_IDS } from "./brands.mjs";
 
 const CODE = "482913";
@@ -142,4 +142,64 @@ test("의미 단위 줄바꿈: 문장 끝 두 단어를 nowrap으로 묶고 esca
   assert.equal(meaningBreakHtml("<b>x</b> y z"), '&lt;b&gt;x&lt;/b&gt; <span style="white-space:nowrap;">y z</span>');
   const two = meaningBreakHtml("짧은 문장.");
   assert.equal(two, "짧은 문장.");
+});
+
+test("URL 정규화: 검증 URL = 출력 URL (스킴·호스트 대소문자는 파싱 결과로 통일된다)", () => {
+  assert.equal(validateHttpsUrl("HTTPS://EXAMPLE.com/a?x=1", "verifyUrl"), "https://example.com/a?x=1");
+  const r = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: "HTTPS://Example.com/verify?t=abc", expiresMinutes: 30 } });
+  assert.ok(!r.html.includes("HTTPS://") && !r.html.includes("Example.com"), "원본 대소문자가 출력되면 안 됨");
+  assert.ok(r.html.includes('href="https://example.com/verify?t=abc"'));
+  assert.ok(r.text.includes("https://example.com/verify?t=abc"));
+});
+
+test("URL 거부: https: 뒤 슬래시 누락·3슬래시·자격증명 위치 변형은 원본 문자열 그대로 통과하지 못한다", () => {
+  for (const u of ["https:evil.com", "https:///evil.com", "https:/evil.com", "https://@evil.com", "https://?x=1", "https://#t=1"]) {
+    assert.throws(() => validateHttpsUrl(u, "verifyUrl"), EmailTemplateError, u);
+    assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: u, expiresMinutes: 30 } }), EmailTemplateError, u);
+  }
+});
+
+test("fragment 토큰 검사는 파싱된 hash로 한다 (#t=가 본문 조각 안에 섞이면 거부)", () => {
+  assert.throws(() => validateHttpsUrl("https://example.com/invite?a=1#z#t=abc", "inviteUrl", { fragment: "#t=" }), EmailTemplateError);
+  assert.equal(validateHttpsUrl("https://example.com/invite#t=abc", "inviteUrl", { fragment: "#t=" }), "https://example.com/invite#t=abc");
+});
+
+test("교차 출력: HTML CTA href, mso VML href, 대체 링크 텍스트, text 파트가 같은 값이다", () => {
+  // 입력은 대소문자가 섞인 원본이다. 출력은 모두 검증된 정규화 값(url.href)이어야 한다.
+  const raw = "HTTPS://Example.com/verify?t=abc123&x=1";
+  const url = "https://example.com/verify?t=abc123&x=1";
+  const esc = "https://example.com/verify?t=abc123&amp;x=1";
+  const r = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: raw, expiresMinutes: 30 } });
+  assert.ok(r.html.includes(`<!--[if mso]><v:roundrect`) && r.html.includes(`href="${esc}"`), "mso VML href 확인");
+  assert.ok(r.html.includes(`<a class="rl-cta-a" href="${esc}"`), "CTA href 확인");
+  assert.ok(r.html.includes(`<a href="${esc}" class="rl-link"`), "대체 링크 href 확인");
+  assert.ok(r.html.includes(`<br><a href="${esc}" class="rl-link" style="color:#5b6673;word-break:break-all;text-decoration:underline;">${esc}</a>`), "대체 링크 텍스트 확인");
+  assert.ok(r.text.includes(url), "text 파트 확인");
+  // 출력된 URL 어디에도 검증 전 원본 값이 섞이지 않는다
+  assert.equal(r.html.includes(raw) || r.text.includes(raw), false, "검증 전 원본 값이 출력되면 안 됨");
+});
+
+test("비가시·방향 제어 문자: 제목·본문·URL에서 거부하고 오류 메시지에 값을 넣지 않는다", () => {
+  const chars = ["\u200B", "\u200E", "\u200F", "\u202A", "\u202E", "\u2060", "\u2064", "\u2066", "\u2069", "\uFEFF"];
+  for (const ch of chars) {
+    for (const [field, value] of [["title", `안녕${ch}세요`], ["title", `${ch}안녕`], ["body", `본문${ch}입니다`]]) {
+      const vars = { title: "제목", body: "본문", ...{ [field]: value } };
+      let err;
+      try {
+        renderEmail({ product: "devai", type: "notice", locale: "ko", vars });
+      } catch (e) {
+        err = e;
+      }
+      assert.ok(err instanceof EmailTemplateError, `${field}에 U+${ch.codePointAt(0).toString(16)} 허용됨`);
+      assert.ok(!err.message.includes(ch), "오류 메시지에 제어 문자 값이 있으면 안 됨");
+    }
+    assert.throws(() => validateHttpsUrl(`https://example.com/a${ch}b`, "verifyUrl"), EmailTemplateError);
+    assert.throws(() => validateLine(`값${ch}`, "title", 80), EmailTemplateError);
+  }
+});
+
+test("비가시 문자 거부는 preheader·subject 경로에도 적용된다 (본문 변수에서 preheader로 흘러감)", () => {
+  // notice는 preheader = body 앞 120자, subject = title이므로 두 변수 모두 같은 검사를 거친다.
+  assert.throws(() => renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "Hi\u202Ethere", body: "본문" } }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "제목", body: "Body\u2067text" } }), EmailTemplateError);
 });
