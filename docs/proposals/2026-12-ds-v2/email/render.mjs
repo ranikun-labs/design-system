@@ -27,14 +27,14 @@ export function escapeHtml(value) {
 
 // 의미 단위 줄바꿈: 문장마다 줄을 나누고, 문장 끝 두 단어(동사구)를 nowrap으로 묶어 "알려주지 / 마세요" 같은 분리를 막는다.
 // 텍스트는 먼저 escape한 뒤 감싼다. 한두 글자 고립도 끝 두 단어가 함께 내려가 줄여준다.
-export function meaningBreakHtml(text) {
+export function meaningBreakHtml(text, tailWords = 2) {
   return String(text)
     .split(/(?<=[.!?。])\s+/)
     .map((sentence) => {
       const words = sentence.split(" ");
-      if (words.length < 3) return escapeHtml(sentence);
-      const head = words.slice(0, -2).join(" ");
-      const tail = words.slice(-2).join(" ");
+      if (words.length <= tailWords) return escapeHtml(sentence);
+      const head = words.slice(0, -tailWords).join(" ");
+      const tail = words.slice(-tailWords).join(" ");
       return `${escapeHtml(head)} <span style="white-space:nowrap;">${escapeHtml(tail)}</span>`;
     })
     .join("<br>");
@@ -145,7 +145,7 @@ function headerHtml(brand, locale) {
 
 function titleHtml(text, premium = false) {
   if (premium) {
-    return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><h1 class="rl-title rl-title-p" style="margin:0;font-family:${FONT};font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.6px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text)}</h1></td></tr>`;
+    return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><h1 class="rl-title rl-title-p" style="margin:0;font-family:${FONT};font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.6px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text, 3)}</h1></td></tr>`;
   }
   return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text)}</h1></td></tr>`;
 }
@@ -158,11 +158,20 @@ const GLYPH = { verify: "✓", welcome: "✦", "beta-invite": "✉", "security-a
 export function visualSlotHtml(brand, type, locale) {
   const kicker = escapeHtml(KICKER[type][locale]);
   const glyph = escapeHtml(GLYPH[type]);
-  // 유형명은 면 바깥의 텍스트다(배경이 차단돼도 보인다). 면 안에는 장식 오브젝트만 둔다.
-  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;">
-<p class="rl-kicker" style="margin:0 0 12px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:700;color:${brand.light.deep};">${kicker}</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-slot-face" bgcolor="${brand.light.strong}" style="background-color:${brand.light.strong};border-radius:20px;padding:24px 28px;">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-slot-obj" width="72" height="72" align="center" valign="middle" bgcolor="${brand.light.onStrong}" style="width:72px;height:72px;background-color:${brand.light.onStrong};border-radius:36px;font-family:${FONT};font-size:30px;line-height:72px;font-weight:700;color:${brand.light.strong};text-align:center;" aria-hidden="true">${glyph}</td></tr></table>
+  // 면은 bgcolor(단색 strong)가 기준이다. 그라디언트는 background-image로만 덧입히므로 빠져도 단색과 같다.
+  // 유형명은 면 바깥의 텍스트다(배경이 차단돼도 보인다). 면 안에는 장식 오브젝트와 옅은 겹침 원만 둔다.
+  return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;">
+<p class="rl-kicker" style="margin:0 0 10px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:700;color:${brand.light.deep};">${kicker}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-slot-face" bgcolor="${brand.light.strong}" style="background-color:${brand.light.strong};background-image:linear-gradient(135deg,${brand.light.strong} 0%,${brand.light.deep} 100%);border-radius:20px;padding:16px 24px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="44" height="44" class="rl-slot-obj" align="center" valign="middle" bgcolor="${brand.light.onStrong}" style="width:44px;height:44px;background-color:${brand.light.onStrong};border-radius:22px;font-family:${FONT};font-size:20px;line-height:44px;font-weight:700;color:${brand.light.strong};text-align:center;" aria-hidden="true">${glyph}</td>
+<td>&nbsp;</td>
+<td width="72" align="right" valign="middle" style="width:72px;" aria-hidden="true"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td width="30" height="30" class="rl-slot-decor" bgcolor="${brand.light.subtle}" style="width:30px;height:30px;background-color:${brand.light.subtle};border-radius:15px;font-size:0;line-height:0;">&nbsp;</td>
+<td width="12">&nbsp;</td>
+<td width="14" height="14" class="rl-slot-decor" bgcolor="${brand.light.subtle}" style="width:14px;height:14px;background-color:${brand.light.subtle};border-radius:7px;font-size:0;line-height:0;">&nbsp;</td>
+</tr></table></td>
+</tr></table>
 </td></tr></table></td></tr>`;
 }
 
@@ -219,8 +228,9 @@ export function darkCss(brand, premium = false) {
   const d = brand.dark;
   const premiumRules = premium
     ? [
-        `.rl-slot-face{background-color:${d.strong} !important;}`,
+        `.rl-slot-face{background-color:${d.strong} !important;background-image:none !important;}`,
         `.rl-slot-obj{background-color:${d.onStrong} !important;color:${d.strong} !important;}`,
+        `.rl-slot-decor{background-color:${d.subtle} !important;}`,
         `.rl-kicker{color:${d.deep} !important;}`,
       ]
     : [];
@@ -275,7 +285,7 @@ ${dark}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-page" bgcolor="#f2f4f6" style="background-color:#f2f4f6;">
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-card rl-band-top" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border-top:4px solid ${brand.light.strong};border-left:0;border-right:0;border-bottom:0;border-radius:16px;overflow:hidden;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-card rl-band-top" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;${premium ? "border-top:0;" : `border-top:4px solid ${brand.light.strong};`}border-left:0;border-right:0;border-bottom:0;border-radius:16px;overflow:hidden;">
 ${bodyRows}
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
