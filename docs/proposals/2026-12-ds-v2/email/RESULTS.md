@@ -95,3 +95,24 @@
 - 실제 Dark 기기: NOT_RUN. `prefers-color-scheme` 에뮬레이션만 했다.
 - Visual Slot 오른쪽 여백과 제품별 면 색은 Owner 시각 승인 대상이다.
 
+## Premium 2차 다듬기 (RPL-592)
+
+변경 요지: 면 높이 축소, 옅은 겹침 원, bgcolor 단색 fallback을 둔 그라디언트, Premium 상단 4px 띠 제거, Premium 제목 끝 3어절 묶음.
+
+| 항목 (w375 Light ko, 측정 원본 `shots/results.json`의 `premiumRows`) | 1차 (d7db7e1) | 2차 |
+|---|---|---|
+| Visual Slot 면 높이 | 120px | 76px (약 63%) |
+| 인증번호 박스 위쪽 (문서 기준) | 426px | 372px |
+| Finance 환영 제목 줄바꿈 | "…오신 / 것을 환영해요" (끝 묶음 깨짐) | "홍길동님, Finance에 / 오신 것을 환영해요" (320·375·390에서 묶음 한 줄) |
+| 카드 상단 브랜드 띠 | 4px | 없음 (Minimal은 4px 유지) |
+| 가로 넘침 / 끝 줄 고립 / 대비 4.5 미만 | 0 / 0 / 0 | 0 / 0 / 0 (premium 360행) |
+
+- 장식 면이 빠졌을 때: bgcolor 단색(strong)이 같은 면을 유지한다. 그라디언트만 빠지고 색은 같다. 흰 텍스트는 면 밖에 두었다.
+- 다크: 면의 그라디언트는 `background-image:none`으로 끄고 단색 다크 면을 쓴다.
+- 직접 본 스크린샷 소감:
+  - `shots/premium/pair-finance-welcome-ko-w375-light-premium.png`: 제목이 "Finance에 / 오신 것을 환영해요"로 자연스럽게 끊긴다. 면 높이가 줄어 본문과 CTA가 한 화면에 더 들어온다. 오른쪽 겹침 원은 장식으로만 읽히고 정보를 주지 않는다.
+  - `shots/premium/pair-carelog-verify-code-ko-w375-light-premium.png`: 인증번호 박스가 위로 올라와 첫 화면의 위계가 명확하다. 면 색과 인증번호 박스 색이 같은 계열이라 한 브랜드로 묶인다. 과하게 화려하지 않다.
+- 최종 시각 승인은 Owner 몫이다. 이 절은 기술 측정과 소감이다.
+- 브랜드 로고 미확정(Owner 결정): 헤더의 둥근 사각 + 점은 후보 자리표시다. 확정 로고가 없어 이번에 바꾸지 않았다.
+- NOT_RUN: 실제 메일 클라이언트(Gmail·Outlook·Apple Mail)의 그라디언트 렌더링, 실기기 Dark. 그라디언트 빠짐은 Chromium에서 background-image를 끈 상태로 근사하지 않았고 NOT_RUN이다.
+
