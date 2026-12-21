@@ -273,7 +273,7 @@ Before의 Carelog 넘침·말줄임·잘림은 모두 일정 제목(`truncate`)�
 - 1차 시도(r4 이전 커밋): 금액을 `nowrap` 한 덩어리로 묶음. 100%에서는 끊김이 없었지만 320 × 200%에서 박스를 넘쳤다(회귀).
 - 2차 수정(이번 r4): 금액 숫자 덩어리에 `overflow-wrap: anywhere`(`.amt`)를 준다. 한 줄에 들어가면 끊지 않고, 들어갈 줄이 없을 때만 줄 안에서 끊긴다. 괄호 구절 `(테스트 값)`/`(test value)`는 `nowrap`(`.nw`)으로 묶는다. 문구는 그대로다.
 - media query(`max-width:240px`)를 쓰지 않은 이유: 측정과 실제 200% 텍스트 확대에서 뷰포트 폭은 320 그대로다. 실효 폭 기준 분기는 CSS 미디어 쿼리로 잡을 수 없다.
-- 측정: `measure-v2.js` 기본 설정 + `--config`(폭 320·390·1440 스크린샷, dsf 1). 결과 `results-r4.json`, `summary-r4.json`, `shots-r4/`(3시안 × 320·390·1440, KO). 같은 설정 재실행 결과가 동일함을 확인했다(summary 비교).
+- 측정 명령: `node measure-v2.js --config r4-shots.config.json --out <scratch 폴더>`. 설정 파일 `r4-shots.config.json`은 스크린샷 폭 320·390·1440, dsf 1, 폴더 `shots-r4`를 지정한다. 상대 shotsDir은 설정 파일 폴더 기준이라 shots-r4가 이 폴더에 생긴다. 결과 `results-r4.json`, `summary-r4.json`, `shots-r4/`(3시안 × 320·390·1440, KO). 같은 설정 재실행 결과가 동일함을 확인했다(summary 비교).
 - 제목 22/30(Finance 320~389), Finance h1 200% 4줄, Carelog 일정 행 6줄은 이번 범위 밖이라 건드리지 않았다.
 
 ### 10.1 After 지표 r3 → r4 (화면 · 언어, 폭 7개 100% + 200%, 고립 / 넘침 / 말줄임 / 잘림 요소 수)

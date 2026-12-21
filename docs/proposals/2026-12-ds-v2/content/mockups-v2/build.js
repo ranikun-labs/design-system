@@ -216,7 +216,7 @@ function finance() {
   };
   // 2차 렌더: 의미 단위 묶음 span은 After 열에만 넣는다. Before 열과 법적 문구 원문은 그대로.
   const KU = { etf: '추가 매수해도 될까?', earn: '무엇일까?', loss: '확인해야 할까?' };
-  // After 열만: 금액(₩ 뒤 숫자·쉼표·원)을 한 덩어리(nowrap)로 묶는다. 보이는 글자는 같다.
+  // After 열만: 금액 숫자(₩ 뒤 숫자·쉼표·원)를 .amt로 감싼다(overflow-wrap:anywhere). 보이는 글자는 같다.
   // After 열만: 금액 숫자 덩어리는 한 줄에 들어갈 때 끊지 않는다(.amt: overflow-wrap:anywhere → 한 줄에 안 들어갈 때만 줄 안에서 끊김).
   // 괄호 구절(테스트 값)은 nowrap(.nw)으로 묶어 마지막 줄 한 단어 고립을 막는다. 문구는 그대로다.
   const amtWrap = (v, s) => (v === 'after'
@@ -275,7 +275,7 @@ function finance() {
 .after .cta { min-height: 48px; height: auto; font-size: 15px; font-weight: 700; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
 .after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
 .after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
-/* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular), 쉼표 뒤에서만 줄바꿈. 문구 불변 */
+/* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular). 문구 불변. (4차에서 쉼표 뒤 줄바꿈 기회는 제거했다) */
 .after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
 /* 4차: 금액은 한 줄에 들어가면 끊지 않는다. 320×200%처럼 들어갈 줄이 없을 때만 줄 안에서 끊긴다(media query 대신 실효 폭 기준). 괄호 구절은 nowrap */
 .after .rec-amt .amt { overflow-wrap: anywhere; }

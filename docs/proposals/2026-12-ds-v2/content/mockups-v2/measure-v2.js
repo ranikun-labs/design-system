@@ -15,7 +15,8 @@
 //   zoomWidth    320           확대 측정 폭
 //   shotsDir     "shots"      스크린샷 폴더(출력 폴더 기준 상대 또는 절대 경로)
 //   shotWidths   [360, 1440]   스크린샷을 찍을 폭(KO만)
-//   shotDsf      1             스크린샷 deviceScaleFactor
+//   shotDsf      1             스크린샷 deviceScaleFactor(측정 값은 항상 dsf 1로 잰다)
+//   (shotsDir 상대 경로: 설정 파일이 있으면 설정 파일 폴더 기준, 없으면 --out 기준)
 //   shots        true          false면 스크린샷을 찍지 않는다
 // 출력(출력 폴더 기준): results.json(요소 단위), summary.json(집계 {browser, summary}).
 //
@@ -59,12 +60,14 @@ function loadConfig(args) {
     Object.assign(cfg, raw);
   }
   cfg.targets = cfg.targets.map((t) => {
+    if (!/^[A-Za-z0-9._-]+$/.test(t.id)) throw new Error('targets[].id는 [A-Za-z0-9._-]만 허용: ' + t.id);
     const src = /^(file:|https?:)/.test(t.src) || path.isAbsolute(t.src) ? t.src : path.resolve(baseDir, t.src);
     return { id: t.id, src };
   });
   const outDir = args.out;
   cfg.outDir = outDir;
-  cfg.shotsPath = path.isAbsolute(cfg.shotsDir) ? cfg.shotsDir : path.join(outDir, cfg.shotsDir);
+  // 상대 shotsDir: 설정 파일이 있으면 설정 파일 폴더 기준, 없으면 출력 폴더 기준
+  cfg.shotsPath = path.isAbsolute(cfg.shotsDir) ? cfg.shotsDir : path.join(args.config ? baseDir : outDir, cfg.shotsDir);
   return cfg;
 }
 
@@ -169,14 +172,14 @@ function summarize(items) {
   if (cfg.shots) fs.mkdirSync(cfg.shotsPath, { recursive: true });
   const browser = await chromium.launch();
   const version = browser.version();
-  const results = { generatedBy: 'measure-v2.js', browser: version, config: { targets: cfg.targets.map((t) => t.id), langs: cfg.langs, widths: cfg.widths, zoomFactor: cfg.zoomFactor, zoomWidth: cfg.zoomWidth, shotWidths: cfg.shotWidths, shotDsf: cfg.shotDsf }, runs: [] };
+  const results = { generatedBy: 'measure-v2.js', browser: version, widths: cfg.widths, pages: cfg.targets.map((t) => t.id), langs: cfg.langs, config: { targets: cfg.targets.map((t) => t.id), langs: cfg.langs, widths: cfg.widths, zoomFactor: cfg.zoomFactor, zoomWidth: cfg.zoomWidth, shotWidths: cfg.shotWidths, shotDsf: cfg.shotDsf }, runs: [] };
   const summary = {};
 
   for (const t of cfg.targets) {
     for (const lang of cfg.langs) {
       const url = urlOf(t.src, lang);
       for (const w of cfg.widths) {
-        const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: cfg.shotDsf });
+        const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
         const page = await ctx.newPage();
         await page.goto(url);
         await page.evaluate(() => document.fonts.ready);
@@ -184,10 +187,15 @@ function summarize(items) {
         const key = `${t.id}|${lang}|${w}|100%`;
         results.runs.push({ page: t.id, lang, width: w, zoom: '100%', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
         summary[key] = { ...summarize(r.items), pageOverflow: r.pageOverflow };
-        if (cfg.shots && lang === 'ko' && cfg.shotWidths.includes(w)) {
-          await page.screenshot({ path: path.join(cfg.shotsPath, `${t.id}-w${w}-ko.png`), fullPage: true });
-        }
         await ctx.close();
+        if (cfg.shots && lang === 'ko' && cfg.shotWidths.includes(w)) {
+          const sctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: cfg.shotDsf });
+          const sp = await sctx.newPage();
+          await sp.goto(url);
+          await sp.evaluate(() => document.fonts.ready);
+          await sp.screenshot({ path: path.join(cfg.shotsPath, `${t.id}-w${w}-ko.png`), fullPage: true });
+          await sctx.close();
+        }
       }
       // 텍스트 확대 (zoomWidth 폭)
       const ctx = await browser.newContext({ viewport: { width: cfg.zoomWidth, height: 900 }, deviceScaleFactor: 1 });

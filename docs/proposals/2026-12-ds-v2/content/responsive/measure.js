@@ -14,13 +14,15 @@
 //   zoomFactor   2            텍스트 전용 확대 배율(측정 요소 font-size·line-height에 곱함). 브라우저 확대 아님
 //   zoomWidth    320          확대 측정 폭
 //   shots        [[1024,1],[320,2],[768,2],[1440,2]]  [폭, deviceScaleFactor] 전체 페이지 스크린샷. [] 이면 없음
+//   zoomShot     true          확대 측정 화면(zoomWidth)의 전체 페이지 스크린샷을 찍는다(dsf 1)
 //   shotsDir     "shots"      스크린샷 폴더(출력 폴더 기준 상대 또는 절대 경로). 파일명 w<폭>-dsf<배율>.png
 //
 // 산출물(출력 폴더, 기본은 이 파일과 같은 폴더):
 //   results.json   폭·변형·케이스별 요소 단위 측정값 (줄 수, 마지막 줄 글자 수, 가로 넘침, 말줄임, 글꼴 크기)
 //   summary.json   폭·변형별 집계
-//   shots/*.png    스크린샷(설정의 shots 목록). 기본: 320·768·1440은 dsf 2(전체 페이지), 1024는 dsf 1.
+//   shots/*.png    스크린샷: 320·768·1440은 dsf 2(전체 페이지), 1024는 dsf 1, 200% 확대는 320 dsf 1.
 //                   360·390·430은 측정만 하고 스크린샷은 생략(PNG 총량 상한 8MB, 측정값은 results.json에 있음)
+//                   기본 파일명: w<폭>-dsf<배율>.png, zoom200-w320-dsf1.png. 설정 파일을 쓰면 id 접두, 언어가 있으면 언어 접두를 붙인다.
 //
 // 판정 규칙(자동 검사만):
 //   orphan(고립)  : 줄이 2줄 이상이고 마지막 줄이 한국어 2자 이하, 또는 영어 1단어
@@ -46,6 +48,7 @@ const DEFAULTS = {
   zoomFactor: 2,
   zoomWidth: 320,
   shots: [[1024, 1], [320, 2], [768, 2], [1440, 2]],
+  zoomShot: true,
   shotsDir: 'shots',
 };
 
@@ -62,14 +65,17 @@ function parseArgs(argv) {
 function loadConfig(args) {
   const cfg = { ...DEFAULTS };
   let baseDir = DIR;
+  cfg.configGiven = !!args.config;
   if (args.config) {
     Object.assign(cfg, JSON.parse(fs.readFileSync(args.config, 'utf8')));
     baseDir = path.dirname(args.config);
   }
+  if (!/^[A-Za-z0-9._-]+$/.test(cfg.id)) throw new Error('id는 [A-Za-z0-9._-]만 허용: ' + cfg.id);
   const t = cfg.target;
   cfg.src = /^(file:|https?:)/.test(t) || path.isAbsolute(t) ? t : path.resolve(baseDir, t);
   cfg.outDir = args.out;
-  cfg.shotsPath = path.isAbsolute(cfg.shotsDir) ? cfg.shotsDir : path.join(args.out, cfg.shotsDir);
+  // 상대 shotsDir: 설정 파일이 있으면 설정 파일 폴더 기준, 없으면 출력 폴더 기준
+  cfg.shotsPath = path.isAbsolute(cfg.shotsDir) ? cfg.shotsDir : path.join(args.config ? baseDir : args.out, cfg.shotsDir);
   return cfg;
 }
 
@@ -181,9 +187,10 @@ function summarize(items) {
   const cfg = loadConfig(parseArgs(process.argv.slice(2)));
   const SHOTS = cfg.shotsPath;
   const shotDsf = new Map(cfg.shots);
+  const prefixOf = (lang) => (cfg.configGiven ? cfg.id + '-' : '') + (lang ? lang + '-' : '');
   const keyOf = (lang, w, zoom) => (cfg.langs ? `${lang}|` : '') + (zoom ? `${w}px_text${cfg.zoomFactor}x` : `${w}px_100`);
   fs.mkdirSync(cfg.outDir, { recursive: true });
-  if (shotDsf.size) fs.mkdirSync(SHOTS, { recursive: true });
+  if (shotDsf.size || cfg.zoomShot) fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch();
   const results = { generatedBy: 'measure.js', browser: browser.version(), config: { target: path.basename(cfg.src), id: cfg.id, langs: cfg.langs, widths: cfg.widths, zoomFactor: cfg.zoomFactor, zoomWidth: cfg.zoomWidth, shots: cfg.shots }, widths: cfg.widths, runs: [] };
   const summaryOut = {};
@@ -206,7 +213,7 @@ function summarize(items) {
         const p2 = await ctx2.newPage();
         await p2.goto(url);
         await p2.evaluate(() => document.fonts.ready);
-        await p2.screenshot({ path: path.join(SHOTS, `w${w}-dsf${dsf}.png`), fullPage: true });
+        await p2.screenshot({ path: path.join(SHOTS, `${prefixOf(lang)}w${w}-dsf${dsf}.png`), fullPage: true });
         await ctx2.close();
       }
     }
@@ -220,6 +227,9 @@ function summarize(items) {
     const r = await page.evaluate(collect);
     results.runs.push({ lang, width: cfg.zoomWidth, zoom: `text-${cfg.zoomFactor}x`, pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
     summaryOut[keyOf(lang, cfg.zoomWidth, true)] = summarize(r.items);
+    if (cfg.zoomShot) {
+      await page.screenshot({ path: path.join(SHOTS, `${prefixOf(lang)}zoom${Math.round(cfg.zoomFactor * 100)}-w${cfg.zoomWidth}-dsf1.png`), fullPage: true });
+    }
     await ctx.close();
   }
 
