@@ -329,3 +329,21 @@ test("포트 제한: 443 이외의 명시 포트는 거부하고 기본 포트�
   assert.equal(validateHttpsUrl("https://a.com:443/x", "verifyUrl"), "https://a.com/x");
   assert.equal(validateHttpsUrl("https://a.com/x", "verifyUrl"), "https://a.com/x");
 });
+
+test("긴 이름 회귀: 공백 없는 40자 displayName 제목은 overflow-wrap:anywhere로 줄바꿈 가능하다 (minimal·premium)", () => {
+  const out = renderLongCases();
+  const name = "MaximilianusBartholomewFerdinandusQ1234567".slice(0, 40);
+  assert.equal(name.length, 40);
+  for (const key of ["carelog-long-welcome-en-minimal", "carelog-long-welcome-en-premium"]) {
+    assert.ok(out[key].includes(name), `${key}: 긴 이름이 그대로 렌더돼야 함`);
+    const h1 = out[key].match(/<h1 [^>]*>/)[0];
+    assert.match(h1, /overflow-wrap:anywhere/, `${key}: 제목 h1에 overflow-wrap:anywhere 필요`);
+  }
+});
+
+test("긴 토큰: 꼬리 2어절에 20자 넘는 단어가 있으면 nowrap으로 묶지 않아 제목이 줄바꿈될 수 있다", () => {
+  // nowrap span 안의 글자는 overflow-wrap으로도 깨지지 않으므로, 긴 단어를 묶으면 넘침이 그대로 남는다.
+  const long = "MaximilianusBartholomewFerdinandus";
+  assert.equal(meaningBreakHtml(`Welcome to Carelog, ${long}`), `Welcome to Carelog, ${long}`);
+  assert.ok(meaningBreakHtml("인증번호는 다른 사람에게 알려주지 마세요.").includes('<span style="white-space:nowrap;">알려주지 마세요.</span>'), "일반 단어는 기존대로 묶는다");
+});

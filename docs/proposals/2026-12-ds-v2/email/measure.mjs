@@ -23,8 +23,6 @@ const LOCALES = ["ko", "en"];
 // 긴 동적 값 케이스: 정의는 long-cases.mjs 한 곳에만 두고 build.mjs와 함께 쓴다.
 mkdirSync(join(OUT, "long"), { recursive: true });
 const longCases = renderLongCases();
-const longHtml = longCases["carelog-long-security-ko"];
-const longCodeHtml = longCases["carelog-long-code-ko"];
 for (const [name, html] of Object.entries(longCases)) writeFileSync(join(OUT, "long", `${name}.html`), html, "utf8");
 
 const browser = await chromium.launch();
@@ -111,7 +109,7 @@ for (const job of jobs) {
 }
 
 // 긴 동적 값 케이스
-for (const [name, html] of [["carelog-long-security-ko", longHtml], ["carelog-long-code-ko", longCodeHtml]]) {
+for (const name of Object.keys(longCases)) {
   for (const w of [320, 375]) {
     for (const scheme of SCHEMES) {
       await page.setViewportSize({ width: w, height: 900 });
@@ -119,6 +117,7 @@ for (const [name, html] of [["carelog-long-security-ko", longHtml], ["carelog-lo
       await page.goto(pathToFileURL(join(OUT, "long", `${name}.html`)).href, { waitUntil: "load" });
       const m = await page.evaluate(MEASURE);
       results.longCases.push({ name, width: w, scheme, overflowX: m.overflowX, scrollW: m.scrollW, codeLines: m.codeLines, orphans: m.orphans, minContrast: Object.fromEntries(Object.entries(m.contrast).map(([k, v]) => [k, v.min])) });
+      if (m.overflowX) results.failures.push({ key: `long/${name}`, width: w, scheme, type: "가로 넘침" });
       if (name.includes("code") && scheme === "light" && w === 320) await page.screenshot({ path: join(SHOTS, "long-code-w320-light.png"), fullPage: true });
     }
   }
