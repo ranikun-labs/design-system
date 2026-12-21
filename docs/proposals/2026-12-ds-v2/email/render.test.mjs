@@ -347,3 +347,13 @@ test("긴 토큰: 꼬리 2어절에 20자 넘는 단어가 있으면 nowrap으�
   assert.equal(meaningBreakHtml(`Welcome to Carelog, ${long}`), `Welcome to Carelog, ${long}`);
   assert.ok(meaningBreakHtml("인증번호는 다른 사람에게 알려주지 마세요.").includes('<span style="white-space:nowrap;">알려주지 마세요.</span>'), "일반 단어는 기존대로 묶는다");
 });
+
+// Variation Selector 정책 (RPL-592 후속). VS16(U+FE00–FE0F, 이모지 표시 선택자)은 허용하고,
+// U+E0100–E01EF(VS17–256)는 숨은 데이터를 실을 수 있어 계속 거부한다.
+test("Variation Selector: 이모지 표시 선택자 U+FE0F가 든 displayName은 통과하고, U+E0101은 거부한다", () => {
+  const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "지은\u2764\uFE0F" } });
+  assert.ok(r.html.includes("지은\u2764\uFE0F"), "❤️ 이모지가 그대로 렌더돼야 함");
+  assert.ok(r.text.includes("지은\u2764\uFE0F"));
+  assert.throws(() => renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "지은\u{E0101}" } }), EmailTemplateError);
+  assert.throws(() => validateLine("값\u{E0101}", "title", 80), EmailTemplateError);
+});
