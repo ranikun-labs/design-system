@@ -254,7 +254,10 @@ Before의 Carelog 넘침·말줄임·잘림은 모두 일정 제목(`truncate`)�
 
 - 2차 대비 3차 키별 차이는 2개뿐이다: Finance KO 360 100% 고립 5→4, Finance KO 320 200% 고립 2→1.
 - 320 × 200% 페이지 전체 가로 넘침은 3차에서도 0이다(`pageOverflow` false 전 키).
-- 요소 단위 가로 넘침 1건이 Carelog 320 KO·EN 100%와 200%에 남아 있다. 페이지 전체는 넘치지 않는다. 원인은 확인하지 않았다(UNKNOWN). 페이지 전체 넘침이 0이고 말줄임·잘림 변화가 없어 이번 라운드에서는 고치지 않았다.
+- 요소 단위 가로 넘침 1건이 Carelog 320의 Before 일정 제목(`row-title-dyn`, 제품 `truncate` 재현) 요소에 남아 있다. 키는 KO·EN × 100%·200% 4개이고 페이지 전체는 넘치지 않는다.
+  - 원인(원자료 확인): Before 제목 CSS가 `white-space: nowrap; overflow: hidden; text-overflow: ellipsis`다. 말줄임으로 가려진 글자가 상자 밖 `scrollWidth`로 잡혀, 측정 규칙(`scrollWidth > clientWidth + 1`)이 넘침으로 판정한다. 즉 의도된 말줄임 재현이 넘침 집계에 들어간 것이다.
+  - 이력: 1차 §2.3(같은 Before 요소)부터 있었다. 2차 Carelog EN 320 200%의 2→1 감소는 After 제목 요소(1차 한 건)가 `balance`·줄바꿈으로 없어져 생긴 변화다. Before 요소는 2차·3차에서도 그대로다.
+  - 처리: 말줄임 재현 요소는 판정에서 빼거나 별도 집계해야 한다(측정 도구 일반화 T-3 범위). 이번 라운드에서는 고치지 않았다.
 
 ### 9.3 한계
 
