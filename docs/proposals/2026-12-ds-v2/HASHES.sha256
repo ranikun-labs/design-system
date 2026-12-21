@@ -115,7 +115,7 @@ fbb77fd1ea880fed751532275dc2f1185840f36c6a3333b59a366710bae1815d  ./detail/html/
 5b285789f70a47cb5d44e1640d0786d0753be71ff58af5d7b7cf64316a22d629  ./detail/roadmap.png
 6aecb3be54aca2ab8118004c34261986eff880433ab8788c28ff3d3303aaa42d  ./detail/skill-validator-flow.png
 be672767e8394e0a08e0a487d44aa279effaba94fbe2899b3155987391699391  ./detail/token-flow.png
-1e9a206b539967f656429374d6b939f3a8d4e799589cbf5781a0db1fdb95cc56  ./email/DESIGN.md
+b2145d44330a2a7045c7a4af8f8c112f8200ab1356ad23ff7d7a030f6637e013  ./email/DESIGN.md
 a44a8825deef54203765b621d68434a31957996a5d6c8808a373f41c580f9302  ./email/RESULTS.md
 fdec35959d232797ee91b9d47eb9432ec9ba74b3cbdda4b42bddb2fe4a02fa03  ./email/brands.mjs
 c74c930735e1c03cec6df25a3ac5618718d3bbb8fc495a3770f633ce48d4e379  ./email/build.mjs
@@ -273,8 +273,8 @@ a71231363c4d3993b1d0b81ef398a176482938f559dfffff13ef3dac8eaa970d  ./email/out/pr
 9bbe3ef346d7028d8a5a80565ce549f2647e2c963d593b085d0aa69188053b3c  ./email/out/premium/finance/welcome-ko.html
 3e9f158772e29bd0b6af52e6d66b94b1fe03337b7c33d665ebe7e2d656852681  ./email/out/premium/finance/welcome-ko.txt
 df390bda50374053e308dd165eb0d165dcd6a7a9363eb8bcf6e4113389d2b9f5  ./email/out/premium/manifest.js
-520b29d8d31525a684b94f6e48261994e82cb63bbe3c424767177fb6e4c017f9  ./email/render.mjs
-7dc086b369850b176176b8f0b68eb5e907ec9057792930961fd24f68926b99ec  ./email/render.test.mjs
+0a8b476b934f3234e014a862c7081288b843baf164269eed31c03c81b5905fc9  ./email/render.mjs
+30d39826da673ce7db17bbcd82a27e6a7f48d6df6114b37c7e9645f6aa921f88  ./email/render.test.mjs
 9bbdcea702bff3f8a2e044e227466e541d33a21ab312fadf59cdccefb0033f82  ./email/shots/compare-carelog-verify-code-ko-w375-light.png
 33188b500cd3f9496953408a69b4bb677ea5fc4f130396f2690f515f9112776c  ./email/shots/compare-devai-verify-code-ko-w375-light.png
 c2a1a32534423b067c96590156b481d91a88b6dd1d0ce78a86d26082055ed305  ./email/shots/compare-finance-verify-code-ko-w375-light.png
