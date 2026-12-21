@@ -11376,8 +11376,8 @@
      "fontLoaded": true,
      "boxWidth": 260,
      "lines": 2,
-     "lastLineText": "트 값)",
-     "lastChars": 3,
+     "lastLineText": "(테스트 값)",
+     "lastChars": 6,
      "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
@@ -14741,7 +14741,7 @@
    "lang": "ko",
    "width": 320,
    "zoom": "text-2x",
-   "pageOverflow": true,
+   "pageOverflow": false,
    "fontLoaded": true,
    "items": [
     {
@@ -15395,14 +15395,14 @@
      "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 220,
-     "lines": 3,
+     "lines": 4,
      "lastLineText": "(테스트 값)",
      "lastChars": 6,
      "lastWords": 2,
      "orphan": false,
-     "hOverflow": true,
+     "hOverflow": false,
      "ellipsis": false,
-     "clippedChars": 7
+     "clippedChars": 0
     }
    ]
   },
@@ -16066,10 +16066,10 @@
      "fontLoaded": true,
      "boxWidth": 220,
      "lines": 3,
-     "lastLineText": "value)",
-     "lastChars": 6,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "(test value)",
+     "lastChars": 11,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0
@@ -17406,10 +17406,10 @@
      "fontLoaded": true,
      "boxWidth": 290,
      "lines": 2,
-     "lastLineText": "value)",
-     "lastChars": 6,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "(test value)",
+     "lastChars": 11,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0
@@ -20101,7 +20101,7 @@
    "lang": "en",
    "width": 320,
    "zoom": "text-2x",
-   "pageOverflow": true,
+   "pageOverflow": false,
    "fontLoaded": true,
    "items": [
     {
@@ -20755,14 +20755,14 @@
      "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 220,
-     "lines": 3,
+     "lines": 4,
      "lastLineText": "(test value)",
      "lastChars": 11,
      "lastWords": 2,
      "orphan": false,
-     "hOverflow": true,
+     "hOverflow": false,
      "ellipsis": false,
-     "clippedChars": 6
+     "clippedChars": 0
     }
    ]
   },
