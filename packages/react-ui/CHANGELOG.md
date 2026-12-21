@@ -2,6 +2,14 @@
 
 이 패키지의 버전은 Foundation 계약 버전(v1.0.0)과 다른 축입니다. 각 항목에 기준 Foundation 버전을 함께 적습니다.
 
+## Unreleased (미게시 후보)
+
+- **상태:** 후보입니다. `package.json` 버전은 0.2.0 그대로이며 게시(버전 올림)는 별도 Owner Gate입니다.
+
+### 추가
+
+- `StateView`(타입 `StateViewProps`, `StateViewAction`): 로딩·빈 화면·오류를 "현재 상태 + 설명 + 다음 행동 1개" 한 형식으로 보여주는 Pattern 후보. `kind`, `title`은 필수이고 문구는 제품이 넘깁니다. 행동은 `action`(항상 primary 1개)과 `secondaryAction`(ghost)이며 loading에서는 그리지 않습니다. loading은 `role="status"`·`aria-live="polite"`·`aria-busy`, error는 `role="alert"`(포커스를 옮기지 않음)이며 스피너는 reduced motion에서 멈춥니다.
+
 ## 0.2.0 (게시 전)
 
 - **기준 Foundation 버전:** v1.0.0

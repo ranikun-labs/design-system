@@ -3,6 +3,7 @@
 Ranikun Labs 제품이 함께 쓰는 **React UI 구현체**입니다. Design Foundation v1.0.0의 디자인 계약을 코드로 옮긴 것이고, 계약 정본은 이 저장소 루트(`tokens/`, `docs/`)입니다.
 
 - **현재 버전 0.2.0 (게시 전).** `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `cn`과 `theme-bridge.css`가 들어 있습니다.
+- **미게시 후보:** `StateView`(로딩·빈 화면·오류 Pattern)가 Unreleased로 들어 있습니다. 버전은 그대로이며 게시는 Owner Gate입니다. 자세한 내용은 `CHANGELOG.md`.
 - **게시 상태:** 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다. 현재 패키지 존재·가시성은 Packages API 403이라 확인하지 못했습니다(UNKNOWN). 0.2.0은 게시 전이며 실제 publish는 Owner Gate입니다. 게시 준비 사항은 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
 
 ## 이 패키지가 하는 일과 하지 않는 일
