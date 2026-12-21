@@ -5,9 +5,11 @@ import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderEmail, BRANDS } from "./render.mjs";
+import { renderLongCases } from "./long-cases.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = join(here, "out");
+// 매 실행마다 out/ 전체를 지우고 다시 만든다(out/long 포함). 같은 입력이면 같은 바이트가 나와야 한다.
 rmSync(OUT, { recursive: true, force: true });
 
 const SAMPLES = {
@@ -51,6 +53,9 @@ const data = {
   types: TYPE_IDS,
   items: ITEMS,
 };
+mkdirSync(join(OUT, "long"), { recursive: true });
+for (const [name, html] of Object.entries(renderLongCases())) writeFileSync(join(OUT, "long", `${name}.html`), html, "utf8");
+
 const js = "window.EMAIL_BUILD = " + JSON.stringify(data).replace(/</g, "\\u003c") + ";\n";
 writeFileSync(join(OUT, "manifest.js"), js, "utf8");
 console.log(`built ${count} email variants (3 products x ${TYPE_IDS.length} types x ko/en) into ${OUT}`);

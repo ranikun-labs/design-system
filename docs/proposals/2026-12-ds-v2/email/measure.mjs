@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { renderLongCases } from "./long-cases.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -19,30 +20,12 @@ const PRODUCTS = ["devai", "finance", "carelog"];
 const TYPES = ["verify-code", "verify-link", "welcome", "beta-invite", "security-alert", "notice"];
 const LOCALES = ["ko", "en"];
 
-// 긴 동적 값 케이스용 HTML: 긴 서비스명·긴 기기명·긴 제목을 render.mjs에 넣어 생성한다.
-const { renderEmail, BRANDS } = await import(pathToFileURL(join(here, "render.mjs")).href);
+// 긴 동적 값 케이스: 정의는 long-cases.mjs 한 곳에만 두고 build.mjs와 함께 쓴다.
 mkdirSync(join(OUT, "long"), { recursive: true });
-const savedName = BRANDS.carelog.serviceName.ko;
-BRANDS.carelog.serviceName.ko = "케어로그 통합 임상 기록 관리 플랫폼 프리미엄";
-const longHtml = renderEmail({
-  product: "carelog",
-  type: "security-alert",
-  locale: "ko",
-  vars: {
-    eventTime: "2026년 12월 21일 오전 9시 30분",
-    deviceName: "Example Browser 123.0 on Ubuntu Linux x86_64 Workstation Edition",
-    locationText: "대한민국 서울특별시 강남구 테헤란로 아주 긴 주소 예시",
-  },
-}).html;
-const longCodeHtml = renderEmail({
-  product: "carelog",
-  type: "verify",
-  locale: "ko",
-  vars: { method: "code", codeLength: 8, code: "AB12CD34", expiresMinutes: 10, supportContact: "support-team-long-address@example.com" },
-}).html;
-BRANDS.carelog.serviceName.ko = savedName;
-writeFileSync(join(OUT, "long", "carelog-long-security-ko.html"), longHtml, "utf8");
-writeFileSync(join(OUT, "long", "carelog-long-code-ko.html"), longCodeHtml, "utf8");
+const longCases = renderLongCases();
+const longHtml = longCases["carelog-long-security-ko"];
+const longCodeHtml = longCases["carelog-long-code-ko"];
+for (const [name, html] of Object.entries(longCases)) writeFileSync(join(OUT, "long", `${name}.html`), html, "utf8");
 
 const browser = await chromium.launch();
 const results = { browser: browser.version(), rows: [], failures: [], longCases: [] };
