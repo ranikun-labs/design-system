@@ -211,15 +211,15 @@
   "finance-home|ko|320|text-2x": {
    "elements": 30,
    "orphans": 1,
-   "hOverflow": 1,
+   "hOverflow": 0,
    "ellipsis": 0,
-   "clipped": 1,
+   "clipped": 0,
    "multiLine": 22,
-   "pageOverflow": true
+   "pageOverflow": false
   },
   "finance-home|en|320|100%": {
    "elements": 30,
-   "orphans": 3,
+   "orphans": 2,
    "hOverflow": 0,
    "ellipsis": 0,
    "clipped": 0,
@@ -237,7 +237,7 @@
   },
   "finance-home|en|390|100%": {
    "elements": 30,
-   "orphans": 5,
+   "orphans": 4,
    "hOverflow": 0,
    "ellipsis": 0,
    "clipped": 0,
@@ -283,11 +283,11 @@
   "finance-home|en|320|text-2x": {
    "elements": 30,
    "orphans": 17,
-   "hOverflow": 1,
+   "hOverflow": 0,
    "ellipsis": 0,
-   "clipped": 1,
+   "clipped": 0,
    "multiLine": 23,
-   "pageOverflow": true
+   "pageOverflow": false
   },
   "carelog-schedule|ko|320|100%": {
    "elements": 24,

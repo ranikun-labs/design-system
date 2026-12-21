@@ -217,7 +217,11 @@ function finance() {
   // 2차 렌더: 의미 단위 묶음 span은 After 열에만 넣는다. Before 열과 법적 문구 원문은 그대로.
   const KU = { etf: '추가 매수해도 될까?', earn: '무엇일까?', loss: '확인해야 할까?' };
   // After 열만: 금액(₩ 뒤 숫자·쉼표·원)을 한 덩어리(nowrap)로 묶는다. 보이는 글자는 같다.
-  const amtWrap = (v, s) => (v === 'after' ? s.replace(/₩[\d,]+(?:원)?/, (m) => `<span class="nw">${m}</span>`) : s);
+  // After 열만: 금액 숫자 덩어리는 한 줄에 들어갈 때 끊지 않는다(.amt: overflow-wrap:anywhere → 한 줄에 안 들어갈 때만 줄 안에서 끊김).
+  // 괄호 구절(테스트 값)은 nowrap(.nw)으로 묶어 마지막 줄 한 단어 고립을 막는다. 문구는 그대로다.
+  const amtWrap = (v, s) => (v === 'after'
+    ? s.replace(/₩[\d,]+(?:원)?/, (m) => `<span class="amt">${m}</span>`).replace(/\((테스트 값|test value)\)/, (m) => `<span class="nw">${m}</span>`)
+    : s);
   const exKo = (v, k) => (v === 'after' ? EX[k][0].replace(KU[k], `<span class="ku">${KU[k]}</span>`) : EX[k][0]);
   const policyKo = (v) => (v === 'after' ? LEGAL.policy[0].replace('모르는 것으로', '<span class="ku">모르는 것으로</span>') : LEGAL.policy[0]);
   const block = (v, h1, cta, examplesCls, dynCls) => `
@@ -273,7 +277,8 @@ function finance() {
 .after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 /* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular), 쉼표 뒤에서만 줄바꿈. 문구 불변 */
 .after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
-/* 4차: 금액 숫자 덩어리는 줄 중간에서 끊지 않는다(nowrap). 금액 줄은 라벨과 분리된 줄에 둔다 */
+/* 4차: 금액은 한 줄에 들어가면 끊지 않는다. 320×200%처럼 들어갈 줄이 없을 때만 줄 안에서 끊긴다(media query 대신 실효 폭 기준). 괄호 구절은 nowrap */
+.after .rec-amt .amt { overflow-wrap: anywhere; }
 .after .rec-amt .nw { white-space: nowrap; }
 /* 3차: 320~389 구간 제목 22/30 = page-title compact 값(responsive-content-layout §3.2). Owner 확인 필요 */
 @media (max-width: 389px) { .after .fh1 { font-size: 22px; line-height: 30px; } }
