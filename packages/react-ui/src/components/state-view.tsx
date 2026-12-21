@@ -5,7 +5,7 @@ import { Button } from './button';
 
 type StateViewAction = {
   label: React.ReactNode;
-  onClick?: React.MouseEventHandler<HTMLButtonElement>;
+  onClick: React.MouseEventHandler<HTMLButtonElement>;
 };
 
 type StateViewProps = Omit<React.ComponentProps<'div'>, 'title'> & {
@@ -25,10 +25,12 @@ type StateViewProps = Omit<React.ComponentProps<'div'>, 'title'> & {
 
 /**
  * 로딩·빈 화면·오류를 "현재 상태 1 + 설명 1 + 다음 행동 1" 한 형식으로 보여준다.
- * - loading: role=status, aria-live=polite, aria-busy. 스피너는 reduced motion에서 멈춘다.
+ * - loading: role=status, aria-live=polite. 스피너는 reduced motion에서 멈춘다.
  * - error: role=alert(알리기만 하고 포커스를 옮기지 않는다). 색 + 표식 + "오류" 텍스트.
  * - empty: 정적 안내(역할 없음).
  * 색은 Theme CSS 변수만 참조한다.
+ * 안내가 읽히도록 같은 자리에 StateView를 둔 채 `kind`만 바꾼다. aria-busy는 필요하면 제품의 내용 컨테이너에 둔다.
+ * 페이지 안 짧은 알림은 StatusNotice, 영역 전체를 대신하는 상태 화면은 StateView.
  */
 function StateView({
   kind,
@@ -48,7 +50,6 @@ function StateView({
       data-kind={kind}
       role={isLoading ? 'status' : isError ? 'alert' : undefined}
       aria-live={isLoading ? 'polite' : undefined}
-      aria-busy={isLoading || undefined}
       className={cn('flex flex-col items-center gap-3 px-6 py-10 text-center', className)}
       {...props}
     >
