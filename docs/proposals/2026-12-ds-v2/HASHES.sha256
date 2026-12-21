@@ -3,7 +3,7 @@ d57541caa87e9d0d01a03776134e2d03b160996981756c8c57df8cd54286c392  ./README.md
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
 2ef3dcaa4048861d20948788dbe4a25e581a71c00b48156ce4dea5a2f3390d1a  ./content/design/rule-execution-map.md
-2996c72b1c96922612d00f60ad870196099dfac65fa89a43585def50603b2413  ./content/mockups-v2/RESULTS.md
+0d54d3c6961c8f88862491ac5e03ed5eac9c7bebe1f6d9b456d47fe838dbafb3  ./content/mockups-v2/RESULTS.md
 2c8d3c027707a3968406630cbbb0b0b66d59f6ca1b60677d53064f114983d07d  ./content/mockups-v2/build.js
 d159b59d523047b45e477c86d9d5fad4022034ef50d52162a4e85fb298f09da1  ./content/mockups-v2/carelog-schedule.html
 1248385440e83c4781b44c141e094b1f57c30c2257f27cf2f16d7072cd95b812  ./content/mockups-v2/dev-ai-landing.html
@@ -14,6 +14,15 @@ c70c347ee43e9acc66b4d30fe522473bd2ea14d1f4d44ee6d26139ff76cb20ea  ./content/mock
 80d72601f73306ff5f86ddd1742b8aa64099978b6e3b3c249547a715ebf96961  ./content/mockups-v2/results-r2.json
 331f6fc0c6f7b22100ee229c0bc751b96cfe8c77a46fbb875d39679c99cbe8cd  ./content/mockups-v2/results-r3.json
 4d2a801db2ee15ebb0cdf87f7dd52d149ad8552e0939fae95b30823d7b9eaaaf  ./content/mockups-v2/results.json
+37d1bcc1082ecea00cac89114698fcccb1e79dcfcae6d22e989aad609ad854f5  ./content/mockups-v2/shots-r3/carelog-schedule-w1440-ko.png
+99850c2884436cb4269972d0ab0225b1f151cbd404593327d16e911a8d0dac42  ./content/mockups-v2/shots-r3/carelog-schedule-w320-ko.png
+963de64dcba16239fc01d0aa0ecc34413b6435053bc0d113e3201c60791376f7  ./content/mockups-v2/shots-r3/carelog-schedule-w390-ko.png
+900bf05b88b0ec073f282bacbca2c5bb00af8e22f8dacc96d6afa9470fd799f6  ./content/mockups-v2/shots-r3/dev-ai-landing-w1440-ko.png
+e0c61244fc531315ee7fd6496702219742972a63d7350726658fa840f994ab38  ./content/mockups-v2/shots-r3/dev-ai-landing-w320-ko.png
+96beaad741896318e1cf32576a0e5ee253c0f0c92b00482ebb7b9800cb06aac1  ./content/mockups-v2/shots-r3/dev-ai-landing-w390-ko.png
+6938121ecfb26b254318903ab043bec78d52c23d342e1aa5553c0b888941cf6a  ./content/mockups-v2/shots-r3/finance-home-w1440-ko.png
+1de45fedde73704e3f0a309d5301187e1abc7cfd46c5ebb7d4086f9cd870f755  ./content/mockups-v2/shots-r3/finance-home-w320-ko.png
+7c22a35a1810433d51ed84e001f2c8ba6e367a69cee573ed5e2cf663901e93ab  ./content/mockups-v2/shots-r3/finance-home-w390-ko.png
 f26e3a8728c91f8004e2ba7baededb93a73b11a1b6b5aef761491a63d142dd7c  ./content/mockups-v2/shots/carelog-schedule-w1440-ko.png
 8af240e4100b49f97e5041857bdebb78b3f3febb69710c611d2fa67527d307f2  ./content/mockups-v2/shots/carelog-schedule-w360-ko.png
 5d52a7fe464b99b12019ba754bd9a61597ff5ffc1d8ee262a9a55542eb7183a7  ./content/mockups-v2/shots/dev-ai-landing-w1440-ko.png
@@ -115,7 +124,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-f7bafe05b03707466980575d496f6145db51fee9efeebd03ac787b8d87f26036  ./index.html
+12962425fb0f46c5f3ef47f2ba4a726e32fbc665303744aa53df9ef168c396af  ./index.html
 e7e2f5108133fda59ca174eb8ecb5389b4daed7cbeddeffd45fcf76b4552b51d  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
