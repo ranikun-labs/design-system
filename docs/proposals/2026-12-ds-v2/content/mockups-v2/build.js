@@ -1,0 +1,511 @@
+// 대표 화면 3곳 Before/After 재현 시안 생성기 (1회 실행, 스크래치 전용).
+// 산출: 같은 폴더의 index.html, dev-ai-landing.html, finance-home.html, carelog-schedule.html
+// 실행: node build.js  (외부 의존 없음. 절대경로 사용 안 함)
+// 문구 출처는 각 함수 주석에 적었다. 가상 값(고객명·금액·기록 제목)은 실제 정보가 아니다.
+
+const fs = require('fs');
+const path = require('path');
+const DIR = __dirname;
+
+// 측정 대상 요소 마크업. ko/en 두 블록을 함께 넣고 html[data-lang]으로 한쪽만 보인다.
+function T(p, c, v, ko, en, o = {}) {
+  const tag = o.tag || 'span';
+  const cls = o.cls ? ' ' + o.cls : '';
+  const one = (l, txt) =>
+    `<${tag} class="${l} t${cls}" data-m data-p="${p}" data-c="${c}" data-v="${v}" data-l="${l}">${txt}</${tag}>`;
+  return one('ko', ko) + one('en', en);
+}
+
+const head = (title) => `<!doctype html>
+<html lang="ko" data-lang="ko" data-mode="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<link rel="stylesheet" href="../responsive/tokens.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+/* 화면별 Before / After 스타일 (값 출처는 notes의 타이포 절에 명시) */
+</style>
+<script>
+// 언어 전환: 해시(#ko · #en)로 data-lang을 바꾼다. 측정 스크립트도 같은 방식으로 쓴다.
+(function () {
+  function apply() { document.documentElement.setAttribute('data-lang', location.hash.slice(1) === 'en' ? 'en' : 'ko'); }
+  apply(); window.addEventListener('hashchange', apply);
+})();
+</script>
+</head>`;
+
+const intro = (title, lines) => `<header class="intro">
+<p class="intro-title">${title}</p>
+${lines.map((l) => `<p>${l}</p>`).join('\n')}
+<p><a href="#ko">한국어 보기</a> · <a href="#en">English 보기 (시안 번역, 제품 영문 아님 — 화면별 노트 참조)</a> · <a href="index.html">목차</a></p>
+</header>`;
+
+const page = (file, { title, styleExtra, introLines, beforeHtml, afterHtml, notesHtml, screenClass }) => {
+  const html = `${head(title)}
+<body>
+${intro(title, introLines)}
+<main class="compare">
+<section class="col before" aria-label="Before">
+<p class="col-tag">Before · 현재 문구와 현재 스타일 재현 (근사)</p>
+<div class="screen ${screenClass} before-screen">
+${beforeHtml}
+</div>
+</section>
+<section class="col after" aria-label="After">
+<p class="col-tag">After · 콘텐츠 설계 체계 적용 (후보 규칙)</p>
+<div class="screen ${screenClass} after-screen">
+${afterHtml}
+</div>
+</section>
+</main>
+<aside class="notes">
+${notesHtml}
+</aside>
+<style>
+${styleExtra}
+</style>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(DIR, file), html);
+  return file;
+};
+
+// ---------------- 1. Dev AI 랜딩 (/) ----------------
+// 출처: oh-my-ai-fe 저장소 src/pages/beta/BetaLandingPage.tsx (현재 문구·구조)
+// EN은 제품에 없다. 측정용 시안 번역이며 제품 영문 문구가 아니다.
+function landing() {
+  const P = 'landing';
+  const before = `
+<div class="pill">${T(P, 'pill', 'before', '무료 Private Beta · 개발자 대상', 'Free Private Beta · for developers')}</div>
+<h1 class="hero-h1">${T(P, 'h1', 'before', 'AI를 더 쉽게.<br><span class="acc">더 깊게.</span>', 'Make AI easier.<br><span class="acc">Go deeper.</span>')}</h1>
+<div class="lead">${T(P, 'lead', 'before', '프로젝트 맥락을 매번 설명하지 않아도, AI가 업무를 이해하고 일관된 방식으로 작업하도록 돕습니다.', 'Without explaining your project context every time, AI understands your work and works in a consistent way.')}</div>
+<div class="ctas">${T(P, 'cta-primary', 'before', '무료 베타 신청', 'Apply for the free beta', { tag: 'a', cls: 'btn btn-p' })}${T(P, 'cta-second', 'before', 'Local Harness 시작하기', 'Start with Local Harness', { tag: 'a', cls: 'btn btn-s' })}</div>
+<div class="card card-a"><div class="note-label">${T(P, 'card1-label', 'before', '현재 제공', 'Available now')}</div>
+<div class="card-body">${T(P, 'card1-body', 'before', 'Local Harness: 내 컴퓨터에 설치해 Claude Code·Codex 작업에 붙여 써요.', 'Local Harness: install it on your computer and use it with Claude Code and Codex work.')}</div>
+<div class="status">${T(P, 'card1-status', 'before', '지금 사용 가능', 'Available now', { cls: 'status-ok' })}</div></div>
+<div class="card card-b"><div class="note-label">${T(P, 'card2-label', 'before', '준비 중', 'Preparing')}</div>
+<div class="card-body">${T(P, 'card2-body', 'before', 'Remote MCP: 설치 없이 문서 찾기 도구를 연결하는 기능이에요.', 'Remote MCP: a feature to connect a document-search tool without installing anything.')}</div>
+<div class="status">${T(P, 'card2-status', 'before', 'Private Beta(초대제) · 준비 중', 'Private Beta (invite only) · Preparing', { cls: 'status-wait' })}</div></div>
+<div class="dyn-box"><div class="dyn-label">${T(P, 'dyn-label', 'before', '내 프로젝트 이름(입력값)', 'My project name (input)')}</div>
+${T(P, 'dyn-id', 'before', 'haru-clinic-intake-workflow-v2-experimental-branch-2026-12-final', 'haru-clinic-intake-workflow-v2-experimental-branch-2026-12-final', { cls: 'dyn-val' })}
+${T(P, 'dyn-ko', 'before', 'AI 업무 흐름 정리 프로젝트 가상 이름 아주 긴 테스트 문자열 입력값', 'Sample long Korean project name test string input value', { cls: 'dyn-val' })}</div>`;
+
+  const after = `
+<div class="pill">${T(P, 'pill', 'after', '무료 Private Beta · 개발자 대상', 'Free Private Beta · for developers')}</div>
+<h1 class="hero-h1">${T(P, 'h1', 'after', 'AI를 더 쉽게.<br><span class="acc">더 깊게.</span>', 'Make AI easier.<br><span class="acc">Go deeper.</span>')}</h1>
+<div class="lead">${T(P, 'lead', 'after', '프로젝트 맥락을 파일로 정리해 두면, AI 작업마다 같은 설명을 반복하지 않아도 됩니다. 지금은 Local Harness를 제공합니다.', 'Keep your project context in files, and you no longer repeat the same explanation for each AI task. Local Harness is available now.')}</div>
+<div class="ctas">${T(P, 'cta-primary', 'after', '무료 베타 신청', 'Apply for the free beta', { tag: 'a', cls: 'btn btn-p' })}${T(P, 'cta-second', 'after', 'Local Harness 시작하기', 'Start with Local Harness', { tag: 'a', cls: 'btn btn-s' })}</div>
+<div class="card card-a"><div class="note-label">${T(P, 'card1-label', 'after', '현재 제공', 'Available now')}</div>
+<div class="card-body">${T(P, 'card1-body', 'after', 'Local Harness: 내 컴퓨터에 설치해 Claude Code·Codex 작업에 붙여 써요.', 'Local Harness: install it on your computer and use it with Claude Code and Codex work.')}</div>
+<div class="status">${T(P, 'card1-status', 'after', '지금 사용 가능', 'Available now', { cls: 'status-ok' })}</div></div>
+<div class="card card-b"><div class="note-label">${T(P, 'card2-label', 'after', '준비 중', 'Preparing')}</div>
+<div class="card-body">${T(P, 'card2-body', 'after', 'Remote MCP: 설치 없이 문서 찾기 도구를 연결하는 기능이에요.', 'Remote MCP: a feature to connect a document-search tool without installing anything.')}</div>
+<div class="status">${T(P, 'card2-status', 'after', 'Private Beta(초대제) · 준비 중', 'Private Beta (invite only) · Preparing', { cls: 'status-wait' })}</div></div>
+<div class="dyn-box"><div class="dyn-label">${T(P, 'dyn-label', 'after', '내 프로젝트 이름(입력값)', 'My project name (input)')}</div>
+${T(P, 'dyn-id', 'after', 'haru-clinic-intake-workflow-v2-experimental-branch-2026-12-final', 'haru-clinic-intake-workflow-v2-experimental-branch-2026-12-final', { cls: 'dyn-val' })}
+${T(P, 'dyn-ko', 'after', 'AI 업무 흐름 정리 프로젝트 가상 이름 아주 긴 테스트 문자열 입력값', 'Sample long Korean project name test string input value', { cls: 'dyn-val' })}</div>`;
+
+  const styleExtra = `
+/* Before: 현재 beta-landing 값 근사 (데스크톱 60px, 720px 이하 38px / 줄바꿈은 wrap-anywhere 재현) */
+.before .hero-h1 { font-size: 38px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; margin: 8px 0 12px; }
+@media (min-width: 721px) { .before .hero-h1 { font-size: 60px; line-height: 1.1; } }
+.before .lead { font-size: 17px; line-height: 28px; overflow-wrap: anywhere; }
+.before .btn { height: 48px; padding: 0 20px; font-size: 16px; font-weight: 600; border-radius: 10px; overflow-wrap: anywhere; }
+.before .dyn-val { overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }
+/* After: 후보 규칙. Hero는 24px 폴백 + clamp 후보, 본문 keep-all, 버튼은 높이 자동(최소 48px) */
+.after .hero-h1 { font-size: 24px; font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem); line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; margin: 8px 0 12px; }
+.after .lead { font-size: 16px; line-height: 26px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .btn { min-height: 48px; height: auto; padding: 12px 20px; font-size: 15px; line-height: 22px; font-weight: 600; border-radius: 10px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; text-align: center; }
+.after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
+/* 공통 장치 (Before/After 같은 구조) */
+.pill { margin-bottom: 8px; }
+.pill .t { font-size: 12px; line-height: 18px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--color-surface-inset); color: var(--color-text-strong); }
+.acc { color: var(--color-brand-deep); }
+.lead { color: var(--color-text-secondary); }
+.ctas { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+.ctas .btn { width: 100%; }
+.btn-p { background: var(--color-brand-strong); color: var(--color-brand-on-strong); }
+.btn-s { background: var(--color-surface-control); color: var(--color-text-strong); }
+.card { border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px 14px; margin-top: 8px; background: var(--color-surface-inset); }
+.note-label { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--color-text-secondary); }
+.card-body { font-size: 14px; line-height: 21px; color: var(--color-text-body); margin-top: 4px; }
+.status { margin-top: 6px; font-size: 12px; line-height: 18px; font-weight: 700; }
+.status .t { display: inline-block; }
+.status-ok { color: var(--color-status-success-fg); }
+.status-wait { color: var(--color-status-info-fg); }
+.dyn-box { margin-top: 12px; border-top: 1px solid var(--color-line-divider); padding-top: 12px; }
+.dyn-label { font-size: 12px; line-height: 18px; color: var(--color-text-tertiary); }
+`;
+
+  const notes = `
+<div class="note">
+<h2>Dev AI 랜딩 (/) — Before / After 시안 노트</h2>
+<p><span class="tag">근거</span> 현재 문구: <code>src/pages/beta/BetaLandingPage.tsx</code>, 스타일: <code>beta-landing.css</code>(데스크톱 h1 60px, 720px 이하 38px 고정). 이 시안은 값을 근사 재현한다. 실제 화면과 같지 않다.</p>
+<h3>사용자 목적과 메시지 전략</h3>
+<ul>
+<li>목적: 개발자가 "지금 무엇을 바로 쓸 수 있고, 무엇이 준비 중인지"를 첫 화면에서 구분한다.</li>
+<li>메시지 순서: 문제(맥락 반복) → 현재 제공 → 준비 중 → 베타 신청. 가짜 연결 성공 표시와 기능 과장은 넣지 않는다.</li>
+</ul>
+<h3>기존 문구의 문제와 개선 이유</h3>
+<ul>
+<li>lead "AI가 업무를 이해하고 일관된 방식으로 작업하도록 돕습니다": 동작 주장이 추상적이다. After는 "파일로 정리해 두면"이라는 실제 행동으로 바꿨다. <b>[확인 필요]</b> 이 설명이 Local Harness의 실제 동작과 맞는지 Owner 확인이 필요하다(추정 문구).</li>
+<li>h1 "AI를 더 쉽게. 더 깊게.": 브랜드 헤드라인이라 문구는 바꾸지 않았다. 바꿀지는 Owner 결정이다.</li>
+<li>CTA "무료 베타 신청": 가입·신청 흐름 계약이므로 라벨 그대로 둔다.</li>
+</ul>
+<h3>타이포·굵기·강조·위치·간격</h3>
+<ul>
+<li>Before h1: 38px(모바일)·60px(721px 이상), 굵기 800, 줄간 1.1~1.2.</li>
+<li>After h1: 24px 폴백, <code>clamp(1.5rem, 1.1rem + 2vw, 2.25rem)</code> → 320에서 24px, 약 920px 이상 36px 후보. 본문 role은 Hero fluid 후보(RESULTS 후보 규칙 절 참조). <b>clamp 지원은 UNKNOWN 이었으나 Chromium에서는 동작한다(측정 확인).</b> 다른 엔진은 NOT_RUN.</li>
+<li>강조는 "더 깊게." 한 곳(색)만 쓴다. 굵기 강조는 추가하지 않는다.</li>
+<li>CTA: Before 48px 고정 높이, After 최소 48px·높이 자동. 주 CTA는 solid 1개, 보조는 ghost(회색 면) 1개.</li>
+</ul>
+<h3>모바일·웹 배치 차이</h3>
+<ul>
+<li>모바일(360·390): 카드 2개는 세로로 쌓고, CTA는 전폭.</li>
+<li>웹(1024 이상): 시안 비교 레이아웃은 2열이다. 실제 랜딩은 Hero 옆에 aside가 놓인다(시안은 세로 배치로 단순화).</li>
+</ul>
+<h3>고립·잘림·말줄임 대응</h3>
+<ul>
+<li>고립 글자: 카피를 먼저 고치고, CSS는 <code>text-wrap: balance</code>(제목)·<code>pretty</code>(본문)를 보조로 쓴다.</li>
+<li>잘림·말줄임: 시스템 문구에는 말줄임을 쓰지 않는다. 긴 식별자(dyn-id)만 <code>overflow-wrap: anywhere</code>.</li>
+</ul>
+<h3>KO·EN·긴 동적 문자열</h3>
+<ul>
+<li>EN 문구는 <b>측정용 시안 번역</b>이다. 제품에는 영문 랜딩이 없다(oh-my-ai-fe에 i18n 키 없음). EN 결과는 "길이·줄 수 예측"에만 쓴다.</li>
+<li>dyn-id: 가상의 긴 영문 식별자. dyn-ko: 가상의 긴 한국어 입력값. 실제 사용자 이름이 아니다.</li>
+</ul>
+<h3>변경하지 않은 것</h3>
+<ul>
+<li>가짜 신청 성공 표시, 지원하지 않는 기능 홍보, 파란색 신규 브랜드색은 넣지 않았다. 색은 토큰 근사다.</li>
+<li>인증·가입·연결 계약 문구와 흐름은 그대로다(CTA 라벨, 상태 표현 "지금 사용 가능"·"준비 중" 유지).</li>
+</ul>
+</div>`;
+
+  page('dev-ai-landing.html', {
+    title: 'Dev AI 랜딩 (/) Before / After 재현 시안',
+    styleExtra,
+    screenClass: 'landing-screen',
+    introLines: [
+      '대표 화면 1: Dev AI 랜딩 Hero. 사용자 목적은 "현재 제공과 준비 중을 구분해 바로 판단하기"다.',
+      '재현 시안이다. 실제 제품 화면이 아니며, 측정은 Chromium 한 엔진에서만 했다.',
+    ],
+    beforeHtml: before,
+    afterHtml: after,
+    notesHtml: notes,
+  });
+}
+
+// ---------------- 2. Finance 검토 홈 (/app) ----------------
+// 출처: finance-harness-fe 저장소 src/pages/HomePage.tsx, src/i18n/messages/ko.ts·en.ts app.home.*
+// 법적·정책 문구(description, policyNotice, 예시 질문 문구)는 원문 그대로 둔다("변경 불가").
+function finance() {
+  const P = 'finance';
+  const LEGAL = {
+    desc: ['사겠다/팔겠다는 답을 드리지 않습니다. 확인해야 할 것, 근거 있는 사실, 아직 모르는 것을 정리해 드립니다.', 'I won’t tell you to buy or sell. I’ll organize what to check, evidence-based facts, and what is still unknown.'],
+    policy: ['검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다. 확인하지 못한 내용은 모르는 것으로 남깁니다.', 'A review does not provide buy/sell recommendations or return predictions. Anything not verified remains unknown.'],
+  };
+  const EX = {
+    etf: ['보유 중인 반도체 ETF를 지금 추가 매수해도 될까?', 'Should I add to my semiconductor ETF position now?'],
+    earn: ['이번 분기 실적 전망에서 먼저 확인할 것은 무엇일까?', 'What should I check first in this quarter’s earnings outlook?'],
+    loss: ['손실 중인 종목을 계속 보유할 때 어떤 근거를 확인해야 할까?', 'What evidence should I check before holding a losing position?'],
+  };
+  const block = (v, h1, cta, examplesCls, dynCls) => `
+<div class="eyebrow">${T(P, 'eyebrow', v, '검토', 'Review')}</div>
+<h1 class="fh1">${T(P, 'h1', v, h1[0], h1[1])}</h1>
+<div class="desc">${T(P, 'desc', v, LEGAL.desc[0], LEGAL.desc[1], { cls: 'legal' })}</div>
+<div class="qlabel">${T(P, 'label', v, '내가 한 질문', 'My question')}</div>
+<div class="qbox"><div class="qph">${T(P, 'placeholder', v, '예) 보유 중인 반도체 ETF를 지금 추가 매수해도 될까?', 'e.g. Should I add to my semiconductor ETF position now?')}</div></div>
+<div class="helper">${T(P, 'helper', v, '질문을 그대로 남기면 확인 항목과 근거를 나눠 정리합니다.', 'Keep your question intact while the review separates checks from evidence.')}</div>
+<div class="cta-wrap">${T(P, 'cta', v, '검토 시작 →', 'Start review →', { tag: 'div', cls: 'cta' })}</div>
+<div class="ex-head">${T(P, 'ex-head', v, '이런 질문으로 시작해 보세요', 'Try a question like this')}</div>
+<div class="${examplesCls}">
+<div class="ex">${T(P, 'ex-etf', v, EX.etf[0], EX.etf[1], { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-earn', v, EX.earn[0], EX.earn[1], { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-loss', v, EX.loss[0], EX.loss[1], { tag: 'div', cls: 'ex-t' })}</div>
+</div>
+<div class="policy">${T(P, 'policy', v, LEGAL.policy[0], LEGAL.policy[1], { cls: 'legal' })}</div>
+<div class="recent-h">${T(P, 'recent-head', v, '최근 기록', 'Recent records')}</div>
+<div class="rec">
+<div class="rec-title">${T(P, 'dyn-record', v, '가상 기록: 보유 중인 가상 반도체 펀드 SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02 평가 변동 확인 질문', 'Sample record: review of the value change of the sample semiconductor fund SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02', { cls: 'dyn-val' })}</div>
+<div class="rec-amt">${T(P, 'dyn-amount', v, '가상 금액 ₩1,234,567,890,123,456원 (테스트 값)', 'Sample amount ₩1,234,567,890,123,456 (test value)', { cls: 'dyn-val' })}</div>
+</div>`;
+
+  const before = block(
+    'before',
+    ['지금 판단하려는 것을 검토해 보세요', 'Review what you are deciding now'],
+    'cta',
+    'examples',
+    'dyn',
+  );
+  const after = block(
+    'after',
+    ['지금 판단하려는 것, 먼저 검토해 보세요', 'Start by reviewing what you are deciding now'],
+    'cta',
+    'examples',
+    'dyn',
+  );
+
+  const styleExtra = `
+/* Before: HomePage.tsx 클래스 값 재현 (h1 text-3xl 30px/1.25 800, 줄바꿈 [overflow-wrap:anywhere], 설명 14px/24px) */
+.before .fh1 { font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; overflow-wrap: anywhere; margin: 6px 0 10px; }
+.before .desc { font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
+.before .examples .ex-t { font-size: 14px; line-height: 20px; min-height: 44px; padding: 12px 16px; overflow-wrap: anywhere; }
+.before .cta { min-height: 48px; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.before .dyn-val { overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }
+.before .policy { font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+/* After: 후보 규칙. h1 page-title 24/32 700, 본문 keep-all, 식별자만 anywhere. 법적 문구는 그대로 */
+.after .fh1 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.48px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; margin: 6px 0 10px; }
+.after .desc { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .examples .ex-t { font-size: 14px; line-height: 21px; min-height: 44px; padding: 12px 16px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .cta { min-height: 48px; height: auto; font-size: 15px; font-weight: 700; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
+.after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+/* 공통 장치 */
+.eyebrow .t { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--color-brand-deep); letter-spacing: 0.04em; }
+.fh1 { color: var(--color-text-strong); }
+.desc { color: var(--color-text-secondary); margin-top: 6px; }
+.qlabel .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 16px; }
+.qbox { margin-top: 6px; border: 1px solid var(--color-line-control); border-radius: var(--radius-control); background: var(--color-surface-card); min-height: 64px; padding: 12px; }
+.qph .t { font-size: 14px; line-height: 21px; color: var(--color-text-tertiary); }
+.helper .t { font-size: 13px; line-height: 19px; color: var(--color-text-secondary); margin-top: 6px; }
+.cta-wrap { margin-top: 12px; }
+.cta { display: flex; align-items: center; justify-content: center; background: var(--color-brand-strong); color: var(--color-brand-on-strong); border-radius: var(--radius-control); padding: 12px 16px; box-sizing: border-box; text-align: center; }
+.ex-head .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
+.examples { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.examples .ex-t { border: 1px solid var(--color-line-divider); border-radius: var(--radius-control); background: var(--color-surface-card); color: var(--color-text-strong); display: flex; align-items: center; }
+.policy { margin-top: 16px; padding: 12px; border-radius: var(--radius-control); background: var(--color-surface-inset); color: var(--color-text-secondary); }
+.recent-h .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
+.rec { margin-top: 8px; border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px; }
+.rec-title .t { font-size: 14px; font-weight: 600; color: var(--color-text-strong); }
+.rec-amt .t { font-size: 13px; color: var(--color-text-secondary); margin-top: 6px; }
+.legal { }
+`;
+
+  const notes = `
+<div class="note">
+<h2>Finance 검토 홈 (/app) — Before / After 시안 노트</h2>
+<p><span class="tag">변경 불가 표시</span> 설명 문구(desc), 정책 고지(policy), 예시 질문 3개의 문구는 <b>원문 그대로</b>다. 법적·정책 문구 변경 불가. 이 시안은 화면 배치와 타이포만 바꾼다.</p>
+<p><span class="tag">근거</span> <code>src/pages/HomePage.tsx</code>, <code>src/i18n/messages/ko.ts</code>·<code>en.ts</code>의 <code>app.home.*</code>. 색은 토큰 근사다. 실제 금융 정보가 아니고 모든 금액·종목·기록은 가상 값이다.</p>
+<h3>사용자 목적과 메시지 전략</h3>
+<ul>
+<li>목적: 판단 전 확인할 것을 질문 하나로 정리한다. 추천이나 예측을 얻는 화면이 아니다.</li>
+<li>메시지 순서: 무엇을 할 수 있는지(h1) → 어떻게 정리하는지(설명, 정책 원문 유지) → 질문 입력 → 예시 → 최근 기록.</li>
+</ul>
+<h3>기존 문구의 문제와 개선 이유</h3>
+<ul>
+<li>h1 "지금 판단하려는 것을 검토해 보세요": 30px 굵은 2줄 제목이 320에서 마지막 줄이 짧아지기 쉽다. After는 "먼저"를 넣어 줄 길이를 고른다. <b>카피 변경은 Owner 결정 후보</b>(정책 검토 대상 화면이라 최종 문구는 법무·정책 검토가 필요하다).</li>
+<li>desc·policy: 정책 원문이다. 줄 수는 바뀌지만 문장은 바꾸지 않는다.</li>
+<li>CTA "검토 시작 →": 라벨 유지. 높이만 고정에서 최소 높이로 바꿨다.</li>
+</ul>
+<h3>타이포·굵기·강조·위치·간격</h3>
+<ul>
+<li>Before h1: 30px, 굵기 800, 줄간 1.25, 자간 -0.025em (현재 <code>text-3xl font-extrabold</code>).</li>
+<li>After h1: page-title 24/32, 굵기 700, 줄바꿈 keep-all + break-word + balance. 토큰 role은 <code>tokens.css</code>의 <code>--type-page-title-*</code>를 쓴다.</li>
+<li>강조: 제목은 굵기 하나. CTA는 solid 1개. 예시 질문은 면(outline) 버튼으로 주 행동보다 약하게 둔다.</li>
+<li>간격: 제목→설명 6~10px, 설명→질문 라벨 16px, 예시 블록 위 20px.</li>
+</ul>
+<h3>모바일·웹 배치 차이</h3>
+<ul>
+<li>모바일: 질문 입력, 예시 3개, CTA가 세로 한 줄. 예시 버튼 최소 44px.</li>
+<li>웹(1024 이상): 시안 비교 레이아웃은 2열이다. 실제 화면은 입력·예시·기록이 한 열에 있다(시안은 단순화).</li>
+</ul>
+<h3>고립·잘림·말줄임 대응</h3>
+<ul>
+<li>말줄임 없음: 예시 질문과 기록 제목은 줄을 늘린다(시스템 문구 말줄임 금지).</li>
+<li>긴 식별자(기록 제목의 펀드 코드)만 <code>overflow-wrap: anywhere</code>.</li>
+<li>고립: 카피를 먼저 고치고, <code>text-wrap: balance</code>는 제목에만 쓴다.</li>
+</ul>
+<h3>KO·EN·긴 동적 문자열</h3>
+<ul>
+<li>EN은 <code>en.ts</code> 원문을 썼다(시안 번역이 아니다). h1 EN "Start by reviewing..."만 시안 후보 문구다.</li>
+<li>긴 동적 값: 가상의 긴 기록 제목(펀드 코드 포함)과 가상의 긴 금액 라벨. 실제 정보가 아니다.</li>
+</ul>
+</div>`;
+
+  page('finance-home.html', {
+    title: 'Finance 검토 홈 (/app) Before / After 재현 시안',
+    styleExtra,
+    screenClass: 'finance-screen',
+    introLines: [
+      '대표 화면 2: Finance 검토 홈. 법적·정책 문구는 원문 그대로 유지한다(변경 불가).',
+      '재현 시안이다. 실제 제품 화면이 아니며, 측정은 Chromium 한 엔진에서만 했다.',
+    ],
+    beforeHtml: before,
+    afterHtml: after,
+    notesHtml: notes,
+  });
+}
+
+// ---------------- 3. Carelog 일정 (/app/schedule) ----------------
+// 출처: carelog-fe 저장소 src/pages/SchedulePage.tsx, src/components/schedule/AgendaRow.tsx,
+//       src/i18n/messages/ko.ts·en.ts schedule.*
+// 고객명·일정 제목·메모는 가상 값이다.
+function carelog() {
+  const P = 'schedule';
+  const row = (v, isAfter) => `
+<div class="cue">${T(P, 'overdue-cue', v, '정리 필요한 일정 3개', '3 event(s) need attention', { cls: 'cue-t' })}</div>
+<div class="head-row">
+<div class="ttl-wrap"><div class="head-title">
+${T(P, 'h1', v, '일정', 'Schedule', { tag: 'h1', cls: 'sh1' })}
+</div></div>
+<div class="add-btn">${T(P, 'add-event', v, isAfter ? '일정 추가' : '+ 일정', isAfter ? 'Add event' : '+ Event', { tag: 'div', cls: 'addb' })}</div>
+</div>
+<div class="desc">${T(P, 'desc', v, '예정된 일정과 기록을 시간순으로 확인합니다.', 'Review planned and recorded events in chronological order.')}</div>
+<article class="agenda">
+<div class="agenda-top">
+<div class="agenda-title">${T(P, 'row-title-dyn', v, '2026년 12월 가상 상담 — 장기 목표 점검과 다음 주 계획 조율 자료 정리(긴 제목 테스트)', 'Sample consultation, Dec 2026: long-term goal review and next-week plan alignment notes (long title test)', { tag: 'h3', cls: 'rt' })}</div>
+<div class="badge">${T(P, 'badge', v, '정리 필요', 'Needs attention', { cls: 'badge-t' })}</div>
+</div>
+<div class="cust">${T(P, 'customer-dyn', v, '가상고객 긴이름테스트 김나영 님', 'Sample Customer Long-Name Test Kim Na-young', { tag: 'div', cls: 'cust-t' })}</div>
+<div class="meta">${T(P, 'meta', v, '오전 9:30 · 예정 시각 지남', '9:30 AM · Past scheduled time', { cls: 'meta-t' })}</div>
+<div class="memo">${T(P, 'memo', v, '가상 메모입니다. 다음 방문 전 확인할 항목을 적어 둡니다. 가상 메모입니다. 다음 방문 전 확인할 항목을 적어 둡니다.', 'Sample note. Items to check before the next visit are written here. Sample note. Items to check before the next visit.', { cls: 'memo-t' })}</div>
+</article>
+<div class="empty">
+<div class="empty-t">${T(P, 'empty-title', v, '먼저 고객을 추가해 주세요', 'Add a customer first')}</div>
+<div class="empty-d">${T(P, 'empty-desc', v, '첫 고객을 추가하면 일정을 시작할 수 있습니다.', 'Add your first customer to start planning events.')}</div>
+<div class="empty-a">${T(P, 'empty-cta', v, '첫 고객 추가', 'Add first customer', { tag: 'div', cls: 'empty-btn' })}</div>
+</div>`;
+
+  const before = row('before', false);
+  const after = row('after', true);
+
+  const styleExtra = `
+/* Before: SchedulePage/AgendaRow 클래스 값 재현 (h1 text-2xl 700, 일정 제목 text-sm truncate, 메모 line-clamp-2) */
+.before .sh1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.before .rt { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.before .cust-t { font-size: 14px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.before .meta-t { font-size: 12px; line-height: 18px; }
+.before .memo-t { font-size: 14px; line-height: 21px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.before .desc .t { font-size: 14px; line-height: 21px; }
+.before .add-btn .addb { height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; }
+.before .cue-t { font-size: 13px; line-height: 18px; }
+/* After: 후보 규칙. 제목 page-title 24/32, 일정 제목은 줄바꿈(말줄임 없음), 고객명 dynamic anywhere, 메모는 전체 표시 */
+.after .sh1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.after .rt { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .cust-t { font-size: 14px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.after .meta-t { font-size: 13px; line-height: 19px; word-break: keep-all; }
+.after .memo-t { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .desc .t { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .add-btn .addb { min-height: 44px; height: auto; padding: 10px 14px; font-size: 14px; font-weight: 600; line-height: 20px; word-break: keep-all; }
+.after .cue-t { font-size: 13px; line-height: 19px; word-break: keep-all; }
+/* 공통 장치 */
+.cue { margin-bottom: 8px; }
+.cue-t { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--color-status-warning-bg); color: var(--color-status-warning-fg); font-weight: 600; }
+.head-row { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.ttl-wrap { min-width: 0; flex: 1 1 auto; }
+.add-btn { flex: 0 0 auto; }
+.addb { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-control); background: var(--color-brand-strong); color: var(--color-brand-on-strong); box-sizing: border-box; }
+.desc { margin: 4px 0 12px; color: var(--color-text-secondary); }
+.agenda { border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px; background: var(--color-surface-card); }
+.agenda-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
+.agenda-title { min-width: 0; flex: 1 1 auto; }
+.badge { flex: 0 0 auto; }
+.badge-t { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--color-status-danger-bg); color: var(--color-status-danger-fg); font-size: 12px; line-height: 20px; font-weight: 600; }
+.cust { margin-top: 6px; }
+.meta { margin-top: 4px; color: var(--color-text-tertiary); }
+.memo { margin-top: 6px; color: var(--color-text-secondary); }
+.empty { margin-top: 16px; border: 1px dashed var(--color-line-divider); border-radius: var(--radius-inset); padding: 16px; }
+.empty-t { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-text-strong); }
+.empty-d { font-size: 14px; line-height: 21px; color: var(--color-text-secondary); margin-top: 4px; }
+.empty-a { margin-top: 12px; }
+.empty-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); background: var(--color-surface-control); color: var(--color-text-strong); font-size: 14px; font-weight: 600; }
+`;
+
+  const notes = `
+<div class="note">
+<h2>Carelog 일정 (/app/schedule) — Before / After 시안 노트</h2>
+<p><span class="tag">근거</span> <code>src/pages/SchedulePage.tsx</code>(h1 text-2xl bold), <code>src/components/schedule/AgendaRow.tsx</code>(일정 제목 <code>truncate</code>, 메모 <code>line-clamp-2</code>), <code>schedule.*</code> 키. 고객명·일정 제목·메모는 <b>가상 값</b>이다. 실제 환자·고객 정보가 아니다. 제품 목적은 범용 고객 CRM이다(의료·치료 문구 아님).</p>
+<h3>사용자 목적과 메시지 전략</h3>
+<ul>
+<li>목적: 오늘 무엇을 정리해야 하는지 먼저 알고, 일정 하나를 열어 본다.</li>
+<li>메시지 순서: 정리 필요 개수(상태) → 제목 → 일정 목록 → 추가 행동. 상태는 색만으로 나타내지 않고 문구로 쓴다.</li>
+</ul>
+<h3>기존 문구의 문제와 개선 이유</h3>
+<ul>
+<li>"+ 일정": 기호와 줄임말이다. 행동이 한눈에 안 들린다. After는 "일정 추가"(동사형, 8자 이내 CTA 규칙).</li>
+<li>일정 제목 <code>truncate</code>: 긴 제목이 끝에서 잘려 정보가 사라진다. 사용자가 입력한 값이지만 목록의 "정보" 자체라서, After는 줄을 늘려 전체를 보여준다. 상세 화면 링크는 유지.</li>
+<li>메모 <code>line-clamp-2</code>: 두 줄 뒤가 사라진다. After는 전체 표시(메모는 목록 보조 값 예외 범위 밖이라 말줄임 대신 줄 수 증가를 택했다). <b>장문 메모 처리 정책은 Owner 결정 필요</b>(목록에서 몇 줄까지 보일지).</li>
+<li>제목 "일정"·"정리 필요 일정 3개": 문구는 유지. 상태 표현 방식만 정리.</li>
+</ul>
+<h3>타이포·굵기·강조·위치·간격</h3>
+<ul>
+<li>Before 제목 24px/32 700, 일정 제목 14px 600 1줄 말줄임, 메모 14px 2줄 제한.</li>
+<li>After 제목 page-title 24/32 700 keep-all·balance. 일정 제목 16/24 600(content-title)·줄 수 제한 없이 줄바꿈. 메모 14/22 본문.</li>
+<li>강조: 정리 필요 배지는 한 곳(상태 색 + 문구). 행 안에서 굵기 강조는 제목 하나.</li>
+<li>간격: 제목→설명 4px, 설명→목록 12px, 행 내부 6~8px.</li>
+</ul>
+<h3>모바일·웹 배치 차이</h3>
+<ul>
+<li>모바일(320~430): 제목과 "+ 일정"(버튼)이 한 줄, 시간·상태는 고객명 아래 한 줄.</li>
+<li>웹(1024 이상): 실제 화면은 행 오른쪽에 시간을 둔다. 시안 비교 레이아웃은 2열이며, 행 배치는 세로로 단순화했다.</li>
+</ul>
+<h3>고립·잘림·말줄임 대응</h3>
+<ul>
+<li>고립: 제목은 <code>text-wrap: balance</code>, 본문은 <code>pretty</code>. 한두 글자 줄은 측정으로 확인한다.</li>
+<li>잘림: Before의 <code>truncate</code>는 측정에서 잘림·말줄임으로 잡힌다(Before 기준 결과). After에서는 말줄임을 쓰지 않는다.</li>
+<li>긴 고객명은 식별자가 아니라 사용자 입력이므로 <code>overflow-wrap: anywhere</code>.</li>
+</ul>
+<h3>KO·EN·긴 동적 문자열</h3>
+<ul>
+<li>EN은 <code>en.ts</code> 원문을 썼다. "Add event"(After) 외 EN 문구는 원문이다.</li>
+<li>긴 동적 값: 가상의 긴 일정 제목·고객명·메모. 제품 데이터가 아니다.</li>
+</ul>
+</div>`;
+
+  page('carelog-schedule.html', {
+    title: 'Carelog 일정 (/app/schedule) Before / After 재현 시안',
+    styleExtra,
+    screenClass: 'carelog-screen',
+    introLines: [
+      '대표 화면 3: Carelog 일정. 고객 데이터는 모두 가상 값이다.',
+      '재현 시안이다. 실제 제품 화면이 아니며, 측정은 Chromium 한 엔진에서만 했다.',
+    ],
+    beforeHtml: before,
+    afterHtml: after,
+    notesHtml: notes,
+  });
+}
+
+// ---------------- 목차 ----------------
+function index() {
+  const html = `${head('Responsive Content 대표 화면 Before/After 시안 v2 (목차)')}
+<body>
+${intro('대표 화면 Before / After 재현 시안 v2 (목차)', [
+    '이 폴더는 대표 화면 3곳의 현재 문구·스타일과 콘텐츠 설계 적용 후보를 나란히 보여 주는 검증용 재현 시안이다.',
+    '실제 제품 화면이 아니다. 제품 코드·정본·Foundation을 바꾸지 않았다. 자동 렌더 측정은 시각 품질 PASS가 아니다(RESULTS.md 한계 절).',
+  ])}
+<main class="notes">
+<div class="note">
+<h2>화면 목록</h2>
+<ul>
+<li><a href="dev-ai-landing.html#ko">dev-ai-landing.html</a>: Dev AI 랜딩 (/) Hero. EN은 시안 번역(측정용).</li>
+<li><a href="finance-home.html#ko">finance-home.html</a>: Finance 검토 홈 (/app). 법적·정책 문구 원문 유지.</li>
+<li><a href="carelog-schedule.html#ko">carelog-schedule.html</a>: Carelog 일정 (/app/schedule). 가상 고객·일정 값.</li>
+</ul>
+<h2>측정 결과</h2>
+<ul>
+<li><a href="RESULTS.md">RESULTS.md</a>: 요약 표, 케이스 목록, 후보 규칙, 한계.</li>
+<li><a href="results.json">results.json</a>: 요소 단위 원자료. <a href="summary.json">summary.json</a>: 집계.</li>
+<li><a href="shots/">shots/</a>: 360·1440 대표 스크린샷(deviceScaleFactor 1, 용량 작게).</li>
+</ul>
+<h2>재사용과 생성</h2>
+<ul>
+<li>tokens.css, PretendardVariable.woff2: 사본 없이 ../responsive/ 의 원본을 상대경로로 참조한다.</li>
+<li>측정: measure-v2.js (responsive/measure.js 로직을 복제해 3화면·KO/EN으로 확장). 생성: build.js.</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(DIR, 'index.html'), html);
+}
+
+landing();
+finance();
+carelog();
+index();
+console.log('built: index.html dev-ai-landing.html finance-home.html carelog-schedule.html');
