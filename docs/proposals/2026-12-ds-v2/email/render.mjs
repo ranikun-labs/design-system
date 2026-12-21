@@ -74,6 +74,8 @@ export function validateHttpsUrl(value, field, { allowedHosts = null, fragment =
   }
   if (url.protocol !== "https:") fail(field, "https URL만 허용합니다");
   if (url.username || url.password) fail(field, "자격증명이 포함된 URL은 허용하지 않습니다");
+  // 포트: 기본 443만 허용. 파서가 기본 포트를 ""로 정규화하므로 :443은 통과하고 8443 같은 임의 포트는 거부한다.
+  if (url.port !== "") fail(field, "기본 포트(443) 이외의 포트는 허용하지 않습니다");
   if (!url.hostname) fail(field, "호스트가 없습니다");
   if (allowedHosts && !allowedHosts.includes(url.hostname)) fail(field, "허용되지 않은 호스트입니다");
   if (fragment && !url.hash.startsWith(fragment)) fail(field, `${fragment} 조각이 필요합니다`);
