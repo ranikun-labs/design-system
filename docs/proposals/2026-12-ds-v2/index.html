@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../../../preview/tokens.css">
 <style>
 /* 허브 전용 최소 스타일. 외부 CDN·웹폰트 없음. 색은 tokens.css의 neutral 토큰만 사용. */
+*, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-sans); background: var(--color-bg-page); color: var(--color-text-body); font-size: 15px; line-height: 24px; }
 main { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
 h1 { font-size: 24px; line-height: 32px; font-weight: 700; color: var(--color-text-strong); margin: 0 0 8px; }
@@ -80,12 +81,14 @@ a { color: var(--color-text-strong); }
 </tr>
 <tr>
 <td class="name">4. 공통 React UI·Pattern</td>
-<td><span class="badge">미구현</span></td>
+<td><span class="badge">Pattern 미구현</span><span class="badge">Card 계열 구현</span></td>
 <td>
 <ul class="ev">
-<li><a href="../../../packages/react-ui/src/index.ts">packages/react-ui/src/index.ts</a>: 현재 export는 Card와 cn 유틸뿐</li>
+<li><a href="../../../packages/react-ui/src/index.ts">packages/react-ui/src/index.ts</a>: 실제 export 목록</li>
+<li><a href="../../../packages/react-ui/src/components/card.tsx">packages/react-ui/src/components/card.tsx</a>: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter</li>
+<li><a href="../../../packages/react-ui/src/lib/cn.ts">packages/react-ui/src/lib/cn.ts</a>: cn 유틸과 FOUNDATION_RADII, FOUNDATION_TYPE_ROLES 등 FOUNDATION_* 상수</li>
 </ul>
-<p class="note">Pattern 컴포넌트는 아직 없다.</p>
+<p class="note">Card 계열과 FOUNDATION_* 상수만 export되어 있다. 버튼·입력 등 Pattern 컴포넌트는 아직 없다(미구현).</p>
 </td>
 </tr>
 <tr>
