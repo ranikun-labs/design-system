@@ -4,7 +4,7 @@
 // 주의: 오류 메시지에는 필드 이름만 넣고 값(인증번호·토큰·URL)은 절대 넣지 않는다.
 
 import { BRANDS } from "./brands.mjs";
-import { TYPES, LOCALES, FOOTER, composeContent } from "./content.mjs";
+import { TYPES, LOCALES, FOOTER, KICKER, composeContent } from "./content.mjs";
 
 export class EmailTemplateError extends Error {
   constructor(message) {
@@ -13,6 +13,7 @@ export class EmailTemplateError extends Error {
   }
 }
 
+const VARIANTS = ["minimal", "premium"];
 const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
 // 비가시·방향 제어 문자: 제목·preheader·변수·URL에서 글자 순서를 뒤집거나 숨겨 사람이 보는 값과 실제 값을 어긋나게 한다.
 // U+FEFF는 String.prototype.trim()이 지우므로 trim 전 원본에서 따로 검사한다.
@@ -142,8 +143,27 @@ function headerHtml(brand, locale) {
 </td></tr>`;
 }
 
-function titleHtml(text) {
+function titleHtml(text, premium = false) {
+  if (premium) {
+    return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><h1 class="rl-title rl-title-p" style="margin:0;font-family:${FONT};font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.6px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text)}</h1></td></tr>`;
+  }
   return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;">${meaningBreakHtml(text)}</h1></td></tr>`;
+}
+
+// Visual Slot (premium 전용, 본문 위 브랜드 면). 이미지 없이 표 셀 배경색·텍스트 글리프만 쓴다.
+// 글리프는 장식이라 aria-hidden이다. 같은 의미는 kicker 텍스트(유형명)와 서비스명 텍스트로 별도 전달한다.
+// 색 면이 사라져도(이미지·배경 차단) 텍스트만으로 유형과 서비스를 알 수 있다.
+const GLYPH = { verify: "✓", welcome: "✦", "beta-invite": "✉", "security-alert": "!", notice: "●" };
+
+export function visualSlotHtml(brand, type, locale) {
+  const kicker = escapeHtml(KICKER[type][locale]);
+  const glyph = escapeHtml(GLYPH[type]);
+  // 유형명은 면 바깥의 텍스트다(배경이 차단돼도 보인다). 면 안에는 장식 오브젝트만 둔다.
+  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;">
+<p class="rl-kicker" style="margin:0 0 12px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:700;color:${brand.light.deep};">${kicker}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-slot-face" bgcolor="${brand.light.strong}" style="background-color:${brand.light.strong};border-radius:20px;padding:24px 28px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-slot-obj" width="72" height="72" align="center" valign="middle" bgcolor="${brand.light.onStrong}" style="width:72px;height:72px;background-color:${brand.light.onStrong};border-radius:36px;font-family:${FONT};font-size:30px;line-height:72px;font-weight:700;color:${brand.light.strong};text-align:center;" aria-hidden="true">${glyph}</td></tr></table>
+</td></tr></table></td></tr>`;
 }
 
 function bodyHtml(text) {
@@ -195,9 +215,17 @@ function footerHtml(serviceName, locale) {
 }
 
 // 다크 모드 규칙. 밝은 inline 색을 @media (prefers-color-scheme: dark) 안에서 !important로 덮는다.
-export function darkCss(brand) {
+export function darkCss(brand, premium = false) {
   const d = brand.dark;
+  const premiumRules = premium
+    ? [
+        `.rl-slot-face{background-color:${d.strong} !important;}`,
+        `.rl-slot-obj{background-color:${d.onStrong} !important;color:${d.strong} !important;}`,
+        `.rl-kicker{color:${d.deep} !important;}`,
+      ]
+    : [];
   return [
+    ...premiumRules,
     `.rl-outer,.rl-page{background-color:#0f1114 !important;}`,
     `.rl-card{background-color:#1a1d21 !important;}`,
     `.rl-band-top{border-top-color:${d.strong} !important;}`,
@@ -217,8 +245,10 @@ export function darkCss(brand) {
 
 const RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-pad{padding-left:24px !important;padding-right:24px !important;}.rl-title{font-size:20px !important;line-height:28px !important;}.rl-code{font-size:28px !important;letter-spacing:4px !important;}}`;
 
-function documentHtml({ lang, title, preheader, brand, bodyRows }) {
-  const dark = darkCss(brand);
+const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:22px !important;line-height:30px !important;}}`;
+
+function documentHtml({ lang, title, preheader, brand, bodyRows, premium = false }) {
+  const dark = darkCss(brand, premium);
   const pre = escapeHtml(preheader);
   return `<!doctype html>
 <html lang="${lang}">
@@ -234,7 +264,7 @@ body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
 table,td{mso-table-lspace:0pt;mso-table-rspace:0pt;}
 img{border:0;outline:none;text-decoration:none;}
 body{margin:0;padding:0;width:100%;}
-${RESPONSIVE_CSS}
+${RESPONSIVE_CSS}${premium ? "\n" + PREMIUM_RESPONSIVE_CSS : ""}
 @media (prefers-color-scheme: dark){
 ${dark}
 }
@@ -296,6 +326,10 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
   const brand = resolveBrand(product);
   if (!TYPES[type]) fail("type", "지원하지 않는 유형입니다");
   if (!LOCALES.includes(locale)) fail("locale", "ko 또는 en만 지원합니다");
+  // variant 기본값은 minimal이다. minimal 출력은 premium 옵션 도입 전과 바이트 동일해야 한다.
+  const variant = options.variant ?? "minimal";
+  if (!VARIANTS.includes(variant)) fail("variant", "minimal 또는 premium만 지원합니다");
+  const premium = variant === "premium";
   const v = validateVars(type, vars, options);
   const serviceName = brand.serviceName[locale];
   const { subject, preheader, blocks } = composeContent(type, locale, v, serviceName);
@@ -305,10 +339,11 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
   const pre = validateLine(preheader, "preheader", 160);
 
   const rows = [headerHtml(brand, locale)];
+  if (premium) rows.push(visualSlotHtml(brand, type, locale));
   for (const b of blocks) {
     switch (b.kind) {
       case "title":
-        rows.push(titleHtml(b.text));
+        rows.push(titleHtml(b.text, premium));
         break;
       case "body":
         rows.push(bodyHtml(b.text));
@@ -341,6 +376,7 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
     preheader: pre,
     brand,
     bodyRows: rows.join("\n"),
+    premium,
   });
   const text = blocksToText(blocks, serviceName, locale);
   return { subject: subj, preheader: pre, html, text };
