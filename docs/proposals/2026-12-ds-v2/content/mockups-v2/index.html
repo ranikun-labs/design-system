@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-mode="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Content 대표 화면 Before/After 시안 v2 (목차)</title>
+<link rel="stylesheet" href="../responsive/tokens.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+/* 화면별 Before / After 스타일 (값 출처는 notes의 타이포 절에 명시) */
+</style>
+<script>
+// 언어 전환: 해시(#ko · #en)로 data-lang을 바꾼다. 측정 스크립트도 같은 방식으로 쓴다.
+(function () {
+  function apply() { document.documentElement.setAttribute('data-lang', location.hash.slice(1) === 'en' ? 'en' : 'ko'); }
+  apply(); window.addEventListener('hashchange', apply);
+})();
+</script>
+</head>
+<body>
+<header class="intro">
+<p class="intro-title">대표 화면 Before / After 재현 시안 v2 (목차)</p>
+<p>이 폴더는 대표 화면 3곳의 현재 문구·스타일과 콘텐츠 설계 적용 후보를 나란히 보여 주는 검증용 재현 시안이다.</p>
+<p>실제 제품 화면이 아니다. 제품 코드·정본·Foundation을 바꾸지 않았다. 자동 렌더 측정은 시각 품질 PASS가 아니다(RESULTS.md 한계 절).</p>
+<p><a href="#ko">한국어 보기</a> · <a href="#en">English 보기 (시안 번역, 제품 영문 아님 — 화면별 노트 참조)</a> · <a href="index.html">목차</a></p>
+</header>
+<main class="notes">
+<div class="note">
+<h2>화면 목록</h2>
+<ul>
+<li><a href="dev-ai-landing.html#ko">dev-ai-landing.html</a>: Dev AI 랜딩 (/) Hero. EN은 시안 번역(측정용).</li>
+<li><a href="finance-home.html#ko">finance-home.html</a>: Finance 검토 홈 (/app). 법적·정책 문구 원문 유지.</li>
+<li><a href="carelog-schedule.html#ko">carelog-schedule.html</a>: Carelog 일정 (/app/schedule). 가상 고객·일정 값.</li>
+</ul>
+<h2>측정 결과</h2>
+<ul>
+<li><a href="RESULTS.md">RESULTS.md</a>: 요약 표, 케이스 목록, 후보 규칙, 한계.</li>
+<li><a href="results.json">results.json</a>: 요소 단위 원자료. <a href="summary.json">summary.json</a>: 집계.</li>
+<li><a href="shots/">shots/</a>: 360·1440 대표 스크린샷(deviceScaleFactor 1, 용량 작게).</li>
+</ul>
+<h2>재사용과 생성</h2>
+<ul>
+<li>tokens.css, PretendardVariable.woff2: 사본 없이 ../responsive/ 의 원본을 상대경로로 참조한다.</li>
+<li>측정: measure-v2.js (responsive/measure.js 로직을 복제해 3화면·KO/EN으로 확장). 생성: build.js.</li>
+</ul>
+</div>
+</main>
+</body>
+</html>
