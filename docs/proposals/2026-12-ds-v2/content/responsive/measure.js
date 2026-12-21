@@ -3,11 +3,23 @@
 // 실행: NODE_PATH=<playwright가 설치된 node_modules 경로> node measure.js
 //   예) NODE_PATH=$(npm root -g) node measure.js
 //   playwright는 설치하지 않는다(이미 설치된 패키지 경로를 NODE_PATH로 지정). 이미 설치된 chromium을 쓴다(PLAYWRIGHT_BROWSERS_PATH 환경변수 사용 가능).
+//   설정 없이 실행하면 기존과 같다(이 폴더의 index.html, 산출물도 이 폴더에 쓴다). 기존 원자료를 덮어쓰지 않으려면 --out에 새 폴더를 준다.
+//   예) NODE_PATH=$(npm root -g) node measure.js --config <설정.json> --out <새 출력 폴더>
 //
-// 산출물(이 파일과 같은 폴더):
+// 설정 JSON 필드(모두 선택, 없으면 기본값 = 기존 동작):
+//   target       측정 대상. 파일 경로(절대 또는 설정 파일 기준 상대) 또는 file:// · http(s):// URL. 기본: 이 폴더의 index.html
+//   id           결과 키 접두어(langs를 쓰지 않을 때는 키에 붙지 않는다). 기본: "index"
+//   langs        ["ko","en"]  있으면 URL 해시(#ko)로 전달하고 키를 "lang|폭px_100" 형식으로 만든다. 없으면 해시를 붙이지 않는다
+//   widths       [320, ...]   CSS px 폭 목록
+//   zoomFactor   2            텍스트 전용 확대 배율(측정 요소 font-size·line-height에 곱함). 브라우저 확대 아님
+//   zoomWidth    320          확대 측정 폭
+//   shots        [[1024,1],[320,2],[768,2],[1440,2]]  [폭, deviceScaleFactor] 전체 페이지 스크린샷. [] 이면 없음
+//   shotsDir     "shots"      스크린샷 폴더(출력 폴더 기준 상대 또는 절대 경로). 파일명 w<폭>-dsf<배율>.png
+//
+// 산출물(출력 폴더, 기본은 이 파일과 같은 폴더):
 //   results.json   폭·변형·케이스별 요소 단위 측정값 (줄 수, 마지막 줄 글자 수, 가로 넘침, 말줄임, 글꼴 크기)
 //   summary.json   폭·변형별 집계
-//   shots/*.png    스크린샷: 320·768·1440은 dsf 2(전체 페이지), 1024는 dsf 1, 200% 확대는 320 dsf 1.
+//   shots/*.png    스크린샷(설정의 shots 목록). 기본: 320·768·1440은 dsf 2(전체 페이지), 1024는 dsf 1.
 //                   360·390·430은 측정만 하고 스크린샷은 생략(PNG 총량 상한 8MB, 측정값은 results.json에 있음)
 //
 // 판정 규칙(자동 검사만):
@@ -26,10 +38,45 @@ const fs = require('fs');
 const { chromium } = require('playwright');
 
 const DIR = __dirname;
-const SHOTS = path.join(DIR, 'shots');
-const PAGE = 'file://' + path.join(DIR, 'index.html');
-const WIDTHS = [320, 360, 390, 430, 768, 1024, 1440];
-const DSF2 = new Set([320, 768, 1440]);
+const DEFAULTS = {
+  target: path.join(DIR, 'index.html'),
+  id: 'index',
+  langs: null,
+  widths: [320, 360, 390, 430, 768, 1024, 1440],
+  zoomFactor: 2,
+  zoomWidth: 320,
+  shots: [[1024, 1], [320, 2], [768, 2], [1440, 2]],
+  shotsDir: 'shots',
+};
+
+function parseArgs(argv) {
+  const out = { config: null, out: DIR };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--config') out.config = path.resolve(argv[++i]);
+    else if (argv[i] === '--out') out.out = path.resolve(argv[++i]);
+    else throw new Error('알 수 없는 인자: ' + argv[i]);
+  }
+  return out;
+}
+
+function loadConfig(args) {
+  const cfg = { ...DEFAULTS };
+  let baseDir = DIR;
+  if (args.config) {
+    Object.assign(cfg, JSON.parse(fs.readFileSync(args.config, 'utf8')));
+    baseDir = path.dirname(args.config);
+  }
+  const t = cfg.target;
+  cfg.src = /^(file:|https?:)/.test(t) || path.isAbsolute(t) ? t : path.resolve(baseDir, t);
+  cfg.outDir = args.out;
+  cfg.shotsPath = path.isAbsolute(cfg.shotsDir) ? cfg.shotsDir : path.join(args.out, cfg.shotsDir);
+  return cfg;
+}
+
+function urlOf(src, lang) {
+  const base = /^(file:|https?:)/.test(src) ? src : 'file://' + src;
+  return lang ? base + '#' + lang : base;
+}
 
 // 브라우저 안에서 실행되는 측정 함수
 function collect() {
@@ -105,11 +152,11 @@ function collect() {
 }
 
 // 200% 텍스트 전용 확대: 측정 요소의 글자 크기와 행간을 2배로
-function zoomText2x() {
+function zoomText(factor) {
   document.querySelectorAll('[data-m]').forEach((el) => {
     const cs = getComputedStyle(el);
-    el.style.fontSize = (parseFloat(cs.fontSize) * 2) + 'px';
-    el.style.lineHeight = (parseFloat(cs.lineHeight) * 2) + 'px';
+    el.style.fontSize = (parseFloat(cs.fontSize) * factor) + 'px';
+    el.style.lineHeight = (parseFloat(cs.lineHeight) * factor) + 'px';
   });
 }
 
@@ -131,48 +178,53 @@ function summarize(items) {
 }
 
 (async () => {
-  fs.mkdirSync(SHOTS, { recursive: true });
+  const cfg = loadConfig(parseArgs(process.argv.slice(2)));
+  const SHOTS = cfg.shotsPath;
+  const shotDsf = new Map(cfg.shots);
+  const keyOf = (lang, w, zoom) => (cfg.langs ? `${lang}|` : '') + (zoom ? `${w}px_text${cfg.zoomFactor}x` : `${w}px_100`);
+  fs.mkdirSync(cfg.outDir, { recursive: true });
+  if (shotDsf.size) fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch();
-  const results = { generatedBy: 'measure.js', browser: browser.version(), widths: WIDTHS, runs: [] };
+  const results = { generatedBy: 'measure.js', browser: browser.version(), config: { ...cfg, outDir: undefined, shotsPath: undefined }, widths: cfg.widths, runs: [] };
   const summaryOut = {};
+  const langs = cfg.langs || [null];
 
-  for (const w of WIDTHS) {
-    const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
-    const page = await ctx.newPage();
-    await page.goto(PAGE);
-    await page.evaluate(() => document.fonts.ready);
-    const r = await page.evaluate(collect);
-    results.runs.push({ width: w, zoom: '100%', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
-    summaryOut[w + 'px_100'] = summarize(r.items);
-    if (w === 1024) await page.screenshot({ path: path.join(SHOTS, `w${w}-dsf1.png`), fullPage: true });
-    await ctx.close();
-
-    if (DSF2.has(w)) {
-      const ctx2 = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 2 });
-      const p2 = await ctx2.newPage();
-      await p2.goto(PAGE);
-      await p2.evaluate(() => document.fonts.ready);
-      await p2.screenshot({ path: path.join(SHOTS, `w${w}-dsf2.png`), fullPage: true });
-      await ctx2.close();
+  for (const lang of langs) {
+    const url = urlOf(cfg.src, lang);
+    for (const w of cfg.widths) {
+      const dsf = shotDsf.get(w) || 1;
+      const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
+      const page = await ctx.newPage();
+      await page.goto(url);
+      await page.evaluate(() => document.fonts.ready);
+      const r = await page.evaluate(collect);
+      results.runs.push({ lang, width: w, zoom: '100%', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
+      summaryOut[keyOf(lang, w, false)] = summarize(r.items);
+      await ctx.close();
+      if (shotDsf.has(w)) {
+        const ctx2 = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: dsf });
+        const p2 = await ctx2.newPage();
+        await p2.goto(url);
+        await p2.evaluate(() => document.fonts.ready);
+        await p2.screenshot({ path: path.join(SHOTS, `w${w}-dsf${dsf}.png`), fullPage: true });
+        await ctx2.close();
+      }
     }
-  }
 
-  // 200% 텍스트 확대 at 320
-  {
-    const ctx = await browser.newContext({ viewport: { width: 320, height: 900 }, deviceScaleFactor: 1 });
+    // 텍스트 확대 (zoomWidth 폭)
+    const ctx = await browser.newContext({ viewport: { width: cfg.zoomWidth, height: 900 }, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
-    await page.goto(PAGE);
+    await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(zoomText2x);
+    await page.evaluate(zoomText, cfg.zoomFactor);
     const r = await page.evaluate(collect);
-    results.runs.push({ width: 320, zoom: 'text-2x', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
-    summaryOut['320px_text2x'] = summarize(r.items);
-    await page.screenshot({ path: path.join(SHOTS, 'zoom200-w320-dsf1.png'), fullPage: true });
+    results.runs.push({ lang, width: cfg.zoomWidth, zoom: `text-${cfg.zoomFactor}x`, pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
+    summaryOut[keyOf(lang, cfg.zoomWidth, true)] = summarize(r.items);
     await ctx.close();
   }
 
   await browser.close();
-  fs.writeFileSync(path.join(DIR, 'results.json'), JSON.stringify(results, null, 2));
-  fs.writeFileSync(path.join(DIR, 'summary.json'), JSON.stringify(summaryOut, null, 2));
+  fs.writeFileSync(path.join(cfg.outDir, 'results.json'), JSON.stringify(results, null, 2));
+  fs.writeFileSync(path.join(cfg.outDir, 'summary.json'), JSON.stringify(summaryOut, null, 2));
   console.log(JSON.stringify(summaryOut, null, 2));
 })().catch((e) => { console.error(e); process.exit(1); });
