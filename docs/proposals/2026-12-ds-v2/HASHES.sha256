@@ -166,10 +166,11 @@ c490ff8bdbc6221ddc1e3eb3042c56f949f71bf55fdba55f5ac9b98275265bea  ./v2/screen-fi
 87b94f4a6eaf3c33ea1cd80d7f5f774367d9c8f8644658decf0babb6aa809c4a  ./email/DESIGN.md
 57b3ee6fbeaa389cc8b92faf2df1420b386b76fee6901aca8f890c0eee21d80e  ./email/RESULTS.md
 fdec35959d232797ee91b9d47eb9432ec9ba74b3cbdda4b42bddb2fe4a02fa03  ./email/brands.mjs
-8dfe47c344eb48a386b847edf081e76d3fc6b792f883109709d958bb79ad2b5a  ./email/build.mjs
+31a8c665ec02754b74ce6f1eed7d82ebb561b9d54a65d480c14a19743de78c76  ./email/build.mjs
 1e322c9d32334eba19bcf79e4bfc5024007ab8cb457d2dcbdf8ed8ff616a8d27  ./email/content.mjs
 cf3af40cf3dcd3350da1d8e53b7173bd56fe7bca4814c9bd56719695c8b11b5f  ./email/index.html
-2a2d3557965426d31b580114f6b1a1b7f05bab042620646ad41a726fab78a3f4  ./email/measure.mjs
+1a964281d6b918faeaf905482541ed67aa0317bfe08c79da54bbc00d31fbe960  ./email/long-cases.mjs
+12ff7bec8b03e3374cb65573c5b3189a039ab792816ccd6bd5b556b1e314c117  ./email/measure.mjs
 60257700f864b108bb82c2ab8b66367ff52107d66514d9a5cd10a9fcd2501370  ./email/out/carelog/beta-invite-en.html
 86756cce1db93da0a6547a3abb5379a03373145035bdbb6bd32849158c17289b  ./email/out/carelog/beta-invite-en.txt
 276e933eb7c0e00961dbc54dca79b6dbdaae8aa11df8222d942908835a5fa48a  ./email/out/carelog/beta-invite-ko.html
@@ -245,8 +246,8 @@ b0e9c450201a17482508366d653f123538a3ce416ec071bdbaec07a231986a1d  ./email/out/fi
 4aea55e381c55a3112388d37808a06d9093d5648a48c86b1a40d0ba04c640832  ./email/out/long/carelog-long-code-ko.html
 60198a6b209d9303e2da66cd4e488ee8752da14c0bd9b8b47f03330efd366fb6  ./email/out/long/carelog-long-security-ko.html
 b3cb2894299a20e46225564d74f31a5fc320b38e64341b67210a1a8fc94d80f9  ./email/out/manifest.js
-8ed27ffb24545e5d1386ad2e36e9c5846b45fa8f525aa753b094b0bc4c9f3e73  ./email/render.mjs
-b2dd76958faccc9b3c921604b3550f4427673bdab904139cfca6ec3246409098  ./email/render.test.mjs
+0d217bfde2639ff5d111deff2c1bff01d7182cd8f5171dbe6adf639329ea2a81  ./email/render.mjs
+fb1866e2b01edd30455f39416eea3eee993becbad3ec7753c5a3b92094d567a0  ./email/render.test.mjs
 9bbdcea702bff3f8a2e044e227466e541d33a21ab312fadf59cdccefb0033f82  ./email/shots/compare-carelog-verify-code-ko-w375-light.png
 33188b500cd3f9496953408a69b4bb677ea5fc4f130396f2690f515f9112776c  ./email/shots/compare-devai-verify-code-ko-w375-light.png
 c2a1a32534423b067c96590156b481d91a88b6dd1d0ce78a86d26082055ed305  ./email/shots/compare-finance-verify-code-ko-w375-light.png

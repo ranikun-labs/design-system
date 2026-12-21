@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { renderEmail, escapeHtml, validateHttpsUrl, validateLine, meaningBreakHtml, EmailTemplateError, BRANDS } from "./render.mjs";
 import { PRODUCT_IDS } from "./brands.mjs";
+import { renderLongCases, LONG_CASE_NAMES } from "./long-cases.mjs";
 
 const CODE = "482913";
 const codeVars = { method: "code", codeLength: 6, code: CODE, expiresMinutes: 10, supportContact: "support@example.com" };
@@ -202,4 +203,14 @@ test("비가시 문자 거부는 preheader·subject 경로에도 적용된다 (�
   // notice는 preheader = body 앞 120자, subject = title이므로 두 변수 모두 같은 검사를 거친다.
   assert.throws(() => renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "Hi\u202Ethere", body: "본문" } }), EmailTemplateError);
   assert.throws(() => renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "제목", body: "Body\u2067text" } }), EmailTemplateError);
+});
+
+test("긴 값 측정 케이스는 한 정의(long-cases.mjs)에서 만들고 서비스명을 원래대로 되돌린다", () => {
+  const saved = BRANDS.carelog.serviceName.ko;
+  const out = renderLongCases();
+  assert.deepEqual(Object.keys(out).sort(), [...LONG_CASE_NAMES].sort());
+  assert.ok(out["carelog-long-security-ko"].includes("케어로그 통합 임상 기록 관리 플랫폼 프리미엄"));
+  assert.ok(out["carelog-long-code-ko"].includes("AB12CD34"));
+  assert.equal(BRANDS.carelog.serviceName.ko, saved, "호출 뒤 서비스명이 원래 값이어야 함");
+  assert.equal(renderLongCases()["carelog-long-code-ko"], out["carelog-long-code-ko"], "같은 입력이면 같은 바이트");
 });
