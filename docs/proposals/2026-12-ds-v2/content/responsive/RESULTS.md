@@ -2,7 +2,7 @@
 
 > 자동 측정만 있다. 자동 PASS는 "고립·넘침·말줄임 조건을 통과했다"는 뜻이지 콘텐츠 품질 PASS가 아니다. 의미 단위·균형·강조·자연스러움은 사람이 본다(**NOT_RUN by AI**).
 > 실행 환경: Playwright Chromium 158.0.8127.36(사전 설치본), 한국어 글꼴은 `PretendardVariable.woff2` 로드 확인(`fontLoaded: true`). 실기기·Safari·Firefox·사용자 설정 확대는 NOT_RUN.
-> 재현: `NODE_PATH=/opt/node-tools/node_modules node measure.js` (이 폴더에서 실행). 원자료: `results.json`, 집계: `summary.json`.
+> 재현: `NODE_PATH=$(npm root -g) node measure.js`(playwright가 설치된 node_modules 경로를 지정, 이 폴더에서 실행). 원자료: `results.json`, 집계: `summary.json`.
 
 ## 1. 집계 — 시안 한 페이지, 요소 43개(패턴 8종 × 케이스, 각 Before·After)
 
@@ -31,10 +31,11 @@
 | 가로 넘침 | 4 | **4** |
 | 말줄임 | 4 | 0 |
 
-- After에 남은 실패 2건:
-  1. **Dialog 행동 버튼 2개가 가로로 나란히 있을 때 가로 넘침 4건**(허용하기/거부하기, 각 버튼 폭 약 100px). 200%에서는 두 버튼이 한 줄에 못 들어간다. → 계약 보강 필요: **폭이 좁거나 확대 시 행동 버튼은 세로 배치**(§4 제안).
-  2. 영어 제목 "We decided to keep the current portfolio weighting"이 6줄, 마지막 줄 "weighting" 1단어(고립). 영어는 CSS `balance`가 있어도 고립을 막지 못했다.
-- 고립 2건의 나머지 1건(Before-wrap 한국어 "비중을 유지하기로 했어요" 마지막 줄 "요")은 Before 쪽이다.
+- After에 남은 고립 2건(After 쪽, 200%, 320):
+  1. page en "We decided to keep the current portfolio weighting": 6줄, 마지막 줄 "weighting" 1단어(고립). 영어 제목은 `balance`가 있어도 고립을 막지 못했다(S-10).
+  2. dialog en 제목 "Allow this connection?": 3줄, 마지막 줄 "?"만 남음(박스 폭 208px, keep-all + break-word + balance). 단어가 줄 폭을 넘으면 break-word가 비상 분할을 하면서 문장부호가 떨어진 것으로 본다(S-12, 개선 후보).
+- 같은 200%에서 After의 가로 넘침 4건은 Dialog 행동 버튼이다. 두 버튼이 가로로 나란히 있으면 각 버튼 폭 약 100px이 되어 넘친다. 계약 보강 후보: **폭이 좁거나 확대 시 행동 버튼은 세로 배치**(responsive-content-layout.md §5 보강 후보, S-9).
+- Before의 고립 14건은 Before 쪽이다.
 - 확인된 한계: 마지막 두 어절 nbsp는 두 어절이 **한 줄에 들어갈 때만** 묶인다. 200%에서는 "유지하기로 했어요"가 한 줄을 넘어 nbsp가 무시되고 "했어요"만 남았다(3줄). 즉 nbsp는 짧은 구에만 유효하다.
 
 ## 3. 패턴·케이스별 주요 관찰 (320 기준, 1x)
@@ -79,4 +80,5 @@
 
 ## 6. 측정 실행 기록
 - 실행 1회(`measure.js`). 재실행하지 않았다.
-- 테스트·CI 명령은 별도 실행하지 않았다(§7 참조).
+- 테스트·CI 명령은 이 시안 작업에서 실행하지 않았다(MANIFEST·HASHES 검사만 실행).
+- Banner·Notice 패턴은 시안에 없어 측정하지 않았다(NOT_RUN).
