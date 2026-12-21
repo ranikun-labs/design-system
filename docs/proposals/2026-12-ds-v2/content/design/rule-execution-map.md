@@ -1,0 +1,71 @@
+# Content 규칙 → 실행 위치 연결표 (Gap 점검)
+
+- 상태: **제안 문서**(비규범). 정본 규칙을 바꾸지 않는다. 정본 발효, main 승격, 제품 변경과 무관하다.
+- 목적: 문서에 있는 글·반응형 규칙 중 **실제로 누가 어디서 확인하는지**를 한 표로 보여 준다. 확인 장치가 없는 규칙을 찾아 처리 후보를 정한다.
+- 기준 원본: design-system `origin/main`의 `docs/rules/ux-writing.md`(정식), `docs/rules/responsive-layout.md`(정식), 이 폴더의 `design/content-design-system.md`(§C1·§I3), `responsive-content-layout.md`(§3.5 글자 예산).
+- 실행 위치 확인 범위: design-system 저장소 `origin/main`의 `verification/check.py`·`.github/workflows/design-gate.yml`, 이 폴더의 `responsive/measure.js`·`mockups-v2/build.js`, oh-my-ai `origin/dev`의 `skills/design/` 검수 절차(읽기 전용). 제품 저장소(finance·carelog) CI는 이 세션에서 열어 보지 않았다.
+
+## 0. 결론 먼저
+
+- 규칙 대부분은 **사람 판단**에 기대고 있다. 자동으로 확인되는 것은 "가로 넘침", "말줄임 개수", "줄 수" 정도다(측정 도구 1회 실행 결과).
+- 글자 수 상한(성공 알림 24자, 제목·설명·CTA 글자 수)은 **문서에만 있고 자동 검사가 없다.** 가장 큰 Gap이다.
+- 금지어 검사는 design-system 자체 미리보기 화면(`preview/screens`)만 대상이다. **제품 문구 파일은 검사 대상이 아니고**, 정본에 적힌 `grep` 명령을 사람이 수동으로 돌리는 구조다.
+- 이미 알려진 위반(Carelog `ko.ts` 192~200행, Finance 띄어쓰기 미충족 등)이 있는데도 막는 장치가 없다. 즉 규칙은 있지만 차단·경고가 없다.
+- 처리 후보는 새 검사기·새 Skill이 아니라 **기존 도구의 범위를 넓히는 것**으로 묶었다: "측정 도구 일반화(T-3)", "결정적 카피 검사(T-5, 토큰 차이 검사 티켓 범위 보강)", 그리고 "사람 확인 유지".
+
+## 1. 연결표
+
+판정 표기: **자동** = 명령·도구로 결과가 나온다 · **수동** = 사람이 본다 · **없음** = 실행 위치가 없다 · **UNKNOWN** = 제품 CI를 확인하지 못했다.
+
+| # | 규칙 | 출처(파일·절) | 실행 위치 | 근거(파일·행) | Gap 여부 | 처리 후보 1개 |
+|---|---|---|---|---|---|---|
+| 1 | U1 짧게(한 문장 한 가지) | ux-writing §1 U1 | 수동 | ux-writing.md:16 | Gap(자동 없음) | 사람 확인 유지 |
+| 2 | U2 기술·내부 용어 금지 | ux-writing §1 U2, §3 금지어 표 | 자동(DS 미리보기만) + 수동(제품 문구) | check.py 4번 작업(`FORBIDDEN`, preview/screens·candidates만), ux-writing.md:66 `[grep]` 명령 | Gap(제품 문구 자동 없음, 알려진 위반 존재) | 결정적 카피 검사(T-5) |
+| 3 | U3 다음 행동 하나, 버튼과 같은 동사 | ux-writing §1 U3 | 수동 | ux-writing.md:18 | Gap | 사람 확인 유지 |
+| 4 | U4 사용자 탓 안 함 | ux-writing §1 U4 | 수동 | ux-writing.md:19 | Gap | 사람 확인 유지 |
+| 5 | 해요체 "~해 주세요" 띄어쓰기 | ux-writing §1 보조 원칙 | 수동(알려진 미충족 목록에만 기록) | ux-writing.md:21, :71 | Gap(정규식 검사 가능) | 결정적 카피 검사(T-5) |
+| 6 | 성공 알림 1줄 24자 이하 | ux-writing §2 표 | 없음 | ux-writing.md:34 | **Gap** | 결정적 카피 검사(T-5, 글자 수 상한) |
+| 7 | 실패·불러오기·빈 화면·확인창 글자 상한(제목 20·16자, 설명 30·40자, 확인창 본문 60자, 버튼 6자) | ux-writing §2 표 | 없음 | ux-writing.md:35~38 | **Gap** | 결정적 카피 검사(T-5, 글자 수 상한) |
+| 8 | 상한을 넘으면 정보를 뺀다, 말줄임으로 자르지 않는다 | ux-writing §2 아래 줄, responsive §3.6 | 자동 일부(말줄임 개수만 집계) | ux-writing.md:41, responsive/measure.js(ellipsis 판정) | Gap(판정 규칙 없음, 시안 1회만 측정) | 측정 도구 일반화(T-3) |
+| 9 | 저장 결과 표면 1곳(폼 안) | ux-writing §2 아래 줄 | 수동(소스 확인) | ux-writing.md:40, oh-my-ai design skill 검수 절차(소스 확인 항목) | Gap(자동 없음) | 사람 확인 유지 |
+| 10 | 내부 사정은 시스템이 해결(중복 저장 방지는 Idempotency-Key) | ux-writing §4 | 없음(설계·BE 결정) | ux-writing.md:76~79 | 해당 없음(문구 검사 대상 아님) | 사람 확인 유지(설계 검수) |
+| 11 | 법적·정책 문구 원문 유지 | RESULTS.md §6.8(제품 법적 문구 원칙) | 수동(`grep -F` 1회) | mockups-v2/RESULTS.md §6.8 | Gap(원문 대조 자동 없음) | 결정적 카피 검사(T-5, 원문 대조) |
+| 12 | 같은 뜻 안내 문장 반복 금지 | oh-my-ai design skill ux-writing 참조 §5, docs/06 D2 | 수동(문구 검토) | skills/design/references/ux-writing.md 판단 순서 5 | Gap | 사람 확인 유지 |
+| 13 | 폭 단계 이름·Host 값 유지 | responsive-layout R1 | 없음(문서) | responsive-layout.md(R1 행) | 해당 없음(Owner 결정 ①) | 사람 확인 유지 |
+| 14 | 가운데 묶음: 1440에서 묶음 left·width 일치 | responsive-layout R2·R3 `[검사]` | 없음(측정 도구에 정렬 검사 없음) | responsive-layout.md `[검사]` 줄, measure.js 미구현 | **Gap** | 측정 도구 일반화(T-3) |
+| 15 | 상세 열 최대 720 | responsive-layout R4 | NOT_RUN(근거 없음) | responsive-layout.md R4 행 | **Gap** | 측정 도구 일반화(T-3, 폭 1360 추가) |
+| 16 | 375·1440 확인 캡처 첨부 | responsive-layout R5 | 자동 일부 | verification/check.py의 `images/screens/check-1440.json` 존재 확인 | Gap(시안·제품 화면 연결 안 됨) | 측정 도구 일반화(T-3) |
+| 17 | 제목(Hero·Page)의 줄 수 상한(후보 2~3줄) | content-design-system §C1, §I3 R2 | 자동 일부(줄 수 집계) | measure.js `lines`, RESULTS.md §8·§9 | **Gap**(판정 기준 없음, 후보 값) | 측정 도구 일반화(T-3) |
+| 18 | 본문 3줄 이하(320) | §I3 R3 | 자동 일부(줄 수 집계) | RESULTS.md §4 R3 | **Gap**(후보) | 측정 도구 일반화(T-3) |
+| 19 | CTA 1줄, 한국어 8자 이하(후보) | §C1 CTA, §I3 R4 | 없음(글자 수 검사 없음, 줄 수만 집계) | content-design-system.md §C1 | **Gap** | 결정적 카피 검사(T-5) |
+| 20 | 필드 라벨 ko 12자·en 24자(후보) | §C1 필드 라벨 | 없음 | content-design-system.md §C1 | **Gap** | 결정적 카피 검사(T-5) |
+| 21 | 다이얼로그 행동 버튼 좁은 폭·200%에서 세로 쌓기 | §C1 Dialog 행동 버튼, §I3 R6 | 자동 일부(넘침 집계, 세로 쌓기 판정 없음) | measure.js `vOverflow` 명세, RESULTS.md §8.1 | **Gap**(판정·제품 적용 미확인) | 측정 도구 일반화(T-3) |
+| 22 | 긴 식별자만 `overflow-wrap: anywhere` | §I3 R7, §C1 동적 값 | 수동(소스 확인) | content-design-system.md §C1 | Gap(CSS 규칙 검사 가능) | 결정적 카피 검사(T-5, 스타일 범위 확인) 또는 사람 확인 |
+| 23 | 본문 최소 14px, 보조 12px | responsive-content-layout §6.1 "자동 검사", §I3 R9 | 자동 일부(font-size 수집) | measure.js `fontSize` 수집, 판정 없음 | Gap(판정 미구현) | 측정 도구 일반화(T-3) |
+| 24 | 자간을 늘려 고립을 고치지 않음 | §I3 R8 | 해당 없음(실험 가설, 규칙 아님) | RESULTS.md §4 R8 | 해당 없음 | DEFER(규칙 승격 안 함) |
+| 25 | 날짜·숫자 단위 줄바꿈 금지 | content-design-system §C1 날짜·숫자 | UNKNOWN(제품 테스트 확인 불가) | docs/rules/date-display.md(정본) | 확인 불가 | 사람 확인 유지, 제품 측 확인 요청 |
+| 26 | 상태 5분류 계약(없음·미연결·준비 중·0건·오류) | content-system §11.10 | 없음 | content-system.md §11.10(제품 1곳 적용 전) | 해당 없음(제안 단계) | DEFER(제품 1곳 적용 후) |
+| 27 | 말줄임 금지(시스템 문구) | §C1 공통, ux-writing §2 | 자동 일부(ellipsis 집계) | measure.js `ellipsis` | Gap(목록 식별 값 예외 판정이 사람 몫) | 측정 도구 일반화(T-3) |
+
+## 2. Gap 처리 후보 묶음
+
+| 처리 후보 | 묶는 행 | 하는 일 | 하지 않는 일 |
+|---|---|---|---|
+| 측정 도구 일반화(T-3) | 8, 14, 15, 16, 17, 18, 21, 23, 27 | 기존 `responsive/measure.js`와 `mockups-v2/measure-v2.js`의 판정 규칙을 한 곳에 모으고, 폭·상한 값을 설정으로 받게 한다. | 새 검사기를 만들지 않는다. 제품 화면 측정은 제품 테스트에서 따로 연결한다. |
+| 결정적 카피 검사(T-5, 토큰 차이 검사 티켓 범위 보강) | 2, 5, 6, 7, 11, 19, 20, 22 | 글자 수 상한, 띄어쓰기, 금지어, 법적 문구 원문 대조를 문구 파일 기준으로 검사한다. 처음에는 **경고 모드**로만 쓴다(CT5). | 차단 승격은 Owner 승인 뒤에만 한다. 새 Skill을 만들지 않는다. |
+| 사람 확인 유지 | 1, 3, 4, 9, 12, 13, 25 | 말투·의미·줄바꿈 자연스러움은 사람이 본다. 결과 기록에 NOT_RUN과 사람 판정을 나눠 쓴다. | 자동 PASS를 말투 PASS로 보고하지 않는다. |
+| 설계 검수(사람) | 10 | 중복 저장 방지는 설계 결정이므로 문구 검사 대상이 아니다. | 문구 검사로 시스템 위험을 막는다고 보지 않는다. |
+| DEFER | 24, 26 | 실험 가설(자간)과 제품 미적용 계약(상태 5분류)은 지금 검사하지 않는다. | — |
+
+## 3. 제안 절 (정본 아님)
+
+- 제안 1: `content-system.md` §3.4 책임표에 "설계·경험" 행을 추가한다는 제안. 이 표는 `[제안]` 상태이고 정본이 아니다. 실제 행 추가는 이 문서 발효 뒤 별도 판단이다.
+  - 제안 행(문장만): 영역 `설계·경험(Product & Service Design)` · 공통 규칙(design-system 소유) `문제 → 가치 → 기능 구조 → 서비스 흐름 → 콘텐츠 → UI → 기술 인계` 순서의 템플릿과 Lean 규모표 · 제품 결정(각 제품 소유) 기능 우선순위·정책·출시 범위 · 기존 정본 위치 `research/psd/psd-integration.md` §6·§7 · 상태 `[제안]`.
+- 제안 2: 금지어 검사 범위를 제품 문구 파일까지 넓히는 것은 T-5 범위에서 검토한다. 제품 저장소 쓰기 권한과 CI 연결이 필요하므로 제품 Owner 승인 전에는 실행하지 않는다.
+
+## 4. 한계와 NOT_RUN
+
+- 제품 저장소(finance-harness-fe, carelog-fe)의 CI와 테스트 구성은 이 세션에서 확인하지 않았다 → UNKNOWN.
+- 행 22·25는 실행 위치를 확인하지 못했거나 CSS 범위 검사를 실행하지 않았다.
+- Firefox·Safari·실기기 판정은 NOT_RUN(반응형 문서와 같음).
+- 이 표의 "자동"은 도구가 결과를 낸다는 뜻이지, 그 결과가 PASS라는 뜻이 아니다.
