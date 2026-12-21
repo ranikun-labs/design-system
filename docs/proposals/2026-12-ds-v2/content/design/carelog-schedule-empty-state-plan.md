@@ -57,6 +57,7 @@
 - 주의 2: `Link`가 `Button onClick`으로 바뀌면 중클릭·새 탭 열기와 `href`가 사라진다. 접근성 이름(`aria-label`)도 `action`에 없다.
 - 주의 3: `data-schedule-first-customer-cta`는 `...props`로 wrapper에만 붙는다. 셀렉터를 쓰는 e2e가 있다. carelog-fe `origin/dev`의 `e2e/customer-lifecycle.spec.ts:214-219`가 `[data-schedule-first-customer-cta]`의 `href`가 `/app/customers/new`인지 검사하고 클릭 후 URL을 확인한다. A를 버튼(`onClick`)으로 바꾸면 이 e2e가 깨진다.
 - 권장: 이번 적용에서는 A·B를 바꾸지 않는다.
+- A(고객 0명) 경우의 diff(strong 스타일, aria-label, data-schedule-first-customer-cta)는 작성하지 않음, 범위 밖.
 
 ## 5. 적용 조건 (모두 충족 전에는 적용 금지)
 
