@@ -214,3 +214,82 @@ test("긴 값 측정 케이스는 한 정의(long-cases.mjs)에서 만들고 서
   assert.equal(BRANDS.carelog.serviceName.ko, saved, "호출 뒤 서비스명이 원래 값이어야 함");
   assert.equal(renderLongCases()["carelog-long-code-ko"], out["carelog-long-code-ko"], "같은 입력이면 같은 바이트");
 });
+
+// premium variant (RPL-592). 기본값(minimal)과 계약은 같고, 시각 층만 다르다.
+test("variant 기본값은 minimal이고 명시한 minimal과 출력이 같다", () => {
+  const base = { product: "finance", type: "verify", locale: "ko", vars: codeVars };
+  const a = renderEmail(base);
+  const b = renderEmail({ ...base, options: { variant: "minimal" } });
+  assert.equal(a.html, b.html);
+  assert.equal(a.text, b.text);
+});
+
+test("premium: 알 수 없는 variant는 거부한다", () => {
+  assert.throws(() => renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "제목", body: "본문" }, options: { variant: "fancy" } }), EmailTemplateError);
+});
+
+test("premium: 제목·본문·plain text는 minimal과 같고 HTML 시각 층만 다르다", () => {
+  for (const product of PRODUCT_IDS) for (const locale of ["ko", "en"]) {
+    const base = { product, type: "verify", locale, vars: codeVars };
+    const min = renderEmail(base);
+    const pre = renderEmail({ ...base, options: { variant: "premium" } });
+    assert.equal(pre.subject, min.subject);
+    assert.equal(pre.preheader, min.preheader);
+    assert.equal(pre.text, min.text, "Plain Text는 같은 정보를 담는다");
+    assert.notEqual(pre.html, min.html);
+    assert.ok(pre.html.includes(`>${CODE}<`) || pre.html.includes(CODE), "인증번호는 텍스트로 남는다");
+    assert.ok(pre.html.includes("rl-slot-face"), "premium Visual Slot 포함");
+  }
+});
+
+test("premium: Visual Slot 글리프는 장식이라 aria-hidden이고, 유형명 텍스트가 따로 있다", () => {
+  const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "테스터" }, options: { variant: "premium" } });
+  assert.match(r.html, /aria-hidden="true">✦</);
+  assert.ok(r.html.includes("가입 환영"));
+  assert.ok(r.html.includes("Carelog"));
+});
+
+test("premium: 이미지·외부 자원·script 없음, style 블록은 하나", () => {
+  for (const type of ["verify", "welcome", "beta-invite"]) {
+    const vars = type === "verify" ? codeVars : type === "welcome" ? { displayName: "테스터" } : { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" };
+    const r = renderEmail({ product: "devai", type, locale: "ko", vars, options: { variant: "premium" } });
+    assert.ok(!/<img/i.test(r.html) && !/<script/i.test(r.html) && !/url\(/i.test(r.html) && !/@import/i.test(r.html));
+    assert.equal((r.html.match(/<style/g) || []).length, 1);
+    assert.ok(!/<link\b/i.test(r.html));
+  }
+});
+
+test("premium: 필수값·URL 계약은 minimal과 같이 적용된다", () => {
+  assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { ...codeVars, code: "12345" }, options: { variant: "premium" } }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: "javascript:alert(1)", expiresMinutes: 30 }, options: { variant: "premium" } }), EmailTemplateError);
+});
+
+test("premium: 다크 규칙은 head에만 있고 premium 규칙이 포함된다", () => {
+  const r = renderEmail({ product: "finance", type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium" } });
+  const headEnd = r.html.indexOf("</head>");
+  assert.ok(r.html.indexOf(".rl-slot-face") < headEnd && r.html.indexOf(".rl-slot-face") > 0);
+});
+
+test("premium: 면은 bgcolor 단색이 기준이고 그라디언트는 background-image로만 덧입힌다", () => {
+  for (const product of PRODUCT_IDS) {
+    const r = renderEmail({ product, type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium" } });
+    const face = r.html.match(/<td class="rl-slot-face"[^>]*>/)[0];
+    assert.match(face, /bgcolor="#[0-9a-f]{6}"/i, "bgcolor fallback 필요");
+    assert.match(face, /background-color:#[0-9a-f]{6};background-image:linear-gradient/i);
+  }
+});
+
+test("premium: 상단 4px 브랜드 띠를 없애고 minimal은 유지한다", () => {
+  const base = { product: "finance", type: "welcome", locale: "ko", vars: { displayName: "홍길동" } };
+  assert.ok(renderEmail(base).html.includes("border-top:4px solid #1d64d8"));
+  const pre = renderEmail({ ...base, options: { variant: "premium" } }).html;
+  assert.ok(!pre.includes("border-top:4px solid"), "premium 카드에 4px 띠가 남으면 안 됨");
+  assert.ok(pre.includes("border-top:0;"));
+});
+
+test("premium 제목: 끝 3어절을 nowrap으로 묶어 '오신 / 것을 환영해요' 분리를 막는다", () => {
+  const r = renderEmail({ product: "finance", type: "welcome", locale: "ko", vars: { displayName: "홍길동" }, options: { variant: "premium" } });
+  assert.ok(r.html.includes('<span style="white-space:nowrap;">오신 것을 환영해요</span>'));
+  const min = renderEmail({ product: "finance", type: "welcome", locale: "ko", vars: { displayName: "홍길동" } });
+  assert.ok(!min.html.includes("오신 것을 환영해요</span>"), "minimal 제목 묶음은 기존 2어절 규칙을 유지");
+});
