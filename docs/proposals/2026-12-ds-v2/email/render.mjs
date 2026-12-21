@@ -1,0 +1,326 @@
+// 공통 이메일 렌더러. 의존성 0 (Node 내장 모듈만 사용). 로그를 출력하지 않는다.
+// 출력: renderEmail({ product, type, locale, vars, options }) -> { subject, preheader, html, text }
+// 구현: table 레이아웃 + inline CSS, <style>은 head에만 두고 다크 모드 보강(prefers-color-scheme)만 담는다.
+// 주의: 오류 메시지에는 필드 이름만 넣고 값(인증번호·토큰·URL)은 절대 넣지 않는다.
+
+import { BRANDS } from "./brands.mjs";
+import { TYPES, LOCALES, FOOTER, composeContent } from "./content.mjs";
+
+export class EmailTemplateError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "EmailTemplateError";
+  }
+}
+
+const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/;
+const FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif";
+
+// HTML 텍스트·속성 값 escaping (텍스트·속성 모두 같은 규칙으로 처리)
+export function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+}
+
+function fail(field, reason) {
+  throw new EmailTemplateError(`${field}: ${reason}`);
+}
+
+// 한 줄 텍스트: 개행·제어문자 거부, 길이 상한
+export function validateLine(value, field, max) {
+  if (typeof value !== "string") fail(field, "문자열이어야 합니다");
+  const v = value.trim();
+  if (v.length === 0) fail(field, "비어 있으면 안 됩니다");
+  if (v.length > max) fail(field, `${max}자를 넘으면 안 됩니다`);
+  if (CONTROL.test(v)) fail(field, "개행·제어문자를 넣을 수 없습니다");
+  return v;
+}
+
+// https URL 검증. 스킴·자격증명·공백·따옴표·제어문자·호스트 허용 목록을 확인한다.
+export function validateHttpsUrl(value, field, { allowedHosts = null, fragment = null } = {}) {
+  if (typeof value !== "string") fail(field, "문자열 URL이어야 합니다");
+  if (value.length > 2048) fail(field, "URL 길이 상한을 넘었습니다");
+  if (/[\s"'<>\\`]/.test(value) || CONTROL.test(value)) fail(field, "URL에 허용되지 않는 문자가 있습니다");
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    fail(field, "URL 형식이 아닙니다");
+  }
+  if (url.protocol !== "https:") fail(field, "https URL만 허용합니다");
+  if (url.username || url.password) fail(field, "자격증명이 포함된 URL은 허용하지 않습니다");
+  if (allowedHosts && !allowedHosts.includes(url.hostname)) fail(field, "허용되지 않은 호스트입니다");
+  if (fragment && !value.includes(fragment)) fail(field, `${fragment} 조각이 필요합니다`);
+  return value;
+}
+
+// 변수 검증. 필수값 누락은 필드명만 담아 던진다. 빈 값을 조용히 채우지 않는다.
+export function validateVars(type, vars, options = {}) {
+  const spec = TYPES[type].schema;
+  // 이 유형 밖의 변수 이름은 정의되지 않은 입력으로 거부하지 않는다(호출자 객체 재사용 허용).
+  const out = {};
+  for (const [name, rule] of Object.entries(spec)) {
+    const raw = vars?.[name];
+    const missing = raw === undefined || raw === null || raw === "";
+    if (missing) {
+      const needed = rule.requiredIf && Object.entries(rule.requiredIf).every(([k, val]) => vars?.[k] === val);
+      if (rule.required || needed) fail(name, "필수 변수가 없습니다");
+      continue;
+    }
+    if (rule.type === "enum") {
+      if (!rule.values.includes(raw)) fail(name, `${rule.values.join(" | ")} 중 하나여야 합니다`);
+      out[name] = raw;
+    } else if (rule.type === "int") {
+      if (!Number.isInteger(raw) || raw < rule.min || raw > rule.max) fail(name, `${rule.min}~${rule.max} 사이 정수여야 합니다`);
+      out[name] = raw;
+    } else if (rule.type === "code") {
+      if (typeof raw !== "string" || !/^[A-Za-z0-9]+$/.test(raw)) fail(name, "영문자와 숫자만 허용합니다");
+      out[name] = raw;
+    } else if (rule.type === "https") {
+      out[name] = validateHttpsUrl(raw, name, { allowedHosts: options.allowedHosts ?? null, fragment: rule.fragment ?? null });
+    } else {
+      out[name] = validateLine(raw, name, rule.max);
+    }
+  }
+  if (type === "verify") {
+    // 한 이메일에 두 방식을 동시에 넣지 않는다.
+    const other = out.method === "code" ? ["verifyUrl"] : ["code", "codeLength"];
+    for (const k of other) if (vars?.[k] !== undefined && vars?.[k] !== null && vars?.[k] !== "") fail(k, "선택한 method와 맞지 않는 변수입니다");
+    if (out.method === "code") {
+      for (const k of ["code", "codeLength"]) if (out[k] === undefined) fail(k, "필수 변수가 없습니다");
+      if (out.code.length !== out.codeLength) fail("code", "codeLength와 길이가 다릅니다");
+    } else {
+      if (out.verifyUrl === undefined) fail("verifyUrl", "필수 변수가 없습니다");
+    }
+  }
+  return out;
+}
+
+// 인증번호 길이는 호출자 변수로만 받는다. 여기서 길이 정책을 정하지 않는다(codeLength 검증만).
+
+function resolveBrand(product) {
+  const brand = BRANDS[product];
+  if (!brand) fail("product", "지원하지 않는 제품입니다");
+  return brand;
+}
+
+// ---------- 컴포넌트 (HTML) ----------
+
+function headerHtml(brand, locale) {
+  const name = escapeHtml(brand.serviceName[locale]);
+  return `
+<tr><td class="rl-band" height="4" style="height:4px;line-height:4px;font-size:0;background-color:${brand.light.strong};">&nbsp;</td></tr>
+<tr><td class="rl-pad" style="padding:28px 32px 0 32px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td class="rl-symbol-bg" width="24" height="24" style="width:24px;height:24px;background-color:${brand.light.strong};border-radius:7px;font-size:0;line-height:0;" align="center" valign="middle">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td width="8" height="8" class="rl-symbol-dot" style="width:8px;height:8px;background-color:${brand.light.onStrong};border-radius:4px;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+</td>
+<td style="padding-left:10px;font-family:${FONT};font-size:15px;line-height:24px;font-weight:700;letter-spacing:-0.15px;color:#191f28;" class="rl-brand-name">${name}</td>
+</tr></table>
+</td></tr>`;
+}
+
+function titleHtml(text) {
+  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;">${escapeHtml(text)}</h1></td></tr>`;
+}
+
+function bodyHtml(text) {
+  return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;font-weight:400;color:#4e5968;word-break:keep-all;">${escapeHtml(text)}</p></td></tr>`;
+}
+
+function codeHtml(label, code, brand) {
+  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;">
+<p class="rl-meta" style="margin:0 0 8px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:600;color:#5b6673;">${escapeHtml(label)}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="rl-code-box" bgcolor="${brand.light.subtle}" style="background-color:${brand.light.subtle};border-radius:12px;padding:20px 12px;">
+<div class="rl-code" style="font-family:${FONT};font-size:32px;line-height:40px;font-weight:700;letter-spacing:6px;color:${brand.light.deep};white-space:nowrap;font-variant-numeric:tabular-nums;">${escapeHtml(code)}</div>
+</td></tr></table></td></tr>`;
+}
+
+// CTA: table 셀 + bgcolor + <a>. Classic Outlook는 mso 조건부 VML roundrect를 쓴다.
+function ctaHtml(label, url, brand) {
+  const href = escapeHtml(url);
+  const text = escapeHtml(label);
+  return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="rl-cta" bgcolor="${brand.light.strong}" style="background-color:${brand.light.strong};border-radius:12px;">
+<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:48px;v-text-anchor:middle;width:240px;" arcsize="25%" stroke="f" fillcolor="${brand.light.strong}"><w:anchorlock/><center style="color:${brand.light.onStrong};font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">${text}</center></v:roundrect><![endif]-->
+<!--[if !mso]><!--><a class="rl-cta-a" href="${href}" target="_blank" style="display:inline-block;padding:14px 28px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:700;color:${brand.light.onStrong};text-decoration:none;border-radius:12px;background-color:${brand.light.strong};">${text}</a><!--<![endif]-->
+</td></tr></table></td></tr>`;
+}
+
+function linkHtml(text, url) {
+  return `<tr><td class="rl-pad" style="padding:16px 32px 0 32px;"><p class="rl-meta" style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;word-break:keep-all;">${escapeHtml(text)}<br><a href="${escapeHtml(url)}" class="rl-link" style="color:#5b6673;word-break:break-all;text-decoration:underline;">${escapeHtml(url)}</a></p></td></tr>`;
+}
+
+function infoHtml(rows) {
+  const items = rows
+    .map(
+      ([k, v]) => `<tr><td class="rl-line" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;width:96px;vertical-align:top;">${escapeHtml(k)}</td><td class="rl-line rl-strong" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:14px;line-height:20px;font-weight:600;color:#191f28;vertical-align:top;word-break:keep-all;">${escapeHtml(v)}</td></tr>`,
+    )
+    .join("");
+  return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${items}</table></td></tr>`;
+}
+
+function noticeHtml(text) {
+  return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-inset" style="background-color:#f7f8fa;border-radius:12px;padding:14px 16px;font-family:${FONT};font-size:13px;line-height:20px;color:#4e5968;word-break:keep-all;">${escapeHtml(text)}</td></tr></table></td></tr>`;
+}
+
+function metaHtml(text) {
+  return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-meta" style="margin:0;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;">${escapeHtml(text)}</p></td></tr>`;
+}
+
+function footerHtml(serviceName, locale) {
+  return `<tr><td class="rl-pad" style="padding:32px 32px 32px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-line" style="border-top:1px solid #e5e8eb;padding-top:16px;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;"><p class="rl-meta" style="margin:0;">${escapeHtml(FOOTER[locale](serviceName))}</p></td></tr></table></td></tr>`;
+}
+
+// 다크 모드 규칙. 밝은 inline 색을 @media (prefers-color-scheme: dark) 안에서 !important로 덮는다.
+export function darkCss(brand) {
+  const d = brand.dark;
+  return [
+    `.rl-outer,.rl-page{background-color:#0f1114 !important;}`,
+    `.rl-card{background-color:#1a1d21 !important;}`,
+    `.rl-band{background-color:${d.strong} !important;}`,
+    `.rl-symbol-bg{background-color:${d.strong} !important;}`,
+    `.rl-symbol-dot{background-color:${d.onStrong} !important;}`,
+    `.rl-brand-name,.rl-title,.rl-strong{color:#f2f4f6 !important;}`,
+    `.rl-body{color:#d1d6db !important;}`,
+    `.rl-meta,.rl-link{color:#98a2ad !important;}`,
+    `.rl-line{border-top-color:#2a2f35 !important;color:#98a2ad !important;}`,
+    `.rl-code-box{background-color:${d.subtle} !important;}`,
+    `.rl-code{color:${d.deep} !important;}`,
+    `.rl-inset{background-color:#22262b !important;color:#d1d6db !important;}`,
+    `.rl-cta{background-color:${d.strong} !important;}`,
+    `.rl-cta-a{background-color:${d.strong} !important;color:${d.onStrong} !important;}`,
+  ].join("\n");
+}
+
+const RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-pad{padding-left:24px !important;padding-right:24px !important;}.rl-title{font-size:20px !important;line-height:28px !important;}.rl-code{font-size:28px !important;letter-spacing:4px !important;}}`;
+
+function documentHtml({ lang, title, preheader, brand, bodyRows }) {
+  const dark = darkCss(brand);
+  const pre = escapeHtml(preheader);
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="x-apple-disable-message-reformatting">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>${escapeHtml(title)}</title>
+<style>
+body,table,td,a{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+table,td{mso-table-lspace:0pt;mso-table-rspace:0pt;}
+img{border:0;outline:none;text-decoration:none;}
+body{margin:0;padding:0;width:100%;}
+${RESPONSIVE_CSS}
+@media (prefers-color-scheme: dark){
+${dark}
+}
+</style>
+</head>
+<body class="rl-outer" style="margin:0;padding:0;background-color:#f2f4f6;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;mso-hide:all;">${pre}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-page" bgcolor="#f2f4f6" style="background-color:#f2f4f6;">
+<tr><td align="center" style="padding:24px 12px;">
+<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-card" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:16px;overflow:hidden;">
+${bodyRows}
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>`;
+}
+
+// ---------- Plain Text (HTML과 같은 정보를 담는다) ----------
+function blocksToText(blocks, serviceName, locale) {
+  const lines = [serviceName, ""];
+  for (const b of blocks) {
+    switch (b.kind) {
+      case "title":
+        lines.push(b.text, "");
+        break;
+      case "body":
+        lines.push(b.text, "");
+        break;
+      case "code":
+        lines.push(`${b.label}: ${b.code}`, "");
+        break;
+      case "info":
+        for (const [k, v] of b.rows) lines.push(`${k}: ${v}`);
+        lines.push("");
+        break;
+      case "cta":
+        lines.push(`${b.label}: ${b.url}`, "");
+        break;
+      case "link":
+        lines.push(b.text, b.url, "");
+        break;
+      case "notice":
+        lines.push(b.text, "");
+        break;
+      case "meta":
+        lines.push(b.text, "");
+        break;
+    }
+  }
+  lines.push(FOOTER[locale](serviceName));
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
+}
+
+// ---------- 공개 API ----------
+export function renderEmail({ product, type, locale, vars = {}, options = {} }) {
+  const brand = resolveBrand(product);
+  if (!TYPES[type]) fail("type", "지원하지 않는 유형입니다");
+  if (!LOCALES.includes(locale)) fail("locale", "ko 또는 en만 지원합니다");
+  const v = validateVars(type, vars, options);
+  const serviceName = brand.serviceName[locale];
+  const { subject, preheader, blocks } = composeContent(type, locale, v, serviceName);
+
+  // 제목·preheader는 개행과 제어문자를 거부하고 길이 상한을 둔다.
+  const subj = validateLine(subject, "subject", 120);
+  const pre = validateLine(preheader, "preheader", 160);
+
+  const rows = [headerHtml(brand, locale)];
+  for (const b of blocks) {
+    switch (b.kind) {
+      case "title":
+        rows.push(titleHtml(b.text));
+        break;
+      case "body":
+        rows.push(bodyHtml(b.text));
+        break;
+      case "code":
+        rows.push(codeHtml(b.label, b.code, brand));
+        break;
+      case "info":
+        rows.push(infoHtml(b.rows));
+        break;
+      case "cta":
+        rows.push(ctaHtml(b.label, b.url, brand));
+        break;
+      case "link":
+        rows.push(linkHtml(b.text, b.url));
+        break;
+      case "notice":
+        rows.push(noticeHtml(b.text));
+        break;
+      case "meta":
+        rows.push(metaHtml(b.text));
+        break;
+    }
+  }
+  rows.push(footerHtml(serviceName, locale));
+
+  const html = documentHtml({
+    lang: locale,
+    title: subj,
+    preheader: pre,
+    brand,
+    bodyRows: rows.join("\n"),
+  });
+  const text = blocksToText(blocks, serviceName, locale);
+  return { subject: subj, preheader: pre, html, text };
+}
+
+export { BRANDS, TYPES, LOCALES };
