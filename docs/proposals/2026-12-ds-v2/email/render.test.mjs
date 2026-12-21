@@ -1,7 +1,7 @@
 // node --test email/render.test.mjs  (의존성 0, 내장 node:test 사용)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderEmail, escapeHtml, validateHttpsUrl, EmailTemplateError } from "./render.mjs";
+import { renderEmail, escapeHtml, validateHttpsUrl, meaningBreakHtml, EmailTemplateError } from "./render.mjs";
 import { PRODUCT_IDS } from "./brands.mjs";
 
 const CODE = "482913";
@@ -12,7 +12,7 @@ test("escaping: 텍스트와 속성 값에서 HTML 특수문자를 이스케이�
   const r = renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "<script>alert(1)</script>", body: `a "b" & c's` } });
   assert.ok(!r.html.includes("<script>alert"), "script 태그가 그대로 나오면 안 됨");
   assert.ok(r.html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
-  assert.ok(r.html.includes("a &quot;b&quot; &amp; c&#39;s"));
+  assert.ok(r.html.includes("a &quot;b&quot;") && r.html.includes("&amp; c&#39;s"), "속성·텍스트 escaping 유지");
 });
 
 test("URL 거부: javascript:, data:, http:, 자격증명, 따옴표, 공백, 제어문자", () => {
@@ -133,4 +133,12 @@ test("알 수 없는 제품·유형·언어는 거부", () => {
   assert.throws(() => renderEmail({ product: "unknown", type: "notice", locale: "ko", vars: {} }), EmailTemplateError);
   assert.throws(() => renderEmail({ product: "devai", type: "nope", locale: "ko", vars: {} }), EmailTemplateError);
   assert.throws(() => renderEmail({ product: "devai", type: "notice", locale: "jp", vars: {} }), EmailTemplateError);
+});
+
+test("의미 단위 줄바꿈: 문장 끝 두 단어를 nowrap으로 묶고 escaping을 유지한다", () => {
+  const h = meaningBreakHtml("인증번호는 다른 사람에게 알려주지 마세요.");
+  assert.ok(h.includes('<span style="white-space:nowrap;">알려주지 마세요.</span>'));
+  assert.equal(meaningBreakHtml("<b>x</b> y z"), '&lt;b&gt;x&lt;/b&gt; <span style="white-space:nowrap;">y z</span>');
+  const two = meaningBreakHtml("짧은 문장.");
+  assert.equal(two, "짧은 문장.");
 });
