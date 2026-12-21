@@ -178,6 +178,15 @@ const COPY = {
   },
 };
 
+// Visual Slot 그래픽 라벨(유형명). 이미지가 막혀도 보이는 텍스트이며 문구 정책이 아니라 그래픽 라벨이다.
+export const KICKER = {
+  verify: { ko: "이메일 인증", en: "Email verification" },
+  welcome: { ko: "가입 환영", en: "Welcome" },
+  "beta-invite": { ko: "베타 초대", en: "Beta invite" },
+  "security-alert": { ko: "보안 알림", en: "Security alert" },
+  notice: { ko: "알림", en: "Notice" },
+};
+
 // 공통 문구(발신처·푸터)
 export const FOOTER = {
   ko: (s) => `이 메일은 ${s}에서 자동으로 보냈어요.`,
