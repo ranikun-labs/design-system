@@ -5,9 +5,9 @@ cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/cont
 59f8bb725eb5f3b2541da900617067d5e6b3799d8b1b25b31f7ab6efc4d1dff9  ./content/png/content-compare-dark-390.png
 51a932bdea22336fd82f5bf2e777b5c2ada29c2341f2e1bd609183bd67c8d817  ./content/png/content-compare-light-1440.png
 63a63a7287f5346943fe1f865ad9efeeeb8b9b03eb934aa5fe495fc17054a825  ./content/png/content-compare-light-390.png
-38934ce92a161631f16604be44a74450d1827d548434b63cb16c2968f569abb0  ./content/responsive-content-layout.md
+4460e10704d21c8c99afbb3afe3866499615a63cdfac9226ebb6acd4a5ee90a1  ./content/responsive-content-layout.md
 9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4  ./content/responsive/PretendardVariable.woff2
-7165421534b165ca6c7fdba5d3d7533f5fd97dcde51599e58cdaa5463f8bf91a  ./content/responsive/RESULTS.md
+f61a3e073a97cbe4be62087fe92f35d0f2b6a2d2310f471dbf26d37b2cf6d4aa  ./content/responsive/RESULTS.md
 5bb72b7f829800aaf5ffa46d0b680329dc189bfbeac87f20f6e9afa07879c605  ./content/responsive/index.html
 0619de654daa5c87622b28e4c143a71f12f053c91a349a3b987c7f112e606530  ./content/responsive/measure.js
 6d76376f9a520915a0334331c4c06ad7a2eaf2fb096795a10aed6b00bbee387c  ./content/responsive/results.json
@@ -24,7 +24,7 @@ efdd96159718c836a09c56ad58ad0eb8bc37ea6618138119d056c3893744cfe0  ./content/resp
 219d056111432d0d48ff62471d38d04c356dcfe3e8c9fb9098893c8da2f6d9eb  ./content/summary.md
 d74017aee18a579b6a40fe63bb2306d3fd7dd952103806a5919f415d15c7bb93  ./content/verify.js
 70405c3960799ed65c3292730cb23b3f37e4dbe103ab9fa6bbbe04c0f1af21f0  ./detail/arch-layers.png
-946cbbf5a4e124d6f0bbef9eddb8b9da279b3263e9e37e7f24a901968d8e0412  ./detail/detailed-design.md
+92f20ccb1d047ba38af8a87b0e00f4ba8e7f42ef72e40e3833635848e0011a82  ./detail/detailed-design.md
 7c757b99f64d41220b0883e5cff372f25978f5e70ecc7912bfa75568e5977407  ./detail/diagrams.html
 a30ed4d5e61a65cffbce2c7873762604820592b7b2f5924494e1cb2115c8ab73  ./detail/html/dev-ai-detail.html
 a461fa764a5b2af71f2ba856fe569bfab462882485adefdef11bc577e6e85fef  ./detail/html/notes.md
