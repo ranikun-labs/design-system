@@ -1,0 +1,234 @@
+{
+  "320px_100": {
+    "before": {
+      "elements": 43,
+      "orphans": 1,
+      "hOverflow": 3,
+      "vOverflow": 0,
+      "ellipsis": 4,
+      "clipped": 3,
+      "multiLine": 17
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 17
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 1
+    }
+  },
+  "360px_100": {
+    "before": {
+      "elements": 43,
+      "orphans": 3,
+      "hOverflow": 3,
+      "vOverflow": 0,
+      "ellipsis": 4,
+      "clipped": 3,
+      "multiLine": 17
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 17
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 1
+    }
+  },
+  "390px_100": {
+    "before": {
+      "elements": 43,
+      "orphans": 2,
+      "hOverflow": 3,
+      "vOverflow": 0,
+      "ellipsis": 4,
+      "clipped": 3,
+      "multiLine": 16
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 14
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 1
+    }
+  },
+  "430px_100": {
+    "before": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 3,
+      "vOverflow": 0,
+      "ellipsis": 4,
+      "clipped": 3,
+      "multiLine": 13
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 12
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 1
+    }
+  },
+  "768px_100": {
+    "before": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 1,
+      "vOverflow": 0,
+      "ellipsis": 4,
+      "clipped": 1,
+      "multiLine": 6
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 3
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 0
+    }
+  },
+  "1024px_100": {
+    "before": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 1,
+      "vOverflow": 0,
+      "ellipsis": 4,
+      "clipped": 1,
+      "multiLine": 6
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 3
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 0
+    }
+  },
+  "1440px_100": {
+    "before": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 1,
+      "vOverflow": 0,
+      "ellipsis": 4,
+      "clipped": 1,
+      "multiLine": 6
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 3
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 0,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 0
+    }
+  },
+  "320px_text2x": {
+    "before": {
+      "elements": 43,
+      "orphans": 14,
+      "hOverflow": 4,
+      "vOverflow": 8,
+      "ellipsis": 4,
+      "clipped": 4,
+      "multiLine": 37
+    },
+    "after": {
+      "elements": 43,
+      "orphans": 2,
+      "hOverflow": 4,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 35
+    },
+    "before-wrap": {
+      "elements": 2,
+      "orphans": 1,
+      "hOverflow": 0,
+      "vOverflow": 0,
+      "ellipsis": 0,
+      "clipped": 0,
+      "multiLine": 2
+    }
+  }
+}
