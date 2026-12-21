@@ -24,8 +24,8 @@
 | `render.mjs` | 공통 렌더러. `renderEmail({ product, type, locale, vars, options })` → `{ subject, preheader, html, text }` |
 | `brands.mjs` | 제품 Brand Profile 3개 (정본·후보 상태와 근거 경로 포함) |
 | `content.mjs` | 유형별 문구(ko/en)와 변수 스키마 |
-| `render.test.mjs` | `node --test` 단위 테스트 12개 |
-| `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (36개) |
+| `render.test.mjs` | `node --test` 단위 테스트 20개 (minimal 13 + premium 7) |
+| `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (minimal 36개, `out/premium/` premium 36개) |
 | `measure.mjs` | Playwright Chromium 렌더 측정 (`require('playwright')`, 설치 없음) |
 | `index.html` | Email Design Playground (정적 한 장) |
 | `out/` | build 결과 (제품 3 × 유형 6 × ko/en) |
@@ -119,3 +119,16 @@
 - 실제 SES 발송·수신·Bounce 처리: NOT_RUN (발송 금지 범위)
 - 제품 코드 색 Drift 대조: NOT_RUN
 - 320·375·390·430·1280 외 기기, 실제 Dark 기기: NOT_RUN (Chromium emulation만)
+
+## 13. Premium 시안 (RPL-592 개선 라운드)
+
+- 적용 방식: `renderEmail({ ..., options: { variant: "premium" } })`. 기본값은 `minimal`이며 minimal 출력은 바이트 동일하게 유지한다.
+- 같은 공통 렌더러와 제품 프로필을 쓴다. 제품 차이는 `brands.mjs`의 색 값뿐이다. 문구(content.mjs)는 그대로이고, 유형명 kicker 라벨만 추가했다.
+- Visual Slot: 본문 위에 유형명 kicker 텍스트(브랜드 진한 색)를 두고, 그 아래 브랜드 색 면 안에 흰 원형 오브젝트와 유형 글리프(✓ ✦ ✉ ! ●)를 넣는다. 글리프는 `aria-hidden`이고, 같은 의미는 바깥 kicker 텍스트가 전달한다. 색 면이 차단돼도 kicker 텍스트와 글리프 색이 남는다.
+- 선택 이유(대안 A 상징 타일형 vs B 브랜드 색 면 + 오브젝트형, Finance 인증 기준 실제 렌더 비교):
+  - 선택: B. 색 면이 첫인상을 만들고 흰 오브젝트가 유형을 한눈에 알린다. Toss식 큰 오브젝트와 Apple식 절제를 함께 얻는다.
+  - 버린 것: A는 앱 아이콘 카드처럼 보여 SaaS 평범함이 남는다. B의 비용은 색 면이 커서 Dev AI 중립 잉크 면이 무겁게 보일 수 있다는 점이다.
+  - 방어: 인증번호·CTA는 Visual Slot과 독립된 셀이다. 면 안에 흰 글자를 두면 배경 차단 시 사라지므로(실측 발견), 텍스트는 면 밖에 둔다.
+- 호환: Outlook mso는 Slot을 같은 표 셀의 평면 블록으로 두고 둥근 모서리는 무시된다. 이미지는 0개다.
+- 최종 시각 승인은 Owner 몫이다. 이 절은 기술 측정과 선택 근거일 뿐 디자인 승인이 아니다.
+
