@@ -96,7 +96,7 @@ ${T(P, 'dyn-ko', 'before', 'AI 업무 흐름 정리 프로젝트 가상 이름 �
   const after = `
 <div class="pill">${T(P, 'pill', 'after', '무료 Private Beta · 개발자 대상', 'Free Private Beta · for developers')}</div>
 <h1 class="hero-h1">${T(P, 'h1', 'after', 'AI를 더 쉽게.<br><span class="acc">더 깊게.</span>', 'Make AI easier.<br><span class="acc">Go deeper.</span>')}</h1>
-<div class="lead">${T(P, 'lead', 'after', '프로젝트 맥락을 파일로 정리해 두면, AI 작업마다 같은 설명을 반복하지 않아도 됩니다. 지금은 Local Harness를 제공합니다.', 'Keep your project context in files, and you no longer repeat the same explanation for each AI task. Local Harness is available now.')}</div>
+<div class="lead">${T(P, 'lead', 'after', '프로젝트 맥락을 파일로 정리해 두면, <span class="ku">AI 작업마다</span> 같은 설명을 반복하지 않아도 됩니다. 지금은 Local Harness를 제공합니다.', 'Keep your project context in files, and you no longer repeat the same explanation for each AI task. Local Harness is available now.')}</div>
 <div class="ctas">${T(P, 'cta-primary', 'after', '무료 베타 신청', 'Apply for the free beta', { tag: 'a', cls: 'btn btn-p' })}${T(P, 'cta-second', 'after', 'Local Harness 시작하기', 'Start with Local Harness', { tag: 'a', cls: 'btn btn-s' })}</div>
 <div class="card card-a"><div class="note-label">${T(P, 'card1-label', 'after', '현재 제공', 'Available now')}</div>
 <div class="card-body">${T(P, 'card1-body', 'after', 'Local Harness: 내 컴퓨터에 설치해 Claude Code·Codex 작업에 붙여 써요.', 'Local Harness: install it on your computer and use it with Claude Code and Codex work.')}</div>
@@ -127,7 +127,8 @@ ${T(P, 'dyn-ko', 'after', 'AI 업무 흐름 정리 프로젝트 가상 이름 �
 .lead { color: var(--color-text-secondary); }
 .ctas { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
 .ctas .btn { width: 100%; }
-.btn-p { background: var(--color-brand-strong); color: var(--color-brand-on-strong); }
+/* 2차 렌더: --color-brand-strong 대신 기존 neutral 토큰 쌍(text-strong 배경, surface-card 글자). 근거: oh-my-ai-fe beta-landing.css 주 버튼은 제품 강조색 + 흰 글자 */
+.btn-p { background: var(--color-text-strong); color: var(--color-surface-card); }
 .btn-s { background: var(--color-surface-control); color: var(--color-text-strong); }
 .card { border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px 14px; margin-top: 8px; background: var(--color-surface-inset); }
 .note-label { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--color-text-secondary); }
@@ -212,6 +213,10 @@ function finance() {
     earn: ['이번 분기 실적 전망에서 먼저 확인할 것은 무엇일까?', 'What should I check first in this quarter’s earnings outlook?'],
     loss: ['손실 중인 종목을 계속 보유할 때 어떤 근거를 확인해야 할까?', 'What evidence should I check before holding a losing position?'],
   };
+  // 2차 렌더: 의미 단위 묶음 span은 After 열에만 넣는다. Before 열과 법적 문구 원문은 그대로.
+  const KU = { etf: '추가 매수해도 될까?', earn: '무엇일까?', loss: '확인해야 할까?' };
+  const exKo = (v, k) => (v === 'after' ? EX[k][0].replace(KU[k], `<span class="ku">${KU[k]}</span>`) : EX[k][0]);
+  const policyKo = (v) => (v === 'after' ? LEGAL.policy[0].replace('모르는 것으로', '<span class="ku">모르는 것으로</span>') : LEGAL.policy[0]);
   const block = (v, h1, cta, examplesCls, dynCls) => `
 <div class="eyebrow">${T(P, 'eyebrow', v, '검토', 'Review')}</div>
 <h1 class="fh1">${T(P, 'h1', v, h1[0], h1[1])}</h1>
@@ -222,11 +227,11 @@ function finance() {
 <div class="cta-wrap">${T(P, 'cta', v, '검토 시작 →', 'Start review →', { tag: 'div', cls: 'cta' })}</div>
 <div class="ex-head">${T(P, 'ex-head', v, '이런 질문으로 시작해 보세요', 'Try a question like this')}</div>
 <div class="${examplesCls}">
-<div class="ex">${T(P, 'ex-etf', v, EX.etf[0], EX.etf[1], { tag: 'div', cls: 'ex-t' })}</div>
-<div class="ex">${T(P, 'ex-earn', v, EX.earn[0], EX.earn[1], { tag: 'div', cls: 'ex-t' })}</div>
-<div class="ex">${T(P, 'ex-loss', v, EX.loss[0], EX.loss[1], { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-etf', v, exKo(v, 'etf'), EX.etf[1], { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-earn', v, exKo(v, 'earn'), EX.earn[1], { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-loss', v, exKo(v, 'loss'), EX.loss[1], { tag: 'div', cls: 'ex-t' })}</div>
 </div>
-<div class="policy">${T(P, 'policy', v, LEGAL.policy[0], LEGAL.policy[1], { cls: 'legal' })}</div>
+<div class="policy">${T(P, 'policy', v, policyKo(v), LEGAL.policy[1], { cls: 'legal' })}</div>
 <div class="recent-h">${T(P, 'recent-head', v, '최근 기록', 'Recent records')}</div>
 <div class="rec">
 <div class="rec-title">${T(P, 'dyn-record', v, '가상 기록: 보유 중인 가상 반도체 펀드 SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02 평가 변동 확인 질문', 'Sample record: review of the value change of the sample semiconductor fund SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02', { cls: 'dyn-val' })}</div>
@@ -391,6 +396,11 @@ ${T(P, 'h1', v, '일정', 'Schedule', { tag: 'h1', cls: 'sh1' })}
 .after .desc .t { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 .after .add-btn .addb { min-height: 44px; height: auto; padding: 10px 14px; font-size: 14px; font-weight: 600; line-height: 20px; word-break: keep-all; }
 .after .cue-t { font-size: 13px; line-height: 19px; word-break: keep-all; }
+/* 2차 렌더: 일정 제목은 최소 14em을 유지하고, 폭이 부족하면 상태 배지가 제목 아래로 내려간다 (R6 글자 단위 깨짐 방지) */
+.after .agenda-top { flex-wrap: wrap; }
+.after .agenda-title { flex: 1 1 14em; }
+.after .badge { margin-top: 2px; }
+@media (min-width: 390px) { .after .empty-btn { white-space: nowrap; } }
 /* 공통 장치 */
 .cue { margin-bottom: 8px; }
 .cue-t { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--color-status-warning-bg); color: var(--color-status-warning-fg); font-weight: 600; }
