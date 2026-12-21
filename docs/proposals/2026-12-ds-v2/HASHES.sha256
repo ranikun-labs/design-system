@@ -1,6 +1,8 @@
 d57541caa87e9d0d01a03776134e2d03b160996981756c8c57df8cd54286c392  ./README.md
 133d18a0d2f3d538d5152ea56401baf3726e4093405822b966a35d17be1d8fdd  ./content/content-compare.html
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
+84f859c337c36652ed43e81a71b41e7566b41bd23810a12b6523cf173bc5d7ba  ./content/design/ai-state-pattern-pilot.md
+095db2c1e2d075824b1302ba8f4e3846fbd33fc073cf2e379f3d8651d36a28f9  ./content/design/carelog-schedule-empty-state-plan.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
 2ef3dcaa4048861d20948788dbe4a25e581a71c00b48156ce4dea5a2f3390d1a  ./content/design/rule-execution-map.md
 109263426aab21edf34c5638c44a88137d0b079f4735ba04dc5b1ac69b81a30e  ./content/mockups-v2/RESULTS.md
@@ -38,6 +40,7 @@ f26e3a8728c91f8004e2ba7baededb93a73b11a1b6b5aef761491a63d142dd7c  ./content/mock
 63a63a7287f5346943fe1f865ad9efeeeb8b9b03eb934aa5fe495fc17054a825  ./content/png/content-compare-light-390.png
 67fc3ea1996b312fbbe2273d9fce71ee20fd85d15f3f3ebaa598267d9743aba4  ./content/research/psd/application-examples.md
 aa7b3d06e8c1aa6fb7ecf6af520cdd753119f6a9425765905360e5c2c9c883b1  ./content/research/psd/psd-integration.md
+6f175fc8edf66b449cbc835726537bdee2dfcb0e0f6240565f46758aa9254d52  ./content/research/psd/reuse-check-auth-email.md
 41985a7e9ac93780e5d5c62346ba7e1525bfa3f214ae2fe8c2150617adc4c355  ./content/research/psd/track-j.md
 22e4e3e1efa7b745b0653d18d3fb65b348bcc886e079e749de352974ed5a1baa  ./content/research/psd/track-k.md
 f27c2a4f924717e7aaad519ef5a65d9f4b0e4c1895af52e8c04f6d02960356e0  ./content/research/psd/track-l.md
