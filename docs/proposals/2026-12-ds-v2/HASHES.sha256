@@ -257,3 +257,6 @@ b591b3cd37e890053fe5bfe37752100405dfd454759698f619817aabbfc9eb9f  ./email/shots/
 69cbd94803ff2c2d4ee91b4e1692998ed1f44033f87c38c4b0242515994c047b  ./email/shots/long-code-w320-light.png
 0ede1f07ce09af405d8b116df8be700cb90d550cb8a290327d6c98fb65e2159a  ./email/shots/playground-devai-verify-code-ko.png
 780647dffd8e51139020865c3ec3d018b03bd6c67f8eb1bc27ccdcf958b6a64f  ./email/shots/results.json
+6f175fc8edf66b449cbc835726537bdee2dfcb0e0f6240565f46758aa9254d52  ./content/research/psd/reuse-check-auth-email.md
+84f859c337c36652ed43e81a71b41e7566b41bd23810a12b6523cf173bc5d7ba  ./content/design/ai-state-pattern-pilot.md
+095db2c1e2d075824b1302ba8f4e3846fbd33fc073cf2e379f3d8651d36a28f9  ./content/design/carelog-schedule-empty-state-plan.md
