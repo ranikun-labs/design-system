@@ -557,14 +557,20 @@ const ICON = {
   list: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
 };
 
-const SCREEN_CSS = `
+const HEADER_CSS = `.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; background: #fff; border-bottom: 1px solid #eceef1; }
+.brand { font-size: 16px; line-height: 24px; font-weight: 700; color: #191f28; }`;
+// Finance 헤더: 200% 확대에서 제품 이름이 글자 단위로 끊기지 않게 줄바꿈을 허용하고, 로그인은 오른쪽에 둔다.
+const FINANCE_HEADER_CSS = `.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 56px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #eceef1; }
+.brand { font-size: 16px; line-height: 24px; font-weight: 700; color: #191f28; word-break: keep-all; min-width: 0; }
+.topbar .meta { white-space: nowrap; margin-left: auto; }`;
+
+const screenCss = (header) => `
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 24px; color: #191f28; background: #f2f4f6; }
 a { color: inherit; text-decoration: none; }
 .app { display: flex; min-height: 812px; }
 .col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; background: #fff; border-bottom: 1px solid #eceef1; }
-.brand { font-size: 16px; line-height: 24px; font-weight: 700; color: #191f28; }
+${header}
 .main { flex: 1; padding: 24px 20px 32px; min-width: 0; }
 .inner { min-width: 0; }
 .tabbar { display: flex; margin-top: auto; background: #fff; border-top: 1px solid #eceef1; padding: 6px 0 10px; }
@@ -650,7 +656,7 @@ h1.h1 { margin: 10px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; 
 }
 `;
 
-const screenPage = (file, { title, product, bodyHtml, vars }) => {
+const screenPage = (file, { title, product, bodyHtml, vars, header = HEADER_CSS }) => {
   const html = `<!doctype html>
 <html lang="ko" data-lang="ko"${product ? ` data-product="${product}"` : ''} data-mode="light" data-density="comfortable">
 <head>
@@ -659,7 +665,7 @@ const screenPage = (file, { title, product, bodyHtml, vars }) => {
 <title>${title}</title>
 <link rel="stylesheet" href="../../responsive/tokens.css">
 <style>:root { ${vars} }</style>
-<style>${SCREEN_CSS}</style>
+<style>${screenCss(header)}</style>
 </head>
 <body>
 ${bodyHtml}
@@ -744,6 +750,7 @@ function screens() {
     title: 'Finance 검토 홈 재현 시안 (화면 형태, 설명 없음, 현재 제품 문구 기준)',
     product: 'finance',
     vars: '--tab-on: #1d64d8; --tab-face: #e8f0fd;',
+    header: FINANCE_HEADER_CSS,
     bodyHtml: `<div class="app">
 <nav class="rail" aria-label="주요 메뉴"><a href="#" aria-current="page"><span class="ic">${ICON.check}</span>검토</a><a href="#"><span class="ic">${ICON.list}</span>저널</a></nav>
 <div class="col">
