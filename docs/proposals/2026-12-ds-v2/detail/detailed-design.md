@@ -410,7 +410,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | 축 | 무엇의 버전 | 위치 | 올리는 조건 |
 |---|---|---|---|
 | Foundation 계약 버전 | 토큰·규범 의미(현재 v1.1.8, `VERSION`) | design-system `VERSION`, 토큰 `$description` | 규범·토큰 값/의미 변경 |
-| react-ui SemVer | 코드 API(현재 0.1.0) | `packages/react-ui/package.json` | 컴포넌트 API·동작 변경 |
+| react-ui SemVer | 코드 API(게시본 0.3.0, 2026-12-22) | `packages/react-ui/package.json` | 컴포넌트 API·동작 변경 |
 | Theme 계약 호환성 | "이 react-ui가 요구하는 Foundation 최소 버전" | react-ui `package.json`의 `ranikun.foundation` 메타 필드(제안) 또는 CHANGELOG 표 | react-ui가 새 토큰을 읽을 때 |
 | 제품 표기 | 제품이 쓰는 값 | 제품 `globals.css` 헤더 `foundation: vX.Y.Z · theme: <product>@<sha8>` | 생성기가 자동 기록 |
 
@@ -451,7 +451,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 
 ### 8.1 P0 — 소비 계약 [필수 구현]
 
-> 지금 0.1.0 = Card 6종 + `cn` + `source.css`(@source 한 줄), `exports`는 `.`·`./source.css`뿐, CSS 토큰 export 없음. `source.css`는 의도적으로 "토큰·리셋 정의 없음 — 제품이 Brand·Density·Theme를 소유"라고 선언한다(`packages/react-ui/source.css`). 이 선언이 **Dev AI 문제의 뿌리**다.
+> 초기 0.1.0 기록(현재 게시본은 0.3.0, 2026-12-22): Card 6종 + `cn` + `source.css`(@source 한 줄), `exports`는 `.`·`./source.css`뿐, CSS 토큰 export 없음. `source.css`는 의도적으로 "토큰·리셋 정의 없음 — 제품이 Brand·Density·Theme를 소유"라고 선언한다(`packages/react-ui/source.css`). 이 선언이 **Dev AI 문제의 뿌리**다.
 
 | P0 항목 | 현재 | 목표 계약 | 검증 |
 |---|---|---|---|
@@ -460,7 +460,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | CSS export/import | 없음 | 제품 CSS 한 줄: `@import "@ranikun-labs/react-ui/theme/<product>.css"` + `@import "@ranikun-labs/react-ui/source.css"` (C 방식은 Phase 2 결정, 그 전엔 복사본 import) | 제품 빌드 통과 |
 | Tailwind `@source` | `source.css`가 `./dist/*.js` 등록(Tailwind v4) | 유지. Tailwind v3 제품이 생기면 별도 안내(현재 세 제품 모두 v4 [추정: 확인 NOT_RUN]) | |
 | React·버전 호환 | peer `react ^19.2`, `@types/react ^19.2` | 유지. 제품 React 버전 매트릭스를 README에 | 세 제품 `package.json` 확인 |
-| 제품별 설치·빌드·렌더 검증 | Finance·Carelog 고정 소비(`0.1.0`). Dev AI 없음. RPL-165 인증 설치·Smoke **NOT_RUN** | 각 제품 CI에 "설치→빌드→컴포넌트 1개 렌더(Smoke)" | RPL-165 AC |
+| 제품별 설치·빌드·렌더 검증 | Finance·Carelog 고정 소비(`0.1.0`, 2026-12-22 제품 origin/dev 기준. DS 게시본은 0.3.0). Dev AI 없음. RPL-165 인증 설치·Smoke **NOT_RUN** | 각 제품 CI에 "설치→빌드→컴포넌트 1개 렌더(Smoke)" | RPL-165 AC |
 | GitHub Packages 인증·CI | `npm.pkg.github.com`, `react-ui.yml`·`react-ui-publish.yml` | 제품 CI의 `NODE_AUTH_TOKEN` 읽기 권한 방식 문서화(비밀값은 기재하지 않음) | 실제 게시본 조회 NOT_RUN(UNKNOWN) |
 | 책임 경계 | 문서상 합의(CODEOWNERS 없음) | 소유 강제는 [시니어 제안, 후순위]: CODEOWNERS/보호 규칙 | |
 
