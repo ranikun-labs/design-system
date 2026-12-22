@@ -20,6 +20,8 @@
 | Button md, StateView 행동 글자 | Finance 15/24, Carelog 14/21 | Finance 16/24, Carelog 15/22 (굵기 600 유지). 버튼 폭이 조금 넓어집니다 |
 | Button 높이, StateView 행동 높이 | 고정 높이. 긴 라벨이나 확대한 글자가 버튼 밖으로 넘침 | 최소 높이. 한 줄 라벨은 같은 높이이고, 줄이 늘면 버튼이 커집니다 |
 | Input 글자 | Finance 15/24, Carelog 14/21 | 두 제품 모두 16/24 고정(iOS 입력 확대 방지). 높이·좌우 여백은 그대로 |
+| 비활성 Button 글자(모든 variant) | `text.disabled`. 면 위 대비 라이트 2.56, 다크 2.88 | `text.tertiary`. 라이트 4.93, 다크 5.21. 면은 `surface.control` 그대로 |
+| 비활성 Input | 전체를 50% 투명하게 흐림 | `surface.control` 면 + `text.tertiary` 글자, 투명도 없음. 안내 글자도 같은 색 |
 | Input 라벨 간격 / 초점 테두리 간격 | 6px / 1px | 8px / 2px |
 | Button `secondary` 면 | `--secondary` | `surface.control`. 공식 Theme CSS(`themes/`)에서는 색이 바뀝니다. 현재 Finance·Carelog의 `--secondary`는 이미 control 색이라 그대로입니다 |
 | Dialog 면 | `surface.card` | `surface.overlay`. 라이트는 같은 색, 다크는 `#1a1d21` → `#22262b`(overlay 변수를 정의한 Theme) |
@@ -36,6 +38,12 @@
 Dialog 안 마지막 입력의 초점 테두리 아래쪽이 잘리던 것도 고쳤습니다(Dialog 높이는 그대로).
 
 **높이를 className으로 줄이던 코드:** 이제 최소 높이라 `h-8`만으로는 작아지지 않습니다. `min-h-8`처럼 최소 높이를 덮어씁니다.
+
+**비활성 글자색:** 저장 중 잠긴 값처럼 확인해야 하는 글자를 읽을 수 있게 기존 `text.tertiary`를 씁니다. 새 토큰은 없고 토큰 값도 그대로입니다. 선택 칩은 계속 `text.disabled`입니다. 로딩 중 버튼은 비활성이 아니므로 원래 색을 유지합니다.
+
+- **중립(`secondary`) 버튼은 활성과 비활성의 면이 같아** 글자 진하기만 다릅니다. 왜 누를 수 없는지 옆에 글로 적습니다(`docs/02-foundation.md` §7).
+- 비활성 Input은 값과 안내 글자의 색이 같으므로 라벨을 항상 보입니다.
+- 제품의 `--color-text-tertiary`(또는 `--text-tertiary`)와 control 변수를 읽습니다. Finance·Carelog에는 이미 있습니다.
 
 보이지 않는 변경: Button sm은 보이는 높이(36px)를 그대로 두고 **눌리는 높이만 44px**로 넓혔습니다(위아래 4px씩 투명 확장).
 
@@ -76,7 +84,7 @@ Dialog 안 마지막 입력의 초점 테두리 아래쪽이 잘리던 것도 �
 
 ### 이번에 넣지 않은 것
 
-명세에 값이 없거나 제품 결정이 필요한 항목입니다: 눌림(pressed) 색, 텍스트 버튼의 글자색·좌우 여백, md 좌우 여백, 아이콘 자리, 입력 비활성 모양·좌우 여백, Dialog 3택과 버튼 최소 폭, 저장 충돌 상태색.
+명세에 값이 없거나 제품 결정이 필요한 항목입니다: 눌림(pressed) 색, 텍스트 버튼의 글자색·좌우 여백, md 좌우 여백, 아이콘 자리, 입력 좌우 여백, Dialog 3택과 버튼 최소 폭, 저장 충돌 상태색.
 
 ## 0.3.0 (private 게시 2026-12-22)
 
