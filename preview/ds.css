@@ -95,6 +95,7 @@
 .btn--small, .btn--text, .btn--text-neutral, .btn--danger-text, .select-chip { min-width: var(--touch-min); } /* rc2: 44 wide as well as 44 tall */
 .btn--block { display: flex; width: 100%; }
 .btn[disabled] { background: var(--color-surface-control); color: var(--color-text-tertiary); cursor: not-allowed; }
+.btn--text[disabled], .btn--text-neutral[disabled], .btn--danger-text[disabled] { background: transparent; color: var(--color-text-disabled); } /* text-only exception, docs/02 §7 */
 .actions { display: flex; flex-direction: column; gap: var(--space-8); }
 .actions .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
 .footer-action { position: sticky; bottom: 0; padding: var(--space-12) var(--layout-page-gutter) calc(var(--space-12) + env(safe-area-inset-bottom, 0px));

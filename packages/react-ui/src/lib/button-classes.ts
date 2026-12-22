@@ -1,5 +1,5 @@
 import { cn } from './cn';
-import { DISABLED } from './disabled-classes';
+import { DISABLED, DISABLED_TEXT_ONLY } from './disabled-classes';
 
 /*
  * Button과 StateView 링크가 같은 모양을 쓰도록 클래스를 한 곳에서 만든다(패키지 내부 전용, 공개 API 아님).
@@ -16,10 +16,10 @@ const VARIANT = {
   primary: 'bg-primary text-primary-foreground',
   subtle: 'bg-brand-subtle text-brand-deep',
   secondary: 'bg-[var(--color-surface-control,var(--control,var(--secondary)))] text-secondary-foreground',
-  ghost: 'bg-transparent text-primary',
+  ghost: `bg-transparent text-primary ${DISABLED_TEXT_ONLY}`,
   destructive: 'bg-destructive text-destructive-foreground',
-  'text-neutral': 'bg-transparent text-text-secondary',
-  'danger-text': 'bg-transparent text-[var(--color-status-danger-fg,var(--destructive))]',
+  'text-neutral': `bg-transparent text-text-secondary ${DISABLED_TEXT_ONLY}`,
+  'danger-text': `bg-transparent text-[var(--color-status-danger-fg,var(--destructive))] ${DISABLED_TEXT_ONLY}`,
 } as const;
 
 /** hover 모양은 누를 수 있을 때만 붙인다. 로딩 중에는 빼서 커서를 올려도 그대로 보인다. */
