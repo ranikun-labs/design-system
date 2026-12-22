@@ -1,12 +1,35 @@
 import * as React from 'react';
 
+import { buttonClassName } from '../lib/button-classes';
 import { cn } from '../lib/cn';
+import { isSameAppHref } from '../lib/same-app-href';
 import { Button } from './button';
 
-type StateViewAction = {
+type StateViewButtonAction = {
   label: React.ReactNode;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
+  href?: never;
+  render?: never;
 };
+
+/** 제품이 자기 라우터 링크를 그릴 때 받는 값. aria-label·data-*는 render 안에서 직접 붙인다. */
+type StateViewLinkRenderProps = {
+  href: string;
+  className: string;
+  children: React.ReactNode;
+  'data-slot': string;
+};
+
+type StateViewLinkAction = {
+  label: React.ReactNode;
+  /** 같은 앱 경로만 허용(`/`로 시작). 외부 URL·`//`·스킴은 타입과 런타임에서 모두 거부된다. */
+  href: `/${string}`;
+  /** 없으면 `<a href>`로 그린다. 제품 라우터 Link를 쓰려면 render로 넘긴다. */
+  render?: (props: StateViewLinkRenderProps) => React.ReactElement;
+  onClick?: never;
+};
+
+type StateViewAction = StateViewButtonAction | StateViewLinkAction;
 
 type StateViewProps = Omit<React.ComponentProps<'div'>, 'title'> & {
   /** 화면이 지금 어떤 상태인지. loading=불러오는 중, empty=보여줄 것이 없음, error=불러오지 못함. */
@@ -15,13 +38,52 @@ type StateViewProps = Omit<React.ComponentProps<'div'>, 'title'> & {
   title: React.ReactNode;
   /** 이유나 안내 한 문장. */
   description?: React.ReactNode;
-  /** 다음 행동 1개. 항상 primary로 그려져 주 행동이 둘이 될 수 없다. loading에서는 그리지 않는다. */
+  /** 다음 행동 1개(버튼 또는 같은 앱 링크). 항상 primary로 그려져 주 행동이 둘이 될 수 없다. loading에서는 그리지 않는다. */
   action?: StateViewAction;
-  /** 보조 행동(ghost). action이 있을 때만 그려진다. loading에서는 그리지 않는다. */
+  /** 보조 행동(ghost, 버튼 또는 링크). action이 유효할 때만 그려진다. loading에서는 그리지 않는다. */
   secondaryAction?: StateViewAction;
   /** empty에서 쓰는 장식 아이콘(스크린리더에서 숨김). */
   icon?: React.ReactNode;
 };
+
+type ResolvedAction =
+  | { kind: 'button'; label: React.ReactNode; onClick: React.MouseEventHandler<HTMLButtonElement> }
+  | { kind: 'link'; label: React.ReactNode; href: string; render?: StateViewLinkAction['render'] };
+
+/*
+ * 행동 검사. 잘못된 href는 그 행동만 그리지 않고 console.error로 필드 이름만 알린다(값은 출력하지 않는다).
+ * 화면 전체는 throw로 깨지 않는다.
+ */
+function resolveAction(action: StateViewAction | undefined, field: string): ResolvedAction | null {
+  if (!action) return null;
+  if (action.href !== undefined) {
+    if (!isSameAppHref(action.href)) {
+      console.error(`[StateView] ${field}.href 가 같은 앱 경로(/ 로 시작)가 아니어서 행동을 그리지 않았습니다.`);
+      return null;
+    }
+    return { kind: 'link', label: action.label, href: action.href, render: action.render };
+  }
+  return { kind: 'button', label: action.label, onClick: action.onClick };
+}
+
+function renderAction(a: ResolvedAction, variant: 'primary' | 'ghost') {
+  if (a.kind === 'button') {
+    return (
+      <Button variant={variant} onClick={a.onClick}>
+        {a.label}
+      </Button>
+    );
+  }
+  const className = cn(buttonClassName(variant, 'md'), 'no-underline');
+  const children = <span className="min-w-0 wrap-anywhere">{a.label}</span>;
+  const linkProps: StateViewLinkRenderProps = {
+    href: a.href,
+    className,
+    children,
+    'data-slot': 'state-view-link',
+  };
+  return a.render ? a.render(linkProps) : <a {...linkProps} />;
+}
 
 /**
  * 로딩·빈 화면·오류를 "현재 상태 1 + 설명 1 + 다음 행동 1" 한 형식으로 보여준다.
@@ -44,6 +106,10 @@ function StateView({
 }: StateViewProps) {
   const isLoading = kind === 'loading';
   const isError = kind === 'error';
+  const primary = resolveAction(action, 'action');
+  // secondaryAction은 action이 유효할 때만 그린다.
+  const secondaryResolved = resolveAction(secondaryAction, 'secondaryAction');
+  const secondary = primary ? secondaryResolved : null;
   return (
     <div
       data-slot="state-view"
@@ -62,7 +128,7 @@ function StateView({
       ) : isError ? (
         <span
           aria-hidden="true"
-          className="type-label flex size-6 shrink-0 items-center justify-center rounded-full border border-current text-[var(--color-status-danger-fg)]"
+          className="type-label flex size-6 shrink-0 items-center justify-center rounded-full border border-current text-[var(--color-status-danger-fg,var(--destructive))]"
         >
           !
         </span>
@@ -82,16 +148,10 @@ function StateView({
           </p>
         ) : null}
       </div>
-      {!isLoading && action ? (
+      {!isLoading && primary ? (
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <Button variant="primary" onClick={action.onClick}>
-            {action.label}
-          </Button>
-          {secondaryAction ? (
-            <Button variant="ghost" onClick={secondaryAction.onClick}>
-              {secondaryAction.label}
-            </Button>
-          ) : null}
+          {renderAction(primary, 'primary')}
+          {secondary ? renderAction(secondary, 'ghost') : null}
         </div>
       ) : null}
     </div>
@@ -99,4 +159,10 @@ function StateView({
 }
 
 export { StateView };
-export type { StateViewProps, StateViewAction };
+export type {
+  StateViewProps,
+  StateViewAction,
+  StateViewButtonAction,
+  StateViewLinkAction,
+  StateViewLinkRenderProps,
+};
