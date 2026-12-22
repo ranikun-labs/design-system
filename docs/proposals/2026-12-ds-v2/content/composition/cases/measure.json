@@ -1,5 +1,5 @@
 {
-  "measuredAt": "run",
+  "measuredAt": "2026-12-22T03:43:24.140Z",
   "engine": "chromium",
   "note": "보조 지표. 수치 개선 = 시각 품질 통과 아님. 사람 시각 검수 NOT_RUN.",
   "cases": {
@@ -73,8 +73,8 @@
         "emphasisFills": 5,
         "titleRows": 0,
         "twoLineTitleRows": 0,
-        "primaryActionBottomY": 387,
-        "documentHeight": 1016,
+        "primaryActionBottomY": 325,
+        "documentHeight": 954,
         "consoleErrors": 0,
         "consoleErrorMessages": [],
         "externalRequests": 0,
@@ -144,6 +144,38 @@
         "externalRequests": 0,
         "failedRequests": 0,
         "screenshot": "shots/devai-landing-after-1280.png"
+      }
+    },
+    "devai-landing-after-v2": {
+      "375": {
+        "horizontalOverflow": false,
+        "scrollWidth": 375,
+        "maxNestingDepth": 3,
+        "emphasisFills": 2,
+        "titleRows": 0,
+        "twoLineTitleRows": 0,
+        "primaryActionBottomY": 354,
+        "documentHeight": 1549,
+        "consoleErrors": 0,
+        "consoleErrorMessages": [],
+        "externalRequests": 0,
+        "failedRequests": 0,
+        "screenshot": "shots/devai-landing-after-v2-375.png"
+      },
+      "1280": {
+        "horizontalOverflow": false,
+        "scrollWidth": 1280,
+        "maxNestingDepth": 3,
+        "emphasisFills": 2,
+        "titleRows": 0,
+        "twoLineTitleRows": 0,
+        "primaryActionBottomY": 402,
+        "documentHeight": 946,
+        "consoleErrors": 0,
+        "consoleErrorMessages": [],
+        "externalRequests": 0,
+        "failedRequests": 0,
+        "screenshot": "shots/devai-landing-after-v2-1280.png"
       }
     }
   }
