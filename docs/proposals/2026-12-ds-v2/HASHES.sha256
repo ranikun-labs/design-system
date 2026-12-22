@@ -1,4 +1,4 @@
-103a0cd1a9d91d5c805f09752daffa811aef6272f7664165033591261f541374  ./README.md
+fa6be245895c8eb714d40f9c805cb19b02f36f5ba24f5e305a58a204c6cd11d0  ./README.md
 2e2a1c85c511848bdb827e2464fc6bf454e4049fd8d78e9a2a5b72f1a61ee372  ./content/composition/README.md
 c6ecdb37a13c9fe4bcf24ecc250f7229b0564dd8f0a42323d8069b5627856420  ./content/composition/cases/devai-landing-after-v2.html
 38b82479fcaf795002e8bc89b97afbfb807bce2ff168eb2b272770683be6b8e8  ./content/composition/cases/devai-landing-after-v3.html
@@ -67,10 +67,10 @@ b5d23bb1889a691d97138cfea43d865c7d3f22bab7eaedd5c0778bd6dd5d9735  ./content/desi
 51248c24a35e4746dd9075e30e21b44f956c692a1cb77f931168227041ce8c04  ./content/design/composition-skill-verification.md
 f0050836ae57fb62e58bdf521b00e2dfaad28f81ce1eefbcd1f6d7602cf9b167  ./content/design/content-composition-system.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
-0cef2593d81ef3e9107b767eb6dfc6bcd9c0e8b04c2a8e3d7fce761344a6146c  ./content/design/product-handoffs.md
+f7349b60f7653aab7cc83a5f0758e62b5c18b8d0ee208d3e916b00f359b4ebee  ./content/design/product-handoffs.md
 62babfb193717e70fee0e3953712f34f2e16efe9e542752e230a702c95449be2  ./content/design/rule-execution-map.md
 de79205e3e154b3fc2dcb9f84539528de702956cbf5a3952f9f2661df170b337  ./content/mockups-v2/RESULTS.md
-db425afc76533281df5fae104d7b7e1ff6d589e59c4df97e6f595e20e8dc1f9c  ./content/mockups-v2/build.js
+49e0e488e6e5b543723b5737c68d9d5735eedf095282fd89f00608ed3313c1c8  ./content/mockups-v2/build.js
 96a1c9f6a6df0eb39eece069442760f8544fd575a08864ca073f046592832057  ./content/mockups-v2/carelog-schedule.html
 37053eddcc6635017f012ba695dc20ba3300db79db26e35625306cbfcac2e0f6  ./content/mockups-v2/dev-ai-landing.html
 94ba72fa8bffe0539c88eeef9251d5e9345785a84599b7a563f46fe8adb640de  ./content/mockups-v2/finance-home.html
@@ -86,7 +86,7 @@ d4338b895181f79602cd5ef62a55bdac939fb3acc59eda89584e7b8da658f460  ./content/mock
 95e2115893bdab624f22b1940f10e8fee35cacfdc20a3c260e2c4a02667d5814  ./content/mockups-v2/product-actual/finance-w375-ko.png
 4b31d1c773383f101110ada01198505f08346522bc23409f53b4e61d25f30e0b  ./content/mockups-v2/r4-shots.config.json
 44f8e0210a8397d3b12b6a5058733749660036d294c78d085eecb41d964468d3  ./content/mockups-v2/r5-shots.config.json
-bc1480d1d61200fb701030d48a56d064cd2fa6f5ea4ae5de14a1303fbde3f2d0  ./content/mockups-v2/regression/carelog-schedule-rejected.html
+839d77c20768baf02dfaee5ac6fa39bcbc588d68a7adfec24a36e56dfc7945d9  ./content/mockups-v2/regression/carelog-schedule-rejected.html
 254a8a5448327e4e08d2c0ff69f7de40784b9a4ddc3b47321eb61fa29b66d80d  ./content/mockups-v2/regression/compare-100.png
 0c7ff87a277a717ad30c4c7612bda797941790d10062fc9716fb3d3d914334ed  ./content/mockups-v2/regression/compare-200.png
 3805a211c83d93466b4fe7b5f3e9047793908ce8b9101167c89c45054c95653a  ./content/mockups-v2/regression/compare-first-200.png
@@ -541,7 +541,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-3ee38ed751712bfae2cea904ed1582a8621e4d266451078b656a9dd3e19ceb46  ./index.html
+23912ea7ca45d064b8bfa1bf2f9d595bd6a386b9f6d5030d39c540fccd53d26c  ./index.html
 e7e2f5108133fda59ca174eb8ecb5389b4daed7cbeddeffd45fcf76b4552b51d  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
