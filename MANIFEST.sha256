@@ -3,13 +3,13 @@ a9a0b6c4434f6c0c0bf5651045dac4210329b4d0467b18ab94b290874b34a4bf  ./VERSION
 d184893493b07bf09d4973f4e3f64110f60feade94ce9d822007438fee144f47  ./docs/02-foundation.md
 85bcb2fb30d45a08bdf68628f8b9b9a8d53dc28fb99ba7aa0646440874be494d  ./docs/03-oklch-conversion.md
 8c916825ae003122d3dbaf09e429cb33157a0e94440f7047da0cbf1f8a6d8dd0  ./docs/04-guidelines.md
-b3d4e7c84a557db79686f1334e80904808b786e3e3da0b373b5b41a2e01bb4e1  ./docs/05-specs.md
+20a17418615903a2adb8b147ef4d02122f54252790fa0cd2d108f38c36725acc  ./docs/05-specs.md
 1f754e20ddd43c03d250077ec21341db528c02b3c211aff26c57f0d15c5529c4  ./docs/06-qa-checklist.md
 93c0e56d50f173042d204fc47229af5deac08ebcab02542c293207efb14b9362  ./docs/07-reference-trace.md
 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
 9ad948bd9af4c696db6729ba587e10c13cb238d27f0e0c396198f9ae9a31b242  ./docs/10-followups.md
-74b285f63a03b20d6597857a00897f8fc5e150baf846639943dbcf3f4960f167  ./docs/rules/CHANGELOG.md
+7cb090fe4b51ce00fb190e0bfcc82fe2baa42acc129847c3daad3e74a56f0983  ./docs/rules/CHANGELOG.md
 a051a7fb32bd78989370fa320b957d55491a853c7d47cf44f2531bccd9a1b28a  ./docs/rules/README.md
 93bb8454ccbac933fbe450e8074de5fdd0116f17df8c91fdb1ce35a49a49b669  ./docs/rules/assets/float-notice-375-dark.png
 fefea3ae6bcf8a96a82cde7ff10165e923bcde854a7878db7a828185d1977524  ./docs/rules/assets/float-notice-375-light.png
@@ -231,4 +231,4 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 6d1bfc19441e0f7f2112e8adf564a9a8230bea3406d737adf98f6698f4c7306e  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
 c996e5eaa31fb84d9545d929cc630e8b7f1a989836ce95d69c32ad3adfd80e15  ./AI_START_HERE.md
-46b9b5ab4760af3dc446f10b631dc2eb6634a70510d2f838a55a9a66501b9245  ./CHANGELOG.md
+d70610f8fe2f6ace5dc9e3bd440a7249dd7c62b51320d6f75b79d939d34ebb92  ./CHANGELOG.md
