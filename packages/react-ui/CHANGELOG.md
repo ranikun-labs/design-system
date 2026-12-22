@@ -18,33 +18,45 @@
 | 대상 | 0.3.0 | 0.4.0 |
 |---|---|---|
 | Button md, StateView 행동 글자 | Finance 15/24, Carelog 14/21 | Finance 16/24, Carelog 15/22 (굵기 600 유지). 버튼 폭이 조금 넓어집니다 |
+| Button 높이, StateView 행동 높이 | 고정 높이. 긴 라벨이나 확대한 글자가 버튼 밖으로 넘침 | 최소 높이. 한 줄 라벨은 같은 높이이고, 줄이 늘면 버튼이 커집니다 |
 | Input 글자 | Finance 15/24, Carelog 14/21 | 두 제품 모두 16/24 고정(iOS 입력 확대 방지). 높이·좌우 여백은 그대로 |
 | Input 라벨 간격 / 초점 테두리 간격 | 6px / 1px | 8px / 2px |
 | Button `secondary` 면 | `--secondary` | `surface.control`. 공식 Theme CSS(`themes/`)에서는 색이 바뀝니다. 현재 Finance·Carelog의 `--secondary`는 이미 control 색이라 그대로입니다 |
 | Dialog 면 | `surface.card` | `surface.overlay`. 라이트는 같은 색, 다크는 `#1a1d21` → `#22262b`(overlay 변수를 정의한 Theme) |
 | 채운 Button hover | 불투명도 90%·80% | 밝기 90%. 글자 대비가 4.08~4.38까지 내려가던 조합이 모두 4.5 이상이 됩니다(최저 4.95) |
 | Button `loading` | 폭이 24px 넓어짐, 스피너 16px | 폭 고정, 라벨은 계속 보임, 스피너 12px. 움직임 줄이기 설정에서 회전 멈춤 |
+| StateView 제목-설명 간격 | 6px | 8px |
+| CardHeader 제목-설명 간격 | 6px 고정 | `--layout-item-gap`을 읽고, 없으면 6px |
 | CardHeader·CardContent·CardFooter 여백 | 20px 고정 | `--layout-card-padding`을 읽고, 없으면 20px |
+
+Dialog 안 마지막 입력의 초점 테두리 아래쪽이 잘리던 것도 고쳤습니다(Dialog 높이는 그대로).
+
+**높이를 className으로 줄이던 코드:** 이제 최소 높이라 `h-8`만으로는 작아지지 않습니다. `min-h-8`처럼 최소 높이를 덮어씁니다.
 
 보이지 않는 변경: Button sm은 보이는 높이(36px)를 그대로 두고 **눌리는 높이만 44px**로 넓혔습니다(위아래 4px씩 투명 확장).
 
 - 좌우로는 넓히지 않으므로 옆 버튼과 겹치지 않습니다.
-- 위아래로 놓은 sm 버튼(줄바꿈된 버튼 묶음 포함)은 세로 간격이 **8px 이상**이어야 합니다. 더 좁으면 영역이 겹치고, 겹친 곳은 문서에서 뒤에 있는 버튼이 눌립니다.
+- 위아래로 놓은 sm 버튼(줄바꿈된 버튼 묶음 포함)은 세로 간격이 **8px 이상**이어야 합니다. 디자인 명세의 행동 사이 간격도 8입니다(`docs/02-foundation.md` §5 "주·보조 행동 사이", `docs/05-specs.md` §2 짝 버튼). 간격 8에서는 둘 다 44이고, 더 좁으면 영역이 겹치고, 겹친 곳은 문서에서 뒤에 있는 버튼이 눌립니다.
 - 버튼에 `overflow-hidden`이나 `static`을 주면 확장이 동작하지 않습니다. `overflow`가 잘리는 부모 가장자리에 붙이면 잘린 만큼 눌리지 않습니다.
 
 ### 제품이 정의할 변수
 
-0.3.0의 변수 표(아래)에 더해 다음을 봅니다. 모두 정하지 않아도 화면이 깨지지 않습니다.
+**버전만 올리면 명세 값이 다 적용되지는 않습니다.** 두 제품의 `src/styles/globals.css`(origin/dev, Finance `0a731f8`, Carelog `26765da`)에 아래 변수가 없는 곳은 대체값으로 보입니다. 값은 `themes/theme.<제품>.<모드>.css` 기준입니다.
 
-| 변수 | Finance | Carelog | 정의하지 않으면 |
-|---|---|---|---|
-| `--layout-card-padding` | 20px | 16px | 20px. **Card는 0.3.0과 같습니다.** Carelog가 16px로 정의하면 Card 안쪽이 4px 좁아집니다 |
-| `--color-surface-control` | 공식 Theme 값 | 공식 Theme 값 | `--control` → `--secondary` 순으로 대체 |
-| `--color-surface-overlay` | 공식 Theme 값 | 공식 Theme 값 | `--popover` → `--card` 순으로 대체 |
-| `--size-touch-min` | 44px | 44px | 44px |
+| 변수 | Finance 값 | Carelog 값 | 지금 제품에 있는가 | 정의하지 않으면 |
+|---|---|---|---|---|
+| `--layout-control-height` | 48px | 44px | 둘 다 없음 | 44px. Finance 버튼·입력이 48이 아니라 44로 보입니다 |
+| `--size-control-small` | 36px | 36px(명세). 자체 계약을 유지하면 44px | 둘 다 없음 | 36px |
+| `--layout-card-padding` | 20px | 16px | 둘 다 없음 | 20px. **Card는 0.3.0과 같습니다.** Carelog는 16이 아니라 20으로 보입니다 |
+| `--layout-item-gap` | 8px | 8px | 둘 다 없음 | CardHeader 간격이 6px로 남습니다 |
+| `--color-surface-overlay` | 라이트 `#ffffff`, 다크 `#22262b` | 라이트 `#ffffff`, 다크 `#22262b` | Carelog만 있음 | `--popover` → `--card`. Finance 다크 Dialog가 `#1a1d21`로 남습니다 |
+| `--color-surface-control` | 라이트 `#e9ecef`, 다크 `#2a2f35` | 라이트 `#e9ecef`, 다크 `#2a2f35` | 이름은 `--control`로 둘 다 있고 값이 같음 | `--control`을 읽어 결과가 같습니다. 추가하지 않아도 됩니다 |
+| `--size-touch-min` | 44px | 44px | 둘 다 없음 | 44px. 추가하지 않아도 됩니다 |
+
+`--motion-duration-short`와 상태색 변수는 아래 0.3.0 표를 봅니다.
 
 - **`--size-control-small`은 제품이 정합니다.** 명세의 보이는 높이는 36px이지만, Carelog에는 작은 버튼의 보이는 높이를 44px로 쓰는 자체 계약이 있습니다. 그 계약을 유지하려면 제품이 `--size-control-small: 44px`을 정의합니다. 이때 투명 확장은 생기지 않습니다. 아래 0.3.0 표의 Carelog 36px는 명세 값입니다.
-- `text-neutral`은 제품 `@theme`의 `--color-text-secondary`이 있어야 하고, 투명 버튼(`ghost`·`text-neutral`·`danger-text`)의 hover는 `--color-accent`가 있어야 보입니다. Finance·Carelog에는 이미 있습니다.
+- `text-neutral`은 제품 `@theme`의 `--color-text-secondary`가 있어야 하고, 투명 버튼(`ghost`·`text-neutral`·`danger-text`)의 hover는 `--color-accent`가 있어야 보입니다. Finance·Carelog에는 이미 있습니다.
 - `danger-text`는 `--color-status-danger-fg`가 없으면 `--destructive`를 씁니다. 제품의 `--destructive`가 카드 면 위에서 글자 대비 4.5 이상인지 확인합니다.
 
 ### Migration (제품이 올릴 때 할 일)
@@ -54,9 +66,9 @@
   1. 버전 잠금 파일(예: `design-foundation.lock.json`)의 `packageVersion`을 새 버전으로 바꿉니다.
   2. 패키지를 다시 내보내는 파일(예: `card.tsx`) 첫 줄의 출처 버전을 같은 값으로 고칩니다.
   3. 그 파일의 해시를 다시 계산해 잠금 파일의 `localSha256`에 반영합니다.
-- **`:root`와 다크 블록의 변수 이름이 같은지 검사하는 제품:** 모드와 무관한 `--layout-control-height`, `--layout-card-padding`, `--size-control-small`, `--motion-duration-short`는 그 검사의 구조 토큰 허용 목록에 넣습니다. 상태색(`--color-status-*`)과 면 색(`--color-surface-*`)은 모드마다 값이 다르므로 허용 목록에 넣지 말고 다크 블록에도 정의합니다.
+- **`:root`와 다크 블록의 변수 이름이 같은지 검사하는 제품:** 모드와 무관한 `--layout-control-height`, `--layout-card-padding`, `--layout-item-gap`, `--size-control-small`, `--motion-duration-short`는 그 검사의 구조 토큰 허용 목록에 넣습니다. 상태색(`--color-status-*`)과 면 색(`--color-surface-*`)은 모드마다 값이 다르므로 허용 목록에 넣지 말고 다크 블록에도 정의합니다.
 - **확인할 화면:** 글자가 긴 버튼의 줄바꿈(320px 폭), 세로로 가까이 놓인 작은 버튼, 다크 모드 Dialog, 입력 폼 세로 길이.
-- **되돌리는 법:** `package.json`과 lockfile을 이전 정확 버전으로 되돌립니다. `text-neutral`·`danger-text`·`actionVariant`를 쓴 코드와, 위에서 고친 잠금 파일·출처 버전·해시·허용 목록도 함께 되돌립니다. 새로 추가한 `--layout-card-padding`은 0.3.0이 읽지 않으므로 남겨도 영향이 없습니다.
+- **되돌리는 법:** `package.json`과 lockfile을 이전 정확 버전으로 되돌립니다. `text-neutral`·`danger-text`·`actionVariant`를 쓴 코드와, 위에서 고친 잠금 파일·출처 버전·해시·허용 목록도 함께 되돌립니다. 새로 추가한 `--layout-card-padding`·`--layout-item-gap`은 0.3.0이 읽지 않으므로 남겨도 영향이 없습니다.
 
 ### 이번에 넣지 않은 것
 

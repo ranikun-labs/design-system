@@ -144,7 +144,7 @@ function StateView({
           {icon}
         </div>
       ) : null}
-      <div className="flex min-w-0 flex-col gap-1.5">
+      <div className="flex min-w-0 flex-col gap-2">
         <p className="type-content-title text-foreground wrap-anywhere">
           {isError ? <span className="sr-only">오류: </span> : null}
           {title}

@@ -179,7 +179,8 @@ function Dialog({
             ) : null}
           </div>
           {children ? (
-            <div className="min-h-0 overflow-y-auto overscroll-contain px-5 pt-4">{children}</div>
+            // pb-1 -mb-1: 마지막 입력의 초점 테두리(2px + 간격 2px)가 스크롤 영역에서 잘리지 않게 한다. 전체 높이는 그대로다.
+            <div className="-mb-1 min-h-0 overflow-y-auto overscroll-contain px-5 pt-4 pb-1">{children}</div>
           ) : null}
           <div className="flex gap-2 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-end">
             {/* 취소는 항상 왼쪽, 확인은 오른쪽. */}

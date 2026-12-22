@@ -52,7 +52,7 @@ Tailwind v4는 소스 파일을 스캔해 클래스를 생성합니다. `node_mo
 - 반경: `--radius-badge`, `--radius-control`, `--radius-inset`, `--radius-card`, `--radius-sheet`
 - 색: `--color-card`, `--color-card-foreground`, `--color-inset`, `--color-text-secondary`
 - 타이포 역할: `@utility type-content-title`, `@utility type-supporting`
-- 카드 여백(선택, 0.4.0부터): `--layout-card-padding`. 없으면 20px
+- 카드 여백(선택, 0.4.0부터): `--layout-card-padding`(없으면 20px), 카드 제목-설명 간격 `--layout-item-gap`(없으면 6px)
 - 전체 변수와 대체값은 `CHANGELOG.md`의 0.3.0·0.4.0 표를 봅니다.
 
 ### 4. 사용
@@ -60,6 +60,8 @@ Tailwind v4는 소스 파일을 스캔해 클래스를 생성합니다. `node_mo
 ```tsx
 import { Card, CardContent, CardHeader, CardTitle, cn } from '@ranikun-labs/react-ui';
 ```
+
+- 작은 버튼(`size="sm"`)을 세로로 놓을 때는 간격을 8px 이상 둡니다(명세의 행동 사이 간격, `docs/02-foundation.md` §5). 보이는 높이 36px보다 위아래 4px씩 넓게 눌리므로, 더 좁으면 눌리는 영역이 겹칩니다.
 
 ## `cn`: tailwind-merge 확장
 

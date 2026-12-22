@@ -7,6 +7,7 @@ import { cn } from '../lib/cn';
  * Foundation v1: 테두리·그림자 없이 page 대비 surface로 구분한다(반경 16).
  * `inset`은 카드 안의 면(반경 12) — 중첩은 inset만 허용한다.
  * Header·Content·Footer 여백은 제품의 `--layout-card-padding`을 읽고, 없으면 20px이다.
+ * Header의 제목-설명 간격은 `--layout-item-gap`을 읽고, 없으면 이전 값 6px이다.
  * 화면별 padding/레이아웃은 호출부 책임.
  */
 function Card({
@@ -32,7 +33,7 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-header"
-      className={cn('flex flex-col gap-1.5 p-[var(--layout-card-padding,20px)]', className)}
+      className={cn('flex flex-col gap-[var(--layout-item-gap,6px)] p-[var(--layout-card-padding,20px)]', className)}
       {...props}
     />
   );

@@ -86,6 +86,20 @@ describe('Button', () => {
     expect(sm).toContain('after:h-[max(100%,var(--size-touch-min,44px))]');
   });
 
+  it('height is a minimum so long labels grow the button instead of overflowing', () => {
+    render(
+      <>
+        <Button>보통</Button>
+        <Button size="sm">작게</Button>
+      </>,
+    );
+    for (const name of ['보통', '작게']) {
+      const classes = screen.getByRole('button', { name }).className.split(' ');
+      expect(classes.some((c) => c.startsWith('min-h-['))).toBe(true);
+      expect(classes.some((c) => c.startsWith('h-'))).toBe(false);
+    }
+  });
+
   it('secondary reads surface.control first and falls back to the product aliases', () => {
     render(<Button variant="secondary">취소</Button>);
     expect(screen.getByRole('button', { name: '취소' }).className).toContain(
