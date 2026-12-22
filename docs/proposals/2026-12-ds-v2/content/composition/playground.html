@@ -225,7 +225,7 @@ th{font-weight:700;color:var(--mut);width:34%}
     </div>
   </div>
   <div class="row">
-    <div class="grp" role="group" aria-label="비교 보기"><span class="grp-l">비교 (결정 전 임시 비교)</span>
+    <div class="grp" role="group" aria-label="비교 보기"><span class="grp-l">비교 (N3·N6: 2026-12-22 정본 유지로 결정, 근거 보존 / N1: 결정 대기)</span>
       <button type="button" data-cv="n3" aria-pressed="false">N3 랜딩 폭 1024 · 1120</button>
       <button type="button" data-cv="n6" aria-pressed="false">N6 모바일 여백 16 · 20</button>
       <button type="button" data-cv="n1" aria-pressed="false">N1 제목 크기 24 · 시안</button>
@@ -409,6 +409,7 @@ var CV_TXT = {
 };
 var SIAN = {devai:{fs:52,lh:60}, finance:{fs:34,lh:42}, carelog:{fs:34,lh:42}};
 var CV_DEC = '결정 전: 정본도 시안도 바꾸지 않음. 발효·토큰 변경은 Owner 별도 승인.';
+var CV_DEC_DONE = '2026-12-22 Owner 결정: N3 랜딩 폭 1024 유지, N6 모바일 기본 여백 16 유지. 정본 변경 없음. 이 비교 값은 근거로만 남긴다.';
 function frameHTML(prod, o){
   o = o || {};
   var p = PRODUCTS[prod];
@@ -434,7 +435,7 @@ function cvHTML(){
       cvFig('제목 24 / 32 (정본 상한, 현재 제품 page-title)', 'cv-n1a', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n1a', tfix:true, style:'--tfs:24px;--tlh:32px'}) + '</div>') +
       cvFig('제목 ' + SIAN[prod].fs + '/' + SIAN[prod].lh + ' (' + p.name + ' 시안 값)', 'cv-n1b', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n1b', tfix:true, style:'--tfs:' + SIAN[prod].fs + 'px;--tlh:' + SIAN[prod].lh + 'px'}) + '</div>') + '</div>';
   }
-  return body + '<div class="panel cvinfo"><p class="cvdiff"><strong>무엇이 같은가</strong>: ' + T3.same + '</p><p class="cvdiff"><strong>무엇만 다른가</strong>: ' + T3.diff + '</p><p class="cvdiff">' + CV_DEC + '</p>' + (S.cv==='n3' ? '<p class="cvdiff"><strong>시안 실측 (1120, Dev AI 1440 화면)</strong>: 메시지 573 · 간격 48 · 증거 499 · 제목 52/60 (content-composition-system.md 40행). 아래 측정 라벨과 다르면 차이를 그대로 둡니다. 값은 맞추려고 바꾸지 않았습니다.</p><p class="cvdiff">이 비교는 화면 폭 1200 이상에서 정확합니다. 프레임은 줄이지 않고 프레임 안에서만 가로 스크롤합니다.</p>' : '') + (S.cv==='n1' ? '<p class="cvdiff">N3(폭 비교)과 같은 시안 제목 값을 씁니다. 여기서는 제목 크기만 봅니다.</p>' : '') + '</div>';
+  return body + '<div class="panel cvinfo"><p class="cvdiff"><strong>무엇이 같은가</strong>: ' + T3.same + '</p><p class="cvdiff"><strong>무엇만 다른가</strong>: ' + T3.diff + '</p><p class="cvdiff">' + ((S.cv==='n3'||S.cv==='n6') ? CV_DEC_DONE : CV_DEC) + '</p>' + (S.cv==='n3' ? '<p class="cvdiff"><strong>시안 실측 (1120, Dev AI 1440 화면)</strong>: 메시지 573 · 간격 48 · 증거 499 · 제목 52/60 (content-composition-system.md 40행). 아래 측정 라벨과 다르면 차이를 그대로 둡니다. 값은 맞추려고 바꾸지 않았습니다.</p><p class="cvdiff">이 비교는 화면 폭 1200 이상에서 정확합니다. 프레임은 줄이지 않고 프레임 안에서만 가로 스크롤합니다.</p>' : '') + (S.cv==='n1' ? '<p class="cvdiff">N3(폭 비교)과 같은 시안 제목 값을 씁니다. 여기서는 제목 크기만 봅니다.</p>' : '') + '</div>';
 }
 function stage(){
   var st = document.getElementById('stage');
