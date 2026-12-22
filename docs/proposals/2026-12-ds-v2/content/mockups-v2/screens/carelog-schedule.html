@@ -60,7 +60,7 @@ h1.h1 { margin: 10px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; 
 .policy { margin-top: 20px; padding: 16px; border-radius: 16px; background: #eef1f4; font-size: 13px; line-height: 20px; color: #4e5968; word-break: keep-all; text-wrap: pretty; }
 .rec { margin-top: 12px; }
 .rec .card { padding: 18px 20px; }
-.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 20px; }
+.week { display: grid; font-size: 16px; gap: 6px; margin-top: 20px; /* 기준 폭 165px(=10.3125em) 초과 시 7칸, 글자가 2배(330px)가 되면 칸이 넘치는 폭에서 4칸(4+3). 100%에서는 항상 7칸. */grid-template-columns: repeat(auto-fit, minmax(clamp(calc((100% - 36px) / 7 - 0.1px), calc((10.3125em - 100%) * 999), calc((100% - 18px) / 4 - 0.1px)), 1fr)); }
 .week span { min-width: 0;text-align: center; font-size: 12px; line-height: 18px; color: #5f6b7a; padding: 8px 0; border-radius: 14px; border: 1px solid transparent; }
 .week b { display: block; font-size: 17px; line-height: 24px; color: #191f28; }
 .week .on { background: #d9f1ef; border-color: #007974; color: #00605c; }
