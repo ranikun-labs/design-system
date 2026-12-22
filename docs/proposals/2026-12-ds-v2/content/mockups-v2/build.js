@@ -683,10 +683,12 @@ function screens() {
 <span class="pill" style="background:#e3efe8;color:#216247">무료 Open Beta</span>
 <h1 class="h1" style="color:#172520">AI와 일하는 방법을,<br>더 명확하게.</h1>
 <p class="lead" style="color:#4a5a52">Dev AI는 평소 쓰는 AI에 업무 지식, 진행 절차, 확인 기준을 연결해요.</p>
-<p class="body" style="color:#172520;font-weight:600">Open Beta는 운영자 승인 없이 이메일 인증 후 이용하는 방식이에요.</p>
+<p class="body" style="color:#172520;font-weight:600">Open Beta는 운영자 승인 없이 이메일 인증 후 이용하는 방식이에요. 가입·로그인은 열리는 대로 안내드릴게요. 연결은 Claude를 먼저 검증하고, 다른 AI는 연결 검증 예정이에요.</p>
+<p class="body" style="color:#5f6b7a">Dev AI는 업무 방법을 확인하고 안내하며, 실제 작업은 연결한 AI가 수행한다.</p>
 <div class="ctas">
 <a class="btn btn-brand-g" href="#">사용 가이드 보기</a>
 <a class="btn btn-white" href="#">베타 신청 안내</a>
+<p class="body" style="margin:0;color:#8a4b12;font-weight:700">신청 접수 준비 중</p>
 </div>
 </div>
 <div class="card-dark" style="background:#162e25">
@@ -703,11 +705,12 @@ function screens() {
 <div class="uses">
 <div class="card"><span class="tag">보고서 정리</span><h3 class="h3" style="margin-top:6px;color:#172520">결론과 핵심부터 정리하기</h3><p class="body">“이 보고서를 결론과 핵심부터 정리해 줘.”</p></div>
 <div class="card"><span class="tag">문서 작성</span><h3 class="h3" style="margin-top:6px;color:#172520">읽기 쉬운 한국어로 다듬기</h3><p class="body">“이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘.”</p></div>
-<div class="card"><span class="tag">개발 착수</span><h3 class="h3" style="margin-top:6px;color:#172520">작업 전에 확인 기준 세우기</h3><p class="body">“이 작업의 완료 기준을 먼저 적고 시작해 줘.”</p></div>
+<div class="card"><span class="tag">개발 착수</span><h3 class="h3" style="margin-top:6px;color:#172520">구현 전에 확인할 것</h3><p class="body">“이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.”</p></div>
 </div>
 </section>
 <section style="margin-top:44px">
-<h2 class="h2" style="color:#172520">무료 Open Beta로 시작하세요</h2>
+<h2 class="h2" style="color:#172520">Open Beta는 개발자 중심이에요</h2>
+<p class="body" style="margin-top:8px">무료로 외부 개발자와 함께 연결 기능을 검증하는 단계예요. 가입·로그인 기능은 열리는 대로 안내드릴게요.</p>
 <div class="ctas"><a class="btn btn-brand-g btn-auto" href="#">베타 신청 안내</a></div>
 </section>
 </div></main>
@@ -716,8 +719,7 @@ function screens() {
 
   // Finance: 제품 팔레트(page #f2f4f6, card #fff, primary #1d64d8, 정책 면 연한 회색). 현재 문구.
   const financeMain = `
-<p class="eyebrow">검토</p>
-<h1 class="h1">어떤 판단을 검토할까요?</h1>
+<h1 class="h1" style="margin-top:0">어떤 판단을 검토할까요?</h1>
 <p class="lead">예시를 통해 투자 판단 전에 확인할 항목과 근거를 어떤 순서로 살펴보는지 알아보세요.</p>
 <div class="card field-card">
 <p class="body" style="margin-top:0">현재 검토 결과는 입력한 질문에 대한 실제 분석이 아닌 화면 흐름 예시입니다.</p>
@@ -725,6 +727,7 @@ function screens() {
 <div class="textbox">예) 보유 중인 반도체 ETF를 지금 추가 매수해도 될까?</div>
 <p class="helper">입력한 질문은 예시 결과 상단에 표시돼요.</p>
 <div class="btn btn-blue btn-r" style="margin-top:16px">예시 검토 시작</div>
+<p class="policy">검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다. 확인하지 못한 내용은 모르는 것으로 남깁니다.</p>
 </div>
 <section class="qlist">
 <h2 class="h2" style="margin-bottom:6px">이런 질문으로 시작해 보세요</h2>
@@ -732,7 +735,6 @@ function screens() {
 <div class="row">이번 분기 실적 전망에서 먼저 확인할 것은 무엇일까?</div>
 <div class="row">손실 중인 종목을 계속 보유할 때 어떤 근거를 확인해야 할까?</div>
 </section>
-<p class="policy">검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다. 확인하지 못한 내용은 모르는 것으로 남깁니다.</p>
 <section style="margin-top:28px">
 <h2 class="h2">최근 기록</h2>
 <div class="rec"><div class="card"><p class="h3">가상 기록: 반도체 펀드 평가 변동 확인</p><p class="meta" style="margin-top:4px">샘플 데이터</p></div></div>
