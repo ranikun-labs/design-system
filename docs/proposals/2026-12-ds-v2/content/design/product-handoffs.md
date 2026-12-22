@@ -147,7 +147,9 @@
 
 ## 5. react-ui 0.3.0 적용 조건
 
-> 상태: 제품 저장소는 바뀌지 않았다. 0.3.0은 main 병합 진행 중이며 게시는 실행하지 않았다(레지스트리 조회 NOT_RUN). 적용 여부와 시점은 제품 담당이 정한다. 아래 Carelog·버튼 높이 관측은 이번 세션의 제품 임시 사본 검증에서 나온 사실이며, 제품 origin/dev 소스 경로는 이 문서에서 재확인하지 않았다.
+> 상태: 제품 저장소는 바뀌지 않았다. 0.3.0은 main 병합됨(2026-12-22, main 2492a59), 게시 미실행(레지스트리 조회 NOT_RUN). 적용 여부와 시점은 제품 담당이 정한다. 아래 Carelog·버튼 높이 관측은 이번 세션의 제품 임시 사본 검증에서 나온 사실이며, 제품 origin/dev 소스 경로는 이 문서에서 재확인하지 않았다.
+
+- 자세한 Migration은 react-ui CHANGELOG 0.3.0 항목(정확 버전 고정, 나머지 변수 대체값 포함)을 따른다.
 
 ### 5.1 Finance (`finance-harness-fe`, origin/dev 0a731f8)
 - 확인: `src/styles/globals.css:22`에 `--control-h: 48px`이 있다. `--layout-control-height`는 `src`에서 정의·사용되지 않는다(`git grep` 확인).
@@ -158,7 +160,7 @@
 
 ### 5.2 Carelog (`carelog-fe`, origin/dev 26765da9)
 - 확인: `src/styles/globals.css:28`에 `--control-h: 44px`이 있다. `--layout-control-height`는 `src`에 없다(`git grep` 확인). 기준 44px은 제품 값 그대로다.
-- 관측: 0.3.0 후보 tarball을 설치한 Carelog 임시 사본에서 단위 테스트 985건 중 `design-foundation-drift.test.ts` 1건이 실패했다(0.1.0 기대값). 제품 origin/dev 소스 경로는 재확인하지 않았다. 제품 담당이 lock과 기대값을 0.3.0으로 갱신해야 한다.
+- 관측: 0.3.0 후보 tarball을 설치한 Carelog 임시 사본에서 단위 테스트 985건 중 `design-foundation-drift.test.ts` 1건이 실패했다(0.1.0 기대값). 제품 origin/dev 소스 경로는 재확인하지 않았다. lock과 기대값을 0.3.0으로 갱신이 필요한 것으로 관측됨. 적용 여부와 시점은 제품 담당 결정.
 - 참고: `docs/design/carelog/README.md:81`이 이 검사 파일을 설명한다. 파일 존재는 문서로만 확인했다.
 
 ### 5.3 두 제품 공통
@@ -166,10 +168,10 @@
 - 확인: Finance `pnpm-workspace.yaml`에 같은 목록이 있고 형식은 `- '패키지@버전'`이다(`git show` 확인). Carelog 파일의 목록은 이 작업에서 확인하지 않았다(NOT_RUN).
 
 ### 5.4 Carelog 빈 화면 StateView 전환
-- 조건: 빈 화면 링크를 StateView로 바꾸면 `SchedulePage.test.tsx`의 클래스 기대값을 갱신해야 한다. 이 테스트 파일의 기대값은 이 작업에서 확인하지 않았다(NOT_RUN, 브리프 인용).
+- 조건: 빈 화면 링크를 StateView로 바꾸면 `SchedulePage.test.tsx`의 클래스 기대값을 갱신이 필요할 수 있다(브리프 인용). 이 테스트 파일의 기대값은 이 작업에서 확인하지 않았다(NOT_RUN).
 - 관련: `carelog-schedule-empty-state-plan.md` §5 조건 1~3과 같이 본다.
 
 ### 5.5 적용 순서와 결정 (제품 담당)
 - 0.3.0 게시(별도 Gate) 뒤에 5.3 의존성 변경을 한 번에 한다.
-- 5.1과 5.2의 변수 한 줄은 0.3.0 게시 전에 넣어도 되는지 제품 담당이 확인한다. 제품 빌드·테스트 영향은 이 작업에서 실행하지 않았다(NOT_RUN).
+- 5.1 Finance의 변수 한 줄(`--layout-control-height`)만 0.3.0 게시 전에 넣어도 되는지 제품 담당이 확인한다. 5.2 Carelog는 0.3.0 기본 높이 44px이 제품 값 44와 같아 변수 한 줄이 필수는 아니다(관측 기준, 제품 담당 확인). 제품 빌드·테스트 영향은 이 작업에서 실행하지 않았다(NOT_RUN).
 - 결정: 제품별 적용 시점과 테스트 갱신 담당은 제품 담당이 정한다. 이 문서는 조건만 적는다.
