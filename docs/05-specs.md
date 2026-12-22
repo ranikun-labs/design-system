@@ -18,7 +18,7 @@
 | Anatomy | 컨테이너(높이 `layout.control-height`, 반경 `radius.control`), 라벨(content-title), 선택 아이콘(18) |
 | Variant (강조) | strong, subtle, neutral, text, text-neutral, danger-text, danger-strong. 크기는 default, small(시각 36, **조작 44**: 위아래 4px 투명 확장). **의미는 variant가 아니라 라벨과 위치로 표현해** |
 | 타이포 (computed) | default·text: 16/24·600(Comfortable), 15/22·600(Compact). small: 14/20·600(Comfortable), 13/19·600(Compact). 전역 버튼 리셋은 특이도 0(`:where`)이라 컴포넌트 타이포를 덮지 않아(rc2 수정). 검증은 CSS 변수 값이 아니라 브라우저의 computed style로 해 |
-| State | default, pressed(Strong은 `brand.deep` 면. 후보, 토큰화 보류), focus(2px `color.focus` + offset 2), disabled(`surface.control` + `text.tertiary`. 배경 없는 Text만 면 없음 + `text.disabled`, `docs/02` §7. 이유는 옆 메타로), loading(라벨 유지 + 스피너, 폭 고정, 클릭 막음) |
+| State | default, pressed(Strong은 기존 `brand.deep` 면으로 즉시 바뀜. 글자색·크기는 그대로. 새 pressed 토큰은 만들지 않음, Owner 승인 2026-12-22. 다른 강도의 pressed는 정하지 않음), focus(2px `color.focus` + offset 2), disabled(`surface.control` + `text.tertiary`. 배경 없는 Text만 면 없음 + `text.disabled`, `docs/02` §7. 이유는 옆 메타로), loading(라벨 유지 + 스피너, 폭 고정, 클릭 막음) |
 | 토큰 | 배경, 글자, 반경, 높이, 간격. 모두 Semantic·Brand·Density 토큰 |
 | 사용 | Strong은 화면당 0~1개. 행동의 중요도로 정해(`02` §7 세 질문, 절대 규칙 아님). 짝 버튼은 `actions .pair` 2열, 간격 8 |
 | 강조 × 의도 행렬 | 진행(주 행동): Strong 또는 Subtle / 보조: Neutral 또는 Text / 편집·더보기: Text / 위험(화면): Text-neutral 또는 Danger-text / 위험(확정 모달): Danger-strong. 의도는 variant로 만들지 않고 라벨·위치·모달로 표현해 |
