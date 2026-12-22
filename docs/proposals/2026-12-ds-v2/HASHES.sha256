@@ -5,8 +5,8 @@ cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/cont
 af632eb681fadb08b79f6308fafdaea5c35bf6403f5bff130d03c117c4275424  ./content/design/carelog-schedule-empty-state-plan.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
 79306924c6b1a8857da4b47c522c11ad12ba9c9a9dc7fbaffc790e34e106326f  ./content/design/rule-execution-map.md
-c24c6d5f3cad37e9383f7c0d5817b8b5a836c274aa544d870fc2401a29043d59  ./content/mockups-v2/RESULTS.md
-a6f79547fa71ad00a36fc29f0be45ec01ea200514306be1e0a7856cf2f4d06f6  ./content/mockups-v2/build.js
+2752c2464483a6acef81a23720096d483653e305fece645e2b35cb086e2e6256  ./content/mockups-v2/RESULTS.md
+af49261cca46d9793cd186b4e6dc09cb26b1b511a21117f16679e64cab5f41cb  ./content/mockups-v2/build.js
 96a1c9f6a6df0eb39eece069442760f8544fd575a08864ca073f046592832057  ./content/mockups-v2/carelog-schedule.html
 37053eddcc6635017f012ba695dc20ba3300db79db26e35625306cbfcac2e0f6  ./content/mockups-v2/dev-ai-landing.html
 94ba72fa8bffe0539c88eeef9251d5e9345785a84599b7a563f46fe8adb640de  ./content/mockups-v2/finance-home.html
@@ -28,7 +28,7 @@ d560b226b94d326e6629a7f048f34a43a2737022e737d4ae474386a17710a9aa  ./content/mock
 1e4c672fa211c0e82e00a0aebb3eb0f69149d6e12ffbe08e44d9afc905a75d8e  ./content/mockups-v2/results-r5.json
 4d2a801db2ee15ebb0cdf87f7dd52d149ad8552e0939fae95b30823d7b9eaaaf  ./content/mockups-v2/results.json
 5adb9165e1a6ba95dd04cb9d3d8d37a862732d4ba42495692d5140bef40840ba  ./content/mockups-v2/screens/carelog-schedule.html
-01f11576dace539b7890fcee2c73e2bab145caf731399b20eb4dda4daa3537f2  ./content/mockups-v2/screens/dev-ai-landing.html
+d60cfd496be4e6621ba719bee0f14ba480a1995f5640a7832d4509a56651d30a  ./content/mockups-v2/screens/dev-ai-landing.html
 497d5a3be447c98b7f492bac5623d6ec0a7abc1e1ac38bd73daccd5253d3984c  ./content/mockups-v2/screens/finance-home.html
 37d1bcc1082ecea00cac89114698fcccb1e79dcfcae6d22e989aad609ad854f5  ./content/mockups-v2/shots-r3/carelog-schedule-w1440-ko.png
 99850c2884436cb4269972d0ab0225b1f151cbd404593327d16e911a8d0dac42  ./content/mockups-v2/shots-r3/carelog-schedule-w320-ko.png
@@ -73,8 +73,8 @@ a54e36ba39769cbede65e5562fe6a2170fbc1acea83fa2cf6356bdc56ce9a0b9  ./content/mock
 6d3f928043df290e3bfa6cdb5a984238b23025184cf65dbf1bd8b5f8a53060fb  ./content/mockups-v2/shots-r5/finance-home-w768-ko.png
 3e1e0d2f8282b1c152d2ad420e9b04f7d90e73e8892298ba6ef072c0fec49f05  ./content/mockups-v2/shots-r5/screen-carelog-schedule-w1440-ko.png
 d136786ac5a8ea04e95b316b0018b690868967057f3d8fd6a1df1c4341cb6e39  ./content/mockups-v2/shots-r5/screen-carelog-schedule-w375-ko.png
-09780079cc090dd0f84482e25d90a686acc6e8a720a887f2e92fb42a49854f58  ./content/mockups-v2/shots-r5/screen-dev-ai-landing-w1440-ko.png
-83021b0a8bdd94110859f7ae27cb8ef4ad277cb79d11c6980d96ba10a6927d01  ./content/mockups-v2/shots-r5/screen-dev-ai-landing-w375-ko.png
+1a9a5706952a620e7e863cca1b5bd5b8e9694d0731bcbdd5d6ee5f2d75f1e70e  ./content/mockups-v2/shots-r5/screen-dev-ai-landing-w1440-ko.png
+f83f63a003b8d1700af639643dc1c83aaa42e6c0ed314781019e6d734baed887  ./content/mockups-v2/shots-r5/screen-dev-ai-landing-w375-ko.png
 262e53b3f70c0a667a21a042b7479e887845787d23ec8321a60193a3b3d6155d  ./content/mockups-v2/shots-r5/screen-finance-home-w1440-ko.png
 2c18f9e5c9ecf8407841c5f3f8b17d8009c10b23cedeaf0a8cbec32110548bf4  ./content/mockups-v2/shots-r5/screen-finance-home-w375-ko.png
 f26e3a8728c91f8004e2ba7baededb93a73b11a1b6b5aef761491a63d142dd7c  ./content/mockups-v2/shots/carelog-schedule-w1440-ko.png
