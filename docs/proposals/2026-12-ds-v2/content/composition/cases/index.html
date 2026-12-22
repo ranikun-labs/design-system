@@ -40,7 +40,8 @@ code{font-size:13px}
 <p>문구는 가상 예시입니다. 실제 개인 금융정보를 쓰지 않았습니다. 예시 기록은 "예시"로 표기했습니다.</p>
 </div>
 
-<h2>사례 1 · Finance 판단 기록 목록 + 상세</h2>
+<h2>사례 1 · Finance 판단 기록 목록 + 상세 · Owner 정보 구조 방향 채택(2026-12-22)</h2>
+<p>채택 범위: 정보 구조 방향만. 최종 시각 승인이 아니다. 채택 후 작은 수정: 375 상세의 목록 제목·건수 숨김과 뒤로 가기 위치, 375 목록의 선택 선 제거, 확인 항목 "✓ 확인함"과 "– 아직 모름" 구분(기호·굵기, 색 추가 없음).</p>
 <p>무엇을 하는 화면인가: 지난 판단 기록을 최근 순으로 훑고 하나를 골라 근거와 확인 항목을 다시 읽습니다. 주 행동은 기록 고르기입니다. 새 판단이나 추천을 주지 않습니다.</p>
 <p class="links">파일: <a href="finance-record-before.html">전(before)</a> <a href="finance-record-after.html">후(after)</a></p>
 <div class="shots">
@@ -64,18 +65,41 @@ code{font-size:13px}
 <tr><td>브랜드 표현</td><td>파랑이 선택 배경·강조선·버튼에 중복</td><td>파랑은 주 버튼과 선택 강조선에만. 나머지는 중립</td><td>theme.finance.light.css brand-strong 한 곳 사용 원칙</td></tr>
 </table>
 
-<h2>사례 2 · Dev AI 랜딩 첫 화면</h2>
+<h2>사례 2 · Dev AI 랜딩 첫 화면 · 전 / 1차 안(미채택) / 2차 안</h2>
+<p><b>1차 안 · Owner 미채택(2026-12-22): 정보 구조는 유지, 브랜드 표현 상실.</b> 반례로 남긴다. 종이색 바탕이 회색이 되고, 큰 제목이 작아지고, 짙은 녹색 면과 Lime이 사라지고, 상단 이름줄이 없어져 어떤 서비스에나 붙을 수 있는 화면이 됐다. 1차 안의 짙은 면은 기능 3개 설명인데 "예시 · 실제 AI 응답 아님" 표시와 맞지 않았다.</p>
+<p><b>2차 안(후보, 미승인)</b>: 기존 브랜드 표현과 1차 안의 정보 구조를 합친 안. 제품 적용 아님. 짙은 면은 "이번 작업을 어떤 순서로 진행하면 좋을까?" 한 질문이 3단계로 풀리는 사용 장면이다.</p>
 <p>전: 실제 기존 시안 <code>content/mockups-v2/screens/dev-ai-landing.html</code>을 자급자족으로 옮긴 파일입니다(스타일 보존, 외부 요청 0). 기존 시안의 승인 방향 문구("AI와 일하는 방법을, 더 명확하게.")와 "무료 Open Beta"를 그대로 둡니다.</p>
 <p>후: 같은 방향 문구와 Badge를 유지합니다. 제목 교체는 제품 담당 결정이라 바꾸지 않았습니다. 후보 색은 <code>pilots/devai-candidate/theme.devai.light.candidate.css</code>(미승인 후보, 정본 아님)의 값입니다. 주 버튼은 검정이 아니라 후보 브랜드색(#216247)입니다.</p>
 <p class="links">파일: <a href="devai-landing-before.html">전(before)</a> <a href="devai-landing-after.html">후(after)</a></p>
 <div class="shots">
 <figure><figcaption>전 · 1280 (실제 시안)</figcaption><img src="shots/devai-landing-before-1280.png" alt="Dev AI 전 1280"></figure>
-<figure><figcaption>후 · 1280 (후보 색, 1024 폭 기준)</figcaption><img src="shots/devai-landing-after-1280.png" alt="Dev AI 후 1280"></figure>
+<figure><figcaption>1차 안(미채택) · 1280 (후보 색, 1024 폭 기준)</figcaption><img src="shots/devai-landing-after-1280.png" alt="Dev AI 후 1280"></figure>
 <figure><figcaption>전 · 375 (실제 시안)</figcaption><img src="shots/devai-landing-before-375.png" alt="Dev AI 전 375"></figure>
-<figure><figcaption>후 · 375 (제목 2줄)</figcaption><img src="shots/devai-landing-after-375.png" alt="Dev AI 후 375"></figure>
+<figure><figcaption>1차 안(미채택) · 375 (제목 2줄)</figcaption><img src="shots/devai-landing-after-375.png" alt="Dev AI 1차 375"></figure>
+<figure><figcaption>2차 안(후보) · 1280 · 2배율</figcaption><img src="shots/devai-landing-after-v2-1280.png" alt="Dev AI 2차 1280"></figure>
+<figure><figcaption>2차 안(후보) · 375 · 2배율</figcaption><img src="shots/devai-landing-after-v2-375.png" alt="Dev AI 2차 375"></figure>
 </div>
 
-<h3>관점별 문제와 변경 (8개)</h3>
+<h3>브랜드 · 정보 구조 · 뺀 것 (Dev AI 2차 안)</h3>
+<table>
+<tr><th>구분</th><th>2차 안에서 지킨 것</th><th>이유</th></tr>
+<tr><td>브랜드에서 지킨 것</td><td>종이색 바탕(#f6f6f1), 상단 이름줄과 메뉴 구조, 큰 Display 제목(1280 52/60, 랜딩 전용 후보), 짙은 녹색 면을 화면에서 가장 기억에 남는 한 곳으로 둠, Lime은 Badge 면 하나</td><td>브랜드가 사라진 것이 1차 안의 실패. 색 제거가 아니라 면 하나로 정체성을 남김</td></tr>
+<tr><td>정보 구조에서 지킨 것</td><td>설명 문단 3개를 1개로, 주 행동 1개(사용 가이드 보기, 접수가 준비 중이라 지금 되는 행동), 짙은 면은 사용 장면 1개, 카드 안 카드 없음, 업무 예시는 세로 구분선, 실제 작업 문장과 Claude 검증 문장은 각 한 번씩</td><td>1차 안에서 확인된 개선. 제품이 하는 일을 5초 안에 읽히게 함</td></tr>
+<tr><td>뺀 것과 이유</td><td>상단 채운 CTA, 아래 베타 신청 채운 버튼, 흰 알약, 1차 안의 기능 3개 설명 면, 중복 문장</td><td>주 행동이 둘이면 갈리므로 한쪽만 채움. 신청 접수는 준비 중이라 채운 버튼으로 두지 않음. 설명 면은 예시 표시와 맞지 않아 사용 장면으로 바꿈</td></tr>
+</table>
+
+<h3>원본 대조 (Dev AI 2차 안 문구 · 원본 mockups-v2/screens/dev-ai-landing.html 기준)</h3>
+<table>
+<tr><th>항목</th><th>원본</th><th>2차 안</th><th>이유</th></tr>
+<tr><td>예시 표기(짙은 면)</td><td>예시 그림 · 실제 AI 응답 아님</td><td>예시 · 실제 AI 응답 아님</td><td>축약. 짙은 면이 그림이 아니라 사용 장면이 되어 "그림"을 뺌. 표기 의미는 같음</td></tr>
+<tr><td>인용 2(글 다듬기)</td><td>이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘.</td><td>같음(1차 안에서 바꿨던 문장을 되돌림)</td><td>원문 보존</td></tr>
+<tr><td>인용 1·3</td><td>원문</td><td>같음</td><td>원문 보존</td></tr>
+<tr><td>상태 문구</td><td>신청 접수 준비 중</td><td>베타 신청 안내: 신청 접수 준비 중</td><td>어느 버튼의 상태인지 읽히게 함. 원문 문구는 그대로 포함</td></tr>
+<tr><td>베타 안내 블록</td><td>신청 접수가 열리면 안내드릴게요. 가입·로그인 기능도 열리는 대로 안내드릴게요. (시안 138줄)</td><td>가입·로그인은 열리는 대로 안내드릴게요. 나머지 사실은 블록 첫 문단에 함께 둠</td><td>"신청 접수" 사실은 주 행동 옆 상태 문구가 이미 전함. 같은 말 중복 방지</td></tr>
+<tr><td>마무리 줄</td><td>Dev AI는 업무 방법을 확인하고 안내하며, 실제 작업은 연결한 AI가 수행한다.</td><td>같음</td><td>원문 보존(1차 안에서 "수행해요"로 바꿨던 것을 되돌림)</td></tr>
+</table>
+
+<h3>관점별 문제와 변경 (8개, 1차 안 기준)</h3>
 <table>
 <tr><th>관점</th><th>무엇이 문제였나</th><th>무엇을 바꿨나</th><th>쓴 기존 규칙(문서·절)</th></tr>
 <tr><td>정보 위계</td><td>증거 영역이 "무엇을 하는 제품인지" 알려 주지 않음(예시 그림 중심)</td><td>증거 영역을 "업무 지식 / 진행 절차 / 확인 기준" 세 줄로 구체화. "예시 · 실제 AI 응답 아님" 표기 유지. 제목과 리드는 그대로</td><td>ux-writing.md §1 U1(짧게), U2(내부 용어 금지)</td></tr>
@@ -108,11 +132,14 @@ code{font-size:13px}
 <tr><td>Finance 후 · 375 목록</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">5</td><td class="num">3 / 5</td><td class="num">해당 없음(숨김)</td></tr>
 <tr><td>Finance 후 · 375 상세</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">0 / 0</td><td class="num">387</td></tr>
 <tr><td>Dev AI 전 · 1280</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">해당 없음</td><td class="num">464</td></tr>
-<tr><td>Dev AI 후 · 1280</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">해당 없음</td><td class="num">286</td></tr>
+<tr><td>Dev AI 1차 안(미채택) · 1280</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">해당 없음</td><td class="num">286</td></tr>
 <tr><td>Dev AI 전 · 375</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">해당 없음</td><td class="num">462</td></tr>
-<tr><td>Dev AI 후 · 375</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">해당 없음</td><td class="num">260</td></tr>
+<tr><td>Dev AI 2차 안(후보) · 1280</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">해당 없음</td><td class="num">402</td></tr>
+<tr><td>Dev AI 2차 안(후보) · 375</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">해당 없음</td><td class="num">354</td></tr>
+<tr><td>Dev AI 1차 안(미채택) · 375</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">해당 없음</td><td class="num">260</td></tr>
 </table>
-<p>읽는 법: Finance 후 1280에서 2줄 제목이 줄었고 주 행동이 위로 올라갔습니다. 중첩 깊이는 늘었습니다. 강조 면 수는 색을 중립으로 바꿔도 "배경이 있는 요소"로 세므로 줄지 않았습니다. Dev AI 주 행동 하단은 제목이 커져 소폭 내려갔습니다. 측정 항목 중 "강조 면"은 색 종류가 아니라 개수라서 개선을 보여 주지 못합니다.</p>
+<p>Dev AI 2차 안: 1280 주 행동 하단 402, 375 354(1차 안 286, 260보다 아래). 강조 면 2, 중첩 3(면 안의 구분선 테두리가 집계됨). 측정은 보조 지표다.</p>
+<p>읽는 법: Finance 후 1280에서 2줄 제목이 줄었고 주 행동이 위로 올라갔습니다. 중첩 깊이는 늘었습니다. 강조 면 수는 색을 중립으로 바꿔도 "배경이 있는 요소"로 세므로 줄지 않았습니다. Dev AI 1차 안은 주 행동 하단이 464→286(1280), 462→260(375)로 올라갔습니다. 강조 면은 Finance 1280만 10으로 그대로이고 나머지는 줄었습니다. 측정 항목 중 "강조 면"은 색 종류가 아니라 개수라서 개선을 보여 주지 못합니다.</p>
 <p>Dev AI 전 화면은 실제 기존 시안으로 교체한 뒤 다시 측정했습니다(콘솔 오류 0, 외부 요청 0). 이전 라운드의 Dev AI 근사 재현은 폐기했습니다.</p>
 
 <h2>남은 문제</h2>
