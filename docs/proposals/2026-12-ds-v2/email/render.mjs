@@ -199,12 +199,13 @@ function premiumTitleHtml(text) {
 }
 
 // premium 인증번호 면: 테두리 없는 연한 면, radius 16, 패딩 28px, 숫자 40/48 자간 8px (모바일 34/42, 자간 5px).
-// 라벨은 면 안 위쪽 중앙 13px. 긴 코드는 nowrap이라 넘치면 모바일에서 글자 간격을 더 줄인다(320px 측정 대상).
+// 라벨은 면 안 위쪽 중앙 13px. 코드는 nowrap이다. 9자 이상(codeLength 최대 10)은 모바일에서 .rl-code-long으로 글자 크기·간격을 줄인다(320px 실측 기준, RESULTS 4차 절).
 function premiumCodeHtml(label, code) {
+  const long = code.length > 8 ? " rl-code-long" : "";
   return `<tr><td class="rl-pad rl-pad-p" style="padding:32px 40px 0 40px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="rl-face-p" bgcolor="#f2f4f6" style="background-color:#f2f4f6;border-radius:16px;padding:28px 16px;">
 <p class="rl-meta" style="margin:0 0 8px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:600;color:#5b6673;">${escapeHtml(label)}</p>
-<div class="rl-code rl-code-p" style="font-family:${FONT};font-size:40px;line-height:48px;font-weight:700;letter-spacing:8px;color:#191f28;white-space:nowrap;font-variant-numeric:tabular-nums;">${escapeHtml(code)}</div>
+<div class="rl-code rl-code-p${long}" style="font-family:${FONT};font-size:40px;line-height:48px;font-weight:700;letter-spacing:8px;color:#191f28;white-space:nowrap;font-variant-numeric:tabular-nums;">${escapeHtml(code)}</div>
 </td></tr></table></td></tr>`;
 }
 
@@ -245,28 +246,37 @@ function ctaHtml(label, url, brand) {
 </td></tr></table></td></tr>`;
 }
 
-function linkHtml(text, url) {
+function linkHtml(text, url, premium = false) {
+  if (premium) {
+    return `<tr><td class="rl-pad rl-pad-p" style="padding:16px 40px 0 40px;"><p class="rl-meta" style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;word-break:keep-all;">${escapeHtml(text)}<br><a href="${escapeHtml(url)}" class="rl-link" style="color:#5b6673;word-break:break-all;text-decoration:underline;">${escapeHtml(url)}</a></p></td></tr>`;
+  }
   return `<tr><td class="rl-pad" style="padding:16px 32px 0 32px;"><p class="rl-meta" style="margin:0;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;word-break:keep-all;">${escapeHtml(text)}<br><a href="${escapeHtml(url)}" class="rl-link" style="color:#5b6673;word-break:break-all;text-decoration:underline;">${escapeHtml(url)}</a></p></td></tr>`;
 }
 
-function infoHtml(rows) {
+function infoHtml(rows, premium = false) {
+  // premium: 좌우 40px(모바일 24px). 위 24px, 아래 24px(다음 안내 행의 위 여백과 같다).
+  const pad = premium ? "24px 40px 0 40px" : "24px 32px 0 32px";
+  const cls = premium ? "rl-pad rl-pad-p" : "rl-pad";
   const items = rows
     .map(
       ([k, v]) => `<tr><td class="rl-line" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;width:96px;vertical-align:top;">${escapeHtml(k)}</td><td class="rl-line rl-strong" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:14px;line-height:20px;font-weight:600;color:#191f28;vertical-align:top;word-break:keep-all;">${escapeHtml(v)}</td></tr>`,
     )
     .join("");
-  return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${items}</table></td></tr>`;
+  return `<tr><td class="${cls}" style="padding:${pad};"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${items}</table></td></tr>`;
 }
 
 function noticePremiumHtml(text) {
-  return `<tr><td class="rl-pad rl-pad-p" style="padding:32px 40px 0 40px;"><div class="rl-line" style="border-top:1px solid #e5e8eb;padding-top:16px;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;word-break:keep-all;">${meaningBreakHtml(text)}</div></td></tr>`;
+  return `<tr><td class="rl-pad rl-pad-p" style="padding:24px 40px 0 40px;"><div class="rl-line" style="border-top:1px solid #e5e8eb;padding-top:16px;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;word-break:keep-all;">${meaningBreakHtml(text)}</div></td></tr>`;
 }
 
 function noticeHtml(text) {
   return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-inset" style="background-color:#f7f8fa;border-radius:12px;padding:14px 16px;font-family:${FONT};font-size:13px;line-height:20px;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</td></tr></table></td></tr>`;
 }
 
-function metaHtml(text) {
+function metaHtml(text, premium = false) {
+  if (premium) {
+    return `<tr><td class="rl-pad rl-pad-p" style="padding:12px 40px 0 40px;"><p class="rl-meta" style="margin:0;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;">${escapeHtml(text)}</p></td></tr>`;
+  }
   return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-meta" style="margin:0;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;">${escapeHtml(text)}</p></td></tr>`;
 }
 
@@ -308,7 +318,7 @@ export function darkCss(brand, premium = false) {
 
 const RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-pad{padding-left:24px !important;padding-right:24px !important;}.rl-title{font-size:20px !important;line-height:28px !important;}.rl-code{font-size:28px !important;letter-spacing:4px !important;}}`;
 
-const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-head{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}.rl-foot-p{padding-left:24px !important;padding-right:24px !important;}}`;
+const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-head{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-code-long{font-size:26px !important;line-height:34px !important;letter-spacing:3px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}.rl-foot-p{padding-left:24px !important;padding-right:24px !important;}}`;
 
 function documentHtml({ lang, title, preheader, brand, bodyRows, premium = false, footerRow = "" }) {
   const dark = darkCss(brand, premium);
@@ -429,19 +439,19 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
         rows.push(premium ? premiumCodeHtml(b.label, b.code) : codeHtml(b.label, b.code, brand));
         break;
       case "info":
-        rows.push(infoHtml(b.rows));
+        rows.push(infoHtml(b.rows, premium));
         break;
       case "cta":
         rows.push(premium ? premiumCtaHtml(b.label, b.url, pbrand) : ctaHtml(b.label, b.url, brand));
         break;
       case "link":
-        rows.push(linkHtml(b.text, b.url));
+        rows.push(linkHtml(b.text, b.url, premium));
         break;
       case "notice":
         rows.push(premium ? noticePremiumHtml(b.text) : noticeHtml(b.text));
         break;
       case "meta":
-        rows.push(metaHtml(b.text));
+        rows.push(metaHtml(b.text, premium));
         break;
     }
   }
