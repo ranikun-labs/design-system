@@ -183,7 +183,7 @@ function artRowHtml(brand, src) {
 function premiumHeaderHtml(brand, locale) {
   const name = escapeHtml(brand.serviceName[locale]);
   return `
-<tr><td class="rl-pad rl-pad-p" style="padding:40px 40px 0 40px;">
+<tr><td class="rl-pad rl-pad-p rl-pad-head" style="padding:40px 40px 0 40px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
 <td class="rl-symbol-bg" width="20" height="20" style="width:20px;height:20px;background-color:${brand.light.strong};border-radius:6px;font-size:0;line-height:0;" align="center" valign="middle">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td width="7" height="7" class="rl-symbol-dot" style="width:7px;height:7px;background-color:${brand.light.onStrong};border-radius:4px;font-size:0;line-height:0;">&nbsp;</td></tr></table>
@@ -308,7 +308,7 @@ export function darkCss(brand, premium = false) {
 
 const RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-pad{padding-left:24px !important;padding-right:24px !important;}.rl-title{font-size:20px !important;line-height:28px !important;}.rl-code{font-size:28px !important;letter-spacing:4px !important;}}`;
 
-const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-p{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}.rl-foot-p{padding-left:24px !important;padding-right:24px !important;}}`;
+const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-head{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}.rl-foot-p{padding-left:24px !important;padding-right:24px !important;}}`;
 
 function documentHtml({ lang, title, preheader, brand, bodyRows, premium = false, footerRow = "" }) {
   const dark = darkCss(brand, premium);
