@@ -19,10 +19,11 @@
 - 시작 조건: 제품 결정 3건(§7) 확정과 Carelog 제품 담당 승인(제품 범위, OWNER_GATE). 추천은 결정 1 ①, 결정 2 ①, 결정 3 ①(200% 측정 후 병합).
 - 제품 담당 순서(그대로 따라 한다):
   1. 결정 1~3을 기록하고 승인을 받는다.
-  2. 의존성 변경 5개 파일을 한 커밋에 둔다: `package.json`(react-ui 0.3.0), `pnpm-workspace.yaml`(제외 목록 `'@ranikun-labs/react-ui@0.1.0'`), `pnpm-lock.yaml`, `design-foundation.lock.json`(packageVersion 0.3.0, localSha256 갱신), `src/components/ui/card.tsx` 1행 헤더 주석. integrity는 §4 값이다. `card.tsx` 1행만 바꾼 뒤 localSha256은 `51dbb6ac43d60ac7239843f87e59861c54d086314bb52f0748cddcdde44a0d54`다(임시 사본 관측).
-  3. A(고객 0명) 블록만 `StateView`로 교체한다(§6 diff). B(일정 0건)와 오류 상태는 손대지 않는다.
-  4. 교체 브랜치에서 §10의 320·390·1440 캡처와 200% 확대 측정을 한다. 200%에서 CTA가 잘리면 병합하지 않는다.
-  5. 측정이 통과한 뒤에만 병합한다. 의존성 커밋과 교체 커밋은 나눈다(§11 #10).
+  2. 의존성 변경 5개 파일을 한 커밋에 둔다: `package.json`(react-ui 0.3.0), `pnpm-workspace.yaml`(제외 목록 `'@ranikun-labs/react-ui@0.1.0'`을 `'@ranikun-labs/react-ui@0.3.0'`으로 바꾼다), `pnpm-lock.yaml`, `design-foundation.lock.json`(packageVersion 0.3.0, localSha256 갱신), `src/components/ui/card.tsx` 1행 헤더 주석. integrity는 §4 값이다. `card.tsx` 1행만 바꾼 뒤 localSha256은 `51dbb6ac43d60ac7239843f87e59861c54d086314bb52f0748cddcdde44a0d54`다(임시 사본 관측).
+  3. `src/pages/SchedulePage.test.tsx:278`의 클래스 기대값을 `StateView` 높이 기준으로 갱신한다(§5 '높이' 행).
+  4. A(고객 0명) 블록만 `StateView`로 교체한다(§6 diff). B(일정 0건)와 오류 상태는 손대지 않는다.
+  5. 교체 브랜치에서 §10의 320·390·1440 폭 캡처(전·후)와 200% 확대 측정을 한다. 200%에서 CTA가 잘리면 병합하지 않는다.
+  6. 측정이 통과한 뒤에만 병합한다. 의존성 커밋과 교체 커밋은 나눈다(§11 #10).
 - 멈출 조건: 게시본 integrity가 §4 값과 다르거나, 결정 1~3이 없거나, 200% 측정 전에 병합하려 할 때. 그때는 교체를 멈추고 DS 세션에 보고한다.
 - DS에 돌려줄 증거: §11 완료 조건 1~11 중 제품 저장소에서 실행한 결과(설치 로그, 타입 검사, 단위 테스트, e2e, 버전 고정 검사, 전후 캡처, 200% 캡처, §10 측정 값). 현재 모두 NOT_RUN이다.
 - 저장소 밖 임시 사본 결과(제품 적용 아님): Carelog는 설치·타입·빌드·lint가 통과했다. 버전만 올리면 고정 검사 1건이 실패한다(예상된 실패). 위 5개 파일을 함께 고치면 985개 통과·11개 건너뜀. 제품 저장소 안 테스트와 e2e는 NOT_RUN이다.
@@ -189,7 +190,7 @@
 | 3 | 단위 테스트 통과 (클래스 기대 갱신 포함) | 명령 결과 | NOT_RUN |
 | 4 | e2e `customer-lifecycle` 통과 (href·data 속성) | 명령 결과 | NOT_RUN |
 | 5 | 버전 고정 검사 통과 (lock 0.3.0) | 명령 결과 | NOT_RUN |
-| 6 | 375·1440 실제 스크린샷 전후 비교 | 캡처 경로(저장소 밖, 기록만) | NOT_RUN |
+| 6 | 320·390·1440 실제 스크린샷 전후 비교 | 캡처 경로(저장소 밖, 기록만) | NOT_RUN |
 | 7 | 200% 확대에서 CTA 잘림 0 | 캡처 | NOT_RUN |
 | 8 | 키보드: Tab으로 CTA 도달, 포커스 표시(2px `color.focus`) 확인 | 수동 기록 | NOT_RUN |
 | 9 | 사람 시각 검수 (주인공 한 개, 문구 변경 없음) | 검수자, 날짜, 캡처 경로 | NOT_RUN |
