@@ -524,7 +524,7 @@ ${intro('대표 화면 Before / After 재현 시안 v2 (목차)', [
 <ul>
 <li><a href="screens/dev-ai-landing.html">screens/dev-ai-landing.html</a>: Dev AI 랜딩 화면 형태. 비교 열·노트 없음.</li>
 <li><a href="screens/finance-home.html">screens/finance-home.html</a>: Finance 검토 홈 화면 형태.</li>
-<li><a href="screens/carelog-schedule.html">screens/carelog-schedule.html</a>: Carelog 일정 화면 형태.</li>
+<li><a href="screens/carelog-schedule.html">screens/carelog-schedule.html</a>: Carelog 일정 화면 시안(한국어 새 시안, 2026-12-22 Owner 시각 디자인 조건부 승인, 제품 미적용). 반려본 회귀 사례: <a href="regression/carelog-schedule-rejected.html">regression/carelog-schedule-rejected.html</a>.</li>
 </ul>
 <h2>측정 결과</h2>
 <ul>
@@ -754,33 +754,7 @@ function screens() {
 </div>`,
   });
 
-  // Carelog: 제품 primary #007974(라이트), subtle #d9f1ef. 빈 상태. 주 행동은 "첫 고객 추가" 하나.
-  const carelogMain = `
-<div class="head-row">
-<div><h1 class="h1" style="margin-top:0">일정</h1><p class="lead" style="margin-top:6px">예정된 일정과 기록을 시간순으로 확인해요.</p></div>
-<a class="btn btn-soft-teal" href="#">+ 일정</a>
-</div>
-<div class="week">
-<span>월<b>10</b></span><span class="on">화<b>11</b></span><span>수<b>12</b></span><span>목<b>13</b></span><span>금<b>14</b></span><span>토<b>15</b></span><span>일<b>16</b></span>
-</div>
-<div class="card empty">
-<p class="h3">먼저 고객을 추가해 주세요</p>
-<p class="body">첫 고객을 추가하면 일정을 시작할 수 있어요.</p>
-<a class="btn btn-teal" href="#">첫 고객 추가</a>
-</div>`;
-  screenPage('carelog-schedule.html', {
-    title: 'Carelog 일정 재현 시안 (화면 형태, 설명 없음, 현재 제품 빈 상태 기준)',
-    product: 'carelog-a',
-    vars: '--tab-on: #007974; --tab-face: #d9f1ef;',
-    bodyHtml: `<div class="app">
-<nav class="rail" aria-label="주요 메뉴"><a href="#" aria-current="page"><span class="ic">${ICON.cal}</span>일정</a><a href="#"><span class="ic">${ICON.people}</span>고객</a><a href="#"><span class="ic">${ICON.person}</span>계정</a></nav>
-<div class="col">
-<header class="topbar"><span class="brand">Carelog</span></header>
-<main class="main"><div class="inner">${carelogMain}</div></main>
-<nav class="tabbar" aria-label="하단 메뉴"><a href="#" aria-current="page"><span class="ic">${ICON.cal}</span>일정</a><a href="#"><span class="ic">${ICON.people}</span>고객</a><a href="#"><span class="ic">${ICON.person}</span>계정</a></nav>
-</div>
-</div>`,
-  });
+  // carelog-schedule.html은 생성하지 않는다. 손으로 관리하는 시안이며(2026-12-22 Owner 조건부 승인), 빌드가 옛 시안으로 덮어쓰지 않게 뺐다.
 }
 
 landing();
@@ -788,4 +762,4 @@ finance();
 carelog();
 screens();
 index();
-console.log('built: index.html dev-ai-landing.html finance-home.html carelog-schedule.html');
+console.log('built: index.html dev-ai-landing.html finance-home.html');
