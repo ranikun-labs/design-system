@@ -232,4 +232,21 @@ describe('StateView', () => {
       expect(el.className).not.toContain('bg-primary');
     }
   });
+
+  it('statusLabel replaces the Korean error name; default stays, empty leaves no separator, other kinds ignore it', () => {
+    const title = (ui: React.ReactElement) => {
+      const { container, unmount } = render(ui);
+      const text = container.querySelector('p')?.textContent;
+      const html = container.innerHTML;
+      unmount();
+      return { text, html };
+    };
+    const english = title(<StateView kind="error" title="The lookup failed" statusLabel="Error" />);
+    expect(english.text).toBe('Error: The lookup failed');
+    expect(english.html).not.toMatch(/[가-힣]|statuslabel/i);
+    expect(title(<StateView kind="error" title="불러오지 못했어요" />).text).toBe('오류: 불러오지 못했어요');
+    expect(title(<StateView kind="error" title="Failed" statusLabel="" />).text).toBe('Failed');
+    expect(title(<StateView kind="loading" title="Loading" statusLabel="Error" />).text).toBe('Loading');
+    expect(title(<StateView kind="empty" title="Nothing yet" statusLabel="Error" />).text).toBe('Nothing yet');
+  });
 });

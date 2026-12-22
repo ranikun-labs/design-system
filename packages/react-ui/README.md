@@ -61,6 +61,14 @@ Tailwind v4는 소스 파일을 스캔해 클래스를 생성합니다. `node_mo
 import { Card, CardContent, CardHeader, CardTitle, cn } from '@ranikun-labs/react-ui';
 ```
 
+- **다국어 화면은 `statusLabel`을 꼭 넘깁니다.** `StatusNotice`와 오류 `StateView`는 제목 앞에 스크린리더용 상태 이름을 붙이는데, **기본값이 한국어**(안내·완료·주의·오류)입니다. 넘기지 않으면 영어 화면에서 "오류: The lookup failed"로 읽힙니다. 한국어 기본값은 앞으로 없앨 예정입니다.
+
+  ```tsx
+  <StateView kind="error" title={t('lookup.failed')} statusLabel={t('status.error')} />
+  <StatusNotice tone="success" title={t('saved')} statusLabel={t('status.done')} />
+  ```
+
+  뒤에 `: `가 붙으므로 기호 없이 넘깁니다. 제목이 상태를 이미 말하면 `statusLabel=""`로 뺄 수 있습니다.
 - 작은 버튼(`size="sm"`)은 보이는 높이 36px보다 위아래 4px씩 넓게 눌립니다. 세로로 작은 버튼끼리는 8px 이상(명세의 행동 사이 간격, `docs/02-foundation.md` §5), 다른 눌리는 요소와는 4px 이상 띄웁니다. 더 좁으면 문서 순서와 관계없이 작은 버튼이 눌립니다. 작은 버튼끼리 겹친 곳만 뒤 버튼이 눌립니다.
 - 좁은 가로 배치에서 짧은 라벨이 꺾이면 호출부에서 그 버튼에 `className="shrink-0"`을 줍니다.
 
