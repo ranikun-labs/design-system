@@ -21,7 +21,8 @@
 | Button md, StateView 행동 글자 | Finance 15/24, Carelog 14/21 | Finance 16/24, Carelog 15/22 (굵기 600 유지). 버튼 폭이 조금 넓어집니다 |
 | Button 높이, StateView 행동 높이 | 고정 높이. 긴 라벨이나 확대한 글자가 버튼 밖으로 넘침 | 최소 높이. 한 줄 라벨은 같은 높이이고, 줄이 늘면 버튼이 커집니다 |
 | Input 글자 | Finance 15/24, Carelog 14/21 | 두 제품 모두 16/24 고정(iOS 입력 확대 방지). 높이·좌우 여백은 그대로 |
-| 비활성 Button 글자(모든 variant) | `text.disabled`. 면 위 대비 라이트 2.56, 다크 2.88 | `text.tertiary`. 라이트 4.93, 다크 5.21. 면은 `surface.control` 그대로 |
+| 비활성 Button 글자(배경 있는 variant) | `text.disabled`. 면 위 대비 라이트 2.56, 다크 2.88 | `text.tertiary`. 라이트 4.93, 다크 5.21. 면은 `surface.control` 그대로 |
+| 비활성 `ghost`·`text-neutral`·`danger-text` | `surface.control` 면 + `text.disabled` 글자 | 면 없음, 글자는 `text.disabled` 그대로. 카드 위 대비 라이트 3.04, 다크 3.61 |
 | 비활성 Input | 전체를 50% 투명하게 흐림 | `surface.control` 면 + `text.tertiary` 글자, 투명도 없음. 안내 글자도 같은 색 |
 | Input 라벨 간격 / 초점 테두리 간격 | 6px / 1px | 8px / 2px |
 | Button `secondary` 면 | `--secondary` | `surface.control`. 공식 Theme CSS(`themes/`)에서는 색이 바뀝니다. 현재 Finance·Carelog의 `--secondary`는 이미 control 색이라 그대로입니다 |
@@ -44,10 +45,12 @@ Dialog 안 마지막 입력의 초점 테두리 아래쪽이 잘리던 것도 �
 
 - 마우스·터치와 Enter·Space 모두 부모의 `onClick`을 부르지 않고, form 제출과 링크 이동도 일어나지 않습니다.
 - **로딩 중 클릭은 상위 요소의 클릭 집계에도 잡히지 않습니다.** 집계가 필요하면 캡처 단계(`onClickCapture`)에서 받습니다.
-- 초점, `aria-busy`, `aria-disabled`는 그대로이고, 커서를 올려도 모양이 바뀌지 않습니다.
+- **`document`에 건 클릭 리스너에도 전달되지 않습니다.** 바깥 클릭을 듣는 메뉴는 로딩 중 버튼을 눌러도 닫히지 않습니다. 필요하면 캡처 단계나 `pointerdown`으로 듣습니다.
+- 마우스·터치로 누르면 버튼에 초점이 갑니다(0.3.0까지는 가지 않았습니다).
+- 키보드로 갈 수 있는 것과 `aria-busy`, `aria-disabled`는 그대로이고, 커서를 올려도 모양이 바뀌지 않습니다.
 - 부모가 `onKeyDown`으로 Enter·Space를 직접 처리하면 그 키 입력은 계속 전달됩니다.
 
-**비활성 글자색:** 저장 중 잠긴 값처럼 확인해야 하는 글자를 읽을 수 있게 기존 `text.tertiary`를 씁니다. 새 토큰은 없고 토큰 값도 그대로입니다. 선택 칩은 계속 `text.disabled`입니다. 로딩 중 버튼은 비활성이 아니므로 원래 색을 유지합니다.
+**비활성 글자색:** 저장 중 잠긴 값처럼 확인해야 하는 글자를 읽을 수 있게 기존 `text.tertiary`를 씁니다. 새 토큰은 없고 토큰 값도 그대로입니다. 선택 칩은 계속 `text.disabled`입니다. 배경 없는 버튼 세 가지(`ghost`·`text-neutral`·`danger-text`)도 예외로 `text.disabled`를 쓰고 회색 면을 없앴습니다. 회색 면이 있으면 누를 수 있는 중립 버튼처럼 보입니다. 대비가 4.5보다 낮으므로 이유를 옆에 글로 적습니다. 로딩 중 버튼은 비활성이 아니므로 원래 색을 유지합니다.
 
 - **중립(`secondary`) 버튼은 활성과 비활성의 면이 같아** 글자 진하기만 다릅니다. 왜 누를 수 없는지 옆에 글로 적습니다(`docs/02-foundation.md` §7).
 - 비활성 Input은 값과 안내 글자의 색이 같으므로 라벨을 항상 보입니다.

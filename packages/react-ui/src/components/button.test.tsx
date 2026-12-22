@@ -85,7 +85,7 @@ describe('Button', () => {
     expect(disabled.className).toContain('disabled:text-[var(--color-text-tertiary,');
   });
 
-  it('every variant shares the same disabled look, and loading alone is not disabled', () => {
+  it('filled variants share one disabled look, text-only variants drop the surface, and loading alone is not disabled', () => {
     const variants = ['primary', 'subtle', 'secondary', 'ghost', 'destructive', 'text-neutral', 'danger-text'] as const;
     render(
       <>
@@ -99,8 +99,11 @@ describe('Button', () => {
     );
     for (const v of variants) {
       const { className } = screen.getByRole('button', { name: v });
-      expect(className).toContain('disabled:text-[var(--color-text-tertiary,');
-      expect(className).not.toContain('text-disabled');
+      const textOnly = ['ghost', 'text-neutral', 'danger-text'].includes(v);
+      const disabled = className.split(' ').filter((c) => /^disabled:(bg|text)-/.test(c));
+      expect(disabled).toHaveLength(2);
+      expect(disabled[0]).toContain(textOnly ? 'bg-transparent' : '--color-surface-control');
+      expect(disabled[1]).toContain(textOnly ? '--color-text-disabled' : '--color-text-tertiary');
     }
     expect(screen.getByRole('button', { name: '저장 중' })).not.toBeDisabled();
   });
