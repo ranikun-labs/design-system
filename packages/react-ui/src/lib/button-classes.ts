@@ -1,4 +1,5 @@
 import { cn } from './cn';
+import { DISABLED } from './disabled-classes';
 
 /*
  * Button과 StateView 링크가 같은 모양을 쓰도록 클래스를 한 곳에서 만든다(패키지 내부 전용, 공개 API 아님).
@@ -39,13 +40,12 @@ const BASE =
   'inline-flex items-center justify-center gap-2 rounded-control text-center break-keep transition-colors duration-[var(--motion-duration-short,120ms)]';
 const FOCUS =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
-const DISABLED = 'disabled:cursor-not-allowed disabled:bg-control disabled:text-text-disabled disabled:filter-none';
 
 type ButtonVariant = keyof typeof VARIANT;
 type ButtonSize = keyof typeof SIZE;
 
 function buttonClassName(variant: ButtonVariant, size: ButtonSize): string {
-  return cn(BASE, FOCUS, DISABLED, VARIANT[variant], SIZE[size]);
+  return cn(BASE, FOCUS, DISABLED, 'disabled:filter-none', VARIANT[variant], SIZE[size]);
 }
 
 export { buttonClassName };

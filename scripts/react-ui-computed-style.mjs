@@ -50,7 +50,7 @@ const WIDE_DIALOGS = {
 const SURFACES = ['bg-page', 'surface-card', 'surface-inset', 'surface-overlay'];
 
 function compileCss() {
-  const input = join(fixture, 'node_modules/.computed-style.css');
+  const input = join(fixture, `node_modules/.computed-style-${process.pid}.css`);
   const output = join(tmp, 'out.css');
   writeFileSync(
     input,
@@ -81,6 +81,8 @@ async function renderBody() {
       h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, padding: 12 } },
         h(Button, { id: 'stack-a', size: 'sm' }, '위쪽'), h(Button, { id: 'stack-b', size: 'sm' }, '아래쪽')),
       h('div', { style: { width: 160, padding: 12 } }, h(Button, { id: 'long-md' }, LONG), h(Button, { id: 'long-sm', size: 'sm' }, LONG), h(Button, { id: 'long-loading', loading: true }, LONG)),
+      ...[...FILLED, ...TEXT].map((v) => row(h(Button, { id: `off-${v}`, variant: v, disabled: true }, '행동 이름'), h(Button, { id: `busy-${v}`, variant: v, loading: true }, '행동 이름'))),
+      h(Input, { id: 'off-input', label: '잠긴 이름', disabled: true, defaultValue: '잠긴 값', placeholder: '안내' }),
       h(Input, { id: 'input', label: '이름' }),
       h(Card, null, h(CardHeader, { id: 'card-header' }, '머리'), h(CardContent, { id: 'card-content' }, '본문'), h(CardFooter, { id: 'card-footer' }, '바닥')),
       h(StateView, { id: 'state', kind: 'empty', title: '기록이 없어요', description: '설명', action: { label: '추가', onClick() {} } }),
@@ -231,12 +233,32 @@ try {
       check(12, 'text-neutral 글자 = text.secondary', neutral.color, neutral.color === (await token('text-secondary')));
       check(12, 'danger-text 글자 = status.danger.fg', danger.color, danger.color === (await token('status-danger-fg')));
 
+      // 비활성: 모든 variant와 입력이 surface.control 면 + text.tertiary 글자. 로딩은 활성 색을 그대로 쓴다.
+      const tertiary = await token('text-tertiary');
+      for (const v of [...FILLED, ...TEXT]) {
+        await page.locator(`#off-${v}`).hover({ force: true });
+        await page.waitForTimeout(150);
+        const off = await style(`#off-${v}`, 'color', 'backgroundColor', 'opacity', 'filter');
+        check('비활성', `${v} 글자/면 대비(hover 포함)`, contrast(rgb(off.color), rgb(off.backgroundColor)).toFixed(2),
+          off.color === tertiary && off.backgroundColor === control && off.opacity === '1' && off.filter === 'none');
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(150);
+        const [on, busy] = [await style(`#v-${v}`, 'color', 'backgroundColor'), await style(`#busy-${v}`, 'color', 'backgroundColor')];
+        check('비활성', `${v} 로딩은 활성 색 유지`, `${busy.color} / ${busy.backgroundColor}`, busy.color === on.color && busy.backgroundColor === on.backgroundColor);
+      }
+      const offInput = await page.locator('#off-input').evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { color: s.color, bg: s.backgroundColor, opacity: s.opacity, hint: getComputedStyle(el, '::placeholder').color };
+      });
+      check('비활성', '입력 글자/면 대비', contrast(rgb(offInput.color), rgb(offInput.bg)).toFixed(2),
+        offInput.color === tertiary && offInput.bg === control && offInput.opacity === '1' && offInput.hint === tertiary);
+
       await page.keyboard.press('Tab');
       await page.locator('#input').focus();
       const focus = await style('#input', 'outlineWidth', 'outlineOffset');
       check(14, '입력 초점 굵기/offset', `${focus.outlineWidth}/${focus.outlineOffset}`, focus.outlineWidth === '2px' && focus.outlineOffset === '2px');
 
-      const gap = await page.evaluate(() => document.querySelector('#input').getBoundingClientRect().top - document.querySelector('label').getBoundingClientRect().bottom);
+      const gap = await page.evaluate(() => document.querySelector('#input').getBoundingClientRect().top - document.querySelector('label[for="input"]').getBoundingClientRect().bottom);
       check(16, '라벨-입력 간격', gap, Math.abs(gap - 8) < 0.01);
 
       const gaps = [(await style('#card-header', 'rowGap')).rowGap, (await style('#state > div >> nth=0', 'rowGap')).rowGap];

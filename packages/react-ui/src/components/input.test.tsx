@@ -32,4 +32,14 @@ describe('Input', () => {
     expect(input.className).toContain('focus-visible:outline-offset-2');
     expect(input.parentElement?.className).toMatch(/\bgap-2\b/);
   });
+
+  it('disabled keeps the locked value readable: control surface + tertiary text, no opacity fade', () => {
+    render(<Input label="이름" disabled defaultValue="잠긴 값" />);
+    const input = screen.getByLabelText('이름');
+    expect(input).toBeDisabled();
+    expect(input.className).toContain('disabled:bg-[var(--color-surface-control,');
+    expect(input.className).toContain('disabled:text-[var(--color-text-tertiary,');
+    expect(input.className).toContain('disabled:placeholder:text-[var(--color-text-tertiary,');
+    expect(input.className).not.toContain('disabled:opacity-50');
+  });
 });

@@ -46,7 +46,7 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('has the subtle intensity and Disabled uses control surface + disabled text', () => {
+  it('has the subtle intensity and Disabled uses control surface + tertiary text', () => {
     render(
       <>
         <Button variant="subtle">연한</Button>
@@ -56,8 +56,28 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: '연한' }).className).toContain('bg-brand-subtle');
     const disabled = screen.getByRole('button', { name: '막힘' });
     expect(disabled).toBeDisabled();
-    expect(disabled.className).toContain('disabled:bg-control');
-    expect(disabled.className).toContain('disabled:text-text-disabled');
+    expect(disabled.className).toContain('disabled:bg-[var(--color-surface-control,');
+    expect(disabled.className).toContain('disabled:text-[var(--color-text-tertiary,');
+  });
+
+  it('every variant shares the same disabled look, and loading alone is not disabled', () => {
+    const variants = ['primary', 'subtle', 'secondary', 'ghost', 'destructive', 'text-neutral', 'danger-text'] as const;
+    render(
+      <>
+        {variants.map((v) => (
+          <Button key={v} variant={v} disabled>
+            {v}
+          </Button>
+        ))}
+        <Button loading>저장 중</Button>
+      </>,
+    );
+    for (const v of variants) {
+      const { className } = screen.getByRole('button', { name: v });
+      expect(className).toContain('disabled:text-[var(--color-text-tertiary,');
+      expect(className).not.toContain('text-disabled');
+    }
+    expect(screen.getByRole('button', { name: '저장 중' })).not.toBeDisabled();
   });
 
   it('supports two sizes', () => {

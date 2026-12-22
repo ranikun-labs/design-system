@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { cn } from '../lib/cn';
+import { DISABLED } from '../lib/disabled-classes';
 
 type InputProps = Omit<React.ComponentProps<'input'>, 'id'> & {
   id?: string;
@@ -31,7 +32,10 @@ function Input({ id, label, hint, error, className, ...props }: InputProps) {
         // 글자는 제품 밀도와 무관하게 16/24 고정(iOS 입력 확대 방지, docs/04-guidelines.md §5). 높이·여백은 제품이 정한다.
         className={cn(
           'h-[var(--layout-control-height,44px)] w-full min-w-0 rounded-control border bg-card px-3 text-[16px] leading-[24px] font-normal text-foreground',
-          'placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+          'placeholder:text-muted-foreground',
+          // 잠긴 값을 읽을 수 있게 흐리게(opacity) 하지 않는다. 안내 글자가 값보다 진해지지 않게 같은 색을 쓴다.
+          DISABLED,
+          'disabled:opacity-100 disabled:placeholder:text-[var(--color-text-tertiary,var(--text-tertiary,var(--muted-foreground)))]',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
           hasError ? 'border-destructive' : 'border-input',
           className,
