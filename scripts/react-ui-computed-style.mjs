@@ -86,6 +86,7 @@ async function renderBody() {
       h(Input, { id: 'input', label: '이름' }),
       h(Card, null, h(CardHeader, { id: 'card-header' }, '머리'), h(CardContent, { id: 'card-content' }, '본문'), h(CardFooter, { id: 'card-footer' }, '바닥')),
       h(StateView, { id: 'state', kind: 'empty', title: '기록이 없어요', description: '설명', action: { label: '추가', onClick() {} } }),
+      h(StateView, { id: 'state-link', kind: 'empty', title: '기록이 없어요', action: { label: '추가', href: '/new' } }),
       h(StateView, { id: 'state-subtle', kind: 'empty', title: '기록이 없어요', actionVariant: 'subtle', action: { label: '추가', onClick() {} } }),
       h(Dialog, { open: true, onClose() {}, title: '숨길까요?', cancelLabel: '취소', confirmLabel: '숨기기', destructive: true }, h(Input, { id: 'dialog-input', label: '이유' })),
       ...Object.entries(WIDE_DIALOGS).map(([id, labels]) =>
@@ -304,6 +305,106 @@ try {
         check('Dialog', `1440 ${id}`, bad.join(', ') || '문제 없음', bad.length === 0);
       }
       await page.close();
+
+      // 누른 순간: 주 버튼(링크 모양 포함)은 brand.deep 면. 비활성·로딩은 눌러도 그대로다.
+      // 터치 화면은 hover가 없으므로 커서를 올린 모양 없이도 바뀌어야 한다.
+      const html = `<!doctype html><html lang="ko" data-product="${product}" data-mode="${mode}"><style>${css}</style><body>${body}</body></html>`;
+      const PRESS = { md: '#md', sm: '#sm', '링크': '#state-link a' };
+      for (const input of ['마우스', '터치']) {
+        const touch = input === '터치';
+        const context = await browser.newContext({ viewport: { width: 393, height: 1600 }, hasTouch: touch, isMobile: touch });
+        const tab = await context.newPage();
+        await tab.setContent(html);
+        const cdp = await context.newCDPSession(tab);
+        await tab.evaluate(() => {
+          window.LOOK = (el) => {
+            const s = getComputedStyle(el);
+            const r = el.getBoundingClientRect();
+            return { bg: s.backgroundColor, color: s.color, filter: s.filter, box: `${r.width}x${r.height}`, font: `${s.fontSize}/${s.lineHeight}`, all: [s.backgroundColor, s.color, s.filter, s.opacity].join(' ') };
+          };
+        });
+        const look = (sel) => tab.locator(sel).evaluate((el) => window.LOOK(el));
+        const value = (name) =>
+          tab.evaluate((n) => {
+            const probe = document.body.appendChild(document.createElement('i'));
+            probe.style.color = `var(--color-${n})`;
+            const c = getComputedStyle(probe).color;
+            probe.remove();
+            return c;
+          }, name);
+        const [strong, deep] = [await value('brand-strong'), await value('brand-deep')];
+        // 누르기 시작한 뒤 그려진 화면을 차례로 모은다. 마우스는 누른 채 250ms, 터치는 짧게 한 번 누른다.
+        const press = async (sel) => {
+          await tab.locator(sel).scrollIntoViewIfNeeded();
+          const b = await tab.locator(sel).boundingBox();
+          const p = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+          if (!touch) {
+            await tab.mouse.move(p.x, p.y);
+            await tab.waitForTimeout(180);
+          }
+          await tab.locator(sel).evaluate((el, ms) => {
+            const frames = [window.LOOK(el)]; // 누르기 전 모양
+            const from = performance.now();
+            window.FRAMES = new Promise((done) => {
+              const step = () => {
+                frames.push(window.LOOK(el));
+                if (performance.now() - from < ms) requestAnimationFrame(step);
+                else done(frames);
+              };
+              requestAnimationFrame(step);
+            });
+          }, touch ? 700 : 300);
+          if (touch) {
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          } else await tab.mouse.down();
+          return tab.evaluate(() => window.FRAMES);
+        };
+        const release = async () => {
+          if (touch) return;
+          await tab.mouse.move(0, 0); // 버튼 밖에서 떼면 링크가 이동하지 않는다
+          await tab.mouse.up();
+          await tab.waitForTimeout(250);
+        };
+        for (const [name, sel] of Object.entries(PRESS)) {
+          if (name === '링크') await tab.locator(sel).evaluate((el) => el.addEventListener('click', (e) => e.preventDefault()));
+          const idle = await look(sel);
+          const frames = await press(sel);
+          const down = touch ? (frames.find((f) => f.bg === deep) ?? idle) : frames.at(-1);
+          const ratio = contrast(rgb(down.color), rgb(down.bg));
+          check('누름', `${name} ${input}: 면 = brand.deep, 밝기 효과 없음, 글자 대비 4.5 이상`, `${idle.bg} → ${down.bg} ${down.filter} ${ratio.toFixed(2)}`,
+            idle.bg === strong && down.bg === deep && down.filter === 'none' && ratio >= 4.5);
+          check('누름', `${name} ${input}: 크기·글자 그대로`, `${down.box} ${down.font}`, down.box === idle.box && down.font === idle.font);
+          // 모양이 처음 바뀐 화면이 곧 누른 색이어야 한다. 밝기만 먼저 풀리면 누르는 순간 잠깐 밝아진다.
+          const first = frames.find((f) => f.all !== frames[0].all);
+          check('누름', `${name} ${input}: 처음 바뀐 화면부터 누른 색`, first ? `${first.bg} ${first.filter}` : '바뀌지 않음', first?.bg === deep && first.filter === 'none');
+          await release();
+          const after = await look(sel);
+          check('누름', `${name} ${input}: 떼면 돌아옴`, after.all, after.all === idle.all);
+        }
+        for (const sel of ['#off-primary', '#busy-primary']) {
+          const idle = await look(sel);
+          const frames = await press(sel);
+          check('누름', `${sel} ${input}: 눌러도 그대로`, idle.all, frames.every((f) => f.all === idle.all));
+          await release();
+        }
+        if (!touch) {
+          await tab.locator('#md').focus();
+          await tab.keyboard.down('Space');
+          await tab.waitForTimeout(250);
+          const key = await look('#md');
+          const ring = await tab.locator('#md').evaluate((el) => { const s = getComputedStyle(el); return `${s.outlineStyle} ${s.outlineWidth} ${s.outlineOffset}`; });
+          await tab.keyboard.up('Space');
+          check('누름', 'md Space: 면 = brand.deep, 초점선 유지', `${key.bg} ${ring}`, key.bg === deep && ring === 'solid 2px 2px');
+          await tab.emulateMedia({ forcedColors: 'active' });
+          await press('#md');
+          const forced = await look('#md');
+          const ratio = contrast(rgb(forced.color), rgb(forced.bg));
+          check('누름', 'md 강제 색상: 누른 동안 글자 대비 4.5 이상', `${forced.color} / ${forced.bg} ${ratio.toFixed(2)}`, ratio >= 4.5);
+          await release();
+        } else check('누름', '터치 화면에는 hover가 없음(검사 전제)', 'hover: none', await tab.evaluate(() => matchMedia('(hover: none)').matches));
+        await context.close();
+      }
     }
   }
 } finally {

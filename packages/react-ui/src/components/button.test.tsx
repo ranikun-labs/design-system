@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { buttonClassName } from '../lib/button-classes';
 import { Button } from './button';
 
 describe('Button', () => {
@@ -66,7 +67,7 @@ describe('Button', () => {
     expect(parent).not.toHaveBeenCalled();
     expect(submit).not.toHaveBeenCalled();
     expect(loading).toHaveFocus();
-    expect(loading.className).not.toMatch(/pointer-events-none|hover:/);
+    expect(loading.className).not.toMatch(/pointer-events-none|hover:|active:/);
     fireEvent.click(screen.getByRole('button', { name: '보통' }));
     expect(parent).toHaveBeenCalledTimes(1);
   });
@@ -171,6 +172,14 @@ describe('Button', () => {
       expect(className).toContain('hover:');
       expect(className).not.toContain('opacity');
     }
+  });
+
+  it('only primary has a pressed surface (brand.deep), without limiting it to enabled form controls', () => {
+    const variants = ['subtle', 'secondary', 'ghost', 'destructive', 'text-neutral', 'danger-text'] as const;
+    expect(buttonClassName('primary', 'md')).toContain('active:bg-brand-deep');
+    expect(buttonClassName('primary', 'md')).not.toContain('enabled:'); // 링크 모양 버튼에서도 눌림이 보여야 한다
+    expect(buttonClassName('primary', 'md', true)).not.toContain('active:');
+    for (const v of variants) expect(buttonClassName(v, 'md')).not.toContain('active:');
   });
 
   it('text-neutral and danger-text are transparent text buttons', () => {
