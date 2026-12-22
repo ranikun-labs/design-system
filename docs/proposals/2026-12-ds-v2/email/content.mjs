@@ -123,7 +123,8 @@ const COPY = {
       subject: (v, s) => `${s} 베타 초대 안내`,
       preheader: (v) => `베타 신청이 승인됐어요. 링크는 ${v.expiresHours}시간 동안 유효해요.`,
       title: () => "베타 신청이 승인됐어요",
-      body: () => "아래 링크에서 가입을 이어서 진행해 주세요.",
+      body: () => "아래 버튼을 눌러 가입을 이어서 진행해 주세요.",
+      plainBody: () => "아래 링크에서 가입을 이어서 진행해 주세요.",
       cta: () => "가입 이어가기",
       info: (v) => [["유효시간", `${v.expiresHours}시간, 한 번만 사용할 수 있어요`]],
       notice: () => "신청하지 않으셨다면 이 메일을 무시해 주세요.",
@@ -133,7 +134,8 @@ const COPY = {
       subject: (v, s) => `${s} beta invitation`,
       preheader: (v) => `Your beta request was approved. The link is valid for ${v.expiresHours} hours.`,
       title: () => "Your beta request was approved",
-      body: () => "Use the link below to continue signing up.",
+      body: () => "Use the button below to continue signing up.",
+      plainBody: () => "Use the link below to continue signing up.",
       cta: () => "Continue signing up",
       info: (v) => [["Valid for", `${v.expiresHours} hours, single use`]],
       notice: () => "If you did not request access, you can ignore this email.",
@@ -223,7 +225,7 @@ export function composeContent(type, locale, vars, serviceName) {
     blocks.push({ kind: "notice", text: c.notice(vars) });
   } else if (type === "beta-invite") {
     blocks.push({ kind: "title", text: c.title(vars, s) });
-    blocks.push({ kind: "body", text: c.body(vars, s) });
+    blocks.push({ kind: "body", text: c.body(vars, s), plain: c.plainBody(vars, s) });
     blocks.push({ kind: "cta", label: c.cta(vars), url: vars.inviteUrl });
     blocks.push({ kind: "info", rows: c.info(vars) });
     blocks.push({ kind: "notice", text: c.notice(vars) });

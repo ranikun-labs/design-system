@@ -432,19 +432,13 @@ test("artSrc가 없으면 <img>가 0개이고 코드·CTA·문구가 텍스트�
 test("artSrc가 있으면 그래픽 한 개이고 alt가 비어 있으며 인증번호·CTA는 텍스트로 남는다", () => {
   const verifyLink = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: "https://example.com/v", expiresMinutes: 30 }, options: ART_OK_OPTS });
   assert.equal((verifyLink.html.match(/<img/g) || []).length, 1);
-  assert.match(verifyLink.html, /<img class="rl-art-img" src="cid:devai-verify" width="600" height="280" alt=""/);
+  assert.match(verifyLink.html, /<img class="rl-art-img" src="cid:devai-verify" width="600" alt=""/);
   assert.ok(verifyLink.html.includes("이메일 인증하기") && verifyLink.html.includes("https://example.com/v"));
   const verifyCode = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: ART_OK_OPTS });
   assert.ok(verifyCode.html.includes(`>${CODE}<`), "인증번호는 텍스트 셀");
   assert.ok(verifyCode.text.includes(CODE));
 });
 
-test("artSrc 그래픽 행은 제품별 단색 bgcolor를 가진다 (차단 시 셀 배경)", () => {
-  for (const product of PRODUCT_IDS) {
-    const r = renderEmail({ product, type: "welcome", locale: "ko", vars: { displayName: "테스터" }, options: { variant: "premium", artSrc: `cid:${product}-welcome` } });
-    assert.match(r.html, new RegExp(`<td class="rl-art" bgcolor="${BRANDS[product].art.bgcolor}"`));
-  }
-});
 
 test("artSrc는 minimal에서 거부한다", () => {
   assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: { artSrc: "cid:devai-verify" } }), EmailTemplateError);
@@ -477,4 +471,45 @@ test("다크 모드: 정보 행의 값(rl-line + rl-strong)은 라벨 색이 아
   const iLine = dark.indexOf(".rl-line{border-top-color:");
   const iStrong = dark.indexOf(".rl-line.rl-strong{color:#f2f4f6 !important;}");
   assert.ok(iLine >= 0 && iStrong > iLine, "강조 규칙이 rl-line 규칙 뒤에 있어야 이긴다");
+});
+
+// RPL-592 실제 발송 전 보완: 이미지 차단 시 빈 색 배너가 남지 않도록 셀 배경·고정 높이를 두지 않는다.
+test("차단 시 붕괴: 그래픽 셀은 bgcolor·배경색·고정 높이가 없고 img는 height 속성이 없다", () => {
+  for (const product of PRODUCT_IDS) {
+    const r = renderEmail({ product, type: "welcome", locale: "ko", vars: { displayName: "테스터" }, options: { variant: "premium", artSrc: `cid:${product}-welcome` } });
+    const cell = r.html.match(/<td class="rl-art"[^>]*>/)?.[0];
+    assert.ok(cell, "rl-art 셀 존재");
+    assert.doesNotMatch(cell, /bgcolor=|background/i, `${product} 셀에 배경색이 없어야 한다`);
+    const img = r.html.match(/<img class="rl-art-img"[^>]*>/)?.[0];
+    assert.ok(img, "rl-art-img 존재");
+    assert.doesNotMatch(img, /\sheight="/, `${product} img에 height 속성이 없어야 한다`);
+    assert.doesNotMatch(img, /height:\s*\d+px/, `${product} img에 고정 px 높이가 없어야 한다`);
+    assert.match(img, /\swidth="600"/, "Outlook용 width는 유지");
+    assert.match(img, /\salt=""/, "장식 이미지는 alt 빈 값");
+  }
+});
+
+// RPL-592 실제 발송 전 보완: 베타 초대 본문의 '아래 …' 지시가 실제 버튼·Plain Text 링크와 맞아야 한다.
+test("베타 초대: HTML은 '아래 버튼'(ko)·'Use the button below'(en)을 쓰고, 버튼 라벨과 일치한다", () => {
+  // 문장 꼬리는 nowrap span으로 감싸므로 태그를 걷어낸 본문으로 비교한다.
+  const flat = (h) => h.replace(/<[^>]+>/g, "");
+  const ko = renderEmail({ product: "finance", type: "beta-invite", locale: "ko", vars: { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" } });
+  assert.ok(flat(ko.html).includes("아래 버튼을 눌러 가입을 이어서 진행해 주세요."), "ko 버튼 문구");
+  assert.ok(!flat(ko.html).includes("아래 링크에서"), "ko HTML에 링크 문구 없음");
+  assert.ok(flat(ko.html).includes("가입 이어가기"), "ko 버튼 라벨");
+  const en = renderEmail({ product: "finance", type: "beta-invite", locale: "en", vars: { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" } });
+  assert.ok(flat(en.html).includes("Use the button below to continue signing up."), "en 버튼 문구");
+  assert.ok(!flat(en.html).includes("Use the link below"), "en HTML에 링크 문구 없음");
+  assert.ok(flat(en.html).includes("Continue signing up"), "en 버튼 라벨");
+});
+
+test("베타 초대: Plain Text(버튼 없음)는 '아래 링크'를 쓰고 바로 아래 링크 주소를 준다", () => {
+  const vars = { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" };
+  const ko = renderEmail({ product: "finance", type: "beta-invite", locale: "ko", vars });
+  assert.ok(ko.text.includes("아래 링크에서 가입을 이어서 진행해 주세요."), "ko text");
+  assert.ok(ko.text.includes("https://example.com/i#t=abc"), "ko 링크 주소");
+  assert.ok(!ko.text.includes("버튼"), "ko text에 버튼 표현 없음");
+  const en = renderEmail({ product: "finance", type: "beta-invite", locale: "en", vars });
+  assert.ok(en.text.includes("Use the link below to continue signing up."), "en text");
+  assert.ok(!en.text.includes("button"), "en text에 button 표현 없음");
 });

@@ -155,14 +155,19 @@ function resolveBrand(product) {
 
 // ---------- 컴포넌트 (HTML) ----------
 
+// 서비스 심벌(CSS 도형 후보). 정식 로고가 확정되면 이 함수 한 곳만 바꾼다. 두 헤더(headerHtml·premiumHeaderHtml)가 함께 쓴다.
+function brandMarkHtml(brand, box, dot, radius) {
+  return `<td class="rl-symbol-bg" width="${box}" height="${box}" style="width:${box}px;height:${box}px;background-color:${brand.light.strong};border-radius:${radius}px;font-size:0;line-height:0;" align="center" valign="middle">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td width="${dot}" height="${dot}" class="rl-symbol-dot" style="width:${dot}px;height:${dot}px;background-color:${brand.light.onStrong};border-radius:4px;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+</td>`;
+}
+
 function headerHtml(brand, locale) {
   const name = escapeHtml(brand.serviceName[locale]);
   return `
 <tr><td class="rl-pad" style="padding:28px 32px 0 32px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td class="rl-symbol-bg" width="24" height="24" style="width:24px;height:24px;background-color:${brand.light.strong};border-radius:7px;font-size:0;line-height:0;" align="center" valign="middle">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td width="8" height="8" class="rl-symbol-dot" style="width:8px;height:8px;background-color:${brand.light.onStrong};border-radius:4px;font-size:0;line-height:0;">&nbsp;</td></tr></table>
-</td>
+${brandMarkHtml(brand, 24, 8, 7)}
 <td style="padding-left:10px;font-family:${FONT};font-size:15px;line-height:24px;font-weight:700;letter-spacing:-0.15px;color:#191f28;" class="rl-brand-name">${name}</td>
 </tr></table>
 </td></tr>`;
@@ -173,10 +178,12 @@ function titleHtml(text) {
 }
 
 // premium 그래픽 행 (RPL-592 개선). 이미지는 호출자가 준 artSrc(cid 또는 허용 호스트 https)만 쓴다.
-// 장식 이미지라 alt="". 의미는 제목·본문 텍스트가 전달한다. 차단되면 bgcolor 단색 면이 남는다.
+// 장식 이미지라 alt="". 의미는 제목·본문 텍스트가 전달한다.
+// 차단 시 빈 색 배너가 남지 않도록 셀 배경·img 높이 속성·고정 높이를 두지 않는다. 높이는 이미지 비율로만 정해진다.
+// width(600)는 Outlook 폭 유지용으로 남긴다.
 // 그래픽 행은 artSrc가 있는 유형에서만 만든다. 없으면 행 자체가 없다.
 function artRowHtml(brand, src) {
-  return `<tr><td class="rl-art" bgcolor="${brand.art.bgcolor}" style="background-color:${brand.art.bgcolor};padding:0;font-size:0;line-height:0;"><img class="rl-art-img" src="${escapeHtml(src)}" width="600" height="280" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>`;
+  return `<tr><td class="rl-art" style="padding:0;font-size:0;line-height:0;"><img class="rl-art-img" src="${escapeHtml(src)}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>`;
 }
 
 // premium 서비스명 행: 심벌 20px + 이름 14px/600 (교체 가능한 후보 심벌, CSS 도형).
@@ -185,9 +192,7 @@ function premiumHeaderHtml(brand, locale) {
   return `
 <tr><td class="rl-pad rl-pad-p rl-pad-head" style="padding:40px 40px 0 40px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td class="rl-symbol-bg" width="20" height="20" style="width:20px;height:20px;background-color:${brand.light.strong};border-radius:6px;font-size:0;line-height:0;" align="center" valign="middle">
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td width="7" height="7" class="rl-symbol-dot" style="width:7px;height:7px;background-color:${brand.light.onStrong};border-radius:4px;font-size:0;line-height:0;">&nbsp;</td></tr></table>
-</td>
+${brandMarkHtml(brand, 20, 7, 6)}
 <td style="padding-left:8px;font-family:${FONT};font-size:14px;line-height:20px;font-weight:600;letter-spacing:-0.1px;color:#191f28;" class="rl-brand-name">${name}</td>
 </tr></table>
 </td></tr>`;
@@ -369,7 +374,7 @@ function blocksToText(blocks, serviceName, locale) {
         lines.push(b.text, "");
         break;
       case "body":
-        lines.push(b.text, "");
+        lines.push(b.plain ?? b.text, "");
         break;
       case "code":
         lines.push(`${b.label}: ${b.code}`, "");
