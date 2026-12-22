@@ -17,101 +17,99 @@
 
 - 설계 방향 승인은 디자인 방향만 뜻한다. 문구·법적 고지·인증 계약·BM 승인과 다르다.
 
+## 0.1 기준 시안과 대조 방법
+- 승인된 시안: `content/mockups-v2/screens/dev-ai-landing.html`, `screens/finance-home.html`(제품 원문 문구로 다시 만든 것). 화면 이미지는 `shots-r5/screen-*-w375-ko.png`와 `product-actual/*-w375-ko.png`를 나란히 열어 확인했다.
+- 제품 값: `git show origin/dev:<경로>`로 읽었다(읽기 전용).
+- 옛 `mockups-v2/dev-ai-landing.html`, `finance-home.html`(Before/After)은 근거로 쓰지 않는다.
+- 우선순위: 1순위는 위험이 낮고 효과가 큰 것(제목 줄바꿈, CTA 배치).
+
 ## 1. Dev AI
 
-### 1.1 대상 화면과 파일 (oh-my-ai-fe origin/dev)
-- 랜딩: `src/pages/beta/BetaLandingPage.tsx` (히어로 68~92행, 예시 그림 95행, 예시 카드 108~122행, 진입 카드 124~146행).
-- 연결 안내: `src/pages/beta/ConnectPage.tsx` (상태 36~37행, 제목 40~42행, 안내 43~49행, 연결 방법 52~73행, 주소 복사 버튼 85~87행).
-- 스타일: `src/styles/beta-landing.css` (`--beta-touch-min: 44px` 25행, `body` keep-all 55행, `.beta-btn` 121행, `min-height` 125행, `.beta-hero h1` 284행, 720px 이하 40px 431~438행).
-- 시안: `mockups-v2/dev-ai-landing.html`. 주의: 시안 히어로 문구("AI를 더 쉽게. 더 깊게.")는 제품 원문("AI와 일하는 방법을, 더 명확하게.", BetaLandingPage.tsx:68, BetaLandingPage.test.tsx:50)과 다르다. 제품 원문 기준으로 판단한다.
+### 1.1 대상 (oh-my-ai-fe origin/dev 6d7fce4d)
+- `src/pages/beta/BetaLandingPage.tsx` (히어로 66~92행, 예시 91행~, 진입 카드 124~146행)
+- `src/styles/beta-landing.css` (`--beta-touch-min` 25행, `body` keep-all 55행, `.beta-btn` 121행, `.beta-ctas` 328행, `.beta-hero h1` 284행, 720px 이하 431~438행, `.beta-quote` 677행)
 
-### 1.2 이미 충족 (제안에서 뺌)
-| 항목 | 현재 상태 (파일:줄) |
-|---|---|
-| 줄바꿈 keep-all | `body`에 `word-break: keep-all` (beta-landing.css:55). 히어로 h1도 상속 |
-| 720px 이하 히어로 제목 축소 | 40px (beta-landing.css:431~438) |
-| 신청 상태 문구가 CTA와 분리 | 상태 줄은 CTA 뒤 별도 `<p>` (BetaLandingPage.tsx:89~92) |
-| 예시 그림의 비실제 표시 | "예시 그림 · 실제 AI 응답 아님" (BetaLandingPage.tsx:95) |
-| 모바일 카드 세로 배치 | `.beta-hero`, `.beta-ways` 1열 (beta-landing.css:431~432) |
+### 1.2 스타일 제안
 
-### 1.3 스타일 제안
-| # | 현재 값 (파일:줄) | 제안 값 | 이유 | 근거 |
-|---|---|---|---|---|
-| D1 | `.beta-btn` `min-height: var(--beta-touch-min)` = 44px (beta-landing.css:125, 25행) | 48px (주 CTA, `.beta-btn-primary`에만 적용 권장) | 터치 여유를 48px로 올린다. 주 행동 버튼이 보조 버튼보다 커야 한다 | RESULTS R4의 "CTA 최소 48px" 후보 (mockups-v2/RESULTS.md:138). 시안 근거만 있고 실기기 측정은 NOT_RUN |
+| # | 항목 | 현재 (파일:줄) | 제안 (시안 값) | 이유 | 근거 |
+|---|---|---|---|---|---|
+| D1 | 히어로 제목 줄바꿈 | 375에서 "AI와 일하는 방법을, 더 / 명확하게."로 갈라짐. 제목에 `text-wrap` 없음 (beta-landing.css:284) | `text-wrap: balance`. 시안은 "AI와 일하는 방법을, / 더 명확하게."로 나뉨 | 어절 단위 줄 나눔이 읽기 쉽다. 위험 낮음. 1순위 | shots-r5/screen-dev-ai-landing-w375-ko.png, screens/dev-ai-landing.html:26 |
+| D2 | 모바일 제목 크기 | 720px 이하 `font-size: 40px` (beta-landing.css:438) | 26px / 34px (시안 기준). 실측은 NOT_RUN | 40px이 커서 첫 CTA가 화면 아래로 밀린다 | screens/dev-ai-landing.html:26 |
+| D3 | CTA 배치 | `.beta-ctas` 가로 나열, `flex-wrap: wrap`, 버튼은 자동 폭 (beta-landing.css:328~332) | 모바일: 세로 나열, 버튼 전폭. `.ctas { flex-direction: column; gap: 10px; } .ctas .btn { width:100% }` | 시안이 모바일에서 두 버튼을 세로 전폭으로 둔다 | screens/dev-ai-landing.html:44~45, shots-r5 w375 |
+| D4 | CTA 높이 | `.beta-btn` min-height 44px (beta-landing.css:125) | 50px (시안 `.btn` min-height) | 주 행동 터치 여유. 44px은 기준 충족이지만 시안은 더 크다 | screens/dev-ai-landing.html:33 |
+| D5 | 예시 영역 겹침 | 예시 `beta-band` > 카드 > 인용 `beta-quote`(회색 면, beta-landing.css:677~683). 3겹 | 1겹: 흰 카드 안에 인용을 바로 둔다 | 겹을 줄여 "예시 화면" 표시를 단순하게 | shots-r5 w375 (시안) |
 
-- 제안 1개. 수치 채우기 위한 추가 제안 없음.
+- 제품 유지(시안과 달라도 제품이 더 나은 것): 터치 최소 44px 기준(`--beta-touch-min`)은 낮추지 않는다. 시안 하단 CTA 반복은 제안하지 않는다.
+- 이미 충족(제안에서 뺌): keep-all 전역 적용(beta-landing.css:55), 상태 문구가 CTA 뒤 별도 줄(BetaLandingPage.tsx:89~92), 예시 그림에 "실제 AI 응답 아님" 표기(95행).
 
-### 1.4 Content Design 제안 (문구·정보 순서)
-- 제안 없음. 이유: 원문 문구는 가입·연결 계약 문구(상태 표현 "지금 사용 가능"·"준비 중", 가입·연결 안내)라 바꾸면 계약 범위에 닿는다. 시안 근거가 제품 원문과 맞지 않는다.
+### 1.3 Content Design 제안 (제품 담당 결정)
+- C1 설명 문단 3개(히어로 70·72·76행)가 CTA 전에 몰려 있다. 문단 수·분량 조정은 제품 담당이 결정. 의미 변경 없음.
+- C2 말투: 히어로 마지막 문장 "실제 작업은 연결한 AI가 수행한다."(77행)만 한다체. 나머지는 해요체. 제안: "실제 작업은 연결한 AI가 수행해요."로 통일. 의미 변경 없음. 가입·연결 계약 문구는 건드리지 않는다.
+- 제품 원문 기준: 시안 히어로 제목과 제품 원문은 같다("AI와 일하는 방법을, 더 명확하게.").
 
-### 1.5 /connect (ConnectPage.tsx)
-- 스타일 제안: 제안 없음. 이유: 시안에 /connect 화면 근거가 없다(`dev-ai-landing.html`은 랜딩만 다룬다). 연결 화면의 상태 설명은 "실제 연결 상태 API 없음" 계약에 맞춘 문구다.
-- 문구 제안: 제안 없음. 이유: 인증 계약, 지원 환경 표("Claude 웹·Claude Code 문서상 가능, 미검증", "Codex 확인 안 됨") 는 실제 검증 전 바꾸면 안 된다. Codex 지원을 단정하는 문구는 실제 실행 전 쓰지 않는다.
+### 1.4 /connect
+- 스타일·문구 제안 없음. 이유: 시안에 /connect 화면 근거가 없다. 연결 지원 환경 표와 상태 문구는 계약 범위.
 
-### 1.6 바꾸지 않는 것
-- 가입·로그인·연결 계약 문구와 흐름, CTA 라벨("무료 베타 신청", "베타 신청 안내"), 지원 환경 표.
-- BM, 지원하지 않는 기능 홍보(V0.1 기능 4개는 "출시 예정" 표시 유지).
-- 베타 일정에 영향 주는 변경은 적용하지 않는다.
+### 1.5 적용 우선순위
+- 1순위: D1 (제목 줄바꿈, 위험 낮음, 효과 큼). 2순위: D3·D4 (CTA 배치·높이). 3순위: D2 (제목 크기, 레이아웃 전체에 영향). 4순위: D5 (예시 겹침). C1·C2는 제품 담당 결정.
 
-### 1.7 적용 전 조건
-- 제품 적용 승인(Dev AI 제품 담당, 별도). 확인 NOT_RUN.
-- 베타 일정 영향 여부: UNKNOWN.
+### 1.6 작업 순서 (제품 Writer)
+1. origin/dev 최신화, 적용 승인 확인.
+2. D1 → D3·D4 → D2 순서로 한 항목씩 적용하고 항목마다 커밋.
+3. 테스트(BetaLandingPage.test.tsx 포함), 전후 캡처.
 
-### 1.8 제품 Writer 작업 순서
-1. `origin/dev` 최신화, 적용 승인 확인.
-2. D1 한 곳만 변경(`.beta-btn-primary` 높이).
-3. 테스트(BetaLandingPage.test.tsx 포함)와 전후 캡처.
+### 1.7 확인 방법
+- 폭 320·375·390·1440, light·dark, ko·en.
+- 확인: 제목이 어절 단위로 나뉘는가(D1), 첫 CTA가 667px 안에 보이는가(D2 실측 NOT_RUN), 모바일 CTA 전폭(D3), CTA 높이 50px(D4), 가로 넘침 0, 제품 문구 diff 0.
 
-### 1.9 전후 확인 방법
-- 320·390·1440, light·dark, ko·en. 가로 넘침 0. 주 CTA 높이 48px. 제품 문구 diff 0.
+### 1.8 결정 항목 (제품 담당)
+- D1: 적용. 추천 이유: 위험 낮고 효과 큼. 버리는 것: 기존 줄바꿈 유지.
+- D2: 26px 적용 여부. 추천: 실측 후 결정(NOT_RUN). 버리는 것: 데스크톱과 큰 제목의 연결감.
+- C1·C2: 말투 통일 여부.
 
-### 1.10 제품 담당이 결정할 것
-- D1 적용 여부. 추천: 적용. 이유: 주 행동 터치 여유 확보. 버리는 것: 보조 버튼과 높이 동일성(시각 통일).
-
-### 1.11 수락 상태
+### 1.9 수락 상태
 - UNKNOWN.
 
 ## 2. Finance
 
-### 2.1 대상 화면과 파일 (finance-harness-fe origin/dev)
-- 검토 홈(`/app`, 로그인 후 첫 화면): `src/pages/HomePage.tsx` (제목 300행, 설명 303행, 질문 입력 317~328행, 예시 목록 336~349행, 최근 기록 355행~).
-- 공개 첫 화면(`/`): `src/pages/public/PublicHomePage.tsx`. 시안(`finance-home.html`)의 제목은 검토 홈이므로 이 절은 `HomePage.tsx`를 기준으로 한다. 공개 홈은 이번 제안 범위에 넣지 않았다.
-- 문구·법적 고지: `src/i18n/messages/ko.ts` (`app.home.hero.heading` 144행, `submit` 155행, 면책 문장 167행).
-- 시안: `mockups-v2/finance-home.html`. 주의: 시안 제목("지금 판단하려는 것을 검토해 보세요")과 CTA("검토 시작 →")는 제품 원문("어떤 판단을 검토할까요?", "예시 검토 시작")과 다르다. 제품 원문 기준으로 판단한다.
+### 2.1 대상 (finance-harness-fe origin/dev 0a731f87)
+- `src/pages/HomePage.tsx` (제목 300행, 설명 303행, 질문 입력 317~328행, 예시 목록 336~349행, 최근 기록 355행~)
+- `src/i18n/messages/ko.ts` (144행 제목, 153행 placeholder, 155행 CTA, 167행 면책)
+- `src/styles/globals.css` 232행 `type-page-title` 24px/32px.
 
-### 2.2 이미 충족 (제안에서 뺌)
-| 항목 | 현재 상태 (파일:줄) |
-|---|---|
-| 제목 크기 24/32 (모든 폭) | `type-page-title` = 24px / 32px (globals.css:232~235), HomePage.tsx:300. 시안의 Before 30px는 제품에 없다 |
-| 제목·설명 줄바꿈 | `wrap-anywhere break-keep` (HomePage.tsx:300), `break-keep` (303행) |
-| CTA 48px | 기본 버튼 `h-12` = 48px (src/components/ui/button.tsx 기본 size, 주석 "기본 컨트롤 높이 48") |
-| 예시 질문 항목 최소 높이 | `min-h-14` (HomePage.tsx:344) = 56px, 세로 나열 `ul` |
-| 면책 문구 존재 | ko.ts:167 "검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다..." |
+### 2.2 스타일 제안
 
-### 2.3 스타일 제안
-- 제안 없음. 이유: 시안의 주요 제안(제목 축소, CTA 48px, 예시 세로 나열, 긴 식별자 줄바꿈)이 이미 제품에 적용돼 있다. 근거 없는 추가 제안을 만들지 않는다.
-- 보류(DEFERRED → 해당 없음으로 정정): 시안의 "좁은 화면 22/30"은 제품 토큰에 좁은 화면 변형이 없다. 제품은 전 폭 24/32이므로 바꿀 대상이 없다. 제품 토큰 변경을 원하면 별도 Owner 결정.
+| # | 항목 | 현재 (파일:줄) | 제안 (시안 값) | 이유 | 근거 |
+|---|---|---|---|---|---|
+| F1 | 제목 크기 | 24px/32px (globals.css:232~235) | 26px/34px (시안). 실측 NOT_RUN | 시안 제목이 조금 크다. 제품은 24px로 이미 작다 | screens/finance-home.html:26, shots-r5 w375 |
+| F2 | 입력칸 높이·테두리 | 제품 textarea 값 미확인 (NOT_RUN) | 최소 120px, 테두리 #d5dbe2, 반경 14px (시안 `.textbox`) | 시안이 입력 영역을 명확히 보여준다 | screens/finance-home.html:55 |
+| F3 | 검토 CTA 높이 | `h-12` 48px, 모바일 전폭 (button.tsx 기본 size) | 50px 전폭 (시안 `.btn`) | 2px 차이. 48px은 기준 충족이라 우선순위 낮음 | screens/finance-home.html:33 |
+| F4 | 하단 탭 | 제품 `shrink-0` 흐름 배치 (BottomNavigation.tsx) | 시안: `.tabbar` margin-top:auto로 하단 밀착, 선택 탭 배경 #e8f0fd | 시안의 선택 표시가 더 또렷하다 | screens/finance-home.html:19~22 |
+| F5 | 면책 박스 | 제품 면책 문장 (ko.ts:167) | 제품 값 유지. 시안 `.policy` 13px/20px, 색 #4e5968은 제품보다 약하다 | 법적 문구는 흐리게 만들지 않는다 | screens/finance-home.html:60 |
 
-### 2.4 Content Design 제안 (문구·정보 순서)
-- 제안 없음. 이유: 시안 문구는 제품 원문이 아니다. 제품 원문의 면책 문장과 "확인하지 못한 내용은 모르는 것으로 남깁니다"는 법적 고지 성격이라 바꾸지 않는다. 시안이 쓴 "사겠다/팔겠다는 답을 드리지 않습니다"는 제품 원문에 없으므로 제품 문구로 옮기지 않는다.
+- 이미 충족: CTA 48px 이상(F3 현재 값이 기준 충족), 예시 항목 `min-h-14` 56px(HomePage.tsx:344), 줄바꿈 `break-keep`(300, 303행).
+- 제품 유지: 면책 박스 글자 크기·대비, 하단 탭 고정 여부는 제품 값 유지(시안보다 약하게 하지 않는다).
 
-### 2.5 바꾸지 않는 것
-- 면책 문장 전부(ko.ts:167 포함), 매수·매도 관련 표현, 질문 입력 동작, 기록 데이터 구조, API, 인증 계약.
-- 가상 금액·기록 예시는 시안용이다. 실제 사용자 금융정보를 넣지 않는다.
+### 2.3 Content Design 제안 (제품·법무 확인 필요)
+- C1 "현재 검토 결과는 입력한 질문에 대한 실제 분석이 아닌 화면 흐름 예시입니다." "화면 흐름"은 만드는 쪽 용어다. 쉬운 말 후보: "이 화면은 예시 결과입니다. 실제 분석이 아닙니다." 실제 분석이 아니라는 고지 의미는 그대로 남아야 한다. 제품·법무 확인 대상.
+- C2 같은 화면에 "입니다/않습니다"와 "해요"가 섞여 있다. 고지문(면책 박스, 예시 고지)은 유지. 안내문만 후보: "입력한 질문은 예시 결과 상단에 표시돼요." 의미 변경 없음.
+- C3 예시 질문 "보유 중인 반도체 ETF를 지금 추가 매수해도 될까?"는 매수 판단 요청으로 읽힐 수 있다. 제품 정책 담당 확인 필요. 이 문서는 정책 원문을 해석하지 않는다.
 
-### 2.6 적용 전 조건
-- 제품 적용 승인(Finance 제품 담당, 별도). 법적 문구 검토자 확인: UNKNOWN.
+### 2.4 작업 순서 (제품 Writer)
+- 적용 승인 후 F1 → F3 → F2 → F4 순서. F5는 제안 없음. C1·C2·C3은 제품·법무 확인 후.
 
-### 2.7 제품 Writer 작업 순서
-- 제안이 없으므로 적용 작업 없음. 제품 담당이 시안 채택을 결정하면 그때 범위를 다시 잡는다.
+### 2.5 확인 방법
+- 폭 320·375·390·1440, light·dark, ko·en. 면책 문장 diff 0. 가로 넘침 0. 예시 질문 문구는 정책 담당 확인 후에만 바꾼다.
 
-### 2.8 전후 확인 방법
-- 적용 없음. 적용 시: 320·375·390·1440, light·dark, ko·en, 면책 문구 diff 0.
+### 2.6 결정 항목
+- F1 26px 적용 여부: 실측 후 결정(NOT_RUN). 추천: 실측 전 보류.
+- C1 "화면 흐름" 용어 교체: 법무 확인 필요.
+- C3 예시 질문 유지 여부: 제품 정책 담당 확인.
 
-### 2.9 제품 담당이 결정할 것
-- 공개 첫 화면(`PublicHomePage.tsx`)에도 같은 디자인 방향을 적용할지 여부(추천: 별도 Gate로 분리, 이유: 공개 화면은 문구·SEO 영향이 커서 별도 검토가 필요).
+### 2.7 우선순위
+- 1순위: C1(고지 의미 유지를 전제로 한 용어 교체, 위험 낮음). 2순위: F2 입력칸. 3순위: F4 탭. F1은 실측 후.
 
-### 2.10 수락 상태
+### 2.8 수락 상태
 - UNKNOWN.
 
 ## 3. Carelog
