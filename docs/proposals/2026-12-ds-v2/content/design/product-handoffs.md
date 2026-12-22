@@ -73,10 +73,10 @@
 ### 1.10 react-ui 적용 현황 (제품 origin/dev 1dece25, PR 47 확인 2026-12-22)
 
 - origin/dev에는 react-ui가 없다. 열린 PR 47(RPL-148, base `6d7fce4`, HEAD `c093f7c`, CI verify 성공, 리뷰 0건)이 0.2.0을 적용하려 한다.
-- 방향: 새 PR을 만들지 않고 PR 47을 0.3.0으로 올린 뒤 병합한다(추천, 최종 결정은 제품 담당). 바꿀 곳은 3개(`package.json:36`, `pnpm-workspace.yaml:5`, `pnpm-lock.yaml`)이고 화면 코드는 바꾸지 않는다. integrity는 §0 게시본 값을 쓴다.
+- 방향: 새 PR을 만들지 않고 PR 47을 0.3.0으로 올린 뒤 병합한다(추천, 최종 결정은 제품 담당). 바꿀 곳은 3개(`package.json:36`, `pnpm-workspace.yaml:5`, `pnpm-lock.yaml`)이고 화면 코드는 바꾸지 않는다. integrity 값(react-ui 0.3.0 게시본)은 `content/design/carelog-schedule-empty-state-plan.md`의 게시 항목(63행)에 있다.
 - 확인됨: 임시 사본(c093f7c + 0.3.0)에서 설치·타입·테스트 889건·빌드·lint PASS. 정리한 형태의 `--frozen-lockfile` 설치, `format:check`, `verify:leakage`는 NOT_RUN.
 - 충돌: `AI_START_HERE.md:30`의 "공통 UI 패키지는 아직 없다"는 PR 47 병합 시 어긋난다. 같은 PR에서 고치는 것을 추천한다(제품 담당). DS 세션은 제품 문서를 고치지 않는다.
-- 보호 파일 5개는 PR이 바꾸지 않는다(blob 동일).
+- 보호 파일 5개는 PR이 바꾸지 않는다(blob 동일): `wake.ts`, `disconnect-handoff.ts`, `useServerWait.ts`, `DisconnectStartAction.tsx`, `DisconnectReturnPage.tsx`. `pr-verify.yml` 변경은 보호 경로라 Owner 확인이 필요하다.
 
 ## 2. Finance
 

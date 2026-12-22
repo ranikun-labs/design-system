@@ -89,7 +89,7 @@
 - 다크 모드: 기본은 밝은 색을 inline으로 지정. `@media (prefers-color-scheme: dark)`는 `<style>` head에만 두고 `!important`로 덮는다 (Apple Mail 등).
 - `color-scheme: light only` 강제는 하지 않는다. 이 결정은 Owner 결정 후보다.
 - Outlook: CTA는 mso 조건부 VML `v:roundrect`, 본문 폭은 mso 조건부 table 600px.
-- 이미지 차단: minimal과 artSrc가 없는 premium은 외부 이미지 0개. 심벌과 워드마크는 CSS 도형과 텍스트. 이미지가 없어도 완성된 모습이다. premium 그래픽(artSrc)은 차단돼도 셀 배경색이 남고 인증번호·CTA·문구는 텍스트다.
+- 이미지 차단: minimal과 artSrc가 없는 premium은 외부 이미지 0개. 심벌과 워드마크는 CSS 도형과 텍스트. 이미지가 없어도 완성된 모습이다. premium 그래픽(artSrc)은 차단되면 그래픽 행이 접혀 높이 0이 되고 배경색도 남지 않는다. 인증번호·CTA·문구는 텍스트로 남는다.
 - 인증번호는 이미지가 아닌 텍스트다.
 - 렌더 측정은 Chromium만 수행했다. Gmail·Outlook·Apple Mail 실수신은 NOT_RUN.
 
@@ -175,7 +175,7 @@
 
 - 판단: 그래픽이 맨 위에 있어 첫 시선은 그래픽에 간다. 그러나 인증번호 글자가 667px 안(320에서 446px, 375에서 472px 끝)에 들어와 스크롤 없이 보인다. 따라서 **구조 변경 불필요, 유지**. 후속 후보로 올리지 않는다.
 - 한계: 실제 메일 앱의 상단 바·주소창을 뺀 높이가 아니며, 실기기 확인은 NOT_RUN이다. 실제 기기 높이가 더 작으면 인증번호가 밀릴 수 있다(후속 확인 항목).
-- 이미지 차단 시(같은 측정, 이미지 요청 차단): 그래픽 행 높이는 그대로 138px(320)·164px(375)를 차지한다(width/height 속성이 공간을 잡는다). 인증번호 면 위치도 같다. 차단 시 그래픽 자리는 제품별 단색 bgcolor로 남는다.
+- 이미지 차단 시(같은 측정, 이미지 요청 차단): 수정 전에는 그래픽 행이 138px(320)·164px(375)를 차지했고 단색 bgcolor가 남았다(height 속성이 공간을 잡았다). 수정 후에는 배경색과 고정 높이를 뺐으므로 행이 접힌다(Chromium 측정: 375폭 164→0px, 600폭 269→0px). 인증번호 면은 위로 올라온다.
 
 ### 14.2 유형별 표
 
@@ -299,6 +299,7 @@
 | 베타 초대 URL | https 기준 URL + `#t=` + 43자 토큰, 경로 `/invite` | mail-templates.mjs | 확인됨(허용 호스트 목록은 코드에 없음, 렌더러 `allowedHosts`로 제품이 넘긴다) |
 | 베타 초대 문구 | 한국어 합니다체 고정(시안은 해요체) | mail-templates.mjs | 문구 차이, 제품 확인 필요 |
 | 환영 메일 "지금 바로 시작해 보세요" | Dev AI는 인증 뒤 운영자 권한 부여가 필요 | EmailVerificationPage.tsx | 제품 담당이 문구 확인 |
+| 보안 안내("신청하지 않았다면 무시") | Dev AI 실제 발송 문구에는 없다. 본문은 코드와 유효시간 두 문장뿐이다(origin/dev SesVerificationCodeSender.java). 베타 초대에는 "신청하지 않으셨다면 이 메일을 무시해 주세요."가 있다. | SesVerificationCodeSender.java, mail-templates.mjs | 문구 추가 여부는 제품 담당 결정 |
 | 인증 링크·보안 알림·일정 안내 | 대응 발송 코드 없음 | — | 계약 없음 |
 | 가입 미완료 안내 | 훅은 있으나 발송하지 않음, 시안 유형 밖 | — | 기록만 |
 | Finance·Carelog | 메일 코드 없음(Plain Text만 시안) | — | 담당 UNKNOWN |
