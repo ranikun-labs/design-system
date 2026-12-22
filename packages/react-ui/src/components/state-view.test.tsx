@@ -192,4 +192,24 @@ describe('StateView', () => {
     expect(links).toHaveLength(2);
     expect(links.filter((l) => l.className.includes('bg-primary'))).toHaveLength(1);
   });
+
+  it('does not draw an action that has neither a valid href nor an onClick function; logs the field name only', () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const bad = { label: '없는 행동' } as unknown as { label: string; onClick: () => void };
+    render(<StateView kind="empty" title="없어요" action={bad} />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(err).toHaveBeenCalledTimes(1);
+    expect(String(err.mock.calls[0]?.[0])).toContain('action');
+    err.mockRestore();
+  });
+
+  it('does not draw a button whose onClick is not a function (href undefined)', () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const bad = { label: '깨진 버튼', onClick: 'nope' } as unknown as { label: string; onClick: () => void };
+    render(<StateView kind="empty" title="없어요" action={bad} />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(err).toHaveBeenCalledTimes(1);
+    err.mockRestore();
+  });
 });
