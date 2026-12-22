@@ -174,3 +174,14 @@
 - 주석: 렌더러의 긴 코드 주석을 구현(8자 이상, .rl-code-long)과 맞췄다.
 - minimal: 바이트 동일 확인 대상은 기준선(f461bb7의 out/)과 비교한 77개 파일 중 premium 케이스 1개(out/long/carelog-long-welcome-en-premium.html)를 뺀 76개다. 나머지 76개는 동일하다.
 - 테스트: node --test render.test.mjs, 49개 중 49 PASS. (2026-12-22 재실행 확인)
+
+## 다크 모드 정보 행 값 색 수정 (RPL-592, 2A)
+
+- 원인: 정보 행 값 칸(`rl-line rl-strong`)에서 `.rl-line` 다크 규칙(#98a2ad)이 뒤에 있어 `.rl-strong`(#f2f4f6)을 이겼다. 값(예: 유효시간 10분)이 라벨과 같은 회색이 됐다.
+- 수정: `render.mjs` 다크 규칙에 `.rl-line.rl-strong{color:#f2f4f6 !important;}` 한 줄을 더했다. 라벨 색은 그대로다.
+- 테스트: `render.test.mjs`에 1개 추가. 수정 전 실패, 수정 후 통과. 전체 `node --test` 50개 중 50개 통과(수정 전 49개).
+- 라이트 확인: 대표 3장(premium devai 인증 번호 ko, carelog 환영 ko, finance 초대 ko, 375 폭)의 수정 전후 스크린샷이 픽셀 동일하다(해시 비교).
+- 다크 확인: 인증 번호 메일 3제품에서 값 "10분"이 밝은 색(rgb 242,244,246)으로 나오고 라벨은 회색(rgb 152,162,173)을 유지한다. 직접 열어 확인했다.
+- out/ 재생성: HTML 112개가 다크 규칙 한 줄만 달라졌다. `manifest.js` 3개는 HTML 해시가 바뀌어 함께 달라졌다.
+- 소견: 로컬 렌더에서 상단 장식 이미지가 깨진 아이콘으로 보인다. 수정 전에도 같았다. 원인은 이번 작업에서 확인하지 않았다.
+- NOT_RUN: 실제 메일 앱(Gmail, Outlook, Apple Mail)의 다크 모드 표시.

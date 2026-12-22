@@ -308,6 +308,7 @@ export function darkCss(brand, premium = false) {
     `.rl-body{color:#d1d6db !important;}`,
     `.rl-meta,.rl-link{color:#98a2ad !important;}`,
     `.rl-line{border-top-color:#2a2f35 !important;color:#98a2ad !important;}`,
+    `.rl-line.rl-strong{color:#f2f4f6 !important;}`,
     `.rl-code-box{background-color:${d.subtle} !important;}`,
     `.rl-code{color:${d.deep} !important;}`,
     `.rl-inset{background-color:#22262b !important;color:#d1d6db !important;}`,
