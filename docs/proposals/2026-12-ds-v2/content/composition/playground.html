@@ -28,12 +28,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
 .stage{margin-top:12px;overflow:hidden}
 /* ---- frame: the preview frame is the container ---- */
-.frame{container:f / inline-size;position:relative;width:min(var(--vw),100%);margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--pink,#191f28);--pad:16px;--g:12px;--cols:4;--brand:#216247;--brandTint:#e3efe8;--radius:20px;--btnR:999px;--disp:26px}
+.frame{container:f / inline-size;position:relative;width:min(var(--vw),100%);margin:0 auto;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--pink,#191f28);--pad:16px;--g:12px;--cols:4;--brand:#216247;--brandTint:#e3efe8;--radius:20px;--btnR:999px;--disp:26px}
 @media (prefers-color-scheme: light){.frame{background:var(--pbgL,#f2f4f6);color:var(--pinkL,#191f28)}}
 @media (prefers-color-scheme: dark){.frame{background:#101318;--pink:#eef1f4;--pcard:#1b2026;--line2:#353c45}}
 .frame{--pcard:#ffffff;--line2:#e5e8eb}
+.frame.force-dark{background:#101318;--pink:#eef1f4;--pcard:#1b2026;--line2:#353c45;color:#eef1f4}
+.frame.force-light{background:var(--pbgL,#f2f4f6);--pink:#191f28;--pcard:#ffffff;--line2:#e5e8eb;color:#191f28}
+/* order numbers sit in a 26px gutter inside the frame, so they never cover text */
+.frame.order-on .fi{padding-left:calc(var(--pad) + 26px)}
+.frame.order-on .gov{padding-left:calc(var(--pad) + 26px)}
+.fwrap{width:min(var(--vw),100%);margin:0 auto;min-width:0}
+.fwrap.fixed{width:var(--vw);max-width:none}
+.frame.fixed{width:var(--vw)}
+.hscroll{overflow-x:auto;max-width:100%;padding-bottom:4px}
+.rbar{font-size:13px;line-height:20px;color:var(--mut);margin:0 0 6px;word-break:keep-all}
+.rbar:empty{display:none}
+.frame.tfix .p1-title{font-size:var(--tfs);line-height:var(--tlh)}
+.frame.n3d .p1{gap:48px}
 .fi{position:relative;z-index:1;padding:var(--pad);display:block}
 .frame .txt{margin:0}
+.frame .p2-card .btn + .policy{margin-top:12px}
+.legend-note{font-size:13px;line-height:20px;color:var(--mut)}
 @container f (min-width:600px){.fi{--pad:32px;--g:24px}.frame{--cols:12}.disp{font-size:var(--disp);line-height:1.15}}
 .disp{font-size:26px;line-height:34px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
 .pt{font-size:26px;line-height:34px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
@@ -112,7 +127,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offs
 .role-on [data-role]{outline:1px dotted rgba(127,127,127,.5);outline-offset:2px}
 .role-on [data-role]::after{content:attr(data-role) " · " attr(data-size);position:absolute;left:0;top:-16px;font:700 10px/12px ui-monospace,Menlo,monospace;color:var(--bg);background:var(--rb);padding:2px 5px;border-radius:4px;white-space:nowrap;z-index:6}
 [data-role],[data-ord]{position:relative}
-.ord{display:none;position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:999px;background:var(--fg);color:var(--bg);font:700 12px/22px ui-monospace,Menlo,monospace;text-align:center;z-index:7}
+.ord{display:none;position:absolute;top:1px;left:-23px;width:20px;height:20px;border-radius:999px;background:var(--fg);color:var(--bg);font:700 11px/20px ui-monospace,Menlo,monospace;text-align:center;z-index:7}
 .order-on .ord{display:block}
 .gl{display:none;position:absolute;z-index:8;font:700 11px/14px ui-monospace,Menlo,monospace;color:#fff;background:var(--meas);padding:2px 5px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-50%)}
 .meas-on .gl{display:block}
@@ -152,6 +167,13 @@ th{font-weight:700;color:var(--mut);width:34%}
 .mk .m-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .xm{color:var(--bad);font-weight:800;font-size:12px;margin-left:4px;white-space:nowrap}
 .cmp{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.cvrow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.cvcol{display:grid;gap:20px}
+.cvfig{margin:0;min-width:0}
+.cvfig figcaption{font-size:13px;line-height:20px;color:var(--mut);margin:0 0 2px;font-weight:700}
+.cmp-lab{font-size:13px;line-height:20px;color:var(--fg);margin:0 0 6px;word-break:keep-all}
+.cvnote,.cvdiff{font-size:13px;line-height:20px;color:var(--mut);margin:6px 0 0}
+.cvdiff strong{color:var(--fg)}
 @media (min-width:1000px){.cmp{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cfig{margin:0;min-width:0}
 .cfig figcaption{font-size:13px;line-height:20px;margin:0 0 6px;color:var(--mut)}
@@ -168,6 +190,8 @@ th{font-weight:700;color:var(--mut);width:34%}
     <span class="chip vis">비주얼 슬롯 (빗금 보라)</span>
     <span class="chip grid">정렬 격자 (파랑)</span>
     <span class="chip meas">측정 라벨 (초록, 실시간 계산)</span>
+    <span class="chip">읽는 순서 번호 = DOM 순서(키보드·스크린리더 순서). 시각 순서와 같아야 합니다.</span>
+    <span class="chip">번호 표시를 켜면 왼쪽에 26px 번호 자리가 추가됩니다(일반 프레임). 비교 보기는 번호를 끄고 정본 여백으로 잽니다.</span>
     <span class="chip bad">✕ 잘못된 구성 (텍스트 라벨 표시)</span>
   </div>
 </header>
@@ -200,12 +224,22 @@ th{font-weight:700;color:var(--mut);width:34%}
       <button type="button" data-cmp aria-pressed="false">세 제품 나란히</button>
     </div>
   </div>
+  <div class="row">
+    <div class="grp" role="group" aria-label="비교 보기"><span class="grp-l">비교 (결정 전 임시 비교)</span>
+      <button type="button" data-cv="n3" aria-pressed="false">N3 랜딩 폭 1024 · 1120</button>
+      <button type="button" data-cv="n6" aria-pressed="false">N6 모바일 여백 16 · 20</button>
+      <button type="button" data-cv="n1" aria-pressed="false">N1 제목 크기 24 · 시안</button>
+      <button type="button" data-sch="light" aria-pressed="false">Light</button>
+      <button type="button" data-sch="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
 </section>
 
 <section class="stage" aria-label="미리보기">
   <div id="stage"></div>
   <p class="reflow" id="reflow" aria-live="polite"></p>
   <p class="note-fine" id="vwnote"></p>
+  <p class="cvnote" id="cvnote" hidden></p>
 </section>
 
 <section class="panel" aria-label="측정값">
@@ -243,7 +277,7 @@ var PRODUCTS = {
   finance:{name:'Finance', brand:'#1d64d8', tint:'#e8f0fd', pbgL:'#f2f4f6', pink:'#191f28', radius:'20px', btnR:'16px', disp:'34px', src:'content/mockups-v2/screens/finance-home.html'},
   carelog:{name:'Carelog', brand:'#007974', tint:'#d9f1ef', pbgL:'#f2f4f6', pink:'#191f28', radius:'20px', btnR:'16px', disp:'34px', src:'content/mockups-v2/screens/carelog-schedule.html'}
 };
-var S = {pat:'p1', prod:'devai', vw:375, grid:false, slot:false, meas:false, role:false, order:true, cmp:false};
+var S = {pat:'p1', prod:'devai', vw:375, grid:false, slot:false, meas:false, role:false, order:true, cmp:false, cv:null, sch:null};
 var DAYS = [['월','10'],['화','11'],['수','12'],['목','13'],['금','14'],['토','15'],['일','16']];
 var QS = ['보유 중인 반도체 ETF를 지금 추가 매수해도 될까?','이번 분기 실적 전망에서 먼저 확인할 것은 무엇일까?','손실 중인 종목을 계속 보유할 때 어떤 근거를 확인해야 할까?'];
 
@@ -340,7 +374,7 @@ function p3(prod){
       T('p','bod','supporting','설명',c.d,'') +
       '<span class="btn btn-primary txt" data-role="label" data-slot="content" data-slot-label="행동 1개">'+c.b+'</span>' +
     '</div>' +
-    '<div class="p3-mail" data-ord="" data-slot="content" data-slot-label="이메일 블록 (폭 600 고정)">' +
+    '<div class="p3-mail" data-ord="" data-slot="content" data-slot-label="이메일 블록 (폭 600 기본 후보)">' +
       '<span class="tag txt" style="color:#4e5968" data-role="meta" data-slot="content" data-slot-label="콘텐츠 · 메타">'+sub+'</span>' +
       '<p class="sec txt" data-role="section-title" data-slot="content" data-slot-label="콘텐츠 · 제목">'+mailTitle+'</p>' +
       '<p class="txt" style="color:#4e5968;font-size:14px;line-height:22px" data-role="body" data-slot="content" data-slot-label="콘텐츠 · 설명">가입을 마무리하려면 아래 인증번호를 입력해 주세요.</p>' +
@@ -364,35 +398,92 @@ var RESHAPE = {
       768:'한 열(최대 720)로 가운데 묶음. 레일 없음.',
       1280:'레일은 왼쪽으로 이동하고, 본문 열은 늘리지 않고 최대 720으로 가운데 묶음.'},
   p3:{375:'초점 블록 1개를 세로로. 이메일 블록은 폭이 줄어듦(재배치 없음).',
-      768:'초점 블록 가운데 정렬. 이메일 블록은 600 고정 폭 중앙.',
-      1280:'폭 변화 없이 여백만 늘어남. 이메일 블록은 600 고정.'}
+      768:'초점 블록 가운데 정렬. 이메일 블록은 600 기본 후보(실제 메일 클라이언트 검증 전) 폭 중앙.',
+      1280:'폭 변화 없이 여백만 늘어남. 이메일 블록은 600 기본 후보(실제 메일 클라이언트 검증 전).'}
 };
 
-function frameHTML(prod, idAttr){
+var CV_TXT = {
+  n3:{same:'구조·순서·역할 (메시지 → 증거 2단, 제목 → 설명 → 행동 → 상태 → 증거), 시안 제목 크기·열 간격 48 적용', diff:'바깥 폭 값 1개 (1024 ↔ 1120). 1.15fr 비율은 양쪽 동일'},
+  n6:{same:'구조·순서·역할 (제목 → 설명 → 행동 → 상태 → 증거, 1열)', diff:'좌우 여백 값 1개 (16 ↔ 20)'},
+  n1:{same:'구조·순서·역할 (같은 제목 + 설명 + 행동, 같은 폭 1024)', diff:'제목 글자 크기·줄 높이 값 1개 (24/32 ↔ 제품 시안 값). 폭 비교(N3)와 별개'}
+};
+var SIAN = {devai:{fs:52,lh:60}, finance:{fs:34,lh:42}, carelog:{fs:34,lh:42}};
+var CV_DEC = '결정 전: 정본도 시안도 바꾸지 않음. 발효·토큰 변경은 Owner 별도 승인.';
+function frameHTML(prod, o){
+  o = o || {};
   var p = PRODUCTS[prod];
-  return '<div class="frame"' + idAttr + ' style="--vw:' + (S.cmp ? '100%' : S.vw + 'px') + ';--brand:' + p.brand + ';--brandTint:' + p.tint + ';--radius:' + p.radius + ';--btnR:' + p.btnR + ';--disp:' + p.disp + ';--pbgL:' + p.pbgL + '">' + BUILD[S.pat](prod) + GOV() + '</div>';
+  var vw = o.vw || (S.cmp ? '100%' : S.vw + 'px');
+  var cls = 'frame' + (o.cls ? ' ' + o.cls : '') + (o.fixed ? ' fixed' : '') + (S.sch==='dark' ? ' force-dark' : '') + (S.sch==='light' ? ' force-light' : '') + (o.tfix ? ' tfix' : '');
+  var st = '--vw:' + vw + ';--brand:' + p.brand + ';--brandTint:' + p.tint + ';--radius:' + p.radius + ';--btnR:' + p.btnR + ';--disp:' + p.disp + ';--pbgL:' + p.pbgL + (o.style ? ';' + o.style : '');
+  return '<div class="fwrap' + (o.fixed ? ' fixed' : '') + '" style="--vw:' + vw + '"><p class="rbar"></p><div class="' + cls + '"' + (o.id ? ' id="' + o.id + '"' : '') + ' style="' + st + '">' + BUILD[S.pat](prod) + GOV() + '</div></div>';
+}
+function cvFig(cap, id, inner){ return '<figure class="cvfig"><figcaption>' + cap + '</figcaption><p class="cmp-lab" data-for="' + id + '"></p>' + inner + '</figure>'; }
+function cvHTML(){
+  var prod = S.prod, p = PRODUCTS[prod], body = '';
+  var T3 = CV_TXT[S.cv];
+  if (S.cv==='n3') {
+    body = '<div class="cvcol">' +
+      cvFig('바깥 폭 1024 (정본 R3)', 'cv-n3a', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n3a', cls:'n3d', tfix:true, style:'--tfs:' + SIAN[prod].fs + 'px;--tlh:' + SIAN[prod].lh + 'px'}) + '</div>') +
+      cvFig('바깥 폭 1120 (시안 실측 폭)', 'cv-n3b', '<div class="hscroll">' + frameHTML(prod, {vw:'1120px', fixed:true, id:'cv-n3b', cls:'n3d', tfix:true, style:'--tfs:' + SIAN[prod].fs + 'px;--tlh:' + SIAN[prod].lh + 'px'}) + '</div>') + '</div>';
+  } else if (S.cv==='n6') {
+    body = '<div class="cvrow">' +
+      cvFig('좌우 여백 16 (정본)', 'cv-n6a', '<div class="hscroll">' + frameHTML(prod, {vw:'375px', fixed:true, id:'cv-n6a', style:'--pad:16px'}) + '</div>') +
+      cvFig('좌우 여백 20 (시안)', 'cv-n6b', '<div class="hscroll">' + frameHTML(prod, {vw:'375px', fixed:true, id:'cv-n6b', style:'--pad:20px'}) + '</div>') + '</div>';
+  } else {
+    body = '<div class="cvcol">' +
+      cvFig('제목 24 / 32 (정본 상한, 현재 제품 page-title)', 'cv-n1a', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n1a', tfix:true, style:'--tfs:24px;--tlh:32px'}) + '</div>') +
+      cvFig('제목 ' + SIAN[prod].fs + '/' + SIAN[prod].lh + ' (' + p.name + ' 시안 값)', 'cv-n1b', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n1b', tfix:true, style:'--tfs:' + SIAN[prod].fs + 'px;--tlh:' + SIAN[prod].lh + 'px'}) + '</div>') + '</div>';
+  }
+  return body + '<div class="panel cvinfo"><p class="cvdiff"><strong>무엇이 같은가</strong>: ' + T3.same + '</p><p class="cvdiff"><strong>무엇만 다른가</strong>: ' + T3.diff + '</p><p class="cvdiff">' + CV_DEC + '</p>' + (S.cv==='n3' ? '<p class="cvdiff"><strong>시안 실측 (1120, Dev AI 1440 화면)</strong>: 메시지 573 · 간격 48 · 증거 499 · 제목 52/60 (content-composition-system.md 40행). 아래 측정 라벨과 다르면 차이를 그대로 둡니다. 값은 맞추려고 바꾸지 않았습니다.</p><p class="cvdiff">이 비교는 화면 폭 1200 이상에서 정확합니다. 프레임은 줄이지 않고 프레임 안에서만 가로 스크롤합니다.</p>' : '') + (S.cv==='n1' ? '<p class="cvdiff">N3(폭 비교)과 같은 시안 제목 값을 씁니다. 여기서는 제목 크기만 봅니다.</p>' : '') + '</div>';
 }
 function stage(){
   var st = document.getElementById('stage');
-  var prods = S.cmp ? ['devai','finance','carelog'] : [S.prod];
-  st.innerHTML = '<div class="' + (S.cmp ? 'cmp' : '') + '">' + prods.map(function(pr,i){
-    var f = frameHTML(pr, i===0 ? ' id="frame"' : '');
-    return S.cmp ? '<figure class="cfig"><figcaption>' + PRODUCTS[pr].name + ' · 같은 구조, 다른 Art Direction</figcaption>' + f + '</figure>' : f;
-  }).join('') + '</div>';
+  if (S.cv) {
+    st.innerHTML = cvHTML();
+  } else {
+    var prods = S.cmp ? ['devai','finance','carelog'] : [S.prod];
+    st.innerHTML = '<div class="' + (S.cmp ? 'cmp' : '') + '">' + prods.map(function(pr,i){
+      var f = frameHTML(pr, {id: i===0 ? 'frame' : ''});
+      return S.cmp ? '<figure class="cfig"><figcaption>' + PRODUCTS[pr].name + ' · 같은 구조, 다른 Art Direction</figcaption>' + f + '</figure>' : f;
+    }).join('') + '</div>';
+  }
   document.querySelectorAll('.frame').forEach(function(f){
     f.classList.toggle('grid-on', S.grid); f.classList.toggle('slot-on', S.slot);
-    f.classList.toggle('role-on', S.role); f.classList.toggle('order-on', S.order); f.classList.toggle('meas-on', S.meas);
+    f.classList.toggle('role-on', S.role); f.classList.toggle('order-on', S.order && !S.cv); f.classList.toggle('meas-on', S.meas);
     Array.prototype.forEach.call(f.querySelectorAll('[data-ord]'), function(el,i){ var b=document.createElement('b'); b.className='ord'; b.textContent=String(i+1); el.appendChild(b); });
     (GAPS[S.pat]||[]).forEach(function(g){ var l=document.createElement('span'); l.className='gl'; l.dataset.pair=g[0]+'|'+g[1]; l.dataset.name=g[2]; f.appendChild(l); });
   });
-  document.getElementById('reflow').textContent = (S.cmp ? '나란히 보기: 세 제품 프레임이 같은 패턴을 씁니다. 프레임이 좁으면 1열 구성으로 측정됩니다. ' : '') + '재배치 (' + S.vw + ' 폭): ' + RESHAPE[S.pat][S.vw];
+  var tail = S.cv ? '비교 보기 (' + CV_NAMES[S.cv] + '): 같은 P1 구성에서 값 하나만 바꿔 나란히 봅니다. 비교 보기에서는 순서 번호를 끄고(번호 자리 없이 정본 여백 그대로) 잽니다.' : ('재배치 (' + S.vw + ' 폭): ' + RESHAPE[S.pat][S.vw]);
+  document.getElementById('reflow').textContent = (S.cmp ? '나란히 보기: 세 제품 프레임이 같은 패턴을 씁니다. 프레임이 좁으면 1열 구성으로 측정됩니다. ' : '') + tail;
   schedule();
 }
+var CV_NAMES = {n3:'N3 랜딩 폭 1024 · 1120', n6:'N6 모바일 여백 16 · 20', n1:'N1 제목 크기 24 · 시안'};
 
 function px(n){ return Math.round(n)+'px'; }
 function measure(){
   var frames = [].slice.call(document.querySelectorAll('.frame'));
   frames.forEach(function(f,i){ measureOne(f, i===0); });
+  if (S.cv) [].forEach.call(document.querySelectorAll('.cmp-lab'), function(l){ var f=document.getElementById(l.dataset.for); if (f) l.textContent = cmpText(f); });
+}
+function cmpText(f){
+  var fr = f.getBoundingClientRect(), fi = f.querySelector('.fi');
+  var padL = parseFloat(getComputedStyle(fi).paddingLeft) - (f.classList.contains('order-on') ? 26 : 0);
+  var msg = f.querySelector('.p1-msg').getBoundingClientRect(), ev = f.querySelector('.p1-ev').getBoundingClientRect();
+  var h1 = f.querySelector('.p1-title'), cs = getComputedStyle(h1), lh = parseFloat(cs.lineHeight);
+  var lines = Math.round(h1.getBoundingClientRect().height / lh);
+  var sameRow = ev.left >= msg.right - 1, tot = msg.width + ev.width;
+  var kind = f.id.slice(3,5);
+  if (kind==='n3') {
+    var btn = f.querySelector('.p1-act .btn-primary').getBoundingClientRect();
+    var below = Math.round(btn.bottom - fr.top);
+    var ratio = sameRow ? Math.round(msg.width/tot*100)+' : '+Math.round(ev.width/tot*100) : '세로 쌓임';
+    return '바깥 폭 '+px(fr.width)+' · 메시지 열 '+px(msg.width)+' · 간격 '+px(ev.left-msg.right)+' · 증거 열 '+px(ev.width)+' (비율 '+ratio+') · 제목 '+lines+'줄 ('+px(parseFloat(cs.fontSize))+'/'+px(lh)+') · 주 행동 하단 '+px(below)+' → 첫 화면(900) '+(below<=900?'안':'밖');
+  }
+  if (kind==='n6') {
+    var act = f.querySelector('.p1-act .btn-primary').getBoundingClientRect();
+    return '바깥 폭 '+px(fr.width)+' · 여백 '+px(padL)+' · 내용 폭 '+px(msg.width)+' · 제목 '+lines+'줄 · 주 행동 폭 '+px(act.width);
+  }
+  return '제목 글자 '+px(parseFloat(cs.fontSize))+' / 줄 높이 '+px(lh)+' · 제목 '+lines+'줄 · 바깥 폭 '+px(fr.width)+' · 메시지 열 '+px(msg.width);
 }
 function measureOne(f, main){
   var fr = f.getBoundingClientRect();
@@ -416,29 +507,17 @@ function measureOne(f, main){
     l.style.left = x+'px'; l.style.top = y+'px'; l.style.display='';
     list.push(l.dataset.name+' 간격: '+Math.round(gap)+'px (측정)');
   });
-  var rlOld=f.querySelector('.ratio-l'); if(rlOld && S.pat!=='p1') rlOld.style.display='none';
   if (S.pat==='p1') {
     var m=f.querySelector('.p1-msg').getBoundingClientRect(), e=f.querySelector('.p1-ev').getBoundingClientRect();
     var sameRow = e.left >= m.right - 1; // side by side (2단), not stacked
-    var rl = f.querySelector('.ratio-l');
-    if (!rl) { rl = document.createElement('span'); rl.className='gl ratio-l'; f.appendChild(rl); }
-    rl.style.display='';
-    if (sameRow) {
-      var tot=m.width+e.width;
-      var rtxt='메시지 : 증거 ≈ '+Math.round(m.width/tot*100)+' : '+Math.round(e.width/tot*100);
-      rl.textContent = rtxt + ' (실측 '+Math.round(m.width)+' : '+Math.round(e.width)+'px)';
-      rl.style.left = ((m.right+e.left)/2 - fr.left)+'px';
-      rl.style.top = (m.top - fr.top - 14)+'px';
-      list.push(rtxt+' (측정: 메시지 '+px(m.width)+', 증거 '+px(e.width)+')');
-    } else {
-      rl.textContent = '세로로 쌓임 · 비율 없음 (전폭 '+Math.round(m.width)+'px)';
-      rl.style.left = (m.left+m.width/2-fr.left)+'px';
-      rl.style.top = (e.top-fr.top-14)+'px';
-      list.push('메시지와 증거가 세로로 쌓임 (폭 비율 없음, 둘 다 전폭 '+px(m.width)+')');
-    }
+    var tot=m.width+e.width;
+    var rtxt = sameRow ? '메시지 : 증거 ≈ '+Math.round(m.width/tot*100)+' : '+Math.round(e.width/tot*100)+' (실측 '+Math.round(m.width)+' : '+Math.round(e.width)+'px)' : '세로로 쌓임 · 비율 없음 (전폭 '+Math.round(m.width)+'px)';
+    var rb = f.parentNode.querySelector('.rbar');
+    if (rb) rb.textContent = S.cv ? '' : rtxt; // ratio line sits above the frame, never on top of slot labels
+    list.push(sameRow ? rtxt+' (측정: 메시지 '+px(m.width)+', 증거 '+px(e.width)+')' : '메시지와 증거가 세로로 쌓임 (폭 비율 없음, 둘 다 전폭 '+px(m.width)+')');
     list.push('규칙 확인 "메시지 영역이 증거 영역보다 좁지 않다": '+(m.width>=e.width-1 ? '<span class="ok">충족</span>' : '<span class="ng">미충족</span>')+' (측정)');
     var order = Array.prototype.map.call(f.querySelectorAll('[data-ord] .ord'), function(b){ return b.textContent; });
-    list.push('읽는 순서 번호 '+order.length+'개 (DOM 순서 = 읽는 순서)');
+    list.push('읽는 순서 번호 '+order.length+'개 · 번호 = DOM 순서(키보드·스크린리더 순서). 시각 순서와 같아야 합니다.');
   }
   if (S.pat==='p2') {
     var col=f.querySelector('.p2-col').getBoundingClientRect();
@@ -451,9 +530,10 @@ function measureOne(f, main){
     var foc=f.querySelectorAll('.p3-screen .focus').length;
     list.push('초점 개수(화면 블록): '+foc+' (기준 1, 측정)'+(foc===1?' <span class="ok">충족</span>':' <span class="ng">미충족</span>'));
     var mw=f.querySelector('.p3-mail').getBoundingClientRect().width;
-    list.push('이메일 블록 폭: '+px(mw)+' (600 고정, 프레임이 좁으면 줄어듦, 측정)');
+    list.push('이메일 블록 폭: '+px(mw)+' (600 기본 후보, 실제 메일 클라이언트 검증 전 · 프레임이 좁으면 줄어듦 · 측정)');
   }
   if(main) document.getElementById('meas').innerHTML = list.map(function(t){ return '<li>'+t+'</li>'; }).join('');
+  if (S.cv==='n3') { var sw = document.getElementById('stage').clientWidth, cn = document.getElementById('cvnote'); cn.hidden = false; cn.textContent = sw < 1120 ? '미리보기 영역 '+sw+'px은 1120보다 좁습니다. 이 비교는 화면 폭 1200 이상에서 정확합니다. 프레임은 줄이지 않고 프레임 안에서만 가로 스크롤합니다.' : '미리보기 영역 '+sw+'px: 1120 프레임이 줄어들지 않고 들어갑니다.'; } else { document.getElementById('cvnote').hidden = true; }
   if(main) document.getElementById('vwnote').textContent = '선택 폭 '+S.vw+'px. 화면이 더 좁으면 프레임이 화면 폭에 맞춰 줄고, 측정값은 실제 렌더 폭 기준입니다. 현재 프레임 폭: '+px(fr.width)+'.';
 }
 var raf=0; function schedule(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(measure); }
@@ -464,7 +544,7 @@ var COMPARE = {
       diff:['브랜드 색: Dev AI 녹색 #216247 / Finance 파랑 #1d64d8 / Carelog 청록 #007974 (교체 가능 후보)','제목 크기 범위: Dev AI 히어로 52px까지(display 후보) / Finance·Carelog 34px','증거 영역: Dev AI 어두운 예시 카드 / Finance 질문 목록 / Carelog 주간 보기(샘플)','말투: Dev AI 제안형 / Finance 근거·고지형 / Carelog 업무 기록형']},
   p2:{same:['머리 → 작업 카드 → 보조 목록의 한 열 순서','읽기 열 폭 최대 720, 넓은 화면은 레일 이동','작업 카드 안 주 행동 1개'],
       diff:['작업 카드 내용: Dev AI 예시 인용 / Finance 질문 입력 / Carelog 빈 상태 안내','고지 방식: Finance 정책 고지 필수 / Dev AI 예시 표기 / Carelog 샘플 표기','모서리: 카드 20px(세 제품 시안 공통), 버튼 모서리는 제품마다 다름(Dev AI 999px, 나머지 16px)']},
-  p3:{same:['초점 블록 하나(제목 또는 숫자) + 설명 한 줄 + 행동 하나','이메일은 폭 600 고정, 좁아지면 폭만 줄어듦'],
+  p3:{same:['초점 블록 하나(제목 또는 숫자) + 설명 한 줄 + 행동 하나','이메일은 폭 600 기본 후보(실제 메일 클라이언트 검증 전), 좁아지면 폭만 줄어듦'],
       diff:['초점의 종류: Dev AI 상태 문구 / Finance 질문 검토 시작 / Carelog 빈 화면 안내','이메일 원본: Finance만 존재. Dev AI·Carelog 이메일 블록은 구조 예시']}
 };
 function renderCompare(){
@@ -501,7 +581,8 @@ function renderMinis(){
 function setPressed(sel, attr, val){
   Array.prototype.forEach.call(document.querySelectorAll(sel), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr)===String(val))); });
 }
-document.querySelectorAll('[data-pat]').forEach(function(b){ b.addEventListener('click', function(){ S.pat=b.dataset.pat; setPressed('[data-pat]','data-pat',S.pat); stage(); renderCompare(); renderMinis(); }); });
+function clearCv(){ if (S.cv) { S.cv=null; setPressed('[data-cv]','data-cv',''); } }
+document.querySelectorAll('[data-pat]').forEach(function(b){ b.addEventListener('click', function(){ clearCv(); S.pat=b.dataset.pat; setPressed('[data-pat]','data-pat',S.pat); stage(); renderCompare(); renderMinis(); }); });
 document.querySelectorAll('[data-prod]').forEach(function(b){ b.addEventListener('click', function(){ S.prod=b.dataset.prod; setPressed('[data-prod]','data-prod',S.prod); stage(); renderCompare(); }); });
 document.querySelectorAll('[data-vw]').forEach(function(b){ b.addEventListener('click', function(){ S.vw=parseInt(b.dataset.vw,10); setPressed('[data-vw]','data-vw',S.vw); stage(); }); });
 var TOG = {grid:'grid', slot:'slot', meas:'meas', role:'role', order:'order'};
@@ -515,7 +596,15 @@ document.querySelectorAll('[data-t]').forEach(function(b){ b.addEventListener('c
 document.querySelectorAll('[data-t]').forEach(function(b){ b.setAttribute('aria-pressed', String(!!S[b.dataset.t])); });
 window.addEventListener('resize', schedule);
 if (window.ResizeObserver) { new ResizeObserver(schedule).observe(document.body); }
-document.querySelectorAll('[data-cmp]').forEach(function(b){ b.addEventListener('click', function(){ S.cmp=!S.cmp; b.setAttribute('aria-pressed', String(S.cmp)); stage(); }); });
+document.querySelectorAll('[data-cmp]').forEach(function(b){ b.addEventListener('click', function(){ clearCv(); S.cmp=!S.cmp; b.setAttribute('aria-pressed', String(S.cmp)); stage(); }); });
+document.querySelectorAll('[data-cv]').forEach(function(b){ b.addEventListener('click', function(){
+  var v=b.dataset.cv; S.cv = S.cv===v ? null : v;
+  if (S.cv) { S.pat='p1'; S.cmp=false; document.querySelector('[data-cmp]').setAttribute('aria-pressed','false'); setPressed('[data-pat]','data-pat','p1'); renderCompare(); renderMinis(); }
+  setPressed('[data-cv]','data-cv',S.cv||''); stage();
+}); });
+document.querySelectorAll('[data-sch]').forEach(function(b){ b.addEventListener('click', function(){
+  var v=b.dataset.sch; S.sch = S.sch===v ? null : v; setPressed('[data-sch]','data-sch',S.sch||''); stage();
+}); });
 stage(); renderCompare(); renderMinis();
 window.__PG = {S:S, measure:measure};
 })();
