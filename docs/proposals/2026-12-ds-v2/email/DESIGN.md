@@ -284,3 +284,27 @@
 | 네이버 메일 | 기존 발송 담당 | 동일 | NOT_RUN |
 
 - SES 발송은 기존 발송 담당만 한다. 이 문서는 발송을 요청하지 않는다.
+
+## 발송 전 제품 계약 연결표 (2026-12-22)
+
+기준: platform-services `dff1317`, oh-my-ai `16b3d3d`, oh-my-ai-fe `1dece25`(origin/dev, 읽기 전용). 예시 값(10분, 72시간 등)은 디자인 예시이며 계약이 아니다. 값은 발송 코드가 렌더러 입력으로 넘긴다.
+
+| 항목 | 제품 계약 (확인된 값) | 출처 | 상태 |
+| --- | --- | --- | --- |
+| Dev AI 인증번호 | 숫자 6자리 | DevAiEmailVerificationService.java | 확인됨 |
+| Dev AI 유효시간 | 15분(FE 기록 DEV 값) | oh-my-ai-fe devai-auth.ts | 배포 값 UNKNOWN |
+| Dev AI 시도·재발송 | 5회, 60초(화면 안내) | devai-auth.ts | 확인됨(DEV) |
+| Dev AI 인증번호 메일 | 영문 고정, 언어 입력 없음, 문의처 입력 없음, 링크 없음 | SesVerificationCodeSender.java | 확인됨 |
+| 베타 초대 유효시간 | 72시간, 1회용 | invite-token.mjs, mail-templates.mjs | 확인됨 |
+| 베타 초대 URL | https 기준 URL + `#t=` + 43자 토큰, 경로 `/invite` | mail-templates.mjs | 확인됨(허용 호스트 목록은 코드에 없음, 렌더러 `allowedHosts`로 제품이 넘긴다) |
+| 베타 초대 문구 | 한국어 합니다체 고정(시안은 해요체) | mail-templates.mjs | 문구 차이, 제품 확인 필요 |
+| 환영 메일 "지금 바로 시작해 보세요" | Dev AI는 인증 뒤 운영자 권한 부여가 필요 | EmailVerificationPage.tsx | 제품 담당이 문구 확인 |
+| 인증 링크·보안 알림·일정 안내 | 대응 발송 코드 없음 | — | 계약 없음 |
+| 가입 미완료 안내 | 훅은 있으나 발송하지 않음, 시안 유형 밖 | — | 기록만 |
+| Finance·Carelog | 메일 코드 없음(Plain Text만 시안) | — | 담당 UNKNOWN |
+| 발신 주소·표시 이름·Reply-To | 발송 측 입력 | — | UNKNOWN |
+| 이미지 제공 방식 | 현재 발송 입력에 HTML·첨부 없음(cid 방식 미정) | — | 미정 |
+
+- 시각 승인(Owner 2026-12-22)은 시각 디자인 승인이다. 발송, 인증 정책, 운영 활성화 승인이 아니다.
+- 실제 메일 앱 검증: NOT_RUN(RPL-581에서 추적).
+- 담당: 인증 정책 Identity, 발송 RPL-581, 베타 발송 RPL-464(도메인 RPL-426).
