@@ -147,8 +147,8 @@
 - Dev AI welcome: 활성 줄 아래 lime 면 + ink 줄.
 - Dev AI invite: 빈 자리가 있는 판 + 그 자리에서 올라오는 lime 카드(모서리 둥글게). 기존 뒤 튀어나온 종이 제거.
 - Carelog verify·welcome: 빈 흰 카드에 기록 줄을 넣었다. welcome의 잎사귀는 제거하고 시간 띠 위에 기록 카드 3장(좌·중앙 달력·우)을 순서대로 놓았다.
-- Finance·Carelog invite: 봉투 뒤판(안쪽 어두운 면)을 추가해 종이가 봉투 안에서 나오는 것으로 보이게 했다.
-- 메일: 꼬리말 왼쪽 선을 카드 본문 세로선(40px, 모바일 24px)에 맞췄다. 제목→본문 간격을 4px로 줄여 제목·본문 묶음을 가깝게 했다.
+- Finance·Carelog invite (정정, 4차에서 수정): 3차 당시 finance 뒤판은 회전 그룹 안에 있어 앞면과 다르게 기울어 삐져나왔다. carelog 뒤판도 아래 띠가 보였다. 4차에서 두 뒤판을 앞면 기준으로 고쳤다.
+- 메일 (정정, 4차에서 수정): 3차에서 꼬리말 왼쪽 선은 카드 본문 선(40px, 모바일 24px)에 맞췄다. 제목→본문 간격은 4px로 줄였다고 적었으나, 모바일 미디어 쿼리가 본문 행에도 32px를 적용해 375에서는 실제 32px였다. 4차에서 고쳤다.
 - 직접 본 검토: 375 light 9장, 375 이미지 차단 3장, 375 dark 3장, 600 light 1장을 Read로 열어 확인했다. 이미지 차단 시 셀 배경과 깨진 이미지 아이콘이 보이지만 인증번호·CTA·문구는 완결이다. dark는 코드 색 수정 후 세 제품 모두 같은 밝은 중립 색이다.
 - NOT_RUN: 실제 메일 클라이언트 수신, SES cid 첨부 발송(발송 담당 확인).
 
@@ -158,3 +158,14 @@
 - 제목→본문 간격 원인: 모바일 미디어 쿼리 `.rl-pad-p{padding-top:32px}`가 본문 행까지 덮어 375에서 본문 위 여백이 32px가 되었다(제목 행 16→32도 같은 원인). 수정: 모바일 상단 32px 규칙을 서비스명 행(`.rl-pad-head`)에만 적용한다.
 - DOM 실측(h1 하단 → 본문 p 상단, 상자 간격): 375 = 4px (수정 전 32px), 600 = 4px. 줄 높이 여백을 더하면 글자 사이 시각 간격은 약 13px(375: 제목 줄 4 + 본문 줄 5 + 상자 4)이다. 목표 12~16px 범위.
 - minimal은 바뀌지 않았다(바이트 동일 확인).
+
+## Premium 5차 수정 (Playground·본문 여백·긴 코드, 독립 검수 MINOR 반영)
+
+- Playground 링크: 발송용 HTML 후보와 Plain Text 링크를 `out/<product>/...`(minimal)과 `out/premium/...`(premium 발송 후보)로 가리키게 고쳤다. 미리보기 화면(srcdoc)만 `out/premium-preview/art/`의 PNG를 쓴다. 이전에는 minimal 링크도 `out/` 접두가 빠졌고, premium 링크가 미리보기 폴더를 가리키며 Plain Text 링크가 undefined였다.
+- Playground 상태 문구: "Premium (Visual Slot)" → "Premium (그래픽 행, 후보)".
+- 브라우저 확인(Playwright, index.html): Minimal·Premium × 3제품 × 6유형 × ko/en = 72개 조합에서 링크 2개가 모두 존재하는 파일을 가리킨다. undefined 0건, 페이지 오류 0건.
+- 본문 좌우 여백: 유효시간·문의·대체 링크를 premium에서 40px(모바일 24px)로 맞췄다. 유효시간 위·아래 여백은 24px로 같다. 안내 구분선 위 여백도 24px로 맞췄다(이전 32px).
+- 긴 코드(320px 실측, 제품 finance, 인증번호 6·8·9·10자, 375·600 포함): 6·8자는 34px, 9·10자는 모바일에서 26px·자간 3px(.rl-code-long)로 바뀐다. 모든 조합에서 코드 폭이 면 안쪽 폭(320px에서 216px)을 넘지 않는다(scrollWidth = 안쪽 폭). 이전 규칙(34px, 자간 5px)은 10자에서 약 254px가 되어 넘쳤을 것이다(계산 추정, 실측 아님).
+- 주석: 렌더러의 긴 코드 주석을 구현(9자 이상, .rl-code-long)과 맞췄다.
+- minimal: 바이트 동일 확인 대상은 기준선(f461bb7의 out/)과 비교한 77개 파일 중 premium 케이스 1개(out/long/carelog-long-welcome-en-premium.html)를 뺀 76개다. 나머지 76개는 동일하다.
+- 테스트: node --test render.test.mjs, 48개 중 48 PASS.
