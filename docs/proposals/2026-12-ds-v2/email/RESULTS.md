@@ -165,7 +165,12 @@
 - Playground 상태 문구: "Premium (Visual Slot)" → "Premium (그래픽 행, 후보)".
 - 브라우저 확인(Playwright, index.html): Minimal·Premium × 3제품 × 6유형 × ko/en = 72개 조합에서 링크 2개가 모두 존재하는 파일을 가리킨다. undefined 0건, 페이지 오류 0건.
 - 본문 좌우 여백: 유효시간·문의·대체 링크를 premium에서 40px(모바일 24px)로 맞췄다. 유효시간 위·아래 여백은 24px로 같다. 안내 구분선 위 여백도 24px로 맞췄다(이전 32px).
-- 긴 코드(320px 실측, 제품 finance, 인증번호 6·8·9·10자, 375·600 포함): 6·8자는 34px, 9·10자는 모바일에서 26px·자간 3px(.rl-code-long)로 바뀐다. 모든 조합에서 코드 폭이 면 안쪽 폭(320px에서 216px)을 넘지 않는다(scrollWidth = 안쪽 폭). 이전 규칙(34px, 자간 5px)은 10자에서 약 254px가 되어 넘쳤을 것이다(계산 추정, 실측 아님).
+- 긴 코드 (정정: 5차 초안의 "넘치지 않음"은 면 폭이 아니라 글자 폭을 잰 잘못된 측정이었다). 재측정은 페이지 가로 넘침(scrollWidth > 뷰포트)과 면 폭으로 했다.
+  - 기준: 7자 넘으면 `.rl-code-long`(모바일 26px·자간 3px). 7자 이하는 34px·자간 5px.
+  - 수정 전 실측(320px, 34px 기본 크기): AB12CD34 가로 넘침(페이지 330px), ABCDEFGH 넘침(333px), WWWWWWWWW(9자)·WWWWWWWWWW(10자)는 26px에서도 넘침(378·409px).
+  - 수정 후 실측(320·375px, finance 인증번호): AB12CD34·ABCDEFGH·WWWWWWWWWW·WWWWWWWWW·0123456789·ABCDEFGHI·482913 모두 페이지 가로 넘침 0. 넓은 글자 10자는 모바일에서 줄바꿈 대비(`.rl-code-p{white-space:normal;word-break:break-all}`)로 두 줄이 된다.
+  - 문자 종류: 대문자 영문(A–H), 숫자, 넓은 대문자 W. 소문자·기호는 renderer가 허용하지 않는다(`/^[A-Za-z0-9]+$/`).
+  - 경계 테스트: 7자 기본, 8자 `rl-code-long`, 모바일 줄바꿈 규칙 존재(render.test.mjs).
 - 주석: 렌더러의 긴 코드 주석을 구현(9자 이상, .rl-code-long)과 맞췄다.
 - minimal: 바이트 동일 확인 대상은 기준선(f461bb7의 out/)과 비교한 77개 파일 중 premium 케이스 1개(out/long/carelog-long-welcome-en-premium.html)를 뺀 76개다. 나머지 76개는 동일하다.
 - 테스트: node --test render.test.mjs, 48개 중 48 PASS.
