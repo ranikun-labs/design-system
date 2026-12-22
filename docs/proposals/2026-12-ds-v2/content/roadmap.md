@@ -1,6 +1,6 @@
 # Content·Responsive 구현 로드맵 (v2 PLAN과 연결)
 
-> 상태: 실행 순서 제안. 전체 v2 실행 계획의 **정본은 `../v2/PLAN.md`**다. 이 문서는 Content·반응형 트랙만 잇고 중복을 만들지 않는다.
+> 상태: 실행 순서 제안. 전체 v2 실행 계획은 `../v2/PLAN.md`를 따르며, 그 문서도 제안이고 정본이 아니다. 이 문서는 Content·반응형 트랙만 잇고 중복을 만들지 않는다.
 > 관련: `content-system.md`(§3.4 책임표, §11.10 5상태), `responsive-content-layout.md`, `string-a11y-fixes.md`, `rpf-starter-optional-ui.md`, `responsive/`(시안·측정).
 
 | 단계 | 내용 | 산출물 | 게이트 | 소유 | 완료 조건 |
