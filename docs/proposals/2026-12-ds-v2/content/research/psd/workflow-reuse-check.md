@@ -4,7 +4,7 @@
 - 목적: `psd-integration.md` §6 템플릿 3종과 §7 Lean 규모표를 **기존 예시(`application-examples.md`의 Finance 사용량 한도, Carelog 진행 단계)와 다른 기능**에 그대로 적용해 본다. 템플릿이 실제로 쓰이는지, 어느 칸이 빠지거나 과한지 기록한다.
 - 기준: `psd-integration.md` §6(Function Map, Service Blueprint, Feature Spec), §7(규모별 Lean), `application-examples.md`(§0 길이 점검 기준 포함).
 - 가상 값: 기능 ID·화면 이름·문구 문장은 모두 이 문서용 가상 값이다. 실제 사용자·계정·연결 정보를 쓰지 않았다.
-- 웹 조사: 하지 않았다. 외부 근거는 아래 §6에서 UNKNOWN으로만 남겼다.
+- 웹 조사: 실증 작성 때는 하지 않았다. 2026-12-22에 조사 후보 2건만 확인해 §6에 적었다.
 
 ## 1. 선택한 기능과 이유
 
@@ -116,15 +116,41 @@
 3. Feature Spec 또는 Blueprint에 "화면 상태 수" 칸을 둔다. 근거: §2.5 상태가 흩어짐.
 4. Blueprint 실패 칸에 "인증·권한 재요청 정책" 행 유형을 명시한다. 근거: §2.3 빈칸을 보안 경계로 표시할 자리가 없었다.
 
-## 6. 조사 후보 (근거 미확인, UNKNOWN)
+## 6. 조사 결과 (2026-12-22)
 
-- 후보 1: 진행·취소 패턴의 공식 근거(예: 외부 인증 취소를 "이전 상태로 되돌림"으로 처리하는 표준 패턴). 근거 **미확인(UNKNOWN)**. 웹 조사는 하지 않았다.
-- 후보 2: "기능 구조표"라는 명칭의 근거. `psd-integration.md` §6.1에 "표준 정의 미확인(K §7, UNKNOWN)"으로 이미 적혀 있다. 이 실증에서도 명칭 근거를 확인하지 못했다. **UNKNOWN**.
+"원문 확인"은 해당 페이지를 열어 관련 부분을 읽었다는 뜻이다. "원문 미확인"은 검색 요약만 봤거나 본문을 열지 못했다는 뜻이다.
+
+### 6.1 진행 표시·취소 패턴
+
+- 결론: 진행 표시와 취소의 공식 근거는 **있다**. 외부 인증을 취소했을 때 "이전 상태로 되돌린다"는 화면 표준은 **찾지 못했다**. §2.3 BP-03의 처리는 아래 취소 원칙을 빌려 온 제품 결정이다.
+
+| 근거 | 요지 | 확인 |
+|---|---|---|
+| [Apple HIG, Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators) | 가능하면 남은 정도가 보이는 표시를 쓴다. 부작용 없이 멈출 수 있으면 취소 버튼을 둔다. 취소로 잃는 것이 있으면 알린다 | 원문 확인(같은 문서의 공개 JSON 본문) |
+| [Microsoft, Progress Bars](https://learn.microsoft.com/en-us/windows/win32/uxguide/progress-bars) | 이전 상태로 돌아가면 "취소", 일부 결과가 남으면 "중지"로 부른다. 몇 초 넘게 걸리면 멈추는 버튼을 둔다 | 원문 확인. Windows 7 기준이며 갱신되지 않았다고 문서가 밝힌다 |
+| [W3C, Understanding 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | 진행 상황도 상태 메시지다. 초점을 옮기지 않고 보조기기에 알린다 | 원문 확인(해설 문서) |
+| [RFC 6749 §4.1.2.1](https://www.rfc-editor.org/rfc/rfc6749.html) | 사용자가 인증을 거부하면 `access_denied`로 돌아온다. 이 절에 그 뒤 화면 처리는 없다 | 원문 확인(해당 절) |
+| [Material 3, Progress indicators](https://m3.material.io/components/progress-indicators/guidelines) | 근거로 쓰지 않는다 | 원문 미확인(본문이 열리지 않음) |
+
+- 템플릿 제안(적용 안 함): Blueprint 실패·복구 칸에 "취소(이전 상태로 복귀) / 중지(일부 결과 남음)" 구분을 선택 값으로 둔다.
+
+### 6.2 "기능 구조표" 명칭
+
+- 결론: **표준 명칭 아님, 내부 이름.** 문제·가치·상태를 한 표에 묶는 같은 이름의 공식 산출물은 이번 조사에서 찾지 못했다. 가장 가까운 방법은 요구공학의 feature tree(기능 트리)다.
+
+| 유사 방법 | 같은 점 / 다른 점 | 확인 |
+|---|---|---|
+| [Feature tree, IREB RE Magazine](https://re-magazine.ireb.org/articles/feature-tree) | 기능을 계층으로 묶고 기능마다 식별자·사업 가치 등을 적으며 상태를 색 등으로 표시할 수 있다 / 사용자 문제 칸은 확인하지 못했다. 잡지 글이며 표준 문서가 아니다 | 원문 확인 |
+| [User story mapping, NN/g](https://www.nngroup.com/articles/user-story-mapping/) | 활동·단계·세부의 3계층이다 / 기능이 아니라 사용자 행동을 나눈다. 문제·상태는 지도의 칸이 아니다 | 원문 확인 |
+| [Business capability map, TOGAF](https://pubs.opengroup.org/togaf-standard/business-architecture/business-capabilities.html) | 계층 구조다 / 사용자 기능이 아니라 조직 능력을 다룬다 | 원문 미확인(로그인 필요, 검색 요약만) |
+
+- 템플릿 변경은 필요 없다. `psd-integration.md` §6.1이 이미 "후보" 명칭으로 쓰고 있다.
+- 남은 UNKNOWN: 국내 기획 실무에서 "기능 구조표"를 쓰는지는 조사하지 않았다.
 
 ## 7. 검증 기록
 
 - 작성 줄 수 측정 방법: `awk`로 `###` 절마다 빈 줄을 뺀 줄 수를 셌다(제목 줄 포함). 최종 파일 기준 값은 2.1 3, 2.2 7, 2.3 9, 2.4 9, 2.5 4, 2.6 13이다.
 - 글자 수 측정 방법: `python3 -I`의 `len()`으로 공백 포함 글자 수를 셌다(2.4 표 값 10·27·7·17).
 - 자동 검사: 없음. 이 문서는 문서 실증이며 화면 측정이 없다.
-- NOT_RUN: 영어 문구 길이, 실제 제품 화면 확인, 사용자 검증, 웹 조사.
+- NOT_RUN: 영어 문구 길이, 실제 제품 화면 확인, 사용자 검증.
 - 제품 정책·인증 계약·문구는 바꾸지 않았다. 해제 후 보존 정책, 재인증 횟수는 **Owner 결정 필요**로 남겼다.
