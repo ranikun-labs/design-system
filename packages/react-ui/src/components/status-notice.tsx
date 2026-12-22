@@ -4,25 +4,25 @@ import { cn } from '../lib/cn';
 
 const TONE = {
   info: {
-    box: 'bg-[var(--color-status-info-bg)] text-[var(--color-status-info-fg)]',
+    box: 'bg-[var(--color-status-info-bg,var(--color-info-bg))] text-[var(--color-status-info-fg,var(--color-info))]',
     mark: 'i',
     label: '안내',
     role: 'status',
   },
   success: {
-    box: 'bg-[var(--color-status-success-bg)] text-[var(--color-status-success-fg)]',
+    box: 'bg-[var(--color-status-success-bg,var(--color-success-bg))] text-[var(--color-status-success-fg,var(--color-success))]',
     mark: '✓',
     label: '완료',
     role: 'status',
   },
   warning: {
-    box: 'bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning-fg)]',
+    box: 'bg-[var(--color-status-warning-bg,var(--color-warning-bg))] text-[var(--color-status-warning-fg,var(--color-warning))]',
     mark: '!',
     label: '주의',
     role: 'alert',
   },
   error: {
-    box: 'bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger-fg)]',
+    box: 'bg-[var(--color-status-danger-bg,var(--color-danger-bg))] text-[var(--color-status-danger-fg,var(--destructive))]',
     mark: '!',
     label: '오류',
     role: 'alert',

@@ -29,7 +29,7 @@ function Input({ id, label, hint, error, className, ...props }: InputProps) {
         aria-invalid={hasError || undefined}
         aria-describedby={message ? messageId : undefined}
         className={cn(
-          'h-(--layout-control-height) w-full min-w-0 rounded-control border bg-card px-3 type-body text-foreground',
+          'h-[var(--layout-control-height,44px)] w-full min-w-0 rounded-control border bg-card px-3 type-body text-foreground',
           'placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
           'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
           hasError ? 'border-destructive' : 'border-input',
@@ -43,7 +43,7 @@ function Input({ id, label, hint, error, className, ...props }: InputProps) {
           role={hasError ? 'alert' : undefined}
           className={cn(
             'type-supporting wrap-anywhere',
-            hasError ? 'text-[var(--color-status-danger-fg)]' : 'text-muted-foreground',
+            hasError ? 'text-[var(--color-status-danger-fg,var(--destructive))]' : 'text-muted-foreground',
           )}
         >
           {hasError ? <span aria-hidden="true">! </span> : null}

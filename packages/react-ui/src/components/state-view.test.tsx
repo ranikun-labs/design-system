@@ -1,7 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { StateView } from './state-view';
+import { buttonClassName } from '../lib/button-classes';
+import { Button } from './button';
+import { Input } from './input';
+import { StateView, type StateViewLinkRenderProps } from './state-view';
+
+
 
 describe('StateView', () => {
   it('loading announces politely (no aria-busy), and never shows actions', () => {
@@ -57,5 +62,134 @@ describe('StateView', () => {
   it('uses theme variables only (no literal colors)', () => {
     const { container } = render(<StateView kind="error" title="x" action={{ label: 'y', onClick: () => {} }} />);
     expect(container.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgb\(|blue/);
+  });
+
+  it('keeps the {label, onClick} button contract unchanged', () => {
+    const onClick = vi.fn();
+    render(<StateView kind="empty" title="없어요" action={{ label: '추가', onClick }} />);
+    const btn = screen.getByRole('button', { name: '추가' });
+    expect(btn.tagName).toBe('BUTTON');
+    fireEvent.click(btn);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders a same-app link as <a href> with role=link (never a button wrapping a link)', () => {
+    render(<StateView kind="empty" title="없어요" action={{ label: '일정 보기', href: '/schedule?day=1#top' }} />);
+    const link = screen.getByRole('link', { name: '일정 보기' });
+    expect(link.tagName).toBe('A');
+    expect(link).toHaveAttribute('href', '/schedule?day=1#top');
+    expect(link).toHaveAttribute('data-slot', 'state-view-link');
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(link.querySelector('a')).toBeNull();
+  });
+
+  it('uses the render prop when given and passes href, className, children, data-slot', () => {
+    const renderLink = vi.fn((props: StateViewLinkRenderProps) => (
+      <a {...props} aria-label="커스텀" data-testid="custom" />
+    ));
+    render(<StateView kind="error" title="실패" action={{ label: '다시', href: '/retry', render: renderLink }} />);
+    expect(renderLink).toHaveBeenCalledTimes(1);
+    const props = renderLink.mock.calls[0]?.[0] as StateViewLinkRenderProps;
+    expect(props.href).toBe('/retry');
+    expect(props.className).toContain('bg-primary');
+    expect(props['data-slot']).toBe('state-view-link');
+    const el = screen.getByTestId('custom');
+    expect(el).toHaveAttribute('aria-label', '커스텀');
+    expect(el).toHaveAttribute('href', '/retry');
+  });
+
+  it.each([
+    ['//evil.example/x'],
+    ['/\\evil.example'],
+    ['https://example.com'],
+    ['javascript:alert(1)'],
+    ['mailto:a@b.c'],
+    ['data:text/html,x'],
+    [''],
+    [' /spaced'],
+    ['/has space'],
+    ['/tab\there'],
+    ['\u200B/zero-width'],
+    ['/nl\nx'],
+    ['relative/path'],
+  ])('rejects unsafe href %j: no link drawn', (href) => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(<StateView kind="empty" title="없어요" action={{ label: '이동', href: href as `/${string}` }} />);
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(err).toHaveBeenCalled();
+    err.mockRestore();
+  });
+
+  it('rejects a non-string href without throwing and logs only the field name', () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const bad = { label: '이동', href: 12345 } as unknown as { label: string; href: `/${string}` };
+    expect(() => render(<StateView kind="empty" title="없어요" action={bad} />)).not.toThrow();
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(err).toHaveBeenCalledTimes(1);
+    expect(String(err.mock.calls[0]?.[0])).toContain('action.href');
+    err.mockRestore();
+  });
+
+  it('console.error never includes the rejected value', () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const secret = 'https://secret-host.example/token=ABC123';
+    render(<StateView kind="empty" title="없어요" action={{ label: 'x', href: secret as `/${string}` }} />);
+    const logged = err.mock.calls.map((c) => c.map(String).join(' ')).join('\n');
+    expect(logged).not.toContain('secret-host');
+    expect(logged).not.toContain('ABC123');
+    expect(logged).not.toContain('https');
+    err.mockRestore();
+  });
+
+  it('secondaryAction link is ghost and is drawn only when action is valid', () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { rerender } = render(
+      <StateView kind="error" title="실패" action={{ label: '주', href: '//bad' as `/${string}` }} secondaryAction={{ label: '보조', href: '/back' }} />,
+    );
+    expect(screen.queryByRole('link', { name: '보조' })).toBeNull();
+    rerender(
+      <StateView kind="error" title="실패" action={{ label: '주', onClick: () => {} }} secondaryAction={{ label: '보조', href: '/back' }} />,
+    );
+    const back = screen.getByRole('link', { name: '보조' });
+    expect(back.className).toContain('bg-transparent');
+    expect(back.className).toContain('text-primary');
+    err.mockRestore();
+  });
+
+  it('loading never shows link or button actions', () => {
+    render(<StateView kind="loading" title="불러오는 중" action={{ label: '이동', href: '/x' }} secondaryAction={{ label: '보조', href: '/y' }} />);
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('link shares the Button md classes (height, padding, type, focus ring, radius, motion)', () => {
+    render(<StateView kind="empty" title="x" action={{ label: 'y', href: '/z' }} />);
+    const link = screen.getByRole('link', { name: 'y' });
+    for (const token of buttonClassName('primary', 'md').split(/\s+/)) {
+      expect(link.className).toContain(token);
+    }
+    expect(link.className).toContain('h-[var(--layout-control-height,44px)]');
+    expect(link.className).toContain('focus-visible:outline-ring');
+  });
+
+  it('height fallbacks exist on Button md/sm and Input, and the fallback is only used when the variable is missing', () => {
+    render(
+      <>
+        <Button>a</Button>
+        <Button size="sm">b</Button>
+        <Input label="이름" />
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'a' }).className).toContain('h-[var(--layout-control-height,44px)]');
+    expect(screen.getByRole('button', { name: 'b' }).className).toContain('h-[var(--size-control-small,36px)]');
+    expect(screen.getByRole('textbox', { name: '이름' }).className).toContain('h-[var(--layout-control-height,44px)]');
+  });
+
+  it('secondary/ghost and primary rules stay: exactly one bg-primary action', () => {
+    render(<StateView kind="error" title="실패" action={{ label: '가', href: '/a' }} secondaryAction={{ label: '나', href: '/b' }} />);
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(2);
+    expect(links.filter((l) => l.className.includes('bg-primary'))).toHaveLength(1);
   });
 });

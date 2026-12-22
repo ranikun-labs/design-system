@@ -8,13 +8,13 @@ import { cn } from '../lib/cn';
  */
 const TONE = {
   neutral:
-    'bg-[var(--color-status-neutral-bg)] text-[var(--color-status-neutral-fg)]',
+    'bg-[var(--color-status-neutral-bg,var(--color-muted))] text-[var(--color-status-neutral-fg,var(--color-muted-foreground))]',
   success:
-    'bg-[var(--color-status-success-bg)] text-[var(--color-status-success-fg)]',
+    'bg-[var(--color-status-success-bg,var(--color-success-bg))] text-[var(--color-status-success-fg,var(--color-success))]',
   warning:
-    'bg-[var(--color-status-warning-bg)] text-[var(--color-status-warning-fg)]',
-  danger: 'bg-[var(--color-status-danger-bg)] text-[var(--color-status-danger-fg)]',
-  info: 'bg-[var(--color-status-info-bg)] text-[var(--color-status-info-fg)]',
+    'bg-[var(--color-status-warning-bg,var(--color-warning-bg))] text-[var(--color-status-warning-fg,var(--color-warning))]',
+  danger: 'bg-[var(--color-status-danger-bg,var(--color-danger-bg))] text-[var(--color-status-danger-fg,var(--destructive))]',
+  info: 'bg-[var(--color-status-info-bg,var(--color-info-bg))] text-[var(--color-status-info-fg,var(--color-info))]',
 } as const;
 
 type BadgeProps = React.ComponentProps<'span'> & {
