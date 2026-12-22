@@ -1,8 +1,8 @@
 # 디자인 시스템 v2 상세 설계 초안 (2026-12)
 
-> **초안 보관용이다. Owner 승인·계약 발효·Confluence 게시·Jira 반영 모두 되지 않았다.**
+> **초안 보관용이다. 정본 발효와 제품 적용은 되지 않았다. 일부 방향과 시안은 Owner가 승인했다.**
 > 세션 임시 폴더의 유실을 막으려고 옮겨 둔 것이며, 정본(`docs/01~10`, `docs/rules/`, `tokens/`, `packages/`)을 바꾸지 않는다.
-> 충돌하면 항상 정본이 이긴다. 내용은 독립 검수 전이다.
+> 충돌하면 항상 정본이 이긴다. 검수 상태는 문서마다 다르다.
 
 원본: 2026-12 세션 산출물 (기준 정본: main `feadbae`).
 
@@ -15,7 +15,7 @@
 | `landing/` | Dev AI 랜딩 시각 방향 보강 시안(v3)과 현행 대비. 실제 기능·연결 성공을 꾸미지 않는 표현 검토 | `landing-v3.html`, `landing-notes.md`, `png/`, `verify.js` |
 | `detail/` | L1~L6 상세 설계, 구조도, Dev AI 상세 시안(C안) | `detailed-design.md`, `diagrams.html`, `arch-layers.png`, `token-flow.png`, `skill-validator-flow.png`, `roadmap.png`, `html/dev-ai-detail.html` |
 
-`owner-decisions.md`는 Owner 결정(D1~D7, CT1~CT6)과 미확정 후보를 한 표로 모은 문서다(제안·미승인).
+`owner-decisions.md`는 Owner 결정(D1~D7, CT1~CT6)과 미확정 후보를 한 표로 모은 문서다(방향 승인 기록 포함, 발효 아님).
 
 `HASHES.sha256`는 이 폴더 안 모든 파일의 sha256이다. 폴더 안에서 `sha256sum -c HASHES.sha256`로 확인한다.
 
