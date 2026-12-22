@@ -525,8 +525,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -549,15 +549,15 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 3,
-     "lastLineText": "요.",
-     "lastChars": 2,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "붙여 써요.",
+     "lastChars": 5,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0,
@@ -573,8 +573,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 68,
      "lines": 1,
@@ -597,8 +597,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -621,13 +621,13 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 2,
-     "lastLineText": "구를 연결하는 기능이에요.",
-     "lastChars": 12,
+     "lastLineText": "도구를 연결하는 기능이에요.",
+     "lastChars": 13,
      "lastWords": 3,
      "orphan": false,
      "hOverflow": false,
@@ -645,8 +645,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 151,
      "lines": 1,
@@ -1207,8 +1207,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 1,
@@ -1231,8 +1231,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 2,
@@ -1255,8 +1255,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 68,
      "lines": 1,
@@ -1279,8 +1279,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 1,
@@ -1303,13 +1303,13 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 2,
-     "lastLineText": "결하는 기능이에요.",
-     "lastChars": 9,
+     "lastLineText": "연결하는 기능이에요.",
+     "lastChars": 10,
      "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
@@ -1327,8 +1327,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 151,
      "lines": 1,
@@ -1889,8 +1889,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 1,
@@ -1913,8 +1913,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 2,
@@ -1937,8 +1937,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 68,
      "lines": 1,
@@ -1961,8 +1961,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 1,
@@ -1985,13 +1985,13 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 2,
-     "lastLineText": "는 기능이에요.",
-     "lastChars": 7,
+     "lastLineText": "연결하는 기능이에요.",
+     "lastChars": 10,
      "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
@@ -2009,8 +2009,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 151,
      "lines": 1,
@@ -2571,8 +2571,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 1,
@@ -2595,8 +2595,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 2,
@@ -2619,8 +2619,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 68,
      "lines": 1,
@@ -2643,8 +2643,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 1,
@@ -2667,14 +2667,14 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 2,
-     "lastLineText": "이에요.",
-     "lastChars": 4,
-     "lastWords": 1,
+     "lastLineText": "연결하는 기능이에요.",
+     "lastChars": 10,
+     "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
@@ -2691,8 +2691,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 151,
      "lines": 1,
@@ -3253,8 +3253,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -3277,8 +3277,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -3301,8 +3301,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 68,
      "lines": 1,
@@ -3325,8 +3325,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -3349,8 +3349,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -3373,8 +3373,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 151,
      "lines": 1,
@@ -3935,8 +3935,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 1,
@@ -3959,14 +3959,14 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 2,
-     "lastLineText": "써요.",
-     "lastChars": 3,
-     "lastWords": 1,
+     "lastLineText": "붙여 써요.",
+     "lastChars": 5,
+     "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
@@ -3983,8 +3983,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 68,
      "lines": 1,
@@ -4007,8 +4007,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 1,
@@ -4031,8 +4031,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 1,
@@ -4055,8 +4055,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 151,
      "lines": 1,
@@ -4617,8 +4617,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -4641,8 +4641,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -4665,8 +4665,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 68,
      "lines": 1,
@@ -4689,8 +4689,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -4713,8 +4713,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -4737,8 +4737,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 151,
      "lines": 1,
@@ -5299,8 +5299,8 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -5323,13 +5323,13 @@
      "fontSize": "28px",
      "lineHeight": "42px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 5,
-     "lastLineText": "에 붙여 써요.",
-     "lastChars": 6,
+     "lastLineText": "작업에 붙여 써요.",
+     "lastChars": 8,
      "lastWords": 3,
      "orphan": false,
      "hOverflow": false,
@@ -5347,8 +5347,8 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 136,
      "lines": 1,
@@ -5371,8 +5371,8 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -5395,13 +5395,13 @@
      "fontSize": "28px",
      "lineHeight": "42px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 4,
-     "lastLineText": "능이에요.",
-     "lastChars": 5,
+     "lastLineText": "기능이에요.",
+     "lastChars": 6,
      "lastWords": 1,
      "orphan": false,
      "hOverflow": false,
@@ -5419,14 +5419,14 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
-     "lines": 2,
-     "lastLineText": "제) · 준비 중",
-     "lastChars": 6,
-     "lastWords": 4,
+     "lines": 3,
+     "lastLineText": "준비 중",
+     "lastChars": 3,
+     "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
@@ -5981,8 +5981,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -6005,8 +6005,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 3,
@@ -6029,8 +6029,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 78,
      "lines": 1,
@@ -6053,8 +6053,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -6077,8 +6077,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 3,
@@ -6101,8 +6101,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 202,
      "lines": 1,
@@ -6663,8 +6663,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 1,
@@ -6687,8 +6687,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 3,
@@ -6711,8 +6711,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 78,
      "lines": 1,
@@ -6735,8 +6735,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 1,
@@ -6759,15 +6759,15 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 256,
      "lines": 3,
-     "lastLineText": "anything.",
-     "lastChars": 9,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "installing anything.",
+     "lastChars": 19,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0,
@@ -6783,8 +6783,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 202,
      "lines": 1,
@@ -7345,8 +7345,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 1,
@@ -7369,8 +7369,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 2,
@@ -7393,8 +7393,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 78,
      "lines": 1,
@@ -7417,8 +7417,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 1,
@@ -7441,15 +7441,15 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 3,
-     "lastLineText": "anything.",
-     "lastChars": 9,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "installing anything.",
+     "lastChars": 19,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0,
@@ -7465,8 +7465,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 202,
      "lines": 1,
@@ -8027,8 +8027,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 1,
@@ -8051,8 +8051,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 2,
@@ -8075,8 +8075,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 78,
      "lines": 1,
@@ -8099,8 +8099,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 1,
@@ -8123,8 +8123,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 326,
      "lines": 2,
@@ -8147,8 +8147,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 202,
      "lines": 1,
@@ -8709,8 +8709,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -8733,8 +8733,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -8757,8 +8757,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 78,
      "lines": 1,
@@ -8781,8 +8781,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -8805,8 +8805,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 664,
      "lines": 1,
@@ -8829,8 +8829,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 202,
      "lines": 1,
@@ -9391,8 +9391,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 1,
@@ -9415,8 +9415,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 2,
@@ -9439,8 +9439,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 78,
      "lines": 1,
@@ -9463,8 +9463,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 1,
@@ -9487,8 +9487,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 404,
      "lines": 2,
@@ -9511,8 +9511,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 202,
      "lines": 1,
@@ -10073,8 +10073,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -10097,8 +10097,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -10121,8 +10121,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 78,
      "lines": 1,
@@ -10145,8 +10145,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -10169,8 +10169,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 612,
      "lines": 1,
@@ -10193,8 +10193,8 @@
      "fontSize": "12px",
      "lineHeight": "18px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 202,
      "lines": 1,
@@ -10755,8 +10755,8 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -10779,8 +10779,8 @@
      "fontSize": "28px",
      "lineHeight": "42px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 6,
@@ -10803,8 +10803,8 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 156,
      "lines": 1,
@@ -10827,8 +10827,8 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 1,
@@ -10851,8 +10851,8 @@
      "fontSize": "28px",
      "lineHeight": "42px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 7,
@@ -10875,8 +10875,8 @@
      "fontSize": "24px",
      "lineHeight": "36px",
      "fontWeight": "700",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 216,
      "lines": 2,
@@ -11186,7 +11186,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11210,7 +11210,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11234,7 +11234,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11461,14 +11461,14 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 246,
      "lines": 2,
-     "lastLineText": "정리합니다.",
-     "lastChars": 6,
-     "lastWords": 1,
+     "lastLineText": "나눠 정리합니다.",
+     "lastChars": 8,
+     "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
@@ -11546,7 +11546,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11570,7 +11570,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11594,7 +11594,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11916,7 +11916,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11940,7 +11940,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -11964,7 +11964,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -12191,15 +12191,15 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 2,
-     "lastLineText": "다.",
-     "lastChars": 2,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "나눠 정리합니다.",
+     "lastChars": 8,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0,
@@ -12276,7 +12276,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -12300,7 +12300,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -12324,7 +12324,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -12646,7 +12646,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -12670,7 +12670,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -12694,7 +12694,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -12921,8 +12921,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 316,
      "lines": 1,
@@ -13006,7 +13006,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13030,7 +13030,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13054,7 +13054,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13376,7 +13376,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13400,7 +13400,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13424,7 +13424,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13651,8 +13651,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 356,
      "lines": 1,
@@ -13736,7 +13736,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13760,7 +13760,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -13784,7 +13784,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14106,7 +14106,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14130,7 +14130,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14154,7 +14154,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14381,8 +14381,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 694,
      "lines": 1,
@@ -14466,7 +14466,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14490,7 +14490,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14514,7 +14514,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14836,7 +14836,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14860,7 +14860,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -14884,7 +14884,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15111,8 +15111,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 434,
      "lines": 1,
@@ -15196,7 +15196,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15220,7 +15220,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15244,7 +15244,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15566,7 +15566,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15590,7 +15590,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15614,7 +15614,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15841,8 +15841,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 642,
      "lines": 1,
@@ -15926,7 +15926,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15950,7 +15950,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -15974,7 +15974,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -16296,7 +16296,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -16320,7 +16320,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -16344,7 +16344,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -16571,8 +16571,8 @@
      "fontSize": "26px",
      "lineHeight": "38px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 246,
      "lines": 3,
@@ -16656,7 +16656,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -16680,7 +16680,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -16704,7 +16704,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17026,7 +17026,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17050,7 +17050,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17074,7 +17074,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17301,8 +17301,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 246,
      "lines": 2,
@@ -17386,7 +17386,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17410,7 +17410,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17434,7 +17434,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17756,7 +17756,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17780,7 +17780,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -17804,7 +17804,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18031,8 +18031,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 286,
      "lines": 2,
@@ -18116,7 +18116,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18140,7 +18140,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18164,7 +18164,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18486,7 +18486,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18510,7 +18510,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18534,7 +18534,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18761,8 +18761,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 316,
      "lines": 2,
@@ -18846,7 +18846,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18870,7 +18870,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -18894,7 +18894,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19216,7 +19216,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19240,7 +19240,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19264,7 +19264,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19491,8 +19491,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 356,
      "lines": 2,
@@ -19576,7 +19576,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19600,7 +19600,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19624,7 +19624,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19946,7 +19946,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19970,7 +19970,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -19994,7 +19994,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -20221,8 +20221,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 694,
      "lines": 1,
@@ -20306,7 +20306,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -20330,7 +20330,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -20354,7 +20354,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -20676,7 +20676,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -20700,7 +20700,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -20724,7 +20724,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -20951,15 +20951,15 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 434,
      "lines": 2,
-     "lastLineText": "evidence.",
-     "lastChars": 9,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "from evidence.",
+     "lastChars": 13,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0,
@@ -21036,7 +21036,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21060,7 +21060,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21084,7 +21084,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21406,7 +21406,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21430,7 +21430,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21454,7 +21454,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21681,8 +21681,8 @@
      "fontSize": "13px",
      "lineHeight": "19px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 642,
      "lines": 1,
@@ -21766,7 +21766,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21790,7 +21790,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -21814,7 +21814,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -22136,7 +22136,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -22160,7 +22160,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -22184,7 +22184,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -22411,8 +22411,8 @@
      "fontSize": "26px",
      "lineHeight": "38px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 246,
      "lines": 5,
@@ -22496,7 +22496,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -22520,7 +22520,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -22544,7 +22544,7 @@
      "ellipsis": false,
      "clippedChars": 0,
      "textSplit": false,
-     "display": "block"
+     "display": "flex"
     },
     {
      "p": "finance",
@@ -23165,8 +23165,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 1,
@@ -23189,14 +23189,14 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 2,
-     "lastLineText": "있습니다.",
-     "lastChars": 5,
-     "lastWords": 1,
+     "lastLineText": "수 있습니다.",
+     "lastChars": 6,
+     "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
@@ -23751,8 +23751,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 252,
      "lines": 1,
@@ -23775,15 +23775,15 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 252,
      "lines": 2,
-     "lastLineText": "다.",
-     "lastChars": 2,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "수 있습니다.",
+     "lastChars": 6,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0,
@@ -24337,8 +24337,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 282,
      "lines": 1,
@@ -24361,8 +24361,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 282,
      "lines": 1,
@@ -24923,8 +24923,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 322,
      "lines": 1,
@@ -24947,8 +24947,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 322,
      "lines": 1,
@@ -25509,8 +25509,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 660,
      "lines": 1,
@@ -25533,8 +25533,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 660,
      "lines": 1,
@@ -26095,8 +26095,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 400,
      "lines": 1,
@@ -26119,8 +26119,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 400,
      "lines": 1,
@@ -26681,8 +26681,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 608,
      "lines": 1,
@@ -26705,8 +26705,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 608,
      "lines": 1,
@@ -27267,13 +27267,13 @@
      "fontSize": "32px",
      "lineHeight": "48px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 2,
-     "lastLineText": "해 주세요",
-     "lastChars": 4,
+     "lastLineText": "추가해 주세요",
+     "lastChars": 6,
      "lastWords": 2,
      "orphan": false,
      "hOverflow": false,
@@ -27291,8 +27291,8 @@
      "fontSize": "28px",
      "lineHeight": "42px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 3,
@@ -27853,8 +27853,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 1,
@@ -27877,8 +27877,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 2,
@@ -28439,8 +28439,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 252,
      "lines": 1,
@@ -28463,8 +28463,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 252,
      "lines": 2,
@@ -29025,8 +29025,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 282,
      "lines": 1,
@@ -29049,15 +29049,15 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 282,
      "lines": 2,
-     "lastLineText": "events.",
-     "lastChars": 7,
-     "lastWords": 1,
-     "orphan": true,
+     "lastLineText": "planning events.",
+     "lastChars": 15,
+     "lastWords": 2,
+     "orphan": false,
      "hOverflow": false,
      "ellipsis": false,
      "clippedChars": 0,
@@ -29611,8 +29611,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 322,
      "lines": 1,
@@ -29635,8 +29635,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 322,
      "lines": 1,
@@ -30197,8 +30197,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 660,
      "lines": 1,
@@ -30221,8 +30221,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 660,
      "lines": 1,
@@ -30783,8 +30783,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 400,
      "lines": 1,
@@ -30807,8 +30807,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 400,
      "lines": 1,
@@ -31369,8 +31369,8 @@
      "fontSize": "16px",
      "lineHeight": "24px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 608,
      "lines": 1,
@@ -31393,8 +31393,8 @@
      "fontSize": "14px",
      "lineHeight": "21px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 608,
      "lines": 1,
@@ -31955,8 +31955,8 @@
      "fontSize": "32px",
      "lineHeight": "48px",
      "fontWeight": "600",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 2,
@@ -31979,8 +31979,8 @@
      "fontSize": "28px",
      "lineHeight": "42px",
      "fontWeight": "400",
-     "wordBreak": "normal",
-     "overflowWrap": "normal",
+     "wordBreak": "keep-all",
+     "overflowWrap": "break-word",
      "fontLoaded": true,
      "boxWidth": 212,
      "lines": 4,
