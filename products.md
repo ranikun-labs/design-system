@@ -21,8 +21,8 @@
 | Carelog | carelog-fe main `c4d67d49` (2026-11-24 기록) | 위와 같음 | **미적용** (2026-11-24 기준). 2026-12-08에는 main을 확인하지 않아 UNKNOWN | `c4d67d49…` |
 | React 공통 | react-product-foundation main `0b821ea1` | 해당 없음 (Starter 정본. 이관 단계 표기는 옛 설명, 공통 React UI 정본은 이 저장소 `packages/react-ui`) | **미적용** (v1.0.0 표기 없음) | `0b821ea1…` |
 
-- **공통 React UI 게시 상태(`packages/react-ui`):** 0.2.0은 private GitHub Packages에 게시되어 있습니다 [Owner 제공, 2026-12-21 레지스트리 GET 200 기록. 이 세션에서 직접 재확인하지 못함(NOT_RUN). 게시 run ID 미기록]. StateView는 미게시 후보이며 게시는 Owner Gate입니다.
-- **제품별 의존 현황:** Finance·Carelog가 0.1.0 Card를 쓴다는 기록은 있으나, 이 세션의 로컬 체크아웃 `package.json`에서는 `@ranikun-labs/react-ui` 문자열을 확인하지 못했습니다(UNKNOWN). 제품 `package.json`이 정본이며 재확인은 각 제품 Writer 책임입니다. Dev AI `/connect` Pilot 연결 PR 번호는 이 저장소에서 확인하지 못했습니다(UNKNOWN).
+- **공통 React UI 게시 상태(`packages/react-ui`):** 0.3.0은 2026-12-22 private GitHub Packages에 게시되었습니다 [게시 run 50978969771, conclusion success, 원본 main `2492a59`. publish 단계 로그에 `+ @ranikun-labs/react-ui@0.3.0`. 레지스트리 재조회는 이 작업에서 NOT_RUN]. 0.3.0에 `StateView`가 들어 있습니다. 0.2.0은 2026-12-21 게시 [Owner 제공, 레지스트리 GET 200 기록, 게시 run ID 미기록]. 다음 게시와 가시성 변경은 Owner Gate입니다.
+- **제품별 의존 현황(2026-12-22 확인, 제품 저장소 읽기 전용 fetch 후 `origin/dev`의 `package.json`):** Finance `finance-harness-fe` dev `0a731f87f5fc60d13a14b795cf047e246e6358bc`는 `@ranikun-labs/react-ui` `0.1.0`을 씁니다. Carelog `carelog-fe` dev `26765da9f045380a0985e990ff7b3d7cf255fb36`도 `0.1.0`을 씁니다. `oh-my-ai-fe` dev `7b61a2ac98666d4f67e215381a1f5e635053b9dd`(name `react-product-foundation`)에는 이 패키지 의존이 없습니다. 세 제품 모두 0.2.0·0.3.0을 쓰지 않으며 제품 적용은 아직 없습니다. 제품 `package.json`이 정본입니다. Dev AI `/connect` Pilot 연결 PR 번호는 이 저장소에서 확인하지 못했습니다(UNKNOWN).
 
 - **2026-12-08 재확인(읽기 전용):** Finance `origin/dev` `17d0076`(2026-12-08 커밋), Carelog `origin/dev` `ba28587`(2026-12-08 커밋). 두 머리 주석 모두 "Foundation v1.0.0"이고 v1.1.x 표기는 없습니다. 토큰 값 대조와 움직임 토큰(`motion.duration.*`) 적용 여부는 NOT_RUN입니다. 제품 저장소는 수정하지 않았습니다.
 - **Carelog Teal 확정(2026-12-09, Owner):** 브랜드 Teal이 확정됐습니다. 근거는 canon `carelog-architecture` `4e777ac`의 `contracts/carelog-brand-color.md`(PR #14)이고, 구현 기준은 carelog-fe dev `606d3be`입니다. carelog-fe main은 근거로 쓰지 않습니다.
