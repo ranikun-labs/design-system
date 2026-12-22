@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev AI 랜딩 첫 화면 · 후(After) · 후보 사례 (예시, 정본 아님)</title>
+<style>
+/* 색·모서리·간격: pilots/devai-candidate/theme.devai.light.candidate.css 값의 정적 사본.
+   미승인 후보(정본 아님, Owner 승인 전 제품 적용 아님). 새 토큰 없음. 화면 문구는 기존 시안 승인 방향 문구를 그대로 씀. */
+:root{
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-40:40px;--space-48:48px;
+  --radius-badge:6px;--radius-control:10px;--radius-inset:12px;--radius-card:16px;--radius-full:999px;
+  --color-bg-page:#f2f4f6;--color-surface-card:#ffffff;--color-surface-inset:#f2f4f6;--color-surface-control:#e9ecef;
+  --color-text-strong:#191f28;--color-text-body:#333d4b;--color-text-secondary:#4e5968;--color-text-tertiary:#5b6673;
+  --color-line-divider:#e5e8eb;--color-line-border:#d1d6db;--color-line-control:#78838f;
+  --color-brand-strong:#216247;--color-brand-deep:#216247;--color-brand-subtle:#e7ece3;--color-brand-on-strong:#ffffff;
+  --color-status-warning-fg:#8a4a00;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-page);color:var(--color-text-body);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;font-size:15px;line-height:24px;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+.screen{max-width:1024px;margin:0 auto;padding:var(--space-24) var(--space-16) var(--space-40)}
+@media (min-width:1024px){.screen{padding:var(--space-48) var(--space-32) var(--space-48)}}
+.nw{white-space:nowrap}
+
+/* 머리: 기존 시안의 승인 방향 문구와 Badge 유지. Badge는 내용 폭만 */
+.badge{display:inline-flex;align-items:center;align-self:flex-start;min-height:24px;padding:0 var(--space-12);border-radius:var(--radius-full);background:var(--color-brand-subtle);color:var(--color-brand-deep);font-size:13px;line-height:18px;font-weight:700;white-space:nowrap}
+h1{margin:var(--space-16) 0 0;font-size:22px;line-height:30px;font-weight:800;letter-spacing:-0.01em;color:var(--color-text-strong);text-wrap:balance}
+.lead{margin-top:var(--space-12);font-size:16px;line-height:26px;color:var(--color-text-secondary);text-wrap:pretty}
+
+/* 주 행동 1개(채운 브랜드색 면), 보조는 외곽선. 두 버튼 무게 차이 명확. 신청 상태는 주 버튼 바로 아래 */
+.actions{display:flex;flex-direction:column;gap:var(--space-8);margin-top:var(--space-24)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px var(--space-20);border-radius:var(--radius-control);font-size:15px;line-height:22px;font-weight:700;text-align:center;text-decoration:none}
+.btn-primary{background:var(--color-brand-strong);color:var(--color-brand-on-strong)}
+.btn-secondary{background:var(--color-surface-card);color:var(--color-text-strong);border:1px solid var(--color-line-control)}
+.status{margin-top:var(--space-8);font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
+
+/* 증거 영역: 강조는 흰 카드 1겹. 예시 표기 유지, 실제 AI 응답처럼 꾸미지 않음 */
+.evidence{margin-top:var(--space-32);background:var(--color-surface-card);border-radius:var(--radius-card);padding:var(--space-20);border:1px solid var(--color-line-divider)}
+.evidence-tag{font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
+.evidence ul{margin-top:var(--space-12)}
+.evidence li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-12) 0;border-top:1px solid var(--color-line-divider)}
+.evidence li:first-child{border-top:0}
+.evidence .k{font-size:15px;line-height:22px;font-weight:700;color:var(--color-text-strong)}
+.evidence .v{font-size:14px;line-height:20px;color:var(--color-text-secondary)}
+
+/* 아래 한 구역: 실제 업무 예시(예시 표기). 같은 카드 체계, 중첩 없음 */
+.zone{margin-top:var(--space-32)}
+.zone-title{font-size:18px;line-height:26px;font-weight:700;color:var(--color-text-strong)}
+.zone-list{margin-top:var(--space-12);background:var(--color-surface-card);border-radius:var(--radius-card);border:1px solid var(--color-line-divider)}
+.zone-list li{padding:var(--space-16) var(--space-20)}
+.zone-list li+li{border-top:1px solid var(--color-line-divider)}
+.zone-list .tag{font-size:13px;line-height:18px;font-weight:700;color:var(--color-brand-deep)}
+.zone-list .t{margin-top:var(--space-4);font-size:15px;line-height:22px;font-weight:700;color:var(--color-text-strong)}
+.zone-list .q{margin-top:var(--space-4);font-size:14px;line-height:20px;color:var(--color-text-secondary)}
+
+@media (min-width:1024px){
+  .screen{min-height:800px}
+  .zone{margin-top:56px}
+  h1{font-size:36px;line-height:44px}
+  .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-40);align-items:start}
+  .actions{flex-direction:row;flex-wrap:wrap}
+  .btn{min-width:180px}
+  .status{width:100%}
+  .zone-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zone-list li{padding:var(--space-20)}
+  .zone-list li+li{border-top:0;border-left:1px solid var(--color-line-divider)}
+}
+</style>
+</head>
+<body>
+<main class="screen" aria-label="Dev AI 랜딩 첫 화면 후보(예시)">
+  <div class="hero">
+    <div>
+      <span class="badge">무료 Open Beta</span>
+      <h1><span class="nw">AI와 일하는 방법을,</span><br><span class="nw">더 명확하게.</span></h1>
+      <p class="lead">Dev AI는 평소 쓰는 AI에 업무 지식, 진행 절차, 확인 기준을 연결해요.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#apply">베타 신청 안내</a>
+        <a class="btn btn-secondary" href="#guide">사용 가이드 보기</a>
+      </div>
+      <p class="status">신청 접수 준비 중</p>
+    </div>
+    <section class="evidence" aria-label="Dev AI가 연결하는 것(예시)">
+      <p class="evidence-tag">예시 · 실제 AI 응답 아님</p>
+      <ul>
+        <li><span class="k">업무 지식</span><span class="v">프로젝트 용어와 정해 둔 결정 사항을 AI가 함께 읽어요.</span></li>
+        <li><span class="k">진행 절차</span><span class="v">정해 둔 작업 순서대로 다음 단계를 안내해요.</span></li>
+        <li><span class="k">확인 기준</span><span class="v">완료 기준에 맞춰 결과를 점검해요.</span></li>
+      </ul>
+    </section>
+  </div>
+  <section class="zone" aria-label="실제 업무 예시(예시)">
+    <h2 class="zone-title">이렇게 쓸 수 있어요</h2>
+    <ul class="zone-list">
+      <li><p class="tag">보고서 정리</p><p class="t">결론과 핵심부터 정리하기</p><p class="q">“이 보고서를 결론과 핵심부터 정리해 줘.”</p></li>
+      <li><p class="tag">문서 작성</p><p class="t">읽기 쉬운 한국어로 다듬기</p><p class="q">“이 글을 처음 읽는 사람도 이해할 수 있게 다듬어 줘.”</p></li>
+      <li><p class="tag">개발 착수</p><p class="t">구현 전에 확인할 것</p><p class="q">“이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.”</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

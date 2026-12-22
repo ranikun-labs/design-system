@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-product="finance" data-mode="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance 검토 홈 (/app) Before / After 재현 시안</title>
+<link rel="stylesheet" href="../responsive/tokens.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+/* 화면별 Before / After 스타일 (값 출처는 notes의 타이포 절에 명시) */
+</style>
+<script>
+// 언어 전환: 해시(#ko · #en)로 data-lang을 바꾼다. 측정 스크립트도 같은 방식으로 쓴다.
+(function () {
+  function apply() { document.documentElement.setAttribute('data-lang', location.hash.slice(1) === 'en' ? 'en' : 'ko'); }
+  apply(); window.addEventListener('hashchange', apply);
+})();
+</script>
+</head>
+<body>
+<header class="intro">
+<p class="intro-title">Finance 검토 홈 (/app) Before / After 재현 시안</p>
+<p>대표 화면 2: Finance 검토 홈. 법적·정책 문구는 원문 그대로 유지한다(변경 불가).</p>
+<p>재현 시안이다. 실제 제품 화면이 아니며, 측정은 Chromium 한 엔진에서만 했다.</p>
+<p><a href="#ko">한국어 보기</a> · <a href="#en">English 보기 (시안 번역, 제품 영문 아님 — 화면별 노트 참조)</a> · <a href="index.html">목차</a></p>
+</header>
+<main class="compare">
+<section class="col before" aria-label="Before">
+<p class="col-tag">Before · 현재 문구와 현재 스타일 재현 (근사)</p>
+<div class="screen finance-screen before-screen">
+
+<div class="eyebrow"><span class="ko t" data-m data-p="finance" data-c="eyebrow" data-v="before" data-l="ko">검토</span><span class="en t" data-m data-p="finance" data-c="eyebrow" data-v="before" data-l="en">Review</span></div>
+<h1 class="fh1"><span class="ko t" data-m data-p="finance" data-c="h1" data-v="before" data-l="ko">지금 판단하려는 것을 검토해 보세요</span><span class="en t" data-m data-p="finance" data-c="h1" data-v="before" data-l="en">Review what you are deciding now</span></h1>
+<div class="desc"><span class="ko t legal" data-m data-p="finance" data-c="desc" data-v="before" data-l="ko">사겠다/팔겠다는 답을 드리지 않습니다. 확인해야 할 것, 근거 있는 사실, 아직 모르는 것을 정리해 드립니다.</span><span class="en t legal" data-m data-p="finance" data-c="desc" data-v="before" data-l="en">I won’t tell you to buy or sell. I’ll organize what to check, evidence-based facts, and what is still unknown.</span></div>
+<div class="qlabel"><span class="ko t" data-m data-p="finance" data-c="label" data-v="before" data-l="ko">내가 한 질문</span><span class="en t" data-m data-p="finance" data-c="label" data-v="before" data-l="en">My question</span></div>
+<div class="qbox"><div class="qph"><span class="ko t" data-m data-p="finance" data-c="placeholder" data-v="before" data-l="ko">예) 보유 중인 반도체 ETF를 지금 추가 매수해도 될까?</span><span class="en t" data-m data-p="finance" data-c="placeholder" data-v="before" data-l="en">e.g. Should I add to my semiconductor ETF position now?</span></div></div>
+<div class="helper"><span class="ko t" data-m data-p="finance" data-c="helper" data-v="before" data-l="ko">질문을 그대로 남기면 확인 항목과 근거를 나눠 정리합니다.</span><span class="en t" data-m data-p="finance" data-c="helper" data-v="before" data-l="en">Keep your question intact while the review separates checks from evidence.</span></div>
+<div class="cta-wrap"><div class="ko t cta" data-m data-p="finance" data-c="cta" data-v="before" data-l="ko">검토 시작 →</div><div class="en t cta" data-m data-p="finance" data-c="cta" data-v="before" data-l="en">Start review →</div></div>
+<div class="ex-head"><span class="ko t" data-m data-p="finance" data-c="ex-head" data-v="before" data-l="ko">이런 질문으로 시작해 보세요</span><span class="en t" data-m data-p="finance" data-c="ex-head" data-v="before" data-l="en">Try a question like this</span></div>
+<div class="examples">
+<div class="ex"><div class="ko t ex-t" data-m data-p="finance" data-c="ex-etf" data-v="before" data-l="ko"><span class="ex-s">보유 중인 반도체 ETF를 지금 추가 매수해도 될까?</span></div><div class="en t ex-t" data-m data-p="finance" data-c="ex-etf" data-v="before" data-l="en"><span class="ex-s">Should I add to my semiconductor ETF position now?</span></div></div>
+<div class="ex"><div class="ko t ex-t" data-m data-p="finance" data-c="ex-earn" data-v="before" data-l="ko"><span class="ex-s">이번 분기 실적 전망에서 먼저 확인할 것은 무엇일까?</span></div><div class="en t ex-t" data-m data-p="finance" data-c="ex-earn" data-v="before" data-l="en"><span class="ex-s">What should I check first in this quarter’s earnings outlook?</span></div></div>
+<div class="ex"><div class="ko t ex-t" data-m data-p="finance" data-c="ex-loss" data-v="before" data-l="ko"><span class="ex-s">손실 중인 종목을 계속 보유할 때 어떤 근거를 확인해야 할까?</span></div><div class="en t ex-t" data-m data-p="finance" data-c="ex-loss" data-v="before" data-l="en"><span class="ex-s">What evidence should I check before holding a losing position?</span></div></div>
+</div>
+<div class="policy"><span class="ko t legal" data-m data-p="finance" data-c="policy" data-v="before" data-l="ko">검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다. 확인하지 못한 내용은 모르는 것으로 남깁니다.</span><span class="en t legal" data-m data-p="finance" data-c="policy" data-v="before" data-l="en">A review does not provide buy/sell recommendations or return predictions. Anything not verified remains unknown.</span></div>
+<div class="recent-h"><span class="ko t" data-m data-p="finance" data-c="recent-head" data-v="before" data-l="ko">최근 기록</span><span class="en t" data-m data-p="finance" data-c="recent-head" data-v="before" data-l="en">Recent records</span></div>
+<div class="rec">
+<div class="rec-title"><span class="ko t dyn-val" data-m data-p="finance" data-c="dyn-record" data-v="before" data-l="ko">가상 기록: 보유 중인 가상 반도체 펀드 SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02 평가 변동 확인 질문</span><span class="en t dyn-val" data-m data-p="finance" data-c="dyn-record" data-v="before" data-l="en">Sample record: review of the value change of the sample semiconductor fund SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02</span></div>
+<div class="rec-amt"><span class="ko t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="before" data-l="ko">가상 금액 ₩1,234,567,890,123,456원 (테스트 값)</span><span class="en t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="before" data-l="en">Sample amount ₩1,234,567,890,123,456 (test value)</span></div>
+</div>
+</div>
+</section>
+<section class="col after" aria-label="After">
+<p class="col-tag">After · 콘텐츠 설계 체계 적용 (후보 규칙)</p>
+<div class="screen finance-screen after-screen">
+
+<div class="eyebrow"><span class="ko t" data-m data-p="finance" data-c="eyebrow" data-v="after" data-l="ko">검토</span><span class="en t" data-m data-p="finance" data-c="eyebrow" data-v="after" data-l="en">Review</span></div>
+<h1 class="fh1"><span class="ko t" data-m data-p="finance" data-c="h1" data-v="after" data-l="ko">지금 판단하려는 것, 먼저 검토해 보세요</span><span class="en t" data-m data-p="finance" data-c="h1" data-v="after" data-l="en">Start by reviewing what you are deciding now</span></h1>
+<div class="desc"><span class="ko t legal" data-m data-p="finance" data-c="desc" data-v="after" data-l="ko">사겠다/팔겠다는 답을 드리지 않습니다. 확인해야 할 것, 근거 있는 사실, 아직 모르는 것을 정리해 드립니다.</span><span class="en t legal" data-m data-p="finance" data-c="desc" data-v="after" data-l="en">I won’t tell you to buy or sell. I’ll organize what to check, evidence-based facts, and what is still unknown.</span></div>
+<div class="qlabel"><span class="ko t" data-m data-p="finance" data-c="label" data-v="after" data-l="ko">내가 한 질문</span><span class="en t" data-m data-p="finance" data-c="label" data-v="after" data-l="en">My question</span></div>
+<div class="qbox"><div class="qph"><span class="ko t" data-m data-p="finance" data-c="placeholder" data-v="after" data-l="ko">예) 보유 중인 반도체 ETF를 지금 추가 매수해도 될까?</span><span class="en t" data-m data-p="finance" data-c="placeholder" data-v="after" data-l="en">e.g. Should I add to my semiconductor ETF position now?</span></div></div>
+<div class="helper"><span class="ko t" data-m data-p="finance" data-c="helper" data-v="after" data-l="ko">질문을 그대로 남기면 확인 항목과 근거를 나눠 정리합니다.</span><span class="en t" data-m data-p="finance" data-c="helper" data-v="after" data-l="en">Keep your question intact while the review separates checks from evidence.</span></div>
+<div class="cta-wrap"><div class="ko t cta" data-m data-p="finance" data-c="cta" data-v="after" data-l="ko">검토 시작 →</div><div class="en t cta" data-m data-p="finance" data-c="cta" data-v="after" data-l="en">Start review →</div></div>
+<div class="ex-head"><span class="ko t" data-m data-p="finance" data-c="ex-head" data-v="after" data-l="ko">이런 질문으로 시작해 보세요</span><span class="en t" data-m data-p="finance" data-c="ex-head" data-v="after" data-l="en">Try a question like this</span></div>
+<div class="examples">
+<div class="ex"><div class="ko t ex-t" data-m data-p="finance" data-c="ex-etf" data-v="after" data-l="ko"><span class="ex-s">보유 중인 반도체 ETF를 지금 <span class="ku">추가 매수해도 될까?</span></span></div><div class="en t ex-t" data-m data-p="finance" data-c="ex-etf" data-v="after" data-l="en"><span class="ex-s">Should I add to my semiconductor ETF position now?</span></div></div>
+<div class="ex"><div class="ko t ex-t" data-m data-p="finance" data-c="ex-earn" data-v="after" data-l="ko"><span class="ex-s">이번 분기 실적 전망에서 먼저 확인할 것은 <span class="ku">무엇일까?</span></span></div><div class="en t ex-t" data-m data-p="finance" data-c="ex-earn" data-v="after" data-l="en"><span class="ex-s">What should I check first in this quarter’s earnings outlook?</span></div></div>
+<div class="ex"><div class="ko t ex-t" data-m data-p="finance" data-c="ex-loss" data-v="after" data-l="ko"><span class="ex-s">손실 중인 종목을 계속 보유할 때 어떤 근거를 <span class="ku">확인해야 할까?</span></span></div><div class="en t ex-t" data-m data-p="finance" data-c="ex-loss" data-v="after" data-l="en"><span class="ex-s">What evidence should I check before holding a losing position?</span></div></div>
+</div>
+<div class="policy"><span class="ko t legal" data-m data-p="finance" data-c="policy" data-v="after" data-l="ko">검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다. 확인하지 못한 내용은 <span class="ku">모르는 것으로</span> 남깁니다.</span><span class="en t legal" data-m data-p="finance" data-c="policy" data-v="after" data-l="en">A review does not provide buy/sell recommendations or return predictions. Anything not verified remains unknown.</span></div>
+<div class="recent-h"><span class="ko t" data-m data-p="finance" data-c="recent-head" data-v="after" data-l="ko">최근 기록</span><span class="en t" data-m data-p="finance" data-c="recent-head" data-v="after" data-l="en">Recent records</span></div>
+<div class="rec">
+<div class="rec-title"><span class="ko t dyn-val" data-m data-p="finance" data-c="dyn-record" data-v="after" data-l="ko">가상 기록: 보유 중인 가상 반도체 펀드 SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02 평가 변동 확인 질문</span><span class="en t dyn-val" data-m data-p="finance" data-c="dyn-record" data-v="after" data-l="en">Sample record: review of the value change of the sample semiconductor fund SAMPLE-SEMI-2026-REBAL-ARCHIVE-VERSION-02</span></div>
+<div class="rec-amt"><span class="ko t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="after" data-l="ko">가상 금액 <span class="amt">₩1,234,567,890,123,456원</span> <span class="nw">(테스트 값)</span></span><span class="en t dyn-val" data-m data-p="finance" data-c="dyn-amount" data-v="after" data-l="en">Sample amount <span class="amt">₩1,234,567,890,123,456</span> <span class="nw">(test value)</span></span></div>
+</div>
+</div>
+</section>
+</main>
+<aside class="notes">
+
+<div class="note">
+<h2>Finance 검토 홈 (/app) — Before / After 시안 노트</h2>
+<p><span class="tag">변경 불가 표시</span> 설명 문구(desc), 정책 고지(policy), 예시 질문 3개의 문구는 <b>원문 그대로</b>다. 법적·정책 문구 변경 불가. 이 시안은 화면 배치와 타이포만 바꾼다.</p>
+<p><span class="tag">근거</span> <code>src/pages/HomePage.tsx</code>, <code>src/i18n/messages/ko.ts</code>·<code>en.ts</code>의 <code>app.home.*</code>. 색은 토큰 근사다. 실제 금융 정보가 아니고 모든 금액·종목·기록은 가상 값이다.</p>
+<h3>사용자 목적과 메시지 전략</h3>
+<ul>
+<li>목적: 판단 전 확인할 것을 질문 하나로 정리한다. 추천이나 예측을 얻는 화면이 아니다.</li>
+<li>메시지 순서: 무엇을 할 수 있는지(h1) → 어떻게 정리하는지(설명, 정책 원문 유지) → 질문 입력 → 예시 → 최근 기록.</li>
+</ul>
+<h3>기존 문구의 문제와 개선 이유</h3>
+<ul>
+<li>h1 "지금 판단하려는 것을 검토해 보세요": 30px 굵은 2줄 제목이 320에서 마지막 줄이 짧아지기 쉽다. After는 "먼저"를 넣어 줄 길이를 고른다. <b>카피 변경은 Owner 결정 후보</b>(정책 검토 대상 화면이라 최종 문구는 법무·정책 검토가 필요하다).</li>
+<li>desc·policy: 정책 원문이다. 줄 수는 바뀌지만 문장은 바꾸지 않는다.</li>
+<li>CTA "검토 시작 →": 라벨 유지. 높이만 고정에서 최소 높이로 바꿨다.</li>
+</ul>
+<h3>타이포·굵기·강조·위치·간격</h3>
+<ul>
+<li>Before h1: 30px, 굵기 800, 줄간 1.25, 자간 -0.025em (현재 <code>text-3xl font-extrabold</code>).</li>
+<li>After h1: page-title 24/32, 굵기 700, 줄바꿈 keep-all + break-word + balance. 토큰 role은 <code>tokens.css</code>의 <code>--type-page-title-*</code>를 쓴다.</li>
+<li>강조: 제목은 굵기 하나. CTA는 solid 1개. 예시 질문은 면(outline) 버튼으로 주 행동보다 약하게 둔다.</li>
+<li>간격: 제목→설명 6~10px, 설명→질문 라벨 16px, 예시 블록 위 20px.</li>
+</ul>
+<h3>모바일·웹 배치 차이</h3>
+<ul>
+<li>모바일: 질문 입력, 예시 3개, CTA가 세로 한 줄. 예시 버튼 최소 44px.</li>
+<li>웹(1024 이상): 시안 비교 레이아웃은 2열이다. 실제 화면은 입력·예시·기록이 한 열에 있다(시안은 단순화).</li>
+</ul>
+<h3>고립·잘림·말줄임 대응</h3>
+<ul>
+<li>말줄임 없음: 예시 질문과 기록 제목은 줄을 늘린다(시스템 문구 말줄임 금지).</li>
+<li>긴 식별자(기록 제목의 펀드 코드)만 <code>overflow-wrap: anywhere</code>.</li>
+<li>고립: 카피를 먼저 고치고, <code>text-wrap: balance</code>는 제목에만 쓴다.</li>
+</ul>
+<h3>KO·EN·긴 동적 문자열</h3>
+<ul>
+<li>EN은 <code>en.ts</code> 원문을 썼다(시안 번역이 아니다). h1 EN "Start by reviewing..."만 시안 후보 문구다.</li>
+<li>긴 동적 값: 가상의 긴 기록 제목(펀드 코드 포함)과 가상의 긴 금액 라벨. 실제 정보가 아니다.</li>
+</ul>
+</div>
+</aside>
+<style>
+
+/* Before: HomePage.tsx 클래스 값 재현 (h1 text-3xl 30px/1.25 800, 줄바꿈 [overflow-wrap:anywhere], 설명 14px/24px) */
+.before .fh1 { font-size: 30px; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; overflow-wrap: anywhere; margin: 6px 0 10px; }
+.before .desc { font-size: 14px; line-height: 24px; overflow-wrap: anywhere; }
+.before .examples .ex-t { font-size: 14px; line-height: 20px; min-height: 44px; padding: 12px 16px; overflow-wrap: anywhere; }
+.before .cta { min-height: 48px; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
+.before .dyn-val { overflow-wrap: anywhere; font-size: 14px; line-height: 20px; }
+.before .policy { font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+/* After: 후보 규칙. h1 page-title 24/32 700, 본문 keep-all, 식별자만 anywhere. 법적 문구는 그대로 */
+.after .fh1 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.48px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; margin: 6px 0 10px; }
+.after .desc { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .examples .ex-t { font-size: 14px; line-height: 21px; min-height: 44px; padding: 12px 16px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .cta { min-height: 48px; height: auto; font-size: 15px; font-weight: 700; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
+.after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .helper .t, .after .desc .t, .after .cta .t { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+/* 5차: 예시 placeholder도 어절 단위 줄바꿈("될 / 까?" 분리 방지). 문구 불변 */
+.after .qph .t { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+/* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular). 문구 불변. (4차에서 쉼표 뒤 줄바꿈 기회는 제거했다) */
+.after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
+/* 4차: 금액은 한 줄에 들어가면 끊지 않는다. 320×200%처럼 들어갈 줄이 없을 때만 줄 안에서 끊긴다(media query 대신 실효 폭 기준). 괄호 구절은 nowrap */
+.after .rec-amt .amt { overflow-wrap: anywhere; }
+.after .rec-amt .nw { white-space: nowrap; }
+/* 3차: 320~389 구간 제목 22/30 = page-title compact 값(responsive-content-layout §3.2). Owner 확인 필요 */
+@media (max-width: 389px) { .after .fh1 { font-size: 22px; line-height: 30px; } }
+/* 공통 장치 */
+.eyebrow .t { font-size: 12px; line-height: 18px; font-weight: 700; color: var(--color-brand-deep); letter-spacing: 0.04em; }
+.fh1 { color: var(--color-text-strong); }
+.desc { color: var(--color-text-secondary); margin-top: 6px; }
+.qlabel .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 16px; }
+.qbox { margin-top: 6px; border: 1px solid var(--color-line-control); border-radius: var(--radius-control); background: var(--color-surface-card); min-height: 64px; padding: 12px; }
+.qph .t { font-size: 14px; line-height: 21px; color: var(--color-text-tertiary); }
+.helper .t { font-size: 13px; line-height: 19px; color: var(--color-text-secondary); margin-top: 6px; }
+.cta-wrap { margin-top: 12px; }
+.cta { display: flex; align-items: center; justify-content: center; background: var(--color-brand-strong); color: var(--color-brand-on-strong); border-radius: var(--radius-control); padding: 12px 16px; box-sizing: border-box; text-align: center; }
+.ex-head .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
+.examples { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.examples .ex-t { border: 1px solid var(--color-line-divider); border-radius: var(--radius-control); background: var(--color-surface-card); color: var(--color-text-strong); display: flex; align-items: center; }
+/* 5차: .ex-t는 flex 유지(세로 가운데). 문구 전체를 .ex-s 한 span으로 감싸 flex 자식을 1개로 만든다. 의미 묶음 .ku는 그 span 안에만 둔다. */
+.examples .ex-s { display: block; min-width: 0; }
+.policy { margin-top: 16px; padding: 12px; border-radius: var(--radius-control); background: var(--color-surface-inset); color: var(--color-text-secondary); }
+.recent-h .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
+.rec { margin-top: 8px; border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px; }
+.rec-title .t { font-size: 14px; font-weight: 600; color: var(--color-text-strong); }
+.rec-amt .t { font-size: 13px; color: var(--color-text-secondary); margin-top: 6px; }
+.legal { }
+
+</style>
+</body>
+</html>

@@ -1,0 +1,22 @@
+A 주 #216247 / 흰 글자 7.23
+A 주 #216247 / paper 위 비텍스트 6.67
+A hero Lime버튼 #e0f4a5 / dark 글자 12.16
+A dark #162e25 / 흰 14.47
+A muted #53645c / paper 5.79
+A on-dark-muted #c5d7cc / dark 9.62
+B 주 #16191a / 흰 17.68
+B muted #5c6466 / 흰 6.05
+B edge #7a8284 / 흰(입력 테두리) 3.92
+C 주 #216247 / 흰 7.23
+C muted #56635d / #fbfbf8 6.07
+C Lime #e0f4a5 / dark 12.16
+C Lime마커 위 ink #18221e 13.72
+공통 edge #7c8a83 / 흰 3.61
+공통 edge #7c8a83 / #f6f6f1 3.33
+danger #b42318 / #fdecea 5.75
+warn #8a4b00 / #fff1d6 6.09
+ok #1b6b42 / #e4f2ea 5.63
+현행 파랑 #3182f6 / 흰 3.71
+현행 파랑 위 어두운 글자 #191f28 4.46
+A/C 주색 #216247 / 어두운 글자 #fff 대신 #172520 2.20
+B 주 어두운 글자 대체 #16191a on #e0f4a5? 14.86

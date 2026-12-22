@@ -1,0 +1,112 @@
+/* 공통 의미색(세 방향 동일, 흰 배경 대비 4.5:1 이상으로 설계) */
+.frame{--danger:#b42318;--danger-soft:#fdecea;--ok:#1b6b42;--ok-soft:#e4f2ea;--warn:#8a4b00;--warn-soft:#fff1d6;--dis-bg:#ecefed;--dis-ink:#6f7873}
+/* ===== A Heritage — 출처: product-tokens.css(.beta-landing) 값 그대로 ===== */
+.frame[data-d=A]{--bg:#f6f6f1;--surface:#fff;--ink:#172520;--muted:#53645c;--line:#dce3dc;--edge:#7c8a83;--pri:#216247;--pri-h:#1a4f3a;--on-pri:#fff;--soft:#eef2ea;--soft-h:#e3e9df;--acc:#e0f4a5;--dark:#162e25;--link:#216247;--ring:#216247;--ring-soft:rgba(33,98,71,.25);--r:14px;--hw:800;--hero-sub:#c5d7cc;--shadow:0 1px 2px rgba(23,37,32,.06),0 8px 24px rgba(23,37,32,.07)}
+[data-d=A] .nav{background:var(--surface)}
+[data-d=A] .hero{background:var(--dark);color:#fff}
+[data-d=A] .hero h1 em{font-style:normal;color:var(--acc)}
+[data-d=A] .hero .pill{background:var(--acc);color:var(--dark)}
+[data-d=A] .hero .btn.pri{background:var(--acc);color:var(--dark)}
+[data-d=A] .hero .btn.pri:hover{background:#d3eb8d}
+[data-d=A] .hero .btn.sec{background:transparent;color:#fff;border-color:#4d6b5d}
+[data-d=A] .hero .btn.sec:hover{background:#21402f}
+[data-d=A] .hero .btn:focus-visible{outline-color:var(--acc)}
+[data-d=A] .flow{box-shadow:var(--shadow)}
+[data-d=A] .flow li b{background:var(--soft);color:var(--pri)}
+[data-d=A] .sect.alt{background:var(--soft)}
+[data-d=A] .ex,[data-d=A] .feat,[data-d=A] .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+[data-d=A] .feat .ico{background:var(--acc);color:var(--dark)}
+[data-d=A] .betaband{background:var(--soft);border-top:1px solid var(--line)}
+[data-d=A] .auth.card,[data-d=A] .pg.card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:36px}
+[data-d=A] .pg.card{max-width:760px}
+[data-d=A] .page{background:var(--bg)}
+[data-d=A] .auth.card{max-width:520px}
+@container (max-width:700px){[data-d=A] .auth.card,[data-d=A] .pg.card{padding:22px 18px;border-radius:var(--r)}}
+[data-d=A] .setcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:4px 24px;box-shadow:var(--shadow);margin-bottom:16px}
+[data-d=A] .setcard .row:first-of-type{border-top:0}
+[data-d=A] .stbox{border:1px solid var(--line);box-shadow:var(--shadow)}
+[data-d=A] .sheetcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+[data-d=A] .mark{background:var(--dark);color:var(--acc)}
+
+/* ===== B Modern — 중립 기반. 강조색은 '예시'만, 확정 안 함. 주 버튼은 잉크(near-black) ===== */
+.frame[data-d=B]{--bg:#fff;--surface:#fff;--ink:#16191a;--muted:#5c6466;--line:#e4e7e8;--edge:#7a8284;--pri:#16191a;--pri-h:#2e3537;--on-pri:#fff;--soft:#f3f4f4;--soft-h:#e9ebeb;--acc:#16191a;--dark:#16191a;--link:#16191a;--ring:#16191a;--ring-soft:rgba(22,25,26,.2);--r:10px;--hw:700;--hero-sub:#5c6466}
+[data-d=B] .hero{padding:96px 0 88px}
+[data-d=B] .hero h1{font-size:64px;line-height:1.12;letter-spacing:-.045em;max-width:12em}
+[data-d=B] .heroin{grid-template-columns:1.25fr .75fr;align-items:end}
+@container (max-width:900px){[data-d=B] .heroin{grid-template-columns:1fr}[data-d=B] .hero h1{font-size:46px}}
+@container (max-width:700px){[data-d=B] .hero{padding:44px 0 40px}[data-d=B] .hero h1{font-size:36px}}
+[data-d=B] .hero .pill{padding:0;min-height:0;color:var(--muted);font-weight:600;letter-spacing:.01em}
+[data-d=B] .flow{background:transparent;padding:0;border-radius:0}
+[data-d=B] .flow .q{font-size:15px;color:var(--muted);font-weight:500}
+[data-d=B] .flow li{padding:12px 0;border-top:1px solid var(--line)}
+[data-d=B] .flow li b{background:none;color:var(--muted);width:auto;font-weight:600;font-variant-numeric:tabular-nums}
+[data-d=B] .sect{padding:80px 0}
+[data-d=B] .sect h2{font-size:34px}
+[data-d=B] .grid3,[data-d=B] .steps{gap:0 40px}
+[data-d=B] .ex,[data-d=B] .step{border-top:1px solid var(--ink);padding-top:18px}
+[data-d=B] .grid4{grid-template-columns:1fr;gap:0}
+[data-d=B] .feat{display:grid;grid-template-columns:72px 220px 1fr;gap:16px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
+[data-d=B] .feat .ico{background:none;width:auto;height:auto;margin:0;color:var(--muted);justify-self:start;display:block}
+[data-d=B] .feat h3{margin:0}
+@container (max-width:900px){[data-d=B] .feat{grid-template-columns:32px 1fr;}[data-d=B] .feat p{grid-column:2}}
+[data-d=B] .betaband{background:var(--soft);margin:0 40px;border-radius:20px;padding:44px 0}
+@container (max-width:700px){[data-d=B] .betaband{margin:0 16px;padding:32px 0}}
+[data-d=B] .foot{border-top:0}
+[data-d=B] .badge{background:transparent;padding:0;gap:6px}
+[data-d=B] .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+[data-d=B] .badge.mute{box-shadow:none}
+[data-d=B] .pg,[data-d=B] .auth{max-width:520px}
+[data-d=B] .pg{max-width:720px}
+[data-d=B] .card{background:var(--soft)}
+[data-d=B] .setcard{margin-bottom:8px}
+[data-d=B] .stbox{background:var(--soft)}
+[data-d=B] .sheetcard{background:var(--soft);border-radius:var(--r);padding:20px}
+[data-d=B] .btn{font-weight:500}
+[data-d=B] .nav{border-bottom-color:transparent}
+[data-d=B] .mark{border-radius:50%;width:22px;height:22px}
+
+/* ===== C Refined Identity — 녹색 정체성 계승, 면적은 줄이고 한 곳에 집중. Lime은 마커 1곳 ===== */
+.frame[data-d=C]{--bg:#fbfbf8;--surface:#fff;--ink:#18221e;--muted:#56635d;--line:#e3e7e1;--edge:#7c8a83;--pri:#216247;--pri-h:#1a5139;--on-pri:#fff;--soft:#f1f4ee;--soft-h:#e7ece3;--acc:#e0f4a5;--dark:#162e25;--link:#216247;--ring:#216247;--ring-soft:rgba(33,98,71,.22);--r:12px;--hw:700;--hero-sub:#56635d}
+[data-d=C] .nav{border-bottom-color:transparent}
+[data-d=C] .hero{padding:88px 0 80px}
+[data-d=C] .hero h1{font-size:56px;letter-spacing:-.045em;line-height:1.16}
+[data-d=C] .hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--acc) 62% 94%,transparent 94%);padding:0 .06em}
+@container (max-width:900px){[data-d=C] .hero h1{font-size:44px}}
+@container (max-width:700px){[data-d=C] .hero{padding:40px 0 44px}[data-d=C] .hero h1{font-size:34px}}
+[data-d=C] .hero .pill{background:var(--soft);color:var(--pri);box-shadow:inset 0 0 0 1px var(--line)}
+[data-d=C] .flow{border:1px solid var(--line);box-shadow:none}
+[data-d=C] .flow li b{background:var(--soft);color:var(--pri)}
+[data-d=C] .grid3{gap:0;border-top:1px solid var(--line)}
+[data-d=C] .ex{padding:24px 28px 8px 0}
+@container (max-width:900px){[data-d=C] .ex{border-bottom:1px solid var(--line);padding:20px 0}}
+[data-d=C] .grid4{gap:0;border:1px solid var(--line);border-radius:calc(var(--r) + 4px);background:var(--surface);overflow:hidden}
+[data-d=C] .feat{padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+[data-d=C] .grid4 .feat:nth-child(2n){border-right:0}[data-d=C] .grid4 .feat:nth-child(n+3){border-bottom:0}
+@container (max-width:900px){[data-d=C] .grid4 .feat{border-right:0}[data-d=C] .grid4 .feat:nth-child(n+3){border-bottom:1px solid var(--line)}[data-d=C] .grid4 .feat:last-child{border-bottom:0}}
+[data-d=C] .feat .ico{background:var(--soft);color:var(--pri);border-radius:50%}
+[data-d=C] .steps{gap:32px}
+[data-d=C] .step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--pri)}
+[data-d=C] .betaband{background:var(--dark);color:#fff;margin:0 40px 40px;border-radius:24px;padding:48px 0}
+@container (max-width:700px){[data-d=C] .betaband{margin:0 16px 24px;padding:32px 0;border-radius:20px}}
+[data-d=C] .betaband p{color:#c5d7cc}
+[data-d=C] .betaband .btn.pri{background:var(--acc);color:var(--dark)}
+[data-d=C] .betaband .btn:focus-visible{outline-color:var(--acc)}
+[data-d=C] .auth{max-width:none;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+[data-d=C] .auth .authL{padding-top:24px}
+[data-d=C] .auth .authR{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:32px}
+@container (max-width:900px){[data-d=C] .auth{grid-template-columns:1fr;gap:28px;max-width:520px;margin:0 auto}[data-d=C] .auth .authL{padding-top:0}[data-d=C] .auth .authR{padding:22px 18px}}
+[data-d=C] .setcard{background:var(--surface);border:1px solid var(--line);border-radius:calc(var(--r) + 4px);padding:0 24px;margin-bottom:16px}
+[data-d=C] .setcard .row:first-of-type{border-top:0}
+[data-d=C] .stbox{border:1px solid var(--line)}
+[data-d=C] .sheetcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+[data-d=C] .badge.ok,[data-d=C] .badge.warn,[data-d=C] .badge.err{background:transparent;padding:0}
+[data-d=C] .btn{font-weight:600}
+
+/* 인증/동의 구조: A·B는 단일 열, C는 좌우 분할(로그인 전용). 동의/설정은 공통 .pg 사용 */
+.authL .intro{margin-top:4px}
+/* ===== 다크(선택, 미검증 미리보기) ===== */
+.frame[data-theme=dark]{--bg:#0f1512;--surface:#171f1b;--ink:#eef2ef;--muted:#a9b6af;--line:#2a3630;--edge:#6c7b73;--soft:#1d2723;--soft-h:#26332d;--dis-bg:#1d2723;--dis-ink:#7f8b85;--danger:#ff9b8f;--danger-soft:#3a1d19;--ok:#7fd3a8;--ok-soft:#15291f;--warn:#f1c26b;--warn-soft:#33260c;--link:#8fd7b0;--ring:#8fd7b0;--ring-soft:rgba(143,215,176,.3);--pri:#7fd3a8;--pri-h:#9be0ba;--on-pri:#0b1d14;--hero-sub:#a9b6af}
+.frame[data-theme=dark][data-d=B]{--pri:#eef2ef;--pri-h:#fff;--on-pri:#16191a;--link:#eef2ef;--ring:#eef2ef}
+.frame[data-theme=dark][data-d=A] .sect.alt,.frame[data-theme=dark][data-d=A] .betaband{background:var(--soft)}
+.frame[data-theme=dark] .flow{background:var(--surface)}
+.auth>.pill{justify-self:start}.auth .pill{justify-self:start;width:max-content}

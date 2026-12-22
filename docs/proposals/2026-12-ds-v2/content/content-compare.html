@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content 반응형·다국어 비교</title>
+<style>
+:root{
+  --bg:#FBFBF8; --surface:#FFFFFF; --soft:#F1F4EE; --ink:#18221E; --muted:#56635D; --line:#C9D1CB;
+  --primary:#216247; --on-primary:#FFFFFF; --warn-bg:#FFF4E5; --warn:#8A4B00; --ok:#0A6B3B; --bad:#A12B2B; --bad-bg:#FDECEC;
+  --focus:#216247;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1613; --surface:#17211C; --soft:#1C2A23; --ink:#E8EFEA; --muted:#A9B8AF; --line:#44564C;
+    --primary:#6FCB9F; --on-primary:#0F1613; --warn-bg:#2B2113; --warn:#F2B866; --ok:#7FD3A8; --bad:#FF9C9C; --bad-bg:#2D1717; --focus:#6FCB9F;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1613; --surface:#17211C; --soft:#1C2A23; --ink:#E8EFEA; --muted:#A9B8AF; --line:#44564C;
+  --primary:#6FCB9F; --on-primary:#0F1613; --warn-bg:#2B2113; --warn:#F2B866; --ok:#7FD3A8; --bad:#FF9C9C; --bad-bg:#2D1717; --focus:#6FCB9F;
+}
+*{box-sizing:border-box}
+html{color-scheme:light dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;line-height:1.3;margin:0 0 8px}
+h2{font-size:20px;line-height:1.35;margin:40px 0 4px}
+h3{font-size:15px;margin:0}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.bar button{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.bar button[aria-pressed="true"]{border-color:var(--primary);outline:2px solid var(--primary);outline-offset:-2px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chip.y{border-color:var(--ok);color:var(--ok)} .chip.n{border-color:var(--bad);color:var(--bad)}
+.group{margin:14px 0}
+.group>h3{margin-bottom:6px}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 12px;align-items:flex-start}
+.strip:focus-visible{outline-offset:-2px}
+.cell{flex:0 0 auto}
+.cap{font-size:13px;color:var(--muted);margin:0 0 4px}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.w360{width:360px;padding:16px;--fs-h1:28px;--fs-b:15px}
+.w768{width:768px;padding:24px;--fs-h1:40px;--fs-b:16px}
+.w1280{width:1280px;padding:32px;--fs-h1:52px;--fs-b:16px}
+.inner{max-width:720px;margin:0 auto}
+.f-h1{font-size:var(--fs-h1);line-height:1.25;margin:0;font-weight:700;word-break:keep-all;overflow-wrap:break-word}
+.f-b{font-size:var(--fs-b);line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.f-lbl{font-size:13px;color:var(--muted);margin:0}
+.m{font-size:12px;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font:600 var(--fs-b)/1.35 inherit;font-family:inherit;max-width:100%;overflow-wrap:break-word;word-break:keep-all}
+.btn.full{display:flex;width:100%}
+.btn.off{background:transparent;color:var(--muted);border-color:var(--line)}
+.btn.ghost{background:transparent;color:var(--primary)}
+.notice{border:1px solid var(--bad);background:var(--bad-bg);color:var(--ink);border-radius:10px;padding:12px 14px}
+.notice b{color:var(--bad)}
+.status{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:12px 14px}
+.status p+p{margin-top:4px}
+dl.dyn{margin:0}
+dl.dyn dt{font-size:13px;color:var(--muted)}
+dl.dyn dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+ul.perm{margin:0;padding-left:20px}
+.row{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.row .name{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.row time{flex:0 0 auto;white-space:nowrap;color:var(--muted);font-size:13px}
+.demo-fail{border:2px dashed var(--bad)}
+.badge-fail{color:var(--bad);font-weight:700}
+.badge-ok{color:var(--ok);font-weight:700}
+.fixed{width:120px;white-space:nowrap;border:1px solid var(--line);padding:6px 8px;border-radius:8px;background:var(--soft)}
+.ident{width:200px;border:1px solid var(--line);padding:6px 8px;border-radius:8px;background:var(--soft);font-family:ui-monospace,Menlo,monospace;font-size:14px}
+table.pol{border-collapse:collapse;width:100%;font-size:14px}
+table.pol th,table.pol td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+@media (max-width:480px){h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Content 반응형·다국어 비교 시안</h1>
+  <p class="muted">같은 슬롯을 한국어/영어(영어는 <b>가상 문구</b>) × 모바일 360 · 태블릿 768 · 데스크톱 1280에서 비교합니다. 후보·제안이며 확정이 아닙니다. 색은 Dev AI 후보 팔레트(확정 아님). 개인정보는 가상 값만 씁니다.</p>
+  <div class="note" role="note">
+    <b>이 시안이 보여 주는 것:</b> 글자 수는 <b>작성 가이드</b>일 뿐이고, 통과 판정은 <b>실제 렌더</b>(폭·줄 수·넘침)로 합니다. 각 셀 아래 지표는 브라우저에서 측정한 값입니다(글자 수 · 렌더 줄 수 · 렌더 폭). 같은 글자 수가 폭에 따라 다른 줄 수가 되는 점을 확인하세요.
+  </div>
+  <div class="bar" role="group" aria-label="보기 설정">
+    <button type="button" id="t-theme" aria-pressed="false">다크 모드 전환</button>
+    <span class="muted">폭 보기:</span>
+    <button type="button" data-w="all" aria-pressed="true">전체</button>
+    <button type="button" data-w="360" aria-pressed="false">360</button>
+    <button type="button" data-w="768" aria-pressed="false">768</button>
+    <button type="button" data-w="1280" aria-pressed="false">1280</button>
+  </div>
+  <p class="muted" style="font-size:13px">넓은 폭은 가로 스크롤 영역(키보드로 이동 가능)에 실제 폭 그대로 표시합니다. 이 환경은 시스템 대체 글꼴이라 실제 글꼴(Pretendard 등)에서는 줄 수가 달라질 수 있습니다(NOT_RUN).</p>
+
+  <h2>슬롯 정책 요약</h2>
+  <div class="scroll"><table class="pol" aria-label="슬롯 정책 요약">
+    <thead><tr><th>슬롯</th><th>줄바꿈</th><th>말줄임</th><th>전체 표시 필수</th></tr></thead>
+    <tbody>
+      <tr><td>title</td><td>허용</td><td>금지</td><td>예</td></tr>
+      <tr><td>status(현재 상태/다음 행동)</td><td>허용</td><td>금지</td><td>예</td></tr>
+      <tr><td>cta.primary</td><td>2줄까지 허용(고정 높이 금지)</td><td>금지</td><td>예</td></tr>
+      <tr><td>notice/error</td><td>허용</td><td>금지</td><td>예</td></tr>
+      <tr><td>dynamic: 요청 앱 이름</td><td>어디서든 허용</td><td>금지</td><td>예</td></tr>
+      <tr><td>dynamic: 목록 연결 이름</td><td>금지(1줄)</td><td>허용(상세에서 전체)</td><td>아니오</td></tr>
+      <tr><td>meta: 날짜</td><td>금지</td><td>금지</td><td>예</td></tr>
+    </tbody>
+  </table></div>
+
+  <div id="slots"></div>
+
+  <h2>반례: 글자 수만으로 판정할 수 없는 경우</h2>
+  <div class="chips"><span class="chip">같은 문자열 · 다른 결과</span><span class="chip">의도된 실패 예는 점선 빨간 테두리</span></div>
+  <div class="group">
+    <h3>A. 같은 글자 수, 폭에 따라 줄 수가 달라짐</h3>
+    <p class="muted">위의 title 슬롯 지표를 비교하세요. 글자 수는 같고 줄 수만 다릅니다 → 글자 수 상한만으로는 "정상"을 판정할 수 없습니다.</p>
+  </div>
+  <div class="group">
+    <h3>B. 고정 폭 + 줄바꿈 금지 = 짧은 문자열도 넘침 <span class="badge-fail">(의도된 실패 예)</span></h3>
+    <div class="strip" tabindex="0" role="region" aria-label="반례 B 스크롤 영역">
+      <div class="cell"><p class="cap">실패 예 · 120px 고정, nowrap, 한국어 8자</p>
+        <div class="frame w360 demo-fail" data-demo="fail"><div class="fixed" data-measure>허용하기 · 준비 중 안내</div><p class="m" data-m></p></div></div>
+      <div class="cell"><p class="cap">통과 예 · 같은 문자열, 줄바꿈 허용·고정 폭 없음</p>
+        <div class="frame w360"><div class="btn" data-measure>허용하기 · 준비 중 안내</div><p class="m" data-m></p></div></div>
+    </div>
+  </div>
+  <div class="group">
+    <h3>C. 공백 없는 긴 식별자 <span class="badge-fail">(실패 예)</span> vs <span class="badge-ok">(통과 예)</span></h3>
+    <div class="strip" tabindex="0" role="region" aria-label="반례 C 스크롤 영역">
+      <div class="cell"><p class="cap">실패 예 · 줄바꿈 규칙 없음(overflow-wrap 미적용)</p>
+        <div class="frame w360 demo-fail" data-demo="fail"><div class="ident" style="overflow-wrap:normal" data-measure>example-assistant-desktop-preview-channel-2026</div><p class="m" data-m></p></div></div>
+      <div class="cell"><p class="cap">통과 예 · overflow-wrap: anywhere (전체 표시 필수 슬롯)</p>
+        <div class="frame w360"><div class="ident" style="overflow-wrap:anywhere" data-measure>example-assistant-desktop-preview-channel-2026</div><p class="m" data-m></p></div></div>
+    </div>
+  </div>
+
+  <h2>l10n 자리 확인 (표시 형식만, 번역 아님)</h2>
+  <div class="note">
+    <p><b>복수형</b>(영어는 범주별 키 필요, 한국어는 복수 구분 없음): <span id="pl"></span></p>
+    <p><b>날짜 형식</b>: ko는 <code>date-display.md</code> 기본형(<code>M월 D일 (요일) HH:mm</code>), 영어 형식은 <b>미정</b>(아래는 <code>Intl.DateTimeFormat</code>이 주는 예시일 뿐 제안 확정 아님): <span id="dt"></span></p>
+    <p><b>숫자</b>: <span id="nm"></span></p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var DATA = [
+    {id:'title', name:'title (h1)', chips:[['줄바꿈 허용','y'],['말줄임 금지','n'],['전체 표시 필수','y']],
+      cases:[
+        {tag:'기본', ko:'AI와 일하는 방법을, 더 명확하게.', en:'A clearer way to work with AI.'},
+        {tag:'긴 문자열', ko:'초대받은 분을 위한 계정 만들기와 첫 연결 시작 안내', en:'Create your account and start your first connection — a guide for invited members'}
+      ], tpl:function(t){return '<h1 class="f-h1" data-measure>'+t+'</h1>'}},
+    {id:'status', name:'status (현재 상태 / 다음 행동)', chips:[['줄바꿈 허용','y'],['말줄임 금지','n'],['전체 표시 필수','y']],
+      cases:[
+        {tag:'기본', ko:['현재 상태: 연결 준비 중','다음 행동: 서버 주소와 권한 허용이 열리면 설정을 복사해 Claude에 등록해요.'],
+                    en:['Status: Connection not ready yet','Next: Once the address and permissions open, copy the setup into Claude.']}
+      ], tpl:function(t){return '<div class="status" role="status"><p class="f-b" data-measure><strong>'+t[0]+'</strong></p><p class="f-b" data-measure>'+t[1]+'</p></div>'}},
+    {id:'cta', name:'cta.primary (버튼)', chips:[['줄바꿈 2줄까지 허용','y'],['고정 높이 금지','n'],['말줄임 금지','n'],['전체 표시 필수','y']],
+      cases:[
+        {tag:'기본', ko:'무료 베타 신청', en:'Apply for free beta'},
+        {tag:'비활성형(준비 중)', ko:'허용하기 · 준비 중', en:'Allow · Not ready yet', off:true},
+        {tag:'긴 라벨', ko:'문의 채널로 새 초대 링크 요청하기', en:'Ask support for a new invitation link'}
+      ], tpl:function(t,c,w){return '<div class="btn'+(w==='360'?' full':'')+(c.off?' off':'')+'" role="button" '+(c.off?'aria-disabled="true"':'')+' data-measure>'+t+'</div>'}},
+    {id:'notice', name:'notice / error (표면 1곳)', chips:[['줄바꿈 허용','y'],['말줄임 금지','n'],['전체 표시 필수','y']],
+      cases:[
+        {tag:'기본', ko:['로그인을 처리하지 못했어요.','잠시 뒤 다시 시도해 주세요.','다시 시도'],
+                    en:['We couldn’t sign you in.','Please try again in a moment.','Try again']}
+      ], tpl:function(t,c,w){return '<div class="notice" role="alert"><p class="f-b" data-measure><b>'+t[0]+'</b> '+t[1]+'</p><p style="margin-top:10px"><span class="btn ghost" role="button" data-measure>'+t[2]+'</span></p></div>'}},
+    {id:'dyn-full', name:'dynamic: 요청 앱 이름 + 권한 목록 (전체 표시 필수)', chips:[['어디서든 줄바꿈 허용','y'],['말줄임 금지','n'],['전체 표시 필수','y']],
+      cases:[
+        {tag:'긴 값(가상)', ko:['요청 앱','Example-Assistant-Desktop-Preview-Channel-2026-Long-Name','허용하면 주는 범위','도구 목록 읽기','도구 호출 결과 받기'],
+                       en:['Requesting app','Example-Assistant-Desktop-Preview-Channel-2026-Long-Name','What you allow','Read the tool list','Receive tool call results']}
+      ], tpl:function(t){return '<dl class="dyn"><dt>'+t[0]+'</dt><dd data-measure>'+t[1]+'</dd></dl><h3 class="f-b" style="font-weight:700">'+t[2]+'</h3><ul class="perm f-b"><li data-measure>'+t[3]+'</li><li data-measure>'+t[4]+'</li></ul>'}},
+    {id:'dyn-ell', name:'dynamic: 목록 연결 이름 (말줄임 허용, 날짜 줄바꿈 금지)', chips:[['이름 1줄','y'],['이름 말줄임 허용','y'],['날짜 줄바꿈 금지','n'],['전체는 상세에서','y']],
+      cases:[
+        {tag:'긴 값(가상)', ko:['개인 노트북에서 만든 아주 긴 이름의 연결 — 테스트용 가상 연결 이름','12월 17일 (목) 14:30'],
+                       en:['Connection created on my personal laptop with a very long test name','Thu, Dec 17, 2:30 PM']}
+      ], tpl:function(t){return '<div class="row"><span class="name" data-ellipsis data-measure title="'+t[0]+'">'+t[0]+'</span><time data-measure>'+t[1]+'</time></div>'}}
+  ];
+  var WIDTHS = ['360','768','1280'];
+  var LANGS = [['ko','한국어'],['en','English (가상)']];
+  var root = document.getElementById('slots');
+  DATA.forEach(function(s){
+    var h = document.createElement('section'); h.setAttribute('aria-labelledby','h-'+s.id);
+    var html = '<h2 id="h-'+s.id+'">'+s.name+'</h2><div class="chips">'+s.chips.map(function(c){return '<span class="chip '+c[1]+'">'+c[0]+'</span>'}).join('')+'</div>';
+    s.cases.forEach(function(c){
+      html += '<div class="group" ><h3>'+c.tag+'</h3>';
+      WIDTHS.forEach(function(w){
+        html += '<div class="wg" data-wg="'+w+'"><div class="strip" tabindex="0" role="region" aria-label="'+s.name+' '+c.tag+' '+w+'px 비교">';
+        LANGS.forEach(function(l){
+          html += '<div class="cell"><p class="cap">'+w+'px · '+l[1]+'</p><div class="frame w'+w+'" lang="'+l[0]+'"><div class="inner">'+s.tpl(c[l[0]],c,w)+'</div></div><p class="m" data-m></p></div>';
+        });
+        html += '</div></div>';
+      });
+      html += '</div>';
+    });
+    h.innerHTML = html; root.appendChild(h);
+  });
+
+  function measure(){
+    document.querySelectorAll('.cell').forEach(function(cell){
+      var out = cell.querySelector('p.m[data-m]') || cell.querySelector('.m'); if(!out) return;
+      var nodes = cell.querySelectorAll('[data-measure]'); var parts=[];
+      nodes.forEach(function(n,i){
+        var cs=getComputedStyle(n); var lh=parseFloat(cs.lineHeight); if(isNaN(lh)) lh=parseFloat(cs.fontSize)*1.5;
+        var r=n.getBoundingClientRect(); var ch=Array.from(n.textContent.trim()).length;
+        var lines=Math.max(1,Math.round((r.height-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-parseFloat(cs.borderTopWidth)*2)/lh));
+        var trunc = n.hasAttribute('data-ellipsis') && n.scrollWidth>n.clientWidth+1;
+        parts.push('#'+(i+1)+' 글자 '+ch+' · 줄 '+lines+' · 폭 '+Math.round(r.width)+'px'+(trunc?' · 말줄임 적용(전체는 상세)':''));
+      });
+      out.textContent = parts.join('  |  ');
+    });
+    document.querySelectorAll('.frame[data-demo] ~ .m[data-m], .frame[data-demo] .m[data-m]').forEach(function(out){
+      var n=out.parentNode.querySelector('[data-measure]'); if(!n) return;
+      var over=n.scrollWidth>n.clientWidth+1; out.textContent='글자 '+Array.from(n.textContent.trim()).length+' · 가로 넘침 '+(over?'있음(실패)':'없음(통과)');
+    });
+  }
+  // 반례 B·C 지표(프레임 안 .m)
+  document.querySelectorAll('.group .cell .frame:not([data-demo])').forEach(function(f){
+    if(f.querySelector('.m[data-m]')){ /* 반례 영역은 아래 measure2 */ }
+  });
+  function measure2(){
+    document.querySelectorAll('.cell').forEach(function(cell){
+      var f=cell.querySelector('.frame'); var m=f&&f.querySelector('.m[data-m]'); if(!m) return;
+      var n=f.querySelector('[data-measure]'); var over=n.scrollWidth>n.clientWidth+1;
+      m.textContent='글자 '+Array.from(n.textContent.trim()).length+' · 가로 넘침 '+(over?'있음(실패)':'없음(통과)');
+    });
+  }
+  function run(){ measure(); measure2(); }
+  run(); window.addEventListener('resize',run); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(run);
+
+  // 보기 설정
+  var tb=document.getElementById('t-theme');
+  function setTheme(d){ document.documentElement.setAttribute('data-theme', d?'dark':'light'); tb.setAttribute('aria-pressed', d?'true':'false'); tb.textContent=d?'라이트 모드 전환':'다크 모드 전환'; }
+  var prefersDark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches; setTheme(prefersDark);
+  tb.addEventListener('click',function(){ setTheme(document.documentElement.getAttribute('data-theme')!=='dark'); });
+  document.querySelectorAll('.bar button[data-w]').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.bar button[data-w]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      var w=b.getAttribute('data-w');
+      document.querySelectorAll('.wg').forEach(function(g){ g.hidden = !(w==='all'||g.getAttribute('data-wg')===w); });
+      run();
+    });
+  });
+
+  // l10n 자리 확인
+  var dt=new Date(2026,11,17,14,30);
+  var koD=dt.getMonth()+1+'월 '+dt.getDate()+'일 ('+['일','월','화','수','목','금','토'][dt.getDay()]+') '+('0'+dt.getHours()).slice(-2)+':'+('0'+dt.getMinutes()).slice(-2);
+  document.getElementById('dt').textContent='ko → '+koD+' / en(예시) → '+new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(dt);
+  var pr=new Intl.PluralRules('en-US');
+  function p(n){return n+' '+(pr.select(n)==='one'?'connection':'connections')}
+  document.getElementById('pl').textContent='ko → 연결 1개 / 연결 2개 · en → '+p(1)+' / '+p(2)+' (괄호 복수 "connection(s)" 금지)';
+  document.getElementById('nm').textContent='ko → '+new Intl.NumberFormat('ko-KR').format(1234567.5)+' · en → '+new Intl.NumberFormat('en-US').format(1234567.5)+' (문구에 숫자를 직접 쓰지 않고 변수·상수로)';
+})();
+</script>
+</body>
+</html>

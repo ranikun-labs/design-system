@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f1ff"/><stop offset="1" stop-color="#d3e3ff"/></linearGradient>
+<linearGradient id="doc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b92ec"/><stop offset="1" stop-color="#1d64d8"/></linearGradient>
+<linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f86f0"/><stop offset="1" stop-color="#174fb0"/></linearGradient>
+<filter id="sh" filterUnits="userSpaceOnUse" x="-900" y="-700" width="3000" height="1900"><feDropShadow dx="18" dy="28" stdDeviation="24" flood-color="#1d3f80" flood-opacity=".3"/><feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#1d3f80" flood-opacity=".18"/></filter>
+</defs>
+<rect width="1200" height="560" fill="url(#bg)"/>
+<g id="art" transform="translate(23 -5)">
+<g transform="rotate(-4 540 290)">
+<rect x="330" y="100" width="340" height="400" rx="36" fill="url(#back)" transform="translate(-40 -24) rotate(6 500 300)" filter="url(#sh)"/>
+<g filter="url(#sh)"><rect x="330" y="100" width="340" height="400" rx="36" fill="url(#doc)"/></g>
+<rect x="330" y="100" width="340" height="120" rx="36" fill="#ffffff" opacity=".7"/>
+<circle cx="386" cy="200" r="16" fill="#1d64d8"/><path d="M378 200 l6 6 l11 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="418" y="193" width="170" height="14" rx="7" fill="#c9daf7"/>
+<circle cx="386" cy="270" r="16" fill="#1d64d8"/><path d="M378 270 l6 6 l11 -12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="418" y="263" width="130" height="14" rx="7" fill="#c9daf7"/>
+<circle cx="386" cy="340" r="15" fill="none" stroke="#8aa6d6" stroke-width="3" stroke-dasharray="5 5"/>
+<rect x="418" y="333" width="190" height="14" rx="7" fill="#e3ebf8"/>
+<rect x="354" y="400" width="290" height="10" rx="5" fill="#eef3fb"/>
+</g>
+<g filter="url(#sh)"><path d="M800 150 L900 186 V292 C900 370 850 420 800 446 C750 420 700 370 700 292 V186 Z" fill="url(#shield)" transform="translate(0 0)"/></g>
+<path d="M800 170 L878 198 V292 C878 356 838 398 800 420" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>
+<path d="M758 292 l30 30 l56 -60" stroke="#ffffff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

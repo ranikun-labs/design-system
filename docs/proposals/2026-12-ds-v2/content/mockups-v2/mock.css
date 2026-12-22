@@ -1,0 +1,56 @@
+/* 시안 공통 장치. 색·간격·타이포 값은 tokens.css 변수를 우선 읽는다.
+   Before 블록은 현재 제품 소스의 값을 근사 재현한다(색은 토큰 근사, 제품 브랜드색 재선정 없음). */
+
+html[data-lang="ko"] .en { display: none !important; }
+html[data-lang="en"] .ko { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-bg-page);
+  color: var(--color-text-body);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+.intro { padding: 16px var(--layout-page-gutter) 8px; }
+.intro .intro-title { margin: 0 0 4px; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--color-text-strong); }
+.intro p { margin: 0 0 4px; font-size: 13px; line-height: 19px; color: var(--color-text-secondary); }
+.intro a { color: var(--color-text-strong); }
+
+.compare { display: grid; grid-template-columns: 1fr; gap: 24px; padding: 16px var(--layout-page-gutter) 24px; }
+@media (min-width: 1024px) { .compare { grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px 24px 24px; } }
+.col { min-width: 0; }
+.col-tag { margin: 0 0 8px; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--color-text-secondary); }
+
+.screen {
+  min-width: 0;
+  background: var(--color-surface-card);
+  border: 1px solid var(--color-line-border);
+  border-radius: var(--radius-card);
+  padding: var(--layout-card-padding);
+  box-sizing: border-box;
+}
+
+/* 텍스트 요소 공통: 블록 단위로 측정 */
+.t { display: block; min-width: 0; margin: 0; }
+.pill .t { display: inline-block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
+.t.btn { display: inline-flex; }
+
+.notes { padding: 8px var(--layout-page-gutter) 48px; }
+@media (min-width: 1024px) { .notes { padding: 8px 24px 48px; } }
+.note { background: var(--color-surface-card); border: 1px solid var(--color-line-border); border-radius: var(--radius-card); padding: 16px 18px; margin: 0 0 16px; font-size: 13px; line-height: 20px; color: var(--color-text-body); }
+.note h2 { margin: 0 0 8px; font-size: 15px; line-height: 22px; color: var(--color-text-strong); }
+.note h3 { margin: 12px 0 4px; font-size: 13px; line-height: 19px; color: var(--color-text-strong); }
+.note ul { margin: 0; padding-left: 18px; }
+.note li { margin: 0 0 4px; }
+.note .tag { display: inline-block; font-size: 12px; line-height: 18px; padding: 0 6px; border-radius: 4px; background: var(--color-surface-inset); color: var(--color-text-secondary); }
+
+/* 측정 대상 외의 시안 설명 텍스트는 data-m을 달지 않는다 */
+/* 노트의 긴 파일 경로·코드 표기는 화면 폭을 넘지 않게 한다(노트는 측정 대상 아님) */
+.note code { font-size: 12px; overflow-wrap: anywhere; word-break: break-all; }
+
+/* 2차 렌더: 의미 단위 묶음. After 열에서만 줄 안 끊김 */
+@media (min-width: 390px) { .after .ku { white-space: nowrap; } }
