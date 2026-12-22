@@ -26,9 +26,9 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-decorat
 .list a{display:block;min-height:44px;padding:12px 16px;background:var(--card);border-radius:16px}
 .add{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin-top:16px;padding:8px 16px;border-radius:10px;background:var(--primary);color:var(--on-primary)}
 
-/* 현재: 같은 폭 3칸, 아이콘 위·이름 아래 */
+/* 현재: 제품의 grid-cols-3과 같다. 칸 폭이 늘 같아서 긴 이름은 칸을 넘는다 */
 .nav{background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
-.nav ul{display:grid;grid-template-columns:repeat(3,1fr)}
+.nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:var(--text-secondary)}
 .nav span{white-space:nowrap}
 .nav i{width:48px;height:28px;display:grid;place-items:center;border-radius:6px}
@@ -70,7 +70,7 @@ if(!v){
 <p>제안 시안입니다. 제품에 적용되지 않았습니다. 화면의 일정과 고객은 모두 가상 데이터입니다. 글자 200%는 글자 크기와 줄 높이만 두 배로 만든 재현이며, 실제 기기나 브라우저 확대가 아닙니다.</p>`+
   [['en',200],['ko',200],['en',100],['ko',100]].filter(([l,t])=>!only||only===l+'-'+t).map(([l,t])=>[[320,640],[375,667]].map(([w,h])=>
   `<section><h2>${l==='en'?'영어':'한국어'} · 글자 ${t}% · ${w}×${h}</h2><div class="row">${Object.keys(NAMES).map(k=>
-  `<div><h3>${NAMES[k]}</h3><iframe title="${NAMES[k]}, ${l==='en'?'영어':'한국어'}, ${t}%, ${w}px" width="${w+2}" height="${h+2}" src="compare.html?v=${k}&lang=${l}&text=${t}"></iframe></div>`).join('')}</div></section>`).join('')).join('')+'</main>';
+  `<div><h3>${NAMES[k]}</h3><iframe title="${NAMES[k]}, ${l==='en'?'영어':'한국어'}, ${t}%, ${w}px" width="${w+2}" height="${h+2}" src="compare.html?v=${k}&lang=${l}&text=${t}"></iframe></div>`).join('')}</div></section>`).join('')+(l==='en'&&t===200?`<section><h2>영어 · 글자 200% · 320×640 · 후보 B에서 현재 위치가 바뀔 때</h2><div class="row">${['Schedule','Customers','Account'].map((n,i)=>`<div><h3>현재 위치: ${n}</h3><iframe title="후보 B, 영어, 200%, 320px, 현재 위치 ${n}" width="322" height="642" src="compare.html?v=b&lang=en&text=200&cur=${i}"></iframe></div>`).join('')}</div></section>`:'')).join('')+'</main>';
 }else{
   const en=q.get('lang')==='en',f=+(q.get('text')||100)/100;
   root.dataset.v=v;root.lang=en?'en':'ko';
