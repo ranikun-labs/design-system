@@ -426,6 +426,8 @@ ${T(P, 'h1', v, '일정', 'Schedule', { tag: 'h1', cls: 'sh1' })}
 /* 공통 장치 */
 .cue { margin-bottom: 8px; }
 .cue-t { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--color-status-warning-bg); color: var(--color-status-warning-fg); font-weight: 600; }
+/* 5차 2차: 두 열 모두 제품 primary #007974를 쓴다(carelog-a 토큰 후보색은 파란 기운). Before는 현재 제품 재현. */
+.addb { background: #007974 !important; color: #ffffff !important; }
 .head-row { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
 .ttl-wrap { min-width: 0; flex: 1 1 auto; }
 .add-btn { flex: 0 0 auto; }
@@ -566,7 +568,7 @@ a { color: inherit; text-decoration: none; }
 .main { flex: 1; padding: 24px 20px 32px; min-width: 0; }
 .inner { min-width: 0; }
 .tabbar { display: flex; margin-top: auto; background: #fff; border-top: 1px solid #eceef1; padding: 6px 0 10px; }
-.tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; color: #8b95a1; padding: 4px 0; }
+.tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; color: #5f6b7a; padding: 4px 0; }
 .tabbar a[aria-current] { color: var(--tab-on); font-weight: 700; }
 .tabbar a[aria-current] .ic { background: var(--tab-face); border-radius: 12px; padding: 4px 16px; }
 .rail { display: none; }
@@ -577,7 +579,7 @@ h1.h1 { margin: 10px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; 
 .h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; word-break: keep-all; text-wrap: balance; }
 .h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; word-break: keep-all; text-wrap: pretty; }
 .body { margin: 6px 0 0; font-size: 14px; line-height: 22px; color: #4e5968; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
-.meta { font-size: 13px; line-height: 19px; color: #8b95a1; }
+.meta { font-size: 13px; line-height: 19px; color: #5f6b7a; }
 .card { background: #fff; border-radius: 20px; padding: 20px; }
 .btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 20px; border-radius: 999px; font-size: 15px; line-height: 22px; font-weight: 700; text-align: center; word-break: keep-all; overflow-wrap: break-word; width: 100%; }
 .btn-auto, .btn-inline, .btn-center, .empty .btn { display: inline-flex; width: auto; min-width: 136px; }
@@ -599,9 +601,9 @@ h1.h1 { margin: 10px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; 
 .uses { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
 .uses .card { padding: 18px 20px; }
 .uses .card .tag { font-size: 12px; line-height: 18px; font-weight: 700; color: #216247; }
-.field-card { margin-top: 20px; }
+.field-card { margin-top: 20px; display: flex; flex-direction: column; align-items: stretch; }
 .field-label { font-size: 15px; line-height: 22px; font-weight: 700; }
-.textbox { margin-top: 10px; min-height: 120px; padding: 14px 16px; border: 1px solid #d5dbe2; border-radius: 14px; font-size: 15px; line-height: 24px; color: #8b95a1; word-break: keep-all; text-wrap: pretty; }
+.textbox { margin-top: 10px; min-height: 120px; padding: 14px 16px; border: 1px solid #d5dbe2; border-radius: 14px; font-size: 15px; line-height: 24px; color: #5f6b7a; word-break: keep-all; text-wrap: pretty; }
 .helper { margin-top: 8px; font-size: 13px; line-height: 19px; color: #4e5968; word-break: keep-all; }
 .qlist { margin-top: 24px; }
 .qlist .row { padding: 16px 0; border-top: 1px solid #e5e8eb; font-size: 15px; line-height: 22px; word-break: keep-all; }
@@ -610,7 +612,7 @@ h1.h1 { margin: 10px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; 
 .rec { margin-top: 12px; }
 .rec .card { padding: 18px 20px; }
 .week { display: flex; gap: 6px; margin-top: 20px; }
-.week span { flex: 1; text-align: center; font-size: 12px; line-height: 18px; color: #8b95a1; padding: 8px 0; border-radius: 14px; border: 1px solid transparent; }
+.week span { flex: 1; text-align: center; font-size: 12px; line-height: 18px; color: #5f6b7a; padding: 8px 0; border-radius: 14px; border: 1px solid transparent; }
 .week b { display: block; font-size: 17px; line-height: 24px; color: #191f28; }
 .week .on { background: #d9f1ef; border-color: #007974; color: #00605c; }
 .week .on b { color: #00605c; }

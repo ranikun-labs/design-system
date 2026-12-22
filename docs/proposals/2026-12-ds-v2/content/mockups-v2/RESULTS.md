@@ -351,7 +351,7 @@ Before의 Carelog 넘침·말줄임·잘림은 모두 일정 제목(`truncate`)�
 ### 11.10 2차 수정 (같은 브랜치, 새 커밋)
 - Finance 예시 행 세로 가운데 정렬 복구: `.ex-t`는 flex 유지, 문구 전체를 `.ex-s` span 하나로 감싸 flex 자식을 1개로 만들었다. 390·430·768에서 한 줄 질문이 위에 붙던 결함이 사라졌다.
 - After 카드·도움말 줄바꿈: After 열 한국어 본문에 keep-all과 break-word를 적용했다(card-body, note-label, status, helper, desc, cta). 360 "연 / 결하는", 390 "연결하 / 는", 430 "기능 / 이에요", 360 Finance 도움말 "정리합니 / 다."가 사라졌다. Before 열은 그대로다.
-- 배지 배경 원인: `.pill .t`가 `--color-surface-inset`(light #f2f4f6)을 썼는데 페이지 바탕과 거의 같아 배지가 비어 보였다. `--color-surface-control`로 바꿨다(Before·After 공통).
+- 배지 배경 원인(정정, 3차): 토큰 원인은 `.pill .t`가 `--color-surface-inset`(light #f2f4f6)을 썼고 페이지 바탕과 거의 같아 배지가 비어 보인 것이다. 다만 1차 소견의 일부는 256색 양자화 저장본을 보고 쓴 것이라 색 판단이 틀렸다(11.12 참고). 토큰은 `--color-surface-control`로 바꿨다(Before·After 공통).
 - Carelog "일정 추가" 버튼 배경 원인: 비교 시안 Carelog 페이지에 `data-product`가 없어 `--color-brand-strong`이 정의되지 않았고 버튼이 투명해졌다. `data-product="carelog-a"`를 추가했다. 빈 상태 설명 "있습니 / 다."는 keep-all로 고쳤다.
 - 단어 중간 분리 검사: 기존 measure-v2.js에는 단어 중간 분리 판정이 없다. orphan(마지막 줄 2자 이하)만 있다. 이번에 새 검사를 추가하지 않았다. 한계로 기록한다. 시각 확인은 ②로 했다.
 - 화면 형태 시안(screens/): 와이어프레임 공용 CSS를 버리고 화면 전용 CSS를 썼다. 색은 제품 팔레트 값(Dev AI #f6f6f1·#172520·#216247·#162e25·#e0f4a5, Finance 바탕 #f2f4f6·primary #1d64d8, Carelog primary #007974·subtle #d9f1ef)을 근사로 옮겼다. 토큰 파일 링크는 유지하고 폰트 fallback은 제거했다. 하단 탭은 아이콘 + 선택 면이며 모바일 탭은 화면 맨 아래에 붙는다.
@@ -370,3 +370,19 @@ Before의 Carelog 넘침·말줄임·잘림은 모두 일정 제목(`truncate`)�
 - screen-finance-home-w1440: 레일, 720 정렬, 목록 구분선. 주 버튼 왼쪽 정렬(잔여).
 - screen-carelog-schedule-w375: 연한 선택 날짜, "+ 일정" 보조 면, 첫 고객 추가 가운데 자동 폭, 하단 탭 맨 아래. 정상.
 - screen-carelog-schedule-w1440: 레일 아이콘, "+ 일정" 우측, 빈 상태 CTA 가운데 정상.
+
+### 11.12 사건: 저장 PNG 양자화로 흰 카드가 사라짐 (3차 정정)
+- 증상: 2차 소견에 "흰 입력 카드 정상"이라고 썼으나, 저장된 PNG는 흰 카드가 모두 사라져 보였다. 외부 검토자가 같은 HTML을 다시 렌더해 픽셀을 대조하며 발견했다.
+- 원인: 용량을 줄이려고 PIL FASTOCTREE 256색 양자화를 적용했다. 이 과정에서 #ffffff와 #f2f4f6이 한 색(#f7f8f9)으로 합쳐졌다. 원본 렌더에는 #f2f4f6 919,838px, #ffffff 704,922px가 있었다.
+- 왜 놓쳤는가: 1차·2차 소견은 저장본만 보고 썼다. 원본 렌더와 색 픽셀을 대조하지 않았다. 증거 이미지를 화면 판단의 근거로 쓰기 전에 색을 확인하지 않았다.
+- 조치: 양자화를 중단하고 shots-r5와 product-actual을 원본 색 PNG(무손실 optimize만)로 다시 저장했다. screens 6장은 deviceScaleFactor 2, 비교 시안은 1이다. 수정 전 Finance는 수정 전 HTML(f461bb7)로 다시 찍었다.
+- 자동 대조(PIL, 저장본 기준): screens 6장 모두 #ffffff와 페이지 바탕색 픽셀이 있다. 예: dev-ai 375 흰 픽셀 531,234 / 바탕 1,035,472, finance 375 흰 722,308 / 바탕 921,920, carelog 1440 흰 1,545,500 / 바탕 3,491,388. 색 종류는 1,800~2,300개로 양자화되지 않았다. 수정 전 Finance 375 저장본은 흰 871,970 / 바탕 282,271, 색 1,517종이다.
+- 규칙: 증거 스크린샷은 색 수를 줄이지 않는다. 용량이 넘치면 해상도나 구간을 줄이고 색은 그대로 둔다. 이 규칙은 rule-execution-map.md ② 이미지 검토 항목에 넣었다.
+- 용량: shots-r5 PNG 합 약 9.4MB, product-actual 약 0.77MB, 합계 약 10.19MB(10MB 목표를 약간 초과. 필요하면 1440 구간 축소로 줄일 수 있다. 이번에는 색을 유지하는 쪽을 택했다).
+
+### 11.13 3차 잔여와 확인
+- 대비: 연한 회색 #8b95a1 글자를 #5f6b7a로 바꿨다(화면 형태 시안 전체). 대비 비율은 계산값으로 약 5:1 이상이다. 측정기로 재지 않았으므로 NOT_RUN으로 표시한다.
+- Carelog 비교 시안 "일정 추가" 두 열 모두 제품 primary #007974를 쓴다(carelog-a 후보색 제거).
+- Finance 1440 주 버튼 오른쪽 정렬 완료. Finance 375 주 버튼은 내용 폭으로 남아 있다(잔여).
+- Carelog 모바일 캡처는 375×812 뷰포트다. 탭은 맨 아래에 붙는다.
+- 이미지 확인(Read): screen 6장, 비교 Finance 수정 전 1장, 비교 Carelog 390 1장을 직접 열었다.
