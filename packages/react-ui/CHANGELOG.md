@@ -11,7 +11,7 @@
 - `StateView`(타입 `StateViewProps`, `StateViewAction`, `StateViewLinkAction`, `StateViewLinkRenderProps`): 로딩·빈 화면·오류를 "현재 상태 + 설명 + 다음 행동 1개" 한 형식으로 보여주는 Pattern 후보. `kind`, `title`은 필수이고 문구는 제품이 넘깁니다. 행동은 `action`(항상 primary 1개)과 `secondaryAction`(ghost)이며 loading에서는 그리지 않습니다. loading은 `role="status"`·`aria-live="polite"`(`aria-busy`는 쓰지 않으며, 필요하면 제품의 내용 컨테이너에 둡니다), error는 `role="alert"`(포커스를 옮기지 않음)이며 스피너는 reduced motion에서 멈춥니다.
 - `StateView` 행동이 **같은 앱의 링크**도 될 수 있습니다: `{ label, href: '/경로' }`. 기본은 `<a href>`이고, 제품 라우터 링크를 쓰려면 `render={(props) => <Link {...props} to={props.href} />}`로 넘깁니다. `render`는 `href`, `className`, `children`, `data-slot`을 받으며 aria-label·data-*는 제품이 render 안에서 붙입니다. 패키지는 라우터에 의존하지 않습니다.
   - `href`는 `/`로 시작하는 같은 앱 경로만 허용합니다(쿼리·해시 허용). `//`, 역슬래시, 공백·제어·비가시 문자, 스킴(`javascript:`, `https:` 등), 빈 문자열, 문자열이 아닌 값은 거부합니다.
-  - 유효하지 않은 행동(href도 onClick도 올바르지 않은 경우 포함)은 그리지 않고 `console.error`로 필드 이름(`action`, `action.href`, `secondaryAction.onClick` 등)만 알립니다. 값은 출력하지 않으며 화면은 throw로 깨지지 않습니다.
+  - 유효하지 않은 행동(href도 onClick도 올바르지 않은 경우 포함)은 그리지 않고 `console.error`로 필드 이름만 알립니다. 실제 출력은 `action 에 href 또는 onClick이 없어 …`(`secondaryAction`도 같은 형식), href 오류는 `action.href 가 같은 앱 경로(/ 로 시작)가 아니어서 …`(`secondaryAction.href`)입니다. 값은 출력하지 않으며 화면은 throw로 깨지지 않습니다.
   - 타입 수준에서는 `onClick`과 `href` 동시 사용, 외부 URL을 거부합니다. `//`로 시작하는 값은 `/${string}` 타입을 통과하므로 런타임에서만 거부됩니다.
   - target, 새 탭, download, 외부 링크 옵션은 없습니다.
 - 링크는 Button md와 같은 높이·패딩·글자·focus-visible 스타일을 씁니다(내부 공유 클래스 `buttonClassName`, 공개 API 아님).
@@ -42,11 +42,11 @@
 | `--color-status-{danger,info,success,warning,neutral}-{fg,bg}` | theme 파일 값 | theme 파일 값 | 두 제품 모두 `status-*` 이름 없음(`--color-danger-bg` 등 다른 이름). 대체값 사용 |
 
 - **`--layout-control-height` 연결 방법 (제안):** 제품 `globals.css`의 `:root`에 `--layout-control-height: var(--control-h);` 한 줄을 추가한다. 두 제품 모두 `:root`에 `--control-h`를 이미 정의하므로 제품 값(Carelog 44px, Finance 48px)이 그대로 유지된다. 이 방법은 제품 globals.css에서 `--control-h` 존재를 직접 확인한 뒤에만 쓴다(확인 시점: origin/dev).
-- **0.1.0 → 0.3.0:** 0.1.0은 Card만 있으므로 StateView·Button 변경과 무관합니다. 버전 핀만 `0.3.0`으로 바꾸고, 위 변수를 제품 Theme에 정의한 뒤 시각 회귀를 확인합니다. Card 본문은 0.1.0과 같습니다.
-- **0.2.0 → 0.3.0:** 0.2.0 사용처는 Button·Input 높이와 Badge·StatusNotice 색이 대체값으로 바뀌는지 확인합니다. 제품이 `--layout-control-height`(위 연결 방법)와 상태색 변수를 정의하면 0.2.0과 같습니다. 정의하지 않으면 위 실측 차이가 나타납니다.
+- **0.1.0 → 0.3.0:** 0.1.0은 Card만 있으므로 StateView·Button 변경과 무관합니다. 아래 업그레이드 절차를 따르고, 위 변수를 제품 Theme에 정의한 뒤 시각 회귀를 확인합니다. Card 본문은 0.1.0과 같습니다.
+- **0.2.0 → 0.3.0:** 0.2.0 사용처는 Button·Input 높이와 Badge·StatusNotice 색이 대체값으로 바뀌는지 확인합니다. 위 표의 변수를 모두 정의하면(`--layout-control-height`(위 연결 방법), `--size-control-small`, `--motion-duration-short`, 상태색 변수 포함) 0.2.0과 같습니다. 정의하지 않으면 위 실측 차이가 나타납니다.
 - **업그레이드 절차 (버전 올림 공통):**
   1. 제품 `package.json`의 `@ranikun-labs/react-ui`를 `0.3.0` 정확 버전으로 고정한다(`^` 없음).
-  2. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude`에 `'@ranikun-labs/react-ui@0.3.0': true`를 명시하고, 이전 버전 항목은 필요 없으면 뺀다.
+  2. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude` 목록에 `- '@ranikun-labs/react-ui@0.3.0'`을 추가하고, 이전 버전 항목은 필요 없으면 뺀다.
   3. `pnpm install`로 lockfile을 갱신하고, lockfile diff에 `@ranikun-labs/react-ui@0.3.0` integrity가 들어갔는지 확인한다.
   4. 위 변수 정의 후 시각 회귀(Button·Input 높이, Badge·StatusNotice 색)를 확인한다.
 - **theme-bridge.css를 쓰지 않는 제품:** `--color-*`와 `type-*` 유틸리티를 제품 `@theme`/`@utility`에서 직접 정의해야 합니다. 현재 두 제품은 `type-page-title` ~ `type-meta`, `type-label` 등 `@utility`를 자체로 정의합니다(Carelog는 추가로 `summary-clamp`, `agenda-row-stack`). `bg-primary`, `text-foreground`, `rounded-control`, `bg-control`, `text-text-disabled`, `border-text-secondary`, `bg-brand-subtle`, `text-brand-deep` 등은 제품 `@theme inline`에 해당 토큰이 있어야 합니다. 빠지면 해당 클래스는 아무 스타일도 내지 않습니다(대체값으로 막을 수 없는 유틸 누락).
