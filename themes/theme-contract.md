@@ -54,6 +54,7 @@
 ## 부록. 동등성 결과 (Finance·Carelog 현행 vs 생성물)
 
 재현: `node scripts/theme-equivalence.mjs <finance-repo> <carelog-repo>` (각 저장소의 `origin/dev:src/styles/globals.css` 를 `git show` 로 읽기만 함).
+새 차이 확인: `--check` 를 붙이면 `scripts/theme-equivalence.allow.json` 에 적힌 값과 정확히 같지 않은 차이, 최소 비교 수 미달, 해석 실패에서 종료 코드 1이다. 글자 굵기·자간도 비교하고 대응을 못 찾은 변수를 모두 출력한다. 목록의 `미결정` 은 승인이 아니다. CI 에는 연결하지 않았다. 아래 표는 옵션 없이 잰 기준 시점의 기록이다.
 기준: Finance `8dd9d01444326858b50c3d220e0a06c557a1359a`, Carelog `7bd2bac8149f3875b2e45e79ec7e56ec5fcdc2c7`, design-system main `feadbaea`.
 
 **읽는 법.** 제품은 Foundation 이름을 그대로 쓰지 않는다(`--page`, `--brand-deep`, `--primary`, Tailwind `--color-*` 별칭). 그래서 두 방식으로 쟀다.
