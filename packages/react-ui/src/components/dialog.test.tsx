@@ -102,4 +102,13 @@ describe('Dialog', () => {
     expect(document.body.style.overflow).not.toBe('hidden');
     expect(document.activeElement).toBe(outerTrigger);
   });
+
+  it('panel uses surface.overlay and the cancel button reads surface.control, so they differ in dark mode', () => {
+    render(<Harness />);
+    fireEvent.click(screen.getByText('열기'));
+    const { className } = screen.getByRole('dialog', { hidden: true });
+    expect(className).toContain('bg-[var(--color-surface-overlay,var(--popover,var(--card)))]');
+    expect(className).not.toMatch(/\bbg-card\b/);
+    expect(screen.getByRole('button', { name: '취소', hidden: true }).className).toContain('--color-surface-control');
+  });
 });

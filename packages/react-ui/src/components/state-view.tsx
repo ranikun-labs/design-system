@@ -38,8 +38,10 @@ type StateViewProps = Omit<React.ComponentProps<'div'>, 'title'> & {
   title: React.ReactNode;
   /** 이유나 안내 한 문장. */
   description?: React.ReactNode;
-  /** 다음 행동 1개(버튼 또는 같은 앱 링크). 항상 primary로 그려져 주 행동이 둘이 될 수 없다. loading에서는 그리지 않는다. */
+  /** 다음 행동 1개(버튼 또는 같은 앱 링크). 주 행동은 하나뿐이며 강도는 `actionVariant`가 정한다. loading에서는 그리지 않는다. */
   action?: StateViewAction;
+  /** 다음 행동의 강도. 기본 `primary`. 목록·복기 0건처럼 Strong을 두지 않는 화면은 `subtle`을 쓴다. */
+  actionVariant?: 'primary' | 'subtle';
   /** 보조 행동(ghost, 버튼 또는 링크). action이 유효할 때만 그려진다. loading에서는 그리지 않는다. */
   secondaryAction?: StateViewAction;
   /** empty에서 쓰는 장식 아이콘(스크린리더에서 숨김). */
@@ -70,7 +72,7 @@ function resolveAction(action: StateViewAction | undefined, field: string): Reso
   return { kind: 'button', label: action.label, onClick: action.onClick };
 }
 
-function renderAction(a: ResolvedAction, variant: 'primary' | 'ghost') {
+function renderAction(a: ResolvedAction, variant: 'primary' | 'subtle' | 'ghost') {
   if (a.kind === 'button') {
     return (
       <Button variant={variant} onClick={a.onClick}>
@@ -103,6 +105,7 @@ function StateView({
   title,
   description,
   action,
+  actionVariant = 'primary',
   secondaryAction,
   icon,
   className,
@@ -154,7 +157,7 @@ function StateView({
       </div>
       {!isLoading && primary ? (
         <div className="flex flex-wrap items-center justify-center gap-2">
-          {renderAction(primary, 'primary')}
+          {renderAction(primary, actionVariant)}
           {secondary ? renderAction(secondary, 'ghost') : null}
         </div>
       ) : null}

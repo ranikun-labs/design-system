@@ -212,4 +212,19 @@ describe('StateView', () => {
     expect(err).toHaveBeenCalledTimes(1);
     err.mockRestore();
   });
+
+  it('actionVariant="subtle" lowers the action emphasis for buttons and links; the default stays primary', () => {
+    render(
+      <>
+        <StateView kind="empty" title="a" action={{ label: '기본', onClick: () => {} }} />
+        <StateView kind="empty" title="b" actionVariant="subtle" action={{ label: '연한 버튼', onClick: () => {} }} />
+        <StateView kind="empty" title="c" actionVariant="subtle" action={{ label: '연한 링크', href: '/new' }} />
+      </>,
+    );
+    expect(screen.getByRole('button', { name: '기본' }).className).toContain('bg-primary');
+    for (const el of [screen.getByRole('button', { name: '연한 버튼' }), screen.getByRole('link', { name: '연한 링크' })]) {
+      expect(el.className).toContain('bg-brand-subtle');
+      expect(el.className).not.toContain('bg-primary');
+    }
+  });
 });

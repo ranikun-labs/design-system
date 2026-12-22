@@ -21,4 +21,15 @@ describe('Input', () => {
     expect(input.getAttribute('aria-describedby')).toBe(alert.id);
     expect(screen.queryByText('무시됨')).toBeNull();
   });
+
+  it('fixes the typed text at 16/24 while height and padding stay with the product', () => {
+    render(<Input label="이름" />);
+    const input = screen.getByLabelText('이름');
+    expect(input.className).toContain('text-[16px]');
+    expect(input.className).toContain('leading-[24px]');
+    expect(input.className).not.toContain('type-body');
+    expect(input.className).toContain('h-[var(--layout-control-height,44px)]');
+    expect(input.className).toContain('focus-visible:outline-offset-2');
+    expect(input.parentElement?.className).toMatch(/\bgap-2\b/);
+  });
 });
