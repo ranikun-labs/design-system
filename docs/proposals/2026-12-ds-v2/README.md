@@ -31,3 +31,5 @@
 
 ## 경로 정리
 절대경로는 `<로컬 clone>` 같은 일반 표현으로 바꿨다. 재현 명령은 참고용이다.
+
+- 2026-12-22: 이메일 Premium 디자인 방향과 Dev AI·Finance·Carelog 시안 방향 승인. 제품 인계는 `content/design/product-handoffs.md` 참고(제품 적용·검증은 미실행).
