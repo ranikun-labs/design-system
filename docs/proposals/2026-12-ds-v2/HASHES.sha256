@@ -4,7 +4,7 @@ cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/cont
 3d0bfd8213e739933f9279bc4d194ab5bef838d02e207ee5a69f8198d74a72f3  ./content/design/ai-state-pattern-pilot.md
 8bf931d1eba1319d5359ae26afc4b09a2f60a84237915965f4797390520701f8  ./content/design/carelog-schedule-empty-state-plan.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
-c98a6160751470cb295c5a6aacf96f7f91bd64faafc3896e28bddf1f43a932a2  ./content/design/product-handoffs.md
+f96e8880c1ab62c59361343968726f09aa91f71b42b7e800a96746fd714fa586  ./content/design/product-handoffs.md
 79306924c6b1a8857da4b47c522c11ad12ba9c9a9dc7fbaffc790e34e106326f  ./content/design/rule-execution-map.md
 764ae05be0e31dc8474bca90e2991479997165024770f351ca5575a578ad2f31  ./content/mockups-v2/RESULTS.md
 af49261cca46d9793cd186b4e6dc09cb26b1b511a21117f16679e64cab5f41cb  ./content/mockups-v2/build.js
@@ -158,7 +158,7 @@ fbb77fd1ea880fed751532275dc2f1185840f36c6a3333b59a366710bae1815d  ./detail/html/
 5b285789f70a47cb5d44e1640d0786d0753be71ff58af5d7b7cf64316a22d629  ./detail/roadmap.png
 6aecb3be54aca2ab8118004c34261986eff880433ab8788c28ff3d3303aaa42d  ./detail/skill-validator-flow.png
 be672767e8394e0a08e0a487d44aa279effaba94fbe2899b3155987391699391  ./detail/token-flow.png
-0de25fb897e869e0e6f18f6d929f0ea5bfaf3fe1a67264aa8236971c49836945  ./email/DESIGN.md
+86974aae793c9f044aa77611ecddd081ecddb4ae686e3a8487424b6f388b8852  ./email/DESIGN.md
 beda3be8e34d5bcef49d18dea7571c193c06200d536b05d4349eec13629109ba  ./email/RESULTS.md
 18a12828c5d2f57e34be7d5a2192f00671e13184407ad74482df33a642bd390b  ./email/art/build-art.mjs
 52be98794d6740be1b3a9784dec486f9855c5db5ee5ceb110c620e79868d5fae  ./email/art/carelog-beta-invite.png
