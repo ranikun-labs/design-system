@@ -1,0 +1,15 @@
+Finance
+
+새 기기에서 로그인했어요
+
+2026-12-21 09:00에 Example Browser on Linux에서 로그인했어요.
+
+시간: 2026-12-21 09:00
+기기: Example Browser on Linux
+위치: 서울
+
+본인이 아니라면 비밀번호를 바꾸고 로그인한 기기를 확인해 주세요.
+
+계정 확인하기: https://example.com/security
+
+이 메일은 Finance에서 자동으로 보냈어요.

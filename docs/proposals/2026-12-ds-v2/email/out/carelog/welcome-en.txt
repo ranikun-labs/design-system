@@ -1,0 +1,11 @@
+Carelog
+
+Welcome to Carelog, 홍길동
+
+Your account is ready. Start whenever you like.
+
+Get started: https://example.com/start
+
+If you did not sign up, you can ignore this email.
+
+This email was sent automatically by Carelog.

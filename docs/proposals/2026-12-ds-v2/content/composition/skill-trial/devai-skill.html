@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko" data-product="devai" data-mode="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용 가이드 | Dev AI</title>
+<style>
+@font-face{font-family:"Pretendard Variable";src:url("../../responsive/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+:root{
+  --font-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-40:40px;--space-48:48px;
+  --radius-control:10px;--radius-card:16px;--radius-full:999px;--touch-min:44px;--rail-width:3px;--control-height:48px;
+  --motion-duration-short:120ms;
+}
+[data-product="devai"][data-mode="light"]{
+  --color-bg-page:#f6f6f1;--color-surface-card:#fff;
+  --color-text-strong:#172520;--color-text-body:#172520;--color-text-secondary:#53645c;
+  --color-line-divider:#dce3dc;--color-status-warning-fg:#8a4b12;
+  --color-brand-strong:#216247;--color-brand-deep:#162e25;--color-brand-subtle:#e0f4a5;--color-brand-on-strong:#f6f6f1;
+  --color-focus:var(--color-brand-strong);color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-body);font:400 16px/27px var(--font-sans);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+p,dd{text-wrap:pretty}
+.state,.say,.quotes li,dt{text-wrap:balance}
+.nw{white-space:nowrap}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1024px;margin:0 auto;padding:0 var(--space-16)}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;background:var(--color-brand-deep);color:var(--color-brand-on-strong);padding:10px 16px;border-radius:var(--radius-control)}
+.skip:focus{top:8px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.top a{display:inline-flex;align-items:center;min-height:var(--touch-min);text-decoration:none}
+.mark{font-size:18px;font-weight:800}
+.top ul{display:flex;gap:20px;font-size:15px;line-height:24px;color:var(--color-text-secondary)}
+.top [aria-current]{color:var(--color-text-strong);font-weight:700}
+
+.hero{padding-top:var(--space-24)}
+h1{font-size:32px;line-height:40px;font-weight:800;letter-spacing:-.02em}
+.lead{margin-top:var(--space-16)}
+.state{margin-top:var(--space-20);font-weight:600;color:var(--color-status-warning-fg);font-size:15px;line-height:24px}
+.link{display:inline-flex;align-items:center;min-height:var(--touch-min);color:var(--color-brand-strong);font-size:15px;line-height:24px;font-weight:600;text-underline-offset:4px}
+
+/* 색이 곧 화자: 라임=나, 흰 면=연결한 AI, 짙은 면=Dev AI */
+.roles{margin-top:var(--space-24)}
+.roles li{position:relative;border-radius:var(--radius-card)}
+.roles b{display:block;font-size:20px;line-height:28px;font-weight:800}
+.roles span{display:block;margin-top:var(--space-4);font-size:15px;line-height:24px}
+.r-me{z-index:3;margin:0 16px;padding:20px 16px;background:var(--color-brand-subtle)}
+.r-ai{z-index:2;margin:-16px 8px 0;padding:36px 24px 20px;background:var(--color-surface-card)}
+.r-dev{z-index:1;margin-top:-16px;padding:36px 32px 24px;background:var(--color-brand-deep);color:var(--color-brand-on-strong)}
+
+.pick{margin-top:var(--space-40)}
+.pick h2{font-size:18px;line-height:26px;font-weight:700}
+.pick ul{margin-top:var(--space-8)}
+.pick a{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:0 12px;padding:16px 0;border-top:1px solid var(--color-line-divider);text-decoration:none}
+.pick b{font-size:18px;line-height:26px;font-weight:700;color:var(--color-brand-strong)}
+.pick span{grid-column:1;font-size:15px;line-height:24px;color:var(--color-text-secondary)}
+.chev{grid-column:2;grid-row:1/3;width:9px;height:9px;border:solid var(--color-brand-strong);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.pick a:hover b,.topics a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.topics{position:sticky;top:0;z-index:5;margin:var(--space-40) -16px 0;background:var(--color-bg-page);border-block:1px solid var(--color-line-divider)}
+.topics button{display:flex;width:100%;align-items:center;gap:8px;min-height:52px;padding:0 16px;border:0;background:none;text-align:left;font-size:15px;line-height:24px;cursor:pointer}
+.topics button small{font-size:13px;color:var(--color-text-secondary)}
+.topics button b{flex:1;font-weight:700}
+.topics button i{width:9px;height:9px;margin:-4px 5px 0 0;border:solid var(--color-text-strong);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.topics button[aria-expanded=true] i{margin-top:4px;transform:rotate(225deg)}
+.topics button:focus-visible{outline-offset:-3px}
+.js .topics ul:not(.open){display:none}
+.topics ul{padding:0 16px 12px}
+.topics a{display:flex;align-items:center;min-height:var(--touch-min);padding-left:13px;border-left:var(--rail-width) solid transparent;font-size:15px;line-height:22px;color:var(--color-text-secondary);text-decoration:none}
+.topics a[aria-current]{border-color:var(--color-brand-strong);color:var(--color-text-strong);font-weight:700}
+
+section.t{padding-top:var(--space-48);scroll-margin-top:32px}
+section.t+section.t{margin-top:var(--space-16)}
+.t>h2{font-size:24px;line-height:32px;font-weight:800;letter-spacing:-.02em}
+.t>h2:focus{outline:0}
+.t h3{font-size:18px;line-height:26px;font-weight:700}
+.sub{margin-top:var(--space-8)}
+.small{font-size:15px;line-height:24px;color:var(--color-text-secondary)}
+.warn{color:var(--color-status-warning-fg);font-size:15px;line-height:24px;font-weight:600}
+.block{margin-top:var(--space-40)}
+
+.steps{counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:12px;padding:12px 0}
+.steps>li::before{content:counter(s);font-size:28px;line-height:32px;font-weight:800;color:var(--color-brand-strong)}
+.steps p{padding-top:2px;font-weight:600;font-size:18px;line-height:28px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:var(--space-12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-height);padding:0 24px;border-radius:var(--radius-full);background:var(--color-brand-strong);color:var(--color-brand-on-strong);font-weight:700;text-decoration:none;transition:background var(--motion-duration-short)}
+.btn:hover{background:var(--color-brand-deep)}
+
+.say{margin-top:var(--space-20);padding:24px 20px;border-radius:var(--radius-card);background:var(--color-brand-subtle);font-size:20px;line-height:32px;font-weight:700;color:var(--color-text-strong)}
+.rows>div,.rows>li{padding:16px 0;border-top:1px solid var(--color-line-divider)}
+.rows>:first-child{border-top:0}
+.rows dt,.rows b{font-weight:700}
+.rows dd{margin-top:var(--space-4)}
+.quotes li{padding:16px 0;border-top:1px solid var(--color-line-divider);font-size:18px;line-height:28px;font-weight:600}
+.quotes li:first-child{border-top:0}
+.quotes small{display:block;margin-bottom:4px;font-size:14px;line-height:20px;font-weight:600;color:var(--color-text-secondary)}
+
+.panel{margin-top:var(--space-20);padding:20px;border-radius:var(--radius-card);background:var(--color-surface-card)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--color-line-divider)}
+.tabs button{min-height:48px;margin-bottom:-1px;padding:0;border:0;border-bottom:var(--rail-width) solid transparent;background:none;color:var(--color-text-secondary);font-size:18px;line-height:26px;cursor:pointer}
+.tabs [aria-selected=true]{border-color:var(--color-brand-strong);color:var(--color-text-strong);font-weight:700}
+[role=tabpanel]{padding-top:var(--space-20)}
+[role=tabpanel] .steps{margin-top:var(--space-12)}
+
+.dev{margin-top:var(--space-20);padding:8px 20px;border-radius:var(--radius-card);background:var(--color-brand-deep);color:var(--color-brand-on-strong)}
+.dev li{padding:20px 0;border-top:1px solid color-mix(in srgb,var(--color-brand-on-strong) 18%,transparent)}
+.dev li:first-child{border-top:0}
+.dev p{margin-top:var(--space-4);font-size:15px;line-height:24px}
+.dev .q{margin-top:var(--space-12);color:var(--color-brand-subtle);font-size:16px;line-height:26px;font-weight:600}
+
+.scope{display:grid;gap:24px;margin-top:var(--space-20)}
+.scope li{padding-top:8px}
+.foot{margin-top:var(--space-48);border-top:1px solid var(--color-line-divider)}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 24px;padding:16px 0 32px}
+.foot a{display:inline-flex;align-items:center;min-height:var(--touch-min);font-size:14px;line-height:20px;color:var(--color-text-secondary);text-underline-offset:4px}
+@media (max-width:1023px){section.t{scroll-margin-top:24px}}
+@media (min-width:640px){
+  .rows>div{display:grid;grid-template-columns:232px minmax(0,1fr);gap:24px}
+  .rows.short>div{grid-template-columns:96px minmax(0,1fr)}
+  .rows dd{margin:0}
+  .scope,.dev{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+  .dev{padding:12px 32px}
+  .dev li:nth-child(2){border-top:0}
+  .pick ul{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:16px}
+  .say{padding:32px;font-size:24px;line-height:36px}
+  .panel{padding:20px 32px 28px}
+}
+@media (min-width:1024px){
+  .wrap{padding:0 var(--space-32)}
+  .top ul{gap:32px}
+  .hero{padding-top:var(--space-40)}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+  h1{font-size:52px;line-height:60px}
+  .lead{font-size:18px;line-height:30px}
+  .roles{margin:0}
+  .roles b{font-size:22px;line-height:30px}
+  .roles span{font-size:16px;line-height:24px}
+  .r-me{margin:0 32px;padding:24px 24px}
+  .r-ai{margin:-16px 16px 0;padding:40px 40px 24px}
+  .r-dev{padding:40px 56px 32px}
+  .guide{display:grid;grid-template-columns:184px minmax(0,720px);gap:56px;margin-top:var(--space-48);border-top:1px solid var(--color-line-divider)}
+  .topics{align-self:start;top:0;margin:0;padding-top:var(--space-40);border:0}
+  .topics button{display:none}
+  .topics ul,.js .topics ul:not(.open){display:block;padding:0}
+  .t>h2{font-size:28px;line-height:38px}
+  section.t{scroll-margin-top:0}
+  section.t+section.t{margin-top:var(--space-48)}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="wrap top">
+  <a class="mark" href="/">Dev AI</a>
+  <nav aria-label="제품 메뉴"><ul>
+    <li><a href="/guide" aria-current="page">사용 가이드</a></li>
+    <li><a href="/connect">AI 연결</a></li>
+  </ul></nav>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <div class="hero">
+    <div class="intro">
+      <div>
+        <h1>Dev AI와<br>일하는 방법</h1>
+        <p class="lead">Dev AI는 따로 여는 앱이 아니에요. 평소 쓰는 AI에 연결해 두면, 그 AI가 필요할 때 Dev AI에게 업무 방법을 물어보고 답을 참고해 일해요.</p>
+        <p class="state">네 기능은 V0.1 출시 예정이에요. 지금은 연결할 수 없어요. 연결 방법만 미리 볼 수 있어요.</p>
+      </div>
+      <ul class="roles" aria-label="나, 연결한 AI, Dev AI의 역할">
+        <li class="r-me"><b>나</b><span>요청하고, 결과를 확인하고, 최종 판단을 해요.</span></li>
+        <li class="r-ai"><b>연결한 AI</b><span>안내를 참고해 문서 작성·정리·구현을 해요.</span></li>
+        <li class="r-dev"><b>Dev AI</b><span>업무 지식, 진행 순서, 확인 기준을 안내해요.</span></li>
+      </ul>
+    </div>
+    <div class="pick">
+      <h2>나에게 맞는 안내부터 읽어 보세요</h2>
+      <ul>
+        <li><a href="#general"><b>일반 사용자</b><span>보고서, 글, 회의 메모를 정리하고 싶어요</span><i class="chev" aria-hidden="true"></i></a></li>
+        <li><a href="#developer"><b>개발자</b><span>Remote MCP 연결 방식을 알고 싶어요</span><i class="chev" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="guide">
+    <nav class="topics" aria-label="가이드 주제">
+      <button type="button" aria-expanded="false" aria-controls="topic-list"><small>지금 읽는 주제</small><b id="now">시작하기</b><i aria-hidden="true"></i></button>
+      <ul id="topic-list">
+        <li><a href="#start" aria-current="location">시작하기</a></li>
+        <li><a href="#general">일반 사용자</a></li>
+        <li><a href="#developer">개발자</a></li>
+        <li><a href="#connect">AI별 연결</a></li>
+        <li><a href="#features">기능별 설명·요청 예시</a></li>
+        <li><a href="#support">지원 범위·오류 해결</a></li>
+        <li><a href="#privacy">개인정보·고객 지원</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <section class="t" id="start" aria-labelledby="h-start">
+        <h2 id="h-start" tabindex="-1">시작하기</h2>
+        <ol class="steps" style="margin-top:12px">
+          <li><div><p>베타 신청 안내에서 접수 일정을 확인해요.</p>
+            <div class="go"><a class="btn" href="/beta">베타 신청 안내</a><span class="warn">신청 접수 준비 중</span></div></div></li>
+          <li><div><p>평소 쓰는 AI에 Dev AI를 연결해요.</p><a class="link" href="#connect">연결 방법 미리 보기</a></div></li>
+          <li><div><p>첫 요청을 보내요.</p><a class="link" href="#features">요청 예시 보기</a></div></li>
+        </ol>
+        <p class="small" style="margin-top:12px">Open Beta는 운영자 승인 없이 이메일 인증 후 이용하는 방식이에요. 가입·로그인은 준비 중이에요. 연결은 Claude를 먼저 검증하고, 다른 AI는 연결 검증 예정이에요.</p>
+      </section>
+
+      <section class="t" id="general" aria-labelledby="h-general">
+        <h2 id="h-general" tabindex="-1">일반 사용자</h2>
+        <p class="sub">설치나 코드는 필요 없어요. 지금 안내하는 범위는 보고서 정리, 한국어 다듬기, 회의 메모 보고 정리예요.</p>
+        <div class="block">
+          <h3>이렇게 요청해요</h3>
+          <p class="say">“이 회의 메모를 보고 형식에 맞춰 정리해 줘. 결론, 결정 사항, <span class="nw">다음 할 일</span> 순서로 써 줘.”</p>
+          <dl class="rows" style="margin-top:8px">
+            <div><dt>무엇을 원하는지 먼저 써요.</dt><dd>“형식에 맞춰 정리해 줘”</dd></div>
+            <div><dt>자료를 함께 붙여요.</dt><dd>“이 회의 메모”</dd></div>
+            <div><dt>결과 형식을 정해요.</dt><dd>“결론, 결정 사항, 다음 할 일 순서로”</dd></div>
+            <div><dt>결과를 직접 확인해요.</dt><dd>숫자·이름·날짜는 원본과 대조해요.</dd></div>
+          </dl>
+        </div>
+        <div class="block">
+          <h3>다른 업무라면</h3>
+          <ul class="quotes">
+            <li><small>보고서 정리</small>“이 보고서를 결론과 핵심부터 정리해 줘. 근거와 남은 확인 사항은 아래에 나눠 줘.”</li>
+            <li><small>한국어 다듬기</small>“이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘. 전문 용어와 숫자는 그대로 둬.”</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="t" id="developer" aria-labelledby="h-developer">
+        <h2 id="h-developer" tabindex="-1">개발자</h2>
+        <p class="sub">Dev AI는 Remote MCP로 연결해요. 로컬 설치나 <span class="nw">API 키는</span> 필요 없어요.</p>
+        <dl class="rows short" style="margin-top:8px">
+          <div><dt>등록</dt><dd>MCP 서버(커넥터) 추가에서 서버 주소를 등록해요.</dd></div>
+          <div><dt>권한</dt><dd>브라우저에서 Dev AI 로그인과 권한을 확인하고 OAuth를 허용해요.</dd></div>
+          <div><dt>호출</dt><dd>AI가 필요할 때 도구를 호출해요. 코드 수정과 명령 실행은 연결한 AI가 해요.</dd></div>
+        </dl>
+        <div class="block">
+          <h3>개발 요청 예시</h3>
+          <ul class="quotes">
+            <li>“이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.”</li>
+            <li>“이 변경을 설계, 구현, 테스트, 검수 순서로 나누고 단계마다 확인 항목을 붙여 줘.”</li>
+            <li>“이 PR 설명이 정해진 형식을 갖췄는지 확인할 항목을 알려 줘.”</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="t" id="connect" aria-labelledby="h-connect">
+        <h2 id="h-connect" tabindex="-1">AI별 연결</h2>
+        <div class="panel">
+          <div class="tabs" role="tablist" aria-label="연결할 AI">
+            <button type="button" role="tab" id="tab-c" aria-controls="p-c" aria-selected="true">Claude</button>
+            <button type="button" role="tab" id="tab-o" aria-controls="p-o" aria-selected="false" tabindex="-1">기타 AI</button>
+          </div>
+          <div role="tabpanel" id="p-c" aria-labelledby="tab-c" tabindex="0">
+            <p class="warn">Claude 연결은 검증 예정이에요. 서버 주소는 베타 참여 후 안내해요.</p>
+            <ol class="steps">
+              <li><p>Claude 설정에서 커넥터 추가를 열어요.</p></li>
+              <li><p>Dev AI 서버 주소를 등록해요.</p></li>
+              <li><p>로그인과 권한 확인 화면에서 허용해요.</p></li>
+              <li><p>새 대화에서 요청 예시를 보내 Dev AI 도구가 호출되는지 직접 확인해요.</p></li>
+            </ol>
+          </div>
+          <div role="tabpanel" id="p-o" aria-labelledby="tab-o" tabindex="0" hidden>
+            <p class="warn">다른 AI는 연결 검증 예정이에요. 검증이 끝나면 이곳에 단계를 추가해요.</p>
+          </div>
+        </div>
+        <div class="block">
+          <h3>연결 지우기</h3>
+          <p class="sub">AI 클라이언트 설정에서 연결을 지울 수 있어요. Dev AI 쪽 권한까지 해제하는 방법은 베타 참여 후 안내해요.</p>
+          <a class="link" href="/connect#disconnect">AI 연결 화면</a>
+        </div>
+      </section>
+
+      <section class="t" id="features" aria-labelledby="h-features">
+        <h2 id="h-features" tabindex="-1">기능별 설명·요청 예시</h2>
+        <p class="warn sub">V0.1 출시 예정</p>
+        <ul class="dev">
+          <li><h3>문서 찾기</h3><p>Dev AI에 정리된 업무 가이드와 기준 문서를 찾아 안내해요.</p><p class="q">“이 작업에 참고할 가이드를 찾아 줘.”</p></li>
+          <li><h3>작업 경로</h3><p>어떤 방식으로 시작할지 확인하고 안내해요.</p><p class="q">“이 일을 어떤 방식으로 시작하면 좋을지 알려 줘.”</p></li>
+          <li><h3>절차</h3><p>진행 순서와 확인 항목을 안내해요.</p><p class="q">“이 작업의 진행 순서와 확인 항목을 알려 줘.”</p></li>
+          <li><h3>검수 확인</h3><p>결과가 정해진 형식을 갖췄는지 참고용으로 확인해요.</p><p class="q">“이 결과가 정해진 형식을 갖췄는지 확인해 줘.”</p></li>
+        </ul>
+      </section>
+
+      <section class="t" id="support" aria-labelledby="h-support">
+        <h2 id="h-support" tabindex="-1">지원 범위·오류 해결</h2>
+        <div class="scope">
+          <div><h3>지금 볼 수 있어요</h3><ul><li>AI별 연결 방법</li><li>기능 설명과 요청 예시</li><li>베타 신청 안내</li></ul></div>
+          <div><h3 style="color:var(--color-status-warning-fg)">아직 준비 중이에요</h3><ul><li>네 기능 사용</li><li>Claude와 다른 AI 연결</li><li>신청 접수, 가입·로그인</li></ul></div>
+        </div>
+        <div class="block">
+          <h3>먼저 확인해요</h3>
+          <dl class="rows">
+            <div><dt>Dev AI가 작업을 해 주나요?</dt><dd>아니요. Dev AI는 방법을 안내해요. 문서를 고치거나 보내는 일은 연결한 AI와 내가 해요.</dd></div>
+            <div><dt>기능이 동작하지 않아요.</dt><dd>출시 예정이라 아직 쓸 수 없어요.</dd></div>
+          </dl>
+        </div>
+        <div class="block">
+          <h3>연결이 열린 뒤에 참고해요</h3>
+          <dl class="rows">
+            <div><dt>권한 확인 화면이 열리지 않아요.</dt><dd>브라우저 팝업 차단을 풀고 다시 등록해 주세요.</dd></div>
+            <div><dt>권한을 다시 허용했는데 연결이 안 돼요.</dt><dd>AI 설정에서 Dev AI 연결을 한 번 더 눌러 주세요.</dd></div>
+            <div><dt>AI가 Dev AI를 쓰지 않아요.</dt><dd>연결이 켜져 있는지 확인하고, 요청에 “Dev AI로 확인해 줘”를 붙여 주세요.</dd></div>
+            <div><dt>처음에 오래 걸려요.</dt><dd>서버가 잠들어 있으면 깨어나는 데 약 2분 걸려요.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="t" id="privacy" aria-labelledby="h-privacy">
+        <h2 id="h-privacy" tabindex="-1">개인정보·고객 지원</h2>
+        <dl class="rows short" style="margin-top:8px">
+          <div><dt>신청 정보</dt><dd>신청할 때 받는 정보와 보관 기간은 신청 화면의 “신청 안내와 개인정보”에서 먼저 확인할 수 있어요. 보관 기간은 최대 기간이에요.</dd></div>
+          <div><dt>삭제 요청</dt><dd>삭제를 요청하면 접수 후 30일 이내에 처리하고, 더 필요 없어진 정보는 지체 없이 파기해요.</dd></div>
+          <div><dt>활용 범위</dt><dd>수집한 정보는 마케팅에 활용하지 않아요.</dd></div>
+          <div><dt>방문 통계</dt><dd>방문 통계는 Cloudflare Web Analytics로 집계해요. 쿠키를 쓰지 않고 개인을 식별하지 않아요.</dd></div>
+          <div><dt>문의</dt><dd><a class="link" style="min-height:27px" href="mailto:support@ranikunlabs.com">support@ranikunlabs.com</a></dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap"><nav class="foot" aria-label="정책과 안내"><ul>
+  <li><a href="/privacy">개인정보 처리방침(초안)</a></li>
+  <li><a href="/privacy#notice">개인정보 안내 보기</a></li>
+</ul></nav></footer>
+
+<script>
+(()=>{
+  const d=document,$=(s,r=d)=>r.querySelector(s),$$=(s,r=d)=>[...r.querySelectorAll(s)];
+  d.documentElement.classList.add('js');
+  const btn=$('.topics button'),list=$('#topic-list'),links=$$('a',list),secs=links.map(a=>$(a.getAttribute('href')));
+  const open=v=>{list.classList.toggle('open',v);btn.setAttribute('aria-expanded',v)};
+  btn.onclick=()=>open(!list.classList.contains('open'));
+  $('.topics').addEventListener('keydown',e=>{if(e.key==='Escape'&&list.classList.contains('open')){open(false);btn.focus()}});
+  const mark=i=>links.forEach((a,n)=>{if(n===i){a.setAttribute('aria-current','location');$('#now').textContent=a.textContent}else a.removeAttribute('aria-current')});
+  const spy=()=>{const end=innerHeight+scrollY>=d.documentElement.scrollHeight-2;let i=0;secs.forEach((s,n)=>{if(s.getBoundingClientRect().top<=120)i=n});mark(end?secs.length-1:i)};
+  addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);spy();
+  // 주제로 이동하면 목록을 닫고 읽기 위치(제목)로 포커스를 옮긴다
+  $$('main a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(false);const s=$(a.getAttribute('href'));history.pushState(null,'',a.hash);s.scrollIntoView();$('h2',s).focus({preventScroll:true})}));
+  const tabs=$$('[role=tab]');
+  const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on})};
+  tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];if(k===undefined)return;e.preventDefault();const n=tabs[(k+tabs.length)%tabs.length];pick(n);n.focus()}});
+})();
+</script>
+</body>
+</html>

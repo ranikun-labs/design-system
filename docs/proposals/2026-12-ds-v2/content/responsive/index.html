@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko" data-mode="light" data-density="comfortable" data-product="finance">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Content Layout 시안 (Before / After, 예시 데이터)</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* 시안 전용 최소 스타일. 색·크기·간격은 tokens.css 변수만 읽는다(리터럴은 레이아웃 폭과 시안 장치에만). */
+body { margin: 0; font-family: var(--font-sans); background: var(--color-bg-page); color: var(--color-text-body);
+  font-size: var(--type-body-size); line-height: var(--type-body-line); -webkit-font-smoothing: antialiased; }
+.page { padding: 0 var(--layout-page-gutter); }
+@media (min-width: 768px) { .page { padding: 0 24px; } }
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 0 64px; }
+.intro { margin-bottom: 32px; }
+.intro h1 { margin: 0 0 8px; font-size: var(--type-section-title-size); line-height: var(--type-section-title-line); color: var(--color-text-strong); font-weight: 700; }
+.intro p { margin: 0 0 6px; font-size: var(--type-supporting-size); line-height: var(--type-supporting-line); color: var(--color-text-secondary); }
+
+/* 역할(type-*) 재현: tokens.css 값을 그대로 읽는다 */
+.r-page-title { font-size: var(--type-page-title-size); line-height: var(--type-page-title-line); font-weight: var(--type-page-title-weight); letter-spacing: var(--type-page-title-tracking); color: var(--color-text-strong); margin: 0; }
+.r-section-title { font-size: var(--type-section-title-size); line-height: var(--type-section-title-line); font-weight: var(--type-section-title-weight); letter-spacing: var(--type-section-title-tracking); color: var(--color-text-strong); margin: 0; }
+.r-content-title { font-size: var(--type-content-title-size); line-height: var(--type-content-title-line); font-weight: var(--type-content-title-weight); letter-spacing: var(--type-content-title-tracking); color: var(--color-text-strong); margin: 0; }
+.r-body { font-size: var(--type-body-size); line-height: var(--type-body-line); font-weight: var(--type-body-weight); color: var(--color-text-body); margin: 0; }
+.r-supporting { font-size: var(--type-supporting-size); line-height: var(--type-supporting-line); font-weight: var(--type-supporting-weight); color: var(--color-text-secondary); margin: 0; }
+
+.pattern { margin-top: 40px; }
+.pname { margin: 0 0 12px; font-size: var(--type-content-title-size); line-height: var(--type-content-title-line); font-weight: 600; color: var(--color-text-strong); }
+.pair { display: flex; flex-direction: column; gap: 12px; }
+.cell { position: relative; min-width: 0; padding: 28px 16px 16px; border-radius: var(--radius-card); background: var(--color-surface-card); }
+.cell.before { background: var(--color-surface-inset); }
+.tag { position: absolute; top: 8px; left: 16px; font-size: var(--type-label-size); line-height: var(--type-label-line); font-weight: 600; color: var(--color-text-tertiary); }
+.cell.after .tag { color: var(--color-status-success-fg); }
+.cell.before .tag { color: var(--color-status-danger-fg); }
+.lang { font-size: var(--type-meta-size); line-height: var(--type-meta-line); color: var(--color-text-tertiary); margin: 0 0 6px; }
+.stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.cta-row { display: flex; flex-direction: column; gap: 8px; }
+.dialog { width: min(100%, 448px); box-sizing: border-box; padding: 24px; border-radius: var(--radius-sheet); background: var(--color-surface-overlay); box-shadow: 0 0 0 1px var(--color-surface-control); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.dialog-actions { display: flex; gap: 8px; margin-top: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-width: 0; padding: 12px 16px; border: 0; border-radius: var(--radius-control); background: var(--color-brand-strong); color: var(--color-brand-on-strong); font: inherit; font-size: var(--type-body-size); line-height: var(--type-body-line); font-weight: 600; text-align: center; }
+.btn.ghost { background: var(--color-surface-control); color: var(--color-text-strong); }
+.dialog-actions .btn { width: auto; flex: 1; }
+.empty-box { padding: 20px 0 4px; border-top: 1px dashed var(--color-surface-control); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.notice-note { font-size: var(--type-meta-size); line-height: var(--type-meta-line); color: var(--color-text-tertiary); margin-top: 4px; }
+
+/* ---- Before: 현재 동작 재현 (react-ui wrap-anywhere, 줄 조정 없음, 제품 PageHeader truncate, 고정 높이 Button) ---- */
+.before .t-title, .before .t-prose { word-break: normal; overflow-wrap: anywhere; }
+.before .trunc { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.before .btn { height: var(--layout-control-height, 48px); }
+
+/* ---- After: 계약 (keep-all + break-word, 제목 balance, 본문 pretty, 버튼 높이 자동) ---- */
+.after .t-title { word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.after .t-prose { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .btn { height: auto; min-height: var(--layout-control-height, 48px); padding: 12px 16px; }
+</style>
+</head>
+<body>
+<div class="page"><div class="wrap">
+
+<header class="intro">
+  <h1>Responsive Content Layout 시안 (Before / After)</h1>
+  <p>예시 데이터만 씁니다. 실제 고객·금융 정보가 아닙니다. 실제 제품 문구가 아닙니다.</p>
+  <p>BEFORE = 현재 동작 재현(wrap-anywhere, 줄 조정 없음, 제목 말줄임, 고정 높이 버튼). AFTER = 계약 적용(keep-all + break-word, balance/pretty, 문구 수정, 버튼 높이 자동).</p>
+  <p>이 페이지의 줄 수·고립·넘침 측정은 <code>measure.js</code>가 합니다. 측정 결과는 RESULTS.md에 있습니다. 시각 판단(의미 단위·균형·강조)은 사람이 합니다.</p>
+</header>
+
+<!-- 1. Hero -->
+<section class="pattern">
+  <h3 class="pname">1. Hero</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko · 짧은 문장</p>
+      <p class="r-page-title t-title" data-m data-p="hero" data-c="short" data-v="before" data-l="ko">AI와 일하는 방법을, 더 명확하게.</p>
+      <p class="lang">en · 짧은 문장</p>
+      <p class="r-page-title t-title" data-m data-p="hero" data-c="short" data-v="before" data-l="en">Work with AI more clearly, step by step.</p>
+      <p class="lang">ko · 긴 문장</p>
+      <p class="r-body t-prose" data-m data-p="hero" data-c="long" data-v="before" data-l="ko">가나다전자(예시)의 실적 발표를 앞두고 공시 자료, 최근 분기 실적, 애널리스트 전망을 한 화면에서 나란히 비교해 무엇을 확인할지 정리해 보세요.</p>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko · 짧은 문장</p>
+      <p class="r-page-title t-title" data-m data-p="hero" data-c="short" data-v="after" data-l="ko">AI와 일하는 방법을, 더 명확하게.</p>
+      <p class="lang">en · 짧은 문장</p>
+      <p class="r-page-title t-title" data-m data-p="hero" data-c="short" data-v="after" data-l="en">Work with AI more clearly, step by step.</p>
+      <p class="lang">ko · 긴 문장 (문구 수정)</p>
+      <p class="r-body t-prose" data-m data-p="hero" data-c="long" data-v="after" data-l="ko">실적 발표 전 공시, 분기 실적, 전망을 한 화면에서 비교하고 확인할 항목을 정리해요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Page Title -->
+<section class="pattern">
+  <h3 class="pname">2. Page Title (h1)</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko · 위험 제목 (제품 PageHeader의 truncate 재현)</p>
+      <h4 class="r-page-title t-title trunc" data-m data-p="page" data-c="risky" data-v="before" data-l="ko">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을까요?</h4>
+      <p class="lang">ko · 짧은 제목</p>
+      <h4 class="r-page-title t-title trunc" data-m data-p="page" data-c="ko12" data-v="before" data-l="ko">비중을 유지하기로 했어요</h4>
+      <p class="lang">en</p>
+      <h4 class="r-page-title t-title trunc" data-m data-p="page" data-c="en" data-v="before" data-l="en">We decided to keep the current portfolio weighting</h4>
+      <p class="lang">ko · 위험 제목 (줄바꿈만, truncate 없음: 나중에 wrap-anywhere 자체의 고립을 본다)</p>
+      <h4 class="r-page-title t-title" data-m data-p="page" data-c="risky" data-v="before-wrap" data-l="ko">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을까요?</h4>
+      <p class="lang">ko · 짧은 제목 (줄바꿈만)</p>
+      <h4 class="r-page-title t-title" data-m data-p="page" data-c="ko12" data-v="before-wrap" data-l="ko">비중을 유지하기로 했어요</h4>
+      <p class="lang">ko · 긴 제목</p>
+      <h4 class="r-page-title t-title trunc" data-m data-p="page" data-c="long" data-v="before" data-l="ko">가나다전자(예시)의 실적 발표 전에 무엇을 확인하면 좋을지, 공시 자료와 최근 분기 실적, 애널리스트 전망을 함께 보고 정리하는 방법을 알려 드릴게요.</h4>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko · 위험 제목 (문구 수정: 회사명은 설명으로 이동)</p>
+      <h4 class="r-page-title t-title" data-m data-p="page" data-c="risky" data-v="after" data-l="ko">실적 발표 전, 무엇을&nbsp;확인할까요?</h4>
+      <p class="lang">ko · 짧은 제목 (마지막 두 어절 묶음)</p>
+      <h4 class="r-page-title t-title" data-m data-p="page" data-c="ko12" data-v="after" data-l="ko">비중을 유지하기로&nbsp;했어요</h4>
+      <p class="lang">en</p>
+      <h4 class="r-page-title t-title" data-m data-p="page" data-c="en" data-v="after" data-l="en">We decided to keep the current portfolio weighting</h4>
+      <p class="lang">ko · 긴 제목 (문구 수정)</p>
+      <h4 class="r-page-title t-title" data-m data-p="page" data-c="long" data-v="after" data-l="ko">실적 발표 전 확인할 항목을 정리해 드려요.</h4>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Section Title -->
+<section class="pattern">
+  <h3 class="pname">3. Section Title (h2)</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko · 짧은 제목</p>
+      <h4 class="r-section-title t-title" data-m data-p="section" data-c="short" data-v="before" data-l="ko">검토할 항목을 확인해요</h4>
+      <p class="lang">en</p>
+      <h4 class="r-section-title t-title" data-m data-p="section" data-c="en" data-v="before" data-l="en">Check the items to review first</h4>
+      <p class="lang">ko · 긴 제목</p>
+      <h4 class="r-section-title t-title" data-m data-p="section" data-c="long" data-v="before" data-l="ko">전기 대비 변화가 큰 항목을 먼저 보고, 근거 자료와 함께 메모로 남겨 두세요</h4>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko · 짧은 제목</p>
+      <h4 class="r-section-title t-title" data-m data-p="section" data-c="short" data-v="after" data-l="ko">검토할 항목을 확인해요</h4>
+      <p class="lang">en</p>
+      <h4 class="r-section-title t-title" data-m data-p="section" data-c="en" data-v="after" data-l="en">Check the items to review first</h4>
+      <p class="lang">ko · 긴 제목 (문구 수정)</p>
+      <h4 class="r-section-title t-title" data-m data-p="section" data-c="long" data-v="after" data-l="ko">변화가 큰 항목부터 보고, 근거와 함께 메모해요.</h4>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Card -->
+<section class="pattern">
+  <h3 class="pname">4. Card (제목 + 설명)</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko</p>
+      <div class="stack">
+        <h4 class="r-content-title t-title" data-m data-p="card" data-c="ko" data-part="title" data-v="before" data-l="ko">예시 고객 A의 상담 메모</h4>
+        <p class="r-supporting t-prose" data-m data-p="card" data-c="ko" data-part="desc" data-v="before" data-l="ko">최근 상담에서 나온 요청을 정리했어요. 다음 상담 전에 한 번 더 확인해 주세요.</p>
+      </div>
+      <p class="lang">en</p>
+      <div class="stack">
+        <h4 class="r-content-title t-title" data-m data-p="card" data-c="en" data-part="title" data-v="before" data-l="en">Sample client A session notes</h4>
+        <p class="r-supporting t-prose" data-m data-p="card" data-c="en" data-part="desc" data-v="before" data-l="en">Requests from the latest session are summarized. Please review them before the next one.</p>
+      </div>
+      <p class="lang">ko · 긴 카드</p>
+      <div class="stack">
+        <h4 class="r-content-title t-title" data-m data-p="card" data-c="long" data-part="title" data-v="before" data-l="ko">예시 고객 A와 진행 중인 치료 계획 및 가족 상담 일정 메모</h4>
+        <p class="r-supporting t-prose" data-m data-p="card" data-c="long" data-part="desc" data-v="before" data-l="ko">최근 두 번의 상담에서 나온 요청과 가족 일정 변경 사항을 함께 정리했어요. 치료 계획에 반영할 항목은 다음 상담 전에 한 번 더 확인해 주시고, 변경이 있으면 메모에 날짜와 함께 남겨 주세요.</p>
+      </div>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko</p>
+      <div class="stack">
+        <h4 class="r-content-title t-title" data-m data-p="card" data-c="ko" data-part="title" data-v="after" data-l="ko">예시 고객 A의 상담 메모</h4>
+        <p class="r-supporting t-prose" data-m data-p="card" data-c="ko" data-part="desc" data-v="after" data-l="ko">최근 상담에서 나온 요청을 정리했어요. 다음 상담 전에 한 번 더 확인해 주세요.</p>
+      </div>
+      <p class="lang">en</p>
+      <div class="stack">
+        <h4 class="r-content-title t-title" data-m data-p="card" data-c="en" data-part="title" data-v="after" data-l="en">Sample client A session notes</h4>
+        <p class="r-supporting t-prose" data-m data-p="card" data-c="en" data-part="desc" data-v="after" data-l="en">Requests from the latest session are summarized. Please review them before the next one.</p>
+      </div>
+      <p class="lang">ko · 긴 카드 (문구 수정)</p>
+      <div class="stack">
+        <h4 class="r-content-title t-title" data-m data-p="card" data-c="long" data-part="title" data-v="after" data-l="ko">예시 고객 A의 치료 계획 메모</h4>
+        <p class="r-supporting t-prose" data-m data-p="card" data-c="long" data-part="desc" data-v="after" data-l="ko">최근 두 번의 상담 요청과 가족 일정 변경을 정리했어요. 치료 계획에 반영할 항목은 다음 상담 전에 확인해 주세요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CTA -->
+<section class="pattern">
+  <h3 class="pname">5. CTA (Button)</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko</p>
+      <div class="cta-row"><button class="btn" data-m data-p="cta" data-c="ko" data-v="before" data-l="ko"><span class="t-prose">무료 베타 신청하기</span></button></div>
+      <p class="lang">en</p>
+      <div class="cta-row"><button class="btn" data-m data-p="cta" data-c="en" data-v="before" data-l="en"><span class="t-prose">Apply for the free beta</span></button></div>
+      <p class="lang">ko · 긴 라벨</p>
+      <div class="cta-row"><button class="btn" data-m data-p="cta" data-c="long" data-v="before" data-l="ko"><span class="t-prose">지금 신청하고 열리면 가장 먼저 안내받는 방법 자세히 알아보기</span></button></div>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko</p>
+      <div class="cta-row"><button class="btn" data-m data-p="cta" data-c="ko" data-v="after" data-l="ko"><span class="t-prose">무료 베타 신청하기</span></button></div>
+      <p class="lang">en</p>
+      <div class="cta-row"><button class="btn" data-m data-p="cta" data-c="en" data-v="after" data-l="en"><span class="t-prose">Apply for the free beta</span></button></div>
+      <p class="lang">ko · 긴 라벨 (문구 수정: 동사 중심)</p>
+      <div class="cta-row"><button class="btn" data-m data-p="cta" data-c="long" data-v="after" data-l="ko"><span class="t-prose">신청하고 먼저 안내받기</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Dialog -->
+<section class="pattern">
+  <h3 class="pname">6. Dialog (제목 · 본문 · 행동)</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko</p>
+      <div class="dialog">
+        <h4 class="r-section-title t-title" data-m data-p="dialog" data-c="ko" data-part="title" data-v="before" data-l="ko">연결을 허용할까요?</h4>
+        <p class="r-body t-prose" data-m data-p="dialog" data-c="ko" data-part="body" data-v="before" data-l="ko">요청 앱이 예시 데이터 조회 권한을 요청했어요. 허용하면 아래 범위만 사용해요.</p>
+        <div class="dialog-actions"><button class="btn" data-m data-p="dialog" data-c="ko" data-part="act" data-v="before" data-l="ko"><span class="t-prose">허용하기</span></button><button class="btn ghost" data-m data-p="dialog" data-c="ko" data-part="act2" data-v="before" data-l="ko"><span class="t-prose">거부하기</span></button></div>
+      </div>
+      <p class="lang">en</p>
+      <div class="dialog">
+        <h4 class="r-section-title t-title" data-m data-p="dialog" data-c="en" data-part="title" data-v="before" data-l="en">Allow this connection?</h4>
+        <p class="r-body t-prose" data-m data-p="dialog" data-c="en" data-part="body" data-v="before" data-l="en">Sample App requests read access to example data. Only the scope below is used once you allow it.</p>
+        <div class="dialog-actions"><button class="btn" data-m data-p="dialog" data-c="en" data-part="act" data-v="before" data-l="en"><span class="t-prose">Allow</span></button><button class="btn ghost" data-m data-p="dialog" data-c="en" data-part="act2" data-v="before" data-l="en"><span class="t-prose">Deny</span></button></div>
+      </div>
+      <p class="lang">ko · 긴 본문</p>
+      <div class="dialog">
+        <h4 class="r-section-title t-title" data-m data-p="dialog" data-c="long" data-part="title" data-v="before" data-l="ko">연결 권한을 확인해 주세요</h4>
+        <p class="r-body t-prose" data-m data-p="dialog" data-c="long" data-part="body" data-v="before" data-l="ko">요청 앱은 예시 가계부의 최근 12개월 거래 내역 조회, 예시 보고서 생성, 알림 설정 변경 권한을 요청했어요. 허용하면 아래 범위만 사용하고, 언제든 나중에 해제할 수 있어요.</p>
+        <div class="dialog-actions"><button class="btn" data-m data-p="dialog" data-c="long" data-part="act" data-v="before" data-l="ko"><span class="t-prose">허용하기</span></button><button class="btn ghost" data-m data-p="dialog" data-c="long" data-part="act2" data-v="before" data-l="ko"><span class="t-prose">거부하기</span></button></div>
+      </div>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko</p>
+      <div class="dialog">
+        <h4 class="r-section-title t-title" data-m data-p="dialog" data-c="ko" data-part="title" data-v="after" data-l="ko">연결을 허용할까요?</h4>
+        <p class="r-body t-prose" data-m data-p="dialog" data-c="ko" data-part="body" data-v="after" data-l="ko">요청 앱이 예시 데이터 조회 권한을 요청했어요. 허용하면 아래 범위만 사용해요.</p>
+        <div class="dialog-actions"><button class="btn" data-m data-p="dialog" data-c="ko" data-part="act" data-v="after" data-l="ko"><span class="t-prose">허용하기</span></button><button class="btn ghost" data-m data-p="dialog" data-c="ko" data-part="act2" data-v="after" data-l="ko"><span class="t-prose">거부하기</span></button></div>
+      </div>
+      <p class="lang">en</p>
+      <div class="dialog">
+        <h4 class="r-section-title t-title" data-m data-p="dialog" data-c="en" data-part="title" data-v="after" data-l="en">Allow this connection?</h4>
+        <p class="r-body t-prose" data-m data-p="dialog" data-c="en" data-part="body" data-v="after" data-l="en">Sample App requests read access to example data. Only the scope below is used once you allow it.</p>
+        <div class="dialog-actions"><button class="btn" data-m data-p="dialog" data-c="en" data-part="act" data-v="after" data-l="en"><span class="t-prose">Allow</span></button><button class="btn ghost" data-m data-p="dialog" data-c="en" data-part="act2" data-v="after" data-l="en"><span class="t-prose">Deny</span></button></div>
+      </div>
+      <p class="lang">ko · 긴 본문 (문구 수정, 권한 3개 모두 유지)</p>
+      <div class="dialog">
+        <h4 class="r-section-title t-title" data-m data-p="dialog" data-c="long" data-part="title" data-v="after" data-l="ko">연결 권한을 확인해 주세요</h4>
+        <p class="r-body t-prose" data-m data-p="dialog" data-c="long" data-part="body" data-v="after" data-l="ko">요청 앱이 예시 거래 내역 조회, 보고서 생성, 알림 설정 권한을 요청했어요. 아래 범위만 쓰고, 나중에 해제할 수 있어요.</p>
+        <div class="dialog-actions"><button class="btn" data-m data-p="dialog" data-c="long" data-part="act" data-v="after" data-l="ko"><span class="t-prose">허용하기</span></button><button class="btn ghost" data-m data-p="dialog" data-c="long" data-part="act2" data-v="after" data-l="ko"><span class="t-prose">거부하기</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Empty -->
+<section class="pattern">
+  <h3 class="pname">7. Empty</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="empty" data-c="ko" data-part="title" data-v="before" data-l="ko">아직 검토한 항목이 없어요</h4>
+        <p class="r-body t-prose" data-m data-p="empty" data-c="ko" data-part="body" data-v="before" data-l="ko">검토할 자료를 추가하면 여기에 결과가 보여요. 첫 자료를 추가해 보세요.</p>
+      </div>
+      <p class="lang">en</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="empty" data-c="en" data-part="title" data-v="before" data-l="en">No reviewed items yet</h4>
+        <p class="r-body t-prose" data-m data-p="empty" data-c="en" data-part="body" data-v="before" data-l="en">Add a document to see results here.</p>
+      </div>
+      <p class="lang">ko · 긴 설명</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="empty" data-c="long" data-part="title" data-v="before" data-l="ko">아직 검토한 항목이 없어요</h4>
+        <p class="r-body t-prose" data-m data-p="empty" data-c="long" data-part="body" data-v="before" data-l="ko">자료를 추가하면 공시 요약, 분기 실적 비교, 전망 메모가 여기에 차례대로 쌓여요. 첫 자료부터 추가해 보세요.</p>
+      </div>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="empty" data-c="ko" data-part="title" data-v="after" data-l="ko">아직 검토한 항목이 없어요</h4>
+        <p class="r-body t-prose" data-m data-p="empty" data-c="ko" data-part="body" data-v="after" data-l="ko">검토할 자료를 추가하면 여기에 결과가 보여요. 첫 자료를 추가해 보세요.</p>
+      </div>
+      <p class="lang">en</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="empty" data-c="en" data-part="title" data-v="after" data-l="en">No reviewed items yet</h4>
+        <p class="r-body t-prose" data-m data-p="empty" data-c="en" data-part="body" data-v="after" data-l="en">Add a document to see results here.</p>
+      </div>
+      <p class="lang">ko · 긴 설명 (문구 수정)</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="empty" data-c="long" data-part="title" data-v="after" data-l="ko">아직 검토한 항목이 없어요</h4>
+        <p class="r-body t-prose" data-m data-p="empty" data-c="long" data-part="body" data-v="after" data-l="ko">첫 자료를 추가하면 결과가 여기에 쌓여요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Error -->
+<section class="pattern">
+  <h3 class="pname">8. Error</h3>
+  <div class="pair">
+    <div class="cell before"><span class="tag">BEFORE</span>
+      <p class="lang">ko</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="error" data-c="ko" data-part="title" data-v="before" data-l="ko">불러오지 못했어요</h4>
+        <p class="r-body t-prose" data-m data-p="error" data-c="ko" data-part="body" data-v="before" data-l="ko">잠시 뒤 다시 시도해 주세요. 입력한 내용은 저장되지 않았어요.</p>
+      </div>
+      <p class="lang">en</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="error" data-c="en" data-part="title" data-v="before" data-l="en">Couldn't load the data</h4>
+        <p class="r-body t-prose" data-m data-p="error" data-c="en" data-part="body" data-v="before" data-l="en">Please try again in a moment. Nothing was saved.</p>
+      </div>
+      <p class="lang">ko · 긴 설명</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="error" data-c="long" data-part="title" data-v="before" data-l="ko">자료를 불러오지 못했어요</h4>
+        <p class="r-body t-prose" data-m data-p="error" data-c="long" data-part="body" data-v="before" data-l="ko">자료를 불러오는 중에 연결이 끊겼어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요. 입력하신 내용은 아직 저장되지 않았으니 그대로 남아 있어요.</p>
+      </div>
+    </div>
+    <div class="cell after"><span class="tag">AFTER</span>
+      <p class="lang">ko</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="error" data-c="ko" data-part="title" data-v="after" data-l="ko">불러오지 못했어요</h4>
+        <p class="r-body t-prose" data-m data-p="error" data-c="ko" data-part="body" data-v="after" data-l="ko">잠시 뒤 다시 시도해 주세요. 입력한 내용은 저장되지 않았어요.</p>
+      </div>
+      <p class="lang">en</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="error" data-c="en" data-part="title" data-v="after" data-l="en">Couldn't load the data</h4>
+        <p class="r-body t-prose" data-m data-p="error" data-c="en" data-part="body" data-v="after" data-l="en">Please try again in a moment. Nothing was saved.</p>
+      </div>
+      <p class="lang">ko · 긴 설명 (문구 수정, 의미 유지)</p>
+      <div class="empty-box">
+        <h4 class="r-section-title t-title" data-m data-p="error" data-c="long" data-part="title" data-v="after" data-l="ko">자료를 불러오지 못했어요</h4>
+        <p class="r-body t-prose" data-m data-p="error" data-c="long" data-part="body" data-v="after" data-l="ko">연결이 끊겨 자료를 불러오지 못했어요. 인터넷을 확인하고 다시 시도해 주세요. 입력한 내용은 그대로 남아 있어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+</body>
+</html>

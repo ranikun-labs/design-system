@@ -1,0 +1,15 @@
+Finance
+
+Your beta request was approved
+
+Use the link below to continue signing up.
+
+Continue signing up: https://example.com/invite#t=sample_TOKEN-1
+
+Valid for: 72 hours, single use
+
+If you did not request access, you can ignore this email.
+
+Contact: support@example.com
+
+This email was sent automatically by Finance.

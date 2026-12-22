@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>후속 업무 · Carelog</title>
+<style>@font-face{font-family:"Pretendard Variable";src:url("../../responsive/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+/* 디자인 시스템 토큰: foundation, light, carelog-b, compact */
+:root{--font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  /* spacing (foundation, limited scale) */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px;
+  --space-24: 24px; --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  /* radius (independent of density, D3 candidates) */
+  --radius-badge: 6px; --radius-control: 10px; --radius-inset: 12px; --radius-card: 16px; --radius-sheet: 24px; --radius-full: 999px;
+  --touch-min: 44px;
+  --rail-width: 3px;
+  /* motion duration upper bounds (foundation motion.duration.*, v1.1.0; easing stays a keyword) */
+  --motion-duration-short: 120ms; --motion-duration-medium: 200ms; --motion-duration-long: 280ms;
+--color-bg-page: #f2f4f6;
+  --color-surface-card: #ffffff;
+  --color-surface-inset: #f2f4f6;
+  --color-surface-control: #e9ecef;
+  --color-surface-overlay: #ffffff;
+  --color-scrim: rgba(15, 17, 20, 0.52);
+  --color-text-strong: #191f28;
+  --color-text-body: #333d4b;
+  --color-text-secondary: #4e5968;
+  --color-text-tertiary: #5b6673;
+  --color-text-disabled: #8b95a1;
+  --color-line-divider: #e5e8eb;
+  --color-line-border: #d1d6db;
+  --color-decor-sheet-back: #d1d6db; --color-decor-sheet-mid: #f2f4f6; --color-decor-sheet-front: #e9ecef;
+  --color-line-control: #78838f;
+  --color-status-success-fg: #0a6b3b; --color-status-success-bg: #e5f4ec;
+  --color-status-warning-fg: #8a4a00; --color-status-warning-bg: #fff1d6;
+  --color-status-danger-fg: #c42336;  --color-status-danger-bg: #fdebed; --color-status-danger-solid: #c42336; --color-status-danger-on-solid: #ffffff;
+  --color-status-conflict-fg: #6b3fb4; --color-status-conflict-bg: #f0eafb;
+  --color-status-info-fg: #2a4f86;    --color-status-info-bg: #e9eff8;
+  --color-status-neutral-fg: #4e5968; --color-status-neutral-bg: #e9ecef;
+  --shadow-overlay: 0 8px 28px rgba(15, 17, 20, 0.16);
+  color-scheme: light;
+--color-brand-strong: #007974; --color-brand-deep: #00605c; --color-brand-subtle: #d9f1ef; --color-brand-on-strong: #ffffff;
+--type-page-title-weight: 700; --type-page-title-tracking: -0.44px; --type-section-title-weight: 700; --type-section-title-tracking: -0.18px; --type-content-title-weight: 600; --type-content-title-tracking: 0px; --type-key-value-weight: 700; --type-key-value-tracking: -0.2px; --type-body-weight: 400; --type-body-tracking: 0px; --type-reading-weight: 400; --type-reading-tracking: 0px; --type-supporting-weight: 400; --type-supporting-tracking: 0px; --type-meta-weight: 400; --type-meta-tracking: 0px; --type-label-weight: 600; --type-label-tracking: 0px;
+  --type-page-title-size: 22px; --type-page-title-line: 30px;
+  --type-section-title-size: 18px; --type-section-title-line: 26px;
+  --type-content-title-size: 15px; --type-content-title-line: 22px;
+  --type-key-value-size: 20px; --type-key-value-line: 28px;
+  --type-body-size: 14px; --type-body-line: 21px;
+  --type-reading-size: 15px; --type-reading-line: 24px;
+  --type-supporting-size: 13px; --type-supporting-line: 19px;
+  --type-meta-size: 12px; --type-meta-line: 17px;
+  --type-label-size: 12px; --type-label-line: 17px;
+  --layout-page-gutter: 16px; --layout-section-gap: 32px; --layout-title-gap: 8px;
+  --layout-card-padding: 16px; --layout-group-gap: 16px; --layout-item-gap: 8px;
+  --control-height: 44px; --control-height-small: 36px; --list-row-min: 52px;
+--color-focus:var(--color-brand-strong)}
+@media (prefers-color-scheme:dark){:root{--color-bg-page: #0f1114;
+  --color-surface-card: #1a1d21;
+  --color-surface-inset: #22262b;
+  --color-surface-control: #2a2f35;
+  --color-surface-overlay: #22262b;
+  --color-scrim: rgba(0, 0, 0, 0.64);
+  --color-text-strong: #f2f4f6;
+  --color-text-body: #d1d6db;
+  --color-text-secondary: #b4bcc5;
+  --color-text-tertiary: #98a2ad;
+  --color-text-disabled: #6b7580;
+  --color-line-divider: #2a2f35;
+  --color-line-border: #3a4048;
+  --color-decor-sheet-back: #2a2f35; --color-decor-sheet-mid: #3a4048; --color-decor-sheet-front: #48505a;
+  --color-line-control: #7f8995;
+  --color-status-success-fg: #5fd08f; --color-status-success-bg: #12301f;
+  --color-status-warning-fg: #f0b44c; --color-status-warning-bg: #33260c;
+  --color-status-danger-fg: #ff8a95;  --color-status-danger-bg: #3a1519; --color-status-danger-solid: #ff7a87; --color-status-danger-on-solid: #1a0508;
+  --color-status-conflict-fg: #b79cf0; --color-status-conflict-bg: #261a40;
+  --color-status-info-fg: #8fb2ea;    --color-status-info-bg: #172538;
+  --color-status-neutral-fg: #b4bcc5; --color-status-neutral-bg: #2a2f35;
+  --shadow-overlay: 0 8px 28px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+--color-brand-strong: #3cb7ab; --color-brand-deep: #8fe0d6; --color-brand-subtle: #0f2e2c; --color-brand-on-strong: #0b1220;}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-body);font-family:var(--font-sans);font-size:var(--type-body-size);line-height:var(--type-body-line);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}svg{display:block;flex:none}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:var(--radius-badge)}
+/* 타이포 역할 */
+.t-page{font-size:var(--type-page-title-size);line-height:var(--type-page-title-line);font-weight:var(--type-page-title-weight);letter-spacing:var(--type-page-title-tracking);color:var(--color-text-strong)}
+.t-section{font-size:var(--type-section-title-size);line-height:var(--type-section-title-line);font-weight:var(--type-section-title-weight);letter-spacing:var(--type-section-title-tracking);color:var(--color-text-strong)}
+.t-content{font-size:var(--type-content-title-size);line-height:var(--type-content-title-line);font-weight:var(--type-content-title-weight);color:var(--color-text-strong)}
+.t-key{font-size:var(--type-key-value-size);line-height:var(--type-key-value-line);font-weight:var(--type-key-value-weight);letter-spacing:var(--type-key-value-tracking)}
+.t-reading{font-size:var(--type-reading-size);line-height:var(--type-reading-line);color:var(--color-text-strong)}
+.t-sup{font-size:var(--type-supporting-size);line-height:var(--type-supporting-line);color:var(--color-text-secondary)}
+/* 틀 */
+.main{max-width:720px;margin:0 auto;padding:var(--space-12) var(--layout-page-gutter) var(--space-48);display:grid;gap:var(--layout-section-gap)}
+.head-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-12);min-height:var(--touch-min)}
+.eyebrow{font-size:var(--type-content-title-size);line-height:var(--type-content-title-line);font-weight:600;color:var(--color-brand-deep)}
+.head{padding:0 var(--space-4)}
+.head .t-page{margin-top:var(--space-4)}
+.head .t-sup{margin-top:var(--space-8)}
+.section{display:grid;gap:var(--space-12);align-content:start;min-width:0}
+.section-head{padding:0 var(--space-4);display:grid;gap:var(--space-4)}
+.count{color:var(--color-text-tertiary);font-weight:500}
+.card{background:var(--color-surface-card);border-radius:var(--radius-card)}
+/* 버튼 */
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-4);min-height:var(--control-height);min-width:var(--touch-min);padding:var(--space-8) var(--space-16);border-radius:var(--radius-control);font-size:var(--type-content-title-size);line-height:var(--type-content-title-line);font-weight:600;text-align:center}
+.btn:focus-visible{border-radius:var(--radius-control)}
+.btn--subtle{background:var(--color-brand-subtle);color:var(--color-brand-deep)}
+.btn--neutral{background:var(--color-surface-control);color:var(--color-text-body)}
+.btn--text{background:transparent;color:var(--color-brand-deep);padding:var(--space-8);margin-right:calc(var(--space-8)*-1)}
+.status{justify-self:start;font-size:var(--type-meta-size);line-height:var(--type-meta-line);font-weight:600;padding:2px var(--space-8);border-radius:var(--radius-badge);background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+/* 고객 이름은 고객 상세로 가는 링크. 누르는 영역 44px는 위쪽으로만 넓혀 제목과 겹치지 않는다 */
+.who{position:relative;z-index:1;display:inline-block;justify-self:start;min-width:var(--touch-min);text-decoration:underline;text-decoration-color:var(--color-line-control);text-decoration-thickness:1px;text-underline-offset:4px}
+.who::before{content:"";position:absolute;inset:calc(var(--space-20)*-1) calc(var(--space-4)*-1) calc(var(--space-4)*-1)}
+/* 정리 필요 */
+.due-list,.stackd{align-content:start;display:grid;gap:var(--space-12)}
+.due{padding:var(--layout-card-padding);display:grid;gap:var(--space-16)}
+.due-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4) var(--space-8)}
+.due-body{display:grid;gap:var(--space-4)}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-16);padding-top:var(--space-12);border-top:1px solid var(--color-line-divider)}
+.next b{font-weight:600;color:var(--color-text-strong)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-8)}
+/* 오늘 남은 일정: 연한 Teal 면 위 글자는 모두 brand.deep */
+.today{position:relative;background:var(--color-brand-subtle);color:var(--color-brand-deep);border-radius:var(--radius-card);padding:var(--space-20) var(--space-16);display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:var(--space-12);align-items:center}
+.today :is(.t-content,.t-sup,.t-reading){color:inherit}
+.today .who{text-decoration-color:currentColor}
+/* 이후 일정 */
+.later{padding:0 var(--layout-card-padding)}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:var(--space-12);align-items:center;padding:var(--space-20) 0}
+.row+.row{border-top:1px solid var(--color-line-divider)}
+.info{display:grid;gap:var(--space-4);min-width:0}
+.when{display:flex;flex-wrap:wrap;gap:0 var(--space-8);margin-bottom:var(--space-4)}
+.when b{font-weight:600;color:var(--color-text-strong)}
+.what{color:var(--color-text-strong)}
+.row a.what::after,.today a.what::after{content:"";position:absolute;inset:0;border-radius:var(--radius-inset)}
+a.what:focus-visible{outline:0}a.what:focus-visible::after{outline:2px solid var(--color-focus);outline-offset:-2px}
+.chev{color:var(--color-text-tertiary)}.today .chev{color:inherit}
+/* 주요 이동 */
+.nav{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;background:var(--color-surface-card);border-top:1px solid var(--color-line-divider);padding:var(--space-4) var(--space-8) calc(var(--space-4) + env(safe-area-inset-bottom,0px))}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-size:12px;line-height:16px;font-weight:600;color:var(--color-text-tertiary)}
+.mark{display:none}
+/* 가용 폭 1100(레일 80 포함 1180) 이상 가로 화면에서 두 칸 */
+@media (min-width:1180px) and (orientation:landscape){
+ body{display:grid;grid-template-columns:80px minmax(0,1fr)}
+ .nav{order:-1;top:0;bottom:auto;height:100vh;grid-template-columns:1fr;align-content:start;gap:var(--space-8);border-top:0;border-right:1px solid var(--color-line-divider);padding:var(--space-24) var(--space-8)}
+ .mark{display:block;text-align:center;font-size:var(--type-content-title-size);line-height:var(--type-content-title-line);font-weight:700;color:var(--color-brand-deep);margin-bottom:var(--space-16)}
+ .main{max-width:1024px;width:100%;padding:var(--space-32) 0 var(--space-48);grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--space-32);align-content:start}
+ .head{grid-column:1/-1}
+ .section{grid-row:2/span 2;grid-template-rows:subgrid;row-gap:var(--space-12)}.section-head{align-content:start}.stackd{display:grid;gap:var(--space-12);align-content:start}
+ .later{padding:0 var(--space-20)}.today{padding:var(--space-20)}
+ .row{grid-template-columns:120px minmax(0,1fr) 20px}
+ .when{display:grid;gap:0;margin:0;align-self:start}
+}
+@media not all and (min-width:1180px) and (orientation:landscape){.when{grid-column:1/-1;margin-bottom:calc(var(--space-8)*-1)}}
+h3{font:inherit}
+p,.what{text-wrap:pretty}
+.section-head p{text-wrap:balance}
+</style></head><body>
+<main class="main">
+<header class="head"><div class="head-top"><p class="eyebrow">후속 업무</p><button class="btn btn--text" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>일정 추가</button></div>
+<h1 class="t-page">정리할 일정 2개, 오늘 남은 일정 1개</h1><p class="t-sup">12월 22일 (화) 14:00 기준 · 다음은 17:00 가상고객 마루</p></header>
+<section class="section" aria-labelledby="s1"><div class="section-head"><h2 class="t-section" id="s1">정리 필요 <span class="count">2</span></h2><p class="t-sup">예정 시각이 지났어요. 실제로 진행했다면 기록 완료로 정리해 주세요.</p><p class="t-sup">아니라면 일정을 열어 수정하거나 취소 처리할 수 있어요.</p></div>
+<ul class="due-list">
+<li class="card due">
+ <div class="due-top"><time class="t-sup" datetime="2026-12-21T16:30">어제 · 12월 21일 (월) 16:30</time><span class="status">예정 시각 지남</span></div>
+ <div class="due-body"><h3 class="who-h"><a class="who t-content" href="#customer">가상고객 나래</a></h3><p class="t-reading">일정 변경 여부 확인</p><p class="t-sup">가족 일정에 따라 바뀔 수 있음</p></div>
+ <p class="next t-sup"><span>이 고객의 다음 일정</span><b>없음</b></p>
+ <div class="pair"><button class="btn btn--subtle" type="button" aria-haspopup="dialog" aria-label="가상고객 나래 일정 변경 여부 확인 기록 완료">기록 완료</button><a class="btn btn--neutral" href="#event" aria-label="가상고객 나래 일정 변경 여부 확인 일정 열기">일정 열기</a></div>
+</li>
+<li class="card due">
+ <div class="due-top"><time class="t-sup" datetime="2026-12-22T11:00">오늘 · 12월 22일 (화) 11:00</time><span class="status">예정 시각 지남</span></div>
+ <div class="due-body"><h3 class="who-h"><a class="who t-content" href="#customer">가상고객 가람</a></h3><p class="t-reading">상담 내용 재확인</p><p class="t-sup">지난 상담에서 남은 질문 두 가지</p></div>
+ <p class="next t-sup"><span>이 고객의 다음 일정</span><b>12월 30일 (수) 13:00</b></p>
+ <div class="pair"><button class="btn btn--subtle" type="button" aria-haspopup="dialog" aria-label="가상고객 가람 상담 내용 재확인 기록 완료">기록 완료</button><a class="btn btn--neutral" href="#event" aria-label="가상고객 가람 상담 내용 재확인 일정 열기">일정 열기</a></div>
+</li>
+</ul></section>
+<section class="section" aria-labelledby="s2"><div class="section-head"><h2 class="t-section" id="s2">다음에 챙길 일정 <span class="count">5</span></h2><p class="t-sup">가까운 시각부터 보여 드려요.</p></div>
+<div class="stackd"><div class="today"><div class="info"><time class="t-key" datetime="2026-12-22T17:00">오늘 17:00</time><h3><a class="who t-content" href="#customer">가상고객 마루</a></h3><a class="what t-reading" href="#event">다음 상담 준비</a><p class="t-sup">지난 기록을 먼저 읽기</p></div><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></div>
+<ul class="card later">
+<li class="row"><time class="when t-sup" datetime="2026-12-23T10:30"><span>내일</span><span>12월 23일 (수)</span><b>10:30</b></time><div class="info"><h3><a class="who t-content" href="#customer">가상고객 다온</a></h3><a class="what" href="#event">다음 방문 시간 확인</a><p class="t-sup">오전 시간을 선호한다고 함</p></div><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+<li class="row"><time class="when t-sup" datetime="2026-12-24T09:30"><span>12월 24일 (목)</span><b>09:30</b></time><div class="info"><h3><a class="who t-content" href="#customer">가상고객 바다</a></h3><a class="what" href="#event">준비물 안내 후 이해했는지 다시 확인하고 다음 방문 전에 필요한 내용 정리</a><p class="t-sup">긴 제목 확인용</p></div><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+<li class="row"><time class="when t-sup" datetime="2026-12-28T15:00"><span>12월 28일 (월)</span><b>15:00</b></time><div class="info"><h3><a class="who t-content" href="#customer">가상고객 라움</a></h3><a class="what" href="#event">안내 자료 전달 확인</a></div><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+<li class="row"><time class="when t-sup" datetime="2026-12-30T13:00"><span>12월 30일 (수)</span><b>13:00</b></time><div class="info"><h3><a class="who t-content" href="#customer">가상고객 가람</a></h3><a class="what" href="#event">이용 계획 상담</a></div><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li>
+</ul></div></section>
+</main>
+<nav class="nav" aria-label="주요 이동"><span class="mark">Carelog</span><a href="#schedule"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>일정</a><a href="#customers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M19 15a7 7 0 0 1 3 6"/></svg>고객</a></nav>
+</body></html>

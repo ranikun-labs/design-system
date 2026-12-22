@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-product="carelog-a" data-mode="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carelog 일정 (/app/schedule) Before / After 재현 시안</title>
+<link rel="stylesheet" href="../responsive/tokens.css">
+<link rel="stylesheet" href="mock.css">
+<style>
+/* 화면별 Before / After 스타일 (값 출처는 notes의 타이포 절에 명시) */
+</style>
+<script>
+// 언어 전환: 해시(#ko · #en)로 data-lang을 바꾼다. 측정 스크립트도 같은 방식으로 쓴다.
+(function () {
+  function apply() { document.documentElement.setAttribute('data-lang', location.hash.slice(1) === 'en' ? 'en' : 'ko'); }
+  apply(); window.addEventListener('hashchange', apply);
+})();
+</script>
+</head>
+<body>
+<header class="intro">
+<p class="intro-title">Carelog 일정 (/app/schedule) Before / After 재현 시안</p>
+<p>대표 화면 3: Carelog 일정. 고객 데이터는 모두 가상 값이다.</p>
+<p>재현 시안이다. 실제 제품 화면이 아니며, 측정은 Chromium 한 엔진에서만 했다.</p>
+<p><a href="#ko">한국어 보기</a> · <a href="#en">English 보기 (시안 번역, 제품 영문 아님 — 화면별 노트 참조)</a> · <a href="index.html">목차</a></p>
+</header>
+<main class="compare">
+<section class="col before" aria-label="Before">
+<p class="col-tag">Before · 현재 문구와 현재 스타일 재현 (근사)</p>
+<div class="screen carelog-screen before-screen">
+
+<div class="cue"><span class="ko t cue-t" data-m data-p="schedule" data-c="overdue-cue" data-v="before" data-l="ko">정리 필요한 일정 3개</span><span class="en t cue-t" data-m data-p="schedule" data-c="overdue-cue" data-v="before" data-l="en">3 event(s) need attention</span></div>
+<div class="head-row">
+<div class="ttl-wrap"><div class="head-title">
+<h1 class="ko t sh1" data-m data-p="schedule" data-c="h1" data-v="before" data-l="ko">일정</h1><h1 class="en t sh1" data-m data-p="schedule" data-c="h1" data-v="before" data-l="en">Schedule</h1>
+</div></div>
+<div class="add-btn"><div class="ko t addb" data-m data-p="schedule" data-c="add-event" data-v="before" data-l="ko">+ 일정</div><div class="en t addb" data-m data-p="schedule" data-c="add-event" data-v="before" data-l="en">+ Event</div></div>
+</div>
+<div class="desc"><span class="ko t" data-m data-p="schedule" data-c="desc" data-v="before" data-l="ko">예정된 일정과 기록을 시간순으로 확인합니다.</span><span class="en t" data-m data-p="schedule" data-c="desc" data-v="before" data-l="en">Review planned and recorded events in chronological order.</span></div>
+<article class="agenda">
+<div class="agenda-top">
+<div class="agenda-title"><h3 class="ko t rt" data-m data-p="schedule" data-c="row-title-dyn" data-v="before" data-l="ko">2026년 12월 가상 상담 — 장기 목표 점검과 다음 주 계획 조율 자료 정리(긴 제목 테스트)</h3><h3 class="en t rt" data-m data-p="schedule" data-c="row-title-dyn" data-v="before" data-l="en">Sample consultation, Dec 2026: long-term goal review and next-week plan alignment notes (long title test)</h3></div>
+<div class="badge"><span class="ko t badge-t" data-m data-p="schedule" data-c="badge" data-v="before" data-l="ko">정리 필요</span><span class="en t badge-t" data-m data-p="schedule" data-c="badge" data-v="before" data-l="en">Needs attention</span></div>
+</div>
+<div class="cust"><div class="ko t cust-t" data-m data-p="schedule" data-c="customer-dyn" data-v="before" data-l="ko">가상고객 긴이름테스트 김나영 님</div><div class="en t cust-t" data-m data-p="schedule" data-c="customer-dyn" data-v="before" data-l="en">Sample Customer Long-Name Test Kim Na-young</div></div>
+<div class="meta"><span class="ko t meta-t" data-m data-p="schedule" data-c="meta" data-v="before" data-l="ko">오전 9:30 · 예정 시각 지남</span><span class="en t meta-t" data-m data-p="schedule" data-c="meta" data-v="before" data-l="en">9:30 AM · Past scheduled time</span></div>
+<div class="memo"><span class="ko t memo-t" data-m data-p="schedule" data-c="memo" data-v="before" data-l="ko">가상 메모입니다. 다음 방문 전 확인할 항목을 적어 둡니다. 가상 메모입니다. 다음 방문 전 확인할 항목을 적어 둡니다.</span><span class="en t memo-t" data-m data-p="schedule" data-c="memo" data-v="before" data-l="en">Sample note. Items to check before the next visit are written here. Sample note. Items to check before the next visit.</span></div>
+</article>
+<div class="empty">
+<div class="empty-t"><span class="ko t" data-m data-p="schedule" data-c="empty-title" data-v="before" data-l="ko">먼저 고객을 추가해 주세요</span><span class="en t" data-m data-p="schedule" data-c="empty-title" data-v="before" data-l="en">Add a customer first</span></div>
+<div class="empty-d"><span class="ko t" data-m data-p="schedule" data-c="empty-desc" data-v="before" data-l="ko">첫 고객을 추가하면 일정을 시작할 수 있습니다.</span><span class="en t" data-m data-p="schedule" data-c="empty-desc" data-v="before" data-l="en">Add your first customer to start planning events.</span></div>
+<div class="empty-a"><div class="ko t empty-btn" data-m data-p="schedule" data-c="empty-cta" data-v="before" data-l="ko">첫 고객 추가</div><div class="en t empty-btn" data-m data-p="schedule" data-c="empty-cta" data-v="before" data-l="en">Add first customer</div></div>
+</div>
+</div>
+</section>
+<section class="col after" aria-label="After">
+<p class="col-tag">After · 콘텐츠 설계 체계 적용 (후보 규칙)</p>
+<div class="screen carelog-screen after-screen">
+
+<div class="cue"><span class="ko t cue-t" data-m data-p="schedule" data-c="overdue-cue" data-v="after" data-l="ko">정리 필요한 일정 3개</span><span class="en t cue-t" data-m data-p="schedule" data-c="overdue-cue" data-v="after" data-l="en">3 event(s) need attention</span></div>
+<div class="head-row">
+<div class="ttl-wrap"><div class="head-title">
+<h1 class="ko t sh1" data-m data-p="schedule" data-c="h1" data-v="after" data-l="ko">일정</h1><h1 class="en t sh1" data-m data-p="schedule" data-c="h1" data-v="after" data-l="en">Schedule</h1>
+</div></div>
+<div class="add-btn"><div class="ko t addb" data-m data-p="schedule" data-c="add-event" data-v="after" data-l="ko">일정 추가</div><div class="en t addb" data-m data-p="schedule" data-c="add-event" data-v="after" data-l="en">Add event</div></div>
+</div>
+<div class="desc"><span class="ko t" data-m data-p="schedule" data-c="desc" data-v="after" data-l="ko">예정된 일정과 기록을 시간순으로 확인합니다.</span><span class="en t" data-m data-p="schedule" data-c="desc" data-v="after" data-l="en">Review planned and recorded events in chronological order.</span></div>
+<article class="agenda">
+<div class="agenda-top">
+<div class="agenda-title"><h3 class="ko t rt" data-m data-p="schedule" data-c="row-title-dyn" data-v="after" data-l="ko">2026년 12월 가상 상담 — 장기 목표 점검과 다음 주 계획 조율 자료 정리(긴 제목 테스트)</h3><h3 class="en t rt" data-m data-p="schedule" data-c="row-title-dyn" data-v="after" data-l="en">Sample consultation, Dec 2026: long-term goal review and next-week plan alignment notes (long title test)</h3></div>
+<div class="badge"><span class="ko t badge-t" data-m data-p="schedule" data-c="badge" data-v="after" data-l="ko">정리 필요</span><span class="en t badge-t" data-m data-p="schedule" data-c="badge" data-v="after" data-l="en">Needs attention</span></div>
+</div>
+<div class="cust"><div class="ko t cust-t" data-m data-p="schedule" data-c="customer-dyn" data-v="after" data-l="ko">가상고객 긴이름테스트 김나영 님</div><div class="en t cust-t" data-m data-p="schedule" data-c="customer-dyn" data-v="after" data-l="en">Sample Customer Long-Name Test Kim Na-young</div></div>
+<div class="meta"><span class="ko t meta-t" data-m data-p="schedule" data-c="meta" data-v="after" data-l="ko">오전 9:30 · 예정 시각 지남</span><span class="en t meta-t" data-m data-p="schedule" data-c="meta" data-v="after" data-l="en">9:30 AM · Past scheduled time</span></div>
+<div class="memo"><span class="ko t memo-t" data-m data-p="schedule" data-c="memo" data-v="after" data-l="ko">가상 메모입니다. 다음 방문 전 확인할 항목을 적어 둡니다. 가상 메모입니다. 다음 방문 전 확인할 항목을 적어 둡니다.</span><span class="en t memo-t" data-m data-p="schedule" data-c="memo" data-v="after" data-l="en">Sample note. Items to check before the next visit are written here. Sample note. Items to check before the next visit.</span></div>
+</article>
+<div class="empty">
+<div class="empty-t"><span class="ko t" data-m data-p="schedule" data-c="empty-title" data-v="after" data-l="ko">먼저 고객을 추가해 주세요</span><span class="en t" data-m data-p="schedule" data-c="empty-title" data-v="after" data-l="en">Add a customer first</span></div>
+<div class="empty-d"><span class="ko t" data-m data-p="schedule" data-c="empty-desc" data-v="after" data-l="ko">첫 고객을 추가하면 일정을 시작할 수 있습니다.</span><span class="en t" data-m data-p="schedule" data-c="empty-desc" data-v="after" data-l="en">Add your first customer to start planning events.</span></div>
+<div class="empty-a"><div class="ko t empty-btn" data-m data-p="schedule" data-c="empty-cta" data-v="after" data-l="ko">첫 고객 추가</div><div class="en t empty-btn" data-m data-p="schedule" data-c="empty-cta" data-v="after" data-l="en">Add first customer</div></div>
+</div>
+</div>
+</section>
+</main>
+<aside class="notes">
+
+<div class="note">
+<h2>Carelog 일정 (/app/schedule) — Before / After 시안 노트</h2>
+<p><span class="tag">근거</span> <code>src/pages/SchedulePage.tsx</code>(h1 text-2xl bold), <code>src/components/schedule/AgendaRow.tsx</code>(일정 제목 <code>truncate</code>, 메모 <code>line-clamp-2</code>), <code>schedule.*</code> 키. 고객명·일정 제목·메모는 <b>가상 값</b>이다. 실제 환자·고객 정보가 아니다. 제품 목적은 범용 고객 CRM이다(의료·치료 문구 아님).</p>
+<h3>사용자 목적과 메시지 전략</h3>
+<ul>
+<li>목적: 오늘 무엇을 정리해야 하는지 먼저 알고, 일정 하나를 열어 본다.</li>
+<li>메시지 순서: 정리 필요 개수(상태) → 제목 → 일정 목록 → 추가 행동. 상태는 색만으로 나타내지 않고 문구로 쓴다.</li>
+</ul>
+<h3>기존 문구의 문제와 개선 이유</h3>
+<ul>
+<li>"+ 일정": 기호와 줄임말이다. 행동이 한눈에 안 들린다. After는 "일정 추가"(동사형, 8자 이내 CTA 규칙).</li>
+<li>일정 제목 <code>truncate</code>: 긴 제목이 끝에서 잘려 정보가 사라진다. 사용자가 입력한 값이지만 목록의 "정보" 자체라서, After는 줄을 늘려 전체를 보여준다. 상세 화면 링크는 유지.</li>
+<li>메모 <code>line-clamp-2</code>: 두 줄 뒤가 사라진다. After는 전체 표시(메모는 목록 보조 값 예외 범위 밖이라 말줄임 대신 줄 수 증가를 택했다). <b>장문 메모 처리 정책은 Owner 결정 필요</b>(목록에서 몇 줄까지 보일지).</li>
+<li>제목 "일정"·"정리 필요 일정 3개": 문구는 유지. 상태 표현 방식만 정리.</li>
+</ul>
+<h3>타이포·굵기·강조·위치·간격</h3>
+<ul>
+<li>Before 제목 24px/32 700, 일정 제목 14px 600 1줄 말줄임, 메모 14px 2줄 제한.</li>
+<li>After 제목 page-title 24/32 700 keep-all·balance. 일정 제목 16/24 600(content-title)·줄 수 제한 없이 줄바꿈. 메모 14/22 본문.</li>
+<li>강조: 정리 필요 배지는 한 곳(상태 색 + 문구). 행 안에서 굵기 강조는 제목 하나.</li>
+<li>간격: 제목→설명 4px, 설명→목록 12px, 행 내부 6~8px.</li>
+</ul>
+<h3>모바일·웹 배치 차이</h3>
+<ul>
+<li>모바일(320~430): 제목과 "+ 일정"(버튼)이 한 줄, 시간·상태는 고객명 아래 한 줄.</li>
+<li>웹(1024 이상): 실제 화면은 행 오른쪽에 시간을 둔다. 시안 비교 레이아웃은 2열이며, 행 배치는 세로로 단순화했다.</li>
+</ul>
+<h3>고립·잘림·말줄임 대응</h3>
+<ul>
+<li>고립: 제목은 <code>text-wrap: balance</code>, 본문은 <code>pretty</code>. 한두 글자 줄은 측정으로 확인한다.</li>
+<li>잘림: Before의 <code>truncate</code>는 측정에서 잘림·말줄임으로 잡힌다(Before 기준 결과). After에서는 말줄임을 쓰지 않는다.</li>
+<li>긴 고객명은 식별자가 아니라 사용자 입력이므로 <code>overflow-wrap: anywhere</code>.</li>
+</ul>
+<h3>KO·EN·긴 동적 문자열</h3>
+<ul>
+<li>EN은 <code>en.ts</code> 원문을 썼다. "Add event"(After) 외 EN 문구는 원문이다.</li>
+<li>긴 동적 값: 가상의 긴 일정 제목·고객명·메모. 제품 데이터가 아니다.</li>
+</ul>
+</div>
+</aside>
+<style>
+
+/* Before: SchedulePage/AgendaRow 클래스 값 재현 (h1 text-2xl 700, 일정 제목 text-sm truncate, 메모 line-clamp-2) */
+.before .sh1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.before .rt { font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.before .cust-t { font-size: 14px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.before .meta-t { font-size: 12px; line-height: 18px; }
+.before .memo-t { font-size: 14px; line-height: 21px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.before .desc .t { font-size: 14px; line-height: 21px; }
+.before .add-btn .addb { height: 44px; padding: 0 14px; font-size: 14px; font-weight: 600; }
+.before .cue-t { font-size: 13px; line-height: 18px; }
+/* After: 후보 규칙. 제목 page-title 24/32, 일정 제목은 줄바꿈(말줄임 없음), 고객명 dynamic anywhere, 메모는 전체 표시 */
+.after .sh1 { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.after .rt { font-size: 16px; line-height: 24px; font-weight: 600; margin: 0; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .cust-t { font-size: 14px; line-height: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.after .meta-t { font-size: 13px; line-height: 19px; word-break: keep-all; }
+.after .memo-t { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .desc .t { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .add-btn .addb { min-height: 44px; height: auto; padding: 10px 14px; font-size: 14px; font-weight: 600; line-height: 20px; word-break: keep-all; }
+.after .cue-t { font-size: 13px; line-height: 19px; word-break: keep-all; }
+.after .empty-d, .after .empty-t { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+/* 2차 렌더: 일정 제목은 최소 14em을 유지하고, 폭이 부족하면 상태 배지가 제목 아래로 내려간다 (R6 글자 단위 깨짐 방지) */
+.after .agenda-top { flex-wrap: wrap; }
+.after .agenda-title { flex: 1 1 14em; }
+.after .badge { margin-top: 2px; }
+@media (min-width: 390px) { .after .empty-btn { white-space: nowrap; } }
+/* 공통 장치 */
+.cue { margin-bottom: 8px; }
+.cue-t { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--color-status-warning-bg); color: var(--color-status-warning-fg); font-weight: 600; }
+/* 5차 2차: 두 열 모두 제품 primary #007974를 쓴다(carelog-a 토큰 후보색은 파란 기운). Before는 현재 제품 재현. */
+.addb { background: #007974 !important; color: #ffffff !important; }
+.head-row { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.ttl-wrap { min-width: 0; flex: 1 1 auto; }
+.add-btn { flex: 0 0 auto; }
+.addb { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-control); background: var(--color-brand-strong); color: var(--color-brand-on-strong); box-sizing: border-box; }
+.desc { margin: 4px 0 12px; color: var(--color-text-secondary); }
+.agenda { border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px; background: var(--color-surface-card); }
+.agenda-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
+.agenda-title { min-width: 0; flex: 1 1 auto; }
+.badge { flex: 0 0 auto; }
+.badge-t { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--color-status-danger-bg); color: var(--color-status-danger-fg); font-size: 12px; line-height: 20px; font-weight: 600; }
+.cust { margin-top: 6px; }
+.meta { margin-top: 4px; color: var(--color-text-tertiary); }
+.memo { margin-top: 6px; color: var(--color-text-secondary); }
+.empty { margin-top: 16px; border: 1px dashed var(--color-line-divider); border-radius: var(--radius-inset); padding: 16px; }
+.empty-t { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-text-strong); }
+.empty-d { font-size: 14px; line-height: 21px; color: var(--color-text-secondary); margin-top: 4px; }
+.empty-a { margin-top: 12px; }
+.empty-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: var(--radius-control); background: var(--color-surface-control); color: var(--color-text-strong); font-size: 14px; font-weight: 600; }
+
+</style>
+</body>
+</html>

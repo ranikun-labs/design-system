@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko" data-product="finance" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>판단 기록 | AI 투자 체크리스트</title>
+<style>
+@font-face { font-family: "Pretendard Variable"; src: url("../../responsive/PretendardVariable.woff2") format("woff2"); font-weight: 45 920; }
+:root {
+--font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  /* spacing (foundation, limited scale) */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px;
+  --space-24: 24px; --space-32: 32px; --space-40: 40px; --space-48: 48px;
+  /* radius (independent of density, D3 candidates) */
+  --radius-badge: 6px; --radius-control: 10px; --radius-inset: 12px; --radius-card: 16px; --radius-sheet: 24px; --radius-full: 999px;
+  --touch-min: 44px;
+  --rail-width: 3px;
+  /* motion duration upper bounds (foundation motion.duration.*, v1.1.0; easing stays a keyword) */
+  --motion-duration-short: 120ms; --motion-duration-medium: 200ms; --motion-duration-long: 280ms;
+--color-bg-page: #f2f4f6;
+  --color-surface-card: #ffffff;
+  --color-surface-inset: #f2f4f6;
+  --color-surface-control: #e9ecef;
+  --color-surface-overlay: #ffffff;
+  --color-scrim: rgba(15, 17, 20, 0.52);
+  --color-text-strong: #191f28;
+  --color-text-body: #333d4b;
+  --color-text-secondary: #4e5968;
+  --color-text-tertiary: #5b6673;
+  --color-text-disabled: #8b95a1;
+  --color-line-divider: #e5e8eb;
+  --color-line-border: #d1d6db;
+  --color-decor-sheet-back: #d1d6db; --color-decor-sheet-mid: #f2f4f6; --color-decor-sheet-front: #e9ecef;
+  --color-line-control: #78838f;
+  --color-status-success-fg: #0a6b3b; --color-status-success-bg: #e5f4ec;
+  --color-status-warning-fg: #8a4a00; --color-status-warning-bg: #fff1d6;
+  --color-status-danger-fg: #c42336;  --color-status-danger-bg: #fdebed; --color-status-danger-solid: #c42336; --color-status-danger-on-solid: #ffffff;
+  --color-status-conflict-fg: #6b3fb4; --color-status-conflict-bg: #f0eafb;
+  --color-status-info-fg: #2a4f86;    --color-status-info-bg: #e9eff8;
+  --color-status-neutral-fg: #4e5968; --color-status-neutral-bg: #e9ecef;
+  --shadow-overlay: 0 8px 28px rgba(15, 17, 20, 0.16);
+  color-scheme: light;
+--color-brand-strong: #1d64d8; --color-brand-deep: #174fb0; --color-brand-subtle: #e8f0fd; --color-brand-on-strong: #ffffff;
+--color-focus: var(--color-brand-strong);
+--type-page-title-weight: 700; --type-page-title-tracking: -0.48px; --type-section-title-weight: 700; --type-section-title-tracking: -0.18px; --type-content-title-weight: 600; --type-content-title-tracking: 0px; --type-key-value-weight: 700; --type-key-value-tracking: -0.22px; --type-body-weight: 400; --type-body-tracking: 0px; --type-reading-weight: 400; --type-reading-tracking: 0px; --type-supporting-weight: 400; --type-supporting-tracking: 0px; --type-meta-weight: 400; --type-meta-tracking: 0px; --type-label-weight: 600; --type-label-tracking: 0px;
+  --type-page-title-size: 24px; --type-page-title-line: 32px;
+  --type-section-title-size: 18px; --type-section-title-line: 26px;
+  --type-content-title-size: 16px; --type-content-title-line: 24px;
+  --type-key-value-size: 22px; --type-key-value-line: 30px;
+  --type-body-size: 15px; --type-body-line: 24px;
+  --type-reading-size: 16px; --type-reading-line: 27px;
+  --type-supporting-size: 14px; --type-supporting-line: 20px;
+  --type-meta-size: 13px; --type-meta-line: 18px;
+  --type-label-size: 13px; --type-label-line: 18px;
+  --layout-page-gutter: 16px; --layout-section-gap: 40px; --layout-title-gap: 12px;
+  --layout-card-padding: 20px; --layout-group-gap: 20px; --layout-item-gap: 8px;
+  --control-height: 48px; --control-height-small: 36px; --list-row-min: 56px;
+}
+@media (prefers-color-scheme: dark) { :root {
+--color-bg-page: #0f1114;
+  --color-surface-card: #1a1d21;
+  --color-surface-inset: #22262b;
+  --color-surface-control: #2a2f35;
+  --color-surface-overlay: #22262b;
+  --color-scrim: rgba(0, 0, 0, 0.64);
+  --color-text-strong: #f2f4f6;
+  --color-text-body: #d1d6db;
+  --color-text-secondary: #b4bcc5;
+  --color-text-tertiary: #98a2ad;
+  --color-text-disabled: #6b7580;
+  --color-line-divider: #2a2f35;
+  --color-line-border: #3a4048;
+  --color-decor-sheet-back: #2a2f35; --color-decor-sheet-mid: #3a4048; --color-decor-sheet-front: #48505a;
+  --color-line-control: #7f8995;
+  --color-status-success-fg: #5fd08f; --color-status-success-bg: #12301f;
+  --color-status-warning-fg: #f0b44c; --color-status-warning-bg: #33260c;
+  --color-status-danger-fg: #ff8a95;  --color-status-danger-bg: #3a1519; --color-status-danger-solid: #ff7a87; --color-status-danger-on-solid: #1a0508;
+  --color-status-conflict-fg: #b79cf0; --color-status-conflict-bg: #261a40;
+  --color-status-info-fg: #8fb2ea;    --color-status-info-bg: #172538;
+  --color-status-neutral-fg: #b4bcc5; --color-status-neutral-bg: #2a2f35;
+  --shadow-overlay: 0 8px 28px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+--color-brand-strong: #4f95ff; --color-brand-deep: #9cc2ff; --color-brand-subtle: #172a4d; --color-brand-on-strong: #0b1220;
+} }
+/* 이 화면의 치수: 디자인 시스템의 화면 틀 값(레일 220, 앱 바 56, 탭 52)을 그대로 쓴다 */
+:root { --frame-rail: 220px; --frame-bar: 56px; --frame-tab: 60px; --frame-sheet: 1024px; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-padding: var(--space-24) 0 160px; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--font-sans); font-size: var(--type-body-size); line-height: var(--type-body-line); color: var(--color-text-body); background: var(--color-bg-page); word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+svg { display: block; flex: none; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 주요 이동: 모바일 아래 탭 → 태블릿 위 → 데스크톱 레일 */
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.nav { order: 2; position: sticky; bottom: 0; z-index: 2; background: var(--color-surface-card); border-top: 1px solid var(--color-line-divider); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.brand { display: none; font-size: var(--type-content-title-size); line-height: var(--type-content-title-line); font-weight: 700; color: var(--color-text-strong); }
+.nav ul { list-style: none; padding: var(--space-4) var(--space-8); display: grid; grid-template-columns: 1fr 1fr; }
+.nav li a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; border-radius: var(--radius-control); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--color-text-tertiary); }
+.nav a[aria-current] { color: var(--color-text-strong); }
+
+.main { flex: 1; min-width: 0; padding: 0 var(--layout-page-gutter); }
+.wrap { max-width: 720px; margin: 0 auto; }
+
+/* 머리 */
+.head { display: grid; grid-template-columns: 1fr auto; column-gap: var(--space-12); padding: 0 var(--space-4) var(--space-20); }
+.head .leave { justify-self: start; margin-left: calc(var(--space-8) * -1); }
+.head .type { margin-right: calc(var(--space-8) * -1); }
+.head .bar { display: contents; }
+.head .leave, .head .type { align-self: center; margin-block: 6px; }
+.title { grid-column: 1 / -1; padding-top: var(--space-8); }
+.kind { font-size: var(--type-supporting-size); line-height: var(--type-supporting-line); font-weight: 700; color: var(--color-brand-deep); margin-bottom: var(--space-4); }
+h1 { font-size: var(--type-page-title-size); line-height: var(--type-page-title-line); font-weight: var(--type-page-title-weight); letter-spacing: var(--type-page-title-tracking); color: var(--color-text-strong); }
+h1 span { display: block; }
+
+/* 한 장의 기록: 왼쪽은 무엇을, 오른쪽은 왜 */
+.sheet { background: var(--color-surface-card); border-radius: var(--radius-card); }
+.side { padding: var(--space-24) var(--layout-card-padding); display: flex; flex-direction: column; gap: var(--space-32); min-width: 0; }
+.side + .side { padding-top: var(--space-8); }
+
+.label { display: block; font-size: var(--type-content-title-size); line-height: var(--type-content-title-line); font-weight: var(--type-content-title-weight); color: var(--color-text-strong); }
+.opt { font-weight: 400; color: var(--color-text-tertiary); }
+.help { font-size: var(--type-supporting-size); line-height: var(--type-supporting-line); color: var(--color-text-tertiary); margin-top: var(--space-4); text-wrap: pretty; }
+.control { margin-top: var(--space-12); }
+
+.box { display: block; width: 100%; border: 0; border-radius: var(--radius-control); background: var(--color-surface-card); box-shadow: inset 0 0 0 1px var(--color-line-control); color: var(--color-text-strong); }
+.box::placeholder { color: var(--color-text-tertiary); opacity: 1; }
+.box:focus { outline: 2px solid var(--color-focus); outline-offset: 0; }
+input.box { min-height: var(--control-height); padding: 0 var(--space-16); font-size: 16px; line-height: 24px; }
+textarea.box { min-height: 192px; padding: var(--space-16); resize: vertical; field-sizing: content; font-size: var(--type-reading-size); line-height: var(--type-reading-line); }
+.count { text-align: right; font-size: var(--type-meta-size); line-height: var(--type-meta-line); color: var(--color-text-tertiary); margin-top: var(--space-8); }
+
+.when { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); background: var(--color-surface-inset); border-radius: var(--radius-inset); padding: var(--space-4) var(--space-8) var(--space-4) var(--space-16); min-height: var(--list-row-min); }
+.when .now { font-size: var(--type-content-title-size); line-height: var(--type-content-title-line); font-weight: 600; color: var(--color-text-strong); margin-right: var(--space-8); }
+.when time { font-size: var(--type-supporting-size); line-height: var(--type-supporting-line); color: var(--color-text-tertiary); white-space: nowrap; }
+#when-edit { margin-top: var(--space-8); }
+
+/* 하나만 고르기: 판단은 네 칸, 당시 상태는 알약. 같은 '관망'이 서로 다른 값으로 보이게 모양을 나눈다 */
+.pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-8); }
+.pills { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.o { position: relative; }
+.o input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.o span { display: flex; align-items: center; justify-content: center; gap: var(--space-4); font-weight: 500; color: var(--color-text-body); background: var(--color-surface-control); white-space: nowrap; }
+.pick span { min-height: var(--control-height); border-radius: var(--radius-control); font-size: var(--type-content-title-size); }
+.pills span { min-height: var(--touch-min); padding: 0 var(--space-16); border-radius: var(--radius-full); font-size: var(--type-body-size); }
+.o svg { display: none; }
+.o input:checked + span { background: var(--color-brand-subtle); color: var(--color-brand-deep); font-weight: 700; box-shadow: inset 0 0 0 2px var(--color-brand-strong); }
+.pills input:checked + span { padding: 0 var(--space-12); }
+.o input:checked + span svg { display: block; }
+.o input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* 행동 */
+.btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: 0 var(--space-24); border-radius: var(--radius-control); font-size: var(--type-content-title-size); line-height: var(--type-content-title-line); font-weight: 600; white-space: nowrap; }
+.strong { background: var(--color-brand-strong); color: var(--color-brand-on-strong); }
+.neutral { background: var(--color-surface-control); color: var(--color-text-body); }
+.text { background: transparent; min-height: var(--touch-min); min-width: var(--touch-min); padding: 0 var(--space-8); font-size: var(--type-body-size); color: var(--color-text-secondary); }
+.text.go { color: var(--color-brand-deep); }
+.note { font-size: var(--type-supporting-size); line-height: var(--type-supporting-line); color: var(--color-text-secondary); text-align: center; padding: var(--space-20) 0 var(--space-4); }
+.foot { display: contents; }
+.acts { position: sticky; bottom: calc(var(--frame-tab) + env(safe-area-inset-bottom, 0px)); z-index: 1; margin: 0 calc(var(--layout-page-gutter) * -1); padding: var(--space-12) var(--layout-page-gutter); background: var(--color-bg-page); }
+.acts .leave { display: none; }
+.acts .strong { width: 100%; }
+
+@media (min-width: 768px) {
+  html { scroll-padding-bottom: var(--space-24); }
+  .nav { order: 0; position: static; display: flex; align-items: center; gap: var(--space-24); min-height: var(--frame-bar); padding: 0 var(--space-24); border: 0; background: transparent; }
+  .brand { display: block; }
+  .nav ul { display: flex; gap: var(--space-4); padding: 0; }
+  .nav li a { flex-direction: row; gap: var(--space-8); min-height: var(--touch-min); padding: 0 var(--space-12); font-size: var(--type-body-size); line-height: var(--type-body-line); color: var(--color-text-secondary); }
+  .nav a[aria-current] { background: var(--color-surface-card); }
+  .main { padding: var(--space-24) var(--space-24) var(--space-48); }
+  .head { align-items: end; }
+  .head .leave { display: none; }
+  .title { grid-column: 1; grid-row: 1; padding: 0; }
+  .head .type { grid-column: 2; grid-row: 1; align-self: end; margin-block: 0 -6px; }
+  h1 span { display: inline; }
+  .side { padding: var(--space-32); }
+  .side + .side { padding-top: 0; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-24); padding: var(--space-20) var(--space-4) 0; }
+  .note { padding: 0; text-align: left; }
+  .acts { position: static; margin: 0; padding: 0; display: flex; gap: var(--space-8); }
+  .acts .leave { display: inline-flex; }
+  .acts .strong { width: auto; min-width: 160px; }
+}
+@media (min-width: 1100px) {
+  body { display: grid; grid-template-columns: var(--frame-rail) minmax(0, 1fr); min-height: 100vh; }
+  .nav { flex-direction: column; align-items: stretch; gap: var(--space-20); padding: var(--space-40) var(--space-12); }
+  .brand { padding: 0 var(--space-12); }
+  .nav ul { flex-direction: column; }
+  .nav li a { justify-content: flex-start; }
+  .main { padding: var(--space-40) var(--space-48); }
+  .wrap { max-width: var(--frame-sheet); }
+  /* 제목의 두 마디가 아래 기록의 두 면 위에 각각 놓인다 */
+  .head { padding: 0 0 var(--space-20); }
+  .title { grid-column: 1 / -1; }
+  .kind { padding: 0 var(--space-32); margin-bottom: var(--space-12); }
+  .head .type { align-self: start; margin: -12px var(--space-24) 0 0; z-index: 1; }
+  h1 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  h1 span { padding: 0 var(--space-32); }
+  .foot { padding: var(--space-20) var(--space-32) 0; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .side { justify-content: space-between; }
+  .side + .side { padding-top: var(--space-32); position: relative; }
+  .side + .side::before { content: ""; position: absolute; left: 0; top: var(--space-32); bottom: var(--space-32); width: 1px; background: var(--color-line-divider); }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="주요 이동">
+  <p class="brand">AI 투자 체크리스트</p>
+  <ul>
+    <li><a href="#review"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.8 13l2.2 2.2 4.2-4.6"/></svg>검토</a></li>
+    <li><a href="#journal" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7.3 4.5 4 4.5v13.8c3.300 0 6 .5 8 2 2-1.500 4.700-2 8-2V4.500c-3.300 0-6 .5-8 2zM12 6.500v13.800"/></svg>저널</a></li>
+  </ul>
+</nav>
+<main class="main">
+<form class="wrap" novalidate aria-labelledby="t">
+  <header class="head">
+    <a class="btn text leave" href="#journal">취소</a>
+    <a class="btn text go type" href="#type">기록 유형 변경</a>
+    <div class="title">
+      <p class="kind">판단 기록</p>
+      <h1 id="t"><span>어떤 판단을 했고</span> <span>왜 그렇게 생각했는지 기록해요</span></h1>
+    </div>
+  </header>
+
+  <div class="sheet">
+    <div class="side">
+      <div role="group" aria-labelledby="when-l" aria-describedby="when-h">
+        <p class="label" id="when-l">기록 시점</p>
+        <p class="help" id="when-h">시간대 변환 없이 입력한 현지 시각으로 기록해요.</p>
+        <div class="when control">
+          <p><span class="now" id="now">방금 전</span> <time id="exact" datetime="2026-12-22T14:30">2026. 12. 22. 14:30</time></p>
+          <button type="button" class="btn text go" id="chg" aria-expanded="false" aria-controls="when-edit" aria-label="기록 시점 변경">변경</button>
+        </div>
+        <div id="when-edit" hidden><input class="box" type="datetime-local" id="dt" value="2026-12-22T14:30" required aria-labelledby="when-l" aria-describedby="when-h"></div>
+      </div>
+      <div>
+        <label class="label" for="target">대상</label>
+        <p class="help" id="target-h">어떤 대상에 대한 판단인지 적어주세요.</p>
+        <input class="box control" id="target" type="text" maxlength="120" required autocomplete="off" placeholder="종목명 또는 티커" aria-describedby="target-h" value="가상전자 (예시)">
+      </div>
+      <fieldset aria-describedby="dec-h">
+        <legend class="label">어떤 판단을 내렸나요?</legend>
+        <p class="help" id="dec-h">추천이 아닌, 내가 내린 판단을 기록용으로 선택해주세요.</p>
+        <div class="pick control">
+<label class="o"><input type="radio" name="decision" value="관심" required><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>관심</span></label>
+<label class="o"><input type="radio" name="decision" value="관망" checked required><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>관망</span></label>
+<label class="o"><input type="radio" name="decision" value="매수" required><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>매수</span></label>
+<label class="o"><input type="radio" name="decision" value="매도" required><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>매도</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="side">
+      <div>
+        <label class="label" for="why">왜 그렇게 판단했나요?</label>
+        <p class="help" id="why-h">확인한 사실, 해석한 내용, 아직 모르는 점을 함께 적으면 나중에 판단을 복기하기 쉬워요.</p>
+        <textarea class="box control" id="why" maxlength="4000" required placeholder="이 시점에 이 행동을 한 이유를 적어보세요." aria-describedby="why-h why-c">반기 보고서에서 매출이 늘어난 것은 확인했다. 다만 늘어난 이유가 일회성 계약인지 아직 모른다. 다음 분기 자료를 보고 다시 판단하려고 지금은 지켜보기로 했다.</textarea>
+        <p class="count" id="why-c"><span class="sr">글자 수 </span><span id="n">89</span> / 4000</p>
+      </div>
+      <fieldset aria-describedby="mood-h">
+        <legend class="label">판단 당시 상태는 어땠나요? <span class="opt">(선택)</span></legend>
+        <p class="help" id="mood-h">선택하지 않아도 돼요. 당시 상태를 하나만 선택할 수 있어요.</p>
+        <div class="pills control">
+<label class="o"><input type="radio" name="mood" value="FOMO"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>FOMO</span></label>
+<label class="o"><input type="radio" name="mood" value="불안"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>불안</span></label>
+<label class="o"><input type="radio" name="mood" value="확신"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>확신</span></label>
+<label class="o"><input type="radio" name="mood" value="관망"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>관망</span></label>
+<label class="o"><input type="radio" name="mood" value="혼란" checked><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>혼란</span></label>
+<label class="o"><input type="radio" name="mood" value="선택 안 함"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.6"/></svg>선택 안 함</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p class="note" id="save-h">기록 저장을 선택하면 기록이 실제로 저장돼요.</p>
+    <div class="acts">
+      <a class="btn neutral leave" href="#journal">취소</a>
+      <button class="btn strong" type="submit" aria-describedby="save-h">기록 저장</button>
+    </div>
+  </div>
+</form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+$('why').addEventListener('input', (e) => { $('n').textContent = e.target.value.length; });
+$('chg').addEventListener('click', () => {
+  const open = $('when-edit').hidden;
+  $('when-edit').hidden = !open;
+  $('chg').setAttribute('aria-expanded', open);
+  if (open) $('dt').focus();
+});
+$('dt').addEventListener('input', (e) => {
+  if (!e.target.value) return;
+  $('now').hidden = true;
+  $('exact').dateTime = e.target.value;
+  $('exact').textContent = e.target.value.replace(/-/g, '. ').replace('T', '. ');
+});
+document.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+</script>
+</body>
+</html>
