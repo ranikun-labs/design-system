@@ -52,7 +52,7 @@
 | Confluence에 별도 "Create Gate" 문서 | 검색 결과 없음 |
 
 ## (e) Confluence 최소 Diff 제안
-대상: 42500098 "AI Native Design Engineering — 외부 기술 흡수와 디자인 시스템 발전 전략" (https://ranikunlabs.atlassian.net/wiki/spaces/RLAB/pages/42500098, 수정 2026-11-24). 상단 30초 결론 바로 아래에 추가:
+대상: 42500098 "AI Native Design Engineering — 외부 기술 흡수와 디자인 시스템 발전 전략" (사내 Confluence 문서, 수정 2026-11-24). 상단 30초 결론 바로 아래에 추가:
 > **2026-12-16 후속:** Dev AI 화면 진단 결과를 근거로 "Design System V2" Epic 등록안을 준비했다(Owner 승인 대기, Jira 미등록). 범위는 기존 도구를 제품 화면으로 넓히는 것이며 신규 플랫폼은 없다. 승인 후 Epic 링크를 이 줄에 추가한다.
 
 ## 참고 자료
