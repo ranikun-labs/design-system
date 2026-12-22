@@ -38,7 +38,7 @@
 | Product platform-foundation | customfield_10108 (required) | 가능 | 가능 | `{"id":"10026"}` |
 | Component frontend | customfield_10109 (required) | 가능 | 가능 | `{"id":"10029"}` |
 | Concern architecture·contract | customfield_10110 (선택, 0~3) | 가능 | 가능 | `[{"id":"10044"},{"id":"10045"}]` |
-| 담당자 박성환 | customfield_10045 (required) | 가능 | 가능 | `[{"accountId":"712020:2c56c563-d9bc-4d80-922f-0758d25fc7d4"}]` |
+| 담당자 Owner | customfield_10045 (required) | 가능 | 가능 | `[{"accountId":"<Owner 계정 ID>"}]` |
 | 시작일 2026-12-16 | customfield_10015 | required | 선택 | `"2026-12-16"` |
 | 기한 2027-01-31 | duedate (선택) | 가능 | 가능 | `"2027-01-31"` |
 | 우선순위 P1 | priority | **불가(필드 없음)** | **불가** | — 설명에 기록만 |
@@ -64,7 +64,7 @@ JQL: `project = RPL AND (summary ~ "디자인 시스템" OR summary ~ "Design Sy
 ## 4. Epic Preview
 - 프로젝트 RPL(10001) / 유형 에픽(10007)
 - 요약: `[Design System] 규칙 준수 검사를 넘어 실제 제품 화면 품질을 만들고 검수하는 기반으로 확장한다 (V2)`
-- 필드: 10108=10026, 10109=10029, 10110=[10044,10045], 10045=[박성환], 10015=2026-12-16, duedate=2027-01-31
+- 필드: 10108=10026, 10109=10029, 10110=[10044,10045], 10045=[Owner], 10015=2026-12-16, duedate=2027-01-31
 - 설명:
 ```
 ## 문제
@@ -105,7 +105,7 @@ RPL-148 정본 저장소 · RPL-291 비활성 토큰 · RPL-266 반응형 레이
 ## 5. Task Preview (첫 하위 1건)
 - 프로젝트 RPL / 유형 작업(10010) / parent: 새 Epic 키
 - 요약: `[Design System] Dev AI B안 화면을 평가해 공통 규범으로 올릴 것과 제품에 둘 것을 판정한다`
-- 필드: 10108=10026, 10109=10029, 10110=[10044,10045], 10045=[박성환], 10015=2026-12-16, duedate=2027-01-31, 10144=`DS-V2-TASK-JUDGE-20261216-01`
+- 필드: 10108=10026, 10109=10029, 10110=[10044,10045], 10045=[Owner], 10015=2026-12-16, duedate=2027-01-31, 10144=`DS-V2-TASK-JUDGE-20261216-01`
 - 설명:
 ```
 ## 목적
@@ -212,7 +212,7 @@ Primary Repository: ranikun-labs/design-system / 영향 제품: Dev AI (대표 �
 | Component "frontend" | 옵션 ID (필드 `customfield_10109`) | `10029` |
 | Legacy 커스텀 Labels | 필드 ID (현재 createmeta 미노출) | `customfield_10044` |
 - 숫자 10045·10044가 필드와 옵션에 우연히 겹친다. 이름 공간이 달라서 충돌하지 않는다.
-- 저장값 표기: `customfield_10110: [{"id":"10044"},{"id":"10045"}]`, `customfield_10045: [{"accountId":"712020:2c56c563-d9bc-4d80-922f-0758d25fc7d4"}]`.
+- 저장값 표기: `customfield_10110: [{"id":"10044"},{"id":"10045"}]`, `customfield_10045: [{"accountId":"<Owner 계정 ID>"}]`.
 - Relates 링크 유형: **id `10003`**, name `Relates`, inward/outward 모두 "relates to". (Blocks 10000, Cloners 10001, Duplicate 10002)
 
 ## 11. ActivationRef 초안 (승인 아님)
@@ -223,8 +223,8 @@ Primary Repository: ranikun-labs/design-system / 영향 제품: Dev AI (대표 �
 ```yaml
 ActivationRef: <빈 값: 예 RPL-EPIC-TARGET-CREATE-ACT-20261216-01>
 Scope:
-  site: ranikunlabs.atlassian.net
-  cloudId: 4d35e8b0-e0be-450b-97b0-6ad156f7f936
+  site: <비공개: 회사 Jira 사이트>
+  cloudId: <비공개: 회사 Jira 사이트 ID>
   project: RPL (10001)
   issueType: 에픽 (TypeId 10007)
   mode: single_supervised   # 소량·단일 Writer·직렬, Taxonomy §8.0
@@ -244,7 +244,7 @@ TargetValues:
   customfield_10108: {id: "10026", value: platform-foundation}
   customfield_10109: {id: "10029", value: frontend}
   customfield_10110: [{id: "10044", value: architecture}, {id: "10045", value: contract}]
-  customfield_10045: [{accountId: "712020:2c56c563-d9bc-4d80-922f-0758d25fc7d4"}]   # 박성환
+  customfield_10045: [{accountId: "<Owner 계정 ID>"}]   # Owner
   customfield_10015: "2026-12-16"
   duedate: "2027-01-31"
 RepresentativeOwnerApproval: <빈 값: Cross-product Epic 대표 Product=platform-foundation 승인 참조, Taxonomy §2.1>
