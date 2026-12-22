@@ -18,6 +18,8 @@ const CASES = [
   { id: 'devai-landing-after', file: 'devai-landing-after.html', states: [{ tag: '1280', w: 1280, h: 800 }, { tag: '375', w: 375, h: 812 }], primary: '.btn-primary' },
   // 2차 안(2026-12-22): 2배율 스크린샷. 측정값은 같은 규칙으로 계산
   { id: 'devai-landing-after-v2', file: 'devai-landing-after-v2.html', states: [{ tag: '1280', w: 1280, h: 800, dpr: 2 }, { tag: '375', w: 375, h: 812, dpr: 2 }], primary: '.btn-primary' },
+  // 3차 후보(2026-12-22): 같은 규칙. 시각 승인 전
+  { id: 'devai-landing-after-v3', file: 'devai-landing-after-v3.html', states: [{ tag: '1280', w: 1280, h: 800, dpr: 2 }, { tag: '375', w: 375, h: 812, dpr: 2 }], primary: '.btn-primary' },
 ];
 
 // 브라우저 안에서 실행되는 측정 함수
