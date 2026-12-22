@@ -70,11 +70,13 @@
 ### 1.9 수락 상태
 - UNKNOWN.
 
-### 1.10 react-ui 적용 현황 (제품 origin/dev 6d7fce4, 열린 PR 확인 2026-12-22)
-- origin/dev에는 react-ui가 없다(확인함). 열린 PR 47(RPL-148 "/connect에 공통 UI 0.2.0 적용", base dev, 미병합, HEAD `c093f7c`, CI verify success)이 0.2.0을 적용하려 한다.
-- PR 47은 `/connect`에서 Badge·Button·Card를 쓰고 `source.css`·`theme-bridge.css`를 import한다. 후보 Theme 파일에 `--layout-control-height: 48px`과 `--color-status-*-fg/bg`가 정의돼 있다("후보, 미승인"). 세 제품 중 0.3.0이 읽는 변수 이름을 이미 정의한 유일한 사례다.
-- 0.2.0 → 0.3.0 경로: PR 47이 병합되면 정확 버전 고정을 0.3.0으로 올릴지 제품 담당이 결정한다. 0.3.0은 2026-12-22에 게시됐다. Finance·Carelog 저장소는 아직 0.1.0을 고정한다. Dev AI는 origin/dev에 react-ui가 없고, PR 47(HEAD c093f7c)이 0.2.0 적용을 시도한다. 0.3.0 임시 사본 검증에서는 Dev AI /connect 전부 통과했다.
-- 충돌: `AI_START_HERE.md:30`의 "공통 UI 패키지는 아직 없다" 문장이 PR 47 병합 시 코드와 어긋난다. 제품 담당 인계 사항이다(DS는 문서를 고치지 않는다).
+### 1.10 react-ui 적용 현황 (제품 origin/dev 1dece25, PR 47 확인 2026-12-22)
+
+- origin/dev에는 react-ui가 없다. 열린 PR 47(RPL-148, base `6d7fce4`, HEAD `c093f7c`, CI verify 성공, 리뷰 0건)이 0.2.0을 적용하려 한다.
+- 방향: 새 PR을 만들지 않고 PR 47을 0.3.0으로 올린 뒤 병합한다(추천, 최종 결정은 제품 담당). 바꿀 곳은 3개(`package.json:36`, `pnpm-workspace.yaml:5`, `pnpm-lock.yaml`)이고 화면 코드는 바꾸지 않는다. integrity는 §0 게시본 값을 쓴다.
+- 확인됨: 임시 사본(c093f7c + 0.3.0)에서 설치·타입·테스트 889건·빌드·lint PASS. 정리한 형태의 `--frozen-lockfile` 설치, `format:check`, `verify:leakage`는 NOT_RUN.
+- 충돌: `AI_START_HERE.md:30`의 "공통 UI 패키지는 아직 없다"는 PR 47 병합 시 어긋난다. 같은 PR에서 고치는 것을 추천한다(제품 담당). DS 세션은 제품 문서를 고치지 않는다.
+- 보호 파일 5개는 PR이 바꾸지 않는다(blob 동일).
 
 ## 2. Finance
 
