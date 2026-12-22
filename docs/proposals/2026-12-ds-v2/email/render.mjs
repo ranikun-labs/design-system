@@ -221,7 +221,7 @@ function premiumCtaHtml(label, url, brand) {
 
 function bodyHtml(text, premium = false) {
   if (premium) {
-    return `<tr><td class="rl-pad rl-pad-p" style="padding:12px 40px 0 40px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:16px;line-height:26px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
+    return `<tr><td class="rl-pad rl-pad-p" style="padding:4px 40px 0 40px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:16px;line-height:26px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
   }
   return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
 }
@@ -272,7 +272,7 @@ function metaHtml(text) {
 
 // premium 푸터: 카드 밖, 페이지 배경 위 12px 좌측 정렬.
 function footerPremiumHtml(serviceName, locale) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;"><tr><td class="rl-meta" style="padding:20px 8px 0 8px;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;text-align:left;">${escapeHtml(FOOTER[locale](serviceName))}</td></tr></table>`;
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;"><tr><td class="rl-meta rl-foot-p" style="padding:20px 40px 0 40px;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;text-align:left;">${escapeHtml(FOOTER[locale](serviceName))}</td></tr></table>`;
 }
 
 function footerHtml(serviceName, locale) {
@@ -286,8 +286,8 @@ export function darkCss(brand, premium = false) {
   const premiumRules = premium
     ? [`.rl-face-p{background-color:#22262b !important;}`, `.rl-code-p{color:#f2f4f6 !important;}`]
     : [];
+  // premium 규칙은 마지막에 둔다. 같은 클래스의 base 규칙(.rl-code 등)보다 뒤에 와야 이긴다(minimal은 premiumRules가 비어 바이트 동일).
   return [
-    ...premiumRules,
     `.rl-outer,.rl-page{background-color:#0f1114 !important;}`,
     `.rl-card{background-color:#1a1d21 !important;}`,
     `.rl-band-top{border-top-color:${d.strong} !important;}`,
@@ -302,12 +302,13 @@ export function darkCss(brand, premium = false) {
     `.rl-inset{background-color:#22262b !important;color:#d1d6db !important;}`,
     `.rl-cta{background-color:${d.strong} !important;}`,
     `.rl-cta-a{background-color:${d.strong} !important;color:${d.onStrong} !important;}`,
+    ...premiumRules,
   ].join("\n");
 }
 
 const RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-pad{padding-left:24px !important;padding-right:24px !important;}.rl-title{font-size:20px !important;line-height:28px !important;}.rl-code{font-size:28px !important;letter-spacing:4px !important;}}`;
 
-const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-p{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}}`;
+const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-p{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}.rl-foot-p{padding-left:24px !important;padding-right:24px !important;}}`;
 
 function documentHtml({ lang, title, preheader, brand, bodyRows, premium = false, footerRow = "" }) {
   const dark = darkCss(brand, premium);
