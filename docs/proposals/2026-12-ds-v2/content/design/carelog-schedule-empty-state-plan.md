@@ -3,6 +3,7 @@
 - 상태: **제안 문서(인계용).** Carelog 코드, react-ui 패키지, 디자인 토큰, 문구를 바꾸지 않는다.
 - 실행 주체: Carelog 제품 담당. DS 세션은 공통 계약과 인계 자료까지만 맡는다.
 - 근거 확인 시점: 2026-12-22. 제품 줄 번호는 carelog-fe `origin/dev` `26765da` 기준이다(읽기 전용 `git show`, 2026-12-22 재확인).
+- 사전 확인(2026-12-22): 아래에서 "사전 확인"은 0.3.0 게시 예행연습이 만든 배포 파일(실행 50957925396)로 DS 세션이 저장소 밖에서 확인한 결과다. 게시나 제품 적용이 아니다. 제품 저장소 안 실행은 NOT_RUN이다.
 - 정정 이력: 2026-12-21 초안의 "링크 지원 구현 중", "onClick·navigate 방식", "aria-label 불가" 서술은 2026-12-22 기준으로 틀렸다. 아래에서 고쳤다.
 
 ## 1. 결론
@@ -34,11 +35,14 @@
 ## 4. 현재 의존성과 교체 시 바뀔 것 (확인됨)
 
 - Carelog는 이미 react-ui **0.1.0**을 쓴다. `src/components/ui/card.tsx`가 `Card`를 재내보내고(`upstream: @ranikun-labs/react-ui@0.1.0`), `src/styles/globals.css`가 `source.css`를 import한다.
+- 이 화면에는 **0.3.0**이 필요하다. 게시 뒤 lock에서 기대하는 integrity는 아래 값이다. main `2492a59`에서 게시할 때만 맞고, 다른 커밋에서 게시하면 다시 확인한다.
+  - `sha512-AGLUYhKktrbgA5LGwm5HpI+VA7WAMvR8AMk5UCLbIsSvdz2M2cM0f1nPGiRT70vlPB8zQ/6jlteWMTERR4B/xA==`
 - 버전을 올리면 같이 바뀌는 곳(확인함): `package.json`, `pnpm-workspace.yaml`의 제외 목록(`'@ranikun-labs/react-ui@0.1.0'`), `pnpm-lock.yaml`, 레포 루트 `design-foundation.lock.json`(packageVersion·localSha256), `card.tsx` 1행 헤더 주석.
 - 버전 고정 검사 `src/components/ui/design-foundation-drift.test.ts`는 기대 버전을 lock에서 읽는다(코드 읽기로 확인). 테스트 파일 자체 수정은 필요 없어 보인다(추론). 실행 결과는 NOT_RUN이다.
 - 같은 검사는 `src/components/ui/*.tsx`가 모두 lock에 있어야 통과한다. StateView를 `src/components/ui/` 래퍼로 만들면 lock 항목이 추가로 필요하다. **화면(`SchedulePage.tsx`)에서 패키지를 직접 import하면 이 조건은 해당 없다.** 권장: 직접 import.
 - 토큰 확인: `--control-h`는 44px(`globals.css:28`)이다. `--layout-control-height`는 Carelog에 없다. `--motion-duration-short`, `--color-status-*-fg/bg`도 없다(확인함). `globals.test.ts`가 새 `:root` 변수를 막는지는 UNKNOWN이다.
-- 0.3.0 기본 버튼 높이는 44px이다(0.3.0 후보 tarball을 설치한 임시 사본에서 관측, 제품 origin/dev 소스 경로는 재확인 안 함). Carelog 제품 값과 같아서 변수 한 줄은 필수가 아니다(관측 기준).
+- 사전 확인: react-ui가 쓰는 변수 13개가 제품 `globals.css`에 없다. 이 화면은 대체값으로 버튼 높이 44px과 기존 색이 그대로 나온다.
+- 추천: 그래도 `globals.css`에 `--layout-control-height: var(--control-h);` 한 줄을 넣는다. 지금은 두 값이 우연히 같을 뿐이라, `--control-h`를 바꾸면 이 버튼만 44px로 남는다. 넣은 뒤 `globals.test.ts` 통과 여부는 미확인이다.
 
 ## 5. 교체 시 행동 차이 (0.3.0 `StateView` 기준)
 
@@ -48,13 +52,16 @@
 | 링크 | `Link` (href·중클릭·새 탭 보존) | `href` 또는 `render`로 제품 `Link` 전달 | `render`로 `Link`를 넘기면 현재 동작 유지(확인: 0.3.0 render 지원) |
 | aria-label·data 속성 | `aria-label`, `data-schedule-first-customer-cta` 있음 | `render` 안에서 직접 붙인다 | `data-*`·`aria-label` 유지 가능. e2e `customer-lifecycle.spec.ts:215~217`의 `href` 검사도 유지 가능 |
 | 높이 | `min-h-(--control-h)` (`SchedulePage.test.tsx:278` 클래스 검사) | 액션 높이는 고정 높이 변수(`h-[var(--layout-control-height,44px)]`) | 클래스 기대값이 깨진다. render에서 클래스를 덧붙이면 유지 가능. **확대 텍스트에서 잘릴 수 있음**(200% 실측 NOT_RUN). Carelog 로컬 button 패치(RPL-56)와 충돌 가능 → 제품 결정 3 |
+| 버튼 글자·크기 | 글자 15px, 줄 높이 24px, 폭 114.6px | 글자 14px, 줄 높이 21px, 폭 109.1px | 버튼이 조금 작아 보인다(사전 확인, 대체 글꼴 실측이라 제품 글꼴에서는 폭이 다를 수 있음) |
+| 설명과 버튼 간격 | `mt-2` 있음, 블록 높이 191px | `mt-2` 없음, 블록 높이 183px | 간격이 8px 좁아진다(사전 확인, 대체 글꼴 실측). 유지하려면 `render` 안 `className`에 `mt-2`를 덧붙인다(제안, 미실행) |
+| hover | 진한 브랜드색 | 투명도 90% | 마우스를 올렸을 때 색 변화가 달라진다(코드 확인) |
 | 오류 문구 | — | sr-only "오류: " 접두가 한국어로 고정 | 영어 화면이 있다면 문제(UNKNOWN: Carelog 다국어 범위는 이 문서에서 확인 안 함) |
 | 역할 | — | loading은 `role=status`, error는 `role=alert`(포커스 이동 없음) | 빈 상태에는 영향 적음 |
 
-## 6. 변경 전후 diff 초안 (게시 전 가정, 컴파일 확인 안 됨)
+## 6. 변경 전후 diff 초안 (게시 전 가정, 저장소 밖 컴파일 통과)
 
 전제: react-ui 0.3.0이 게시되어 설치된 상태. 현재는 아니다.
-**주의: 컴파일하지 않은 초안이다. 그대로 복사하지 않는다.** `render`가 받는 값(`href`·`className`·`children`·`data-slot`)은 0.3.0 타입 정의로 다시 확인한다.
+**사전 확인:** 제품의 실제 `routes.ts`, react-router 8.2.0, TypeScript 6.0.3으로 컴파일을 통과했다. 렌더 결과에 `href=/app/customers/new`와 `data-schedule-first-customer-cta`가 남아 있다. 제품 저장소 안의 타입 검사와 테스트는 NOT_RUN이다(§11 조건 2~5).
 
 ```diff
 - import { EmptyState } from '@/components/common/EmptyState';
@@ -90,7 +97,6 @@
   </div>
 ```
 
-- 주의: `render` 안의 `props` 전달 방식과 `Link` 시그니처는 0.3.0 타입 정의로 확인해야 한다(이 문서에서 컴파일 안 함, NOT_RUN).
 - B(일정 0건)는 이 diff에 넣지 않는다. 제품 결정 1이 정해지기 전까지 로컬 `EmptyState`를 유지한다.
 
 ## 7. 제품 결정 3건 (DS는 추천만 낸다. 결정은 제품 담당)
@@ -146,7 +152,7 @@
 
 **구성 요소별 역할**
 - react-ui 0.3.0: 설치와 `StateView` 사용. 직접 import, 래퍼 폴더 없음.
-- Theme: Carelog `--control-h` 44px 그대로. 새 변수는 추가하지 않는다(필요성은 200% 측정 뒤 판단).
+- Theme: Carelog `--control-h` 44px 그대로. 연결 변수 한 줄 추가를 추천한다(§4, 제품 담당 결정).
 - StateView: A 블록의 `kind="empty"`, `action`에 `href`+`render`.
 - Content Design: 문구 키 유지, 문구 변경 없음. 빈 목록 상태만 본다.
 - Composition: 빈 상태 블록 자체는 **P3 단일 초점**에 해당한다. 일정 화면 전체의 구성은 **P2 업무 시작**(머리 + 작업 카드 + 보조)으로 본다. 추천 분류이며 제품 담당이 확인한다.
@@ -180,11 +186,11 @@
 
 ## 12. 위험과 제약
 
-- 토큰·디자인 LOCK 변경 없음. 이 적용안은 토큰을 바꾸지 않는다.
+- 토큰·디자인 LOCK 변경 없음. 이 적용안은 토큰 값을 바꾸지 않는다(§4의 연결 변수는 기존 `--control-h`를 가리키기만 한다).
 - 제품 문구 변경 없음. 모든 i18n 키를 유지한다.
 - 숨은 비용: react-ui 도입으로 번들 크기와 의존성이 늘어난다.
 - 숨은 비용: 공통 컴포넌트로 옮기면 액션 동작(링크 vs 버튼, 강조 규칙)을 제품이 떠안는다.
-- 숨은 비용: 0.3.0 게시 전에는 Carelog 빈 상태 교체 근거가 임시 사본 관측뿐이다.
+- 숨은 비용: 0.3.0 게시 전에는 Carelog 빈 상태 교체 근거가 저장소 밖 사전 확인뿐이다.
 
 ## 13. 미확인 (UNKNOWN 유지)
 
