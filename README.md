@@ -50,21 +50,21 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 - 이 저장소는 제품 화면을 갖지 않습니다. 인증, API Client, 상태 관리, 도메인 로직, 인프라 설정도 소유하지 않습니다.
 - 디자인 계약 정본은 복제하지 말고 링크로 참조하세요.
-- 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
+- 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). main 소스는 0.4.0이며 아직 게시하지 않았습니다. 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
 - 차이 기록: v1.0.0 원본 `AI_START_HERE.md` §5는 react-product-foundation을 "React 공통 컴포넌트(이관 단계)"로 적고 있습니다. 2026-11-25 Owner 지시로 공통 React UI 구현은 이 저장소의 `packages/react-ui`가 맡고, react-product-foundation은 개발 표준·Starter Template을 맡습니다. 원본은 고치지 않았습니다.
 - 제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
 
 ## 소비 방식 (현재)
 
-- **임시 방식:** 제품이 이 정본의 값을 자기 코드에 수작업으로 옮겨 씁니다.
+- **임시 방식:** 제품이 이 정본의 토큰 값을 자기 코드에 수작업으로 옮겨 씁니다. Finance와 Carelog의 dev는 `@ranikun-labs/react-ui` 0.1.0 패키지도 설치해 씁니다(2026-12-22 확인).
 - **임시 참조 구현:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
   - finance-harness-fe PR #49의 병합 커밋입니다(2026-11-24).
   - 이 커밋은 임시 참조 구현으로 쓰입니다. 근거: Owner의 정본 등록 지시(2026-11-24), carelog-fe dev `963f173`의 `docs/design/carelog/README.md` "interim reference implementation is the Finance FE at `origin/dev` `7dd9590`".
   - `src/styles/globals.css` 머리 주석에 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있습니다.
   - 이 저장소의 토큰 값과 하나씩 대조하지는 않았습니다(NOT_RUN).
-- **Drift 검사 현황 (2026-11-24 읽기 전용 확인):**
-  - **이 정본 대비 Drift 검사: 없음(계획).** 이 저장소의 토큰·문서와 제품 코드를 비교하는 도구는 이 저장소에도, 제품 저장소에도 없습니다. 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
-  - **제품 간 복사본 Drift 시험: carelog-fe에만 있음.** carelog-fe dev `963f173`에는 Finance FE 복사본을 지키는 시험이 있습니다.
+- **Drift 검사 현황:**
+  - **이 정본 대비 토큰 차이 검사: 도구 있음, 제품 CI 미연결.** 토큰 차이 검사 도구는 이 저장소에 있습니다(`scripts/theme-equivalence.mjs --check`). 제품 CI에는 연결하지 않았습니다. 2026-12-22 Finance dev `0a731f8`, Carelog dev `26765da`에서 새 차이 0건, 미결정 차이 26건입니다. 브라우저에서 실제 적용된 값은 비교하지 않습니다(NOT_RUN). 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
+  - **제품 간 복사본 Drift 시험: carelog-fe에만 있음(2026-11-24 읽기 전용 확인).** carelog-fe dev `963f173`에는 Finance FE 복사본을 지키는 시험이 있습니다.
     - 시험 파일: `src/components/ui/design-foundation-drift.test.ts`
     - 기준 파일: 저장소 루트의 `design-foundation.lock.json`. 상류는 finance-harness-fe `origin/dev` `7dd9590`, foundationVersion `1.0.0`입니다.
     - 범위: `src/components/ui`의 공통 UI 컴포넌트 7개입니다. 5개(card, section-header, info-row, select-chip, error-state)는 본문이 상류와 같아야 합니다(verbatim). 2개(button, badge)는 로컬 패치 목록과 함께 고정합니다(derived).
