@@ -67,18 +67,20 @@ h1{font-size:24px;line-height:32px;font-weight:700;color:var(--color-text-strong
 .btn.primary{background:var(--color-brand-strong);color:var(--color-brand-on-strong)}
 .notice{font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
 .back{display:none;align-items:center;min-height:48px;font-size:14px;line-height:20px;color:var(--color-text-secondary);text-decoration:underline;align-self:flex-start}
-/* 375 상세 상태: 목록 제목·건수 숨김, 뒤로 가기는 카드 밖 맨 위 */
-body:has(#detail:target) .back{display:inline-flex;min-height:44px;margin:-12px 0 -8px}
-body:has(#detail:target) .head{display:none}
-body:has(#detail:target) .dhead h2{font-size:24px;line-height:32px}
-/* 375 목록 상태: 상세가 안 보이므로 선택 선 제거 */
-body:not(:has(#detail:target)) .row[aria-current="true"]{box-shadow:none}
-@media (min-width:1024px){body:not(:has(#detail:target)) .row[aria-current="true"]{box-shadow:inset 3px 0 0 var(--color-brand-strong)}}
+/* 좁은 폭 전용: 상세 화면 전환 규칙. 1024 이상에서는 두 칼럼이 그대로 보여야 하므로 이 블록 안에만 둔다 */
+@media (max-width:1023.98px){
+  /* 상세 상태: 목록 제목·건수 숨김, 뒤로 가기는 카드 밖 맨 위 */
+  body:has(#detail:target) .back{display:inline-flex;min-height:44px;margin:-12px 0 -8px}
+  body:has(#detail:target) .head{display:none}
+  body:has(#detail:target) .dhead h2{font-size:24px;line-height:32px}
+  /* 목록 행을 눌러 #detail로 갈 때 뒤로 가기 링크가 화면 밖으로 밀리지 않게 여백 확보 */
+  #detail{scroll-margin-top:72px}
+  /* 목록 상태: 상세가 안 보이므로 선택 선 제거 */
+  body:not(:has(#detail:target)) .row[aria-current="true"]{box-shadow:none}
+}
 
 /* 375 등 좁은 폭: 목록 화면 → 상세 화면 두 상태. #detail 해시가 정적 전환(라우팅 구현 아님) */
 .detail{display:none}
-/* 목록 행을 눌러 #detail로 갈 때 뒤로 가기 링크가 화면 밖으로 밀리지 않게 여백 확보 */
-#detail{scroll-margin-top:72px}
 body:has(#detail:target) .list{display:none}
 body:has(#detail:target) .detail{display:flex}
 @media (min-width:1024px){
