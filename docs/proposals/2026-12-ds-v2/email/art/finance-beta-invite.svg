@@ -7,8 +7,8 @@
 </defs>
 <rect width="1200" height="560" fill="url(#bg)"/>
 <g id="art" transform="translate(-1 -20)">
+<rect x="380" y="300" width="440" height="180" rx="24" fill="#0c2f6e"/>
 <g transform="rotate(-4 600 290)">
-<rect x="380" y="300" width="440" height="230" rx="24" fill="#0c2f6e"/>
 <g filter="url(#sh)"><rect x="430" y="70" width="340" height="380" rx="36" fill="url(#doc)"/></g>
 <circle cx="486" cy="170" r="16" fill="#1d64d8"/><rect x="518" y="163" width="180" height="14" rx="7" fill="#c9daf7"/>
 <circle cx="486" cy="240" r="16" fill="#1d64d8"/><rect x="518" y="233" width="140" height="14" rx="7" fill="#c9daf7"/>

@@ -7,7 +7,7 @@
 </defs>
 <rect width="1200" height="560" fill="url(#bg)"/>
 <g id="art" transform="translate(0 -30)">
-<rect x="290" y="300" width="620" height="210" rx="24" fill="#00403d"/>
+<rect x="290" y="300" width="620" height="170" rx="24" fill="#00403d"/>
 <g filter="url(#sh)"><rect x="410" y="110" width="380" height="330" rx="40" fill="url(#card)"/></g>
 <g fill="#d3e3df">
 <circle cx="470" cy="180" r="10"/><circle cx="520" cy="180" r="10"/><circle cx="570" cy="180" r="10"/><circle cx="620" cy="180" r="10"/><circle cx="670" cy="180" r="10"/><circle cx="720" cy="180" r="10"/>
