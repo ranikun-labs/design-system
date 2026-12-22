@@ -199,9 +199,10 @@ function premiumTitleHtml(text) {
 }
 
 // premium 인증번호 면: 테두리 없는 연한 면, radius 16, 패딩 28px, 숫자 40/48 자간 8px (모바일 34/42, 자간 5px).
-// 라벨은 면 안 위쪽 중앙 13px. 코드는 nowrap이다. 9자 이상(codeLength 최대 10)은 모바일에서 .rl-code-long으로 글자 크기·간격을 줄인다(320px 실측 기준, RESULTS 4차 절).
+// 라벨은 면 안 위쪽 중앙 13px. 코드는 nowrap이다. 7자 넘는 코드(codeLength 최대 10)는 모바일에서 .rl-code-long으로 글자 크기·간격을 줄인다(320px 실측 기준, RESULTS 5차 절).
 function premiumCodeHtml(label, code) {
-  const long = code.length > 8 ? " rl-code-long" : "";
+  // 7자 넘으면 긴 코드 크기. 영문 대문자 W 같은 넓은 글자는 7자에서도 320px 면을 넘을 수 있어 모바일에서는 줄바꿈 대비를 둔다.
+  const long = code.length > 7 ? " rl-code-long" : "";
   return `<tr><td class="rl-pad rl-pad-p" style="padding:32px 40px 0 40px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="rl-face-p" bgcolor="#f2f4f6" style="background-color:#f2f4f6;border-radius:16px;padding:28px 16px;">
 <p class="rl-meta" style="margin:0 0 8px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:600;color:#5b6673;">${escapeHtml(label)}</p>
@@ -318,7 +319,7 @@ export function darkCss(brand, premium = false) {
 
 const RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-pad{padding-left:24px !important;padding-right:24px !important;}.rl-title{font-size:20px !important;line-height:28px !important;}.rl-code{font-size:28px !important;letter-spacing:4px !important;}}`;
 
-const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-head{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-code-long{font-size:26px !important;line-height:34px !important;letter-spacing:3px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}.rl-foot-p{padding-left:24px !important;padding-right:24px !important;}}`;
+const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-head{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-code-long{font-size:26px !important;line-height:34px !important;letter-spacing:3px !important;}.rl-code-p{white-space:normal !important;word-break:break-all;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}.rl-foot-p{padding-left:24px !important;padding-right:24px !important;}}`;
 
 function documentHtml({ lang, title, preheader, brand, bodyRows, premium = false, footerRow = "" }) {
   const dark = darkCss(brand, premium);
