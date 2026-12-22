@@ -5,25 +5,38 @@ import { cn } from './cn';
  * 높이·전환 시간은 Theme 변수를 먼저 읽고, 변수가 없을 때만 대체값을 쓴다.
  * 대체값은 Theme이 정의한 값과 같을 때만 "변수 없음" 상황에서 깨지지 않게 하는 안전망이다.
  * Finance 기준 높이는 48px인데 대체값은 44px이므로, 제품이 변수를 정의하기 전까지 4px 작게 보인다(CHANGELOG Migration 참고).
+ *
+ * 채운 버튼의 hover는 불투명도 대신 밝기(brightness-90)로 표시한다. 불투명도는 뒤 배경이 비쳐 글자 대비가
+ * 4.5 아래로 내려갈 수 있지만, 밝기는 배경과 무관하다(제품 2 × 모드 2 모두 4.5 이상).
+ * secondary의 면은 surface.control이다(docs/02-foundation.md §4). 공식 Theme의 `--secondary`는 surface.inset이라
+ * 페이지 바탕과 같은 색이므로 직접 읽지 않고, control 변수가 없는 제품에서만 대체값으로 쓴다.
  */
 const VARIANT = {
-  primary: 'bg-primary text-primary-foreground hover:opacity-90',
-  subtle: 'bg-brand-subtle text-brand-deep hover:opacity-80',
-  secondary: 'bg-secondary text-secondary-foreground hover:opacity-80',
+  primary: 'bg-primary text-primary-foreground hover:brightness-90',
+  subtle: 'bg-brand-subtle text-brand-deep hover:brightness-90',
+  secondary:
+    'bg-[var(--color-surface-control,var(--control,var(--secondary)))] text-secondary-foreground hover:brightness-90',
   ghost: 'bg-transparent text-primary hover:bg-accent',
-  destructive: 'bg-destructive text-destructive-foreground hover:opacity-90',
+  destructive: 'bg-destructive text-destructive-foreground hover:brightness-90',
+  'text-neutral': 'bg-transparent text-text-secondary hover:bg-accent',
+  'danger-text':
+    'bg-transparent text-[var(--color-status-danger-fg,var(--destructive))] hover:bg-accent',
 } as const;
 
+/*
+ * sm은 보이는 높이를 그대로 두고 눌리는 높이만 최소 44로 넓힌다(투명 `::after`, 위아래만. content는 Tailwind의 after: 변형이 넣는다).
+ * 보이는 높이가 이미 44 이상이면 넓어지지 않는다. 옆 버튼과는 겹치지 않고, 위아래 간격이 8px보다 좁으면 겹친다.
+ */
 const SIZE = {
-  md: 'h-[var(--layout-control-height,44px)] min-w-11 px-4 type-body font-semibold',
-  sm: 'h-[var(--size-control-small,36px)] min-w-11 px-3 type-supporting font-semibold',
+  md: 'h-[var(--layout-control-height,44px)] min-w-11 px-4 type-content-title font-semibold',
+  sm: 'h-[var(--size-control-small,36px)] min-w-11 px-3 type-supporting font-semibold relative after:absolute after:inset-x-0 after:top-1/2 after:h-[max(100%,var(--size-touch-min,44px))] after:-translate-y-1/2',
 } as const;
 
 const BASE =
   'inline-flex items-center justify-center gap-2 rounded-control text-center break-keep transition-colors duration-[var(--motion-duration-short,120ms)]';
 const FOCUS =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
-const DISABLED = 'disabled:cursor-not-allowed disabled:bg-control disabled:text-text-disabled';
+const DISABLED = 'disabled:cursor-not-allowed disabled:bg-control disabled:text-text-disabled disabled:filter-none';
 
 type ButtonVariant = keyof typeof VARIANT;
 type ButtonSize = keyof typeof SIZE;

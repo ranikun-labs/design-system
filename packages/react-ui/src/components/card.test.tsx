@@ -41,4 +41,21 @@ describe('Card', () => {
     expect(card.className).toContain('rounded-inset');
     expect(card.className).toContain('bg-inset');
   });
+
+  it('sections read --layout-card-padding, default to 20px, and still accept a className override', () => {
+    render(
+      <>
+        <CardHeader>머리</CardHeader>
+        <CardContent>본문</CardContent>
+        <CardFooter>바닥</CardFooter>
+        <CardContent className="p-4">덮어쓰기</CardContent>
+      </>,
+    );
+    for (const text of ['머리', '본문', '바닥']) {
+      expect(screen.getByText(text).className).toContain('p-[var(--layout-card-padding,20px)]');
+    }
+    const overridden = screen.getByText('덮어쓰기').className;
+    expect(overridden).toContain('p-4');
+    expect(overridden).not.toContain('--layout-card-padding');
+  });
 });

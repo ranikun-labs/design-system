@@ -161,7 +161,7 @@ function Dialog({
       }}
       onKeyDown={handleKeyDown}
       className={cn(
-        'bg-card text-card-foreground shadow-overlay backdrop:bg-scrim rounded-t-sheet m-0 mt-auto w-full max-w-none flex-col overflow-hidden p-0 open:flex',
+        'bg-[var(--color-surface-overlay,var(--popover,var(--card)))] text-card-foreground shadow-overlay backdrop:bg-scrim rounded-t-sheet m-0 mt-auto w-full max-w-none flex-col overflow-hidden p-0 open:flex',
         'sm:rounded-card max-h-[85dvh] sm:m-auto sm:max-w-md',
         className,
       )}

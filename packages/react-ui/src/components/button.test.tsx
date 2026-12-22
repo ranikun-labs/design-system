@@ -70,4 +70,72 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: '작게' }).className).toContain('size-control-small');
     expect(screen.getByRole('button', { name: '보통' }).className).toContain('layout-control-height');
   });
+
+  it('md uses the content-title role; sm keeps the visual height and widens only the hit area to 44', () => {
+    render(
+      <>
+        <Button>보통</Button>
+        <Button size="sm">작게</Button>
+      </>,
+    );
+    const md = screen.getByRole('button', { name: '보통' }).className;
+    expect(md).toContain('type-content-title');
+    expect(md).not.toMatch(/type-body|after:/);
+    const sm = screen.getByRole('button', { name: '작게' }).className;
+    expect(sm).toContain('h-[var(--size-control-small,36px)]');
+    expect(sm).toContain('after:h-[max(100%,var(--size-touch-min,44px))]');
+  });
+
+  it('secondary reads surface.control first and falls back to the product aliases', () => {
+    render(<Button variant="secondary">취소</Button>);
+    expect(screen.getByRole('button', { name: '취소' }).className).toContain(
+      'bg-[var(--color-surface-control,var(--control,var(--secondary)))]',
+    );
+  });
+
+  it('hover never lowers opacity (contrast must not depend on what is behind the button)', () => {
+    const variants = ['primary', 'subtle', 'secondary', 'ghost', 'destructive', 'text-neutral', 'danger-text'] as const;
+    render(
+      <>
+        {variants.map((v) => (
+          <Button key={v} variant={v}>
+            {v}
+          </Button>
+        ))}
+      </>,
+    );
+    for (const v of variants) {
+      const { className } = screen.getByRole('button', { name: v });
+      expect(className).toContain('hover:');
+      expect(className).not.toContain('opacity');
+    }
+  });
+
+  it('text-neutral and danger-text are transparent text buttons', () => {
+    render(
+      <>
+        <Button variant="text-neutral">숨기기</Button>
+        <Button variant="danger-text">취소 처리</Button>
+      </>,
+    );
+    const neutral = screen.getByRole('button', { name: '숨기기' }).className;
+    expect(neutral).toContain('bg-transparent');
+    expect(neutral).toContain('text-text-secondary');
+    const danger = screen.getByRole('button', { name: '취소 처리' }).className;
+    expect(danger).toContain('bg-transparent');
+    expect(danger).toContain('text-[var(--color-status-danger-fg,var(--destructive))]');
+  });
+
+  it('loading keeps the visible label, stops spinning under reduced motion, and offsets the spinner width', () => {
+    render(<Button loading>저장</Button>);
+    const button = screen.getByRole('button', { name: '저장' });
+    const [spinner, label] = Array.from(button.children);
+    expect(spinner).toHaveAttribute('aria-hidden', 'true');
+    expect(spinner?.className).toContain('motion-reduce:animate-none');
+    // 스피너 12 + 간격 4 = 음수 여백 8 + 8
+    expect(spinner?.className).toMatch(/-ms-2\b.*\bsize-3\b/);
+    expect(button.className).toMatch(/\bgap-1\b/);
+    expect(label?.className).toContain('-me-2');
+    expect(label).toHaveTextContent('저장');
+  });
 });

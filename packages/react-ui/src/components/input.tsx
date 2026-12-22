@@ -20,7 +20,7 @@ function Input({ id, label, hint, error, className, ...props }: InputProps) {
   const message = hasError ? error : hint;
 
   return (
-    <div data-slot="input" className="flex min-w-0 flex-col gap-1.5">
+    <div data-slot="input" className="flex min-w-0 flex-col gap-2">
       <label htmlFor={inputId} className="type-label text-foreground">
         {label}
       </label>
@@ -28,10 +28,11 @@ function Input({ id, label, hint, error, className, ...props }: InputProps) {
         id={inputId}
         aria-invalid={hasError || undefined}
         aria-describedby={message ? messageId : undefined}
+        // 글자는 제품 밀도와 무관하게 16/24 고정(iOS 입력 확대 방지, docs/04-guidelines.md §5). 높이·여백은 제품이 정한다.
         className={cn(
-          'h-[var(--layout-control-height,44px)] w-full min-w-0 rounded-control border bg-card px-3 type-body text-foreground',
+          'h-[var(--layout-control-height,44px)] w-full min-w-0 rounded-control border bg-card px-3 text-[16px] leading-[24px] font-normal text-foreground',
           'placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
-          'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
           hasError ? 'border-destructive' : 'border-input',
           className,
         )}
