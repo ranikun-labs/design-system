@@ -117,7 +117,7 @@
 - NOT_RUN: 실제 메일 클라이언트(Gmail·Outlook·Apple Mail)의 그라디언트 렌더링, 실기기 Dark. 그라디언트 빠짐은 Chromium에서 background-image를 끈 상태로 근사하지 않았고 NOT_RUN이다.
 
 
-## Premium 그래픽 라운드 (RPL-592 후속, 상태: 제안·Owner 승인 전)
+## Premium 그래픽 라운드 (RPL-592 후속, 상태: 디자인 방향 승인 2026-12-22, SES 발송·정식 브랜드 미승인)
 
 - 원인: 기존 Premium은 색 띠와 같은 도형의 색 교체였다. 제품마다 구도가 같아 Art Direction이 없었다. 해결은 공통 레이아웃 1개에 제품별 그래픽 PNG를 붙이는 방식이다.
 - 자동 검사 결과(단위 테스트 48개 통과)는 시각 품질 통과가 아니다. 아래는 PNG와 메일 렌더를 직접 열어 본 소견이다.
@@ -171,6 +171,6 @@
   - 수정 후 실측(320·375px, finance 인증번호): AB12CD34·ABCDEFGH·WWWWWWWWWW·WWWWWWWWW·0123456789·ABCDEFGHI·482913 모두 페이지 가로 넘침 0. 넓은 글자 10자는 모바일에서 줄바꿈 대비(`.rl-code-p{white-space:normal;word-break:break-all}`)로 두 줄이 된다.
   - 문자 종류: 대문자 영문(A–H), 숫자, 넓은 대문자 W. 소문자·기호는 renderer가 허용하지 않는다(`/^[A-Za-z0-9]+$/`).
   - 경계 테스트: 7자 기본, 8자 `rl-code-long`, 모바일 줄바꿈 규칙 존재(render.test.mjs).
-- 주석: 렌더러의 긴 코드 주석을 구현(9자 이상, .rl-code-long)과 맞췄다.
+- 주석: 렌더러의 긴 코드 주석을 구현(8자 이상, .rl-code-long)과 맞췄다.
 - minimal: 바이트 동일 확인 대상은 기준선(f461bb7의 out/)과 비교한 77개 파일 중 premium 케이스 1개(out/long/carelog-long-welcome-en-premium.html)를 뺀 76개다. 나머지 76개는 동일하다.
-- 테스트: node --test render.test.mjs, 48개 중 48 PASS.
+- 테스트: node --test render.test.mjs, 49개 중 49 PASS. (2026-12-22 재실행 확인)

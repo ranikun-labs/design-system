@@ -1,6 +1,7 @@
 # 공통 이메일 템플릿 (Email Design) — RPL-592
 
-상태: 제안 (Owner 디자인 승인 전). 실제 SES 발송 코드는 바꾸지 않았다.
+상태: 디자인 방향 승인(Owner, 2026-12-22). SES 발송·제품 연동·정식 브랜드 확정은 미승인. 실제 SES 발송 코드는 바꾸지 않았다.
+이력: 이 문서의 이전 상태 문구는 "Owner 디자인 승인 전"이었다(승인 전 작성 이력은 RESULTS.md 그래픽 라운드 절에 남긴다).
 
 ## 1. 목적과 책임 경계
 
@@ -24,7 +25,7 @@
 | `render.mjs` | 공통 렌더러. `renderEmail({ product, type, locale, vars, options })` → `{ subject, preheader, html, text }` |
 | `brands.mjs` | 제품 Brand Profile 3개 (정본·후보 상태와 근거 경로 포함) |
 | `content.mjs` | 유형별 문구(ko/en)와 변수 스키마 |
-| `render.test.mjs` | `node --test` 단위 테스트 48개 (minimal·premium·artSrc 포함) |
+| `render.test.mjs` | `node --test` 단위 테스트 49개 (minimal·premium·artSrc 포함) |
 | `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (minimal 36개, `out/premium/` premium 36개) |
 | `measure.mjs` | Playwright Chromium 렌더 측정 (`require('playwright')`, 설치 없음) |
 | `index.html` | Email Design Playground (정적 한 장) |
@@ -123,7 +124,7 @@
 
 ## 13. Premium 시안 (RPL-592 개선 라운드)
 
-> 상태: 제안. Owner 승인 전. 실제 수신 확인 NOT_RUN. 아래 "Visual Slot" 항목은 그래픽 라운드에서 제거되었다(이력으로만 남김).
+> 상태: 디자인 방향 승인(Owner, 2026-12-22). 최종 시각·발송 승인은 아님. 실제 수신 확인 NOT_RUN. 아래 "Visual Slot" 항목은 그래픽 라운드에서 제거되었다(이력으로만 남김).
 
 ### 13-A. Premium 그래픽 라운드 (현재 구현)
 
@@ -152,4 +153,74 @@
 - 최종 시각 승인은 Owner 몫이다. 이 절은 기술 측정과 선택 근거일 뿐 디자인 승인이 아니다.
 - 2차 다듬기 전/후 (Finance·Carelog, w375 Light ko): 면 높이 120px → 76px, 인증번호 박스 위쪽 426px → 372px (Owner 기준 600px 이내는 1차에서도 이미 충족). 제목 줄바꿈은 "오신 / 것을 환영해요"(끝 묶음 깨짐) → "홍길동님, Finance에 / 오신 것을 환영해요"(끝 3어절 묶음 유지). 320·375·390에서 묶음 한 줄 확인.
 - 브랜드 로고(둥근 사각 + 점)는 후보 자리표시다. 확정 로고가 없어 바꾸지 않았다. 로고 확정은 Owner 결정이다.
+
+## 14. 유형별 표현 강도 (2026-12-22 방향 승인 후 정리)
+
+- 원칙: 인증·보안·일반 알림은 정보 전달이 먼저다. 환영·초대는 브랜드 표현을 강하게 쓸 수 있다.
+- 현재 구현 근거: `render.mjs` `ART_TYPES = ["verify","welcome","beta-invite"]`, premium에서만 그래픽 행을 맨 위(헤더보다 먼저)에 넣는다(render.mjs:426 부근).
+
+| 유형 | 분류 | 그래픽 허용(현재) | 첫 시선(현재, premium) | 그래픽이 하면 안 되는 일 | 현재 구현과의 차이 |
+|---|---|---|---|---|---|
+| verify (인증) | 정보 우선 | 허용 (600×280 행) | 그래픽 → 헤더 → 인증번호 면 | 인증번호 대신 시선을 끌기, 번호를 그림에 넣기 | **다름.** 그래픽이 첫 시선이다. 후속 후보: 그래픽을 인증번호 아래로 내리거나 높이를 줄인다. 렌더러는 이번에 바꾸지 않는다. |
+| security-alert (보안) | 정보 우선 | 없음(artSrc 무시) | 헤더 → 제목 | 경고 문구 앞에 장식 배치 | 일치 |
+| welcome (환영) | 브랜드 강화 | 허용 | 그래픽 → 헤더 → 제목 | 법적 문구·서비스 약속을 그림에 넣기 | 구현은 브랜드 강화 방향과 맞다. |
+| beta-invite (초대) | 브랜드 강화 | 허용 | 그래픽 → 헤더 → 제목 | 베타 조건·기능 약속을 그림에 넣기 | 구현은 맞다. 단 "지원하지 않는 기능" 암시 그림 금지는 사람 확인이 필요하다. |
+| notice (일반 알림) | 정보 우선 | 없음(artSrc 무시) | 헤더 → 제목 | 장식 그래픽 추가 | 일치 |
+
+- 이미지 차단 시 정보 손실 없음은 자동 테스트로 확인된다: `artSrc가 있으면 그래픽 한 개이고 alt가 비어 있으며 인증번호·CTA는 텍스트로 남는다`, `artSrc 그래픽 행은 제품별 단색 bgcolor를 가진다`.
+
+## 15. 그래픽 기준
+
+- 근거: `art/*.svg` 9개(소스 값)와 PNG 9개를 직접 열어 봤다. 색 수는 `identify`로 셌다. 피사체 여백은 자동 측정하지 않았다(아래 참고).
+- 공통 기준(9개 공통 값)
+  - 구도: 장면 중앙에 피사체 1개(카드 묶음·문서·봉투). 가로 1200×세로 560, 메일에는 600×280으로 표시.
+  - 조명: 배경은 좌상→우하 대각선 2색 선형 그라디언트(x1 0,y1 0 → x2 1,y2 1). 두 색의 명도 차는 작다. 밝기 방향은 제품마다 다르다(Dev AI 어두운 배경은 우하가 약간 밝다).
+  - 그림자: 2겹 `feDropShadow`. 큰 그림자 dy 26~30, blur(stdDeviation) 22~26, 불투명도 .28~.5. 작은 접촉 그림자 dy 7~8, blur 5~6.
+  - 색 수: PNG 8비트 팔레트 축소 후 9개 파일 기준 80~106색(`identify -format %[colors]`).
+  - 피사체 여백: 자동 측정 불가. `convert -trim`은 그라디언트 배경 때문에 결과가 가장자리까지 잡혀 신뢰할 수 없다(예: devai-verify는 y 62~560). 사람 판단.
+- 제품별 Art Direction (공통 기준과 분리)
+  - Dev AI: 짙은 녹색 배경(#162e25→#1f4034), 카드 3장 겹침(뒤 2장 짙은 녹색 #2c5443·#3a6654 계열, 앞 1장 흰색 #f6f6f1→#dce3dc), 포인트 라임 #e0f4a5 1곳. 어두운 면.
+  - Finance: 연한 파랑 배경(#e9f1ff→#d3e3ff), 파란 문서와 방패(#3f86f0→#174fb0). 밝은 면, 신뢰·확인 느낌.
+  - Carelog: 민트 배경(#e3f4f1→#f6f1e7), 물결 띠(#a9dcd3→#d7ece6), 포인트 청록 #007974. 밝은 면.
+- 기준별 확인 방식 (자동 확인 가능 / 사람 판단)
+  - 파일 크기 상한, 색 수, 배경 그라디언트 존재: 자동 확인 가능(`identify`, `ls`).
+  - 포인트 색 1곳 사용, 그림 안 글자 없음: 자동 확인 가능(SVG에 `<text>` 없음을 grep으로 확인 가능, 이번에는 grep 안 함 NOT_RUN).
+  - 여백, 그림자 강도, 제품 간 톤 차이: 사람 판단.
+- 측정하지 않은 값: 피사체 실제 여백 px, 그림자 실제 픽셀 강도.
+
+## 16. 검증 계획
+
+- 이미지 용량 (PNG 9개, 실제 바이트, KiB = 바이트/1024)
+
+| 파일 | 바이트 | KiB |
+|---|---|---|
+| art/carelog-beta-invite.png | 145403 | 142.0 |
+| art/carelog-verify.png | 149143 | 145.6 |
+| art/carelog-welcome.png | 141810 | 138.5 |
+| art/devai-beta-invite.png | 106647 | 104.1 |
+| art/devai-verify.png | 107533 | 105.0 |
+| art/devai-welcome.png | 97931 | 95.6 |
+| art/finance-beta-invite.png | 124734 | 121.8 |
+| art/finance-verify.png | 135261 | 132.1 |
+| art/finance-welcome.png | 138694 | 135.5 |
+| 합계 | 1147156 | 1120.3 |
+
+- 상한: 파일당 150KB(150,000바이트 기준 모두 통과. 최대 149143바이트). 참고: `art/build-art.mjs` 주석은 "200KB 이하"라고 적혀 있어 두 기준이 다르다. 이 문서 기준은 150KB로 둔다(정할 것: Owner 또는 메일 담당).
+- 메일 총량(HTML+그래픽): NOT_RUN (발송 전 `out/premium` 기준으로 측정 필요).
+- 이미지 차단 시 확인: 자동(render.test.mjs 그래픽 테스트 2건). 수동 캡처 `shots/premium-r3`의 bgblocked 캡처는 이전 라운드 산출물이며 이번에 새로 찍지 않았다.
+- HTML과 Plain Text 내용 일치: 자동(`교차 출력: HTML CTA href, mso VML href, 대체 링크 텍스트, text 파트가 같은 값이다`, `text에 code와 유효시간이 포함된다`). 수동 대조 NOT_RUN.
+- 실제 클라이언트 매트릭스
+
+| 클라이언트 | 담당 | 합격 기준 | 상태 |
+|---|---|---|---|
+| Gmail web | 기존 발송 담당 | 그래픽·인증번호·CTA 표시 | NOT_RUN |
+| Gmail Android | 기존 발송 담당 | 동일 | NOT_RUN |
+| Gmail iOS | 기존 발송 담당 | 동일 | NOT_RUN |
+| Outlook Windows | 기존 발송 담당 | 동일(VML 버튼 포함) | NOT_RUN |
+| Outlook web | 기존 발송 담당 | 동일 | NOT_RUN |
+| Apple Mail macOS | 기존 발송 담당 | 동일 | NOT_RUN |
+| Apple Mail iOS | 기존 발송 담당 | 동일 | NOT_RUN |
+| 네이버 메일 | 기존 발송 담당 | 동일 | NOT_RUN |
+
+- SES 발송은 기존 발송 담당만 한다. 이 문서는 발송을 요청하지 않는다.
 
