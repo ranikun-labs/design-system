@@ -13,16 +13,25 @@ import { DISABLED } from './disabled-classes';
  * 페이지 바탕과 같은 색이므로 직접 읽지 않고, control 변수가 없는 제품에서만 대체값으로 쓴다.
  */
 const VARIANT = {
-  primary: 'bg-primary text-primary-foreground hover:brightness-90',
-  subtle: 'bg-brand-subtle text-brand-deep hover:brightness-90',
-  secondary:
-    'bg-[var(--color-surface-control,var(--control,var(--secondary)))] text-secondary-foreground hover:brightness-90',
-  ghost: 'bg-transparent text-primary hover:bg-accent',
-  destructive: 'bg-destructive text-destructive-foreground hover:brightness-90',
-  'text-neutral': 'bg-transparent text-text-secondary hover:bg-accent',
-  'danger-text':
-    'bg-transparent text-[var(--color-status-danger-fg,var(--destructive))] hover:bg-accent',
+  primary: 'bg-primary text-primary-foreground',
+  subtle: 'bg-brand-subtle text-brand-deep',
+  secondary: 'bg-[var(--color-surface-control,var(--control,var(--secondary)))] text-secondary-foreground',
+  ghost: 'bg-transparent text-primary',
+  destructive: 'bg-destructive text-destructive-foreground',
+  'text-neutral': 'bg-transparent text-text-secondary',
+  'danger-text': 'bg-transparent text-[var(--color-status-danger-fg,var(--destructive))]',
 } as const;
+
+/** hover 모양은 누를 수 있을 때만 붙인다. 로딩 중에는 빼서 커서를 올려도 그대로 보인다. */
+const HOVER: Record<ButtonVariant, string> = {
+  primary: 'hover:brightness-90',
+  subtle: 'hover:brightness-90',
+  secondary: 'hover:brightness-90',
+  ghost: 'hover:bg-accent',
+  destructive: 'hover:brightness-90',
+  'text-neutral': 'hover:bg-accent',
+  'danger-text': 'hover:bg-accent',
+};
 
 /*
  * 높이는 최소 높이다. 한 줄 라벨은 제품 기준 높이 그대로이고, 긴 라벨이나 확대한 글자는 줄이 늘며 버튼이 커진다.
@@ -44,8 +53,8 @@ const FOCUS =
 type ButtonVariant = keyof typeof VARIANT;
 type ButtonSize = keyof typeof SIZE;
 
-function buttonClassName(variant: ButtonVariant, size: ButtonSize): string {
-  return cn(BASE, FOCUS, DISABLED, 'disabled:filter-none', VARIANT[variant], SIZE[size]);
+function buttonClassName(variant: ButtonVariant, size: ButtonSize, loading = false): string {
+  return cn(BASE, FOCUS, DISABLED, 'disabled:filter-none', VARIANT[variant], !loading && HOVER[variant], SIZE[size]);
 }
 
 export { buttonClassName };

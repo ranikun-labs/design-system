@@ -14,6 +14,15 @@ type ButtonProps = React.ComponentProps<'button'> & {
   loading?: boolean;
 };
 
+/*
+ * 로딩 중 클릭은 버튼이 받아서 여기서 끝낸다. pointer-events로 막으면 클릭이 뒤 요소(카드·링크·창)로 지나간다.
+ * preventDefault는 form 제출과 링크 이동을, stopPropagation은 부모의 onClick(Enter·Space 포함)을 막는다.
+ */
+function swallowClick(event: React.MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 function Button({
   className,
   variant = 'primary',
@@ -32,10 +41,10 @@ function Button({
       disabled={disabled}
       aria-busy={loading || undefined}
       aria-disabled={loading || undefined}
-      onClick={loading ? (e) => e.preventDefault() : onClick}
+      onClick={loading ? swallowClick : onClick}
       className={cn(
-        buttonClassName(variant, size),
-        loading && 'pointer-events-none gap-1',
+        buttonClassName(variant, size, loading),
+        loading && 'gap-1',
         className,
       )}
       {...props}

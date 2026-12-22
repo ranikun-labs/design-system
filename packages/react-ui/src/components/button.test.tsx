@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import type * as React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Button } from './button';
@@ -44,6 +45,30 @@ describe('Button', () => {
     fireEvent.click(loading);
     fireEvent.click(screen.getByRole('button', { name: '막힘' }));
     expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('loading ends the click at the button: no parent click, no form submit, no pass-through, no hover style', () => {
+    const parent = vi.fn();
+    const submit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    render(
+      <div onClick={parent}>
+        <form onSubmit={submit}>
+          <Button type="submit" loading>
+            저장
+          </Button>
+        </form>
+        <Button>보통</Button>
+      </div>,
+    );
+    const loading = screen.getByRole('button', { name: '저장' });
+    loading.focus();
+    expect(fireEvent.click(loading)).toBe(false); // 기본 동작(제출·이동)이 막혔다
+    expect(parent).not.toHaveBeenCalled();
+    expect(submit).not.toHaveBeenCalled();
+    expect(loading).toHaveFocus();
+    expect(loading.className).not.toMatch(/pointer-events-none|hover:/);
+    fireEvent.click(screen.getByRole('button', { name: '보통' }));
+    expect(parent).toHaveBeenCalledTimes(1);
   });
 
   it('has the subtle intensity and Disabled uses control surface + tertiary text', () => {
