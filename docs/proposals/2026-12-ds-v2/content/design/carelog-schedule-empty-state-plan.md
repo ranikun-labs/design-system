@@ -12,7 +12,7 @@
 - 제품 담당 결정 3건(추천, 제품 담당이 정함): ① 결정 1 ① ② 결정 2 ① ③ 결정 3 ① (§7).
 - 적용 기준: StateView kind `empty`, 액션은 `href`와 `render`(라우터 Link), 화면에서 직접 import. 토큰 값은 바꾸지 않는다. `--layout-control-height: var(--control-h)` 한 줄을 추천.
 - 완료 조건: 전후 비교 320·390·1440, 기능(href·키보드 포커스), 반응형(글자 200% 확대와 실제 브라우저 확대를 구분), E2E `customer-lifecycle`.
-- UNKNOWN: 포커스 테스트 `CustomerDetailRecovery.integration.test.tsx`가 다른 작업과 겹쳐 돌 때 1회 간헐 실패. 그 파일만 5회, 전체는 0.1.0과 0.3.0 각 2회 재실행 모두 통과(985건). 0.1.0에서도 재현되지 않아 0.3.0 영향 여부를 확정할 수 없다. 원인 UNKNOWN. "부하 때문으로 보임"은 추정이다.
+- UNKNOWN: 포커스 테스트 `CustomerDetailRecovery.integration.test.tsx`가 다른 작업과 겹쳐 돌 때 1회 간헐 실패. 그 파일만 5회, 전체 재실행은 0.1.0·0.3.0 각각 통과(985건)로 기록돼 있으나, 횟수는 기록 불일치로 확인 불가(15행 2회, 229행 1회). 0.1.0에서도 재현되지 않아 0.3.0 영향 여부를 확정할 수 없다. 원인 UNKNOWN. "부하 때문으로 보임"은 추정이다.
 - 실제 화면 적용, 제품 수락, RPL-576 완료는 아직 아니다.
 
 ## 1. 결론
@@ -226,7 +226,7 @@
 - 디자인 토큰(`type-content-title`, `bg-card`, `rounded-card`)의 Carelog Theme 존재: 이 문서에서 확인 안 함.
 - 3번째 빈 상태(초안의 L381): 해당 파일에 없다. 다른 컴포넌트에 있는지는 확인 안 함.
 - `design-foundation-drift.test.ts` 실패: 원인 확인됨. 0.3.0으로 버전만 올리면 lock 버전 고정 1건이 실패한다. 제품 lock과 `card.tsx` 1행을 함께 고치면 통과한다(임시 사본). 제품 저장소 재실행은 NOT_RUN이다.
-- `CustomerDetailRecovery.integration.test.tsx` 포커스 테스트: 다른 작업과 겹쳐 돌 때 1회 실패했다. 그 파일만 5회, 전체 1회 재실행은 통과했다. 원인 UNKNOWN(부하에 따른 간헐 실패로 보임).
+- `CustomerDetailRecovery.integration.test.tsx` 포커스 테스트: 다른 작업과 겹쳐 돌 때 1회 실패했다. 그 파일만 5회 재실행은 통과했다. 전체 재실행 횟수는 기록 불일치로 확인 불가(15행과 다름). 원인 UNKNOWN(부하에 따른 간헐 실패로 보임).
 
 ## 14. 근거 (저장소 기준)
 

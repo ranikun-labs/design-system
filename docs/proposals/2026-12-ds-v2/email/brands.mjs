@@ -12,7 +12,7 @@ export const BRANDS = {
     sources: ["docs/proposals/2026-12-ds-v2/email/DESIGN.md"],
     light: { strong: "#191f28", onStrong: "#ffffff", deep: "#191f28", subtle: "#f2f4f6" },
     dark: { strong: "#f2f4f6", onStrong: "#0f1114", deep: "#f2f4f6", subtle: "#22262b" },
-    // premium 그래픽 후보 값(교체 가능). 그래픽 배경색은 SVG 그라디언트 평균에 가까운 단색이며, 이미지 차단 시 셀 배경으로 보인다.
+    // premium 그래픽 후보 값(교체 가능). 그래픽 배경색은 SVG 그라디언트 평균에 가까운 단색이며, 수정 후에는 차단 시 셀 배경을 쓰지 않는다(그래픽 행이 접힌다). 색 값은 교체 후보로만 남긴다.
     art: { status: "후보", bgcolor: "#1a3a2f", basis: "art/devai-*.svg 그라디언트(#162e25→#1f4034) 평균" },
     // premium 전용 후보 색(교체 가능). 현재 Dev AI 제품 CSS의 product 변수(green #216247)에서 가져왔다. 브랜드 확정이 아니다.
     // minimal은 위 light/dark를 그대로 쓴다. 대비: light 흰 글자/#216247 7.23:1, dark #0b1f17/#6fc596 8.26:1.

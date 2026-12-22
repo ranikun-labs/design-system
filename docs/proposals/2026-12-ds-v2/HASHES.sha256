@@ -63,11 +63,11 @@ ad41a7709b6f040790147b0af1db0a982508e3efdb72336fc5554a90b3d1d917  ./content/comp
 133d18a0d2f3d538d5152ea56401baf3726e4093405822b966a35d17be1d8fdd  ./content/content-compare.html
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
 3d0bfd8213e739933f9279bc4d194ab5bef838d02e207ee5a69f8198d74a72f3  ./content/design/ai-state-pattern-pilot.md
-c725d71754d226690a4bacd8874a11a1748acbaad2fef3b276ad0d5918d5fe71  ./content/design/carelog-schedule-empty-state-plan.md
+8c525e3d9abb0ff7e141086a2e86fab4eb41d79687429ef7ab96f32df9b2d6cf  ./content/design/carelog-schedule-empty-state-plan.md
 51248c24a35e4746dd9075e30e21b44f956c692a1cb77f931168227041ce8c04  ./content/design/composition-skill-verification.md
 f0050836ae57fb62e58bdf521b00e2dfaad28f81ce1eefbcd1f6d7602cf9b167  ./content/design/content-composition-system.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
-1e06dd8382523bf7763a4c2e8be7e0558215282844972b494981295f42c532a3  ./content/design/product-handoffs.md
+f350b9ff4efd21c349724a045a732a029511de0bf5b0a379d828d6c3e34f348d  ./content/design/product-handoffs.md
 62babfb193717e70fee0e3953712f34f2e16efe9e542752e230a702c95449be2  ./content/design/rule-execution-map.md
 75d0923a349da3674d8ecbbd596f7c6632442a1d134ec1c2aa74470140f109f6  ./content/mockups-v2/RESULTS.md
 af49261cca46d9793cd186b4e6dc09cb26b1b511a21117f16679e64cab5f41cb  ./content/mockups-v2/build.js
@@ -93,7 +93,7 @@ d560b226b94d326e6629a7f048f34a43a2737022e737d4ae474386a17710a9aa  ./content/mock
 4d2a801db2ee15ebb0cdf87f7dd52d149ad8552e0939fae95b30823d7b9eaaaf  ./content/mockups-v2/results.json
 b7e889e08f45a58516e060e9c10494a67fbdc649dbfbda0389b1f1261206fe82  ./content/mockups-v2/screens/carelog-schedule.html
 d60cfd496be4e6621ba719bee0f14ba480a1995f5640a7832d4509a56651d30a  ./content/mockups-v2/screens/dev-ai-landing.html
-91a873c1c49a3eeb22dba6085c31fa346093a45bb29c0f3ad462e37e41b9d317  ./content/mockups-v2/screens/finance-home.html
+089cbd4fa8ace5db9a10400dec76b7b307c234ae3f5dc66d85222091296c423f  ./content/mockups-v2/screens/finance-home.html
 37d1bcc1082ecea00cac89114698fcccb1e79dcfcae6d22e989aad609ad854f5  ./content/mockups-v2/shots-r3/carelog-schedule-w1440-ko.png
 99850c2884436cb4269972d0ab0225b1f151cbd404593327d16e911a8d0dac42  ./content/mockups-v2/shots-r3/carelog-schedule-w320-ko.png
 963de64dcba16239fc01d0aa0ecc34413b6435053bc0d113e3201c60791376f7  ./content/mockups-v2/shots-r3/carelog-schedule-w390-ko.png
@@ -221,7 +221,7 @@ fbb77fd1ea880fed751532275dc2f1185840f36c6a3333b59a366710bae1815d  ./detail/html/
 5b285789f70a47cb5d44e1640d0786d0753be71ff58af5d7b7cf64316a22d629  ./detail/roadmap.png
 6aecb3be54aca2ab8118004c34261986eff880433ab8788c28ff3d3303aaa42d  ./detail/skill-validator-flow.png
 be672767e8394e0a08e0a487d44aa279effaba94fbe2899b3155987391699391  ./detail/token-flow.png
-1f37e83cfd3dc48b4da0ba287fba4433a9e45fc28cd498961ca9822056ee2614  ./email/DESIGN.md
+ad1dc632c85d9839b2aad7642e444375ff9c7727cf8729715094e96191099cab  ./email/DESIGN.md
 e504ad8ac4bf70edb52b62e4caa80d026e53fa4dfca20402acfaf1446e26bd70  ./email/RESULTS.md
 18a12828c5d2f57e34be7d5a2192f00671e13184407ad74482df33a642bd390b  ./email/art/build-art.mjs
 52be98794d6740be1b3a9784dec486f9855c5db5ee5ceb110c620e79868d5fae  ./email/art/carelog-beta-invite.png
@@ -242,7 +242,7 @@ cb0b809afc0453b9266a17ca5a508a08d7a7944f4a0412f586c4a99f81663534  ./email/art/fi
 f85499628fc608732740e5abd61c9bc134ff78a5cd4d5a51a7ad6a30401db5f5  ./email/art/finance-verify.svg
 97ac0bafc6ed58bb82a83f4b5240e639bcf15182b27fab03a36fdab46e589ec8  ./email/art/finance-welcome.png
 4c191857533940562eb50eab974beec3a1bd378b685559bf058895b291743d8c  ./email/art/finance-welcome.svg
-98b60496c8a99e8ad96586d5517532ce02fcb6781bc17677929f4588cd5c41bb  ./email/brands.mjs
+4f2718e8d382f27973402a7db0bacf304ef41d055276ffbb33fb35a83a915a19  ./email/brands.mjs
 802e3cd4bf695d4e2062f652f03ecf4c0c34d2c360a58c3cdbd6315dc22a88aa  ./email/build.mjs
 74ddcede6918086c845b73e457e594d2bd1917e8b07d382574cbb4436e679d3a  ./email/compare.html
 c598d48c9a9f6e981b3080caf30e172ca4e7793d2a8228f1d80bd0adbde99a70  ./email/content.mjs
@@ -537,7 +537,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-90e9dbae5a9899ea475992714df8f5a3c74deee51324303927107f6d1d38f78c  ./index.html
+477c53b68e71535e70e8185caaece3c544114ec9e6c1122b240a46a12e9ded2d  ./index.html
 e7e2f5108133fda59ca174eb8ecb5389b4daed7cbeddeffd45fcf76b4552b51d  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
