@@ -22,9 +22,11 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 | 6 | `docs/06-qa-checklist.md` | 44항목. 자동 판정과 사람 판정 구분 |
 | 7 | `preview/ds.css`, `preview/tokens.css` | 미리보기 구현(수작업 매핑, FE 코드가 아님) |
 
-이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`, `docs/drafts/`(비규범 초안, 따라 만들지 마).
+이력·근거 문서(규범 아님): `docs/01`(분석·후보 비교), `docs/03`(OKLCH 변환), `docs/07`(레퍼런스 추적), `docs/08`(변경 이력), `docs/09`(재사용 검증), `handoff/`, `reference/canvas-v1.1/`.
 
 참고(비규범): `docs/cases/` 사례 색인(`docs/cases/README.md`). 사례는 규범이 아니며 규범 우선순위는 §3을 그대로 따른다.
+
+제안(비규범): `docs/proposals/`는 설계 제안과 시안, 측정 기록이야. main에 있어도 발효된 규칙이 아니니 값이나 규칙의 근거로 쓰지 마. 정본과 다르면 정본이 이겨. 승인 범위는 각 폴더 `README.md`에서 확인해.
 
 ## 3. 충돌 우선순위
 
@@ -73,14 +75,14 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 화면을 코드로 만들 때 UI를 새로 만들거나 복사하기 전에 아래를 먼저 확인해.
 
 - **공통 React UI:** 이 저장소의 `packages/react-ui`이고, 패키지 이름은 `@ranikun-labs/react-ui`야(GitHub Packages 비공개, ESM 전용).
-- **들어 있는 것:** `Card` 계열, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `cn`, `FOUNDATION_*` 상수, `theme-bridge.css`.
+- **들어 있는 것:** `Card` 계열, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`, `FOUNDATION_*` 상수, `theme-bridge.css`.
 - **필수 prop:** `Input`은 `label`, `Dialog`는 `cancelLabel`이 필수야. 정확한 목록은 `packages/react-ui/src/index.ts`와 `packages/react-ui/README.md`가 정본이야.
 - **설치와 인증:** `packages/react-ui/README.md`(소비하는 법)와 `packages/react-ui/PUBLISHING.md` §5를 따라. 여기에 복사하지 않아.
 - **Theme:** `themes/theme.{finance,carelog}.{light,dark}.css`야. `scripts/theme-gen.mjs`가 토큰에서 생성하니 손으로 고치지 마. 선택자는 `[data-product][data-mode]`이고 규칙은 `themes/theme-contract.md`에 있어.
 - **Tailwind v4:** `packages/react-ui/theme-bridge.css`가 Theme 변수를 Tailwind 토큰 클래스로 이어 줘.
 - **후보는 정본이 아니야:** `pilots/devai-candidate/`는 Dev AI Theme 후보야. 승인 전에는 따라 쓰지 마.
-- **제품이 이미 쓰는지:** 각 제품의 `package.json`에서 먼저 확인해. `products.md`에 2026-12-21 기준 react-ui 게시 상태를 적었어. 제품 의존은 각 제품 `package.json`이 정본이고, 이 세션 로컬 체크아웃에서는 Finance·Carelog의 react-ui 의존을 확인하지 못했어(UNKNOWN). Dev AI 의존은 확인하지 않았어.
-- **작업 방법:** 외부 사용자용 AI 디자인 Skill은 **입출력 계약 초안 · 실행 경로 없음 · 공개·활성화 보류** 상태야. `ranikun-labs/oh-my-ai`의 `skills/design/` 존재는 이 작업 세션에서 확인하지 못했어(UNKNOWN). Skill은 "어떻게 일할지"이고, 무엇이 맞는지는 이 저장소의 문서·토큰이 정본이야.
+- **제품이 이미 쓰는지:** 각 제품의 `package.json`이 정본이니 거기서 먼저 확인해. 2026-12-22에 본 제품 `origin/dev`에서는 Finance와 Carelog가 react-ui 0.1.0을 쓰고 Dev AI는 쓰지 않아. 게시 상태와 확인한 커밋은 `products.md`에 있어.
+- **작업 방법:** 외부 사용자용 AI 디자인 Skill은 **입출력 계약 초안 · 실행 경로 없음 · 공개·활성화 보류** 상태야. 내부용 디자인 Skill은 `ranikun-labs/oh-my-ai` dev의 `skills/design/`에 있어(2026-12-22 확인). Skill은 "어떻게 일할지"이고, 무엇이 맞는지는 이 저장소의 문서·토큰이 정본이야.
 - 공통 UI에 없는 요소가 필요하면 §7 기준으로 올려. 제품 안에 복사본을 새로 만들지 마.
 
 ## 7. 새 요소를 공통에 올리는 기준
@@ -112,5 +114,5 @@ bash verification/fault-inject.sh    # 게이트가 실패를 잡는지 확인(�
 
 - 스크린리더, 실기기, 200% 확대, 색각
 - 작성 화면 흐름(5~7단계), Guest 복귀 흐름
-- 실제 Figma 이관과 React 빌드
+- 실제 Figma 이관
 - 캔버스가 생성하는 tokens.css로의 렌더(이 묶음은 수작업 매핑으로 검증)

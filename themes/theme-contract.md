@@ -1,6 +1,6 @@
 # Theme CSS 계약 (Phase 2) — 설명 문서, 정본은 `tokens/*.json`
 
-상태: **방향 승인만**(Owner 2026-12-17 D4·D2). Token 확정·Foundation 발효 아님. 병합은 Owner Gate. 이 문서는 값을 정하지 않고, JSON에서 CSS를 만드는 규칙만 설명한다. 설계 원문: `origin/claude/ds-v2-design-draft`의 `docs/proposals/2026-12-ds-v2/detail/detailed-design.md` §7.
+상태: **방향 승인만**(Owner 2026-12-17 D4·D2). Token 확정·Foundation 발효 아님. 병합은 Owner Gate. 이 문서는 값을 정하지 않고, JSON에서 CSS를 만드는 규칙만 설명한다. 설계 원문: main의 `docs/proposals/2026-12-ds-v2/detail/detailed-design.md` §7.
 
 ## 1. 계층과 생성 (§7.1)
 

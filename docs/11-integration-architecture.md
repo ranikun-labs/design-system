@@ -4,7 +4,7 @@
 > 이 문서는 정본 규칙(`docs/01~10`, `docs/rules/*`, `tokens/*`, `verification/*`)을 바꾸지 않는다. 방향이 승인된 설계를 한 곳에 옮겨 적은 계약 요약이다.
 > 승인 범위는 Phase 1~2까지다. Phase 3 이후는 자동 착수하지 않는다.
 > 이 문서의 UNKNOWN·NOT_RUN은 원문 상태 그대로이며 PASS로 바꾸지 않았다(§10).
-> 출처 표기: 설계 원문 = 브랜치 `claude/ds-v2-design-draft`의 `docs/proposals/2026-12-ds-v2/`. 아래 `[출처]` 줄은 그 안의 파일·절이다.
+> 출처 표기: 설계 원문 = main의 `docs/proposals/2026-12-ds-v2/`(비규범 제안). 아래 `[출처]` 줄은 그 안의 파일·절이다.
 
 ## 0. 이 문서가 해결하는 문제
 
