@@ -40,6 +40,13 @@ const rgb = (s) => s.match(/[\d.]+/g).map(Number);
 const FILLED = ['primary', 'subtle', 'secondary', 'destructive'];
 const TEXT = ['ghost', 'text-neutral', 'danger-text'];
 const LONG = '이 판단을 기록으로 남기고 다음 검토 일정도 함께 정하기';
+const VERY_LONG = `${LONG} ${LONG} ${LONG}`;
+const WIDE_DIALOGS = {
+  'wide-long-confirm': { cancelLabel: '취소', confirmLabel: VERY_LONG },
+  'wide-both-long': { cancelLabel: VERY_LONG, confirmLabel: VERY_LONG },
+  'wide-single': { cancelLabel: VERY_LONG },
+  'wide-short': { cancelLabel: '취소', confirmLabel: '저장' },
+};
 const SURFACES = ['bg-page', 'surface-card', 'surface-inset', 'surface-overlay'];
 
 function compileCss() {
@@ -79,6 +86,8 @@ async function renderBody() {
       h(StateView, { id: 'state', kind: 'empty', title: '기록이 없어요', description: '설명', action: { label: '추가', onClick() {} } }),
       h(StateView, { id: 'state-subtle', kind: 'empty', title: '기록이 없어요', actionVariant: 'subtle', action: { label: '추가', onClick() {} } }),
       h(Dialog, { open: true, onClose() {}, title: '숨길까요?', cancelLabel: '취소', confirmLabel: '숨기기', destructive: true }, h(Input, { id: 'dialog-input', label: '이유' })),
+      ...Object.entries(WIDE_DIALOGS).map(([id, labels]) =>
+        h('div', { id }, h(Dialog, { open: true, onClose() {}, title: '확인', ...labels }))),
     ),
   );
 }
@@ -165,7 +174,7 @@ try {
 
       const overlay = await token('surface-overlay');
       await page.evaluate(() => document.querySelector('dialog').showModal());
-      const dialog = await style('dialog', 'backgroundColor');
+      const dialog = await style('dialog >> nth=0', 'backgroundColor');
       const cancel = await style('dialog button >> nth=0', 'backgroundColor');
       check(5, 'Dialog 면 = surface.overlay', dialog.backgroundColor, dialog.backgroundColor === overlay);
       check(5, 'Dialog 면과 취소 버튼 면이 다름', `${dialog.backgroundColor} vs ${cancel.backgroundColor}`, dialog.backgroundColor !== cancel.backgroundColor);
@@ -247,6 +256,29 @@ try {
       const [strong, subtle] = [await style('#state button', 'backgroundColor'), await style('#state-subtle button', 'backgroundColor')];
       check(20, 'StateView 기본 = brand.strong', strong.backgroundColor, strong.backgroundColor === (await token('brand-strong')));
       check(20, 'StateView subtle = brand.subtle', subtle.backgroundColor, subtle.backgroundColor === (await token('brand-subtle')));
+      // 넓은 화면 Dialog: 버튼이 창 안에 있고, 가운데가 눌리고, 라벨이 넘치거나 짧은 라벨이 꺾이지 않아야 한다.
+      await page.setViewportSize({ width: 1440, height: 900 });
+      for (const id of Object.keys(WIDE_DIALOGS)) {
+        const bad = await page.locator(`#${id} dialog`).evaluate((dialog) => {
+          dialog.showModal();
+          const d = dialog.getBoundingClientRect();
+          const problems = [];
+          for (const el of dialog.querySelectorAll('button')) {
+            const name = el.textContent.slice(0, 4);
+            const r = el.getBoundingClientRect();
+            const range = document.createRange();
+            range.selectNodeContents(el.lastElementChild);
+            const l = range.getBoundingClientRect();
+            if (r.left < d.left || r.right > d.right || r.top < d.top || r.bottom > d.bottom) problems.push(`${name}: 창 밖`);
+            if (!el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) problems.push(`${name}: 가운데가 눌리지 않음`);
+            if (l.left < r.left - 0.5 || l.right > r.right + 0.5 || l.top < r.top - 0.5 || l.bottom > r.bottom + 0.5) problems.push(`${name}: 라벨 넘침`);
+            if (el.textContent.length <= 2 && range.getClientRects().length > 1) problems.push(`${name}: 짧은 라벨이 꺾임`);
+          }
+          dialog.close();
+          return problems;
+        });
+        check('Dialog', `1440 ${id}`, bad.join(', ') || '문제 없음', bad.length === 0);
+      }
       await page.close();
     }
   }

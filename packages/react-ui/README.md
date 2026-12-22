@@ -61,7 +61,8 @@ Tailwind v4는 소스 파일을 스캔해 클래스를 생성합니다. `node_mo
 import { Card, CardContent, CardHeader, CardTitle, cn } from '@ranikun-labs/react-ui';
 ```
 
-- 작은 버튼(`size="sm"`)을 세로로 놓을 때는 간격을 8px 이상 둡니다(명세의 행동 사이 간격, `docs/02-foundation.md` §5). 보이는 높이 36px보다 위아래 4px씩 넓게 눌리므로, 더 좁으면 눌리는 영역이 겹칩니다.
+- 작은 버튼(`size="sm"`)은 보이는 높이 36px보다 위아래 4px씩 넓게 눌립니다. 세로로 작은 버튼끼리는 8px 이상(명세의 행동 사이 간격, `docs/02-foundation.md` §5), 다른 눌리는 요소와는 4px 이상 띄웁니다. 더 좁으면 문서 순서와 관계없이 작은 버튼이 눌립니다. 작은 버튼끼리 겹친 곳만 뒤 버튼이 눌립니다.
+- 좁은 가로 배치에서 짧은 라벨이 꺾이면 호출부에서 그 버튼에 `className="shrink-0"`을 줍니다.
 
 ## `cn`: tailwind-merge 확장
 

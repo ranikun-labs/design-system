@@ -30,6 +30,11 @@ describe('StateView', () => {
     expect(document.body).toHaveFocus();
   });
 
+  it('title and description are 8px apart (related items)', () => {
+    render(<StateView kind="empty" title="제목" description="설명" />);
+    expect(screen.getByText('설명').parentElement?.className).toMatch(/\bgap-2\b/);
+  });
+
   it('empty has no live role and renders icon hidden from AT', () => {
     render(<StateView kind="empty" title="아직 일정이 없어요" icon={<i data-testid="ic" />} />);
     expect(screen.queryByRole('status')).toBeNull();
