@@ -5,7 +5,7 @@ Ranikun Labs 제품이 함께 쓰는 **React UI 구현체**입니다. Design Fou
 - **현재 게시 버전 0.3.0 (private GitHub Packages 게시됨, 2026-12-22, 게시 run 50978969771). 0.3.0 변경: StateView 링크 행동과 Button·Input 높이 대체값.** `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`과 `theme-bridge.css`가 들어 있습니다. 제품 적용은 아직 없습니다.
 - `StateView`(로딩·빈 화면·오류 Pattern, 같은 앱 링크 행동 포함)는 0.3.0에 들어 있습니다. 다음 게시(버전 올림)와 가시성 변경은 Owner Gate입니다. 자세한 내용은 `CHANGELOG.md`.
 - 페이지 안 짧은 알림은 `StatusNotice`, 영역 전체를 대신하는 상태 화면은 `StateView`를 씁니다.
-- **게시 상태:** 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다. 현재 패키지 존재·가시성은 Packages API 403이라 확인하지 못했습니다(UNKNOWN). 0.3.0은 2026-12-22 게시되었습니다 [게시 run 50978969771, conclusion success]. 0.2.0은 2026-12-21 게시되었습니다 [Owner 제공, 레지스트리 GET 200 기록, 게시 run ID 미기록]. 다음 게시(버전 올림)와 가시성 변경은 Owner Gate입니다. 게시 준비 사항은 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
+- **게시 상태:** 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다. 0.3.0은 2026-12-22 게시되었고, 게시 직후 존재는 같은 run의 사후 검사로 확인됐습니다 [게시 run 50978969771, conclusion success]. 현재 가시성만 Packages API 403이라 확인하지 못했습니다(UNKNOWN). 0.2.0은 2026-12-21 게시되었습니다 [Owner 제공, 레지스트리 GET 200 기록, 게시 run ID 미기록]. 다음 게시(버전 올림)와 가시성 변경은 Owner Gate입니다. 게시 준비 사항은 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
 
 ## 이 패키지가 하는 일과 하지 않는 일
 
