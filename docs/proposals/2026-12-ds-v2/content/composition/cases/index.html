@@ -67,7 +67,7 @@ code{font-size:13px}
 </table></div>
 </details>
 <h2>사례 2 · Dev AI 랜딩 첫 화면 · 전 | 2차 안(후보) 비교</h2>
-<p><b>1차 안 · Owner 미채택(2026-12-22): 정보 구조는 유지, 브랜드 표현 상실.</b> 반례로 남긴다. 종이색 바탕이 회색이 되고, 큰 제목이 작아지고, 짙은 녹색 면과 Lime이 사라지고, 상단 이름줄이 없어져 어떤 서비스에나 붙을 수 있는 화면이 됐다. 1차 안의 짙은 면은 기능 3개 설명인데 "예시 · 실제 AI 응답 아님" 표시와 맞지 않았다.</p>
+<p><b>1차 안 · Owner 미채택(2026-12-22): 정보 구조는 유지, 브랜드 표현 상실.</b> 반례로 남긴다. 종이색 바탕이 회색이 되고, 큰 제목이 작아지고, 짙은 녹색 면과 Lime이 사라지고, 상단 이름줄이 없어져 어떤 서비스에나 붙을 수 있는 화면이 됐다. 1차 안의 흰 카드(기능 3개 설명)는 "예시 · 실제 AI 응답 아님" 표시와 맞지 않았다.</p>
 <p><b>2차 안(후보, 미승인)</b>: 기존 브랜드 표현과 1차 안의 정보 구조를 합친 안. 제품 적용 아님. 짙은 면은 "이번 작업을 어떤 순서로 진행하면 좋을까?" 한 질문이 3단계로 풀리는 사용 장면이다.</p>
 <p>전: 실제 기존 시안 <code>content/mockups-v2/screens/dev-ai-landing.html</code>을 자급자족으로 옮긴 파일입니다(스타일 보존, 외부 요청 0). 기존 시안의 승인 방향 문구("AI와 일하는 방법을, 더 명확하게.")와 "무료 Open Beta"를 그대로 둡니다.</p>
 <p>1차 안: 같은 방향 문구와 Badge를 유지합니다. 제목 교체는 제품 담당 결정이라 바꾸지 않았습니다. 후보 색은 <code>pilots/devai-candidate/theme.devai.light.candidate.css</code>(미승인 후보, 정본 아님)의 값입니다. 주 버튼은 검정이 아니라 후보 브랜드색(#216247)입니다.</p>
@@ -104,9 +104,9 @@ code{font-size:13px}
 <h3>브랜드 · 정보 구조 · 뺀 것 (Dev AI 2차 안)</h3>
 <div class="tw"><table>
 <tr><th>구분</th><th>2차 안에서 지킨 것</th><th>이유</th></tr>
-<tr><td>브랜드에서 지킨 것</td><td>종이색 바탕(#f6f6f1), 상단 이름줄과 메뉴 구조, 큰 Display 제목(1280 52/60, 랜딩 전용 후보), 짙은 녹색 면을 화면에서 가장 기억에 남는 한 곳으로 둠, Lime은 Badge 면 하나</td><td>브랜드가 사라진 것이 1차 안의 실패. 색 제거가 아니라 면 하나로 정체성을 남김</td></tr>
+<tr><td>브랜드에서 지킨 것</td><td>종이색 바탕(#f6f6f1), 상단 이름줄, 메뉴 3개(사용 가이드·AI 연결·로그인 준비 중은 전 시안에 없고 현행 제품 화면 상단 메뉴, oh-my-ai-fe에서 가져옴), 큰 Display 제목(1280 52/60, 랜딩 전용 후보), 짙은 녹색 면을 화면에서 가장 기억에 남는 한 곳으로 둠, Lime은 Badge 면 하나</td><td>브랜드가 사라진 것이 1차 안의 실패. 색 제거가 아니라 면 하나로 정체성을 남김</td></tr>
 <tr><td>정보 구조에서 지킨 것</td><td>설명 문단 3개를 1개로, 주 행동 1개(사용 가이드 보기, 접수가 준비 중이라 지금 되는 행동), 짙은 면은 사용 장면 1개, 카드 안 카드 없음, 업무 예시는 세로 구분선, 실제 작업 문장과 Claude 검증 문장은 각 한 번씩</td><td>1차 안에서 확인된 개선. 제품이 하는 일을 5초 안에 읽히게 함</td></tr>
-<tr><td>뺀 것과 이유</td><td>상단 채운 CTA, 아래 베타 신청 채운 버튼, 흰 알약, 1차 안의 기능 3개 설명 면, 중복 문장</td><td>주 행동이 둘이면 갈리므로 한쪽만 채움. 신청 접수는 준비 중이라 채운 버튼으로 두지 않음. 설명 면은 예시 표시와 맞지 않아 사용 장면으로 바꿈</td></tr>
+<tr><td>뺀 것과 이유</td><td>현행 제품 상단의 채운 신청 안내 버튼(전 시안에 없음, 현행 제품 화면에서 가져온 요소를 뺌), 아래 베타 신청 채운 버튼, 흰 알약, 1차 안의 기능 3개 설명 면, 중복 문장</td><td>주 행동이 둘이면 갈리므로 한쪽만 채움. 신청 접수는 준비 중이라 채운 버튼으로 두지 않음. 설명 면은 예시 표시와 맞지 않아 사용 장면으로 바꿈</td></tr>
 </table></div>
 <details><summary>원본 대조 표 보기 (원본 mockups-v2/screens/dev-ai-landing.html 기준)</summary>
 <h3>원본 대조 (Dev AI 2차 안 문구 · 원본 mockups-v2/screens/dev-ai-landing.html 기준)</h3>
@@ -116,7 +116,7 @@ code{font-size:13px}
 <tr><td>인용 2(글 다듬기)</td><td>이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘.</td><td>같음(1차 안에서 바꿨던 문장을 되돌림)</td><td>원문 보존</td></tr>
 <tr><td>인용 1·3</td><td>원문</td><td>같음</td><td>원문 보존</td></tr>
 <tr><td>상태 문구</td><td>신청 접수 준비 중</td><td>베타 신청 안내: 신청 접수 준비 중</td><td>어느 버튼의 상태인지 읽히게 함. 원문 문구는 그대로 포함</td></tr>
-<tr><td>베타 안내 블록</td><td>신청 접수가 열리면 안내드릴게요. 가입·로그인 기능도 열리는 대로 안내드릴게요. (시안 138줄)</td><td>가입·로그인은 열리는 대로 안내드릴게요. 나머지 사실은 블록 첫 문단에 함께 둠</td><td>"신청 접수" 사실은 주 행동 옆 상태 문구가 이미 전함. 같은 말 중복 방지</td></tr>
+<tr><td>베타 안내 블록</td><td>무료로 외부 개발자와 함께 연결 기능을 검증하는 단계예요. 신청 접수가 열리면 안내드릴게요. 가입·로그인 기능도 열리는 대로 안내드릴게요. (시안 111·137·138줄 전문 기록, 앞 문단은 Open Beta 운영자 승인·이메일 인증 문장)</td><td>첫 문장(무료로 외부 개발자와 함께 연결 기능을 검증하는 단계예요.)을 복원하고, 신청 접수와 가입·로그인 안내를 한 문장으로 합침. 나머지 사실 문장은 유지</td><td>"신청 접수" 사실은 주 행동 옆 상태 문구가 이미 전함. 같은 말 중복 방지</td></tr>
 <tr><td>마무리 줄</td><td>Dev AI는 업무 방법을 확인하고 안내하며, 실제 작업은 연결한 AI가 수행한다.</td><td>같음</td><td>원문 보존(1차 안에서 "수행해요"로 바꿨던 것을 되돌림)</td></tr>
 </table></div>
 </details>
@@ -138,7 +138,7 @@ code{font-size:13px}
 <tr><td>Finance 후 · 1280</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">10</td><td class="num">0 / 5</td><td class="num">301</td></tr>
 <tr><td>Finance 전 · 375</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">10</td><td class="num">3 / 5</td><td class="num">1450</td></tr>
 <tr><td>Finance 후 · 375 목록</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">3</td><td class="num">5</td><td class="num">3 / 5</td><td class="num">해당 없음(숨김)</td></tr>
-<tr><td>Finance 후 · 375 상세</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">0 / 0</td><td class="num">387</td></tr>
+<tr><td>Finance 후 · 375 상세</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">0 / 0</td><td class="num">325</td></tr>
 <tr><td>Dev AI 전 · 1280</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">해당 없음</td><td class="num">464</td></tr>
 <tr><td>Dev AI 1차 안(미채택) · 1280</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">해당 없음</td><td class="num">286</td></tr>
 <tr><td>Dev AI 전 · 375</td><td class="num">없음</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">5</td><td class="num">해당 없음</td><td class="num">462</td></tr>

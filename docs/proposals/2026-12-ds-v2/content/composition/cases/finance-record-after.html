@@ -77,6 +77,8 @@ body:not(:has(#detail:target)) .row[aria-current="true"]{box-shadow:none}
 
 /* 375 등 좁은 폭: 목록 화면 → 상세 화면 두 상태. #detail 해시가 정적 전환(라우팅 구현 아님) */
 .detail{display:none}
+/* 목록 행을 눌러 #detail로 갈 때 뒤로 가기 링크가 화면 밖으로 밀리지 않게 여백 확보 */
+#detail{scroll-margin-top:72px}
 body:has(#detail:target) .list{display:none}
 body:has(#detail:target) .detail{display:flex}
 @media (min-width:1024px){
