@@ -314,7 +314,7 @@ Before의 Carelog 넘침·말줄임·잘림은 모두 일정 제목(`truncate`)�
 - 생성기 build.js만 수정했다(생성물은 node build.js로 재생성).
 - 기본 `.examples .ex-t`를 `display:block`으로 바꿨다. 한 줄일 때 높이는 45px(패딩 12 + 줄 21 + 패딩 12 + 테두리 2)로 44px 이상이다.
 - After 전용 `.after .qph .t`에 keep-all, break-word를 줬다. 예시 placeholder의 "될 / 까?" 분리를 막는다. 문구는 그대로다.
-- Before 열: 측정 전후 비교에서 텍스트 줄 수·줄 내용·글자 크기·줄 간격·폭 등 모든 값이 같다. display 값만 flex에서 block으로 바뀌었다(단일 텍스트라 모양은 같다).
+- (정정, 2차) 1차에서 display를 block으로 바꾼 것은 Before 열 모양을 바꿨다. 2차에서 flex로 되돌리고 문구를 .ex-s span 하나로 감쌌다. 이제 수정 전 HTML과 수정 후 HTML의 Before 열 측정값은 모든 필드(display 포함) 0건 차이다.
 
 ### 11.5 textSplit 전후 (측정 파일: results-r5.json, summary-r5.json, 전 측정은 scratchpad 원자료)
 - 수정 전 HTML: finance-home ko 375 = 3건 FAIL, ko 320 텍스트 2x = 3건 FAIL. 나머지 페이지와 EN은 0건.
@@ -347,3 +347,26 @@ Before의 Carelog 넘침·말줄임·잘림은 모두 일정 제목(`truncate`)�
 - 비교 시안 1440 7폭 전체 육안 검토, 320·360·390·430·768·1024 대부분 육안 검토: NOT_RUN(이번 턴 시간 제약). 측정값만 있다.
 - 다른 엔진, 실기기: NOT_RUN(Chromium 한 엔진).
 - 화면 형태 시안은 현재 제품 캡처 기준 재현이다. 실제 제품 화면이 아니다.
+
+### 11.10 2차 수정 (같은 브랜치, 새 커밋)
+- Finance 예시 행 세로 가운데 정렬 복구: `.ex-t`는 flex 유지, 문구 전체를 `.ex-s` span 하나로 감싸 flex 자식을 1개로 만들었다. 390·430·768에서 한 줄 질문이 위에 붙던 결함이 사라졌다.
+- After 카드·도움말 줄바꿈: After 열 한국어 본문에 keep-all과 break-word를 적용했다(card-body, note-label, status, helper, desc, cta). 360 "연 / 결하는", 390 "연결하 / 는", 430 "기능 / 이에요", 360 Finance 도움말 "정리합니 / 다."가 사라졌다. Before 열은 그대로다.
+- 배지 배경 원인: `.pill .t`가 `--color-surface-inset`(light #f2f4f6)을 썼는데 페이지 바탕과 거의 같아 배지가 비어 보였다. `--color-surface-control`로 바꿨다(Before·After 공통).
+- Carelog "일정 추가" 버튼 배경 원인: 비교 시안 Carelog 페이지에 `data-product`가 없어 `--color-brand-strong`이 정의되지 않았고 버튼이 투명해졌다. `data-product="carelog-a"`를 추가했다. 빈 상태 설명 "있습니 / 다."는 keep-all로 고쳤다.
+- 단어 중간 분리 검사: 기존 measure-v2.js에는 단어 중간 분리 판정이 없다. orphan(마지막 줄 2자 이하)만 있다. 이번에 새 검사를 추가하지 않았다. 한계로 기록한다. 시각 확인은 ②로 했다.
+- 화면 형태 시안(screens/): 와이어프레임 공용 CSS를 버리고 화면 전용 CSS를 썼다. 색은 제품 팔레트 값(Dev AI #f6f6f1·#172520·#216247·#162e25·#e0f4a5, Finance 바탕 #f2f4f6·primary #1d64d8, Carelog primary #007974·subtle #d9f1ef)을 근사로 옮겼다. 토큰 파일 링크는 유지하고 폰트 fallback은 제거했다. 하단 탭은 아이콘 + 선택 면이며 모바일 탭은 화면 맨 아래에 붙는다.
+- 화면 형태 시안의 한계(잔여, 정직하게 기록): Finance 1440 "예시 검토 시작"은 자동 폭이지만 카드 안에서 왼쪽 정렬이다(오른쪽 정렬 아님). Finance 375 주 버튼은 전폭이 아니다(내용 폭). 이 두 항목은 이번 2차에서 고치지 못했다.
+
+### 11.11 2차 이미지별 소견 (Read로 직접 열어 확인)
+- 비교 시안 Dev AI 320·360·390·430: 카드 문구가 단어 중간에서 갈라지지 않음. 배지 배경 보임. 히어로 위계 정상.
+- 비교 시안 Dev AI 768·1024·1440: 2열 비교 배치 정상. 우측 After 카드 문구 정상.
+- 비교 시안 Finance 320·360·390·430: 예시 행 가운데 정렬 정상. 320 질문은 어절 단위로 줄바꿈. 정책 문구 면 정상.
+- 비교 시안 Finance 768·1024·1440: 2열 정상. 1440 After 열 정상.
+- 비교 시안 Carelog 320·360·390·430: 일정 추가 버튼 파란 면 보임. 빈 상태 설명 360 "있습니다." 정상 줄바꿈.
+- 비교 시안 Carelog 768·1024·1440: 2열 정상.
+- screen-dev-ai-landing-w375: 제품 팔레트 적용, 위계 명확, 예시 카드 번호 원 정상. 전폭 CTA 정상.
+- screen-dev-ai-landing-w1440: 2열 히어로, 3열 사용 사례 카드 정상. 하단 CTA 자동 폭.
+- screen-finance-home-w375: 흰 입력 카드, 구분선 목록, 정책 면 정상. 주 버튼 내용 폭(잔여).
+- screen-finance-home-w1440: 레일, 720 정렬, 목록 구분선. 주 버튼 왼쪽 정렬(잔여).
+- screen-carelog-schedule-w375: 연한 선택 날짜, "+ 일정" 보조 면, 첫 고객 추가 가운데 자동 폭, 하단 탭 맨 아래. 정상.
+- screen-carelog-schedule-w1440: 레일 아이콘, "+ 일정" 우측, 빈 상태 CTA 가운데 정상.

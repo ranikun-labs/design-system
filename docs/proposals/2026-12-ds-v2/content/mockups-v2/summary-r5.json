@@ -3,7 +3,7 @@
  "summary": {
   "dev-ai-landing|ko|320|100%": {
    "elements": 28,
-   "orphans": 2,
+   "orphans": 1,
    "hOverflow": 0,
    "ellipsis": 0,
    "clipped": 0,
@@ -93,7 +93,7 @@
   },
   "dev-ai-landing|en|360|100%": {
    "elements": 28,
-   "orphans": 5,
+   "orphans": 4,
    "hOverflow": 0,
    "ellipsis": 0,
    "clipped": 0,
@@ -103,7 +103,7 @@
   },
   "dev-ai-landing|en|390|100%": {
    "elements": 28,
-   "orphans": 6,
+   "orphans": 5,
    "hOverflow": 0,
    "ellipsis": 0,
    "clipped": 0,
@@ -173,7 +173,7 @@
   },
   "finance-home|ko|360|100%": {
    "elements": 30,
-   "orphans": 4,
+   "orphans": 3,
    "hOverflow": 0,
    "ellipsis": 0,
    "clipped": 0,
@@ -293,7 +293,7 @@
   },
   "finance-home|en|1024|100%": {
    "elements": 30,
-   "orphans": 5,
+   "orphans": 4,
    "hOverflow": 0,
    "ellipsis": 0,
    "clipped": 0,
@@ -333,7 +333,7 @@
   },
   "carelog-schedule|ko|360|100%": {
    "elements": 24,
-   "orphans": 2,
+   "orphans": 1,
    "hOverflow": 1,
    "ellipsis": 2,
    "clipped": 1,
@@ -423,7 +423,7 @@
   },
   "carelog-schedule|en|390|100%": {
    "elements": 24,
-   "orphans": 4,
+   "orphans": 3,
    "hOverflow": 1,
    "ellipsis": 2,
    "clipped": 1,
