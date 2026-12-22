@@ -296,3 +296,54 @@ Before의 Carelog 넘침·말줄임·잘림은 모두 일정 제목(`truncate`)�
 - 스크린샷 소감(Finance 320 KO, 1장 직접 확인): 금액 줄 "가상 금액 ₩1,234,567,890,123,456원 (테스트 값)"이 끊김 없이 보인다. 다른 줄과 간격은 사람이 더 봐야 한다.
 - 제목 3~5줄(Finance h1 200%)과 Carelog 일정 행 6줄(200%)은 미해결이다. 이번 범위 밖이다.
 - Chromium 158 한 엔진만 측정했다. 다른 엔진·실기기·사용자 설정 글자 크기는 NOT_RUN.
+
+## 11. 5차 렌더 (RPL-586 Lane A, 시각 결함 종결과 검증 체계)
+
+### 11.1 증상
+- Finance 375px 예시 질문 3개가 좌우로 갈라져 보였다(재현 시안의 After 열).
+- 수정 전 가로 넘침 hOverflow는 0이라 기존 검사가 놓쳤다.
+
+### 11.2 실제 원인
+- `.examples .ex-t`가 `display:flex`였다. 그 안에 의미 묶음 `<span class="ku">`를 넣어 텍스트와 span이 각각 flex item이 됐다.
+- 같은 패턴(flex·inline-flex인 data-m 요소에 텍스트와 자식이 섞임)은 textSplit 전수 측정에서 Finance 예시 3건뿐이었다. .cta·.btn·.addb·.empty-btn은 텍스트만 있어 해당 없음.
+
+### 11.3 왜 측정이 놓쳤는가
+- 기존 자동 검사(hOverflow, orphan, 잘림, 말줄임)는 줄 수와 넘침만 본다. flex item이 가로로 갈라져도 넘침이 없으면 통과한다. 이것은 ① 자동 검사의 한계다.
+
+### 11.4 수정
+- 생성기 build.js만 수정했다(생성물은 node build.js로 재생성).
+- 기본 `.examples .ex-t`를 `display:block`으로 바꿨다. 한 줄일 때 높이는 45px(패딩 12 + 줄 21 + 패딩 12 + 테두리 2)로 44px 이상이다.
+- After 전용 `.after .qph .t`에 keep-all, break-word를 줬다. 예시 placeholder의 "될 / 까?" 분리를 막는다. 문구는 그대로다.
+- Before 열: 측정 전후 비교에서 텍스트 줄 수·줄 내용·글자 크기·줄 간격·폭 등 모든 값이 같다. display 값만 flex에서 block으로 바뀌었다(단일 텍스트라 모양은 같다).
+
+### 11.5 textSplit 전후 (측정 파일: results-r5.json, summary-r5.json, 전 측정은 scratchpad 원자료)
+- 수정 전 HTML: finance-home ko 375 = 3건 FAIL, ko 320 텍스트 2x = 3건 FAIL. 나머지 페이지와 EN은 0건.
+- 수정 후: 48개 집계 키 전체 textSplit 합계 0건 PASS.
+- 한계: textSplit은 flex 아래 텍스트와 자식 분리만 잡는다. 줄바꿈 위치, 위계, 정렬, 여백, 그래픽은 판정하지 않는다.
+
+### 11.6 전/후 이미지 (shots-r5/)
+- finance-home-before-fix-w375-ko.png: 수정 전. 예시 질문이 좌우 또는 여러 칸으로 흩어져 보인다.
+- finance-home-after-fix-w375-ko.png: 수정 후. 예시 3개가 각 박스 안에서 정렬되고 좌우 분리 없음.
+
+### 11.7 이미지별 육안 소견 (Read로 직접 열어 확인)
+- finance-home-after-fix-w375-ko.png: 위계 명확, 예시 3개는 한 줄 또는 두 줄로 정렬, 정책 문구 줄바꿈 자연스러움. 정책 문구 아래 여백이 조금 넓다.
+- screen-dev-ai-landing-w375-ko.png: 히어로 → 어두운 예시 카드 → 사용 사례 → 하단 CTA. 위계 분명. 정직성 표시 "예시 그림 · 실제 AI 응답 아님" 유지.
+- screen-finance-home-w375-ko.png: 제목, 입력 카드, 예시 3개, 정책 문구, 최근 기록. 고정 하단 탭은 캡처 중간이 아닌 끝에 붙어 있다.
+- screen-carelog-schedule-w375-ko.png: 제목, "+ 일정" 우측 정렬, 주간 날짜 줄, 빈 상태 카드, 첫 고객 추가. 하단 빈 영역은 빈 상태로서 정상 범위.
+- screen-carelog-schedule-w1440-ko.png: 좌측 레일, 중앙 폭 720 정렬, "+ 일정" 제목 행 우측. 빈 상태라 밀도 낮음.
+- screen-dev-ai-landing-w1440-ko.png: 2열 히어로, 예시 카드 우측. 버튼 자동 폭.
+- screen-finance-home-w1440-ko.png: 레일과 720 중앙 정렬. 예시 버튼 자동 폭. "전체 기록 보기"는 데스크톱에서 자동 폭으로 수정했다(record-btn).
+- 나머지 비교 시안 1440 7폭 중 일부, 320~1024 상세는 이번 5차에서 육안 확인하지 못했다(NOT_RUN, 아래 11.9).
+
+### 11.8 Before 기준 (중요)
+- 비교 시안의 Before는 이전 제품 버전 재현이다. 현재 제품과 다르다.
+- 현재 제품 SHA: devai 6d7fce4, finance 0a731f8, carelog 26765da(origin/dev).
+- 실제 추천 질문 좌우 분리 결함은 재현 시안의 Before 열에만 있었다. 현재 Finance 제품 캡처(product-actual)에서는 예시 목록이 한 줄 텍스트다.
+- 현재 제품 실제 화면은 product-actual/ 에 있고, 재현 시안과 구분한다.
+
+### 11.9 한계와 NOT_RUN
+- ①자동 검사 PASS는 ②실제 이미지 검토 PASS나 ③제품 검증 PASS가 아니다. 시각 품질 PASS 아님.
+- Owner 시각 승인: NOT_RUN.
+- 비교 시안 1440 7폭 전체 육안 검토, 320·360·390·430·768·1024 대부분 육안 검토: NOT_RUN(이번 턴 시간 제약). 측정값만 있다.
+- 다른 엔진, 실기기: NOT_RUN(Chromium 한 엔진).
+- 화면 형태 시안은 현재 제품 캡처 기준 재현이다. 실제 제품 화면이 아니다.
