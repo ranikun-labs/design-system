@@ -134,6 +134,8 @@
 .after .cta { min-height: 48px; height: auto; font-size: 15px; font-weight: 700; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
 .after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
 .after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+/* 5차: 예시 placeholder도 어절 단위 줄바꿈("될 / 까?" 분리 방지). 문구 불변 */
+.after .qph .t { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 /* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular). 문구 불변. (4차에서 쉼표 뒤 줄바꿈 기회는 제거했다) */
 .after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
 /* 4차: 금액은 한 줄에 들어가면 끊지 않는다. 320×200%처럼 들어갈 줄이 없을 때만 줄 안에서 끊긴다(media query 대신 실효 폭 기준). 괄호 구절은 nowrap */
@@ -153,7 +155,8 @@
 .cta { display: flex; align-items: center; justify-content: center; background: var(--color-brand-strong); color: var(--color-brand-on-strong); border-radius: var(--radius-control); padding: 12px 16px; box-sizing: border-box; text-align: center; }
 .ex-head .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
 .examples { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-.examples .ex-t { border: 1px solid var(--color-line-divider); border-radius: var(--radius-control); background: var(--color-surface-card); color: var(--color-text-strong); display: flex; align-items: center; }
+.examples .ex-t { border: 1px solid var(--color-line-divider); border-radius: var(--radius-control); background: var(--color-surface-card); color: var(--color-text-strong); display: block; }
+/* 5차: 텍스트 요소는 flex를 쓰지 않는다. flex면 .ku 같은 의미 묶음 span이 별도 flex item이 되어 좌우로 갈라진다. Before는 단일 텍스트라 모양이 같다. */
 .policy { margin-top: 16px; padding: 12px; border-radius: var(--radius-control); background: var(--color-surface-inset); color: var(--color-text-secondary); }
 .recent-h .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
 .rec { margin-top: 8px; border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px; }
