@@ -151,6 +151,7 @@ pnpm verify:react-mismatch    # 앱 React ≠ 패키지 devDependency React일 �
 pnpm verify:bundle-check      # 번들 React 복사본 세기 시험(음성 시험 포함) + 소비자 번들 검사
 pnpm verify:pack              # pnpm pack tarball을 저장소 밖 프로젝트에 설치해 검증
 node scripts/react-ui-computed-style.mjs   # 빌드 뒤 Chromium 실제 적용값 검사(전역 playwright 필요, CI에는 없음)
+node scripts/react-ui-loading-click.mjs     # 빌드 뒤 로딩 중 클릭이 다른 요소를 실행하지 않는지 검사(조건은 위와 같음)
 pnpm verify:manifest          # v1.0.0 원본 무결성(sha256sum -c MANIFEST.sha256)
 ```
 
