@@ -245,6 +245,8 @@ describe('StateView', () => {
     expect(english.text).toBe('Error: The lookup failed');
     expect(english.html).not.toMatch(/[가-힣]|statuslabel/i);
     expect(title(<StateView kind="error" title="불러오지 못했어요" />).text).toBe('오류: 불러오지 못했어요');
+    // 번역 함수가 null을 돌려줘도(타입 밖의 값) 오류 화면이 깨지지 않고 기본값으로 읽힌다.
+    expect(title(<StateView kind="error" title="Failed" statusLabel={null as unknown as string} />).text).toBe('오류: Failed');
     expect(title(<StateView kind="error" title="Failed" statusLabel="" />).text).toBe('Failed');
     expect(title(<StateView kind="loading" title="Loading" statusLabel="Error" />).text).toBe('Loading');
     expect(title(<StateView kind="empty" title="Nothing yet" statusLabel="Error" />).text).toBe('Nothing yet');

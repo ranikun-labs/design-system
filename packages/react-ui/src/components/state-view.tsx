@@ -110,7 +110,7 @@ function renderAction(a: ResolvedAction, variant: 'primary' | 'subtle' | 'ghost'
 function StateView({
   kind,
   title,
-  statusLabel = '오류',
+  statusLabel,
   description,
   action,
   actionVariant = 'primary',
@@ -154,7 +154,7 @@ function StateView({
       ) : null}
       <div className="flex min-w-0 flex-col gap-2">
         <p className="type-content-title text-foreground wrap-anywhere">
-          {isError ? <StatusPrefix label={statusLabel} /> : null}
+          {isError ? <StatusPrefix label={statusLabel ?? '오류'} /> : null}
           {title}
         </p>
         {description ? (
