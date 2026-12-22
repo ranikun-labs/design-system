@@ -8,7 +8,7 @@
 
 - **지금 적용할 수 없다.** 차단 이유는 두 가지다.
   - 차단 1: `@ranikun-labs/react-ui`의 `StateView`는 아직 게시되지 않았다. dev 0.1.0에는 Card·cn·FOUNDATION만 있다.
-  - 차단 2: `StateView.action`은 `{label, onClick}`만 받는다. 현재 빈 상태의 `Link` CTA를 옮길 수 없다.
+  - 차단 2: 링크 계약 방향 승인(Owner, 2026-12-22). `StateView` 액션의 링크 지원은 react-ui 0.3.0 후보에서 구현 중이며, 게시는 별도 Gate다. 0.3.0 전에는 현재 `{label, onClick}`만 받아 빈 상태의 `Link` CTA를 옮길 수 없다.
 - 차단 1 해제에는 패키지 게시 **OWNER_GATE**가 필요하다.
 - 이번 적용에서는 로컬 `EmptyState`를 유지한다. 바꾸는 시점은 차단 1, 2가 모두 풀린 뒤다.
 
@@ -28,8 +28,8 @@
 | B. 일정 0건 | `SchedulePage.tsx:481` (`EmptyState`) + `Link` CTA (subtle) | 로컬 `EmptyState` | `StateView kind="empty"` (미게시) | `schedule.emptyTitle`, `schedule.emptyDescription`, `schedule.emptyCustomersAction` |
 | - | `src/components/common/EmptyState.tsx` | icon·title·description·action 슬롯 | 대체 대상 | — |
 
-- Carelog는 현재 `@ranikun-labs/react-ui`를 import하지 않는다 (package.json에 0.1.0 의존성만 있음).
-- 따라서 첫 도입 자체가 번들·의존성 변경이다.
+- 정정(2026-12-22, 확인: carelog-fe `origin/dev`): Carelog는 이미 react-ui 0.1.0을 쓴다. `src/components/ui/card.tsx`가 react-ui `Card`를 재내보내고(`// upstream: @ranikun-labs/react-ui@0.1.0`), `src/styles/globals.css`가 `@ranikun-labs/react-ui/source.css`를 import한다.
+- 따라서 이번 변경은 첫 도입이 아니라 0.1.0 이후 버전(StateView 포함)으로 올리는 의존성 변경이다. 빈 상태 두 곳은 여전히 로컬 `EmptyState`를 쓴다.
 
 ## 4. 변경 전후 diff 초안 (게시 전 가정, 컴파일 확인 안 됨)
 
@@ -62,7 +62,7 @@
 ## 5. 적용 조건 (모두 충족 전에는 적용 금지)
 
 1. react-ui에 `StateView`가 포함된 버전이 게시된다. **OWNER_GATE** (패키지 게시).
-2. `StateView` 액션이 링크(`href`) 또는 동등한 이동 수단을 지원한다. 지원하지 않으면 A·B는 로컬 `EmptyState`를 유지한다.
+2. `StateView` 액션이 링크(`href`) 또는 동등한 이동 수단을 지원한다(링크 계약 방향 승인 2026-12-22, 구현 중·게시 Gate 별도). 지원하지 않으면 A·B는 로컬 `EmptyState`를 유지한다.
 3. Carelog가 react-ui 버전을 올리고 A·B를 교체한다. **OWNER_GATE** (Carelog 제품 승인, 코드 변경은 Carelog 제품 범위).
 4. 교체 뒤 §6 전후 측정을 한다.
 
