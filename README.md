@@ -50,7 +50,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 - 이 저장소는 제품 화면을 갖지 않습니다. 인증, API Client, 상태 관리, 도메인 로직, 인프라 설정도 소유하지 않습니다.
 - 디자인 계약 정본은 복제하지 말고 링크로 참조하세요.
-- 공통 React UI는 `packages/react-ui`에 있습니다(0.2.0은 private GitHub Packages 게시 완료 [Owner 제공, 2026-12-21]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `cn`. 0.1.0도 게시됨, 현재 가시성 UNKNOWN). 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
+- 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
 - 차이 기록: v1.0.0 원본 `AI_START_HERE.md` §5는 react-product-foundation을 "React 공통 컴포넌트(이관 단계)"로 적고 있습니다. 2026-11-25 Owner 지시로 공통 React UI 구현은 이 저장소의 `packages/react-ui`가 맡고, react-product-foundation은 개발 표준·Starter Template을 맡습니다. 원본은 고치지 않았습니다.
 - 제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
 
@@ -70,7 +70,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
     - 범위: `src/components/ui`의 공통 UI 컴포넌트 7개입니다. 5개(card, section-header, info-row, select-chip, error-state)는 본문이 상류와 같아야 합니다(verbatim). 2개(button, badge)는 로컬 패치 목록과 함께 고정합니다(derived).
     - 이 시험은 Finance 복사본과 비교합니다. 이 정본의 토큰 값이나 `globals.css`의 토큰 값은 비교하지 않습니다.
     - CI 실행 결과는 이 등록 세션에서 확인하지 않았습니다(NOT_VERIFIED).
-- **공개 배포는 하지 않습니다.** `@ranikun-labs/react-ui`는 비공개 GitHub Packages에만 게시합니다. 공개 전환·StateView 게시는 Owner Gate입니다.
+- **공개 배포는 하지 않습니다.** `@ranikun-labs/react-ui`는 비공개 GitHub Packages에만 게시합니다. 공개 전환과 다음 게시(버전 올림)는 Owner Gate입니다.
 
 제품별 적용 버전과 알려진 제한은 [`products.md`](products.md)에 적습니다.
 
