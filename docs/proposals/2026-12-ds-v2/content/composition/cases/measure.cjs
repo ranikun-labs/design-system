@@ -13,7 +13,7 @@ const CASES = [
   { id: 'finance-record-after', file: 'finance-record-after.html', states: [
     { tag: '1280', w: 1280, h: 800 },
     { tag: '375-list', w: 375, h: 812 },
-    { tag: '375-detail', w: 375, h: 812, hash: '#detail' }], primary: '.btn.primary' },
+    { tag: '375-detail', w: 375, h: 812, click: true }], primary: '.btn.primary' },
   { id: 'devai-landing-before', file: 'devai-landing-before.html', states: [{ tag: '1280', w: 1280, h: 800 }, { tag: '375', w: 375, h: 812 }], primary: '.btn-brand-g' },
   { id: 'devai-landing-after', file: 'devai-landing-after.html', states: [{ tag: '1280', w: 1280, h: 800 }, { tag: '375', w: 375, h: 812 }], primary: '.btn-primary' },
   // 2차 안(2026-12-22): 2배율 스크린샷. 측정값은 같은 규칙으로 계산
@@ -76,10 +76,11 @@ const probe = (primarySel) => {
       page.on('requestfailed', (r) => failed.push(r.url()));
       const file = 'file://' + path.join(DIR, c.file) + (st.hash || '');
       await page.goto(file, { waitUntil: 'load' });
+      if (st.click) { await page.click('nav.list .row >> nth=0'); await page.waitForTimeout(300); }
       await page.evaluate(() => document.fonts && document.fonts.ready);
       const m = await page.evaluate(probe, c.primary);
       const shot = path.join(SHOTS, `${c.id}-${st.tag}.png`);
-      await page.screenshot({ path: shot, fullPage: true });
+      await page.screenshot({ path: shot, fullPage: !st.click });
       out.cases[c.id][st.tag] = { ...m, consoleErrors: consoleErrors.length, consoleErrorMessages: consoleErrors.slice(0, 5), externalRequests: external.length, failedRequests: failed.length, screenshot: 'shots/' + path.basename(shot) };
       await page.close();
     }
