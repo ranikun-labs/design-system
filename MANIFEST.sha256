@@ -1,15 +1,15 @@
 a9a0b6c4434f6c0c0bf5651045dac4210329b4d0467b18ab94b290874b34a4bf  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
-926797c4cb823d64bc2704431d24e1b2cad8948839283cb507f662e1ace2311e  ./docs/02-foundation.md
+269eccee23ee9bba466255c89f95e469e946c755604da6591b561f79d9a1addc  ./docs/02-foundation.md
 85bcb2fb30d45a08bdf68628f8b9b9a8d53dc28fb99ba7aa0646440874be494d  ./docs/03-oklch-conversion.md
 8c916825ae003122d3dbaf09e429cb33157a0e94440f7047da0cbf1f8a6d8dd0  ./docs/04-guidelines.md
-4055199c21d58bd2a98ee925606659d4401e4b886e6d8e96be664386a0c6199b  ./docs/05-specs.md
+e69e95348ad3fe9e66fe0cec04c8c32d115fe1cc4a37846a83550db7ab0f04c3  ./docs/05-specs.md
 1f754e20ddd43c03d250077ec21341db528c02b3c211aff26c57f0d15c5529c4  ./docs/06-qa-checklist.md
 93c0e56d50f173042d204fc47229af5deac08ebcab02542c293207efb14b9362  ./docs/07-reference-trace.md
 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
 9ad948bd9af4c696db6729ba587e10c13cb238d27f0e0c396198f9ae9a31b242  ./docs/10-followups.md
-53525c4eb29da8c60e5cb2b301679a20629e93a765eee120849f1cbf456178ab  ./docs/rules/CHANGELOG.md
+8b100a6eb28c5b5d8c32e76cc8af6439ac9a928edbd9bb6155635c303596eaf7  ./docs/rules/CHANGELOG.md
 a051a7fb32bd78989370fa320b957d55491a853c7d47cf44f2531bccd9a1b28a  ./docs/rules/README.md
 93bb8454ccbac933fbe450e8074de5fdd0116f17df8c91fdb1ce35a49a49b669  ./docs/rules/assets/float-notice-375-dark.png
 fefea3ae6bcf8a96a82cde7ff10165e923bcde854a7878db7a828185d1977524  ./docs/rules/assets/float-notice-375-light.png
@@ -21,7 +21,7 @@ a4e2a88633df82e4d19641e2b56afef890948d60c17c0ccf750a1306ab57920b  ./docs/rules/d
 1fc4f564d1e6337023449ae5d70bc3378274a65074895470353fd7ba38566147  ./docs/rules/responsive-layout.md
 77b6da73c6ba0948fc3730b0bf1654551ae28be002f732bd11fcbd1ebd700bee  ./docs/rules/save-outcome-and-next-action.md
 91e7cc5d40a5837a54752ff096267e1e39b0aab0a725f434374fe023b7ccf0d5  ./docs/rules/ux-writing.md
-06b858b142586d2a1cc532824dca51d93c2b11ba31ead39b2344e2152a60a290  ./docs/rules/wide-layout.md
+d67b50106863771f3eb8762a04e9f0559a57ddd86e8146e6bd8ff9e0f76e4223  ./docs/rules/wide-layout.md
 e0b0c5b0e024594298eec8f76a7fab3cdd60c2ea1ca4b9a550cdbf42747833c7  ./handoff/APPLY_AND_REVERIFY_rc2.md
 271efb30c9c7761d1c892203f40f89420625e3e8f0549210ad1698d75ffde033  ./handoff/APPLY_RESULT_v1.0.0.md
 a9d3b0f57112d1a05fcd406ecd7aa87397463f1516874be6fb94c7c7d42ba7ae  ./handoff/CHANGED_FILES_rc2.md
@@ -145,7 +145,7 @@ b694e2212663da7a2c2d53903e856bf90650178ac779d7518b071b6581af5b41  ./preview/cand
 27310334bd711bfd58b7e755618b4abe44a61d3c0926ac3dd1fc6f78cf7987e8  ./preview/candidates/journal-B.html
 d85f4eff312ae82a1ec4989ecbdfbac2f110845e83f089c6071102df918d2c58  ./preview/candidates/journal-C-dark.html
 c09b14c41c8065992cd58bc270d1359f759c3da43e28633b7872dffef692c52c  ./preview/candidates/journal-C.html
-863179c9d0c753c7113a9e1ea6a5c42e79602693ff5ca1175c6d2fa204a4f46e  ./preview/ds.css
+8438c93923e60aed498b65a1d0ba768a32fce0b7bd9e2479326c8b6a0f8c823d  ./preview/ds.css
 7cfcafb1cc2f9b33cfa0a050ba41f30cfc1aab4bd6f1a206b0914acd054e7436  ./preview/screens/_build.py
 93600dd03632e7ca8e955c64f3c89653aa85da3f545c07b79acdfc1d836883c8  ./preview/screens/care-customer-carelogA-light.html
 a421368c4a1284be54c9d59566f582e73a4ae2dbeb8732c19113a867e822f4cf  ./preview/screens/care-customer-d-dark.html
@@ -231,4 +231,4 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 6d1bfc19441e0f7f2112e8adf564a9a8230bea3406d737adf98f6698f4c7306e  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
 9ad7d9ed669c1fe0db37cf0cbb411b033b760cb32304e9c5b4b0fd8d8ccffbae  ./AI_START_HERE.md
-fa43189569c4545c479ac320ced254b8db12a47e7a25ed9f01e8f7a01c8f9930  ./CHANGELOG.md
+1f98a8a41ceb7c88dbdd3e3dbc51ad77a248cf2378e33697b63e83167c9fa3b9  ./CHANGELOG.md

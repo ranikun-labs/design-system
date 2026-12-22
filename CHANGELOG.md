@@ -2,6 +2,12 @@
 
 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
 
+## Unreleased (RPL-291): 비활성 버튼·입력칸의 글자를 읽을 수 있게 기존 `text.tertiary`로 바꿈 (버전 표기는 릴리스 때)
+
+- **해결할 문제:** 비활성 글자가 비활성 면 위에서 라이트 2.56:1, 다크 2.88:1이라 저장 중 잠긴 값도 읽기 어려웠다.
+- **바꾼 것:** `docs/02` §7, `docs/05` §2, `docs/rules/wide-layout.md` W7, `preview/ds.css`의 비활성 버튼. 대비는 라이트 4.93:1, 다크 5.21:1이 된다. 선택 칩은 꺼진 칩과 구분되게 `text.disabled`를 유지한다고 `docs/05` §3a에 적었다. Owner 승인(2026-12-22).
+- **바꾸지 않은 것:** 토큰 값·이름·설명, 선택 칩의 색, 검사 코드, 제품 저장소. 토큰 JSON의 `text.disabled` 설명("Disabled controls only")은 바이트 기준선(`verification/tokens-baseline.json`)에 묶여 있어 그대로 두었다. 지금 뜻은 "선택 칩의 비활성"이다.
+
 ## Unreleased (RPL-148 문서 Drift 정정): 공통 React UI 게시 상태·규칙 개수·게이트 범위·외부 Skill 상태를 실제 사실로 맞춤 (patch 후보)
 
 - **해결할 문제:** 문서마다 react-ui 게시 상태(게시 전/게시됨), 규칙 개수(7/8), 게이트 범위("전체 게이트"), 외부 Skill 상태가 달라 AI가 잘못 판단할 수 있었다.

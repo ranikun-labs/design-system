@@ -18,7 +18,7 @@
 | Anatomy | 컨테이너(높이 `layout.control-height`, 반경 `radius.control`), 라벨(content-title), 선택 아이콘(18) |
 | Variant (강조) | strong, subtle, neutral, text, text-neutral, danger-text, danger-strong. 크기는 default, small(시각 36, **조작 44**: 위아래 4px 투명 확장). **의미는 variant가 아니라 라벨과 위치로 표현해** |
 | 타이포 (computed) | default·text: 16/24·600(Comfortable), 15/22·600(Compact). small: 14/20·600(Comfortable), 13/19·600(Compact). 전역 버튼 리셋은 특이도 0(`:where`)이라 컴포넌트 타이포를 덮지 않아(rc2 수정). 검증은 CSS 변수 값이 아니라 브라우저의 computed style로 해 |
-| State | default, pressed(Strong은 `brand.deep` 면. 후보, 토큰화 보류), focus(2px `color.focus` + offset 2), disabled(`surface.control` + `text.disabled`, 이유는 옆 메타로), loading(라벨 유지 + 스피너, 폭 고정, 클릭 막음) |
+| State | default, pressed(Strong은 `brand.deep` 면. 후보, 토큰화 보류), focus(2px `color.focus` + offset 2), disabled(`surface.control` + `text.tertiary`, 이유는 옆 메타로), loading(라벨 유지 + 스피너, 폭 고정, 클릭 막음) |
 | 토큰 | 배경, 글자, 반경, 높이, 간격. 모두 Semantic·Brand·Density 토큰 |
 | 사용 | Strong은 화면당 0~1개. 행동의 중요도로 정해(`02` §7 세 질문, 절대 규칙 아님). 짝 버튼은 `actions .pair` 2열, 간격 8 |
 | 강조 × 의도 행렬 | 진행(주 행동): Strong 또는 Subtle / 보조: Neutral 또는 Text / 편집·더보기: Text / 위험(화면): Text-neutral 또는 Danger-text / 위험(확정 모달): Danger-strong. 의도는 variant로 만들지 않고 라벨·위치·모달로 표현해 |
@@ -57,7 +57,7 @@
 | 모양 | 22px 각진 상자. 켜짐은 `brand.strong` 채움 + `brand.on-strong` 체크 | 20px 원. 확인은 `status.neutral.bg`(= `surface.control` 별칭) 면 + 체크, 미확인은 빈 원 + "아직 확인하지 않았어요" | 알약(`radius.full`) 36 높이. **라벨은 항상 "함께 남기기"**. 켜짐은 체크 아이콘 + Subtle 면. 4개 이상이면 quiet 변형(꺼짐이 텍스트 강도) 줄 안에서 줄어들지 않아(`flex-shrink: 0`, rc2: 굵기 600 적용 뒤 선택 칩 글자가 잘리던 것을 막음. QA X9) |
 | 상호작용 | 클릭, Space | 없음 | 클릭, Space, Enter |
 | 접근성 | `button role="checkbox"` + `aria-checked`, 행 전체가 44 높이 | 컨트롤 아님(포커스 안 받음). 상태는 텍스트로 씀 | `button` + `aria-pressed`. 이름은 `aria-labelledby`(라벨 + 사실 문장). 시각 36에 투명 확장을 더해 44 |
-| 연동 | 맥락 포함이 꺼지면 Select Chip이 모두 `aria-disabled="true"`가 돼(포커스는 남음). 이유 문장 "맥락을 함께 남겨야 사실을 고를 수 있어요."를 보여 주고 `aria-describedby`로 연결해 | | 선택이 바뀌면 요약("사실 N개를 기록에 함께 남겨요" / 0개 "함께 남길 사실을 고르지 않았어요")이 `aria-live="polite"`로 갱신됨 |
+| 연동 | 맥락 포함이 꺼지면 Select Chip이 모두 `aria-disabled="true"`가 돼(포커스는 남음). 이때 칩은 `surface.control` 면(quiet는 면 없음) + `text.disabled` 글자야. 버튼·입력칸의 비활성(`text.tertiary`)과 달리 흐리게 둬서 꺼진 칩과 구분해. 이유 문장 "맥락을 함께 남겨야 사실을 고를 수 있어요."를 보여 주고 `aria-describedby`로 연결해 | | 선택이 바뀌면 요약("사실 N개를 기록에 함께 남겨요" / 0개 "함께 남길 사실을 고르지 않았어요")이 `aria-live="polite"`로 갱신됨 |
 
 ## 3b. Interaction Spec: 검토 결과 → 판단 기록 / 학습 노트 (rc2 정합화, Fable M3 · Sol MAJOR-02)
 
