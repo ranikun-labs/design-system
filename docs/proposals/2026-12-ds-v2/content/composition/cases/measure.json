@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-22T04:57:08.154Z",
+  "measuredAt": "2026-12-22T05:00:24.253Z",
   "engine": "chromium",
   "note": "보조 지표. 수치 개선 = 시각 품질 통과 아님. 사람 시각 검수 NOT_RUN.",
   "cases": {
@@ -187,7 +187,7 @@
         "titleRows": 0,
         "twoLineTitleRows": 0,
         "primaryActionBottomY": 350,
-        "documentHeight": 1570,
+        "documentHeight": 1580,
         "consoleErrors": 0,
         "consoleErrorMessages": [],
         "externalRequests": 0,
@@ -201,7 +201,7 @@
         "emphasisFills": 1,
         "titleRows": 0,
         "twoLineTitleRows": 0,
-        "primaryActionBottomY": 425,
+        "primaryActionBottomY": 416,
         "documentHeight": 1102,
         "consoleErrors": 0,
         "consoleErrorMessages": [],
