@@ -28,4 +28,33 @@ describe('StatusNotice', () => {
     expect(alert).toHaveTextContent('입력한 내용은 그대로 있어요.');
     expect(alert).toHaveTextContent('오류');
   });
+
+  it('statusLabel replaces the Korean status name so an English screen has no Korean text', () => {
+    render(
+      <>
+        <StatusNotice tone="info" title="Heads up" statusLabel="Info" />
+        <StatusNotice tone="success" title="Saved" statusLabel="Done" />
+        <StatusNotice tone="warning" title="Check the date" statusLabel="Warning" />
+        <StatusNotice tone="error" title="The lookup failed" statusLabel="Error" />
+      </>,
+    );
+    expect(document.body.innerHTML).not.toMatch(/[가-힣]/);
+    expect(document.body.innerHTML).not.toMatch(/statuslabel/i);
+    expect(screen.getByText('The lookup failed').textContent).toBe('Error: The lookup failed');
+  });
+
+  it('keeps the Korean defaults, and an empty statusLabel leaves no stray separator', () => {
+    render(
+      <>
+        <StatusNotice tone="info" title="가" />
+        <StatusNotice tone="success" title="나" />
+        <StatusNotice tone="warning" title="다" />
+        <StatusNotice tone="error" title="라" />
+        <StatusNotice tone="error" title="마" statusLabel="" />
+        <StatusNotice tone="error" title="바" statusLabel=" " />
+      </>,
+    );
+    const titles = Array.from(document.querySelectorAll('p')).map((p) => p.textContent);
+    expect(titles).toEqual(['안내: 가', '완료: 나', '주의: 다', '오류: 라', '마', '바']);
+  });
 });

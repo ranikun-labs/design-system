@@ -11,6 +11,7 @@
 ### 추가
 
 - `Button` `variant`: `text-neutral`(글자 `text.secondary`), `danger-text`(글자 `status.danger.fg`). 화면의 "숨기기"·"취소 처리"처럼 낮은 강도로 두는 행동용입니다. 최종 확정은 확인 Dialog의 `destructive`로 합니다. 크기·여백은 `ghost`와 같습니다.
+- `StatusNotice`·`StateView` `statusLabel?: string`: 스크린리더가 제목 앞에 읽는 상태 이름을 제품 i18n에서 넘깁니다. 넘기지 않으면 0.3.0과 같이 한국어(안내·완료·주의·오류)입니다. **다국어 제품은 꼭 넘겨야 합니다.** 빈 문자열이면 상태 이름을 읽지 않습니다. `StateView`는 `kind="error"`에서만 씁니다. 한국어 기본값은 앞으로 없앨 예정이며, 그때 CHANGELOG에 따로 알립니다.
 - `StateView` `actionVariant?: 'primary' | 'subtle'`: 다음 행동의 강도. 기본값 `primary`라 기존 화면은 그대로입니다.
 
 ### 변경 (올리면 보이는 모습이 바뀝니다)

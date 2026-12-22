@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import { cn } from '../lib/cn';
+import { StatusPrefix } from '../lib/status-prefix';
 
 const TONE = {
   info: {
@@ -32,6 +33,12 @@ const TONE = {
 type StatusNoticeProps = Omit<React.ComponentProps<'div'>, 'title'> & {
   tone?: keyof typeof TONE;
   title: React.ReactNode;
+  /**
+   * 스크린리더가 제목 앞에 읽는 상태 이름(화면에는 안 보임). 뒤에 ": "가 붙으므로 기호 없이 넘긴다. 예: `Error`.
+   * **기본값은 한국어다**(안내·완료·주의·오류). 다국어 제품은 화면 언어의 문구를 반드시 넘긴다. 한국어 기본값은 앞으로 없앨 예정이다.
+   * 빈 문자열이면 상태 이름을 읽지 않는다. 제목이 상태를 이미 말할 때만 쓴다.
+   */
+  statusLabel?: string;
   /** 보조 설명. 필수 정보는 줄바꿈으로 모두 보인다(말줄임 없음). */
   children?: React.ReactNode;
 };
@@ -40,7 +47,7 @@ type StatusNoticeProps = Omit<React.ComponentProps<'div'>, 'title'> & {
  * 공통 상태 표현. 색 + 표식 + 제목 텍스트로 전달하고,
  * info/success는 role=status, warning/error는 role=alert로 알린다.
  */
-function StatusNotice({ tone = 'info', title, children, className, ...props }: StatusNoticeProps) {
+function StatusNotice({ tone = 'info', title, statusLabel, children, className, ...props }: StatusNoticeProps) {
   const t = TONE[tone];
   return (
     <div
@@ -58,7 +65,7 @@ function StatusNotice({ tone = 'info', title, children, className, ...props }: S
       </span>
       <div className="flex min-w-0 flex-col gap-1">
         <p className="type-content-title wrap-anywhere">
-          <span className="sr-only">{t.label}: </span>
+          <StatusPrefix label={statusLabel ?? t.label} />
           {title}
         </p>
         {children ? <div className="type-supporting wrap-anywhere">{children}</div> : null}
