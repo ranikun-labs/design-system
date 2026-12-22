@@ -33,3 +33,4 @@
 절대경로는 `<로컬 clone>` 같은 일반 표현으로 바꿨다. 재현 명령은 참고용이다.
 
 - 2026-12-22: 이메일 Premium 디자인 방향과 Dev AI·Finance·Carelog 시안 방향 승인. 제품 인계는 `content/design/product-handoffs.md` 참고(제품 적용·검증은 미실행).
+- 2026-12-22: Content Composition 후보 설계와 Composition Playground 추가(정본 아님, 발효는 Owner 별도 승인).
