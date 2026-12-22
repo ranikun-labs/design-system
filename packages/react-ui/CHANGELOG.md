@@ -50,7 +50,7 @@
   3. `pnpm install`로 lockfile을 갱신하고, lockfile diff에 `@ranikun-labs/react-ui@0.3.0` integrity가 들어갔는지 확인한다.
   4. 위 변수 정의 후 시각 회귀(Button·Input 높이, Badge·StatusNotice 색)를 확인한다.
 - **theme-bridge.css를 쓰지 않는 제품:** `--color-*`와 `type-*` 유틸리티를 제품 `@theme`/`@utility`에서 직접 정의해야 합니다. 현재 두 제품은 `type-page-title` ~ `type-meta`, `type-label` 등 `@utility`를 자체로 정의합니다(Carelog는 추가로 `summary-clamp`, `agenda-row-stack`). `bg-primary`, `text-foreground`, `rounded-control`, `bg-control`, `text-text-disabled`, `border-text-secondary`, `bg-brand-subtle`, `text-brand-deep` 등은 제품 `@theme inline`에 해당 토큰이 있어야 합니다. 빠지면 해당 클래스는 아무 스타일도 내지 않습니다(대체값으로 막을 수 없는 유틸 누락).
-- **되돌리는 법:** 핀·lockfile·새 export(`StateView` 등)를 쓴 제품 코드를 함께 되돌립니다. 즉 제품 `package.json`을 `0.2.0`(또는 `0.1.0`) 정확 버전으로 낮추고 lockfile을 다시 만들며, `StateView`를 import한 코드는 제거하거나 0.2.0 이전 구성으로 되돌립니다. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude` 항목도 함께 되돌립니다. 레지스트리 보존: 이 저장소 정책은 게시된 버전을 삭제하지 않는 것이며, 현재 0.3.0 존재 여부는 이 정정 작업에서 레지스트리를 재조회하지 않았습니다(NOT_RUN, 게시 실행 기록으로만 확인).
+- **되돌리는 법:** 핀·lockfile·새 export(`StateView` 등)를 쓴 제품 코드를 함께 되돌립니다. 즉 제품 `package.json`을 `0.2.0`(또는 `0.1.0`) 정확 버전으로 낮추고 lockfile을 다시 만들며, `StateView`를 import한 코드는 제거하거나 0.2.0 이전 구성으로 되돌립니다. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude` 항목도 함께 되돌립니다. 레지스트리 보존: 이 저장소 정책은 게시된 버전을 삭제하지 않는 것입니다. 0.3.0은 게시 run 50978969771의 사후 검사에서 존재와 integrity가 확인됐습니다. 이 정정 작업에서 레지스트리를 다시 조회하지는 않았습니다(NOT_RUN).
 
 ## 0.2.0 (private 게시 2026-12-21)
 
