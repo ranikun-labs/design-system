@@ -38,6 +38,7 @@
 - 2026-12-22: 허브(index.html)를 Design Studio 8개 분류로 재정리하고 자산 색인(asset-index, 후보 형식)을 추가. N3·N6은 Owner 결정으로 정본 유지(변경 없음). Design Skill 검증 문서에 통과 선언 조건과 Finance 대표 사례 방향을 복원·반영.
 - 2026-12-22: react-ui 0.3.0 게시 확인(실행 50978969771, integrity는 허브 JSON), Carelog 인계 갱신, Skill 새 화면 비교 시험 시안 6개 보존(`content/composition/skill-trial/`). 제품 저장소 적용은 없다.
 - 2026-12-22: Carelog 한국어 새 시안 시각 디자인 조건부 승인(제품 미적용). 반려본은 `content/mockups-v2/regression/`에 회귀 사례로 보존. 상세는 `content/mockups-v2/RESULTS.md` 14절.
+- 2026-12-22: 이메일 Premium 시각 디자인 최종 승인(RPL-592), 발송 승인 아님.
 
 ## 허브 자산 인터페이스 (Console 읽기 약속, 2026-12-22)
 

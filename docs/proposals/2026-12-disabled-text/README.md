@@ -92,12 +92,12 @@ compare.html을 Chromium으로 열어 계산된 글자색과 배경색으로 구
 
 - 50% 투명 버튼의 대비는 흰 카드 위에서 강조 2.14:1, 중립 2.48:1이다. 다크는 2.86:1과 3.50:1이다. Carelog 색으로 쟀고 Finance 강조 버튼은 재지 않았다.
 - 정본은 비활성 버튼을 `surface.control` 면과 `text.disabled` 글자로 정한다. 제품 버튼은 이 규칙과 다르다.
-- Carelog 예외는 `AssistantSurface.tsx`의 질문 버튼 한 곳이다. 공용 버튼이 정본 규칙을 따르면 지울 수 있다.
+- Carelog 예외는 `AssistantSurface.tsx`의 질문 버튼 한 곳이다. 공용 버튼이 A(`text.tertiary`)를 쓰게 되면 지울 수 있다.
 
 ## 결정 뒤 할 일
 
 1. **`text.disabled`의 값은 바꾸지 않는다.** 정본 참조와 제품의 `--text-disabled` 값도 그대로 둔다. 선택 칩은 이 색을 계속 쓴다.
-2. 정본의 입력칸과 버튼 설명, 미리보기를 비활성일 때 `text.tertiary`를 쓰도록 바꾼다.
+2. 정본의 입력칸과 버튼 설명, 미리보기, `react-ui`의 `Button`·`Input`, 검증 기준을 비활성일 때 `text.tertiary`를 쓰도록 함께 바꾼다. 구현은 [PR #102](https://github.com/ranikun-labs/design-system/pull/102)에 있다. 검수를 통과했고 main 병합 승인을 기다린다. 게시하지 않았다(2026-12-22).
 3. 두 제품의 입력칸(`text-field.tsx`, Finance `JournalEditor.tsx`)이 비활성일 때 `text.tertiary`에 해당하는 색을 쓰게 한다.
 4. 공용 버튼의 50% 투명을 비활성 면과 `text.tertiary` 글자로 바꾼다. 화면 변화가 크므로 따로 검수한다.
 5. Carelog의 단독 예외를 지운다.
