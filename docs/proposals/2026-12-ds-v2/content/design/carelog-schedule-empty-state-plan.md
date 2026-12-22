@@ -1,39 +1,59 @@
 # M5 Carelog 일정 화면 빈 상태 공통 UI 적용안 (제안만, 코드 변경 없음)
 
 - 상태: **제안 문서(인계용).** Carelog 코드, react-ui 패키지, 디자인 토큰, 문구를 바꾸지 않는다.
-- 실행 주체: Carelog Writer (별도 승인 뒤). 이 문서를 근거로 DS가 코드를 바꾸지 않는다.
-- 근거 확인 시점: 2026-12-21. 아래 줄 번호는 carelog-fe `origin/dev` `src/pages/SchedulePage.tsx` 기준이다.
+- 실행 주체: Carelog 제품 담당. DS 세션은 공통 계약과 인계 자료까지만 맡는다.
+- 근거 확인 시점: 2026-12-22. 제품 줄 번호는 carelog-fe `origin/dev` `26765da` 기준이다(읽기 전용 `git show`, 2026-12-22 재확인).
+- 정정 이력: 2026-12-21 초안의 "링크 지원 구현 중", "onClick·navigate 방식", "aria-label 불가" 서술은 2026-12-22 기준으로 틀렸다. 아래에서 고쳤다.
 
 ## 1. 결론
 
-- **지금 적용할 수 없다.** 차단 이유는 두 가지다.
-  - 차단 1: `@ranikun-labs/react-ui`의 `StateView`는 아직 게시되지 않았다. dev 0.1.0에는 Card·cn·FOUNDATION만 있다.
-  - 차단 2: 링크 계약 방향 승인(Owner, 2026-12-22). `StateView` 액션의 링크 지원은 react-ui 0.3.0 후보에서 구현 중이며, 게시는 별도 Gate다. 0.3.0 전에는 현재 `{label, onClick}`만 받아 빈 상태의 `Link` CTA를 옮길 수 없다.
-- 차단 1 해제에는 패키지 게시 **OWNER_GATE**가 필요하다.
-- 이번 적용에서는 로컬 `EmptyState`를 유지한다. 바꾸는 시점은 차단 1, 2가 모두 풀린 뒤다.
+- **지금 적용하지 않는다.** 차단 1개가 남아 있다.
+  - 차단: `@ranikun-labs/react-ui` 0.3.0이 **main에는 병합됐지만 레지스트리에는 게시되지 않았다**(레지스트리 조회: 0.1.0·0.2.0만 있음). 게시는 별도 Gate(OWNER_GATE)다.
+- 이전 차단(링크 지원)은 해제됐다. 0.3.0 `StateView` 액션은 `href`(같은 앱 경로)를 받고, 제품 라우터 `Link`는 `render`로 넘긴다. `aria-label`·`data-*`도 `render` 안에서 직접 붙인다(main `packages/react-ui/src/components/state-view.tsx` 확인).
+- 이번 적용 범위에서도 로컬 `EmptyState`는 그대로 둔다. 교체는 0.3.0 게시와 Carelog 제품 승인 뒤다.
 
 ## 2. 목적
 
 - Fable M5(실제 제품 전후 비교)에 쓸 적용안을 만든다.
-- 지금 바꿀 수 있는 것과 먼저 게시해야 하는 것을 나눈다.
+- 지금 바꿀 수 있는 것과 게시 뒤에 바꿀 것을 나눈다.
 
 ## 3. 대상 (정정 포함)
 
-- 요청서의 "L348·366·381 빈 상태 3곳"은 **틀렸다.** L348~382는 `openEvent`·`openEventCreate` 핸들러다.
-- 실제 빈 상태는 **2곳**이다.
+- 초안의 "L348·366·381 빈 상태 3곳"은 **틀렸다.** L348~382는 `openEvent`·`openEventCreate` 핸들러다.
+- 실제 빈 상태는 **2곳**이다(`src/pages/SchedulePage.tsx`, `origin/dev` `26765da`).
 
-| 구분 | 파일:줄 | 현재 마크업 | 바꿀 공통 컴포넌트 | 유지할 i18n 키 |
+| 구분 | 줄 | 현재 마크업 | 교체 대상 | 유지할 i18n 키 |
 |---|---|---|---|---|
-| A. 고객 0명 | `SchedulePage.tsx:464` (`EmptyState`) + `Link` CTA (`data-schedule-first-customer-cta`) | 로컬 `EmptyState` | `StateView kind="empty"` (미게시) | `schedule.emptyCustomersTitle`, `schedule.emptyCustomersDescription`, `schedule.emptyCustomersFirstAction` |
-| B. 일정 0건 | `SchedulePage.tsx:481` (`EmptyState`) + `Link` CTA (subtle) | 로컬 `EmptyState` | `StateView kind="empty"` (미게시) | `schedule.emptyTitle`, `schedule.emptyDescription`, `schedule.emptyCustomersAction` |
-| - | `src/components/common/EmptyState.tsx` | icon·title·description·action 슬롯 | 대체 대상 | — |
+| A. 고객 0명 | 462~478 (`EmptyState` 464, `Link` 468~475, `data-schedule-first-customer-cta` 472) | 로컬 `EmptyState` + `Link`, `buttonVariants` strong, `aria-label` 있음 | `StateView kind="empty"` | `schedule.emptyCustomersTitle`, `schedule.emptyCustomersDescription`, `schedule.emptyCustomersFirstAction` |
+| B. 일정 0건 | 479~494 (`EmptyState` 481, `Link` 485~491) | 로컬 `EmptyState` + `Link`, `buttonVariants` subtle, `aria-label` 있음 | `StateView kind="empty"` (제품 결정 1 대상) | `schedule.emptyTitle`, `schedule.emptyDescription`, `schedule.emptyCustomersAction` |
+| - | 443~461 | 오류 상태: 로컬 `ErrorState` + subtle "다시 시도" | 이번 범위 밖 (아래 §11) | `schedule.errorTitle`, `schedule.errorDescription`, `schedule.retry` |
+| - | `src/components/common/EmptyState.tsx` | icon·title·description·action 슬롯 | 교체 후 사용처 확인 필요 | — |
 
-- 정정(2026-12-22, 확인: carelog-fe `origin/dev`): Carelog는 이미 react-ui 0.1.0을 쓴다. `src/components/ui/card.tsx`가 react-ui `Card`를 재내보내고(`// upstream: @ranikun-labs/react-ui@0.1.0`), `src/styles/globals.css`가 `@ranikun-labs/react-ui/source.css`를 import한다.
-- 따라서 이번 변경은 첫 도입이 아니라 0.1.0 이후 버전(StateView 포함)으로 올리는 의존성 변경이다. 빈 상태 두 곳은 여전히 로컬 `EmptyState`를 쓴다.
+- 로컬 `EmptyState` 사용 파일은 8개다(확인함). 이 문서는 그중 일정 화면만 다룬다.
 
-## 4. 변경 전후 diff 초안 (게시 전 가정, 컴파일 확인 안 됨)
+## 4. 현재 의존성과 교체 시 바뀔 것 (확인됨)
 
-전제: `StateView`를 포함한 react-ui 버전이 설치되어 있어야 한다. 현재는 아니다.
+- Carelog는 이미 react-ui **0.1.0**을 쓴다. `src/components/ui/card.tsx`가 `Card`를 재내보내고(`upstream: @ranikun-labs/react-ui@0.1.0`), `src/styles/globals.css`가 `source.css`를 import한다.
+- 버전을 올리면 같이 바뀌는 곳(확인함): `package.json`, `pnpm-workspace.yaml`의 제외 목록(`'@ranikun-labs/react-ui@0.1.0'`), `pnpm-lock.yaml`, 레포 루트 `design-foundation.lock.json`(packageVersion·localSha256), `card.tsx` 1행 헤더 주석.
+- 버전 고정 검사 `src/components/ui/design-foundation-drift.test.ts`는 기대 버전을 lock에서 읽는다(코드 읽기로 확인). 테스트 파일 자체 수정은 필요 없어 보인다(추론). 실행 결과는 NOT_RUN이다.
+- 같은 검사는 `src/components/ui/*.tsx`가 모두 lock에 있어야 통과한다. StateView를 `src/components/ui/` 래퍼로 만들면 lock 항목이 추가로 필요하다. **화면(`SchedulePage.tsx`)에서 패키지를 직접 import하면 이 조건은 해당 없다.** 권장: 직접 import.
+- 토큰 확인: `--control-h`는 44px(`globals.css:28`)이다. `--layout-control-height`는 Carelog에 없다. `--motion-duration-short`, `--color-status-*-fg/bg`도 없다(확인함). `globals.test.ts`가 새 `:root` 변수를 막는지는 UNKNOWN이다.
+- 0.3.0 기본 버튼 높이는 44px이다(0.3.0 후보 tarball을 설치한 임시 사본에서 관측, 제품 origin/dev 소스 경로는 재확인 안 함). Carelog 제품 값과 같아서 변수 한 줄은 필수가 아니다(관측 기준).
+
+## 5. 교체 시 행동 차이 (0.3.0 `StateView` 기준)
+
+| 항목 | 현재 (로컬 `EmptyState`) | 0.3.0 `StateView` | 영향 |
+|---|---|---|---|
+| 액션 강조 | A strong, B subtle | `action`은 항상 primary. `secondaryAction`은 `action`이 유효할 때만 그려진다 | **B는 subtle 단독으로 못 그린다.** `SchedulePage.tsx:418` 주석 "고객 0명 CTA만 Strong 1" 규칙과 맞물림 → 제품 결정 1 |
+| 링크 | `Link` (href·중클릭·새 탭 보존) | `href` 또는 `render`로 제품 `Link` 전달 | `render`로 `Link`를 넘기면 현재 동작 유지(확인: 0.3.0 render 지원) |
+| aria-label·data 속성 | `aria-label`, `data-schedule-first-customer-cta` 있음 | `render` 안에서 직접 붙인다 | `data-*`·`aria-label` 유지 가능. e2e `customer-lifecycle.spec.ts:214~219`의 `href` 검사도 유지 가능 |
+| 높이 | `min-h-(--control-h)` (`SchedulePage.test.tsx:278` 클래스 검사) | 액션 높이는 고정 높이 변수(`h-[var(--layout-control-height,44px)]`) | 클래스 기대값이 깨진다. render에서 클래스를 덧붙이면 유지 가능. **확대 텍스트에서 잘릴 수 있음**(200% 실측 NOT_RUN). Carelog 로컬 button 패치(RPL-56)와 충돌 가능 → 제품 결정 3 |
+| 오류 문구 | — | sr-only "오류: " 접두가 한국어로 고정 | 영어 화면이 있다면 문제(UNKNOWN: Carelog 다국어 범위는 이 문서에서 확인 안 함) |
+| 역할 | — | loading은 `role=status`, error는 `role=alert`(포커스 이동 없음) | 빈 상태에는 영향 적음 |
+
+## 6. 변경 전후 diff 초안 (게시 전 가정, 컴파일 확인 안 됨)
+
+전제: react-ui 0.3.0이 게시되어 설치된 상태. 현재는 아니다.
 
 ```diff
 - import { EmptyState } from '@/components/common/EmptyState';
@@ -45,28 +65,57 @@
 -   <EmptyState
 +   <StateView
 +     kind="empty"
-      title={t('schedule.emptyTitle')}
-      description={t('schedule.emptyDescription')}
--     action={<Link to={buildAppCustomersPath()} ...>...</Link>}
-+     action={{ label: t('schedule.emptyCustomersAction'), onClick: () => navigate(buildAppCustomersPath()) }}
+      title={t('schedule.emptyCustomersTitle')}
+      description={t('schedule.emptyCustomersDescription')}
+-     action={<Link to={buildAppCustomerCreatePath()} ...>...</Link>}
++     action={{
++       label: t('schedule.emptyCustomersFirstAction'),
++       href: buildAppCustomerCreatePath(),
++       render: (props) => (
++         <Link {...props} data-schedule-first-customer-cta aria-label={t('schedule.emptyCustomersFirstAction')}>
++           {t('schedule.emptyCustomersFirstAction')}
++         </Link>
++       ),
++     }}
     />
   </div>
 ```
 
-- 주의 1: `action`이 primary 버튼으로 그려진다. 현재 B는 subtle이라 시각이 바뀐다.
-- 주의 2: `Link`가 `Button onClick`으로 바뀌면 중클릭·새 탭 열기와 `href`가 사라진다. 접근성 이름(`aria-label`)도 `action`에 없다.
-- 주의 3: `data-schedule-first-customer-cta`는 `...props`로 wrapper에만 붙는다. 셀렉터를 쓰는 e2e가 있다. carelog-fe `origin/dev`의 `e2e/customer-lifecycle.spec.ts:214-219`가 `[data-schedule-first-customer-cta]`의 `href`가 `/app/customers/new`인지 검사하고 클릭 후 URL을 확인한다. A를 버튼(`onClick`)으로 바꾸면 이 e2e가 깨진다.
-- 권장: 이번 적용에서는 A·B를 바꾸지 않는다.
-- A(고객 0명) 경우의 diff(strong 스타일, aria-label, data-schedule-first-customer-cta)는 작성하지 않음, 범위 밖.
+- 주의: `render` 안의 `props` 전달 방식과 `Link` 시그니처는 0.3.0 타입 정의로 확인해야 한다(이 문서에서 컴파일 안 함, NOT_RUN).
+- B(일정 0건)는 이 diff에 넣지 않는다. 제품 결정 1이 정해지기 전까지 로컬 `EmptyState`를 유지한다.
 
-## 5. 적용 조건 (모두 충족 전에는 적용 금지)
+## 7. 제품 결정 3건 (DS는 추천만 낸다. 결정은 제품 담당)
 
-1. react-ui에 `StateView`가 포함된 버전이 게시된다. **OWNER_GATE** (패키지 게시).
-2. `StateView` 액션이 링크(`href`) 또는 동등한 이동 수단을 지원한다(링크 계약 방향 승인 2026-12-22, 구현 중·게시 Gate 별도). 지원하지 않으면 A·B는 로컬 `EmptyState`를 유지한다.
-3. Carelog가 react-ui 버전을 올리고 A·B를 교체한다. **OWNER_GATE** (Carelog 제품 승인, 코드 변경은 Carelog 제품 범위).
-4. 교체 뒤 §6 전후 측정을 한다.
+**결정 1. B(일정 0건) 액션 강조 처리**
+- ① **추천:** B는 이번 적용에서 로컬 `EmptyState`(subtle)를 유지한다. 이유: StateView는 액션을 primary로 그려서 "Strong 1" 규칙을 깬다. 이번 범위는 A 한 곳이다.
+- ② B를 StateView primary로 바꾸고 강조가 커지는 것을 수용.
+- ③ react-ui에 subtle 단독 액션 API를 요청. 공통 계약을 바꾸는 일이라 0.3.0 게시 뒤 별도 이슈로 다룬다.
+- 버리는 것: ①은 빈 상태 두 곳의 시각 통일을 미룬다. ②는 규칙을 깨고 B의 시각 위계가 바뀐다.
 
-## 6. 전후 측정 계획 (실행 주체: Carelog Writer)
+**결정 2. A(고객 0명) 링크를 `render`로 유지할지**
+- ① **추천:** `href` + `render`로 `Link`를 유지한다. 이유: e2e의 `href`·`data-*` 검사가 그대로 살고, 중클릭·새 탭이 보존된다. A의 strong은 StateView primary와 위계가 같아 충돌이 없다.
+- ② `onClick` 버튼으로 바꾼다. 버리는 것: e2e 검사 재작성, 새 탭 열기 손실.
+
+**결정 3. StateView 고정 높이를 받아들일지 (확대 텍스트)**
+- ① **추천:** 200% 확대 측정 전에는 교체하지 않는다. 측정에서 잘리면 `min-h` 유지를 위해 render 쪽 클래스로 보완하는지 제품 담당이 정한다.
+- ② 측정 없이 수용. 버리는 것: 확대 사용자에서 CTA가 잘릴 위험을 먼저 확인하는 시간.
+- 추가 확인(결정 아님): 영어 화면 sr-only "오류: " 문구 범위는 UNKNOWN.
+
+## 8. 적용 조건 (모두 충족 전에는 적용 금지)
+
+1. react-ui 0.3.0 게시 (**OWNER_GATE**, 패키지 게시). 현재 레지스트리 미게시.
+2. Carelog 제품 승인과 의존성 변경 (**OWNER_GATE**, Carelog 제품 범위). 변경 목록은 §4.
+3. 제품 결정 1~3 확정.
+4. 교체 뒤 §10 전후 측정 실행. 전부 NOT_RUN으로 시작한다.
+
+## 9. 권장 순서 (DS와 제품 역할 분리)
+
+1. (DS) 0.3.0 게시 요청과 게시 확인 절차 인계. **OWNER_GATE.**
+2. (제품 담당) 결정 1~3 확정.
+3. (제품 담당) 의존성 변경 후 A만 교체, 테스트 갱신, Vertical Slice 검증(§11).
+4. (DS) 결과 증거를 받아 Delta Closure 준비. RPL-576은 실제 적용·검증 전까지 열어 둔다.
+
+## 10. 전후 측정 계획 (실행 주체: 제품 담당, 전부 NOT_RUN)
 
 | 항목 | 방법 | 판정 기준 |
 |---|---|---|
@@ -74,37 +123,75 @@
 | 대비비 | 제목 `text-foreground`, 설명 `text-text-secondary` 대비 측정 | 4.5:1 이상 (본문) |
 | 여백 | 카드 `px-6 py-10` 등 전후 픽셀 비교 | 의도하지 않은 차이 0 |
 | 터치 영역 | CTA 버튼 높이 측정 | 44px 이상 |
+| 확대 | 200% 확대에서 CTA 잘림 여부 | 잘림 0 |
 | 회귀 | 일정 정상 상태(이벤트 있음), 로딩, 에러, 고객 목록·추가 화면 | 기존과 동일 |
-| 자동 테스트 | 셀렉터 `data-schedule-first-customer-cta`를 쓰는 테스트 실행 | 전부 통과 |
+| 자동 테스트 | `SchedulePage.test.tsx:278` 클래스 기대 갱신, `:256~270` 링크 이름·href, `e2e/customer-lifecycle.spec.ts:208~222` data 속성 | 전부 통과 |
+| 버전 고정 검사 | `design-foundation-drift.test.ts` (lock 0.3.0 갱신 후) | 통과 |
 
 - 환자 정보 사용 금지. 빈 목록 상태만 본다.
 - 측정은 적용 조건 충족 뒤에만 한다.
 
-## 7. 위험과 제약
+## 11. Vertical Slice: 한 화면에서 함께 검증하는 범위와 완료 조건
+
+**목적:** react-ui 0.3.0, Theme, StateView, Content Design, Composition을 한 화면(Carelog 일정 빈 상태 A)에서 같이 검증해 다음 제품 적용의 기준을 만든다. 강제 규격이 아니라 검증 단위다.
+
+**구성 요소별 역할**
+- react-ui 0.3.0: 설치와 `StateView` 사용. 직접 import, 래퍼 폴더 없음.
+- Theme: Carelog `--control-h` 44px 그대로. 새 변수는 추가하지 않는다(필요성은 200% 측정 뒤 판단).
+- StateView: A 블록의 `kind="empty"`, `action`에 `href`+`render`.
+- Content Design: 문구 키 유지, 문구 변경 없음. 빈 목록 상태만 본다.
+- Composition: 빈 상태 블록 자체는 **P3 단일 초점**에 해당한다. 일정 화면 전체의 구성은 **P2 업무 시작**(머리 + 작업 카드 + 보조)으로 본다. 추천 분류이며 제품 담당이 확인한다.
+
+**포함**
+- A(고객 0명) 빈 상태 1곳의 교체, 의존성 변경(§4), 테스트 기대 갱신, 전후 측정(§10 중 A 상태).
+
+**제외**
+- 오류 상태(443~461, `ErrorState`): 이번 범위 밖. 결정 1 뒤 별도 판단.
+- B(일정 0건): 결정 1 전까지 제외.
+- 다른 로컬 `EmptyState` 사용 7개 파일: 제외.
+- 랜딩·다른 제품: 제외.
+
+**완료 조건 (전부 NOT_RUN으로 시작)**
+
+| # | 조건 | 증거 형식 | 상태 |
+|---|---|---|---|
+| 1 | react-ui 0.3.0 설치 (게시 후) | 설치 로그, lock 갱신 diff | NOT_RUN |
+| 2 | 타입 검사 통과 (`render` 시그니처 포함) | 명령 결과 | NOT_RUN |
+| 3 | 단위 테스트 통과 (클래스 기대 갱신 포함) | 명령 결과 | NOT_RUN |
+| 4 | e2e `customer-lifecycle` 통과 (href·data 속성) | 명령 결과 | NOT_RUN |
+| 5 | 버전 고정 검사 통과 (lock 0.3.0) | 명령 결과 | NOT_RUN |
+| 6 | 375·1440 실제 스크린샷 전후 비교 | 캡처 경로(저장소 밖, 기록만) | NOT_RUN |
+| 7 | 200% 확대에서 CTA 잘림 0 | 캡처 | NOT_RUN |
+| 8 | 키보드: Tab으로 CTA 도달, 포커스 표시(2px `color.focus`) 확인 | 수동 기록 | NOT_RUN |
+| 9 | 사람 시각 검수 (주인공 한 개, 문구 변경 없음) | 검수자, 날짜, 캡처 경로 | NOT_RUN |
+| 10 | 되돌리기 방법 확인 (의존성·교체 커밋 분리) | 커밋 목록 | NOT_RUN |
+| 11 | 제품 결정 1~3 기록 | 결정 기록 | NOT_RUN |
+
+- 통과 선언: 1~11 전부 증거가 있어야 한다. 하나라도 없으면 "구조 검사 통과, 시각 품질 미확인"으로만 쓴다.
+
+## 12. 위험과 제약
 
 - 토큰·디자인 LOCK 변경 없음. 이 적용안은 토큰을 바꾸지 않는다.
 - 제품 문구 변경 없음. 모든 i18n 키를 유지한다.
 - 숨은 비용: react-ui 도입으로 번들 크기와 의존성이 늘어난다.
-- 숨은 비용: 공통 컴포넌트로 옮기면 액션 동작(링크 vs 버튼) 차이를 제품이 떠안는다.
+- 숨은 비용: 공통 컴포넌트로 옮기면 액션 동작(링크 vs 버튼, 강조 규칙)을 제품이 떠안는다.
+- 숨은 비용: 0.3.0 게시 전에는 Carelog 빈 상태 교체 근거가 임시 사본 관측뿐이다.
 
-## 8. 권장 순서
+## 13. 미확인 (UNKNOWN 유지)
 
-1. (DS) `StateView`를 포함한 react-ui 버전 게시. **OWNER_GATE.**
-2. (DS) `StateView` 액션의 링크 지원 여부 결정. 없으면 A·B는 로컬 유지.
-3. (Carelog) react-ui 버전 올리고 A·B 교체, 전후 측정.
+- react-ui 0.3.0 레지스트리 게시 시점: UNKNOWN (Gate 대기).
+- `globals.test.ts`가 새 `:root` 변수를 막는지: UNKNOWN.
+- 영어 화면 sr-only 문구 범위: UNKNOWN.
+- `src/components/common/EmptyState.tsx` 다른 사용처 7개 파일의 교체 영향: UNKNOWN.
+- 디자인 토큰(`type-content-title`, `bg-card`, `rounded-card`)의 Carelog Theme 존재: 이 문서에서 확인 안 함.
+- 3번째 빈 상태(초안의 L381): 해당 파일에 없다. 다른 컴포넌트에 있는지는 확인 안 함.
+- `design-foundation-drift.test.ts` 실패(임시 사본 관측 1건 실패): 실행 결과는 NOT_RUN(제품 origin/dev 재실행 안 함).
 
-## 9. 미확인 (UNKNOWN 유지)
+## 14. 근거 (저장소 기준)
 
-- `packages/react-ui` CHANGELOG(main) 기준으로 0.2.0(private GitHub Packages)에는 `StateView`가 없다. `StateView`는 Unreleased 후보다. 레지스트리 직접 확인은 NOT_RUN.
-- dev(0.1.0) `packages/react-ui/src/index.ts` 확인 사실: `StateView`·`EmptyState` export가 없고 cn·FOUNDATION·Card만 있다.
-- `data-schedule-first-customer-cta` 셀렉터 e2e 위치는 확인했다: carelog-fe `origin/dev`의 `e2e/customer-lifecycle.spec.ts:214-219` (`gh api` 읽기 1회). 이 테스트의 실행 결과는 NOT_RUN.
-- 요청서의 3번째 빈 상태(L381)는 해당 파일에 없다. 다른 컴포넌트에 있는지 확인하지 않았다.
-- 디자인 토큰(`type-content-title`, `bg-card`, `rounded-card`)이 Carelog 테마에 있는지 확인하지 않았다.
-
-## 10. 근거 (저장소 기준)
-
-- carelog-fe `src/pages/SchedulePage.tsx` (`origin/dev`): `EmptyState` import L5, 빈 상태 L464·L481.
-- carelog-fe `src/components/common/EmptyState.tsx`: 로컬 컴포넌트, props = icon·title·description·action.
-- design-system `packages/react-ui/package.json` (`main`): 0.2.0. `origin/dev`: 0.1.0.
-- design-system `packages/react-ui/CHANGELOG.md`: StateView는 Unreleased 후보.
-- design-system `packages/react-ui/src/components/state-view.tsx`: kind·title·description·action·secondaryAction·icon.
+- carelog-fe `src/pages/SchedulePage.tsx` (`origin/dev` `26765da`): 빈 상태 462~494, 오류 443~461, 주석 418.
+- carelog-fe `src/styles/globals.css` (`origin/dev`): `--control-h` 44px(28행), `--layout-control-height` 없음.
+- carelog-fe `src/components/ui/card.tsx`, 레포 루트 `design-foundation.lock.json`, `src/components/ui/design-foundation-drift.test.ts`: 0.1.0 고정과 lock 구조 확인(코드 읽기).
+- carelog-fe `e2e/customer-lifecycle.spec.ts` (`origin/dev`): `data-schedule-first-customer-cta` 검사 위치(초안 기준 214~219, 이번에 재확인 안 함).
+- design-system `packages/react-ui` (`origin/main`): `package.json` 0.3.0, `CHANGELOG.md` 0.3.0 "게시 후보, 작성 시점 기준 미게시", `src/components/state-view.tsx`의 href·render·secondaryAction 규칙.
+- 레지스트리(2026-12-22 조회): 0.1.0·0.2.0만. 0.3.0 미게시.
