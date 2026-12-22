@@ -233,14 +233,16 @@ try {
       check(12, 'text-neutral 글자 = text.secondary', neutral.color, neutral.color === (await token('text-secondary')));
       check(12, 'danger-text 글자 = status.danger.fg', danger.color, danger.color === (await token('status-danger-fg')));
 
-      // 비활성: 모든 variant와 입력이 surface.control 면 + text.tertiary 글자. 로딩은 활성 색을 그대로 쓴다.
-      const tertiary = await token('text-tertiary');
+      // 비활성: 배경 있는 버튼과 입력은 surface.control 면 + text.tertiary 글자.
+      // 배경 없는 버튼(TEXT)은 면 없음 + text.disabled 글자이고, 대비는 4.5가 아니라 승인된 예외다. 로딩은 활성 색을 그대로 쓴다.
+      const [tertiary, dim, card] = [await token('text-tertiary'), await token('text-disabled'), await token('surface-card')];
       for (const v of [...FILLED, ...TEXT]) {
+        const textOnly = TEXT.includes(v);
         await page.locator(`#off-${v}`).hover({ force: true });
         await page.waitForTimeout(150);
         const off = await style(`#off-${v}`, 'color', 'backgroundColor', 'opacity', 'filter');
-        check('비활성', `${v} 글자/면 대비(hover 포함)`, contrast(rgb(off.color), rgb(off.backgroundColor)).toFixed(2),
-          off.color === tertiary && off.backgroundColor === control && off.opacity === '1' && off.filter === 'none');
+        check('비활성', `${v} 글자/면 대비(hover 포함)`, contrast(rgb(off.color), rgb(textOnly ? card : off.backgroundColor)).toFixed(2),
+          (textOnly ? off.color === dim && rgb(off.backgroundColor)[3] === 0 : off.color === tertiary && off.backgroundColor === control) && off.opacity === '1' && off.filter === 'none');
         await page.mouse.move(0, 0);
         await page.waitForTimeout(150);
         const [on, busy] = [await style(`#v-${v}`, 'color', 'backgroundColor'), await style(`#busy-${v}`, 'color', 'backgroundColor')];
