@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 설계 방향 승인 | 승인 (Owner, 2026-12-22) | 승인 (Owner, 2026-12-22) | 승인 (Owner, 2026-12-22) |
 | 코드 병합 | 없음 | 없음 | 없음 |
-| 패키지 게시 | 해당 없음 (react-ui 미사용, package.json에 없음) | react-ui 0.3.0 미게시 (별도 Gate). 현재 0.1.0 사용 | react-ui 0.3.0 미게시 (별도 Gate). 현재 0.1.0 사용 |
+| 패키지 게시 | 해당 없음 (react-ui 미사용, package.json에 없음). 열린 PR 47은 0.2.0 적용 시도(미병합) | react-ui 0.3.0 미게시 (별도 Gate). 현재 0.1.0 사용 | react-ui 0.3.0 미게시 (별도 Gate). 현재 0.1.0 사용 |
 | 제품 적용 | 미적용 | 미적용 | 미적용 (적용 조건 충족 전 금지) |
 | 실제 검증 | NOT_RUN | NOT_RUN | NOT_RUN |
 | 확인 커밋 (origin/dev) | 6d7fce4d885ea3f1d9b41073d1759f09c582962b | 0a731f87f5fc60d13a14b795cf047e246e6358bc | 26765da9f045380a0985e990ff7b3d7cf255fb36 |
@@ -70,6 +70,12 @@
 ### 1.9 수락 상태
 - UNKNOWN.
 
+### 1.10 react-ui 적용 현황 (제품 origin/dev 6d7fce4, 열린 PR 확인 2026-12-22)
+- origin/dev에는 react-ui가 없다(확인함). 열린 PR 47(RPL-148 "/connect에 공통 UI 0.2.0 적용", base dev, 미병합, HEAD `c093f7c`, CI verify success)이 0.2.0을 적용하려 한다.
+- PR 47은 `/connect`에서 Badge·Button·Card를 쓰고 `source.css`·`theme-bridge.css`를 import한다. 후보 Theme 파일에 `--layout-control-height: 48px`과 `--color-status-*-fg/bg`가 정의돼 있다("후보, 미승인"). 세 제품 중 0.3.0이 읽는 변수 이름을 이미 정의한 유일한 사례다.
+- 0.2.0 → 0.3.0 경로: PR 47이 병합되면 정확 버전 고정을 0.3.0으로 올릴지 제품 담당이 결정한다. 0.3.0 게시 전에는 레지스트리에 0.2.0(private)만 있다.
+- 충돌: `AI_START_HERE.md:30`의 "공통 UI 패키지는 아직 없다" 문장이 PR 47 병합 시 코드와 어긋난다. 제품 담당 인계 사항이다(DS는 문서를 고치지 않는다).
+
 ## 2. Finance
 
 ### 2.1 대상 (finance-harness-fe origin/dev 0a731f87)
@@ -115,7 +121,7 @@
 ## 3. Carelog
 
 ### 3.1 대상 화면과 파일 (carelog-fe origin/dev, 26765da9)
-- 일정 화면 빈 상태: `src/pages/SchedulePage.tsx` 464행(고객 0명, `EmptyState`), CTA `data-schedule-first-customer-cta` 471~474행. 481행(일정 0건, `EmptyState`), CTA 488행.
+- 일정 화면 빈 상태: `src/pages/SchedulePage.tsx` 464행(고객 0명, `EmptyState`), CTA `data-schedule-first-customer-cta` 472행(Link 468~475행). 481행(일정 0건, `EmptyState`), CTA Link 485~491행. 오류 상태 443~461행(로컬 `ErrorState`).
 - 원 적용안: `content/design/carelog-schedule-empty-state-plan.md` (이 절은 중복해 쓰지 않고 링크만 둔다).
 - 현재 react-ui 0.1.0: `src/components/ui/card.tsx`가 Card를 재내보내고, `src/styles/globals.css`가 `source.css`를 import한다.
 
@@ -123,14 +129,14 @@
 | # | 현재 (파일:줄) | 제안 | 이유 | 근거 |
 |---|---|---|---|---|
 | C1 | 고객 0명 빈 상태 CTA가 `Link` (SchedulePage.tsx:471~474) | 링크 유지(변경 없음), 빈 상태 디자인 교체는 react-ui 0.3.0 게시 뒤 | e2e가 `href`를 검사한다 (`e2e/customer-lifecycle.spec.ts:214~219`, 확인함) | 원 적용안 §4·§5 |
-| C2 | 로컬 `EmptyState` (`src/components/common/EmptyState.tsx`) | 0.3.0 `StateView`로 교체. 링크 지원 전에는 로컬 유지 | StateView 액션은 현재 `{label, onClick}`만 (0.3.0 후보, 게시 Gate) | 원 적용안 §1·§5 |
+| C2 | 로컬 `EmptyState` (`src/components/common/EmptyState.tsx`) | 0.3.0 `StateView`로 교체 (A 우선). B는 제품 결정 1 뒤 | 0.3.0 main에서 액션은 `href`·`render`를 지원한다(링크 계약 충족). 레지스트리 미게시(게시 Gate) | 원 적용안 §4·§5·§7 |
 
 ### 3.3 이미 충족 / 제외
-- 이미 충족: CTA 링크 유지, i18n 키 유지(`schedule.emptyCustomersTitle` 등).
+- 이미 충족: CTA 링크 유지, i18n 키 유지(`schedule.emptyCustomersTitle` 등). 링크 지원은 0.3.0 main에서 충족(게시 전).
 - 제외: 문구 변경, 토큰 변경, 환자 정보 표시(빈 목록 상태만 본다).
 
 ### 3.4 적용 전 조건
-- 원 적용안 §5의 조건 1~3 충족: react-ui 0.3.0 게시(별도 Gate), StateView 링크 지원, Carelog 제품 승인.
+- 원 적용안 §8의 조건 충족: react-ui 0.3.0 게시(별도 Gate), Carelog 제품 승인, 제품 결정 1~3 확정. StateView 링크 지원은 0.3.0 main에서 확인됨.
 
 ### 3.5 전후 확인 방법
 - 원 적용안 §6 그대로. 실행은 NOT_RUN.
@@ -153,6 +159,7 @@
 
 ### 5.1 Finance (`finance-harness-fe`, origin/dev 0a731f8)
 - 확인: `src/styles/globals.css:22`에 `--control-h: 48px`이 있다. `--layout-control-height`는 `src`에서 정의·사용되지 않는다(`git grep` 확인).
+- 현재 사용: react-ui에서 `Card`·`cn`만 쓴다(`JournalDetailPage.tsx`, 제품 origin/dev 읽기 수집). 버전만 올리면 버튼 높이 영향은 없을 것으로 보인다(추론, 실행 NOT_RUN). `Button`·`Input`·`StateView`를 쓰기 시작하면 `--layout-control-height` 정의가 필요하다.
 - 문제: 0.3.0이 `--layout-control-height`를 읽는데 제품에 정의가 없으면 버튼 높이가 react-ui 기본값으로 떨어진다. 기준 48px을 유지하지 못한다. 0.3.0 기본 높이 44px은 이번 세션의 제품 임시 사본 검증에서 관측했다(0.3.0 후보 tarball 설치, 버튼 실측 44px). 제품 origin/dev 소스 경로는 재확인하지 않았다.
 - 조건: 제품 `:root`에 한 줄을 추가한다.
   - `--layout-control-height: var(--control-h);`
@@ -160,15 +167,19 @@
 
 ### 5.2 Carelog (`carelog-fe`, origin/dev 26765da9)
 - 확인: `src/styles/globals.css:28`에 `--control-h: 44px`이 있다. `--layout-control-height`는 `src`에 없다(`git grep` 확인). 기준 44px은 제품 값 그대로다.
+- 버전 올림 시 같이 바뀔 곳(제품 origin/dev 읽기 확인): `package.json`(38행), `pnpm-workspace.yaml` 제외 목록(`'@ranikun-labs/react-ui@0.1.0'`), `pnpm-lock.yaml`, 레포 루트 `design-foundation.lock.json`(packageVersion·localSha256), `src/components/ui/card.tsx` 헤더 주석.
 - 관측: 0.3.0 후보 tarball을 설치한 Carelog 임시 사본에서 단위 테스트 985건 중 `design-foundation-drift.test.ts` 1건이 실패했다(0.1.0 기대값). 제품 origin/dev 소스 경로는 재확인하지 않았다. lock과 기대값을 0.3.0으로 갱신이 필요한 것으로 관측됨. 적용 여부와 시점은 제품 담당 결정.
-- 참고: `docs/design/carelog/README.md:81`이 이 검사 파일을 설명한다. 파일 존재는 문서로만 확인했다.
+- 검사 파일 `src/components/ui/design-foundation-drift.test.ts`가 origin/dev에 있다(확인함). 기대 버전은 레포 루트 `design-foundation.lock.json`에서 읽는다. 테스트 파일 자체 수정은 필요 없어 보인다(추론). 같은 검사는 `src/components/ui/*.tsx`가 모두 lock에 있어야 통과한다. 화면에서 패키지를 직접 import하면 이 조건은 해당 없다.
+- 참고: `docs/design/carelog/README.md:81`이 이 검사 파일을 설명한다.
 
 ### 5.3 두 제품 공통
 - 조건: `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude` 목록에 `- '@ranikun-labs/react-ui@0.3.0'`을 추가하고 lockfile을 갱신한다.
-- 확인: Finance `pnpm-workspace.yaml`에 같은 목록이 있고 형식은 `- '패키지@버전'`이다(`git show` 확인). Carelog 파일의 목록은 이 작업에서 확인하지 않았다(NOT_RUN).
+- 확인: Finance와 Carelog `pnpm-workspace.yaml` 모두 `minimumReleaseAgeExclude` 목록이 있고 형식은 `- '패키지@버전'`이다(`git show` 확인, Carelog는 `'@ranikun-labs/react-ui@0.1.0'`).
 
 ### 5.4 Carelog 빈 화면 StateView 전환
-- 조건: 빈 화면 링크를 StateView로 바꾸면 `SchedulePage.test.tsx`의 클래스 기대값을 갱신이 필요할 수 있다(브리프 인용). 이 테스트 파일의 기대값은 이 작업에서 확인하지 않았다(NOT_RUN).
+- 확인(제품 origin/dev 읽기 수집, 2026-12-22): `SchedulePage.test.tsx:278`이 `toHaveClass('bg-primary','min-h-(--control-h)')`를 검사하고, `:256~270`이 링크 이름·href를 검사한다. StateView 액션은 고정 높이 변수를 써서 이 클래스 기대가 깨진다. `render`로 클래스를 덧붙이면 유지할 수 있다.
+- 확인 대상: 확대 텍스트에서 CTA가 잘리는지(NOT_RUN). 로컬 button 패치(RPL-56)와 충돌 가능.
+- 관련: `carelog-schedule-empty-state-plan.md` §8 조건과 같이 본다.
 - 관련: `carelog-schedule-empty-state-plan.md` §5 조건 1~3과 같이 본다.
 
 ### 5.5 적용 순서와 결정 (제품 담당)
