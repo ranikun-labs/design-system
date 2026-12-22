@@ -74,7 +74,8 @@ for (const product of Object.keys(BRANDS)) {
       const previewSrcdoc = hasArt ? r.html.split(`src="cid:${artName}"`).join(`src="out/premium-preview/art/${artName}.png"`) : r.html;
       writeFileSync(join(OUT, "premium-preview", product, `${base}.html`), previewFile, "utf8");
       PREMIUM_ITEMS[`${product}|${type}|${locale}`] = { subject: r.subject, html: r.html, text: r.text, file: `premium/${product}/${base}.html`, textFile: `premium/${product}/${base}.txt` };
-      PREVIEW_ITEMS[`${product}|${type}|${locale}`] = { subject: r.subject, html: previewSrcdoc, text: r.text, file: `premium-preview/${product}/${base}.html` };
+      // Playground: 화면은 미리보기(html), 링크는 발송 후보 파일(out/premium)과 Plain Text 파일을 가리킨다.
+      PREVIEW_ITEMS[`${product}|${type}|${locale}`] = { subject: r.subject, html: previewSrcdoc, text: r.text, file: `out/premium/${product}/${base}.html`, textFile: `out/premium/${product}/${base}.txt` };
       premiumCount += 1;
     }
   }

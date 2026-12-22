@@ -117,13 +117,15 @@ a{color:#191f28}
   function render() {
     var item = current();
     var p = B.products[$("product").value];
-    var status = "시안: " + (state.variant === "premium" ? "Premium (Visual Slot)" : "Minimal") + " · 제품 색: " + (p.colorStatus) + " · 서비스명: " + p.nameStatus + " (" + p.colorBasis + ")";
+    var status = "시안: " + (state.variant === "premium" ? "Premium (그래픽 행, 후보)" : "Minimal") + " · 제품 색: " + (p.colorStatus) + " · 서비스명: " + p.nameStatus + " (" + p.colorBasis + ")";
     $("status").textContent = status + " · 제목: " + item.subject;
     $("file-links").innerHTML = "";
     var a = document.createElement("a");
-    a.href = item.file; a.textContent = item.file; a.target = "_blank";
+    // minimal 항목의 file은 out/ 기준 상대 경로다(manifest 바이트 동일 유지). premium 항목은 out/ 접두를 이미 가진다.
+    var pathOf = function (f) { return f.indexOf("out/") === 0 ? f : "out/" + f; };
+    a.href = pathOf(item.file); a.textContent = pathOf(item.file); a.target = "_blank";
     var b = document.createElement("a");
-    b.href = item.textFile; b.textContent = item.textFile; b.target = "_blank";
+    b.href = pathOf(item.textFile); b.textContent = pathOf(item.textFile); b.target = "_blank";
     $("file-links").appendChild(a);
     $("file-links").appendChild(document.createTextNode("  ·  "));
     $("file-links").appendChild(b);
