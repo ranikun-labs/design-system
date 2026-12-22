@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비활성 글자색 비교 (제안, 정본 아님)</title>
+<!-- 색과 글꼴은 저장소의 preview/ 파일만 참조한다. 후보는 기존 변수를 다시 가리키기만 한다. -->
+<link rel="stylesheet" href="../../../preview/tokens.css">
+<link rel="stylesheet" href="../../../preview/ds.css">
+<style>
+  body { margin: 0; word-break: keep-all; overflow-wrap: anywhere; background: var(--color-bg-page); }
+  .head, .panel { padding: var(--space-24) max(var(--space-16), calc((100% - 1312px) / 2)); }
+  h1, h2, h3, p { margin: 0; }
+  .head { display: grid; gap: var(--space-8); }
+  .panel { background: var(--color-bg-page); color: var(--color-text-body); display: grid; gap: var(--space-16); }
+  .cols { display: grid; gap: var(--space-16); width: 100%; }
+  .col { background: var(--color-surface-card); border-radius: var(--radius-card); padding: var(--layout-card-padding); display: grid; gap: var(--space-12); align-content: start; min-width: 0; }
+  .col h3 { font-size: var(--type-content-title-size); line-height: var(--type-content-title-line); color: var(--color-text-strong); }
+  .panel h2, .head h1 { font-size: var(--type-section-title-size); line-height: var(--type-section-title-line); color: var(--color-text-strong); width: 100%; }
+  .note { font-size: var(--type-meta-size); line-height: var(--type-meta-line); color: var(--color-text-tertiary); }
+  .field label { font-size: var(--type-label-size); line-height: var(--type-label-line); font-weight: 600; color: var(--color-text-body); }
+  .field { gap: var(--space-4); }
+  input.input { appearance: none; border: 0; width: 100%; box-sizing: border-box; font-family: inherit; }
+  input.input:disabled { background: var(--color-surface-control); color: var(--color-text-disabled); opacity: 1; cursor: not-allowed; }
+  input.input::placeholder { color: var(--color-text-tertiary); opacity: 1; }
+  input.input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--color-status-danger-fg); }
+  .err { font-size: var(--type-meta-size); line-height: var(--type-meta-line); color: var(--color-status-danger-fg); }
+  .a { --color-text-disabled: var(--color-text-tertiary); }
+  .b { --color-text-disabled: var(--color-line-control); }
+  .btn.half[disabled] { opacity: .5; }
+  .btn--strong.half[disabled] { background: var(--color-brand-strong); color: var(--color-brand-on-strong); }
+  .btn--neutral.half[disabled] { background: var(--color-surface-control); color: var(--color-text-body); }
+  @media (min-width: 1024px) { .cols { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+</style>
+</head>
+<body class="ds" data-product="carelog-b" data-mode="light" data-density="comfortable">
+<header class="head">
+  <h1>비활성 글자색 비교</h1>
+  <p class="note">제안이며 정본이 아니다. 숫자는 비활성 글자와 비활성 면의 대비다. 이름과 값은 예시다.</p>
+</header>
+<main>
+<section class="panel" data-product="carelog-b" data-mode="light" data-density="comfortable">
+<h2>라이트 · 기본 밀도</h2>
+<div class="cols">
+<div class="col ref"><h3>활성 상태</h3><p class="note">비활성과 헷갈리면 안 되는 기준</p><button type="button" class="btn btn--strong">저장</button><button type="button" class="btn btn--neutral">취소</button><div class="field"><label for="f1">입력칸</label><input class="input" id="f1" value="김하늘"></div><div class="field"><label for="f2">읽기 전용</label><input class="input" id="f2" value="김하늘" readonly></div><div class="field"><label for="f3">오류</label><input class="input" id="f3" value="김" aria-invalid="true"><p class="err">두 글자 이상 적어 주세요.</p></div></div>
+<div class="col now" data-c="now"><h3>현재</h3><p class="note">text.disabled 그대로<br>대비 2.56:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f4">값이 있는 입력칸</label><input class="input" id="f4" value="김하늘" disabled></div><div class="field"><label for="f5">빈 입력칸</label><input class="input" id="f5" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col a" data-c="a"><h3>후보 A (추천)</h3><p class="note">text.tertiary와 같은 색<br>대비 4.93:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f6">값이 있는 입력칸</label><input class="input" id="f6" value="김하늘" disabled></div><div class="field"><label for="f7">빈 입력칸</label><input class="input" id="f7" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col b" data-c="b"><h3>후보 B</h3><p class="note">line.control과 같은 색<br>대비 3.25:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f8">값이 있는 입력칸</label><input class="input" id="f8" value="김하늘" disabled></div><div class="field"><label for="f9">빈 입력칸</label><input class="input" id="f9" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col half-col"><h3>제품 버튼의 지금 모습</h3><p class="note">버튼 전체를 50% 투명하게 만든다. 토큰 값을 바꿔도 달라지지 않는다.</p><button type="button" class="btn btn--strong half" disabled>저장</button><button type="button" class="btn btn--neutral half" disabled>취소</button></div>
+</div>
+</section>
+<section class="panel" data-product="carelog-b" data-mode="light" data-density="compact">
+<h2>라이트 · 촘촘한 밀도</h2>
+<div class="cols">
+<div class="col ref"><h3>활성 상태</h3><p class="note">비활성과 헷갈리면 안 되는 기준</p><button type="button" class="btn btn--strong">저장</button><button type="button" class="btn btn--neutral">취소</button><div class="field"><label for="f10">입력칸</label><input class="input" id="f10" value="김하늘"></div><div class="field"><label for="f11">읽기 전용</label><input class="input" id="f11" value="김하늘" readonly></div><div class="field"><label for="f12">오류</label><input class="input" id="f12" value="김" aria-invalid="true"><p class="err">두 글자 이상 적어 주세요.</p></div></div>
+<div class="col now" data-c="now"><h3>현재</h3><p class="note">text.disabled 그대로<br>대비 2.56:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f13">값이 있는 입력칸</label><input class="input" id="f13" value="김하늘" disabled></div><div class="field"><label for="f14">빈 입력칸</label><input class="input" id="f14" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col a" data-c="a"><h3>후보 A (추천)</h3><p class="note">text.tertiary와 같은 색<br>대비 4.93:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f15">값이 있는 입력칸</label><input class="input" id="f15" value="김하늘" disabled></div><div class="field"><label for="f16">빈 입력칸</label><input class="input" id="f16" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col b" data-c="b"><h3>후보 B</h3><p class="note">line.control과 같은 색<br>대비 3.25:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f17">값이 있는 입력칸</label><input class="input" id="f17" value="김하늘" disabled></div><div class="field"><label for="f18">빈 입력칸</label><input class="input" id="f18" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col half-col"><h3>제품 버튼의 지금 모습</h3><p class="note">버튼 전체를 50% 투명하게 만든다. 토큰 값을 바꿔도 달라지지 않는다.</p><button type="button" class="btn btn--strong half" disabled>저장</button><button type="button" class="btn btn--neutral half" disabled>취소</button></div>
+</div>
+</section>
+<section class="panel" data-product="carelog-b" data-mode="dark" data-density="comfortable">
+<h2>다크 · 기본 밀도</h2>
+<div class="cols">
+<div class="col ref"><h3>활성 상태</h3><p class="note">비활성과 헷갈리면 안 되는 기준</p><button type="button" class="btn btn--strong">저장</button><button type="button" class="btn btn--neutral">취소</button><div class="field"><label for="f19">입력칸</label><input class="input" id="f19" value="김하늘"></div><div class="field"><label for="f20">읽기 전용</label><input class="input" id="f20" value="김하늘" readonly></div><div class="field"><label for="f21">오류</label><input class="input" id="f21" value="김" aria-invalid="true"><p class="err">두 글자 이상 적어 주세요.</p></div></div>
+<div class="col now" data-c="now"><h3>현재</h3><p class="note">text.disabled 그대로<br>대비 2.88:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f22">값이 있는 입력칸</label><input class="input" id="f22" value="김하늘" disabled></div><div class="field"><label for="f23">빈 입력칸</label><input class="input" id="f23" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col a" data-c="a"><h3>후보 A (추천)</h3><p class="note">text.tertiary와 같은 색<br>대비 5.21:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f24">값이 있는 입력칸</label><input class="input" id="f24" value="김하늘" disabled></div><div class="field"><label for="f25">빈 입력칸</label><input class="input" id="f25" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col b" data-c="b"><h3>후보 B</h3><p class="note">line.control과 같은 색<br>대비 3.80:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f26">값이 있는 입력칸</label><input class="input" id="f26" value="김하늘" disabled></div><div class="field"><label for="f27">빈 입력칸</label><input class="input" id="f27" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col half-col"><h3>제품 버튼의 지금 모습</h3><p class="note">버튼 전체를 50% 투명하게 만든다. 토큰 값을 바꿔도 달라지지 않는다.</p><button type="button" class="btn btn--strong half" disabled>저장</button><button type="button" class="btn btn--neutral half" disabled>취소</button></div>
+</div>
+</section>
+<section class="panel" data-product="carelog-b" data-mode="dark" data-density="compact">
+<h2>다크 · 촘촘한 밀도</h2>
+<div class="cols">
+<div class="col ref"><h3>활성 상태</h3><p class="note">비활성과 헷갈리면 안 되는 기준</p><button type="button" class="btn btn--strong">저장</button><button type="button" class="btn btn--neutral">취소</button><div class="field"><label for="f28">입력칸</label><input class="input" id="f28" value="김하늘"></div><div class="field"><label for="f29">읽기 전용</label><input class="input" id="f29" value="김하늘" readonly></div><div class="field"><label for="f30">오류</label><input class="input" id="f30" value="김" aria-invalid="true"><p class="err">두 글자 이상 적어 주세요.</p></div></div>
+<div class="col now" data-c="now"><h3>현재</h3><p class="note">text.disabled 그대로<br>대비 2.88:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f31">값이 있는 입력칸</label><input class="input" id="f31" value="김하늘" disabled></div><div class="field"><label for="f32">빈 입력칸</label><input class="input" id="f32" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col a" data-c="a"><h3>후보 A (추천)</h3><p class="note">text.tertiary와 같은 색<br>대비 5.21:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f33">값이 있는 입력칸</label><input class="input" id="f33" value="김하늘" disabled></div><div class="field"><label for="f34">빈 입력칸</label><input class="input" id="f34" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col b" data-c="b"><h3>후보 B</h3><p class="note">line.control과 같은 색<br>대비 3.80:1</p><button type="button" class="btn" disabled>저장</button><div class="field"><label for="f35">값이 있는 입력칸</label><input class="input" id="f35" value="김하늘" disabled></div><div class="field"><label for="f36">빈 입력칸</label><input class="input" id="f36" placeholder="이름" disabled></div><p class="note">필수 항목을 채우면 저장할 수 있어요.</p></div>
+<div class="col half-col"><h3>제품 버튼의 지금 모습</h3><p class="note">버튼 전체를 50% 투명하게 만든다. 토큰 값을 바꿔도 달라지지 않는다.</p><button type="button" class="btn btn--strong half" disabled>저장</button><button type="button" class="btn btn--neutral half" disabled>취소</button></div>
+</div>
+</section>
+</main>
+</body>
+</html>
