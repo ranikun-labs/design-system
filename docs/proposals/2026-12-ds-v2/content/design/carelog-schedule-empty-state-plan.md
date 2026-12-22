@@ -21,7 +21,7 @@
 
 - **지금 적용하지 않는다.** 게시 차단은 해제됐다. 고객 0명 화면은 Owner가 첫 적용 대상으로 승인했다(2026-12-22). 남은 시작 조건은 담당 세션 수락과 제품 결정 3건(§7)이다.
   - 게시 완료: `@ranikun-labs/react-ui` 0.3.0이 2026-12-22에 레지스트리에 게시됐다(실행 50978969771, main `2492a59`에서 게시). 레지스트리 latest는 0.3.0이다. 제품 저장소는 아직 0.1.0을 쓴다.
-- 이전 차단(링크 지원)은 해제됐다. 0.3.0 `StateView` 액션은 `href`(같은 앱 경로)를 받고, 제품 라우터 `Link`는 `render`로 넘긴다. `aria-label`·`data-*`도 `render` 안에서 직접 붙인다(main `packages/react-ui/src/components/state-view.tsx` 확인).
+- 이전 차단(링크 지원)은 해제됐다. 0.3.0 `StateView` 액션은 `href`(같은 앱 경로)를 받고, 제품 라우터 `Link`는 `render`로 넘긴다. `aria-label`·`data-*`도 `render` 안에서 직접 붙인다(0.3.0을 게시한 main `2492a59`의 `packages/react-ui/src/components/state-view.tsx` 확인. 지금 main `84b6f78`은 미게시 0.4.0 소스다).
 - 이번 적용 범위에서도 로컬 `EmptyState`는 그대로 둔다. 교체는 담당 세션 수락과 제품 결정 뒤다.
 
 ## 1-1. 제품 담당 시작 안내 (2026-12-22 재확인)
@@ -125,7 +125,24 @@
   </div>
 ```
 
-- 0.4.0으로 올릴 때는 이 `className` 줄을 다시 정리한다. `mt-2`만 남길 수 있는지 다시 잰다.
+- 0.4.0으로 올리는 PR에서는 이 `className` 줄을 아래 표대로 함께 정리한다. 0.4.0은 아직 게시하지 않았고, 값은 미게시 후보 파일로 잰 예행 결과다(제품 적용 아님).
+
+| 버전 | `cn(props.className, …)`에 넣는 클래스 |
+|---|---|
+| 0.3.0 | `'mt-2 h-auto min-h-(--control-h) hover:bg-brand-deep hover:opacity-100'` |
+| 0.4.0 (미게시) | `'mt-2 min-h-(--control-h)'` |
+
+| 클래스 | 구분 | 0.4.0에서 이것만 뺐을 때 |
+|---|---|---|
+| `h-auto` | 0.3.0 임시 보완, 0.4.0에서 제거 | 달라지는 것 없음 |
+| `hover:opacity-100` | 0.3.0 임시 보완, 0.4.0에서 제거 | 달라지는 것 없음 |
+| `hover:bg-brand-deep` | 0.3.0 임시 보완, 0.4.0에서 제거 | hover 색이 0.4.0 공통 색으로 돌아온다 |
+| `mt-2` | 0.4.0에서도 유지 | 간격이 20px에서 12px로 준다 |
+| `min-h-(--control-h)` | 제품 선택(유지 추천) | 화면은 같지만 `SchedulePage.test.tsx:278` 1건이 실패한다 |
+
+- 0.4.0 권장 줄의 예행 결과: hover 대비 라이트 4.95·다크 6.32, 200% 잘림 0(한국어·영어, 320·390), 버튼 글자 15px로 복귀, `SchedulePage.test.tsx` 10/10.
+- 0.3.0 줄을 그대로 두어도 이 테스트와 대비 기준은 통과한다. 하지만 제품 색과 0.4.0의 밝기 효과가 겹쳐 정본에 없는 hover 색이 나오고, 이번 검사로는 잡히지 않는다.
+
 - B(일정 0건)는 이 diff에 넣지 않는다. 제품 결정 1이 정해지기 전까지 로컬 `EmptyState`를 유지한다.
 
 ## 7. 제품 결정 3건 (DS는 추천만 낸다. 결정은 제품 담당)
@@ -208,7 +225,7 @@
 | 4 | e2e `customer-lifecycle` 통과 (href·data 속성) | 명령 결과 | NOT_RUN |
 | 5 | 버전 고정 검사 통과 (lock 0.3.0) | 명령 결과 | NOT_RUN |
 | 6 | 320·390·1440 실제 스크린샷 전후 비교 | 캡처 경로(저장소 밖, 기록만) | NOT_RUN |
-| 7 | 200% 확대에서 CTA 잘림 0 | 캡처 | NOT_RUN |
+| 7 | 한국어·영어 모두, 글자가 실제로 커졌는지 확인한 뒤 200%에서 CTA 잘림 0. 마우스를 올린 CTA의 글자 대비 4.5:1 이상 | 캡처, 글자 크기와 대비 측정값 | NOT_RUN |
 | 8 | 키보드: Tab으로 CTA 도달, 포커스 표시(2px `color.focus`) 확인 | 수동 기록 | NOT_RUN |
 | 9 | 사람 시각 검수 (주인공 한 개, 문구 변경 없음) | 검수자, 날짜, 캡처 경로 | NOT_RUN |
 | 10 | 되돌리기 방법 확인 (의존성·교체 커밋 분리) | 커밋 목록 | NOT_RUN |
@@ -242,5 +259,5 @@
 - carelog-fe `src/styles/globals.css` (`origin/dev`): `--control-h` 44px(28행), `--layout-control-height` 없음.
 - carelog-fe `src/components/ui/card.tsx`, 레포 루트 `design-foundation.lock.json`, `src/components/ui/design-foundation-drift.test.ts`: 0.1.0 고정과 lock 구조 확인(코드 읽기).
 - carelog-fe `e2e/customer-lifecycle.spec.ts` (`origin/dev` `26765da`, 2026-12-22 재확인): 고객 0명 테스트 207~222, `data-schedule-first-customer-cta` href 검사 215~217, 클릭·URL 검사 219~220.
-- design-system `packages/react-ui` (`origin/main`): `package.json` 0.3.0, `CHANGELOG.md` 0.3.0 항목(main 문구에 '게시 후보' 표현이 남아 있다), `src/components/state-view.tsx`의 href·render·secondaryAction 규칙.
+- design-system `packages/react-ui` (0.3.0을 게시한 main `2492a59` 고정): `package.json` 0.3.0, `CHANGELOG.md` 0.3.0 항목(이 커밋의 문구에 '게시 후보' 표현이 남아 있다), `src/components/state-view.tsx`의 href·render·secondaryAction 규칙.
 - 레지스트리(2026-12-22 확인): 0.3.0 게시됨(실행 50978969771, integrity §4).
