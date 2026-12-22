@@ -138,7 +138,7 @@
 - 제외: 문구 변경, 토큰 변경, 환자 정보 표시(빈 목록 상태만 본다).
 
 ### 3.4 적용 전 조건
-- 원 적용안 §8의 조건 충족: react-ui 0.3.0 게시(완료, 2026-12-22), Carelog 제품 승인, 제품 결정 1~3 확정. StateView 링크 지원은 0.3.0 main에서 확인됨.
+- 원 적용안 §8의 조건 충족: react-ui 0.3.0 게시(완료, 2026-12-22), 적용 대상 Owner 승인(완료, 2026-12-22), Carelog 담당 세션 수락(대기), 제품 결정 1~3 확정(대기). StateView 링크 지원은 0.3.0 main에서 확인됨.
 
 ### 3.5 전후 확인 방법
 - 원 적용안 §6 그대로. 실행은 NOT_RUN.
@@ -148,7 +148,7 @@
 
 ### 3.7 수락 상태
 - 시각 디자인: Owner 한국어 새 시안 조건부 승인(2026-12-22). 시안은 `content/mockups-v2/screens/carelog-schedule.html`, 반려본은 `content/mockups-v2/regression/`에 회귀 사례로 보존.
-- 제품 수락: UNKNOWN(제품 담당 미결정). 제품 적용, 운영 반영, 접근성 최종 PASS는 승인 범위가 아니다.
+- 제품 수락: 적용 대상(고객 0명 화면)은 Owner 승인됨(2026-12-22). 담당 세션 수락과 제품 결정 3건은 대기. 제품 적용, 운영 반영, 접근성 최종 PASS는 승인 범위가 아니다.
 - 미해결: 영어 200%, 고객 0명 행동 정책, "+ 일정" 보이는 높이 36·눌리는 높이 44, 빈 상태 공용 부품 정렬, 띠 가로 이동 안전장치(`mockups-v2/RESULTS.md` 14.7절).
 
 ## 4. 공통 NOT_RUN
@@ -182,7 +182,7 @@
 
 ### 5.4 Carelog 빈 화면 StateView 전환
 - 확인(제품 origin/dev 읽기 수집, 2026-12-22): `SchedulePage.test.tsx:278`이 `toHaveClass('bg-primary','min-h-(--control-h)')`를 검사하고, `:256~270`이 링크 이름·href를 검사한다. StateView 액션은 고정 높이 변수를 써서 이 클래스 기대가 깨진다. `render`로 클래스를 덧붙이면 유지할 수 있다.
-- 확인 대상: 확대 텍스트에서 CTA가 잘리는지(NOT_RUN). 로컬 button 패치(RPL-56)와 충돌 가능.
+- 확대 텍스트: 저장소 밖 예행에서 보완 없이는 영어 200%·폭 320의 CTA가 잘렸고, 적용안 §6의 보완 클래스로 해결됐다(2026-12-22, 제품 측정은 NOT_RUN). 로컬 button 패치(RPL-56)와 충돌 가능.
 - 관련: `carelog-schedule-empty-state-plan.md` §8 조건과 같이 본다.
 - 관련: `carelog-schedule-empty-state-plan.md` §8 조건 1~3과 같이 본다.
 
