@@ -22,7 +22,7 @@ type StateViewLinkRenderProps = {
 
 type StateViewLinkAction = {
   label: React.ReactNode;
-  /** 같은 앱 경로만 허용(`/`로 시작). 외부 URL·`//`·스킴은 타입과 런타임에서 모두 거부된다. */
+  /** 같은 앱 경로만 허용(`/`로 시작). 외부 URL·스킴은 타입에서 거부된다. `//`로 시작하는 값은 타입을 통과하므로 런타임에서만 거부된다. */
   href: `/${string}`;
   /** 없으면 `<a href>`로 그린다. 제품 라우터 Link를 쓰려면 render로 넘긴다. */
   render?: (props: StateViewLinkRenderProps) => React.ReactElement;
@@ -56,6 +56,10 @@ type ResolvedAction =
  */
 function resolveAction(action: StateViewAction | undefined, field: string): ResolvedAction | null {
   if (!action) return null;
+  if (action.href === undefined && typeof action.onClick !== 'function') {
+    console.error(`[StateView] ${field} 에 href 또는 onClick이 없어 행동을 그리지 않았습니다.`);
+    return null;
+  }
   if (action.href !== undefined) {
     if (!isSameAppHref(action.href)) {
       console.error(`[StateView] ${field}.href 가 같은 앱 경로(/ 로 시작)가 아니어서 행동을 그리지 않았습니다.`);

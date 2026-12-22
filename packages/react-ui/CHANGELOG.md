@@ -2,17 +2,17 @@
 
 이 패키지의 버전은 Foundation 계약 버전(v1.0.0)과 다른 축입니다. 각 항목에 기준 Foundation 버전을 함께 적습니다.
 
-## 0.3.0 (게시 후보, 미게시)
+## 0.3.0 (게시 후보, 작성 시점 기준 미게시)
 
-- **상태:** 후보입니다. `package.json` 버전은 0.3.0이지만 게시(태그·publish·가시성)는 아직 하지 않았고 별도 Owner Gate입니다.
+- **상태:** 작성 시점 기준 미게시 후보입니다. `package.json` 버전은 0.3.0이지만 게시(태그·publish·가시성)는 아직 하지 않았고 별도 Owner Gate입니다.
 
 ### 추가
 
 - `StateView`(타입 `StateViewProps`, `StateViewAction`, `StateViewLinkAction`, `StateViewLinkRenderProps`): 로딩·빈 화면·오류를 "현재 상태 + 설명 + 다음 행동 1개" 한 형식으로 보여주는 Pattern 후보. `kind`, `title`은 필수이고 문구는 제품이 넘깁니다. 행동은 `action`(항상 primary 1개)과 `secondaryAction`(ghost)이며 loading에서는 그리지 않습니다. loading은 `role="status"`·`aria-live="polite"`(`aria-busy`는 쓰지 않으며, 필요하면 제품의 내용 컨테이너에 둡니다), error는 `role="alert"`(포커스를 옮기지 않음)이며 스피너는 reduced motion에서 멈춥니다.
-- `StateView` 행동이 **같은 앱의 링크**도 될 수 있습니다: `{ label, href: '/경로' }`. 기본은 `<a href>`이고, 제품 라우터 링크를 쓰려면 `render={(props) => <Link to={props.href} {...}>…</Link>}`로 넘깁니다. `render`는 `href`, `className`, `children`, `data-slot`을 받으며 aria-label·data-*는 제품이 render 안에서 붙입니다. 패키지는 라우터에 의존하지 않습니다.
+- `StateView` 행동이 **같은 앱의 링크**도 될 수 있습니다: `{ label, href: '/경로' }`. 기본은 `<a href>`이고, 제품 라우터 링크를 쓰려면 `render={(props) => <Link {...props} to={props.href} />}`로 넘깁니다. `render`는 `href`, `className`, `children`, `data-slot`을 받으며 aria-label·data-*는 제품이 render 안에서 붙입니다. 패키지는 라우터에 의존하지 않습니다.
   - `href`는 `/`로 시작하는 같은 앱 경로만 허용합니다(쿼리·해시 허용). `//`, 역슬래시, 공백·제어·비가시 문자, 스킴(`javascript:`, `https:` 등), 빈 문자열, 문자열이 아닌 값은 거부합니다.
-  - 거부된 행동은 그리지 않고 `console.error`로 필드 이름(`action.href`, `secondaryAction.href`)만 알립니다. 값은 출력하지 않으며 화면은 throw로 깨지지 않습니다.
-  - 타입 수준에서는 `onClick`과 `href` 동시 사용, 외부 URL을 거부합니다. `//`로 시작하는 값은 `/${string}` 타입에 들어가므로 타입이 아니라 런타임 검사가 막습니다.
+  - 유효하지 않은 행동(href도 onClick도 올바르지 않은 경우 포함)은 그리지 않고 `console.error`로 필드 이름(`action`, `action.href`, `secondaryAction.onClick` 등)만 알립니다. 값은 출력하지 않으며 화면은 throw로 깨지지 않습니다.
+  - 타입 수준에서는 `onClick`과 `href` 동시 사용, 외부 URL을 거부합니다. `//`로 시작하는 값은 `/${string}` 타입을 통과하므로 런타임에서만 거부됩니다.
   - target, 새 탭, download, 외부 링크 옵션은 없습니다.
 - 링크는 Button md와 같은 높이·패딩·글자·focus-visible 스타일을 씁니다(내부 공유 클래스 `buttonClassName`, 공개 API 아님).
 
@@ -25,20 +25,32 @@
 
 ### Migration (제품이 올릴 때 할 일)
 
-- **제품이 정의해야 할 변수** (대체값 없이 쓰면 제품 기준 값이 보장되지 않습니다):
+- **대체값이 실제로 바꾸는 것 (검수 실측, 변수 미정의 상태, Tailwind 4.3.3, Chrome):**
+  - Button md: Finance 24px → 44px, Carelog 21px → 44px. 제품 기준 높이는 Finance 48px, Carelog 44px이다.
+  - Button sm: Finance 20px → 36px, Carelog 19px → 36px.
+  - Input: Finance 26px → 44px, Carelog 23px → 44px.
+  - Badge·StatusNotice: 배경이 투명하고 글자색은 상속되던 상태에서, 상태색(`--color-status-*`의 대체 변수)이 적용된다.
+  - 즉 변수를 정의하지 않으면 Button·Input은 현재보다 커지고, Badge·StatusNotice 색이 나타난다. "Finance 48px 대비 4px 작다"는 제품 기준 높이 48px과 대체값 44px을 비교한 값일 뿐, 0.2.0 대비 축소를 뜻하지 않는다.
+- **정의해야 할 변수** (대체값 없이 쓰면 제품 기준 값이 보장되지 않습니다):
 
 | 변수 | Carelog 값 | Finance 값 | 현재 제품 상태(origin/dev, 읽기 확인) |
 |---|---|---|---|
-| `--layout-control-height` | 44px | 48px | 두 제품 모두 없음 → 대체 44px 적용. **Finance는 4px 작게 보입니다** |
+| `--layout-control-height` | 44px | 48px | 이름 없음. 두 제품 모두 `:root`에 `--control-h`(Carelog 44px, Finance 48px)를 정의 |
 | `--size-control-small` | 36px | 36px | 두 제품 모두 없음 |
 | `--motion-duration-short` | 120ms | 120ms | Finance에만 있음, Carelog에는 없음 |
 | `--color-status-danger-fg` | `#c42336`(light) | `#c42336`(light) | 두 제품 모두 없음 → 대체 `--destructive` |
 | `--color-status-{danger,info,success,warning,neutral}-{fg,bg}` | theme 파일 값 | theme 파일 값 | 두 제품 모두 `status-*` 이름 없음(`--color-danger-bg` 등 다른 이름). 대체값 사용 |
 
+- **`--layout-control-height` 연결 방법 (제안):** 제품 `globals.css`의 `:root`에 `--layout-control-height: var(--control-h);` 한 줄을 추가한다. 두 제품 모두 `:root`에 `--control-h`를 이미 정의하므로 제품 값(Carelog 44px, Finance 48px)이 그대로 유지된다. 이 방법은 제품 globals.css에서 `--control-h` 존재를 직접 확인한 뒤에만 쓴다(확인 시점: origin/dev).
 - **0.1.0 → 0.3.0:** 0.1.0은 Card만 있으므로 StateView·Button 변경과 무관합니다. 버전 핀만 `0.3.0`으로 바꾸고, 위 변수를 제품 Theme에 정의한 뒤 시각 회귀를 확인합니다. Card 본문은 0.1.0과 같습니다.
-- **0.2.0 → 0.3.0:** 0.2.0 사용처는 Button·Input 높이가 대체값으로 바뀌는지 확인합니다. 제품 Theme이 `--layout-control-height`를 정의하면 0.2.0과 같습니다. 정의하지 않으면 Finance는 48px이 44px로 줄어듭니다.
+- **0.2.0 → 0.3.0:** 0.2.0 사용처는 Button·Input 높이와 Badge·StatusNotice 색이 대체값으로 바뀌는지 확인합니다. 제품이 `--layout-control-height`(위 연결 방법)와 상태색 변수를 정의하면 0.2.0과 같습니다. 정의하지 않으면 위 실측 차이가 나타납니다.
+- **업그레이드 절차 (버전 올림 공통):**
+  1. 제품 `package.json`의 `@ranikun-labs/react-ui`를 `0.3.0` 정확 버전으로 고정한다(`^` 없음).
+  2. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude`에 `'@ranikun-labs/react-ui@0.3.0': true`를 명시하고, 이전 버전 항목은 필요 없으면 뺀다.
+  3. `pnpm install`로 lockfile을 갱신하고, lockfile diff에 `@ranikun-labs/react-ui@0.3.0` integrity가 들어갔는지 확인한다.
+  4. 위 변수 정의 후 시각 회귀(Button·Input 높이, Badge·StatusNotice 색)를 확인한다.
 - **theme-bridge.css를 쓰지 않는 제품:** `--color-*`와 `type-*` 유틸리티를 제품 `@theme`/`@utility`에서 직접 정의해야 합니다. 현재 두 제품은 `type-page-title` ~ `type-meta`, `type-label` 등 `@utility`를 자체로 정의합니다(Carelog는 추가로 `summary-clamp`, `agenda-row-stack`). `bg-primary`, `text-foreground`, `rounded-control`, `bg-control`, `text-text-disabled`, `border-text-secondary`, `bg-brand-subtle`, `text-brand-deep` 등은 제품 `@theme inline`에 해당 토큰이 있어야 합니다. 빠지면 해당 클래스는 아무 스타일도 내지 않습니다(대체값으로 막을 수 없는 유틸 누락).
-- **되돌리는 법:** 제품 `package.json`의 `@ranikun-labs/react-ui`를 `0.2.0`(또는 `0.1.0`) 정확 버전으로 되돌립니다. 이 패키지는 0.2.0 이전 버전을 레지스트리에서 지우지 않으므로 핀 복귀로 되돌릴 수 있습니다(게시 후 레지스트리 조작은 하지 않습니다).
+- **되돌리는 법:** 핀·lockfile·새 export(`StateView` 등)를 쓴 제품 코드를 함께 되돌립니다. 즉 제품 `package.json`을 `0.2.0`(또는 `0.1.0`) 정확 버전으로 낮추고 lockfile을 다시 만들며, `StateView`를 import한 코드는 제거하거나 0.2.0 이전 구성으로 되돌립니다. `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude` 항목도 함께 되돌립니다. 레지스트리 보존: 이 저장소 정책은 게시된 버전을 삭제하지 않는 것이며, 현재 0.3.0 존재 여부는 이 작업에서 확인하지 않았습니다(미확인).
 
 ## 0.2.0 (private 게시 2026-12-21)
 
