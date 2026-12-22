@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Design Playground · 공통 이메일 템플릿 미리보기</title>
+<style>
+/* 정적 미리보기 한 장. 외부 CDN·웹폰트 없음. out/manifest.js(build 결과)를 읽는다. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,'Noto Sans KR',sans-serif;background:#f2f4f6;color:#333d4b;font-size:15px;line-height:24px}
+header{padding:24px 24px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:22px;line-height:30px;letter-spacing:-.44px;margin:0;color:#191f28}
+.sub{margin:6px 0 0;color:#4e5968;font-size:14px}
+main{max-width:1280px;margin:0 auto;padding:12px 24px 48px}
+.panel{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:16px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 16px}
+label{display:block;font-size:13px;font-weight:600;color:#4e5968;margin-bottom:6px}
+select,button{font:inherit;font-size:14px;border:1px solid #d1d6db;border-radius:10px;padding:8px 10px;background:#fff;color:#191f28;min-height:40px;width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{width:auto;min-width:72px}
+.seg button[aria-pressed="true"]{background:#191f28;color:#fff;border-color:#191f28}
+.meta{font-size:13px;color:#5b6673;margin:8px 0 0}
+.frames{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:960px){.frames{grid-template-columns:375px 1fr}}
+.frame-box{background:#fff;border-radius:16px;padding:16px;overflow:hidden}
+.frame-box h2{font-size:14px;margin:0 0 10px;color:#191f28}
+iframe{border:1px solid #e5e8eb;border-radius:12px;width:100%;background:#f2f4f6}
+.frame-375 iframe{width:375px;height:760px;max-width:100%}
+.frame-desk iframe{width:100%;height:760px}
+pre{white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:14px;line-height:22px;background:#f7f8fa;border-radius:12px;padding:16px;margin:0;color:#191f28}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{border:1px solid #e5e8eb;border-radius:12px;padding:14px 16px;font-size:14px;line-height:22px}
+.card b{display:block;color:#191f28;margin-bottom:4px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:6px}
+.badge{display:inline-block;font-size:12px;line-height:18px;border-radius:6px;padding:0 6px;background:#e9ecef;color:#4e5968;margin-left:6px}
+.badge.ok{background:#d9f1ef;color:#00605c}
+.badge.cand{background:#f2f4f6;color:#333d4b;border:1px dashed #8b95a1}
+a{color:#191f28}
+.notice{font-size:13px;color:#5b6673;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<h1>Email Design Playground</h1>
+<p class="sub">공통 이메일 템플릿 1개를 제품 프로필로 바꿔 보는 정적 미리보기입니다. Minimal은 기존 시안, Premium은 브랜드 면을 더한 개선안입니다. 실제 메일 클라이언트 수신 결과가 아니라 브라우저 렌더링입니다. 최종 시각 승인은 Owner 몫입니다.</p>
+</header>
+<main>
+<section class="panel" aria-label="선택">
+<div class="controls">
+<div><label for="product">제품</label><select id="product"></select></div>
+<div><label for="type">이메일 유형</label><select id="type"></select></div>
+<div><label for="locale">언어</label><select id="locale"><option value="ko">한국어 (ko)</option><option value="en">English (en)</option></select></div>
+<div><label>시안 변형</label><div class="seg" id="variant"><button type="button" data-v="minimal" aria-pressed="true">Minimal</button><button type="button" data-v="premium" aria-pressed="false">Premium</button></div></div>
+<div><label>미리보기 테마</label><div class="seg" id="theme"><button type="button" data-v="light" aria-pressed="true">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button></div></div>
+<div><label>보기</label><div class="seg" id="view"><button type="button" data-v="both" aria-pressed="true">모바일·데스크톱</button><button type="button" data-v="text" aria-pressed="false">Plain Text</button></div></div>
+</div>
+<p class="meta" id="status"></p>
+</section>
+
+<section class="panel" id="preview-panel" aria-label="미리보기">
+<div class="frames" id="frames"></div>
+<div id="text-panel" hidden><pre id="text-body"></pre></div>
+</section>
+
+<section class="panel" aria-label="발송용 HTML 후보">
+<h2 style="font-size:16px;margin:0 0 8px;color:#191f28">발송용 HTML 후보와 Plain Text 파일</h2>
+<p class="meta">이 링크는 build 결과 파일입니다. 실제 발송 연동은 아직 없습니다(SES 담당 인계 전).</p>
+<p class="meta" id="file-links"></p>
+</section>
+
+<section class="panel" aria-label="구조">
+<h2 style="font-size:16px;margin:0 0 12px;color:#191f28">공통 템플릿과 제품 프로필의 구조</h2>
+<div class="cols">
+<div class="card"><b>공통 템플릿 (1개)</b>Email Foundation, Layout, Brand Header, Typography·간격, 인증번호, CTA(+Outlook VML), 보안 안내, 푸터, 내용 패턴. 모든 제품이 같은 코드를 쓴다.</div>
+<div class="card"><b>제품 프로필 (제품마다 값만)</b>서비스명, 브랜드 색(light·dark), 상태(정본·후보), 근거 경로. 파일: <code>brands.mjs</code></div>
+<div class="card"><b>유형별 콘텐츠 (ko·en)</b>제목·본문·안내 문구와 변수 스키마. 파일: <code>content.mjs</code></div>
+<div class="card"><b>출력</b>HTML과 Plain Text를 같은 정보로 만든다. Plain Text는 기존 발송을 대체하지 않는 짝이다.</div>
+</div>
+</section>
+</main>
+<script src="out/manifest.js"></script>
+<script src="out/premium-preview/manifest.js"></script>
+<script>
+(function () {
+  var B = window.EMAIL_BUILD;
+  var state = { theme: "light", view: "both", variant: "minimal" };
+  var PREM = window.EMAIL_BUILD_PREMIUM ? window.EMAIL_BUILD_PREMIUM.items : {};
+  var $ = function (id) { return document.getElementById(id); };
+  var typeLabels = { "verify-code": "이메일 인증 (인증번호)", "verify-link": "이메일 인증 (링크)", welcome: "가입 환영", "beta-invite": "베타 초대", "security-alert": "보안 알림 (새 기기 로그인)", notice: "일반 알림·리마인더" };
+
+  Object.keys(B.products).forEach(function (id) {
+    var p = B.products[id];
+    var o = document.createElement("option");
+    o.value = id;
+    o.textContent = p.name.ko + " (" + (p.colorStatus === "정본" ? "색 정본" : "색 후보") + ")";
+    $("product").appendChild(o);
+  });
+  B.types.forEach(function (t) {
+    var o = document.createElement("option");
+    o.value = t;
+    o.textContent = typeLabels[t] || t;
+    $("type").appendChild(o);
+  });
+
+  function current() {
+    var key = $("product").value + "|" + $("type").value + "|" + $("locale").value;
+    if (state.variant === "premium" && PREM[key]) return PREM[key];
+    return B.items[key];
+  }
+
+  // 다크 미리보기: 브라우저 OS 설정을 바꿀 수 없으므로 prefers-color-scheme 블록만 전부 적용한다.
+  function htmlFor(item) {
+    if (state.theme !== "dark") return item.html;
+    return item.html.replace("@media (prefers-color-scheme: dark){", "@media all{");
+  }
+
+  function render() {
+    var item = current();
+    var p = B.products[$("product").value];
+    var status = "시안: " + (state.variant === "premium" ? "Premium (그래픽 행, 후보)" : "Minimal") + " · 제품 색: " + (p.colorStatus) + " · 서비스명: " + p.nameStatus + " (" + p.colorBasis + ")";
+    $("status").textContent = status + " · 제목: " + item.subject;
+    $("file-links").innerHTML = "";
+    var a = document.createElement("a");
+    // minimal 항목의 file은 out/ 기준 상대 경로다(manifest 바이트 동일 유지). premium 항목은 out/ 접두를 이미 가진다.
+    var pathOf = function (f) { return f.indexOf("out/") === 0 ? f : "out/" + f; };
+    a.href = pathOf(item.file); a.textContent = pathOf(item.file); a.target = "_blank";
+    var b = document.createElement("a");
+    b.href = pathOf(item.textFile); b.textContent = pathOf(item.textFile); b.target = "_blank";
+    $("file-links").appendChild(a);
+    $("file-links").appendChild(document.createTextNode("  ·  "));
+    $("file-links").appendChild(b);
+
+    if (state.view === "text") {
+      $("frames").hidden = true;
+      $("text-panel").hidden = false;
+      $("text-body").textContent = item.text;
+      return;
+    }
+    $("frames").hidden = false;
+    $("text-panel").hidden = true;
+    $("frames").innerHTML = "";
+    ["375", "desk"].forEach(function (k) {
+      var box = document.createElement("div");
+      box.className = "frame-box frame-" + k;
+      var h = document.createElement("h2");
+      h.textContent = k === "375" ? "모바일 375px" : "데스크톱 (폭 100%)";
+      var f = document.createElement("iframe");
+      f.setAttribute("title", (k === "375" ? "모바일" : "데스크톱") + " 미리보기");
+      f.srcdoc = htmlFor(item);
+      box.appendChild(h);
+      box.appendChild(f);
+      $("frames").appendChild(box);
+    });
+  }
+
+  function bindSeg(id, key) {
+    document.querySelectorAll("#" + id + " button").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state[key] = btn.getAttribute("data-v");
+        document.querySelectorAll("#" + id + " button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === btn)); });
+        render();
+      });
+    });
+  }
+  bindSeg("theme", "theme");
+  bindSeg("variant", "variant");
+  bindSeg("view", "view");
+  ["product", "type", "locale"].forEach(function (id) { $(id).addEventListener("change", render); });
+  $("product").value = "devai";
+  $("type").value = "verify-code";
+  render();
+})();
+</script>
+</body>
+</html>

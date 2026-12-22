@@ -1,0 +1,173 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사용 가이드 | Dev AI</title><style>
+@font-face{font-family:"Pretendard Variable";src:url("../../responsive/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+:root{
+/* DS semantic 이름에 Dev AI 후보 색을 연결 (최종 승인 전) */
+--color-bg-page:#f6f6f1;--color-surface-card:#fff;--color-surface-inset:#f6f6f1;
+--color-text-strong:#172520;--color-text-body:#172520;--color-text-secondary:#53645c;
+--color-line-divider:#dce3dc;--color-brand-strong:#216247;--color-brand-deep:#162e25;--color-brand-subtle:#e0f4a5;--color-brand-on-strong:#fff;
+--color-status-warning-fg:#8a4b12;--color-focus:var(--color-brand-strong);
+--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-20:20px;--space-24:24px;--space-32:32px;--space-40:40px;--space-48:48px;
+--radius-control:10px;--radius-card:16px;--radius-full:999px;--touch-min:44px;--control-height:48px;--motion-duration-short:120ms}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-body);font:400 16px/27px "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}p,li,dd{text-wrap:pretty}ul,ol{list-style:none}a{color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1056px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:16px;top:-60px;z-index:9;background:var(--color-brand-deep);color:#fff;padding:10px 16px;border-radius:var(--radius-control)}.skip:focus{top:8px}
+.t-label{font-size:13px;line-height:18px;font-weight:600;color:var(--color-text-secondary)}
+.t-sup{font-size:14px;line-height:22px;color:var(--color-text-secondary)}
+.chev{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--color-surface-card);border-radius:var(--radius-card)}
+.link{display:inline-flex;align-items:center;min-height:var(--touch-min);font-weight:600;color:var(--color-brand-strong);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+/* 머리 */
+.top{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:800;font-size:18px;color:var(--color-brand-deep);text-decoration:none}
+.logo i{width:20px;height:20px;border-radius:50%;background:var(--color-brand-subtle);box-shadow:inset 0 0 0 5px var(--color-brand-deep)}
+.top nav{display:flex;gap:4px}.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:15px;color:var(--color-text-secondary);text-decoration:none}
+.top nav a[aria-current]{color:var(--color-text-strong);font-weight:700;box-shadow:inset 0 -2px var(--color-brand-strong)}
+/* 히어로 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:end;padding-top:48px;padding-bottom:48px}
+h1{font-size:52px;line-height:60px;font-weight:800;letter-spacing:-1.4px;color:var(--color-brand-deep)}h1 span{display:block}
+.intro{margin-top:20px;max-width:480px;font-size:18px;line-height:30px}
+.doors li+li{border-top:1px solid var(--color-line-divider)}
+.doors a{display:flex;align-items:center;gap:12px;padding:16px 20px;text-decoration:none}
+.doors a>span{flex:1}.doors b{display:block;font-size:18px;line-height:26px;font-weight:700;color:var(--color-text-strong)}
+.doors .chev{color:var(--color-brand-strong)}.doors a:hover b,.toc a:hover{color:var(--color-brand-strong)}
+.now{margin-top:20px;max-width:440px;padding-left:20px;position:relative;font-size:15px;line-height:24px;font-weight:600;color:var(--color-status-warning-fg)}
+.now:before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;border:2px solid}
+/* 오가는 길 */
+.relay{background:var(--color-brand-deep);color:#fff;border-radius:24px;padding:40px}
+.relay h2{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.48px}
+.relay>p{margin-top:8px;max-width:760px;color:var(--color-line-divider)}
+.path{display:grid;grid-template-columns:1fr 1fr 236px;margin-top:40px}
+.path li{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:48px auto;align-content:start;row-gap:16px}
+.disc{width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 2px #fff}
+.two .disc{background:#fff}.three .disc{background:var(--color-brand-subtle);box-shadow:none}
+.who{grid-column:1/-1;grid-row:2;padding-right:24px}.who h3{font-size:18px;line-height:26px;font-weight:700}.three h3{color:var(--color-brand-subtle)}
+.who p{margin-top:4px;font-size:15px;line-height:24px;color:var(--color-line-divider)}
+.way{grid-column:2;grid-row:1;padding:0 12px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;line-height:18px;text-align:center}
+.way span{display:block;position:relative;color:#fff}
+.way .go{padding-bottom:4px;border-bottom:2px solid #fff}.way .back{padding-top:4px;border-top:2px solid var(--color-brand-subtle);color:var(--color-brand-subtle)}
+.way span:after{content:"";position:absolute;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0}
+.way .go:after{right:0;bottom:-5px;transform:rotate(45deg)}.way .back:after{left:0;top:-5px;transform:rotate(-135deg)}
+/* 본문 */
+.guide{display:grid;grid-template-columns:200px minmax(0,720px);justify-content:space-between;padding-top:48px}
+.toc{position:sticky;top:32px;align-self:start}.toc p{padding:0 0 8px 16px}
+.toc ul{border-left:2px solid var(--color-line-divider)}
+.toc a{display:flex;align-items:center;min-height:44px;padding-left:14px;font-size:15px;line-height:20px;color:var(--color-text-secondary);text-decoration:none}
+.toc a[aria-current]{margin-left:-2px;border-left:4px solid var(--color-brand-strong);font-weight:700;color:var(--color-text-strong)}
+.topicbar{display:none}
+section{padding-bottom:80px;scroll-margin-top:32px}
+section h2{font-size:32px;line-height:40px;font-weight:700;letter-spacing:-.7px;color:var(--color-brand-deep)}
+section h2:focus{outline:none}
+.lead{margin-top:12px;max-width:620px}
+section h3{font-size:18px;line-height:26px;font-weight:700;letter-spacing:-.18px;margin:40px 0 12px}
+.can{display:grid;grid-template-columns:1fr 1fr;margin-top:24px}
+.can>div{padding:24px}.can>div+div{border-left:1px solid var(--color-line-divider)}
+.can h3{margin:0 0 12px}.can li{position:relative;padding:6px 0 6px 24px;font-size:15px;line-height:24px}
+.can li:before{content:"";position:absolute;left:2px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--color-brand-strong)}
+.can .no li:before{background:none;border:2px solid var(--color-status-warning-fg)}
+.can small{display:block;font-size:13px;line-height:18px;color:var(--color-status-warning-fg)}
+.steps{counter-reset:s}.steps li{counter-increment:s;position:relative;min-height:32px;padding:3px 0 24px 48px}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--color-brand-deep);color:#fff;font-size:14px;line-height:32px;font-weight:700;text-align:center}
+.steps li:not(:last-child):after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--color-line-divider)}
+.plan li:before{background:var(--color-surface-card);color:var(--color-brand-strong);box-shadow:inset 0 0 0 2px}
+.steps .later:before{background:var(--color-bg-page);color:var(--color-status-warning-fg);box-shadow:inset 0 0 0 2px}
+.steps em{font-style:normal;font-size:13px;line-height:18px;font-weight:600;color:var(--color-status-warning-fg);margin-left:8px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:var(--control-height);margin-top:12px;padding:0 16px 0 20px;border-radius:var(--radius-control);background:var(--color-brand-strong);color:var(--color-brand-on-strong);font-weight:600;text-decoration:none;transition:background var(--motion-duration-short) ease-out}.btn:hover{background:var(--color-brand-deep)}
+.asks{display:grid;gap:20px}.asks li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}.asks .t-label{padding-top:18px}
+.bubble{background:var(--color-surface-card);border-radius:16px 16px 4px 16px;padding:14px 20px;color:var(--color-text-strong)}
+.dev .bubble{background:var(--color-brand-deep);color:#fff}
+.tips{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.tips li{padding:16px 0;border-top:1px solid var(--color-line-divider);font-weight:600;line-height:24px}.tips span{display:block;font-size:14px;line-height:22px;font-weight:400;color:var(--color-text-secondary)}
+.feat{margin-top:24px;padding:4px 24px}.feat>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:20px 0}.feat>div+div{border-top:1px solid var(--color-line-divider)}
+.feat dt{font-size:18px;line-height:27px;font-weight:700}.feat q{display:block;margin-top:4px;color:var(--color-brand-strong);font-weight:500;quotes:"“" "”"}
+.tag{display:inline-block;font-size:14px;line-height:20px;font-weight:600;color:var(--color-status-warning-fg);margin-top:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px}
+.tabs button{min-height:48px;border:0;border-radius:var(--radius-control);background:var(--color-surface-card);font-family:inherit;font-size:16px;line-height:24px;font-weight:500;color:var(--color-text-secondary);cursor:pointer}
+.tabs [aria-selected=true]{background:var(--color-brand-subtle);box-shadow:inset 0 0 0 2px var(--color-brand-strong);font-weight:700;color:var(--color-brand-deep)}
+.panel{margin-top:8px;padding:24px}.panel .steps{margin-top:24px}.panel>p{font-weight:600}
+.faq{padding:4px 24px}.faq details+details{border-top:1px solid var(--color-line-divider)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:12px 0;font-weight:600;line-height:24px;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker,.topicbar summary::-webkit-details-marker{display:none}
+summary .chev{transform:rotate(90deg);color:var(--color-text-secondary)}[open]>summary .chev{transform:rotate(-90deg)}
+.faq details p{padding:0 32px 20px 0;color:var(--color-text-secondary)}
+.note{margin-top:12px}
+.facts{margin-top:24px}.facts>div{display:grid;grid-template-columns:144px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--color-line-divider)}.facts dt{font-weight:700}
+footer{border-top:1px solid var(--color-line-divider)}footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding-top:20px;padding-bottom:32px;font-size:14px}footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--color-text-secondary)}
+@media(max-width:899px){
+.hero{grid-template-columns:1fr;gap:24px;padding-top:24px;padding-bottom:32px}
+.intro,.now{max-width:620px}
+.guide{display:block;padding-top:0}.guide main,.body{max-width:720px;margin:0 auto}.toc{display:none}
+.topicbar{display:block;position:sticky;top:0;z-index:5;margin:16px -16px 32px;background:var(--color-bg-page);border-bottom:1px solid var(--color-line-divider)}
+.topicbar summary{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;cursor:pointer;list-style:none}.topicbar b{flex:1;font-weight:700}
+.topicbar ul{padding:0 16px 12px}.topicbar li a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--radius-control);text-decoration:none}.topicbar li a[aria-current]{background:var(--color-brand-subtle);font-weight:700}
+section{scroll-margin-top:80px;padding-bottom:64px}
+}
+@media(max-width:699px){
+.top{height:56px}.top nav{margin-right:-8px}.top nav a{padding:0 8px}
+h1{font-size:36px;line-height:44px;letter-spacing:-1px}.intro{margin-top:12px;font-size:16px;line-height:26px}.now{margin-top:16px}
+.doors a{padding:14px 16px}
+.relay{padding:28px 20px;border-radius:16px}.relay h2{font-size:22px;line-height:30px}
+.path{display:block;margin-top:28px}.path li{grid-template-columns:32px minmax(0,1fr);column-gap:16px;row-gap:0;grid-template-rows:auto}
+.disc{width:32px;height:32px}.who{grid-column:2;grid-row:1;padding:3px 0 0}
+.way{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:flex-start;gap:20px;padding:12px 0 12px 8px;text-align:left;margin:0}
+.way .go,.way .back{border:0;padding:12px 0 12px 20px;border-left:2px solid #fff}.way .back{border-color:var(--color-brand-subtle)}
+.way .go{padding-left:14px}.way .back{padding-left:14px}
+.way .go:after{left:-6px;right:auto;bottom:0;transform:rotate(135deg)}.way .back:after{left:-6px;top:0;transform:rotate(-45deg)}
+section h2{font-size:24px;line-height:32px;letter-spacing:-.48px}section h3{margin-top:32px}
+.can{grid-template-columns:1fr}.can>div{padding:20px}.can>div+div{border-left:0;border-top:1px solid var(--color-line-divider)}
+.asks li{grid-template-columns:1fr;gap:4px}.asks .t-label{padding-top:0}.bubble{padding:14px 16px}
+.tips{grid-template-columns:1fr}.feat,.faq{padding:4px 20px}.feat>div{grid-template-columns:1fr;gap:4px}
+.panel{padding:20px}.facts>div{grid-template-columns:1fr;gap:4px}.btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="wrap top"><a class="logo" href="/"><i aria-hidden="true"></i>Dev AI</a><nav aria-label="제품"><a href="/guide" aria-current="page">사용 가이드</a><a href="/connect">AI 연결</a></nav></header>
+<main id="main" tabindex="-1" class="wrap" style="outline:none">
+<div class="hero"><div><h1><span>Dev AI와 </span><span>일하는 방법</span></h1><p class="intro">Dev AI는 업무 방법을 안내하고, 실제 작업은 연결한 AI가 해요. 필요한 부분부터 읽어 보세요.</p><p class="now">네 기능은 V0.1 출시 예정이에요. 지금은 연결할 수 없어요. 연결 방법만 미리 볼 수 있어요.</p></div>
+<ul class="card doors" aria-label="나에게 맞는 안내"><li><a href="#general"><span><b>일반 업무에 쓰려고 해요</b><span class="t-sup">보고서, 글 다듬기, 회의 메모 요청 예시</span></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li><li><a href="#developer"><span><b>개발에 쓰려고 해요</b><span class="t-sup">Remote MCP 연결 순서와 개발 요청 예시</span></span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li></ul></div>
+<div class="relay"><h2>Dev AI는 따로 여는 앱이 아니에요.</h2><p>평소 쓰는 AI에 연결해 두면, 그 AI가 필요할 때 Dev AI에게 업무 방법을 물어보고 답을 참고해 일해요.</p>
+<ol class="path"><li><span class="disc" aria-hidden="true"></span><div class="who"><h3>나</h3><p>요청하고, 결과를 확인하고, 최종 판단을 해요.</p></div><div class="way"><span class="go">요청</span><span class="back">결과</span></div></li>
+<li class="two"><span class="disc" aria-hidden="true"></span><div class="who"><h3>연결한 AI</h3><p>안내를 참고해 문서 작성·정리·구현을 해요.</p></div><div class="way"><span class="go">방법 질문</span><span class="back">방법 안내</span></div></li>
+<li class="three"><span class="disc" aria-hidden="true"></span><div class="who"><h3>Dev AI</h3><p>업무 지식, 진행 순서, 확인 기준을 안내해요.</p></div></li></ol></div>
+<div class="guide"><nav class="toc" aria-label="가이드 주제"><p class="t-label">가이드 주제</p><ul><li><a href="#start" data-topic="start" aria-current="location">시작하기</a></li><li><a href="#general" data-topic="general">일반 사용자</a></li><li><a href="#developer" data-topic="developer">개발자</a></li><li><a href="#features" data-topic="features">기능별 설명·요청 예시</a></li><li><a href="#connect" data-topic="connect">AI별 연결</a></li><li><a href="#support" data-topic="support">지원 범위·오류 해결</a></li><li><a href="#privacy" data-topic="privacy">개인정보·고객 지원</a></li></ul></nav>
+<div class="body"><details class="topicbar"><summary><span class="t-label">읽는 중</span><b id="cur">시작하기</b><span class="t-label">주제 이동</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></summary><nav aria-label="가이드 주제 이동"><ul><li><a href="#start" data-topic="start" aria-current="location">시작하기</a></li><li><a href="#general" data-topic="general">일반 사용자</a></li><li><a href="#developer" data-topic="developer">개발자</a></li><li><a href="#features" data-topic="features">기능별 설명·요청 예시</a></li><li><a href="#connect" data-topic="connect">AI별 연결</a></li><li><a href="#support" data-topic="support">지원 범위·오류 해결</a></li><li><a href="#privacy" data-topic="privacy">개인정보·고객 지원</a></li></ul></nav></details>
+<section id="start" aria-labelledby="h-start"><h2 id="h-start">시작하기</h2><p class="lead">지금은 읽고 준비하는 단계예요. 접수 일정부터 확인해 두세요.</p>
+<div class="card can"><div><h3>지금 할 수 있어요</h3><ul><li>AI별 연결 방법 미리 보기</li><li>기능 설명과 요청 예시 읽기</li><li>베타 접수 일정 확인하기</li></ul></div><div class="no"><h3>아직 할 수 없어요</h3><ul><li>네 기능 사용<small>V0.1 출시 예정</small></li><li>Claude와 다른 AI 연결<small>연결 검증 예정</small></li><li>로그인과 가입<small>준비 중</small></li><li>베타 신청<small>접수 전</small></li></ul></div></div>
+<h3>시작 순서</h3><ol class="steps"><li>베타 신청 안내에서 접수 일정을 확인해요.<br><a class="btn" href="/beta">베타 신청 안내<svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></a></li><li class="later">평소 쓰는 AI에 Dev AI를 연결해요.<em>준비 중</em></li><li class="later">첫 요청을 보내요.<em>준비 중</em></li></ol></section>
+<section id="general" aria-labelledby="h-general"><h2 id="h-general">일반 사용자</h2><p class="lead">설치나 코드는 필요 없어요. 지금 안내하는 범위는 보고서 정리, 한국어 다듬기, 회의 메모 보고 정리예요.</p>
+<h3>이렇게 요청해요</h3><ul class="asks"><li><span class="t-label">보고서 정리</span><p class="bubble">이 보고서를 결론과 핵심부터 정리해 줘. 근거와 남은 확인 사항은 아래에 나눠 줘.</p></li><li><span class="t-label">한국어 다듬기</span><p class="bubble">이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘. 전문 용어와 숫자는 그대로 둬.</p></li><li><span class="t-label">회의 메모 보고 정리</span><p class="bubble">이 회의 메모를 보고 형식에 맞춰 정리해 줘. 결론, 결정 사항, 다음 할 일 순서로 써 줘.</p></li></ul>
+<h3>요청할 때 챙길 네 가지</h3><ul class="tips"><li>무엇을 원하는지 먼저 써요.</li><li>자료를 함께 붙여요.</li><li>결과 형식을 정해요.</li><li>결과를 직접 확인해요.<span>숫자·이름·날짜는 원본과 대조해요.</span></li></ul></section>
+<section id="developer" aria-labelledby="h-developer"><h2 id="h-developer">개발자</h2><p class="lead">Remote MCP로 연결해요. 로컬 설치나 API 키는 필요 없어요. 코드 수정과 명령 실행은 연결한 AI가 해요.</p>
+<h3>연결되는 순서</h3><ol class="steps plan"><li>MCP 서버(커넥터) 추가에서 서버 주소를 등록해요.</li><li>브라우저에서 Dev AI에 로그인하고, 권한을 확인한 뒤 OAuth를 허용해요.</li><li>AI가 필요할 때 도구를 호출해요.</li></ol>
+<h3>이렇게 요청해요</h3><div class="dev"><ul class="asks"><li><span class="t-label">구현 전</span><p class="bubble">이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.</p></li><li><span class="t-label">작업 나누기</span><p class="bubble">이 변경을 설계, 구현, 테스트, 검수 순서로 나누고 단계마다 확인 항목을 붙여 줘.</p></li><li><span class="t-label">PR 확인</span><p class="bubble">이 PR 설명이 정해진 형식을 갖췄는지 확인할 항목을 알려 줘.</p></li></ul></div></section>
+<section id="features" aria-labelledby="h-features"><h2 id="h-features">기능별 설명·요청 예시</h2><p class="lead">Dev AI는 방법을 안내해요. 문서를 고치거나 보내는 일은 연결한 AI와 내가 해요.</p><p class="tag">네 기능 모두 V0.1 출시 예정</p>
+<dl class="card feat"><div><dt>문서 찾기</dt><dd>Dev AI에 정리된 업무 가이드와 기준 문서를 찾아 안내해요.<q>이 작업에 참고할 가이드를 찾아 줘.</q></dd></div><div><dt>작업 경로</dt><dd>어떤 방식으로 시작할지 확인하고 안내해요.<q>이 일을 어떤 방식으로 시작하면 좋을지 알려 줘.</q></dd></div><div><dt>절차</dt><dd>진행 순서와 확인 항목을 안내해요.<q>이 작업의 진행 순서와 확인 항목을 알려 줘.</q></dd></div><div><dt>검수 확인</dt><dd>결과가 정해진 형식을 갖췄는지 참고용으로 확인해요.<q>이 결과가 정해진 형식을 갖췄는지 확인해 줘.</q></dd></div></dl></section>
+<section id="connect" aria-labelledby="h-connect"><h2 id="h-connect">AI별 연결</h2><p class="lead">쓰는 AI를 골라 연결 방법을 미리 읽어 보세요.</p>
+<div class="tabs" role="tablist" aria-label="연결할 AI"><button role="tab" id="tab-c" aria-controls="p-c" aria-selected="true">Claude</button><button role="tab" id="tab-o" aria-controls="p-o" aria-selected="false" tabindex="-1">기타 AI</button></div>
+<div class="card panel" role="tabpanel" id="p-c" aria-labelledby="tab-c" tabindex="0"><p>Claude 연결은 검증 예정이에요. 서버 주소는 베타 참여 후 안내해요.</p><ol class="steps plan"><li>Claude 설정에서 커넥터 추가를 열어요.</li><li>Dev AI 서버 주소를 등록해요.</li><li>로그인과 권한 확인 화면에서 허용해요.</li><li>새 대화에서 요청 예시를 보내 Dev AI 도구가 호출되는지 직접 확인해요.</li></ol></div>
+<div class="card panel" role="tabpanel" id="p-o" aria-labelledby="tab-o" tabindex="0" hidden><p>다른 AI는 연결 검증 예정이에요. 검증이 끝나면 이곳에 단계를 추가해요.</p></div>
+<h3>연결을 지우려면</h3><p>AI 클라이언트 설정에서 연결을 지울 수 있어요. Dev AI 쪽 권한까지 해제하는 방법은 베타 참여 후 안내해요.</p><a class="link" href="/connect#disconnect">AI 연결 화면</a></section>
+<section id="support" aria-labelledby="h-support"><h2 id="h-support">지원 범위·오류 해결</h2><p class="lead">Open Beta는 운영자 승인 없이 이메일 인증 후 이용하는 방식이에요. 가입·로그인은 준비 중이에요. 연결은 Claude를 먼저 검증하고, 다른 AI는 연결 검증 예정이에요.</p>
+<h3>지금 궁금한 점</h3><div class="card faq"><details open><summary><span>기능이 동작하지 않아요.</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></summary><p>네 기능은 출시 예정이라 아직 쓸 수 없어요.</p></details><details><summary><span>Dev AI가 작업을 해 주나요?</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></summary><p>아니요. Dev AI는 방법을 안내하고, 작업은 연결한 AI가 해요.</p></details></div>
+<h3>연결이 열린 뒤 문제가 생기면</h3><div class="card faq"><details><summary><span>권한 확인 화면이 열리지 않아요.</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></summary><p>브라우저 팝업 차단을 풀고 다시 등록해 주세요.</p></details><details><summary><span>권한을 다시 허용했는데 연결이 안 돼요.</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></summary><p>AI 설정에서 Dev AI 연결을 한 번 더 눌러 주세요.</p></details><details><summary><span>AI가 Dev AI를 쓰지 않아요.</span><svg class="chev" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg></summary><p>연결이 켜져 있는지 확인하고, 요청에 ‘Dev AI로 확인해 줘’를 붙여 주세요.</p></details></div>
+<p class="t-sup note">Dev AI가 잠들어 있으면 깨어나는 데 약 2분 걸려요.</p></section>
+<section id="privacy" aria-labelledby="h-privacy"><h2 id="h-privacy">개인정보·고객 지원</h2><dl class="facts">
+<div><dt>받는 정보와 보관</dt><dd>신청할 때 받는 정보와 보관 기간은 신청 화면의 “신청 안내와 개인정보”에서 먼저 확인할 수 있어요. 보관 기간은 최대 기간이에요.</dd></div>
+<div><dt>삭제</dt><dd>삭제를 요청하면 접수 후 30일 이내에 처리하고, 더 필요 없어진 정보는 지체 없이 파기해요.</dd></div>
+<div><dt>활용과 통계</dt><dd>수집한 정보는 마케팅에 활용하지 않아요. 방문 통계는 Cloudflare Web Analytics로 집계해요. 쿠키를 쓰지 않고 개인을 식별하지 않아요.</dd></div>
+<div><dt>문의</dt><dd><a class="link" style="margin:-9px 0" href="mailto:support@ranikunlabs.com">support@ranikunlabs.com</a></dd></div></dl></section>
+</div></div></main>
+<footer><div class="wrap"><a class="logo" href="/">Dev AI</a><nav aria-label="정책"><a href="/privacy">개인정보 처리방침(초안)</a><a href="#privacy">개인정보 안내 보기</a></nav></div></footer>
+<script>
+const links=[...document.querySelectorAll('[data-topic]')],secs=[...document.querySelectorAll('section')],bar=document.querySelector('.topicbar');
+function mark(){let c=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<=140)c=s;if(innerHeight+scrollY>=document.documentElement.scrollHeight-2&&scrollY>0)c=secs.at(-1);
+links.forEach(a=>{if(a.dataset.topic===c.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});document.getElementById('cur').textContent=c.querySelector('h2').textContent}
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+links.forEach(a=>a.addEventListener('click',()=>{bar.open=false}));
+bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.open){bar.open=false;bar.querySelector('summary').focus()}});
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{const n={ArrowRight:(i+1)%2,ArrowLeft:(i+1)%2,Home:0,End:1}[e.key];if(n!==undefined){e.preventDefault();pick(tabs[n]);tabs[n].focus()}})});
+</script></body></html>

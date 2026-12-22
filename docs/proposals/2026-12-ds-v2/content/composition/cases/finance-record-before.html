@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance 판단 기록 목록·상세 — 구성 검증 시안(가상 데이터)</title>
+<style>
+/* 색·반경·컨트롤 높이: design-system main themes/theme.finance.light.css 변수 이름과 값을 옮긴 정적 사본(시안 전용) */
+:root{
+  --radius-badge:6px;--radius-control:10px;--radius-inset:12px;--radius-card:16px;
+  --color-bg-page:#f2f4f6;--color-surface-card:#fff;--color-surface-inset:#f2f4f6;
+  --color-text-strong:#191f28;--color-text-body:#333d4b;--color-text-secondary:#4e5968;--color-text-tertiary:#5b6673;
+  --color-line-divider:#e5e8eb;--color-line-control:#78838f;
+  --color-status-success-fg:#0a6b3b;--color-status-success-bg:#e5f4ec;--color-status-warning-fg:#8a4a00;--color-status-warning-bg:#fff1d6;
+  --color-status-neutral-fg:#4e5968;--color-status-neutral-bg:#e9ecef;
+  --color-brand-strong:#1d64d8;--color-brand-deep:#174fb0;--color-brand-subtle:#e8f0fd;--color-brand-on-strong:#fff;
+  --layout-control-height:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--color-bg-page);color:var(--color-text-body);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;font-size:15px;line-height:24px;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl,dd,dt{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--color-brand-deep);outline-offset:2px}
+.wrap{max-width:1136px;margin:0 auto;padding:0 16px}
+.bar{background:var(--color-surface-card);border-bottom:1px solid var(--color-line-divider)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:48px}
+.brand{font-size:16px;line-height:24px;font-weight:600;color:var(--color-text-strong)}
+.bar-note{font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
+main.wrap{padding-top:24px;padding-bottom:48px}
+.head{display:flex;flex-direction:column;gap:4px}
+h1{font-size:24px;line-height:32px;font-weight:700;color:var(--color-text-strong);letter-spacing:-0.01em}
+.meta{font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
+.label{font-size:13px;line-height:18px;font-weight:600;color:var(--color-text-secondary)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;margin-top:20px}
+/* 목록 */
+.list{display:flex;flex-direction:column;gap:12px}
+.list ol{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;flex-direction:column;gap:4px;padding:16px;min-height:48px;background:var(--color-surface-card);border-radius:var(--radius-inset)}
+.item[aria-current="true"]{background:var(--color-brand-subtle);box-shadow:inset 4px 0 0 var(--color-brand-strong)}
+.item .top{display:flex;gap:8px;align-items:center}
+.item .ttl{font-size:16px;line-height:24px;font-weight:600;color:var(--color-text-strong);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.badge{display:inline-flex;align-items:center;padding:0 8px;min-height:20px;border-radius:var(--radius-badge);font-size:13px;line-height:18px;font-weight:600;background:var(--color-status-neutral-bg);color:var(--color-status-neutral-fg);white-space:nowrap}
+.badge.warn{background:var(--color-status-warning-bg);color:var(--color-status-warning-fg)}
+.badge.ok{background:var(--color-status-success-bg);color:var(--color-status-success-fg)}
+/* 상세 */
+.detail{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dcard{background:var(--color-surface-card);border-radius:var(--radius-card);padding:20px;display:flex;flex-direction:column;gap:20px}
+.dhead{display:flex;flex-direction:column;gap:8px}
+.dhead h2{font-size:18px;line-height:26px;font-weight:700;color:var(--color-text-strong)}
+.dhead .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.block{display:flex;flex-direction:column;gap:8px}
+.reading{font-size:16px;line-height:27px;color:var(--color-text-strong);max-width:672px}
+.checks{display:flex;flex-direction:column;gap:8px}
+.checks li{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;background:var(--color-surface-inset);border-radius:var(--radius-inset)}
+.checks .q{font-size:15px;line-height:24px;color:var(--color-text-body)}
+.checks .a{font-size:14px;line-height:20px;color:var(--color-text-secondary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--layout-control-height);padding:0 20px;border-radius:var(--radius-control);font-size:16px;line-height:24px;font-weight:600}
+.btn.outline{background:var(--color-surface-card);color:var(--color-text-strong);border:1px solid var(--color-line-control)}
+.actions{display:flex}
+.actions .btn{width:100%}
+.notice{font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
+.back{display:inline-flex;align-items:center;min-height:48px;font-size:14px;line-height:20px;color:var(--color-text-secondary);text-decoration:underline;align-self:flex-start}
+@media (min-width:1024px){
+  main.wrap{padding-top:32px}
+  .panes{grid-template-columns:360px minmax(0,720px);gap:24px;align-items:start}
+  .actions .btn{width:auto}
+  .back{display:none}
+  .checks li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:start}
+  .checks .a{grid-column:1 / -1}
+}
+</style>
+</head>
+<body data-product="finance" data-mode="light">
+<header class="bar" data-region="bar"><div class="wrap"><span class="brand">Finance</span><span class="bar-note">구성 검증 시안 · 모든 기록은 가상 예시</span></div></header>
+<main class="wrap">
+  <div class="head" data-region="head">
+    <h1>판단 기록</h1>
+    <p class="meta">예시 기록 5건 · 최근 순</p>
+  </div>
+  <div class="panes">
+    <nav class="list" data-region="list" aria-labelledby="list-h">
+      <h2 class="label" id="list-h">기록 목록</h2>
+      <ol>
+        <li><a class="item" data-primary aria-current="true" href="#detail"><span class="top"><span class="meta">2026. 12. 18.</span><span class="badge warn">보류</span></span><span class="ttl">예시 반도체 ETF 추가 매수는 분기 실적 확인 뒤로 미룬다</span></a></li>
+        <li><a class="item" href="#detail"><span class="top"><span class="meta">2026. 12. 11.</span><span class="badge ok">실행함</span></span><span class="ttl">예시 채권 ETF 비중을 계획한 만큼만 늘린다</span></a></li>
+        <li><a class="item" href="#detail"><span class="top"><span class="meta">2026. 12. 3.</span><span class="badge">하지 않음</span></span><span class="ttl">예시 종목 A는 사업 내용을 설명할 수 없어 사지 않는다</span></a></li>
+        <li><a class="item" href="#detail"><span class="top"><span class="meta">2026. 11. 24.</span><span class="badge warn">보류</span></span><span class="ttl">예시 배당주 B 매도는 보유 이유를 다시 적어 본 뒤 정한다</span></a></li>
+        <li><a class="item" href="#detail"><span class="top"><span class="meta">2026. 11. 12.</span><span class="badge ok">실행함</span></span><span class="ttl">예시 지수 ETF 적립 금액을 그대로 유지한다</span></a></li>
+      </ol>
+    </nav>
+    <article class="detail" id="detail" data-region="detail" aria-labelledby="detail-h">
+      <p class="label">선택한 기록</p>
+      <div class="dcard">
+        <div class="dhead">
+          <div class="top"><span class="meta">2026. 12. 18. 기록</span><span class="badge warn">보류</span></div>
+          <h2 id="detail-h">예시 반도체 ETF 추가 매수는 분기 실적 확인 뒤로 미룬다</h2>
+        </div>
+        <div class="block">
+          <h3 class="label">내가 적은 근거</h3>
+          <p class="reading">최근 가격이 많이 올라 조급해졌지만, 처음 살 때 세운 기준은 “실적이 두 분기 연속 늘었는지 확인한다”였다. 이번 분기 수치를 아직 보지 못했으므로 지금 더 사는 것은 기준이 아니라 기분에 따른 결정이다.</p>
+        </div>
+        <div class="block">
+          <h3 class="label">확인 항목 3개 중 1개 확인함</h3>
+          <ul class="checks">
+            <li><span class="q">처음 세운 매수 기준을 다시 읽었는가</span><span class="badge ok">확인함</span><span class="a">기준 메모를 다시 읽고 위 근거에 옮겨 적음</span></li>
+            <li><span class="q">이번 분기 실적 수치를 확인했는가</span><span class="badge">아직 모름</span><span class="a">발표 전이라 확인하지 못함</span></li>
+            <li><span class="q">전체 자산에서 차지하는 비중을 계산했는가</span><span class="badge">아직 모름</span><span class="a">계산하지 않음</span></li>
+          </ul>
+        </div>
+        <div class="actions"><a class="btn outline" href="#review">이 기록 복기하기</a></div>
+        <p class="notice">매수·매도 추천이나 수익률 예측을 제공하지 않습니다.</p>
+      </div>
+      <a class="back" href="#list-h">기록 목록으로</a>
+    </article>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Carelog
+
+이메일 주소를 인증해 주세요
+
+아래 버튼을 누르면 Carelog 이메일 인증이 완료돼요.
+
+이메일 인증하기: https://example.com/verify?t=sample-token
+
+버튼이 열리지 않으면 아래 주소를 브라우저 주소창에 붙여 넣어 주세요.
+https://example.com/verify?t=sample-token
+
+유효시간: 30분
+
+본인이 요청하지 않았다면 이 메일을 무시해 주세요.
+
+이 메일은 Carelog에서 자동으로 보냈어요.

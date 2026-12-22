@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System 구조도</title>
+<style>
+:root{
+  --bg:#f4f5f3; --surface:#ffffff; --inset:#eef0ed; --ink:#18221e; --muted:#56635d; --line:#d6dbd7;
+  --accent:#2f5d52; --accent-bg:#e3eee9; --new:#8a4b00; --new-bg:#fff1d6; --ok:#1b6b42; --ok-bg:#e4f2ea;
+  --risk:#b42318; --risk-bg:#fdecea; --seam:#4a4f66; --seam-bg:#eceef7; --arrow:#8a948f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101513; --surface:#1a211e; --inset:#222b27; --ink:#e8eeeb; --muted:#a9b6b0; --line:#34403b;
+    --accent:#8fd0bb; --accent-bg:#213a32; --new:#f2c27b; --new-bg:#3b2d14; --ok:#7fd3a3; --ok-bg:#1c3326;
+    --risk:#ff9a8f; --risk-bg:#40201d; --seam:#b7bde0; --seam-bg:#262a3d; --arrow:#6f7c76;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101513; --surface:#1a211e; --inset:#222b27; --ink:#e8eeeb; --muted:#a9b6b0; --line:#34403b;
+  --accent:#8fd0bb; --accent-bg:#213a32; --new:#f2c27b; --new-bg:#3b2d14; --ok:#7fd3a3; --ok-bg:#1c3326;
+  --risk:#ff9a8f; --risk-bg:#40201d; --seam:#b7bde0; --seam-bg:#262a3d; --arrow:#6f7c76;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif;overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.page{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+header.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:22px;line-height:30px;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.tbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:0 14px;min-height:44px;font:inherit;cursor:pointer}
+.tbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 28px}
+nav.toc a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;min-height:36px;display:inline-flex;align-items:center;font-size:14px}
+nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;margin:0 0 32px}
+.dg h2{font-size:19px;line-height:26px;margin:0 0 4px}
+.dg .lead{color:var(--muted);margin:0 0 20px;font-size:14px}
+.chip{display:inline-flex;align-items:center;border-radius:6px;padding:2px 8px;font-size:12px;line-height:18px;font-weight:600;white-space:normal;max-width:100%}
+.c-ok{background:var(--ok-bg);color:var(--ok)} .c-new{background:var(--new-bg);color:var(--new)}
+.c-risk{background:var(--risk-bg);color:var(--risk)} .c-seam{background:var(--seam-bg);color:var(--seam)}
+.c-acc{background:var(--accent-bg);color:var(--accent)} .c-plain{background:var(--inset);color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:13px;line-height:19px}
+.legend{display:flex;gap:8px 14px;flex-wrap:wrap;margin:16px 0 0;font-size:13px;color:var(--muted)}
+.note{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--inset);font-size:13px;line-height:20px}
+
+/* 1 layers */
+.layers{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.stack{display:grid;gap:0}
+.layer{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-bottom:0;padding:12px 14px;background:var(--surface);min-width:0}
+.layer:first-child{border-radius:12px 12px 0 0}
+.layer:last-child{border-bottom:1px solid var(--line);border-radius:0 0 12px 12px}
+.layer .no{font-weight:700;font-size:18px;color:var(--accent)}
+.layer .nm{font-weight:700}
+.layer .tag{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}
+.layer>div{min-width:0;overflow-wrap:anywhere}
+.layer .k{font-size:12px;color:var(--muted);display:block}
+.dep{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--arrow);font-size:12px;padding:4px 0;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.support{display:grid;gap:10px;align-content:start}
+.support h3{margin:0;font-size:14px}
+.sbox{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.sbox b{display:block}
+.sbox .rd{margin-top:4px;color:var(--muted);font-size:12px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.split>div{border-radius:10px;padding:10px 12px;font-size:13px;line-height:19px}
+.sp-a{background:var(--accent-bg)} .sp-b{background:var(--inset)}
+
+/* 2 token flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;align-items:stretch}
+.step{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
+.step h3{margin:0 0 4px;font-size:14px;line-height:20px}
+.step .own{font-size:12px;color:var(--muted);margin-top:6px}
+.step ul{margin:6px 0 0;padding-left:16px;font-size:13px;line-height:19px}
+.ar{display:flex;align-items:center;justify-content:center;color:var(--arrow);font-size:20px;padding:0 6px}
+.ar::before{content:"→"}
+.flow5{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.prod{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere;font-size:13px;line-height:19px}
+.prod b{font-size:14px;display:block;margin-bottom:4px}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.chk{border-radius:10px;background:var(--inset);padding:10px 12px;font-size:13px;line-height:19px;min-width:0;overflow-wrap:anywhere}
+.now{margin-top:16px;border:1px dashed var(--risk);border-radius:12px;padding:10px 12px;font-size:13px;line-height:19px;color:var(--ink)}
+
+/* 3 skill validator */
+.lanes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.lane{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;min-width:0;overflow-wrap:anywhere;position:relative}
+.lane .n{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--surface);align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-bottom:6px}
+.lane h3{margin:0 0 4px;font-size:14px;line-height:20px}
+.lane ul{margin:6px 0 0;padding-left:16px;font-size:13px;line-height:19px}
+.lane .no{margin-top:8px;font-size:12px;color:var(--risk)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.rbox{border-radius:12px;padding:12px;font-size:13px;line-height:19px;min-width:0;overflow-wrap:anywhere}
+.rbox b{display:block;font-size:14px;margin-bottom:4px}
+.r1{background:var(--risk-bg)} .r2{background:var(--new-bg)} .r3{background:var(--seam-bg)}
+.eq{margin-top:16px;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;font-weight:700;text-align:center}
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+
+/* 4 roadmap */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ph{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:6px}
+.ph .hd{display:flex;align-items:center;gap:8px}
+.ph .pn{width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--surface);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.ph h3{margin:0;font-size:14px;line-height:20px}
+.ph .row{font-size:12.5px;line-height:18px}
+.ph .row b{color:var(--muted);font-weight:600;display:block;font-size:11.5px}
+.ph .jira{display:flex;gap:4px;flex-wrap:wrap}
+.ph.wide{grid-column:span 1}
+.guard{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+
+@media (max-width:1000px){
+  .layers{grid-template-columns:minmax(0,1fr)}
+  .flow5{grid-template-columns:minmax(0,1fr)}
+  .flow5 .ar{padding:6px 0}.flow5 .ar::before{content:"↓"}
+  .lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .road{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .dg{padding:16px}
+  .layer{grid-template-columns:minmax(0,1fr);gap:6px}
+  .prods,.checks,.res,.split,.split2,.guard{grid-template-columns:minmax(0,1fr)}
+  .lanes,.road{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div>
+    <h1>Design System 통합 아키텍처 및 제품화 고도화 — 구조도</h1>
+    <p class="sub">설계 제안(승인 전). V1 폐기·재설계가 아니라 V1 위에서 제품 코드까지 길을 잇는 구조. 구현·게시 아님.</p>
+  </div>
+  <button class="tbtn" id="tt" type="button" aria-pressed="false">라이트 / 다크 전환</button>
+</header>
+<nav class="toc" aria-label="구조도 목록">
+  <a href="#arch">1 계층 구조</a><a href="#tokens">2 Token·Theme 흐름</a><a href="#skill">3 Skill·Validator 흐름</a><a href="#road">4 로드맵</a>
+</nav>
+
+<!-- 1 -->
+<section class="dg" id="arch" aria-labelledby="h1a">
+  <h2 id="h1a">1. L1~L6 계층 + 지원체계</h2>
+  <p class="lead">위에서 아래로 읽는다. 아래 계층은 위 계층을 <b>읽기만</b> 하고, 위 계층은 아래 계층(제품 이름·업무 로직)을 알지 못한다.</p>
+  <div class="layers">
+    <div class="stack" role="list">
+      <div class="layer" role="listitem">
+        <div class="no">L1</div>
+        <div><span class="nm">철학·품질 기준</span><div class="tag"><span class="chip c-acc">공통</span><span class="chip c-ok">기존 계약</span></div></div>
+        <div><span class="k">책임 · 정본</span>Apple×Toss 품질 기준, 기본 차분(B)+핵심 강조(C), 복제 금지<br><span class="muted small">Confluence 51347457 · docs/02 §10 · docs/04 §1</span></div>
+        <div><span class="k">승인 · 소비</span>Owner · 읽기만</div>
+      </div>
+      <div class="dep">↓ 순응</div>
+      <div class="layer" role="listitem">
+        <div class="no">L2</div>
+        <div><span class="nm">Foundation</span><div class="tag"><span class="chip c-acc">공통</span><span class="chip c-ok">기존 계약</span></div></div>
+        <div><span class="k">책임 · 정본</span>Primitive·Semantic·Mode·Density·Radius·Motion·접근성 규칙+토큰<br><span class="muted small">design-system tokens/*.json · docs/02·04·05·06 · docs/rules</span></div>
+        <div><span class="k">승인 · 소비</span>Owner + 디자인 게이트 · JSON→Theme 경유</div>
+      </div>
+      <div class="dep">↓ 읽음</div>
+      <div class="layer" role="listitem">
+        <div class="no">L3</div>
+        <div><span class="nm">Brand·Theme</span><div class="tag"><span class="chip c-new">매핑 계약 신설</span><span class="chip c-plain">제품 독립</span></div></div>
+        <div><span class="k">책임 · 정본</span>제품 정체성(Brand 5토큰·허용 위치·밀도 선택) → 제품별 CSS 변수<br><span class="muted small">tokens/brand.&lt;product&gt;.* + theme-contract</span></div>
+        <div><span class="k">승인 · 소비</span>제품 Owner + L2 게이트 · 생성된 Theme CSS</div>
+      </div>
+      <div class="dep">↓ 변수만 읽음</div>
+      <div class="layer" role="listitem">
+        <div class="no">L4</div>
+        <div><span class="nm">공통 React UI</span><div class="tag"><span class="chip c-acc">공통</span><span class="chip c-new">P0 소비 계약</span></div></div>
+        <div><span class="k">책임 · 정본</span>접근성·상태·키보드가 보장된 컴포넌트. 제품 이름 의존 금지<br><span class="muted small">packages/react-ui (게시본 0.3.0, 초기 0.1.0 = Card+cn)</span></div>
+        <div><span class="k">승인 · 소비</span>패키지 PR+테스트+독립 검수 · npm + CSS export</div>
+      </div>
+      <div class="dep">↓ 조합</div>
+      <div class="layer" role="listitem">
+        <div class="no">L5</div>
+        <div><span class="nm">Patterns</span><div class="tag"><span class="chip c-acc">구조 공통</span><span class="chip c-seam">근거 후 코드화</span></div></div>
+        <div><span class="k">책임 · 정본</span>로딩·오류·빈 상태, 폼, 목록·상세. 가이드 / 조합 / 컴포넌트로 구분<br><span class="muted small">docs/ 가이드 · 중복 근거 생기면 react-ui</span></div>
+        <div><span class="k">승인 · 소비</span>가이드=Owner · 업무 흐름은 제품</div>
+      </div>
+      <div class="dep">↓ 소비</div>
+      <div class="layer" role="listitem">
+        <div class="no">L6</div>
+        <div><span class="nm">제품 FE·경험</span><div class="tag"><span class="chip c-plain">제품 독립</span></div></div>
+        <div><span class="k">책임 · 정본</span>업무 로직·화면·제품 용어·라우팅·인증·OAuth<br><span class="muted small">Dev AI · Finance · Carelog 저장소</span></div>
+        <div><span class="k">승인 · 소비</span>제품 세션/Owner</div>
+      </div>
+    </div>
+    <aside class="support" aria-label="지원체계">
+      <h3>지원체계 (계층 밖에서 돕는다)</h3>
+      <div class="sbox"><b>RPF (react-product-foundation)</b>신규 제품 출발점. 패키지 소비·Theme 초기화·CI 골격<div class="rd">L2~L4를 소비하도록 안내</div></div>
+      <div class="sbox"><b>Design Skill (RPL-444)</b>정본 조회 경로·체크리스트 안내<div class="rd">규범은 복사 금지, 가리키기만</div></div>
+      <div class="sbox"><b>Validator</b>객관 검증: 토큰 해시·대비·포커스·금지 패턴<div class="rd">L2·L3 값을 읽음 · 미적 판단 안 함</div></div>
+      <div class="sbox"><b>Design Gate / Review</b>자동 게이트 + 독립 Reviewer + Visual Review<div class="rd">자동 PASS ≠ 품질 PASS</div></div>
+    </aside>
+  </div>
+  <div class="split">
+    <div class="sp-a"><b>공통화(한 곳 소유)</b><br>철학, Foundation 값, 반경·모션·접근성, react-ui 구조·상태·키보드, Pattern의 문구 틀·레이아웃 규칙</div>
+    <div class="sp-b"><b>제품 독립(제품 소유)</b><br>브랜드 색 5토큰, 제품 용어, 밀도 선택, 업무 로직, 인증·OAuth·결제, 라우팅·내비</div>
+  </div>
+  <div class="note">경계 시험: “다른 제품이 이 이름·값을 바꿔도 내 화면이 안 깨지는가?” 아니면 공통에 넣지 않는다. 한 컴포넌트를 react-ui와 제품이 동시에 정본으로 갖지 않는다.</div>
+</section>
+
+<!-- 2 -->
+<section class="dg" id="tokens" aria-labelledby="h2a">
+  <h2 id="h2a">2. Foundation → Product Theme → React UI → 제품 화면</h2>
+  <p class="lead">값은 한 방향으로만 흐른다. 제품은 값을 복사하지 않고 <b>생성된 Theme를 가져온다</b>(추천: 작은 CSS 생성 스크립트).</p>
+  <div class="flow5">
+    <div class="step">
+      <h3>① Foundation 정본</h3>
+      <span class="chip c-ok">있음</span>
+      <ul><li>JSON 11개 (foundation 110 · semantic 32×2 · brand 5×2/제품 · density 17×2)</li><li>foundation → semantic.mode → brand.product.mode → density</li><li>버전 v1.1.8</li></ul>
+      <div class="own">design-system · Owner</div>
+    </div>
+    <div class="ar" aria-hidden="true"></div>
+    <div class="step">
+      <h3>② Theme 매핑 계약 + 생성기</h3>
+      <span class="chip c-new">신설(Phase 2)</span>
+      <ul><li>shadcn 변수 ↔ Foundation 표</li><li>누락·미지원 조합은 <b>빌드 실패</b></li><li>약 100~150줄, 의존성 0</li></ul>
+      <div class="own">design-system · 생성기 PR=게이트 변경</div>
+    </div>
+    <div class="ar" aria-hidden="true"></div>
+    <div class="step">
+      <h3>③ Theme CSS (생성물)</h3>
+      <span class="chip c-new">신설</span>
+      <ul><li>theme.&lt;product&gt;.&lt;mode&gt;.css</li><li>헤더에 foundation 버전·sha8 자동 기록</li><li>해시로 “JSON과 일치” 검사</li></ul>
+      <div class="own">정본 저장소에 커밋</div>
+    </div>
+    <div class="ar" aria-hidden="true"></div>
+    <div class="step">
+      <h3>④ react-ui</h3>
+      <span class="chip c-acc">0.3.0 게시본</span>
+      <ul><li>Theme 변수·Foundation 유틸리티만 읽음</li><li>source.css(@source) + theme import</li><li>브랜드 색 하드코딩 금지</li></ul>
+      <div class="own">패키지 · SemVer(계약 버전과 분리)</div>
+    </div>
+    <div class="ar" aria-hidden="true"></div>
+    <div class="step">
+      <h3>⑤ 제품 화면</h3>
+      <span class="chip c-plain">제품 소유</span>
+      <ul><li>data-product·mode·density 3속성</li><li>theme.css(생성물)와 app.css(제품 고유) 파일 분리</li><li>도메인 컴포넌트·업무 로직</li></ul>
+      <div class="own">각 제품 저장소 · 제품 세션 승인</div>
+    </div>
+  </div>
+  <div class="prods">
+    <div class="prod"><b>Dev AI</b><span class="chip c-new">brand.devai.* 없음 → 후보</span><br>Primary #216247 · Deep Green #162E25 · Lime #E0F4A5 · Paper #FBFBF8 (후보, 정본 아님). 전역 파랑은 Theme 참조로 교체, 파랑 도입 금지</div>
+    <div class="prod"><b>Finance</b><span class="chip c-ok">brand.finance 있음</span><br>#1d64d8 / #4f95ff · Comfortable · 색 재선정 금지. Foundation 파생 변수 58개 손 복사 중</div>
+    <div class="prod"><b>Carelog</b><span class="chip c-ok">brand.carelog 있음</span><br>#007974 / #3cb7ab · Compact · 3px Status Rail 허용 계약 유지. 파생 변수 80개 손 복사 중</div>
+  </div>
+  <div class="checks">
+    <div class="chk"><b>자동 검사</b><br>Theme 생성물 = JSON 일치(해시) · Brand 5토큰 누락 · 대비(on-strong 4.5 / focus 3 / 입력 경계 3)</div>
+    <div class="chk"><b>제품 CI(Phase 4, 경고→차단)</b><br>제품 CSS가 생성물을 수정 없이 import · 헤더 버전 vs VERSION · Dev AI 파랑 리터럴 0</div>
+    <div class="chk"><b>보류 [과설계]</b><br>Style Dictionary(DTCG 지원 미확인) · Component Token(컴포넌트 ≥5 전)</div>
+  </div>
+  <div class="now"><b>현재(비교):</b> JSON → <u>사람이 제품마다 복사</u> → 어긋나도 제품 CI는 모름. Finance 헤더 v1.0.0 vs 정본 v1.1.8, Carelog lock 1.0.0 — 이미 Drift 발생. 토큰 1개 변경 = 2제품 × 2모드 ≥ 4곳 수작업.</div>
+</section>
+
+<!-- 3 -->
+<section class="dg" id="skill" aria-labelledby="h3a">
+  <h2 id="h3a">3. Design Skill · Validator · CI · Visual Review — 책임과 실행 흐름</h2>
+  <p class="lead">객관 규칙은 자동으로, 인상·의미는 사람이. 새 Hook·Gate·플랫폼은 근거가 생길 때만 만든다.</p>
+  <div class="lanes">
+    <div class="lane"><span class="n">1</span><h3>Design Skill</h3><span class="chip c-plain">oh-my-ai · RPL-444</span>
+      <ul><li>정본 조회 경로 안내</li><li>체크리스트 호출</li></ul><div class="no">하지 않음: 규범 복사, 코드 강제</div></div>
+    <div class="lane"><span class="n">2</span><h3>작성 (제품 FE / react-ui)</h3><span class="chip c-plain">Writer</span>
+      <ul><li>Theme import, 컴포넌트 소비</li><li>접근성·상태는 react-ui가 보장</li></ul><div class="no">하지 않음: 리터럴 색, 사본 복사</div></div>
+    <div class="lane"><span class="n">3</span><h3>Validator</h3><span class="chip c-acc">design-system verification/</span>
+      <ul><li>토큰 해시·대비·리터럴(T1)·D1-a·b·c</li><li>제품 입력은 Phase 4</li></ul><div class="no">하지 않음: 미적 판단</div></div>
+    <div class="lane"><span class="n">4</span><h3>CI Gate</h3><span class="chip c-acc">design-gate.yml · RPL-507</span>
+      <ul><li>자동 항목 FAIL이면 차단</li><li>결과 파일 없으면 FAIL(MISSING)</li></ul><div class="no">경고 항목은 먼저 경고만</div></div>
+    <div class="lane"><span class="n">5</span><h3>독립 Reviewer</h3><span class="chip c-seam">사람 / 독립 AI</span>
+      <ul><li>의미 판정(배지·아이콘·카드 필요성)</li><li>게이트 변경 검수 끝까지</li></ul><div class="no">자기 점검은 독립 검수가 아님</div></div>
+    <div class="lane"><span class="n">6</span><h3>Visual Review → Owner</h3><span class="chip c-seam">Pilot 캡처 비교</span>
+      <ul><li>위계·여백·톤·브랜드 인상</li><li>랜딩 vs 기능 표현 구분</li></ul><div class="no">Storybook·VRT는 근거 후</div></div>
+  </div>
+  <div class="res">
+    <div class="rbox r1"><b>자동 차단 후보</b>토큰 지문·Theme 생성물 일치 · 대비 미달 · 지원 조합 밖 · import 무수정 · Dev AI 파랑 리터럴 0</div>
+    <div class="rbox r2"><b>경고 후보(오탐 확인 후 승격)</b>한쪽 테두리 grep · 제품 CSS hex · 카드 그림자·테두리(제품 렌더) · 헤더 버전 불일치 · Lime 사용 위치</div>
+    <div class="rbox r3"><b>사람·독립 Reviewer</b>배지·아이콘 의미 · 카드 필요성 · 브랜드 면 화면당 1곳 · 위계·정제도 · UX 문구 말투</div>
+  </div>
+  <div class="split2">
+    <div class="chk"><b>해시(tokens-baseline) ≠ 제품 값 비교</b><br>해시 = 정본이 의도 없이 바뀌지 않았나(제품 소스 안 봄). 제품 값 비교 = 제품 CSS가 정본 파생값과 같나. 생성기 도입 후엔 “생성물 해시 + import 무수정”으로 단순화.</div>
+    <div class="chk"><b>RPL-454 — 두 차단 분리</b><br><span class="chip c-risk">권한</span> 제품 저장소 쓰기=제품 세션 승인 · <span class="chip c-new">기술</span> Theme 매핑 계약 부재, 해시 기준 재정의 필요. 하나가 풀려도 다른 하나가 남는다.</div>
+  </div>
+  <div class="eq">자동 PASS ≠ 디자인 품질 PASS</div>
+</section>
+
+<!-- 4 -->
+<section class="dg" id="road" aria-labelledby="h4a">
+  <h2 id="h4a">4. Phase 1~7 + Jira 매핑</h2>
+  <p class="lead">출시 차단 일괄 마이그레이션 없음. 제품별·컴포넌트별 독립 PR. Dev AI V0.1(RPL-519) 범위·일정 불변. 크기·순서는 추정.</p>
+  <div class="road">
+    <div class="ph"><div class="hd"><span class="pn">1</span><h3>철학·계약 정합화</h3></div>
+      <div class="jira"><span class="chip c-acc">RPL-148 보강</span><span class="chip c-new">Epic 신규 후보</span></div>
+      <div class="row"><b>완료</b>충돌표 4개 문구 개정 PR, 토큰 값 0 변경</div>
+      <div class="row"><b>위험</b><span class="chip c-new">중</span> 게이트·보호 규칙</div>
+      <div class="row"><b>진입</b>개정 병합 + 게이트 PASS</div></div>
+    <div class="ph"><div class="hd"><span class="pn">2</span><h3>Token·Theme·React UI 소비 계약</h3></div>
+      <div class="jira"><span class="chip c-new">Theme+생성기 신규</span><span class="chip c-acc">RPL-165 보강</span></div>
+      <div class="row"><b>완료</b>Finance·Carelog 현행과 변수 동일, Dev AI에서 Card 렌더</div>
+      <div class="row"><b>위험</b><span class="chip c-new">중</span></div>
+      <div class="row"><b>진입</b>수용 기준 통과 + 소비 계약 병합</div></div>
+    <div class="ph"><div class="hd"><span class="pn">3</span><h3>컴포넌트·Pattern 확장</h3></div>
+      <div class="jira"><span class="chip c-new">컴포넌트당 신규 1</span><span class="chip c-ok">RPL-165 연결</span></div>
+      <div class="row"><b>완료</b>Button→Badge→Input→EmptyState→Notice, 사본 삭제</div>
+      <div class="row"><b>위험</b><span class="chip c-ok">낮음~중</span></div>
+      <div class="row"><b>진입</b>Dialog 전 Dev AI 전역 파랑 정리</div></div>
+    <div class="ph"><div class="hd"><span class="pn">4</span><h3>Skill·Validator·CI 보강</h3></div>
+      <div class="jira"><span class="chip c-acc">RPL-444 보강</span><span class="chip c-acc">RPL-454 보강</span><span class="chip c-ok">RPL-232·507</span></div>
+      <div class="row"><b>완료</b>제품 CI 스텝 경고 모드, Skill 새 경로</div>
+      <div class="row"><b>위험</b><span class="chip c-new">중</span> 제품 세션 쓰기 승인 필요</div>
+      <div class="row"><b>진입</b>오탐률 확인 후 차단 승격</div></div>
+    <div class="ph"><div class="hd"><span class="pn">5</span><h3>Dev AI Pilot</h3></div>
+      <div class="jira"><span class="chip c-new">신규 후보</span><span class="chip c-plain">RPL-519 relates만</span></div>
+      <div class="row"><b>완료</b>brand.devai 토큰, 5화면 C안, 전역 파랑 제거, Visual Review</div>
+      <div class="row"><b>위험</b><span class="chip c-risk">높음</span> 공개 랜딩</div>
+      <div class="row"><b>진입</b>RPL-519 릴리즈 판단 이후 + Owner</div></div>
+    <div class="ph"><div class="hd"><span class="pn">6</span><h3>Finance·Carelog 점진</h3></div>
+      <div class="jira"><span class="chip c-ok">RPL-146 재사용</span><span class="chip c-ok">RPL-165 재사용</span></div>
+      <div class="row"><b>완료</b>컴포넌트 1개씩 사본 삭제, Theme import 전환(값 동일)</div>
+      <div class="row"><b>위험</b><span class="chip c-risk">높음</span></div>
+      <div class="row"><b>진입</b>제품별 독립</div>
+      <div class="row"><span class="chip c-seam">조건부</span> Rail·Data 밀도</div></div>
+    <div class="ph"><div class="hd"><span class="pn">7</span><h3>신규 제품 표준</h3></div>
+      <div class="jira"><span class="chip c-new">RPF 신규 후보</span></div>
+      <div class="row"><b>완료</b>Starter가 react-ui+Theme로 시작, Brand 등록 절차</div>
+      <div class="row"><b>위험</b><span class="chip c-ok">낮음</span></div>
+      <div class="row"><b>진입</b>실제 신규 제품 발생 시</div></div>
+    <div class="ph" style="border-style:dashed"><div class="hd"><h3>Jira 범례</h3></div>
+      <div class="row"><span class="chip c-ok">기존 재사용</span> 그대로 사용</div>
+      <div class="row"><span class="chip c-acc">범위 보강</span> 기존 티켓 AC 수정</div>
+      <div class="row"><span class="chip c-new">신규 후보</span> 독립 완료 조건 있을 때만</div>
+      <div class="row"><span class="chip c-seam">향후 seam</span> 트리거 충족 시</div></div>
+  </div>
+  <div class="guard">
+    <div class="chk"><b>선행 사실</b><br>RPL-148=Feature(Epic 아님). 디자인 Epic은 148의 상위, Create Governance 승인 필요.</div>
+    <div class="chk"><b>RPL-454</b><br>권한 차단(제품 세션 승인)과 기술 선행(Theme 계약)을 분리해 추적.</div>
+    <div class="chk"><b>불변</b><br>Dev AI V0.1(RPL-519) 범위·일정, Finance·Carelog 브랜드 색.</div>
+  </div>
+  <div class="legend"><span>흐름: 1 → 2 → 3·4(병행 가능) → 5 → 6 → 7</span><span>Phase 5 병행 착수는 Owner 별도 승인</span></div>
+</section>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('tt');
+  function cur(){var t=document.documentElement.getAttribute('data-theme');if(t)return t;return (window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+  b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);b.setAttribute('aria-pressed',String(n==='dark'));});
+})();
+</script>
+</body>
+</html>

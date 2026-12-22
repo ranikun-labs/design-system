@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Composition Playground [후보] · 구성 원리 설명</title>
+<style>
+:root{--bg:#f6f7f9;--fg:#191f28;--mut:#4e5968;--line:#d5dbe2;--panel:#ffffff;--slot:#b45309;--vis:#6d28d9;--grid:rgba(29,100,216,.13);--gridEdge:#1d64d8;--meas:#047857;--bad:#b42318;--ok:#0f7b3f;--skel:#d9dee5;--rb:#191f28;--focus:#0b57d0}
+@media (prefers-color-scheme: dark){:root{--bg:#0f1114;--fg:#eef1f4;--mut:#b8c0c9;--line:#3a4048;--panel:#171a1f;--slot:#fbbf24;--vis:#c4b5fd;--grid:rgba(120,170,255,.18);--gridEdge:#7fb0ff;--meas:#6ee7b7;--bad:#fca5a5;--ok:#86efac;--skel:#2e343c;--rb:#eef1f4;--focus:#9cc2ff}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/24px "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{padding:16px;max-width:1280px;margin:0 auto;overflow-x:hidden}
+h1{font-size:22px;line-height:30px;margin:0 0 4px}
+h2{font-size:17px;line-height:24px;margin:28px 0 8px}
+p{margin:0}
+.lead{color:var(--mut);font-size:14px;line-height:22px}
+.sub{color:var(--mut);font-size:13px;line-height:20px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:36px}
+button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 16px 10px 0}
+.grp-l{font-size:12px;line-height:18px;color:var(--mut);margin-right:4px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font-size:12px;line-height:18px;padding:2px 8px;border-radius:6px;border:1px dashed currentColor}
+.chip.slot{color:var(--slot)}.chip.vis{color:var(--vis)}.chip.grid{color:var(--gridEdge);border-style:solid}.chip.meas{color:var(--meas)}
+.chip.bad{color:var(--bad);border-style:solid}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.stage{margin-top:12px;overflow:hidden}
+/* ---- frame: the preview frame is the container ---- */
+.frame{container:f / inline-size;position:relative;width:min(var(--vw),100%);margin:0 auto;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--pink,#191f28);--pad:16px;--g:12px;--cols:4;--brand:#216247;--brandTint:#e3efe8;--radius:20px;--btnR:999px;--disp:26px}
+@media (prefers-color-scheme: light){.frame{background:var(--pbgL,#f2f4f6);color:var(--pinkL,#191f28)}}
+@media (prefers-color-scheme: dark){.frame{background:#101318;--pink:#eef1f4;--pcard:#1b2026;--line2:#353c45}}
+.frame{--pcard:#ffffff;--line2:#e5e8eb}
+.frame.force-dark{background:#101318;--pink:#eef1f4;--pcard:#1b2026;--line2:#353c45;color:#eef1f4}
+.frame.force-light{background:var(--pbgL,#f2f4f6);--pink:#191f28;--pcard:#ffffff;--line2:#e5e8eb;color:#191f28}
+/* order numbers sit in a 26px gutter inside the frame, so they never cover text */
+.frame.order-on .fi{padding-left:calc(var(--pad) + 26px)}
+.frame.order-on .gov{padding-left:calc(var(--pad) + 26px)}
+.fwrap{width:min(var(--vw),100%);margin:0 auto;min-width:0}
+.fwrap.fixed{width:var(--vw);max-width:none}
+.frame.fixed{width:var(--vw)}
+.hscroll{overflow-x:auto;max-width:100%;padding-bottom:4px}
+.rbar{font-size:13px;line-height:20px;color:var(--mut);margin:0 0 6px;word-break:keep-all}
+.rbar:empty{display:none}
+.frame.tfix .p1-title{font-size:var(--tfs);line-height:var(--tlh)}
+.frame.n3d .p1{gap:48px}
+.fi{position:relative;z-index:1;padding:var(--pad);display:block}
+.frame .txt{margin:0}
+.frame .p2-card .btn + .policy{margin-top:12px}
+.legend-note{font-size:13px;line-height:20px;color:var(--mut)}
+@container f (min-width:600px){.fi{--pad:32px;--g:24px}.frame{--cols:12}.disp{font-size:var(--disp);line-height:1.15}}
+.disp{font-size:26px;line-height:34px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.pt{font-size:26px;line-height:34px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+@container f (min-width:600px){.pt{font-size:34px;line-height:42px}}
+.sec{font-size:18px;line-height:26px;font-weight:700;word-break:keep-all}
+.sup{font-size:15px;line-height:24px;color:var(--mut);word-break:keep-all;margin-top:10px}
+.bod{font-size:14px;line-height:22px;color:var(--mut);word-break:keep-all}
+.lab{font-size:15px;line-height:22px;font-weight:700}
+.met{font-size:13px;line-height:19px;color:var(--mut)}
+.eyebrow{display:inline-block;font-size:12px;line-height:18px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--brandTint);color:var(--brand)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:var(--btnR);font-size:15px;line-height:22px;font-weight:700;text-align:center;width:100%;word-break:keep-all;border:1px solid transparent}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-secondary{background:var(--pcard);color:var(--pink,#191f28);border-color:#c7ced6}
+@container f (min-width:600px){.btn{width:auto;min-width:160px}}
+.card{background:var(--pcard);border-radius:var(--radius);padding:20px;border:1px solid var(--line2)}
+.cap{font-size:13px;line-height:19px;color:var(--mut)}
+.tb{margin-top:10px;padding:14px 16px;border:1px solid #c7ced6;border-radius:14px;color:var(--mut);font-size:15px;line-height:24px}
+.policy{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(127,127,127,.12);font-size:13px;line-height:20px;color:var(--mut)}
+.list .it{padding:14px 0;border-top:1px solid var(--line2);font-size:15px;line-height:22px;word-break:keep-all}
+.list .it:last-child{border-bottom:1px solid var(--line2)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}
+.week span{text-align:center;font-size:12px;line-height:18px;padding:6px 0;border-radius:12px;color:var(--mut)}
+.week span.on{background:var(--brandTint);color:var(--brand);font-weight:700}
+.week b{display:block;font-size:15px;color:var(--pink,#191f28)}
+.dark-ex{margin-top:0;background:#162e25;color:#f6f6f1;border-radius:20px;padding:20px}
+.step{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:14px;line-height:22px}
+.num{flex:0 0 auto;width:26px;height:26px;border-radius:999px;background:#e0f4a5;color:#162e25;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.vis-art{position:relative;height:120px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.0),rgba(0,0,0,.05)),var(--brandTint);overflow:hidden;margin-top:14px}
+.vis-art i{position:absolute;display:block;border-radius:12px;background:var(--brand);opacity:.85}
+.vis-art i:nth-child(1){left:12%;top:18%;width:44%;height:26%;opacity:.35}
+.vis-art i:nth-child(2){left:12%;top:52%;width:66%;height:14%;opacity:.6}
+.vis-art i:nth-child(3){right:12%;bottom:14%;width:22%;height:40%;border-radius:999px}
+.rail{display:none}
+@container f (min-width:600px){.p2-card .btn{width:auto;display:inline-flex;align-self:flex-start;min-width:160px}}
+/* ---- P1 ---- */
+.p1{display:grid;gap:var(--g)}
+.p1-msg{display:grid;gap:8px;align-content:start;position:relative}
+.p1-act{display:grid;gap:8px;position:relative}
+@container f (min-width:600px){.p1{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center}.p1-act{grid-template-columns:auto auto;justify-content:start}.p1-act .btn{width:auto}}
+.p1-ev{position:relative;background:var(--pcard);border-radius:var(--radius);padding:20px;border:1px solid var(--line2)}
+/* ---- P2 ---- */
+.p2{display:block}
+.p2-col{width:100%;max-width:720px;margin:0 auto;display:grid;gap:var(--g)}
+.p2-head,.p2-card,.p2-list{position:relative}
+@container f (min-width:900px){.p2{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px}.rail{display:flex;flex-direction:column;gap:6px;position:relative}.rail span{font-size:14px;padding:8px 10px;border-radius:10px;background:var(--pcard);border:1px solid var(--line2)}.rail span:first-child{font-weight:700;color:var(--brand)}}
+.rail{position:relative}
+/* ---- P3 ---- */
+.p3{display:grid;gap:16px;justify-items:stretch}
+.p3-screen{display:grid;place-items:center;text-align:center;padding:28px 12px;gap:10px;position:relative;border:1px dashed var(--line2);border-radius:var(--radius);background:var(--pcard)}
+.p3-screen .btn{max-width:320px}
+.p3-mail{position:relative;width:min(600px,100%);margin:0 auto;background:#fff;color:#191f28;border-radius:20px;padding:24px;display:grid;gap:10px;justify-items:start}
+.p3-mail .code{font-size:34px;line-height:42px;letter-spacing:5px;font-weight:800;color:var(--brand);font-family:ui-monospace,Menlo,monospace}
+.p3-mail .tag{font-size:12px;line-height:18px;color:#4e5968}
+.p3-mail .sec{color:#191f28}
+/* ---- overlays ---- */
+.gov{position:absolute;inset:0;z-index:4;pointer-events:none;display:none;padding:0 var(--pad);gap:var(--g);justify-content:stretch}
+.grid-on .gov{display:flex}
+.gov i{flex:1 1 0;min-width:0;background:var(--grid);border-left:1px solid var(--gridEdge);border-right:1px solid var(--gridEdge);opacity:.9}
+.gov i:nth-child(n+5){display:none}
+@container f (min-width:600px){.gov i:nth-child(n+5){display:block}.gov i:nth-child(6){border-right:2px dashed var(--gridEdge)}}
+.frame.grid-on::after{content:"";position:absolute;inset:0;border:2px solid var(--gridEdge);pointer-events:none;z-index:5;border-radius:16px}
+.slot-on [data-slot="content"]{outline:2px dashed var(--slot);outline-offset:3px;background:rgba(180,83,9,.06)}
+.slot-on [data-slot="content"]::before,.slot-on [data-slot="visual"]::before{content:attr(data-slot-label);position:absolute;left:3px;top:3px;font:700 10px/12px ui-monospace,Menlo,monospace;color:#fff;background:var(--slot);padding:2px 5px;border-radius:4px;white-space:nowrap;z-index:6}
+.slot-on [data-slot="visual"]{outline:2px dashed var(--vis);outline-offset:3px}
+.slot-on [data-slot="visual"]::before{background:var(--vis)}
+.slot-on [data-slot="visual"]>*{visibility:hidden}
+.slot-on [data-slot="visual"]{background:repeating-linear-gradient(45deg,rgba(109,40,217,.10) 0 8px,transparent 8px 16px)}
+.slot-on .txt{color:transparent!important;background:var(--skel);border-radius:4px;box-shadow:none}
+.slot-on .txt.sk-x{background:transparent}
+.slot-on .btn{color:transparent!important;background:transparent!important;border:2px dashed var(--slot)!important}
+.slot-on .eyebrow{color:transparent!important;background:var(--skel)!important}
+.slot-on .tb,.slot-on .policy{background:var(--skel)!important;color:transparent!important;border-color:transparent!important}
+.slot-on .week span{color:transparent}
+.slot-on .week span.on{background:var(--skel)}
+.slot-on .vis-art{visibility:visible}
+.role-on [data-role]{outline:1px dotted rgba(127,127,127,.5);outline-offset:2px}
+.role-on [data-role]::after{content:attr(data-role) " · " attr(data-size);position:absolute;left:0;top:-16px;font:700 10px/12px ui-monospace,Menlo,monospace;color:var(--bg);background:var(--rb);padding:2px 5px;border-radius:4px;white-space:nowrap;z-index:6}
+[data-role],[data-ord]{position:relative}
+.ord{display:none;position:absolute;top:1px;left:-23px;width:20px;height:20px;border-radius:999px;background:var(--fg);color:var(--bg);font:700 11px/20px ui-monospace,Menlo,monospace;text-align:center;z-index:7}
+.order-on .ord{display:block}
+.gl{display:none;position:absolute;z-index:8;font:700 11px/14px ui-monospace,Menlo,monospace;color:#fff;background:var(--meas);padding:2px 5px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-50%)}
+.meas-on .gl{display:block}
+.meas-on [data-ord]{outline:1px solid transparent}
+.meas-out{font-size:13px;line-height:20px;color:var(--fg)}
+.meas-out li{margin:2px 0}
+.ok{color:var(--ok);font-weight:700}.ng{color:var(--bad);font-weight:700}
+.reflow{font-size:14px;line-height:22px;margin-top:10px;padding:10px 12px;border-left:4px solid var(--brand);background:var(--panel);border-radius:8px}
+/* ---- tables and minis ---- */
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:22px}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-top:1px solid var(--line);word-break:keep-all}
+th{font-weight:700;color:var(--mut);width:34%}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:8px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
+.mk{background:var(--bg);border-radius:10px;padding:10px;display:grid;gap:6px;min-width:0;font-size:12px;line-height:18px}
+.mk .m-t{font-size:16px;line-height:22px;font-weight:800}
+.mk .m-b{color:var(--mut)}
+.mk .m-btn{padding:6px 10px;border-radius:999px;text-align:center;font-weight:700;font-size:12px;line-height:18px;background:var(--brand);color:#fff}
+.mk .m-btn2{padding:6px 10px;border-radius:999px;text-align:center;font-weight:700;font-size:12px;line-height:18px;background:var(--panel);border:1px solid #c7ced6}
+.mk .m-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mk .m-ev{height:44px;border-radius:8px;background:var(--brandTint)}
+.tag{display:inline-block;font-size:12px;line-height:18px;font-weight:700;padding:2px 8px;border-radius:6px}
+.tag.ok{color:var(--ok);border:1px solid var(--ok)}
+.tag.bad{color:var(--bad);border:2px solid var(--bad)}
+.why{font-size:13px;line-height:20px;color:var(--mut)}
+.note-fine{font-size:13px;line-height:20px;color:var(--mut)}
+.foot{margin-top:28px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:13px;line-height:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mini{--mkbg:#eef1f5;--ink:#191f28;--bm:#216247;--bmt:#cfe4d9;--mline:#7b8591;background:#ffffff;color:#191f28}
+@media (prefers-color-scheme: dark){.mini{--mkbg:#262c34;--ink:#eef1f4;--bm:#3f9c72;--bmt:#2d4a3d;--mline:#9aa4af;background:#1b2026;color:#eef1f4}}
+.mk{background:var(--mkbg);color:var(--ink);padding:10px;border-radius:10px;display:grid;gap:6px;font-size:12px;line-height:18px}
+.mk .m-t{color:var(--ink);font-size:16px;line-height:22px;font-weight:800}
+.mk .m-b{color:var(--ink);opacity:.8}
+.mk .m-btn{background:var(--bm);color:#fff;padding:6px 10px;border-radius:999px;text-align:center;font-weight:700;font-size:12px;line-height:18px}
+.mk .m-btn2{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:6px 10px;border-radius:999px;text-align:center;font-weight:700;font-size:12px;line-height:18px}
+.mk .m-ev{height:44px;border-radius:8px;background:var(--bmt);border:1px dashed var(--mline)}
+.mk .m-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.xm{color:var(--bad);font-weight:800;font-size:12px;margin-left:4px;white-space:nowrap}
+.cmp{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.cvrow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.cvcol{display:grid;gap:20px}
+.cvfig{margin:0;min-width:0}
+.cvfig figcaption{font-size:13px;line-height:20px;color:var(--mut);margin:0 0 2px;font-weight:700}
+.cmp-lab{font-size:13px;line-height:20px;color:var(--fg);margin:0 0 6px;word-break:keep-all}
+.cvnote,.cvdiff{font-size:13px;line-height:20px;color:var(--mut);margin:6px 0 0}
+.cvdiff strong{color:var(--fg)}
+@media (min-width:1000px){.cmp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cfig{margin:0;min-width:0}
+.cfig figcaption{font-size:13px;line-height:20px;margin:0 0 6px;color:var(--mut)}
+.xm{display:block;margin-top:4px;color:#b42318;background:#fff1f0;border:1px solid #b42318;padding:2px 6px;border-radius:6px;font-weight:800;font-size:12px;line-height:18px;white-space:normal}
+@media (prefers-color-scheme: dark){.xm{color:#fecaca;background:#3a1d1d;border-color:#fca5a5}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Content Composition Playground <span class="sub">[후보] · 정본 아님</span></h1>
+  <p class="lead">치수 명세가 아니라 구성 원리입니다. 고정 좌표를 복사하지 않고, 슬롯·영역 관계·읽는 순서·재배치 규칙을 보여 줍니다.</p>
+  <div class="legend" aria-label="범례">
+    <span class="chip slot">콘텐츠 슬롯 (점선 주황)</span>
+    <span class="chip vis">비주얼 슬롯 (빗금 보라)</span>
+    <span class="chip grid">정렬 격자 (파랑)</span>
+    <span class="chip meas">측정 라벨 (초록, 실시간 계산)</span>
+    <span class="chip">읽는 순서 번호 = DOM 순서(키보드·스크린리더 순서). 시각 순서와 같아야 합니다.</span>
+    <span class="chip">번호 표시를 켜면 왼쪽에 26px 번호 자리가 추가됩니다(일반 프레임). 비교 보기는 번호를 끄고 정본 여백으로 잽니다.</span>
+    <span class="chip bad">✕ 잘못된 구성 (텍스트 라벨 표시)</span>
+  </div>
+</header>
+
+<section aria-label="전역 컨트롤">
+  <div class="row">
+    <div class="grp" role="group" aria-label="패턴 선택"><span class="grp-l">패턴</span>
+      <button type="button" data-pat="p1" aria-pressed="true">P1 메시지+증거 2단</button>
+      <button type="button" data-pat="p2" aria-pressed="false">P2 머리+작업 카드+보조 목록</button>
+      <button type="button" data-pat="p3" aria-pressed="false">P3 단일 초점 블록</button>
+    </div>
+    <div class="grp" role="group" aria-label="제품 선택"><span class="grp-l">제품 (같은 구조, 다른 Art Direction)</span>
+      <button type="button" data-prod="devai" aria-pressed="true">Dev AI</button>
+      <button type="button" data-prod="finance" aria-pressed="false">Finance</button>
+      <button type="button" data-prod="carelog" aria-pressed="false">Carelog</button>
+    </div>
+    <div class="grp" role="group" aria-label="미리보기 폭"><span class="grp-l">미리보기 폭</span>
+      <button type="button" data-vw="375" aria-pressed="true">375</button>
+      <button type="button" data-vw="768" aria-pressed="false">768</button>
+      <button type="button" data-vw="1280" aria-pressed="false">1280</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="grp" role="group" aria-label="표시 토글"><span class="grp-l">표시</span>
+      <button type="button" data-t="grid" aria-pressed="false">Grid·정렬 가이드</button>
+      <button type="button" data-t="slot" aria-pressed="false">Slot 보기</button>
+      <button type="button" data-t="meas" aria-pressed="false">영역 비율·간격</button>
+      <button type="button" data-t="role" aria-pressed="false">타이포 역할</button>
+      <button type="button" data-t="order" aria-pressed="true">읽는 순서 번호</button>
+      <button type="button" data-cmp aria-pressed="false">세 제품 나란히</button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="grp" role="group" aria-label="비교 보기"><span class="grp-l">비교 (N3·N6: 2026-12-22 정본 유지로 결정, 근거 보존 / N1: 결정 대기)</span>
+      <button type="button" data-cv="n3" aria-pressed="false">N3 랜딩 폭 1024 · 1120</button>
+      <button type="button" data-cv="n6" aria-pressed="false">N6 모바일 여백 16 · 20</button>
+      <button type="button" data-cv="n1" aria-pressed="false">N1 제목 크기 24 · 시안</button>
+      <button type="button" data-sch="light" aria-pressed="false">Light</button>
+      <button type="button" data-sch="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</section>
+
+<section class="stage" aria-label="미리보기">
+  <div id="stage"></div>
+  <p class="reflow" id="reflow" aria-live="polite"></p>
+  <p class="note-fine" id="vwnote"></p>
+  <p class="cvnote" id="cvnote" hidden></p>
+</section>
+
+<section class="panel" aria-label="측정값">
+  <p class="lead"><strong>측정값 (실시간, getBoundingClientRect 계산)</strong> · 화면에 보이는 px와 비율은 모두 이 값에서 나옵니다. 하드코딩한 규칙이 아닙니다.</p>
+  <ul class="meas-out" id="meas"></ul>
+</section>
+
+<section aria-label="같은 것과 달라지는 것">
+  <h2>같은 것 / 달라지는 것 (패턴별, 제품 비교)</h2>
+  <div class="panel" id="compare"></div>
+</section>
+
+<section aria-label="허용 변형과 잘못된 구성">
+  <h2>허용 변형 2 · 잘못된 구성 2 <span class="sub">(✕ 표식과 글자 라벨로 구분)</span></h2>
+  <div class="minis" id="minis"></div>
+</section>
+
+<section class="foot" aria-label="한계">
+  <strong>한계</strong>
+  <ul style="margin:6px 0 0;padding-left:18px">
+    <li>이 페이지의 자동 측정은 시각 품질 승인이 아닙니다.</li>
+    <li>Owner 시각 검수가 필요합니다.</li>
+    <li>정본이 아닙니다. 모든 구성 규칙·브랜드 색은 교체 가능한 [후보]입니다.</li>
+    <li>수치 출처: 색·모서리·글자 크기는 <code>content/mockups-v2/screens/*.html</code>의 CSS 값을 읽어 옮긴 것입니다. 문구는 시안·이메일 원본의 실제 문구를 재사용했고, Dev AI·Carelog 이메일 문구는 구조 예시입니다(이메일 원본은 Finance만 있음).</li>
+    <li>미리보기 폭이 화면보다 넓으면 프레임이 화면 폭에 맞춰 줄어듭니다. 측정 라벨은 실제 렌더 폭 기준입니다.</li>
+    <li>실제 제품이 지원하지 않는 기능, 실제 개인정보, 외부 사이트 디자인 복제는 없습니다. 인증번호 482913은 예시 값입니다.</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+'use strict';
+var PRODUCTS = {
+  devai:{name:'Dev AI', brand:'#216247', tint:'#e3efe8', pbgL:'#f6f6f1', pink:'#172520', radius:'20px', btnR:'999px', disp:'52px', src:'content/mockups-v2/screens/dev-ai-landing.html'},
+  finance:{name:'Finance', brand:'#1d64d8', tint:'#e8f0fd', pbgL:'#f2f4f6', pink:'#191f28', radius:'20px', btnR:'16px', disp:'34px', src:'content/mockups-v2/screens/finance-home.html'},
+  carelog:{name:'Carelog', brand:'#007974', tint:'#d9f1ef', pbgL:'#f2f4f6', pink:'#191f28', radius:'20px', btnR:'16px', disp:'34px', src:'content/mockups-v2/screens/carelog-schedule.html'}
+};
+var S = {pat:'p1', prod:'devai', vw:375, grid:false, slot:false, meas:false, role:false, order:true, cmp:false, cv:null, sch:null};
+var DAYS = [['월','10'],['화','11'],['수','12'],['목','13'],['금','14'],['토','15'],['일','16']];
+var QS = ['보유 중인 반도체 ETF를 지금 추가 매수해도 될까?','이번 분기 실적 전망에서 먼저 확인할 것은 무엇일까?','손실 중인 종목을 계속 보유할 때 어떤 근거를 확인해야 할까?'];
+
+function week(){ return '<div class="week" aria-label="주간 보기 예시 (샘플)">' + DAYS.map(function(d,i){ return '<span class="'+(i===1?'on':'')+'">'+d[0]+'<b>'+d[1]+'</b></span>'; }).join('') + '</div>'; }
+function GOV(){ return '<div class="gov" aria-hidden="true">' + '<i></i>'.repeat(12) + '</div>'; }
+// T: text slot. cls = visual class, role = typography role name, label = slot label, extra = plain attributes (no class)
+function T(tag, cls, role, label, text, extra){ return '<'+tag+' class="txt '+cls+'" data-role="'+role+'" data-slot="content" data-slot-label="콘텐츠 · '+label+'"'+(extra?' '+extra:'')+'>'+text+'</'+tag+'>'; }
+var ART = '<div class="vis-art" data-slot="visual" data-slot-label="비주얼 · 증거 그래픽"><i></i><i></i><i></i></div>';
+
+/* ---------- P1: 메시지 + 증거 2단 ---------- */
+function p1(prod){
+  var c = {
+    devai:{eyebrow:'무료 Open Beta', title:'AI와 일하는 방법을, 더 명확하게.', desc:'Dev AI는 평소 쓰는 AI에 업무 지식, 진행 절차, 확인 기준을 연결해요.', a1:'사용 가이드 보기', a2:'베타 신청 안내', status:'신청 접수 준비 중'},
+    finance:{eyebrow:'샘플 데이터 · 예시 화면', title:'어떤 판단을 검토할까요?', desc:'예시를 통해 투자 판단 전에 확인할 항목과 근거를 어떤 순서로 살펴보는지 알아보세요.', a1:'예시 검토 시작', a2:'전체 기록 보기', status:'검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다.'},
+    carelog:{eyebrow:'일정', title:'먼저 고객을 추가해 주세요', desc:'첫 고객을 추가하면 일정을 시작할 수 있어요.', a1:'첫 고객 추가', a2:'', status:'예정된 일정과 기록을 시간순으로 확인해요.'}
+  }[prod];
+  var titleRole = prod==='devai' ? 'display 후보' : 'page-title';
+  var titleCls = prod==='devai' ? 'disp p1-title' : 'pt p1-title';
+  var ev;
+  if (prod==='devai') {
+    ev = '<div class="p1-ev dark-ex" data-ord="" data-slot-label="증거 영역 (예시 카드)" style="background:#162e25;border-color:#162e25;color:#f6f6f1">' +
+      '<span class="eyebrow txt" style="background:#f6f6f1;color:#162e25" data-role="meta" data-slot="content" data-slot-label="콘텐츠 · 예시 라벨">예시 그림 · 실제 AI 응답 아님</span>' +
+      '<p class="lab txt" style="color:#f6f6f1;margin-top:12px" data-role="section-title" data-slot="content" data-slot-label="콘텐츠 · 예시 질문">“이번 작업을 어떤 순서로 진행하면 좋을까?”</p>' +
+      ['목표와 필요한 자료 확인','작업 순서와 확인 항목 정리','완료 기준에 맞춰 결과 점검'].map(function(s,i){ return '<div class="step" style="color:#f6f6f1"><span class="num">'+(i+1)+'</span><span class="txt" data-role="body" data-slot="content" data-slot-label="콘텐츠 · 단계">'+s+'</span></div>'; }).join('') +
+      ART + '</div>';
+  } else if (prod==='finance') {
+    ev = '<div class="p1-ev" data-ord="">' +
+      T('div','lab','label','증거 제목','이런 질문으로 시작해 보세요','') +
+      '<div class="list">' + QS.map(function(q){ return T('div','it','body','예시 질문',q,''); }).join('') + '</div></div>';
+  } else {
+    ev = '<div class="p1-ev" data-ord="">' +
+      T('div','cap','meta','캡션','주간 보기 (샘플 화면)','') + week() + ART + '</div>';
+  }
+  var acts = '<div class="p1-act" data-ord="">' +
+    '<span class="btn btn-primary txt" data-role="label" data-slot="content" data-slot-label="콘텐츠 · 주 행동">'+c.a1+'</span>' +
+    (c.a2 ? '<span class="btn btn-secondary txt" data-role="label" data-slot="content" data-slot-label="콘텐츠 · 보조 행동">'+c.a2+'</span>' : '') + '</div>';
+  return '<div class="p1 fi">' +
+    '<div class="p1-msg">' +
+      '<span class="eyebrow txt p1-eyebrow" data-role="label" data-slot="content" data-slot-label="콘텐츠 · eyebrow" data-ord="">'+c.eyebrow+'</span>' +
+      '<h1 class="'+titleCls+' txt" data-role="'+titleRole+'" data-slot="content" data-slot-label="콘텐츠 · 제목" data-ord="">'+c.title+'</h1>' +
+      T('p','sup p1-desc','supporting','설명',c.desc,'data-ord=""') +
+      acts +
+      T('p','met p1-status','meta','상태 한 줄',c.status,'data-ord=""') +
+    '</div>' + ev + '</div>';
+}
+
+/* ---------- P2: 머리 + 작업 카드 + 보조 목록 ---------- */
+function p2(prod){
+  var head, card, list, rail = '';
+  if (prod==='devai') {
+    head = T('h1','pt p2-head-t','page-title','제목','실제 업무에서는 이렇게 써요','') + T('p','sup','supporting','설명','예시 화면 · 실제 AI 응답 아님','');
+    card = T('div','lab','label','카드 라벨','작업 예시','') + T('p','bod','body','인용','“이 보고서를 결론과 핵심부터 정리해 줘.”','') +
+      '<span class="btn btn-primary txt" data-role="label" data-slot="content" data-slot-label="콘텐츠 · 주 행동">사용 가이드 보기</span>' + T('p','policy','meta','고지','예시 화면 · 실제 AI 응답 아님','');
+    list = ['보고서 정리 · 결론과 핵심부터 정리하기','문서 작성 · 읽기 쉬운 한국어로 다듬기','개발 착수 · 구현 전에 확인할 것'].map(function(s){ return T('div','it','body','목록 항목',s,''); }).join('');
+    rail = ['검토','저널'];
+  } else if (prod==='finance') {
+    head = T('h1','pt p2-head-t','page-title','제목','어떤 판단을 검토할까요?','') + T('p','sup','supporting','설명','예시를 통해 투자 판단 전에 확인할 항목과 근거를 어떤 순서로 살펴보는지 알아보세요.','');
+    card = T('div','lab','label','입력 라벨','내가 한 질문','') +
+      T('div','tb','body','입력 예시','예) 보유 중인 반도체 ETF를 지금 추가 매수해도 될까?','') +
+      T('p','met','meta','도움말','입력한 질문은 예시 결과 상단에 표시돼요.','') +
+      '<span class="btn btn-primary txt" data-role="label" data-slot="content" data-slot-label="콘텐츠 · 주 행동">예시 검토 시작</span>' +
+      T('p','policy','meta','고지','검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다. 확인하지 못한 내용은 모르는 것으로 남깁니다.','');
+    list = T('div','lab','label','목록 제목','이런 질문으로 시작해 보세요','') + QS.map(function(q){ return T('div','it','body','목록 항목',q,''); }).join('');
+    rail = ['검토','저널'];
+  } else {
+    head = T('h1','pt p2-head-t','page-title','제목','일정','') + T('p','sup','supporting','설명','예정된 일정과 기록을 시간순으로 확인해요.','');
+    card = T('div','lab','label','카드 제목','먼저 고객을 추가해 주세요','') + T('p','bod','body','카드 본문','첫 고객을 추가하면 일정을 시작할 수 있어요.','') +
+      '<span class="btn btn-primary txt" data-role="label" data-slot="content" data-slot-label="콘텐츠 · 주 행동">첫 고객 추가</span>' + T('p','policy','meta','고지','샘플 화면','');
+    list = week();
+    rail = ['일정','고객','계정'];
+  }
+  return '<div class="p2 fi">' +
+    (rail.length ? '<nav class="rail" aria-label="레일 내비게이션 예시">' + rail.map(function(r,i){ return '<span>'+r+'</span>'; }).join('') + '</nav>' : '') +
+    '<div class="p2-col">' +
+      '<div class="p2-head" data-ord="">' + head + '</div>' +
+      '<div class="card p2-card" data-ord="">' + card + '</div>' +
+      '<div class="p2-list card list" data-ord="" style="padding:14px 20px">' + list + '</div>' +
+    '</div>' + '</div>';
+}
+
+/* ---------- P3: 단일 초점 블록 ---------- */
+function p3(prod){
+  var c = {
+    devai:{t:'신청 접수 준비 중', d:'신청 접수가 열리면 안내드릴게요.', b:'베타 신청 안내'},
+    finance:{t:'어떤 판단을 검토할까요?', d:'예시를 통해 투자 판단 전에 확인할 항목과 근거를 어떤 순서로 살펴보는지 알아보세요.', b:'예시 검토 시작'},
+    carelog:{t:'먼저 고객을 추가해 주세요', d:'첫 고객을 추가하면 일정을 시작할 수 있어요.', b:'첫 고객 추가'}
+  }[prod];
+  var sub = prod==='finance' ? 'Finance 이메일 인증번호 안내' : PRODUCTS[prod].name+' 이메일 인증번호 안내 (구조 예시, 이메일 원본은 Finance만 있음)';
+  var mailTitle = PRODUCTS[prod].name + ' 인증번호를 입력해 주세요';
+  return '<div class="p3 fi">' +
+    '<div class="p3-screen" data-ord="" data-slot="content" data-slot-label="초점 블록 (화면)">' +
+      '<span class="met txt" data-role="meta" data-slot="content" data-slot-label="콘텐츠 · 라벨">빈 화면 · 예시</span>' +
+      '<h1 class="pt focus txt" data-role="display 후보" data-slot="content" data-slot-label="초점 · 제목">'+c.t+'</h1>' +
+      T('p','bod','supporting','설명',c.d,'') +
+      '<span class="btn btn-primary txt" data-role="label" data-slot="content" data-slot-label="행동 1개">'+c.b+'</span>' +
+    '</div>' +
+    '<div class="p3-mail" data-ord="" data-slot="content" data-slot-label="이메일 블록 (폭 600 기본 후보)">' +
+      '<span class="tag txt" style="color:#4e5968" data-role="meta" data-slot="content" data-slot-label="콘텐츠 · 메타">'+sub+'</span>' +
+      '<p class="sec txt" data-role="section-title" data-slot="content" data-slot-label="콘텐츠 · 제목">'+mailTitle+'</p>' +
+      '<p class="txt" style="color:#4e5968;font-size:14px;line-height:22px" data-role="body" data-slot="content" data-slot-label="콘텐츠 · 설명">가입을 마무리하려면 아래 인증번호를 입력해 주세요.</p>' +
+      '<div class="code txt" data-role="display 후보" data-slot="content" data-slot-label="초점 · 인증번호 (예시 값)">482913</div>' +
+      '<p class="txt" style="color:#4e5968;font-size:13px;line-height:19px" data-role="meta" data-slot="content" data-slot-label="콘텐츠 · 유효시간">유효시간 10분</p>' +
+    '</div>' + '</div>';
+}
+
+var BUILD = {p1:p1, p2:p2, p3:p3};
+var GAPS = {
+  p1:[['.p1-eyebrow','.p1-title','관련 항목'],['.p1-title','.p1-desc','관련 항목'],['.p1-desc','.p1-act','그룹'],['.p1-act','.p1-status','그룹'],['.p1-msg','.p1-ev','섹션']],
+  p2:[['.p2-head','.p2-card','섹션'],['.p2-card','.p2-list','섹션']],
+  p3:[['.p3-screen','.p3-mail','섹션']]
+};
+var ORDER_NAMES = {p1:['eyebrow','제목','설명','행동','상태','증거'], p2:['머리','작업 카드','보조 목록'], p3:['초점 블록','이메일 블록']};
+var RESHAPE = {
+  p1:{375:'1열: 제목 → 설명 → 행동(세로 전폭) → 상태 → 증거 순서. 데스크톱과 DOM 순서가 같아 읽는 순서는 바뀌지 않고 배치만 쌓입니다.',
+      768:'폭이 600 이상이면 2단(메시지 : 증거). 읽는 순서는 1→6 그대로이며 행동 2개는 가로로 나열됩니다.',
+      1280:'2단 유지. 메시지 열이 증거 열보다 넓거나 같게 유지됩니다(측정값 확인).'},
+  p2:{375:'한 열 읽기 폭 안에서 머리 → 작업 카드 → 보조 목록. 레일 없음.',
+      768:'한 열(최대 720)로 가운데 묶음. 레일 없음.',
+      1280:'레일은 왼쪽으로 이동하고, 본문 열은 늘리지 않고 최대 720으로 가운데 묶음.'},
+  p3:{375:'초점 블록 1개를 세로로. 이메일 블록은 폭이 줄어듦(재배치 없음).',
+      768:'초점 블록 가운데 정렬. 이메일 블록은 600 기본 후보(실제 메일 클라이언트 검증 전) 폭 중앙.',
+      1280:'폭 변화 없이 여백만 늘어남. 이메일 블록은 600 기본 후보(실제 메일 클라이언트 검증 전).'}
+};
+
+var CV_TXT = {
+  n3:{same:'구조·순서·역할 (메시지 → 증거 2단, 제목 → 설명 → 행동 → 상태 → 증거), 시안 제목 크기·열 간격 48 적용', diff:'바깥 폭 값 1개 (1024 ↔ 1120). 1.15fr 비율은 양쪽 동일'},
+  n6:{same:'구조·순서·역할 (제목 → 설명 → 행동 → 상태 → 증거, 1열)', diff:'좌우 여백 값 1개 (16 ↔ 20)'},
+  n1:{same:'구조·순서·역할 (같은 제목 + 설명 + 행동, 같은 폭 1024)', diff:'제목 글자 크기·줄 높이 값 1개 (24/32 ↔ 제품 시안 값). 폭 비교(N3)와 별개'}
+};
+var SIAN = {devai:{fs:52,lh:60}, finance:{fs:34,lh:42}, carelog:{fs:34,lh:42}};
+var CV_DEC = '결정 전: 정본도 시안도 바꾸지 않음. 발효·토큰 변경은 Owner 별도 승인.';
+var CV_DEC_DONE = '2026-12-22 Owner 결정: N3 랜딩 폭 1024 유지, N6 모바일 기본 여백 16 유지. 정본 변경 없음. 이 비교 값은 근거로만 남긴다.';
+function frameHTML(prod, o){
+  o = o || {};
+  var p = PRODUCTS[prod];
+  var vw = o.vw || (S.cmp ? '100%' : S.vw + 'px');
+  var cls = 'frame' + (o.cls ? ' ' + o.cls : '') + (o.fixed ? ' fixed' : '') + (S.sch==='dark' ? ' force-dark' : '') + (S.sch==='light' ? ' force-light' : '') + (o.tfix ? ' tfix' : '');
+  var st = '--vw:' + vw + ';--brand:' + p.brand + ';--brandTint:' + p.tint + ';--radius:' + p.radius + ';--btnR:' + p.btnR + ';--disp:' + p.disp + ';--pbgL:' + p.pbgL + (o.style ? ';' + o.style : '');
+  return '<div class="fwrap' + (o.fixed ? ' fixed' : '') + '" style="--vw:' + vw + '"><p class="rbar"></p><div class="' + cls + '"' + (o.id ? ' id="' + o.id + '"' : '') + ' style="' + st + '">' + BUILD[S.pat](prod) + GOV() + '</div></div>';
+}
+function cvFig(cap, id, inner){ return '<figure class="cvfig"><figcaption>' + cap + '</figcaption><p class="cmp-lab" data-for="' + id + '"></p>' + inner + '</figure>'; }
+function cvHTML(){
+  var prod = S.prod, p = PRODUCTS[prod], body = '';
+  var T3 = CV_TXT[S.cv];
+  if (S.cv==='n3') {
+    body = '<div class="cvcol">' +
+      cvFig('바깥 폭 1024 (정본 R3)', 'cv-n3a', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n3a', cls:'n3d', tfix:true, style:'--tfs:' + SIAN[prod].fs + 'px;--tlh:' + SIAN[prod].lh + 'px'}) + '</div>') +
+      cvFig('바깥 폭 1120 (시안 실측 폭)', 'cv-n3b', '<div class="hscroll">' + frameHTML(prod, {vw:'1120px', fixed:true, id:'cv-n3b', cls:'n3d', tfix:true, style:'--tfs:' + SIAN[prod].fs + 'px;--tlh:' + SIAN[prod].lh + 'px'}) + '</div>') + '</div>';
+  } else if (S.cv==='n6') {
+    body = '<div class="cvrow">' +
+      cvFig('좌우 여백 16 (정본)', 'cv-n6a', '<div class="hscroll">' + frameHTML(prod, {vw:'375px', fixed:true, id:'cv-n6a', style:'--pad:16px'}) + '</div>') +
+      cvFig('좌우 여백 20 (시안)', 'cv-n6b', '<div class="hscroll">' + frameHTML(prod, {vw:'375px', fixed:true, id:'cv-n6b', style:'--pad:20px'}) + '</div>') + '</div>';
+  } else {
+    body = '<div class="cvcol">' +
+      cvFig('제목 24 / 32 (정본 상한, 현재 제품 page-title)', 'cv-n1a', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n1a', tfix:true, style:'--tfs:24px;--tlh:32px'}) + '</div>') +
+      cvFig('제목 ' + SIAN[prod].fs + '/' + SIAN[prod].lh + ' (' + p.name + ' 시안 값)', 'cv-n1b', '<div class="hscroll">' + frameHTML(prod, {vw:'1024px', fixed:true, id:'cv-n1b', tfix:true, style:'--tfs:' + SIAN[prod].fs + 'px;--tlh:' + SIAN[prod].lh + 'px'}) + '</div>') + '</div>';
+  }
+  return body + '<div class="panel cvinfo"><p class="cvdiff"><strong>무엇이 같은가</strong>: ' + T3.same + '</p><p class="cvdiff"><strong>무엇만 다른가</strong>: ' + T3.diff + '</p><p class="cvdiff">' + ((S.cv==='n3'||S.cv==='n6') ? CV_DEC_DONE : CV_DEC) + '</p>' + (S.cv==='n3' ? '<p class="cvdiff"><strong>시안 실측 (1120, Dev AI 1440 화면)</strong>: 메시지 573 · 간격 48 · 증거 499 · 제목 52/60 (content-composition-system.md 40행). 아래 측정 라벨과 다르면 차이를 그대로 둡니다. 값은 맞추려고 바꾸지 않았습니다.</p><p class="cvdiff">이 비교는 화면 폭 1200 이상에서 정확합니다. 프레임은 줄이지 않고 프레임 안에서만 가로 스크롤합니다.</p>' : '') + (S.cv==='n1' ? '<p class="cvdiff">N3(폭 비교)과 같은 시안 제목 값을 씁니다. 여기서는 제목 크기만 봅니다.</p>' : '') + '</div>';
+}
+function stage(){
+  var st = document.getElementById('stage');
+  if (S.cv) {
+    st.innerHTML = cvHTML();
+  } else {
+    var prods = S.cmp ? ['devai','finance','carelog'] : [S.prod];
+    st.innerHTML = '<div class="' + (S.cmp ? 'cmp' : '') + '">' + prods.map(function(pr,i){
+      var f = frameHTML(pr, {id: i===0 ? 'frame' : ''});
+      return S.cmp ? '<figure class="cfig"><figcaption>' + PRODUCTS[pr].name + ' · 같은 구조, 다른 Art Direction</figcaption>' + f + '</figure>' : f;
+    }).join('') + '</div>';
+  }
+  document.querySelectorAll('.frame').forEach(function(f){
+    f.classList.toggle('grid-on', S.grid); f.classList.toggle('slot-on', S.slot);
+    f.classList.toggle('role-on', S.role); f.classList.toggle('order-on', S.order && !S.cv); f.classList.toggle('meas-on', S.meas);
+    Array.prototype.forEach.call(f.querySelectorAll('[data-ord]'), function(el,i){ var b=document.createElement('b'); b.className='ord'; b.textContent=String(i+1); el.appendChild(b); });
+    (GAPS[S.pat]||[]).forEach(function(g){ var l=document.createElement('span'); l.className='gl'; l.dataset.pair=g[0]+'|'+g[1]; l.dataset.name=g[2]; f.appendChild(l); });
+  });
+  var tail = S.cv ? '비교 보기 (' + CV_NAMES[S.cv] + '): 같은 P1 구성에서 값 하나만 바꿔 나란히 봅니다. 비교 보기에서는 순서 번호를 끄고(번호 자리 없이 정본 여백 그대로) 잽니다.' : ('재배치 (' + S.vw + ' 폭): ' + RESHAPE[S.pat][S.vw]);
+  document.getElementById('reflow').textContent = (S.cmp ? '나란히 보기: 세 제품 프레임이 같은 패턴을 씁니다. 프레임이 좁으면 1열 구성으로 측정됩니다. ' : '') + tail;
+  schedule();
+}
+var CV_NAMES = {n3:'N3 랜딩 폭 1024 · 1120', n6:'N6 모바일 여백 16 · 20', n1:'N1 제목 크기 24 · 시안'};
+
+function px(n){ return Math.round(n)+'px'; }
+function measure(){
+  var frames = [].slice.call(document.querySelectorAll('.frame'));
+  frames.forEach(function(f,i){ measureOne(f, i===0); });
+  if (S.cv) [].forEach.call(document.querySelectorAll('.cmp-lab'), function(l){ var f=document.getElementById(l.dataset.for); if (f) l.textContent = cmpText(f); });
+}
+function cmpText(f){
+  var fr = f.getBoundingClientRect(), fi = f.querySelector('.fi');
+  var padL = parseFloat(getComputedStyle(fi).paddingLeft) - (f.classList.contains('order-on') ? 26 : 0);
+  var msg = f.querySelector('.p1-msg').getBoundingClientRect(), ev = f.querySelector('.p1-ev').getBoundingClientRect();
+  var h1 = f.querySelector('.p1-title'), cs = getComputedStyle(h1), lh = parseFloat(cs.lineHeight);
+  var lines = Math.round(h1.getBoundingClientRect().height / lh);
+  var sameRow = ev.left >= msg.right - 1, tot = msg.width + ev.width;
+  var kind = f.id.slice(3,5);
+  if (kind==='n3') {
+    var btn = f.querySelector('.p1-act .btn-primary').getBoundingClientRect();
+    var below = Math.round(btn.bottom - fr.top);
+    var ratio = sameRow ? Math.round(msg.width/tot*100)+' : '+Math.round(ev.width/tot*100) : '세로 쌓임';
+    return '바깥 폭 '+px(fr.width)+' · 메시지 열 '+px(msg.width)+' · 간격 '+px(ev.left-msg.right)+' · 증거 열 '+px(ev.width)+' (비율 '+ratio+') · 제목 '+lines+'줄 ('+px(parseFloat(cs.fontSize))+'/'+px(lh)+') · 주 행동 하단 '+px(below)+' → 첫 화면(900) '+(below<=900?'안':'밖');
+  }
+  if (kind==='n6') {
+    var act = f.querySelector('.p1-act .btn-primary').getBoundingClientRect();
+    return '바깥 폭 '+px(fr.width)+' · 여백 '+px(padL)+' · 내용 폭 '+px(msg.width)+' · 제목 '+lines+'줄 · 주 행동 폭 '+px(act.width);
+  }
+  return '제목 글자 '+px(parseFloat(cs.fontSize))+' / 줄 높이 '+px(lh)+' · 제목 '+lines+'줄 · 바깥 폭 '+px(fr.width)+' · 메시지 열 '+px(msg.width);
+}
+function measureOne(f, main){
+  var fr = f.getBoundingClientRect();
+  var list = [];
+  // typography sizes (computed)
+  f.querySelectorAll('[data-role]').forEach(function(el){
+    var cs = getComputedStyle(el);
+    el.setAttribute('data-size', parseFloat(cs.fontSize)+'/'+(parseFloat(cs.lineHeight)||Math.round(parseFloat(cs.fontSize)*1.4))+'px');
+  });
+  list.push('프레임 실제 폭: '+px(fr.width)+' (선택 '+S.vw+'px)');
+  // gaps and ratio labels
+  f.querySelectorAll('.gl:not(.ratio-l)').forEach(function(l){
+    var pr = l.dataset.pair.split('|');
+    var A = f.querySelector(pr[0]), B = f.querySelector(pr[1]);
+    if(!A||!B){ l.style.display='none'; return; }
+    var ra=A.getBoundingClientRect(), rb=B.getBoundingClientRect();
+    var gap, x, y;
+    if (rb.left >= ra.right-1) { gap = rb.left-ra.right; x=(ra.right+rb.left)/2-fr.left; y=(ra.top+ra.height/2)-fr.top; }
+    else { gap = rb.top-ra.bottom; x=ra.left+ra.width*0.2-fr.left; y=(ra.bottom+rb.top)/2-fr.top; }
+    l.textContent = l.dataset.name+' '+Math.round(gap)+'px';
+    l.style.left = x+'px'; l.style.top = y+'px'; l.style.display='';
+    list.push(l.dataset.name+' 간격: '+Math.round(gap)+'px (측정)');
+  });
+  if (S.pat==='p1') {
+    var m=f.querySelector('.p1-msg').getBoundingClientRect(), e=f.querySelector('.p1-ev').getBoundingClientRect();
+    var sameRow = e.left >= m.right - 1; // side by side (2단), not stacked
+    var tot=m.width+e.width;
+    var rtxt = sameRow ? '메시지 : 증거 ≈ '+Math.round(m.width/tot*100)+' : '+Math.round(e.width/tot*100)+' (실측 '+Math.round(m.width)+' : '+Math.round(e.width)+'px)' : '세로로 쌓임 · 비율 없음 (전폭 '+Math.round(m.width)+'px)';
+    var rb = f.parentNode.querySelector('.rbar');
+    if (rb) rb.textContent = S.cv ? '' : rtxt; // ratio line sits above the frame, never on top of slot labels
+    list.push(sameRow ? rtxt+' (측정: 메시지 '+px(m.width)+', 증거 '+px(e.width)+')' : '메시지와 증거가 세로로 쌓임 (폭 비율 없음, 둘 다 전폭 '+px(m.width)+')');
+    list.push('규칙 확인 "메시지 영역이 증거 영역보다 좁지 않다": '+(m.width>=e.width-1 ? '<span class="ok">충족</span>' : '<span class="ng">미충족</span>')+' (측정)');
+    var order = Array.prototype.map.call(f.querySelectorAll('[data-ord] .ord'), function(b){ return b.textContent; });
+    list.push('읽는 순서 번호 '+order.length+'개 · 번호 = DOM 순서(키보드·스크린리더 순서). 시각 순서와 같아야 합니다.');
+  }
+  if (S.pat==='p2') {
+    var col=f.querySelector('.p2-col').getBoundingClientRect();
+    list.push('본문 열 폭 '+px(col.width)+' (정본 R4 글 열 720 이하, 측정)');
+    var prim=f.querySelectorAll('.p2-card .btn-primary').length;
+    list.push('작업 카드 안 주 행동 개수: '+prim+' (기준 1, 측정)'+(prim===1?' <span class="ok">충족</span>':' <span class="ng">미충족</span>'));
+    list.push('레일 표시: '+(getComputedStyle(f.querySelector('.rail')).display!=='none'?'표시(넓은 프레임)':'숨김(좁은 프레임)'));
+  }
+  if (S.pat==='p3') {
+    var foc=f.querySelectorAll('.p3-screen .focus').length;
+    list.push('초점 개수(화면 블록): '+foc+' (기준 1, 측정)'+(foc===1?' <span class="ok">충족</span>':' <span class="ng">미충족</span>'));
+    var mw=f.querySelector('.p3-mail').getBoundingClientRect().width;
+    list.push('이메일 블록 폭: '+px(mw)+' (600 기본 후보, 실제 메일 클라이언트 검증 전 · 프레임이 좁으면 줄어듦 · 측정)');
+  }
+  if(main) document.getElementById('meas').innerHTML = list.map(function(t){ return '<li>'+t+'</li>'; }).join('');
+  if (S.cv==='n3') { var sw = document.getElementById('stage').clientWidth, cn = document.getElementById('cvnote'); cn.hidden = false; cn.textContent = sw < 1120 ? '미리보기 영역 '+sw+'px은 1120보다 좁습니다. 이 비교는 화면 폭 1200 이상에서 정확합니다. 프레임은 줄이지 않고 프레임 안에서만 가로 스크롤합니다.' : '미리보기 영역 '+sw+'px: 1120 프레임이 줄어들지 않고 들어갑니다.'; } else { document.getElementById('cvnote').hidden = true; }
+  if(main) document.getElementById('vwnote').textContent = '선택 폭 '+S.vw+'px. 화면이 더 좁으면 프레임이 화면 폭에 맞춰 줄고, 측정값은 실제 렌더 폭 기준입니다. 현재 프레임 폭: '+px(fr.width)+'.';
+}
+var raf=0; function schedule(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(measure); }
+
+/* ---------- compare + minis (static, product-neutral structure) ---------- */
+var COMPARE = {
+  p1:{same:['메시지 → 증거 순서(모바일에서도 제목 → 설명 → 행동 → 증거)','주 행동 1개, 보조 행동은 낮은 무게','메시지 영역이 증거 영역보다 좁지 않음'],
+      diff:['브랜드 색: Dev AI 녹색 #216247 / Finance 파랑 #1d64d8 / Carelog 청록 #007974 (교체 가능 후보)','제목 크기 범위: Dev AI 히어로 52px까지(display 후보) / Finance·Carelog 34px','증거 영역: Dev AI 어두운 예시 카드 / Finance 질문 목록 / Carelog 주간 보기(샘플)','말투: Dev AI 제안형 / Finance 근거·고지형 / Carelog 업무 기록형']},
+  p2:{same:['머리 → 작업 카드 → 보조 목록의 한 열 순서','읽기 열 폭 최대 720, 넓은 화면은 레일 이동','작업 카드 안 주 행동 1개'],
+      diff:['작업 카드 내용: Dev AI 예시 인용 / Finance 질문 입력 / Carelog 빈 상태 안내','고지 방식: Finance 정책 고지 필수 / Dev AI 예시 표기 / Carelog 샘플 표기','모서리: 카드 20px(세 제품 시안 공통), 버튼 모서리는 제품마다 다름(Dev AI 999px, 나머지 16px)']},
+  p3:{same:['초점 블록 하나(제목 또는 숫자) + 설명 한 줄 + 행동 하나','이메일은 폭 600 기본 후보(실제 메일 클라이언트 검증 전), 좁아지면 폭만 줄어듦'],
+      diff:['초점의 종류: Dev AI 상태 문구 / Finance 질문 검토 시작 / Carelog 빈 화면 안내','이메일 원본: Finance만 존재. Dev AI·Carelog 이메일 블록은 구조 예시']}
+};
+function renderCompare(){
+  var c = COMPARE[S.pat];
+  document.getElementById('compare').innerHTML = '<table><tbody><tr><th>같은 것</th><td>'+c.same.join('<br>')+'</td></tr><tr><th>달라지는 것 (제품별)</th><td>'+c.diff.join('<br>')+'</td></tr></tbody></table>';
+}
+var MINIS = {
+  p1:[
+    {ok:true, tag:'허용 A1', name:'증거 영역 없음', html:'<div class="mk"><div class="m-t">제목 한 줄</div><div class="m-b">설명 한 줄</div><div class="m-btn">행동 1개</div></div>', why:'증거가 없으면 메시지 영역만 남고, 열 구조가 한 열로 접힙니다.'},
+    {ok:true, tag:'허용 A2', name:'행동 1개', html:'<div class="mk"><div class="m-t">제목</div><div class="m-b">설명</div><div class="m-btn">행동 1개</div><div class="m-ev"></div></div>', why:'보조 행동을 빼도 주 행동의 위치와 무게는 그대로 유지됩니다.'},
+    {ok:false, tag:'✕ 잘못된 구성 W1', name:'주 행동 2개가 같은 무게', html:'<div class="mk"><div class="m-t">제목</div><div class="m-row"><div class="m-btn">행동 A</div><div class="m-btn">행동 B</div></div><span class="xm">✕ 주 행동 2개가 같은 채움 무게</span></div>', why:'두 행동이 같은 무게라 무엇을 누를지 흐려집니다. 보조 행동은 테두리만 둔 낮은 무게로 내립니다.'},
+    {ok:false, tag:'✕ 잘못된 구성 W2', name:'모바일에서 증거가 제목보다 먼저', html:'<div class="mk"><div class="m-ev"><span class="xm">✕ 증거가 먼저</span></div><div class="m-t">제목</div><div class="m-b">설명</div></div>', why:'증거가 먼저 보이면 읽는 순서가 증거 → 제목이 되어 메시지가 밀립니다.'}
+  ],
+  p2:[
+    {ok:true, tag:'허용 A1', name:'작업 카드 없이 목록만', html:'<div class="mk"><div class="m-t">머리 제목</div><div class="m-b">설명 한 줄</div><div class="m-b">· 목록 항목 1</div><div class="m-b">· 목록 항목 2</div></div>', why:'작업이 없는 화면은 카드를 빼고 머리 → 목록 순서만 유지합니다.'},
+    {ok:true, tag:'허용 A2', name:'고지 없는 작업 카드', html:'<div class="mk"><div class="m-t">머리</div><div class="mk" style="background:var(--mkbg)"><div class="m-t" style="font-size:13px">카드 제목</div><div class="m-btn">주 행동</div></div></div>', why:'고지가 필요 없는 화면은 카드 안을 제목과 행동으로만 구성합니다.'},
+    {ok:false, tag:'✕ 잘못된 구성 W1', name:'넓은 화면에서 본문 열을 늘림', html:'<div class="mk"><div class="m-b" style="width:100%">본문 한 줄이 화면 끝까지 늘어남<span class="xm">✕ 줄이 너무 긺</span></div></div>', why:'읽기 열이 지나치게 넓어 줄 시작점을 찾기 어렵습니다. 본문은 최대 폭을 두고 가운데 묶습니다.'},
+    {ok:false, tag:'✕ 잘못된 구성 W2', name:'가운데·시작 정렬 혼용', html:'<div class="mk" style="text-align:center"><div class="m-t">머리 (가운데)</div></div><div class="mk" style="text-align:left;margin-top:6px"><div class="m-b">카드 본문 (왼쪽)<span class="xm">✕ 정렬 혼용</span></div></div>', why:'머리와 카드의 정렬 기준이 다르면 열의 축이 둘이 되어 위계가 흐려집니다.'}
+  ],
+  p3:[
+    {ok:true, tag:'허용 A1', name:'행동 없이 상태만', html:'<div class="mk" style="text-align:center"><div class="m-t">신청 접수 준비 중</div><div class="m-b">신청 접수가 열리면 안내드릴게요.</div></div>', why:'행동이 필요 없는 상태 화면은 초점과 설명만 둡니다.'},
+    {ok:true, tag:'허용 A2', name:'초점이 숫자 하나', html:'<div class="mk" style="text-align:center"><div class="m-b">인증번호</div><div class="m-t" style="font-family:monospace;letter-spacing:4px">482913 (예시 값)</div></div>', why:'초점이 숫자라면 그 숫자 하나가 제목 역할을 합니다.'},
+    {ok:false, tag:'✕ 잘못된 구성 W1', name:'초점이 둘', html:'<div class="mk" style="text-align:center"><div class="m-t">제목 A</div><div class="m-t">제목 B<span class="xm">✕ 초점 둘</span></div></div>', why:'초점이 둘이면 시선이 머물 곳이 없습니다. 하나만 크게 둡니다.'},
+    {ok:false, tag:'✕ 잘못된 구성 W2', name:'행동 3개 나열', html:'<div class="mk" style="text-align:center"><div class="m-btn">행동 1</div><div class="m-btn">행동 2</div><div class="m-btn">행동 3</div><span class="xm">✕ 행동 3개 나열</span></div>', why:'단일 초점 블록은 행동 하나로 끝나야 합니다. 나머지는 다른 화면으로 보냅니다.'}
+  ]
+};
+function renderMinis(){
+  document.getElementById('minis').innerHTML = MINIS[S.pat].map(function(m){
+    return '<div class="mini"><span class="tag '+(m.ok?'ok':'bad')+'">'+m.tag+' · '+m.name+'</span>'+m.html+'<p class="why">'+m.why+'</p></div>';
+  }).join('');
+}
+
+/* ---------- controls ---------- */
+function setPressed(sel, attr, val){
+  Array.prototype.forEach.call(document.querySelectorAll(sel), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute(attr)===String(val))); });
+}
+function clearCv(){ if (S.cv) { S.cv=null; setPressed('[data-cv]','data-cv',''); } }
+document.querySelectorAll('[data-pat]').forEach(function(b){ b.addEventListener('click', function(){ clearCv(); S.pat=b.dataset.pat; setPressed('[data-pat]','data-pat',S.pat); stage(); renderCompare(); renderMinis(); }); });
+document.querySelectorAll('[data-prod]').forEach(function(b){ b.addEventListener('click', function(){ S.prod=b.dataset.prod; setPressed('[data-prod]','data-prod',S.prod); stage(); renderCompare(); }); });
+document.querySelectorAll('[data-vw]').forEach(function(b){ b.addEventListener('click', function(){ S.vw=parseInt(b.dataset.vw,10); setPressed('[data-vw]','data-vw',S.vw); stage(); }); });
+var TOG = {grid:'grid', slot:'slot', meas:'meas', role:'role', order:'order'};
+document.querySelectorAll('[data-t]').forEach(function(b){ b.addEventListener('click', function(){
+  var k = b.dataset.t; S[k] = !S[k]; b.setAttribute('aria-pressed', String(S[k]));
+  stage();
+  if(false){ f.classList.toggle(k+'-on', S[k]); if(k==='grid') f.classList.toggle('grid-on',S.grid); if(k==='slot') f.classList.toggle('slot-on',S.slot); if(k==='meas') f.classList.toggle('meas-on',S.meas); if(k==='role') f.classList.toggle('role-on',S.role); if(k==='order') f.classList.toggle('order-on',S.order); }
+  schedule();
+}); });
+// keep pressed state in sync with defaults
+document.querySelectorAll('[data-t]').forEach(function(b){ b.setAttribute('aria-pressed', String(!!S[b.dataset.t])); });
+window.addEventListener('resize', schedule);
+if (window.ResizeObserver) { new ResizeObserver(schedule).observe(document.body); }
+document.querySelectorAll('[data-cmp]').forEach(function(b){ b.addEventListener('click', function(){ clearCv(); S.cmp=!S.cmp; b.setAttribute('aria-pressed', String(S.cmp)); stage(); }); });
+document.querySelectorAll('[data-cv]').forEach(function(b){ b.addEventListener('click', function(){
+  var v=b.dataset.cv; S.cv = S.cv===v ? null : v;
+  if (S.cv) { S.pat='p1'; S.cmp=false; document.querySelector('[data-cmp]').setAttribute('aria-pressed','false'); setPressed('[data-pat]','data-pat','p1'); renderCompare(); renderMinis(); }
+  setPressed('[data-cv]','data-cv',S.cv||''); stage();
+}); });
+document.querySelectorAll('[data-sch]').forEach(function(b){ b.addEventListener('click', function(){
+  var v=b.dataset.sch; S.sch = S.sch===v ? null : v; setPressed('[data-sch]','data-sch',S.sch||''); stage();
+}); });
+stage(); renderCompare(); renderMinis();
+window.__PG = {S:S, measure:measure};
+})();
+</script>
+</body>
+</html>
