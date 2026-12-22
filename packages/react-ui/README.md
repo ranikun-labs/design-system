@@ -4,6 +4,7 @@ Ranikun Labs 제품이 함께 쓰는 **React UI 구현체**입니다. Design Fou
 
 - **현재 게시 버전 0.3.0 (private GitHub Packages 게시됨, 2026-12-22, 게시 run 50978969771). 0.3.0 변경: StateView 링크 행동과 Button·Input 높이 대체값.** `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`과 `theme-bridge.css`가 들어 있습니다. 0.3.0을 적용한 제품은 아직 없습니다(Finance·Carelog dev는 0.1.0 사용).
 - `StateView`(로딩·빈 화면·오류 Pattern, 같은 앱 링크 행동 포함)는 0.3.0에 들어 있습니다. 다음 게시(버전 올림)와 가시성 변경은 Owner Gate입니다. 자세한 내용은 `CHANGELOG.md`.
+- **이 폴더의 소스는 0.4.0 미게시 후보입니다.** 디자인 명세와 달랐던 값 13건을 고쳤습니다. 병합과 게시는 각각 Owner Gate이며, 바뀌는 모습은 `CHANGELOG.md`에 있습니다.
 - 페이지 안 짧은 알림은 `StatusNotice`, 영역 전체를 대신하는 상태 화면은 `StateView`를 씁니다.
 - **게시 상태:** 0.1.0은 2026-11-30 run 46340720045에서 게시되었습니다. 0.3.0은 2026-12-22 게시되었고, 게시 직후 존재는 같은 run의 사후 검사로 확인됐습니다 [게시 run 50978969771, conclusion success]. 현재 가시성만 Packages API 403이라 확인하지 못했습니다(UNKNOWN). 0.2.0은 2026-12-21 게시되었습니다 [Owner 제공, 레지스트리 GET 200 기록, 게시 run ID 미기록]. 다음 게시(버전 올림)와 가시성 변경은 Owner Gate입니다. 게시 준비 사항은 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
 
@@ -51,6 +52,8 @@ Tailwind v4는 소스 파일을 스캔해 클래스를 생성합니다. `node_mo
 - 반경: `--radius-badge`, `--radius-control`, `--radius-inset`, `--radius-card`, `--radius-sheet`
 - 색: `--color-card`, `--color-card-foreground`, `--color-inset`, `--color-text-secondary`
 - 타이포 역할: `@utility type-content-title`, `@utility type-supporting`
+- 카드 여백(선택, 0.4.0부터): `--layout-card-padding`. 없으면 20px
+- 전체 변수와 대체값은 `CHANGELOG.md`의 0.3.0·0.4.0 표를 봅니다.
 
 ### 4. 사용
 
@@ -84,7 +87,7 @@ cn('tracking-tight', 'type-page-title');        // 'type-page-title'
 
 | 대상 | 출처 |
 |---|---|
-| `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | `finance-harness-fe@2ae32e3:src/components/ui/card.tsx` 본문 그대로. `cn` import 경로만 바꿨습니다 |
+| `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | `finance-harness-fe@2ae32e3:src/components/ui/card.tsx` 본문 그대로. `cn` import 경로만 바꿨습니다. 0.4.0부터 Header·Content·Footer 여백은 `--layout-card-padding`(없으면 20px)을 읽습니다 |
 | `cn` | 두 제품의 `src/lib/utils.ts`와 같은 구현에 Foundation 토큰 등록을 더했습니다 |
 
 - 확인: Finance `2ae32e3`와 Carelog `9c3a028`의 `card.tsx`는 출처 주석 1줄을 빼면 본문이 **같습니다**.
@@ -144,6 +147,7 @@ pnpm verify:consumer          # workspace 소비자: 타입검사·시험·빌�
 pnpm verify:react-mismatch    # 앱 React ≠ 패키지 devDependency React일 때 한 벌인지
 pnpm verify:bundle-check      # 번들 React 복사본 세기 시험(음성 시험 포함) + 소비자 번들 검사
 pnpm verify:pack              # pnpm pack tarball을 저장소 밖 프로젝트에 설치해 검증
+node scripts/react-ui-computed-style.mjs   # 빌드 뒤 Chromium 실제 적용값 검사(전역 playwright 필요, CI에는 없음)
 pnpm verify:manifest          # v1.0.0 원본 무결성(sha256sum -c MANIFEST.sha256)
 ```
 
