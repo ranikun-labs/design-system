@@ -4,9 +4,10 @@
 <linearGradient id="doc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f8ff"/></linearGradient>
 <linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b92ec"/><stop offset="1" stop-color="#1d64d8"/></linearGradient>
 <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".12"/></linearGradient>
-<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="18" dy="28" stdDeviation="24" flood-color="#1d3f80" flood-opacity=".3"/><feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#1d3f80" flood-opacity=".18"/></filter>
+<filter id="sh" filterUnits="userSpaceOnUse" x="-900" y="-700" width="3000" height="1900"><feDropShadow dx="18" dy="28" stdDeviation="24" flood-color="#1d3f80" flood-opacity=".3"/><feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#1d3f80" flood-opacity=".18"/></filter>
 </defs>
 <rect width="1200" height="560" fill="url(#bg)"/>
+<g id="art" transform="translate(67 3)">
 <g transform="rotate(-4 500 290)">
 <rect x="250" y="90" width="340" height="400" rx="36" fill="url(#back)" transform="translate(-40 -24) rotate(6 420 300)" filter="url(#sh)"/>
 <g filter="url(#sh)"><rect x="250" y="90" width="340" height="400" rx="36" fill="url(#doc)"/></g>
@@ -21,4 +22,5 @@
 <path d="M650 230 A120 120 0 0 1 740 180" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9"/>
 <rect x="650" y="305" width="180" height="14" rx="7" fill="#1d64d8" opacity=".85"/>
 <rect x="650" y="330" width="120" height="14" rx="7" fill="#1d64d8" opacity=".5"/>
+</g>
 </svg>
