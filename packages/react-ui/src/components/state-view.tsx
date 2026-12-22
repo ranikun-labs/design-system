@@ -2,6 +2,7 @@ import * as React from 'react';
 
 import { buttonClassName } from '../lib/button-classes';
 import { cn } from '../lib/cn';
+import { StatusPrefix } from '../lib/status-prefix';
 import { isSameAppHref } from '../lib/same-app-href';
 import { Button } from './button';
 
@@ -36,6 +37,12 @@ type StateViewProps = Omit<React.ComponentProps<'div'>, 'title'> & {
   kind: 'loading' | 'empty' | 'error';
   /** 현재 상태 한 줄. 제품이 문구를 넘긴다(패키지에 제품 문구 없음). */
   title: React.ReactNode;
+  /**
+   * `kind="error"`에서 스크린리더가 제목 앞에 읽는 상태 이름(화면에는 안 보임). 뒤에 ": "가 붙으므로 기호 없이 넘긴다. 예: `Error`.
+   * **기본값은 한국어 `오류`다.** 다국어 제품은 화면 언어의 문구를 반드시 넘긴다. 한국어 기본값은 앞으로 없앨 예정이다.
+   * 빈 문자열이면 읽지 않는다. loading·empty에서는 쓰지 않으므로 `kind`가 바뀌는 자리에 늘 넘겨도 된다.
+   */
+  statusLabel?: string;
   /** 이유나 안내 한 문장. */
   description?: React.ReactNode;
   /** 다음 행동 1개(버튼 또는 같은 앱 링크). 주 행동은 하나뿐이며 강도는 `actionVariant`가 정한다. loading에서는 그리지 않는다. */
@@ -94,7 +101,7 @@ function renderAction(a: ResolvedAction, variant: 'primary' | 'subtle' | 'ghost'
 /**
  * 로딩·빈 화면·오류를 "현재 상태 1 + 설명 1 + 다음 행동 1" 한 형식으로 보여준다.
  * - loading: role=status, aria-live=polite. 스피너는 reduced motion에서 멈춘다.
- * - error: role=alert(알리기만 하고 포커스를 옮기지 않는다). 색 + 표식 + "오류" 텍스트.
+ * - error: role=alert(알리기만 하고 포커스를 옮기지 않는다). 색 + 표식 + 상태 이름(`statusLabel`).
  * - empty: 정적 안내(역할 없음).
  * 색은 Theme CSS 변수만 참조한다.
  * 안내가 읽히도록 같은 자리에 StateView를 둔 채 `kind`만 바꾼다. aria-busy는 필요하면 제품의 내용 컨테이너에 둔다.
@@ -103,6 +110,7 @@ function renderAction(a: ResolvedAction, variant: 'primary' | 'subtle' | 'ghost'
 function StateView({
   kind,
   title,
+  statusLabel = '오류',
   description,
   action,
   actionVariant = 'primary',
@@ -146,7 +154,7 @@ function StateView({
       ) : null}
       <div className="flex min-w-0 flex-col gap-2">
         <p className="type-content-title text-foreground wrap-anywhere">
-          {isError ? <span className="sr-only">오류: </span> : null}
+          {isError ? <StatusPrefix label={statusLabel} /> : null}
           {title}
         </p>
         {description ? (
