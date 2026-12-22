@@ -94,6 +94,7 @@ Dialog 안 마지막 입력의 초점 테두리 아래쪽이 잘리던 것도 �
   1. 버전 잠금 파일(예: `design-foundation.lock.json`)의 `packageVersion`을 새 버전으로 바꿉니다.
   2. 패키지를 다시 내보내는 파일(예: `card.tsx`) 첫 줄의 출처 버전을 같은 값으로 고칩니다.
   3. 그 파일의 해시를 다시 계산해 잠금 파일의 `localSha256`에 반영합니다.
+- **Card의 클래스 이름을 검사하는 제품 테스트:** `CardHeader`·`CardContent`·`CardFooter`에 `p-5`나 `gap-1.5`가 있는지 직접 검사하면 0.4.0에서 실패합니다(제품 한 곳에서 테스트 1개 안의 검사 3줄). 위 표의 여백·간격 변경 때문이며, 0.1.0~0.3.0의 Card 코드는 서로 같아 어느 버전에서 올려도 같습니다. 새 클래스 이름으로 바꿔 적지 말고, 사용자에게 보이는 결과(글자, 화면 비교)나 역할(role)로 검사합니다.
 - **`:root`와 다크 블록의 변수 이름이 같은지 검사하는 제품:** 모드와 무관한 `--layout-control-height`, `--layout-card-padding`, `--layout-item-gap`, `--size-control-small`, `--motion-duration-short`는 그 검사의 구조 토큰 허용 목록에 넣습니다. 상태색(`--color-status-*`)과 면 색(`--color-surface-*`)은 모드마다 값이 다르므로 허용 목록에 넣지 말고 다크 블록에도 정의합니다.
 - **확인할 화면:** 글자가 긴 버튼의 줄바꿈(320px 폭), 세로로 가까이 놓인 작은 버튼, 다크 모드 Dialog, 입력 폼 세로 길이.
 - **되돌리는 법:** `package.json`과 lockfile을 이전 정확 버전으로 되돌립니다. `text-neutral`·`danger-text`·`actionVariant`를 쓴 코드와, 위에서 고친 잠금 파일·출처 버전·해시·허용 목록도 함께 되돌립니다. 새로 추가한 `--layout-card-padding`·`--layout-item-gap`은 0.3.0이 읽지 않으므로 남겨도 영향이 없습니다.
