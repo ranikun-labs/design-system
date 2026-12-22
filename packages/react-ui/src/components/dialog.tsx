@@ -183,12 +183,12 @@ function Dialog({
             <div className="-mb-1 min-h-0 overflow-y-auto overscroll-contain px-5 pt-4 pb-1">{children}</div>
           ) : null}
           <div className="flex gap-2 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:justify-end">
-            {/* 취소는 항상 왼쪽, 확인은 오른쪽. */}
+            {/* 취소는 항상 왼쪽, 확인은 오른쪽. 넓은 화면은 내용 폭이되, 긴 라벨이 옆 버튼을 창 밖으로 밀지 않게 둘이면 절반(간격 8 제외)까지만 쓴다. */}
             <Button
               ref={cancelRef}
               type="button"
               variant="secondary"
-              className="flex-1 sm:flex-none"
+              className={cn('flex-1 sm:flex-none', confirmLabel ? 'sm:max-w-[calc(50%-4px)]' : 'sm:max-w-full')}
               onClick={onClose}
             >
               {cancelLabel}
@@ -197,7 +197,7 @@ function Dialog({
               <Button
                 type="button"
                 variant={destructive ? 'destructive' : 'primary'}
-                className="flex-1 sm:flex-none"
+                className="flex-1 sm:max-w-[calc(50%-4px)] sm:flex-none"
                 onClick={onConfirm}
               >
                 {confirmLabel}

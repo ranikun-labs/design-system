@@ -103,6 +103,17 @@ describe('Dialog', () => {
     expect(document.activeElement).toBe(outerTrigger);
   });
 
+  it('caps button width on wide screens: half each for two buttons, full for a single one', () => {
+    const { unmount } = render(<Harness />);
+    fireEvent.click(screen.getByText('열기'));
+    for (const name of ['취소', '해제']) {
+      expect(screen.getByRole('button', { name, hidden: true }).className).toContain('sm:max-w-[calc(50%-4px)]');
+    }
+    unmount();
+    render(<Dialog open onClose={() => {}} title="안내" cancelLabel="닫기" />);
+    expect(screen.getByRole('button', { name: '닫기', hidden: true }).className).toContain('sm:max-w-full');
+  });
+
   it('panel uses surface.overlay and the cancel button reads surface.control, so they differ in dark mode', () => {
     render(<Harness />);
     fireEvent.click(screen.getByText('열기'));

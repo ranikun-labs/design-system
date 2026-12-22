@@ -54,6 +54,7 @@ describe('Card', () => {
     for (const text of ['머리', '본문', '바닥']) {
       expect(screen.getByText(text).className).toContain('p-[var(--layout-card-padding,20px)]');
     }
+    expect(screen.getByText('머리').className).toContain('gap-[var(--layout-item-gap,6px)]');
     const overridden = screen.getByText('덮어쓰기').className;
     expect(overridden).toContain('p-4');
     expect(overridden).not.toContain('--layout-card-padding');
