@@ -39,6 +39,7 @@ const contrast = (a, b) => {
 const rgb = (s) => s.match(/[\d.]+/g).map(Number);
 const FILLED = ['primary', 'subtle', 'secondary', 'destructive'];
 const TEXT = ['ghost', 'text-neutral', 'danger-text'];
+const LONG = '이 판단을 기록으로 남기고 다음 검토 일정도 함께 정하기';
 const SURFACES = ['bg-page', 'surface-card', 'surface-inset', 'surface-overlay'];
 
 function compileCss() {
@@ -72,11 +73,12 @@ async function renderBody() {
       ...[...FILLED, ...TEXT].map((v) => row(h(Button, { id: `v-${v}`, variant: v }, '행동 이름'))),
       h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, padding: 12 } },
         h(Button, { id: 'stack-a', size: 'sm' }, '위쪽'), h(Button, { id: 'stack-b', size: 'sm' }, '아래쪽')),
+      h('div', { style: { width: 160, padding: 12 } }, h(Button, { id: 'long-md' }, LONG), h(Button, { id: 'long-sm', size: 'sm' }, LONG), h(Button, { id: 'long-loading', loading: true }, LONG)),
       h(Input, { id: 'input', label: '이름' }),
       h(Card, null, h(CardHeader, { id: 'card-header' }, '머리'), h(CardContent, { id: 'card-content' }, '본문'), h(CardFooter, { id: 'card-footer' }, '바닥')),
-      h(StateView, { id: 'state', kind: 'empty', title: '기록이 없어요', action: { label: '추가', onClick() {} } }),
+      h(StateView, { id: 'state', kind: 'empty', title: '기록이 없어요', description: '설명', action: { label: '추가', onClick() {} } }),
       h(StateView, { id: 'state-subtle', kind: 'empty', title: '기록이 없어요', actionVariant: 'subtle', action: { label: '추가', onClick() {} } }),
-      h(Dialog, { open: true, onClose() {}, title: '숨길까요?', cancelLabel: '취소', confirmLabel: '숨기기', destructive: true }),
+      h(Dialog, { open: true, onClose() {}, title: '숨길까요?', cancelLabel: '취소', confirmLabel: '숨기기', destructive: true }, h(Input, { id: 'dialog-input', label: '이유' })),
     ),
   );
 }
@@ -111,6 +113,33 @@ try {
       check(1, 'md 글자', `${md.fontSize}/${parseFloat(md.lineHeight).toFixed(1)}·${md.fontWeight}`,
         md.fontSize === (comfortable ? '16px' : '15px') && Math.abs(parseFloat(md.lineHeight) - (comfortable ? 24 : 22)) < 0.1 && md.fontWeight === '600');
 
+      check(1, '한 줄 md 높이 유지', md.height, md.height === (comfortable ? '48px' : '44px'));
+      // 라벨 글자가 버튼 상자 밖으로 나간 길이(px). 0이어야 한다.
+      const overflow = (id) =>
+        page.locator(`#${id}`).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(el.lastElementChild);
+          const l = range.getBoundingClientRect();
+          return Math.max(0, r.top - l.top, l.bottom - r.bottom, r.left - l.left, l.right - r.right);
+        });
+      for (const id of ['long-md', 'long-sm', 'long-loading']) {
+        const px = await overflow(id);
+        check(1, `${id} 라벨 넘침`, px.toFixed(1), px < 0.5);
+      }
+      // 200% 글자: Theme의 글자 크기 변수를 두 배로 한다(줄 높이는 비율이라 함께 커진다).
+      await page.evaluate(() => {
+        for (const role of ['content-title', 'supporting', 'body']) {
+          const name = `--typography-${role}-font-size`;
+          document.documentElement.style.setProperty(name, `${parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) * 2}px`);
+        }
+      });
+      for (const id of ['md', 'sm', 'long-md', 'long-sm']) {
+        const px = await overflow(id);
+        check(1, `${id} 200% 글자 넘침`, px.toFixed(1), px < 0.5);
+      }
+      await page.evaluate(() => document.documentElement.removeAttribute('style'));
+
       // 보이는 높이 / 실제로 눌리는 높이(버튼 가운데 세로선을 0.5px씩 훑는다)
       const hit = (id) =>
         page.locator(`#${id}`).evaluate((el) => {
@@ -140,6 +169,11 @@ try {
       const cancel = await style('dialog button >> nth=0', 'backgroundColor');
       check(5, 'Dialog 면 = surface.overlay', dialog.backgroundColor, dialog.backgroundColor === overlay);
       check(5, 'Dialog 면과 취소 버튼 면이 다름', `${dialog.backgroundColor} vs ${cancel.backgroundColor}`, dialog.backgroundColor !== cancel.backgroundColor);
+      const room = await page.locator('#dialog-input').evaluate((el) => {
+        const clip = el.closest('.overflow-y-auto').getBoundingClientRect();
+        return clip.bottom - el.getBoundingClientRect().bottom;
+      });
+      check(14, 'Dialog 안 마지막 입력의 초점 테두리 자리(4 필요)', room, room >= 4);
       await page.evaluate(() => document.querySelector('dialog').close());
 
       const spinner = '#md-loading > span[aria-hidden]';
@@ -196,10 +230,17 @@ try {
       const gap = await page.evaluate(() => document.querySelector('#input').getBoundingClientRect().top - document.querySelector('label').getBoundingClientRect().bottom);
       check(16, '라벨-입력 간격', gap, Math.abs(gap - 8) < 0.01);
 
+      const gaps = [(await style('#card-header', 'rowGap')).rowGap, (await style('#state > div >> nth=0', 'rowGap')).rowGap];
+      check(17, 'CardHeader·StateView 문구 간격', gaps.join(' '), gaps.every((g) => g === '8px'));
+
       const pad = async () => Promise.all(['header', 'content', 'footer'].map(async (p) => (await style(`#card-${p}`, 'paddingLeft')).paddingLeft));
       const themed = await pad();
       check(17, '카드 여백 = layout.card-padding', themed.join(' '), themed.every((x) => x === (comfortable ? '20px' : '16px')));
-      await page.evaluate(() => document.documentElement.style.setProperty('--layout-card-padding', 'initial'));
+      await page.evaluate(() => {
+        for (const n of ['--layout-card-padding', '--layout-item-gap']) document.documentElement.style.setProperty(n, 'initial');
+      });
+      const oldGap = (await style('#card-header', 'rowGap')).rowGap;
+      check(17, '변수가 없으면 CardHeader 간격 6 유지', oldGap, oldGap === '6px');
       const missing = await pad();
       check(17, '변수가 없으면 20 유지', missing.join(' '), missing.every((x) => x === '20px'));
 

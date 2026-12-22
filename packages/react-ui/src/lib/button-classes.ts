@@ -24,12 +24,13 @@ const VARIANT = {
 } as const;
 
 /*
+ * 높이는 최소 높이다. 한 줄 라벨은 제품 기준 높이 그대로이고, 긴 라벨이나 확대한 글자는 줄이 늘며 버튼이 커진다.
  * sm은 보이는 높이를 그대로 두고 눌리는 높이만 최소 44로 넓힌다(투명 `::after`, 위아래만. content는 Tailwind의 after: 변형이 넣는다).
  * 보이는 높이가 이미 44 이상이면 넓어지지 않는다. 옆 버튼과는 겹치지 않고, 위아래 간격이 8px보다 좁으면 겹친다.
  */
 const SIZE = {
-  md: 'h-[var(--layout-control-height,44px)] min-w-11 px-4 type-content-title font-semibold',
-  sm: 'h-[var(--size-control-small,36px)] min-w-11 px-3 type-supporting font-semibold relative after:absolute after:inset-x-0 after:top-1/2 after:h-[max(100%,var(--size-touch-min,44px))] after:-translate-y-1/2',
+  md: 'min-h-[var(--layout-control-height,44px)] min-w-11 px-4 py-2 type-content-title font-semibold',
+  sm: 'min-h-[var(--size-control-small,36px)] min-w-11 px-3 py-1.5 type-supporting font-semibold relative after:absolute after:inset-x-0 after:top-1/2 after:h-[max(100%,var(--size-touch-min,44px))] after:-translate-y-1/2',
 } as const;
 
 const BASE =
