@@ -1,6 +1,6 @@
 {
   "name": "@ranikun-labs/react-ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Ranikun Labs shared React UI (Design Foundation v1.0.0). Card, Button, Input, Badge, StatusNotice, Dialog, cn, theme-bridge.css.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
