@@ -136,6 +136,15 @@ export function validateVars(type, vars, options = {}) {
   return out;
 }
 
+// premium 그래픽 원본(artSrc) 검증. 허용: cid:<이름>(첨부 이미지) 또는 허용 호스트의 https URL만.
+// data:·http:·javascript:·상대경로·공백·따옴표는 모두 거부한다(https 검사가 처리). cid 이름은 짧은 영숫자·._- 로 제한한다.
+const ART_CID = /^cid:[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const ART_TYPES = ["verify", "welcome", "beta-invite"];
+export function validateArtSrc(value, allowedHosts = null) {
+  if (typeof value === "string" && ART_CID.test(value)) return value;
+  return validateHttpsUrl(value, "artSrc", { allowedHosts });
+}
+
 // 인증번호 길이는 호출자 변수로만 받는다. 여기서 길이 정책을 정하지 않는다(codeLength 검증만).
 
 function resolveBrand(product) {
@@ -159,39 +168,61 @@ function headerHtml(brand, locale) {
 </td></tr>`;
 }
 
-function titleHtml(text, premium = false) {
-  if (premium) {
-    return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><h1 class="rl-title rl-title-p" style="margin:0;font-family:${FONT};font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.6px;color:#191f28;word-break:keep-all;overflow-wrap:anywhere;">${meaningBreakHtml(text, 3)}</h1></td></tr>`;
-  }
+function titleHtml(text) {
   return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;overflow-wrap:anywhere;">${meaningBreakHtml(text)}</h1></td></tr>`;
 }
 
-// Visual Slot (premium 전용, 본문 위 브랜드 면). 이미지 없이 표 셀 배경색·텍스트 글리프만 쓴다.
-// 글리프는 장식이라 aria-hidden이다. 같은 의미는 kicker 텍스트(유형명)와 서비스명 텍스트로 별도 전달한다.
-// 색 면이 사라져도(이미지·배경 차단) 텍스트만으로 유형과 서비스를 알 수 있다.
-const GLYPH = { verify: "✓", welcome: "✦", "beta-invite": "✉", "security-alert": "!", notice: "●" };
+// premium 그래픽 행 (RPL-592 개선). 이미지는 호출자가 준 artSrc(cid 또는 허용 호스트 https)만 쓴다.
+// 장식 이미지라 alt="". 의미는 제목·본문 텍스트가 전달한다. 차단되면 bgcolor 단색 면이 남는다.
+// 그래픽 행은 artSrc가 있는 유형에서만 만든다. 없으면 행 자체가 없다.
+function artRowHtml(brand, src) {
+  return `<tr><td class="rl-art" bgcolor="${brand.art.bgcolor}" style="background-color:${brand.art.bgcolor};padding:0;font-size:0;line-height:0;"><img class="rl-art-img" src="${escapeHtml(src)}" width="600" height="280" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>`;
+}
 
-export function visualSlotHtml(brand, type, locale) {
-  const kicker = escapeHtml(KICKER[type][locale]);
-  const glyph = escapeHtml(GLYPH[type]);
-  // 면은 bgcolor(단색 strong)가 기준이다. 그라디언트는 background-image로만 덧입히므로 빠져도 단색과 같다.
-  // 유형명은 면 바깥의 텍스트다(배경이 차단돼도 보인다). 면 안에는 장식 오브젝트와 옅은 겹침 원만 둔다.
-  return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;">
-<p class="rl-kicker" style="margin:0 0 10px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:700;color:${brand.light.deep};">${kicker}</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-slot-face" bgcolor="${brand.light.strong}" style="background-color:${brand.light.strong};background-image:linear-gradient(135deg,${brand.light.strong} 0%,${brand.light.deep} 100%);border-radius:20px;padding:16px 24px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td width="44" height="44" class="rl-slot-obj" align="center" valign="middle" bgcolor="${brand.light.onStrong}" style="width:44px;height:44px;background-color:${brand.light.onStrong};border-radius:22px;font-family:${FONT};font-size:20px;line-height:44px;font-weight:700;color:${brand.light.strong};text-align:center;" aria-hidden="true">${glyph}</td>
-<td>&nbsp;</td>
-<td width="72" align="right" valign="middle" style="width:72px;" aria-hidden="true"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td width="30" height="30" class="rl-slot-decor" bgcolor="${brand.light.subtle}" style="width:30px;height:30px;background-color:${brand.light.subtle};border-radius:15px;font-size:0;line-height:0;">&nbsp;</td>
-<td width="12">&nbsp;</td>
-<td width="14" height="14" class="rl-slot-decor" bgcolor="${brand.light.subtle}" style="width:14px;height:14px;background-color:${brand.light.subtle};border-radius:7px;font-size:0;line-height:0;">&nbsp;</td>
-</tr></table></td>
+// premium 서비스명 행: 심벌 20px + 이름 14px/600 (교체 가능한 후보 심벌, CSS 도형).
+function premiumHeaderHtml(brand, locale) {
+  const name = escapeHtml(brand.serviceName[locale]);
+  return `
+<tr><td class="rl-pad rl-pad-p" style="padding:40px 40px 0 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+<td class="rl-symbol-bg" width="20" height="20" style="width:20px;height:20px;background-color:${brand.light.strong};border-radius:6px;font-size:0;line-height:0;" align="center" valign="middle">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;"><tr><td width="7" height="7" class="rl-symbol-dot" style="width:7px;height:7px;background-color:${brand.light.onStrong};border-radius:4px;font-size:0;line-height:0;">&nbsp;</td></tr></table>
+</td>
+<td style="padding-left:8px;font-family:${FONT};font-size:14px;line-height:20px;font-weight:600;letter-spacing:-0.1px;color:#191f28;" class="rl-brand-name">${name}</td>
 </tr></table>
+</td></tr>`;
+}
+
+// premium 제목: 30/40 700, 자간 -0.8px (모바일 24/32). 서비스명 행과 16px 간격.
+function premiumTitleHtml(text) {
+  return `<tr><td class="rl-pad rl-pad-p" style="padding:16px 40px 0 40px;"><h1 class="rl-title rl-title-p" style="margin:0;font-family:${FONT};font-size:30px;line-height:40px;font-weight:700;letter-spacing:-0.8px;color:#191f28;word-break:keep-all;overflow-wrap:anywhere;">${meaningBreakHtml(text, 3)}</h1></td></tr>`;
+}
+
+// premium 인증번호 면: 테두리 없는 연한 면, radius 16, 패딩 28px, 숫자 40/48 자간 8px (모바일 34/42, 자간 5px).
+// 라벨은 면 안 위쪽 중앙 13px. 긴 코드는 nowrap이라 넘치면 모바일에서 글자 간격을 더 줄인다(320px 측정 대상).
+function premiumCodeHtml(label, code) {
+  return `<tr><td class="rl-pad rl-pad-p" style="padding:32px 40px 0 40px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" class="rl-face-p" bgcolor="#f2f4f6" style="background-color:#f2f4f6;border-radius:16px;padding:28px 16px;">
+<p class="rl-meta" style="margin:0 0 8px 0;font-family:${FONT};font-size:13px;line-height:18px;font-weight:600;color:#5b6673;">${escapeHtml(label)}</p>
+<div class="rl-code rl-code-p" style="font-family:${FONT};font-size:40px;line-height:48px;font-weight:700;letter-spacing:8px;color:#191f28;white-space:nowrap;font-variant-numeric:tabular-nums;">${escapeHtml(code)}</div>
 </td></tr></table></td></tr>`;
 }
 
-function bodyHtml(text) {
+// premium CTA: 높이 54, radius 14. 데스크톱은 좌측 정렬 최소 폭 200px, 모바일은 전폭(.rl-cta-a-p). mso는 VML roundrect 유지.
+function premiumCtaHtml(label, url, brand) {
+  const href = escapeHtml(url);
+  const text = escapeHtml(label);
+  return `<tr><td class="rl-pad rl-pad-p" style="padding:32px 40px 0 40px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="rl-cta-wrap"><tr><td align="left" class="rl-cta rl-cta-p" bgcolor="${brand.light.strong}" style="background-color:${brand.light.strong};border-radius:14px;">
+<!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${href}" style="height:54px;v-text-anchor:middle;width:240px;" arcsize="26%" stroke="f" fillcolor="${brand.light.strong}"><w:anchorlock/><center style="color:${brand.light.onStrong};font-family:Arial,sans-serif;font-size:16px;font-weight:bold;">${text}</center></v:roundrect><![endif]-->
+<!--[if !mso]><!--><a class="rl-cta-a rl-cta-a-p" href="${href}" target="_blank" style="display:inline-block;box-sizing:border-box;min-width:200px;height:54px;line-height:54px;padding:0 32px;text-align:center;font-family:${FONT};font-size:16px;font-weight:700;color:${brand.light.onStrong};text-decoration:none;border-radius:14px;background-color:${brand.light.strong};">${text}</a><!--<![endif]-->
+</td></tr></table></td></tr>`;
+}
+
+function bodyHtml(text, premium = false) {
+  if (premium) {
+    return `<tr><td class="rl-pad rl-pad-p" style="padding:12px 40px 0 40px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:16px;line-height:26px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
+  }
   return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
 }
 
@@ -227,12 +258,21 @@ function infoHtml(rows) {
   return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${items}</table></td></tr>`;
 }
 
+function noticePremiumHtml(text) {
+  return `<tr><td class="rl-pad rl-pad-p" style="padding:32px 40px 0 40px;"><div class="rl-line" style="border-top:1px solid #e5e8eb;padding-top:16px;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;word-break:keep-all;">${meaningBreakHtml(text)}</div></td></tr>`;
+}
+
 function noticeHtml(text) {
   return `<tr><td class="rl-pad" style="padding:24px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="rl-inset" style="background-color:#f7f8fa;border-radius:12px;padding:14px 16px;font-family:${FONT};font-size:13px;line-height:20px;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</td></tr></table></td></tr>`;
 }
 
 function metaHtml(text) {
   return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-meta" style="margin:0;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;">${escapeHtml(text)}</p></td></tr>`;
+}
+
+// premium 푸터: 카드 밖, 페이지 배경 위 12px 좌측 정렬.
+function footerPremiumHtml(serviceName, locale) {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;"><tr><td class="rl-meta" style="padding:20px 8px 0 8px;font-family:${FONT};font-size:12px;line-height:18px;color:#5b6673;word-break:keep-all;text-align:left;">${escapeHtml(FOOTER[locale](serviceName))}</td></tr></table>`;
 }
 
 function footerHtml(serviceName, locale) {
@@ -242,13 +282,9 @@ function footerHtml(serviceName, locale) {
 // 다크 모드 규칙. 밝은 inline 색을 @media (prefers-color-scheme: dark) 안에서 !important로 덮는다.
 export function darkCss(brand, premium = false) {
   const d = brand.dark;
+  // premium 면·코드는 중립 잉크 계열이다(브랜드 색 면을 쓰지 않는다). 그래픽은 자체 배경이라 그대로 둔다.
   const premiumRules = premium
-    ? [
-        `.rl-slot-face{background-color:${d.strong} !important;background-image:none !important;}`,
-        `.rl-slot-obj{background-color:${d.onStrong} !important;color:${d.strong} !important;}`,
-        `.rl-slot-decor{background-color:${d.subtle} !important;}`,
-        `.rl-kicker{color:${d.deep} !important;}`,
-      ]
+    ? [`.rl-face-p{background-color:#22262b !important;}`, `.rl-code-p{color:#f2f4f6 !important;}`]
     : [];
   return [
     ...premiumRules,
@@ -271,9 +307,9 @@ export function darkCss(brand, premium = false) {
 
 const RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-pad{padding-left:24px !important;padding-right:24px !important;}.rl-title{font-size:20px !important;line-height:28px !important;}.rl-code{font-size:28px !important;letter-spacing:4px !important;}}`;
 
-const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:22px !important;line-height:30px !important;}}`;
+const PREMIUM_RESPONSIVE_CSS = `@media only screen and (max-width:480px){.rl-title-p{font-size:24px !important;line-height:32px !important;}.rl-pad-p{padding-top:32px !important;}.rl-code-p{font-size:34px !important;line-height:42px !important;letter-spacing:5px !important;}.rl-cta-wrap,.rl-cta-p{width:100% !important;}.rl-cta-a-p{display:block !important;width:100% !important;min-width:0 !important;}}`;
 
-function documentHtml({ lang, title, preheader, brand, bodyRows, premium = false }) {
+function documentHtml({ lang, title, preheader, brand, bodyRows, premium = false, footerRow = "" }) {
   const dark = darkCss(brand, premium);
   const pre = escapeHtml(preheader);
   return `<!doctype html>
@@ -301,9 +337,9 @@ ${dark}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-page" bgcolor="#f2f4f6" style="background-color:#f2f4f6;">
 <tr><td align="center" style="padding:24px 12px;">
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-card rl-band-top" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;${premium ? "border-top:0;" : `border-top:4px solid ${brand.light.strong};`}border-left:0;border-right:0;border-bottom:0;border-radius:16px;overflow:hidden;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="rl-card rl-band-top" bgcolor="#ffffff" style="width:100%;max-width:600px;background-color:#ffffff;${premium ? "border-top:0;" : `border-top:4px solid ${brand.light.strong};`}border-left:0;border-right:0;border-bottom:0;border-radius:${premium ? "20px" : "16px"};overflow:hidden;">
 ${bodyRows}
-</table>
+</table>${footerRow}
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>
 </table>
@@ -364,45 +400,63 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
   const subj = validateLine(subject, "subject", 120);
   const pre = validateLine(preheader, "preheader", 160);
 
-  const rows = [headerHtml(brand, locale)];
-  if (premium) rows.push(visualSlotHtml(brand, type, locale));
+  // artSrc: premium 전용 그래픽 원본. 없으면 그래픽 행을 만들지 않고 메일은 텍스트만으로 완결된다.
+  // security-alert·notice는 그래픽 유형이 아니라서 artSrc를 검증한 뒤 무시한다(단순한 쪽 선택, RESULTS 참고).
+  const hasArt = options.artSrc !== undefined && options.artSrc !== null;
+  if (hasArt && !premium) fail("artSrc", "premium 변형에서만 쓸 수 있습니다");
+  const artSrc = hasArt ? validateArtSrc(options.artSrc, options.allowedHosts ?? null) : null;
+  const showArt = artSrc !== null && ART_TYPES.includes(type);
+
+  // premium 전용 색 후보(brand.premium)가 있으면 premium 출력에만 쓴다. minimal은 brand.light/dark를 그대로 쓴다.
+  const pbrand = premium && brand.premium ? { ...brand, light: brand.premium.light, dark: brand.premium.dark } : brand;
+  const rows = [];
+  if (premium) {
+    if (showArt) rows.push(artRowHtml(brand, artSrc));
+    rows.push(premiumHeaderHtml(pbrand, locale));
+  } else {
+    rows.push(headerHtml(brand, locale));
+  }
   for (const b of blocks) {
     switch (b.kind) {
       case "title":
-        rows.push(titleHtml(b.text, premium));
+        rows.push(premium ? premiumTitleHtml(b.text) : titleHtml(b.text));
         break;
       case "body":
-        rows.push(bodyHtml(b.text));
+        rows.push(bodyHtml(b.text, premium));
         break;
       case "code":
-        rows.push(codeHtml(b.label, b.code, brand));
+        rows.push(premium ? premiumCodeHtml(b.label, b.code) : codeHtml(b.label, b.code, brand));
         break;
       case "info":
         rows.push(infoHtml(b.rows));
         break;
       case "cta":
-        rows.push(ctaHtml(b.label, b.url, brand));
+        rows.push(premium ? premiumCtaHtml(b.label, b.url, pbrand) : ctaHtml(b.label, b.url, brand));
         break;
       case "link":
         rows.push(linkHtml(b.text, b.url));
         break;
       case "notice":
-        rows.push(noticeHtml(b.text));
+        rows.push(premium ? noticePremiumHtml(b.text) : noticeHtml(b.text));
         break;
       case "meta":
         rows.push(metaHtml(b.text));
         break;
     }
   }
-  rows.push(footerHtml(serviceName, locale));
+  // 푸터: minimal은 카드 안 마지막 행, premium은 카드 밖(페이지 배경 위)이다.
+  if (!premium) rows.push(footerHtml(serviceName, locale));
+  // premium 카드 하단 여백(32px). 마지막 행이 카드 가장자리에 붙지 않게 한다.
+  else rows.push(`<tr><td style="height:32px;font-size:0;line-height:0;">&nbsp;</td></tr>`);
 
   const html = documentHtml({
     lang: locale,
     title: subj,
     preheader: pre,
-    brand,
+    brand: pbrand,
     bodyRows: rows.join("\n"),
     premium,
+    footerRow: premium ? footerPremiumHtml(serviceName, locale) : "",
   });
   const text = blocksToText(blocks, serviceName, locale);
   return { subject: subj, preheader: pre, html, text };

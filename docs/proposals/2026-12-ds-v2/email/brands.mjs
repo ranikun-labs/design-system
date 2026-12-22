@@ -12,6 +12,15 @@ export const BRANDS = {
     sources: ["docs/proposals/2026-12-ds-v2/email/DESIGN.md"],
     light: { strong: "#191f28", onStrong: "#ffffff", deep: "#191f28", subtle: "#f2f4f6" },
     dark: { strong: "#f2f4f6", onStrong: "#0f1114", deep: "#f2f4f6", subtle: "#22262b" },
+    // premium 그래픽 후보 값(교체 가능). 그래픽 배경색은 SVG 그라디언트 평균에 가까운 단색이며, 이미지 차단 시 셀 배경으로 보인다.
+    art: { status: "후보", bgcolor: "#1a3a2f", basis: "art/devai-*.svg 그라디언트(#162e25→#1f4034) 평균" },
+    // premium 전용 후보 색(교체 가능). 현재 Dev AI 제품 CSS의 product 변수(green #216247)에서 가져왔다. 브랜드 확정이 아니다.
+    // minimal은 위 light/dark를 그대로 쓴다. 대비: light 흰 글자/#216247 7.23:1, dark #0b1f17/#6fc596 8.26:1.
+    premium: {
+      status: "후보",
+      light: { strong: "#216247", onStrong: "#ffffff", deep: "#216247", subtle: "#e8f1ec" },
+      dark: { strong: "#6fc596", onStrong: "#0b1f17", deep: "#b9e8cf", subtle: "#22262b" },
+    },
   },
   finance: {
     id: "finance",
@@ -22,6 +31,7 @@ export const BRANDS = {
     sources: ["tokens/brand.finance.light.tokens.json", "tokens/brand.finance.dark.tokens.json", "products.md"],
     light: { strong: "#1d64d8", onStrong: "#ffffff", deep: "#174fb0", subtle: "#e8f0fd" },
     dark: { strong: "#4f95ff", onStrong: "#0b1220", deep: "#9cc2ff", subtle: "#172a4d" },
+    art: { status: "후보", bgcolor: "#dde9fb", basis: "art/finance-*.svg 그라디언트(#e9f1ff→#d3e3ff) 평균. 정본 색(brand.strong)과 별개의 장식 후보" },
   },
   carelog: {
     id: "carelog",
@@ -32,6 +42,7 @@ export const BRANDS = {
     sources: ["tokens/brand.carelog-b.light.tokens.json", "tokens/brand.carelog-b.dark.tokens.json", "products.md"],
     light: { strong: "#007974", onStrong: "#ffffff", deep: "#00605c", subtle: "#d9f1ef" },
     dark: { strong: "#3cb7ab", onStrong: "#0b1220", deep: "#8fe0d6", subtle: "#0f2e2c" },
+    art: { status: "후보", bgcolor: "#eaf3ee", basis: "art/carelog-*.svg 그라디언트(#e3f4f1→#f6f1e7) 평균" },
   },
 };
 

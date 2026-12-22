@@ -1,7 +1,7 @@
 // node --test email/render.test.mjs  (의존성 0, 내장 node:test 사용)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderEmail, escapeHtml, validateHttpsUrl, validateLine, meaningBreakHtml, EmailTemplateError, BRANDS } from "./render.mjs";
+import { renderEmail, escapeHtml, validateHttpsUrl, validateLine, validateArtSrc, meaningBreakHtml, EmailTemplateError, BRANDS } from "./render.mjs";
 import { PRODUCT_IDS } from "./brands.mjs";
 import { renderLongCases, LONG_CASE_NAMES } from "./long-cases.mjs";
 
@@ -238,18 +238,21 @@ test("premium: 제목·본문·plain text는 minimal과 같고 HTML 시각 층�
     assert.equal(pre.text, min.text, "Plain Text는 같은 정보를 담는다");
     assert.notEqual(pre.html, min.html);
     assert.ok(pre.html.includes(`>${CODE}<`) || pre.html.includes(CODE), "인증번호는 텍스트로 남는다");
-    assert.ok(pre.html.includes("rl-slot-face"), "premium Visual Slot 포함");
+    assert.ok(pre.html.includes("rl-face-p"), "premium 인증번호 면 포함");
+    assert.ok(!pre.html.includes("rl-slot-"), "Visual Slot(색 띠·글리프)은 제거됨");
   }
 });
 
-test("premium: Visual Slot 글리프는 장식이라 aria-hidden이고, 유형명 텍스트가 따로 있다", () => {
+// RPL-592 Visual Slot(색 띠·원형 글리프)은 Owner 불승인으로 제거했다. 그래픽 없이도 서비스명·제목 텍스트가 남는다.
+test("premium: 그래픽이 없어도 서비스명과 제목이 텍스트로 남고 글리프 장식은 없다", () => {
   const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "테스터" }, options: { variant: "premium" } });
-  assert.match(r.html, /aria-hidden="true">✦</);
-  assert.ok(r.html.includes("가입 환영"));
+  assert.ok(!/aria-hidden="true">✦</.test(r.html), "글리프 장식 제거");
   assert.ok(r.html.includes("Carelog"));
+  assert.ok(r.html.includes("<h1"), "제목은 h1 텍스트");
 });
 
-test("premium: 이미지·외부 자원·script 없음, style 블록은 하나", () => {
+// 계약 좁힘(RPL-592 개선): 이전 "premium에 img 0개"는 "artSrc가 없으면 img 0개"로 좁힌다. 이유: Owner가 그래픽 행을 승인한 범위다.
+test("premium: artSrc가 없으면 이미지·외부 자원·script가 없고, style 블록은 하나", () => {
   for (const type of ["verify", "welcome", "beta-invite"]) {
     const vars = type === "verify" ? codeVars : type === "welcome" ? { displayName: "테스터" } : { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" };
     const r = renderEmail({ product: "devai", type, locale: "ko", vars, options: { variant: "premium" } });
@@ -267,15 +270,16 @@ test("premium: 필수값·URL 계약은 minimal과 같이 적용된다", () => {
 test("premium: 다크 규칙은 head에만 있고 premium 규칙이 포함된다", () => {
   const r = renderEmail({ product: "finance", type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium" } });
   const headEnd = r.html.indexOf("</head>");
-  assert.ok(r.html.indexOf(".rl-slot-face") < headEnd && r.html.indexOf(".rl-slot-face") > 0);
+  assert.ok(r.html.indexOf(".rl-face-p") < headEnd && r.html.indexOf(".rl-face-p") > 0);
 });
 
-test("premium: 면은 bgcolor 단색이 기준이고 그라디언트는 background-image로만 덧입힌다", () => {
+// 인증번호 면은 단색(bgcolor 포함)이다. 그라디언트는 쓰지 않는다(이전 Visual Slot 계약은 제거됨).
+test("premium: 인증번호 면은 단색 bgcolor를 가지고 그라디언트를 쓰지 않는다", () => {
   for (const product of PRODUCT_IDS) {
     const r = renderEmail({ product, type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium" } });
-    const face = r.html.match(/<td class="rl-slot-face"[^>]*>/)[0];
-    assert.match(face, /bgcolor="#[0-9a-f]{6}"/i, "bgcolor fallback 필요");
-    assert.match(face, /background-color:#[0-9a-f]{6};background-image:linear-gradient/i);
+    const face = r.html.match(/<td [^>]*class="rl-face-p"[^>]*>/)[0];
+    assert.match(face, /bgcolor="#[0-9a-f]{6}"/i, "bgcolor 필요");
+    assert.ok(!/linear-gradient/.test(r.html), "premium 본문에 그라디언트 없음");
   }
 });
 
@@ -377,4 +381,83 @@ test("선택자: 단일 선택자가 글자·기호 뒤에 붙은 정상 이모�
     const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: name } });
     assert.ok(r.html.includes(name), `${name} 가 그대로 렌더돼야 함`);
   }
+});
+
+// ---------- premium 그래픽 원본 artSrc (RPL-592 개선) ----------
+// 허용: cid:<이름> 또는 허용 호스트의 https URL. 그 밖은 모두 거부한다. 오류 메시지에는 값을 넣지 않는다.
+const ART_OK_OPTS = { variant: "premium", artSrc: "cid:devai-verify" };
+test("artSrc 허용: cid 이름과 허용 호스트의 https URL", () => {
+  assert.equal(validateArtSrc("cid:devai-verify"), "cid:devai-verify");
+  assert.equal(validateArtSrc("cid:a.b_c-1"), "cid:a.b_c-1");
+  assert.equal(validateArtSrc("https://img.example.com/a.png", ["img.example.com"]), "https://img.example.com/a.png");
+  const r = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium", artSrc: "https://example.com/a.png", allowedHosts: ["example.com"] } });
+  assert.ok(r.html.includes('src="https://example.com/a.png"'));
+});
+
+test("artSrc 거부: data·http·javascript·상대경로·공백·따옴표·선행 공백·허용 호스트 밖·잘못된 cid", () => {
+  const bad = [
+    "data:image/png;base64,AAAA", "javascript:alert(1)", "http://example.com/a.png", "relative.png", "../a.png", "/a.png",
+    " https://example.com/a.png", "https://example.com/a.png ", 'https://example.com/a".png', "https://example.com/a'.png",
+    'cid:a"onerror="x', "cid:", "cid:../x", "cid:a b", "cid:" + "a".repeat(65), "https://evil.example.net/a.png", "", 42,
+  ];
+  for (const a of bad) {
+    assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium", artSrc: a, allowedHosts: ["example.com"] } }), EmailTemplateError, String(a));
+  }
+});
+
+test("artSrc 거부 메시지에 값(URL·cid 내용)을 넣지 않는다", () => {
+  try {
+    renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: { variant: "premium", artSrc: "data:image/png;base64,SECRETVALUE" } });
+    assert.fail("통과하면 안 됨");
+  } catch (e) {
+    assert.ok(e instanceof EmailTemplateError);
+    assert.ok(!e.message.includes("SECRETVALUE"));
+  }
+});
+
+test("artSrc가 없으면 <img>가 0개이고 코드·CTA·문구가 텍스트로 있다", () => {
+  const cases = [
+    { type: "verify", vars: { method: "link", verifyUrl: "https://example.com/v", expiresMinutes: 30 }, text: "이메일 인증하기" },
+    { type: "verify", vars: codeVars, text: CODE },
+    { type: "welcome", vars: { displayName: "홍길동", ctaUrl: "https://example.com/start" }, text: "홍길동" },
+    { type: "beta-invite", vars: { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" }, text: "https://example.com/i#t=abc" },
+  ];
+  for (const c of cases) {
+    const r = renderEmail({ product: "carelog", type: c.type, locale: "ko", vars: c.vars, options: { variant: "premium" } });
+    assert.equal((r.html.match(/<img/gi) || []).length, 0, c.type);
+    assert.ok(r.html.includes(c.text), `${c.type} 본문 텍스트 존재`);
+  }
+});
+
+test("artSrc가 있으면 그래픽 한 개이고 alt가 비어 있으며 인증번호·CTA는 텍스트로 남는다", () => {
+  const verifyLink = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: { method: "link", verifyUrl: "https://example.com/v", expiresMinutes: 30 }, options: ART_OK_OPTS });
+  assert.equal((verifyLink.html.match(/<img/g) || []).length, 1);
+  assert.match(verifyLink.html, /<img class="rl-art-img" src="cid:devai-verify" width="600" height="280" alt=""/);
+  assert.ok(verifyLink.html.includes("이메일 인증하기") && verifyLink.html.includes("https://example.com/v"));
+  const verifyCode = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: ART_OK_OPTS });
+  assert.ok(verifyCode.html.includes(`>${CODE}<`), "인증번호는 텍스트 셀");
+  assert.ok(verifyCode.text.includes(CODE));
+});
+
+test("artSrc 그래픽 행은 제품별 단색 bgcolor를 가진다 (차단 시 셀 배경)", () => {
+  for (const product of PRODUCT_IDS) {
+    const r = renderEmail({ product, type: "welcome", locale: "ko", vars: { displayName: "테스터" }, options: { variant: "premium", artSrc: `cid:${product}-welcome` } });
+    assert.match(r.html, new RegExp(`<td class="rl-art" bgcolor="${BRANDS[product].art.bgcolor}"`));
+  }
+});
+
+test("artSrc는 minimal에서 거부한다", () => {
+  assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: { artSrc: "cid:devai-verify" } }), EmailTemplateError);
+  assert.throws(() => renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars, options: { variant: "minimal", artSrc: "cid:devai-verify" } }), EmailTemplateError);
+});
+
+test("artSrc는 security-alert·notice에서 검증한 뒤 무시한다 (그래픽 유형 아님)", () => {
+  const r = renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "제목", body: "본문" }, options: { variant: "premium", artSrc: "cid:devai-notice" } });
+  assert.equal((r.html.match(/<img/g) || []).length, 0);
+  assert.throws(() => renderEmail({ product: "devai", type: "notice", locale: "ko", vars: { title: "제목", body: "본문" }, options: { variant: "premium", artSrc: "javascript:x" } }), EmailTemplateError);
+});
+
+test("premium 그래픽 행: 외부 스크립트·이벤트 속성이 없다", () => {
+  const r = renderEmail({ product: "finance", type: "beta-invite", locale: "ko", vars: { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" }, options: ART_OK_OPTS });
+  assert.ok(!/<script/i.test(r.html) && !/\son[a-z]+=/i.test(r.html));
 });
