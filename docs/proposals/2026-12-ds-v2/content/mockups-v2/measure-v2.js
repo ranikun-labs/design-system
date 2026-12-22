@@ -186,6 +186,8 @@ function summarize(items) {
   const version = browser.version();
   const results = { generatedBy: 'measure-v2.js', browser: version, widths: cfg.widths, pages: cfg.targets.map((t) => t.id), langs: cfg.langs, config: { targets: cfg.targets.map((t) => t.id), langs: cfg.langs, widths: cfg.widths, zoomFactor: cfg.zoomFactor, zoomWidth: cfg.zoomWidth, shotWidths: cfg.shotWidths, shotDsf: cfg.shotDsf }, runs: [] };
   const summary = {};
+  // data-m 표식이 없어 측정 요소가 0개인 실행. 0개는 통과가 아니므로 마지막에 실패로 끝낸다.
+  const zeroRuns = [];
 
   for (const t of cfg.targets) {
     for (const lang of cfg.langs) {
@@ -199,6 +201,7 @@ function summarize(items) {
         const key = `${t.id}|${lang}|${w}|100%`;
         results.runs.push({ page: t.id, lang, width: w, zoom: '100%', pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
         summary[key] = { ...summarize(r.items), pageOverflow: r.pageOverflow };
+        if (r.items.length === 0) zeroRuns.push(`${t.id} ${lang} ${w}px (${url})`);
         await ctx.close();
         if (cfg.shots && lang === 'ko' && cfg.shotWidths.includes(w)) {
           const sctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: cfg.shotDsf });
@@ -219,6 +222,7 @@ function summarize(items) {
       const key = `${t.id}|${lang}|${cfg.zoomWidth}|text-${cfg.zoomFactor}x`;
       results.runs.push({ page: t.id, lang, width: cfg.zoomWidth, zoom: `text-${cfg.zoomFactor}x`, pageOverflow: r.pageOverflow, fontLoaded: r.fontOk, items: r.items });
       summary[key] = { ...summarize(r.items), pageOverflow: r.pageOverflow };
+      if (r.items.length === 0) zeroRuns.push(`${t.id} ${lang} ${cfg.zoomWidth}px text-${cfg.zoomFactor}x (${url})`);
       await ctx.close();
     }
   }
@@ -227,4 +231,9 @@ function summarize(items) {
   fs.writeFileSync(path.join(cfg.outDir, 'results.json'), JSON.stringify(results, null, 1));
   fs.writeFileSync(path.join(cfg.outDir, 'summary.json'), JSON.stringify({ browser: version, summary }, null, 1));
   console.log('runs', results.runs.length, 'elements', results.runs.reduce((a, r) => a + r.items.length, 0), 'keys', Object.keys(summary).length);
+  if (zeroRuns.length) {
+    for (const z of zeroRuns) console.error('측정 요소 0개(data-m 없음): ' + z);
+    console.error('측정 대상에는 data-m 표식이 필요하다. 0개는 통과가 아니다. 결과 파일은 위 실행 포함해 그대로 기록했다.');
+    process.exitCode = 2;
+  }
 })().catch((e) => { console.error(e); process.exit(1); });
