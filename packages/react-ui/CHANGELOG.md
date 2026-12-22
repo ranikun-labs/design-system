@@ -75,7 +75,7 @@
 ## 0.1.0 (2026-11-30 게시)
 
 - **기준 Foundation 버전:** v1.0.0 (`tokens/`, `docs/` 동결본)
-- **상태:** run 46340720045에서 게시되었습니다. 현재 패키지 존재·가시성은 Packages API 403으로 확인하지 못했습니다(UNKNOWN). 게시 절차는 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
+- **상태:** run 46340720045에서 게시되었고, 게시 직후 존재는 같은 run의 사후 검사로 확인됐습니다. 현재 가시성만 Packages API 403으로 확인하지 못했습니다(UNKNOWN). 게시 절차는 [`PUBLISHING.md`](PUBLISHING.md)에 있습니다.
 
 ### 포함
 
