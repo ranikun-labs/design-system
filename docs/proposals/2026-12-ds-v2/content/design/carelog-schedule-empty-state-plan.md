@@ -21,7 +21,7 @@
 
 - **지금 적용하지 않는다.** 게시 차단은 해제됐다. 고객 0명 화면은 Owner가 첫 적용 대상으로 승인했다(2026-12-22). 남은 시작 조건은 담당 세션 수락과 제품 결정 3건(§7)이다.
   - 게시 완료: `@ranikun-labs/react-ui` 0.3.0이 2026-12-22에 레지스트리에 게시됐다(실행 50978969771, main `2492a59`에서 게시). 레지스트리 latest는 0.3.0이다. 제품 저장소는 아직 0.1.0을 쓴다.
-- 이전 차단(링크 지원)은 해제됐다. 0.3.0 `StateView` 액션은 `href`(같은 앱 경로)를 받고, 제품 라우터 `Link`는 `render`로 넘긴다. `aria-label`·`data-*`도 `render` 안에서 직접 붙인다(0.3.0을 게시한 main `2492a59`의 `packages/react-ui/src/components/state-view.tsx` 확인. 지금 main `84b6f78`은 미게시 0.4.0 소스다).
+- 이전 차단(링크 지원)은 해제됐다. 0.3.0 `StateView` 액션은 `href`(같은 앱 경로)를 받고, 제품 라우터 `Link`는 `render`로 넘긴다. `aria-label`·`data-*`도 `render` 안에서 직접 붙인다(0.3.0을 게시한 main `2492a59`의 `packages/react-ui/src/components/state-view.tsx` 확인. 그 뒤 main은 미게시 0.4.0 소스다. 2026-12-22 확인).
 - 이번 적용 범위에서도 로컬 `EmptyState`는 그대로 둔다. 교체는 담당 세션 수락과 제품 결정 뒤다.
 
 ## 1-1. 제품 담당 시작 안내 (2026-12-22 재확인)

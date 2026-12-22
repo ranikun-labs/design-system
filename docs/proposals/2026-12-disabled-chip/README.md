@@ -92,7 +92,7 @@ compare.html을 Chromium으로 열어 계산된 색으로 구했다. 카드 면 
 - **점선 테두리:** 정본에서 검수 메모 표시로 쓰고 있어 뜻이 겹친다.
 - **잠금 아이콘:** 모두 비활성일 때도 구분된다. 그러나 정본이 허용한 기능 아이콘 4종(뒤로, 셰브런, 체크, 더하기)에 없다. 쓰려면 규칙을 넓혀야 한다.
 
-## 제품 영향
+## 제품 영향 (제안 당시)
 
 두 제품의 `dev`를 읽어 확인했다(Carelog `26765da`, Finance `0a731f8`).
 
@@ -103,7 +103,7 @@ compare.html을 Chromium으로 열어 계산된 색으로 구했다. 카드 면 
 
 - 두 제품의 `select-chip.tsx`는 비활성 칩을 50% 투명하게 만든다. 정본과 방법은 다르지만 흐리게 보이는 점은 같다. 쓰는 화면이 생길 때 정본에 맞추면 된다.
 - 입력칸과 버튼에 A를 적용할 때는 토큰 값이 아니라 쓰는 곳을 바꾼다. 두 제품의 `text-field.tsx`와 `button.tsx`, Finance `JournalEditor.tsx`가 대상이다.
-- 정본은 칩 모양을 바꾸지 않는다. 버튼 비활성 설명(`docs/02-foundation.md`, `docs/05-specs.md`, `docs/rules/wide-layout.md` W7)과 `preview/ds.css`의 버튼을 함께 바꿔야 한다.
+- 정본은 칩 모양을 바꾸지 않는다. 버튼 비활성 설명(`docs/02-foundation.md`, `docs/05-specs.md`, `docs/rules/wide-layout.md` W7)과 `preview/ds.css`의 버튼은 PR #102에서 바꿨다.
 - 제품 칩의 꺼진 글자가 정본과 다른 점은 이 제안에서 고치지 않는다.
 
 ## 확인하지 않은 것

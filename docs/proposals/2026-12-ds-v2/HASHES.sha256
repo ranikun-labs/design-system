@@ -1,4 +1,4 @@
-43d0d8972a49c0cceac4b8c463e835a3314b576af33e6d156d53a4d18ac08428  ./README.md
+7caeaf1095d231ee9a61fb2cd82f91784ff7515c30408f94f0b8e43362e562b8  ./README.md
 2e2a1c85c511848bdb827e2464fc6bf454e4049fd8d78e9a2a5b72f1a61ee372  ./content/composition/README.md
 c6ecdb37a13c9fe4bcf24ecc250f7229b0564dd8f0a42323d8069b5627856420  ./content/composition/cases/devai-landing-after-v2.html
 38b82479fcaf795002e8bc89b97afbfb807bce2ff168eb2b272770683be6b8e8  ./content/composition/cases/devai-landing-after-v3.html
@@ -63,10 +63,10 @@ ad41a7709b6f040790147b0af1db0a982508e3efdb72336fc5554a90b3d1d917  ./content/comp
 133d18a0d2f3d538d5152ea56401baf3726e4093405822b966a35d17be1d8fdd  ./content/content-compare.html
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
 567d21f20671244426862257009522b3effd1c37a22b56b4b19b55c583582d7d  ./content/design/ai-state-pattern-pilot.md
-7c1018e52c01b51e89d9056b1591838c4442a47eabca87d88a769ddcb4b9fbfc  ./content/design/carelog-schedule-empty-state-plan.md
+139b1717d2ab477be7946a1c383ca8cd88ae914001365c62cea8604f7599e55c  ./content/design/carelog-schedule-empty-state-plan.md
 51248c24a35e4746dd9075e30e21b44f956c692a1cb77f931168227041ce8c04  ./content/design/composition-skill-verification.md
 f0050836ae57fb62e58bdf521b00e2dfaad28f81ce1eefbcd1f6d7602cf9b167  ./content/design/content-composition-system.md
-22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
+019067c6ceefb0221a9c4f477c36d9a3e4f54c3be9870780450ed5ed46197124  ./content/design/content-design-system.md
 4cb4ee49420ed3490eddf6ad27b9ef307180032e70aca4d6d41097d68c39c575  ./content/design/product-handoffs.md
 62babfb193717e70fee0e3953712f34f2e16efe9e542752e230a702c95449be2  ./content/design/rule-execution-map.md
 79fefa37097b7f485d827e3e7e02515c52616772c1f525cb6e1d03d762e99b2e  ./content/mockups-v2/RESULTS.md
@@ -185,7 +185,7 @@ efdd96159718c836a09c56ad58ad0eb8bc37ea6618138119d056c3893744cfe0  ./content/resp
 02ee1f12f6c7d575d80605090b0a62ad117f6f6aebc25cc7ff6da512cb5ebfcb  ./content/responsive/shots/zoom200-w320-dsf1.png
 6bfb52343d76eec75ffd3e29e4e414c30b5419207a43e5562f39436ef2182f37  ./content/responsive/summary.json
 763af77ad52db9f8d6efe5118d218655d1b50d4b86e14c8d93ef5d948ef289cd  ./content/responsive/tokens.css
-6387a2a249452125666066b6682f3adbe09c82c5c1af1bc27a4357e42bbb98fc  ./content/roadmap.md
+0d20ea68dc33bccb3058344fc7156e8bed7dc942fd8c18d9d691ace866683023  ./content/roadmap.md
 92adae3cb2b262f811e1d5e83bbc4021666f52a410dbdd6c40db08dde1de45df  ./content/rpf-starter-optional-ui.md
 180e9332d1580058d97187c87e46cbffa9e55d059d389cc11f3c4bd3662af0fe  ./content/string-a11y-fixes.md
 4dea1363ebb53d40d9d906da3d1b9b00f6bb9de16f057795aa924f3e872074fa  ./content/summary.md
@@ -541,7 +541,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-b24df064b8918ff2693ada0438e80b178f65ed048a6a1236db318d9289738380  ./index.html
+520c84bb36af80f385540203fc11eb7409fefdaf815036f8ebeceee70eaa9256  ./index.html
 e7e2f5108133fda59ca174eb8ecb5389b4daed7cbeddeffd45fcf76b4552b51d  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
