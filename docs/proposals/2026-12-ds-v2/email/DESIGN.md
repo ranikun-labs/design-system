@@ -24,7 +24,7 @@
 | `render.mjs` | 공통 렌더러. `renderEmail({ product, type, locale, vars, options })` → `{ subject, preheader, html, text }` |
 | `brands.mjs` | 제품 Brand Profile 3개 (정본·후보 상태와 근거 경로 포함) |
 | `content.mjs` | 유형별 문구(ko/en)와 변수 스키마 |
-| `render.test.mjs` | `node --test` 단위 테스트 23개 (minimal 13 + premium 10) |
+| `render.test.mjs` | `node --test` 단위 테스트 48개 (minimal·premium·artSrc 포함) |
 | `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (minimal 36개, `out/premium/` premium 36개) |
 | `measure.mjs` | Playwright Chromium 렌더 측정 (`require('playwright')`, 설치 없음) |
 | `index.html` | Email Design Playground (정적 한 장) |
@@ -88,7 +88,7 @@
 - 다크 모드: 기본은 밝은 색을 inline으로 지정. `@media (prefers-color-scheme: dark)`는 `<style>` head에만 두고 `!important`로 덮는다 (Apple Mail 등).
 - `color-scheme: light only` 강제는 하지 않는다. 이 결정은 Owner 결정 후보다.
 - Outlook: CTA는 mso 조건부 VML `v:roundrect`, 본문 폭은 mso 조건부 table 600px.
-- 이미지 차단: 외부 이미지 0개. 심벌과 워드마크는 CSS 도형과 텍스트. 이미지가 없어도 완성된 모습이다.
+- 이미지 차단: minimal과 artSrc가 없는 premium은 외부 이미지 0개. 심벌과 워드마크는 CSS 도형과 텍스트. 이미지가 없어도 완성된 모습이다. premium 그래픽(artSrc)은 차단돼도 셀 배경색이 남고 인증번호·CTA·문구는 텍스트다.
 - 인증번호는 이미지가 아닌 텍스트다.
 - 렌더 측정은 Chromium만 수행했다. Gmail·Outlook·Apple Mail 실수신은 NOT_RUN.
 
@@ -122,6 +122,24 @@
 - 320·375·390·430·1280 외 기기, 실제 Dark 기기: NOT_RUN (Chromium emulation만)
 
 ## 13. Premium 시안 (RPL-592 개선 라운드)
+
+> 상태: 제안. Owner 승인 전. 실제 수신 확인 NOT_RUN. 아래 "Visual Slot" 항목은 그래픽 라운드에서 제거되었다(이력으로만 남김).
+
+### 13-A. Premium 그래픽 라운드 (현재 구현)
+
+- 공통 레이아웃 1개: 카드 맨 위 그래픽(1200×560 PNG를 600×280으로 표시, 카드 가장자리까지) → 서비스명 행(심벌 20px + 이름 14px/600) → 제목 30/40 700 자간 -0.8 → 본문 16/26 → 인증번호 면 → CTA 54px → 안내 구분선 텍스트 → 카드 밖 푸터. 모바일은 제목 24/32, 코드 34/42 자간 5px, CTA 전폭.
+- 그래픽 전달: `options.artSrc`(premium 전용). 허용 값은 `cid:<이름>`(영숫자·._- 1~64자) 또는 허용 호스트의 https URL뿐이다. data:·http:·javascript:·상대경로·공백·따옴표는 `EmailTemplateError`. minimal에 artSrc를 주면 거부한다.
+- artSrc가 없으면 그래픽 행을 만들지 않는다. 메일은 텍스트만으로 완결된다(테스트 확인).
+- security-alert·notice는 그래픽 유형이 아니므로 artSrc를 검증한 뒤 무시한다(단순한 쪽 선택).
+- 그래픽 행 `<img width="600" height="280" alt="">`, 셀 `bgcolor`는 제품별 단색 후보(`brands.mjs`의 `art.bgcolor`).
+- 발송 후보(`out/premium/`)는 `cid:<product>-<type>`를 쓴다. 브라우저 미리보기(`out/premium-preview/`)만 build 단계에서 상대경로 PNG로 바꾼다. 렌더러는 치환하지 않는다.
+- 그래픽 후보 자산: `art/<product>-<type>.svg` 9개 → `art/build-art.mjs`로 PNG 9개(1200×560, 팔레트 128색, 각 150KB 이하). SVG에는 글자·인증번호·로고 이름이 없고 외부 리소스가 없다.
+- 후보 색(교체 가능, 정식 브랜드 확정 아님): Dev AI premium 버튼·심벌은 현재 제품 CSS의 green `#216247`(흰 글자 7.23:1), dark `#6fc596`(글자 `#0b1f17` 8.26:1). Dev AI 그래픽은 녹색 잉크 계열, 포인트는 lime `#e0f4a5` 한 곳. Finance·Carelog는 토큰 정본 색을 그대로 쓴다. 그래픽 배경색은 별도 `art` 후보다.
+- 로고: 현재 CSS 심벌(둥근 사각 + 점)을 유지하는 후보다. 제품별 심벌 PNG는 만들지 않았다.
+- 버린 대안: (1) 색 띠·원형 글리프 Visual Slot 유지 — Owner 불승인 사유. (2) 제품별 HTML 복제 — 공통 렌더러 원칙 위배. (3) data: URI 인라인 이미지 — 허용 목록 밖이고 많은 클라이언트가 막는다. (4) SVG 직접 삽입 — 이메일 클라이언트가 제거한다. (5) 그래픽 안에 글자 넣기 — 차단 시 정보가 사라지고 번역·교체가 어렵다.
+- 미확인(NOT_RUN): SES에서 cid 첨부 방식으로 발송할 수 있는지는 발송 담당이 확인한다. Gmail·Outlook·Apple Mail 실수신은 NOT_RUN.
+
+### 13-B. Visual Slot 이력 (제거됨)
 
 - 적용 방식: `renderEmail({ ..., options: { variant: "premium" } })`. 기본값은 `minimal`이며 minimal 출력은 바이트 동일하게 유지한다.
 - 같은 공통 렌더러와 제품 프로필을 쓴다. 제품 차이는 `brands.mjs`의 색 값뿐이다. 문구(content.mjs)는 그대로이고, 유형명 kicker 라벨만 추가했다.
