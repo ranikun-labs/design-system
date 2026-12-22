@@ -109,7 +109,7 @@
 - **위험 행동:** 숨기기·취소 처리·삭제는 화면에서는 `btn--text-neutral`이나 `btn--danger-text`로 낮춰도 돼. 대신 세 가지를 반드시 지켜. (1) 라벨이 결과를 말해("숨기기", "취소 처리"). (2) 확정은 항상 확인 모달에서 `btn--danger-strong`으로 해. (3) 모달 문구가 되돌릴 수 있는지를 말해.
 - **Strong 예외:** 확인 모달의 확정 버튼은 화면 Strong 수에 넣지 않아.
 - **고정 하단:** Strong 1개, 1줄까지만 둬. 두 번째 선택지는 내용 카드 안에 Subtle로 둬.
-- **상태:** Loading은 라벨 유지 + 스피너 + 클릭 막기. Disabled는 `surface.control` + `text.disabled`이고, 이유는 옆 `t-meta`로 써. Focus는 2px `color.focus`, offset 2.
+- **상태:** Loading은 라벨 유지 + 스피너 + 클릭 막기. Disabled는 버튼·입력칸 모두 `surface.control` + `text.tertiary`이고(잠긴 값과 라벨을 읽을 수 있게), 이유는 옆 `t-meta`로 써. 선택 칩만 `text.disabled`를 써(`docs/05-specs.md` §3a). Focus는 2px `color.focus`, offset 2.
 
 ## 8. 정보 배치 패턴 (기존 12개 재사용)
 
