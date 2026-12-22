@@ -46,7 +46,7 @@
 |---|---|---|---|
 | 액션 강조 | A strong, B subtle | `action`은 항상 primary. `secondaryAction`은 `action`이 유효할 때만 그려진다 | **B는 subtle 단독으로 못 그린다.** `SchedulePage.tsx:418` 주석 "고객 0명 CTA만 Strong 1" 규칙과 맞물림 → 제품 결정 1 |
 | 링크 | `Link` (href·중클릭·새 탭 보존) | `href` 또는 `render`로 제품 `Link` 전달 | `render`로 `Link`를 넘기면 현재 동작 유지(확인: 0.3.0 render 지원) |
-| aria-label·data 속성 | `aria-label`, `data-schedule-first-customer-cta` 있음 | `render` 안에서 직접 붙인다 | `data-*`·`aria-label` 유지 가능. e2e `customer-lifecycle.spec.ts:214~219`의 `href` 검사도 유지 가능 |
+| aria-label·data 속성 | `aria-label`, `data-schedule-first-customer-cta` 있음 | `render` 안에서 직접 붙인다 | `data-*`·`aria-label` 유지 가능. e2e `customer-lifecycle.spec.ts:215~217`의 `href` 검사도 유지 가능 |
 | 높이 | `min-h-(--control-h)` (`SchedulePage.test.tsx:278` 클래스 검사) | 액션 높이는 고정 높이 변수(`h-[var(--layout-control-height,44px)]`) | 클래스 기대값이 깨진다. render에서 클래스를 덧붙이면 유지 가능. **확대 텍스트에서 잘릴 수 있음**(200% 실측 NOT_RUN). Carelog 로컬 button 패치(RPL-56)와 충돌 가능 → 제품 결정 3 |
 | 오류 문구 | — | sr-only "오류: " 접두가 한국어로 고정 | 영어 화면이 있다면 문제(UNKNOWN: Carelog 다국어 범위는 이 문서에서 확인 안 함) |
 | 역할 | — | loading은 `role=status`, error는 `role=alert`(포커스 이동 없음) | 빈 상태에는 영향 적음 |
@@ -54,6 +54,7 @@
 ## 6. 변경 전후 diff 초안 (게시 전 가정, 컴파일 확인 안 됨)
 
 전제: react-ui 0.3.0이 게시되어 설치된 상태. 현재는 아니다.
+**주의: 컴파일하지 않은 초안이다. 그대로 복사하지 않는다.** `render`가 받는 값(`href`·`className`·`children`·`data-slot`)은 0.3.0 타입 정의로 다시 확인한다.
 
 ```diff
 - import { EmptyState } from '@/components/common/EmptyState';
@@ -71,9 +72,17 @@
 +     action={{
 +       label: t('schedule.emptyCustomersFirstAction'),
 +       href: buildAppCustomerCreatePath(),
++       // render가 주는 props를 제품 Link 형식으로 옮긴다. href는 Link의 to로 넘긴다.
++       // children은 StateView가 준 값을 그대로 쓴다(라벨을 다시 쓰지 않는다).
 +       render: (props) => (
-+         <Link {...props} data-schedule-first-customer-cta aria-label={t('schedule.emptyCustomersFirstAction')}>
-+           {t('schedule.emptyCustomersFirstAction')}
++         <Link
++           to={props.href}
++           className={props.className}
++           data-slot={props['data-slot']}
++           data-schedule-first-customer-cta
++           aria-label={t('schedule.emptyCustomersFirstAction')}
++         >
++           {props.children}
 +         </Link>
 +       ),
 +     }}
@@ -125,7 +134,7 @@
 | 터치 영역 | CTA 버튼 높이 측정 | 44px 이상 |
 | 확대 | 200% 확대에서 CTA 잘림 여부 | 잘림 0 |
 | 회귀 | 일정 정상 상태(이벤트 있음), 로딩, 에러, 고객 목록·추가 화면 | 기존과 동일 |
-| 자동 테스트 | `SchedulePage.test.tsx:278` 클래스 기대 갱신, `:256~270` 링크 이름·href, `e2e/customer-lifecycle.spec.ts:208~222` data 속성 | 전부 통과 |
+| 자동 테스트 | `SchedulePage.test.tsx:278` 클래스 기대 갱신, `:276~277` 첫 고객 추가 href, `:256~270` 일정 0건·오류 상태 검사(고객 보기 링크 포함), `e2e/customer-lifecycle.spec.ts:207~222` 테스트 블록(data 속성 검사 215~220) | 전부 통과 |
 | 버전 고정 검사 | `design-foundation-drift.test.ts` (lock 0.3.0 갱신 후) | 통과 |
 
 - 환자 정보 사용 금지. 빈 목록 상태만 본다.
@@ -192,6 +201,6 @@
 - carelog-fe `src/pages/SchedulePage.tsx` (`origin/dev` `26765da`): 빈 상태 462~494, 오류 443~461, 주석 418.
 - carelog-fe `src/styles/globals.css` (`origin/dev`): `--control-h` 44px(28행), `--layout-control-height` 없음.
 - carelog-fe `src/components/ui/card.tsx`, 레포 루트 `design-foundation.lock.json`, `src/components/ui/design-foundation-drift.test.ts`: 0.1.0 고정과 lock 구조 확인(코드 읽기).
-- carelog-fe `e2e/customer-lifecycle.spec.ts` (`origin/dev`): `data-schedule-first-customer-cta` 검사 위치(초안 기준 214~219, 이번에 재확인 안 함).
+- carelog-fe `e2e/customer-lifecycle.spec.ts` (`origin/dev` `26765da`, 2026-12-22 재확인): 고객 0명 테스트 207~222, `data-schedule-first-customer-cta` href 검사 215~217, 클릭·URL 검사 219~220.
 - design-system `packages/react-ui` (`origin/main`): `package.json` 0.3.0, `CHANGELOG.md` 0.3.0 "게시 후보, 작성 시점 기준 미게시", `src/components/state-view.tsx`의 href·render·secondaryAction 규칙.
 - 레지스트리(2026-12-22 조회): 0.1.0·0.2.0만. 0.3.0 미게시.

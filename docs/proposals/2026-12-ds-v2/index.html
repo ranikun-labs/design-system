@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>디자인 시스템 v2 제안 자료 모음</title>
+<title>디자인 시스템 v2 제안 자료 모음 · Design Studio 자산 목차</title>
 <link rel="stylesheet" href="../../../preview/tokens.css">
 <style>
 /* 허브 전용 최소 스타일. 외부 CDN·웹폰트 없음. 색은 tokens.css의 neutral 토큰만 사용. */
@@ -30,148 +30,720 @@ a { color: var(--color-text-strong); }
   td { border: 0; padding: 4px 12px; }
   td.name { width: auto; }
 }
+
+.badge.loc{border-style:dashed}
+.count{font-size:13px;color:var(--color-text-secondary);font-weight:400}
+.desc{margin:0 0 4px;color:var(--color-text-secondary)}
+section{margin:0 0 24px}
+h2{font-size:18px;line-height:26px;margin:0 0 4px;color:var(--color-text-strong)}
+ul.assets{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--color-line-divider)}
+ul.assets li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:2px 12px;padding:5px 0;border-bottom:1px solid var(--color-line-divider);margin:0}
+ul.assets .ttl{flex:1 1 0;min-width:0;overflow-wrap:break-word}
+ul.assets .meta{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:0 0 auto}
+ul.assets .sub{display:block;font-size:12px;line-height:18px;color:var(--color-text-secondary)}
+code{font-size:12px;word-break:normal;overflow-wrap:break-word}
+.topnote{font-size:13px;line-height:19px;color:var(--color-text-secondary)}
+nav.cats{margin:0 0 24px}
+@media (max-width:720px){ul.assets li{flex-direction:column}ul.assets .ttl{flex:none;width:100%}ul.assets .meta{margin-top:2px}}
+@media (min-width:1000px){ul.assets{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}}
+@media (min-width:721px){ul.assets .sub code{white-space:nowrap}}
 </style>
 </head>
 <body>
 <main>
 <h1>디자인 시스템 v2 제안 자료 모음</h1>
 <div class="notice">
-<p>제안 자료 모음, 정본 발효 아님.</p>
-<p>이 페이지는 자료 위치를 모아 둔 목차다. 여기 적힌 제안은 Owner 승인 전이며, 제품 코드와 정본 문서는 바꾸지 않았다.</p>
+<p>Design Studio 자산을 8개 분류로 찾는 목차다. 이 목록은 제품 메뉴나 Console 기능 목록이 아니다.</p>
+<p>제안 자료 모음, 정본 발효 아님. 여기 적힌 제안은 Owner 승인 전이며, 제품 코드와 정본 문서는 바꾸지 않았다.</p>
 </div>
-
-<p class="note">상태 뜻: <span class="badge">정본(발효)</span> 저장소에 발효되어 기준으로 쓰는 자료 · <span class="badge">제안</span> 검토용 초안 · <span class="badge">미구현</span> 코드가 아직 없음 · <span class="badge">문서만</span> 설명 문서만 있고 화면·코드는 없음</p>
-
-<table>
-<thead>
-<tr><th>주제</th><th>상태</th><th>근거 자료 (이 저장소 안)</th></tr>
-</thead>
-<tbody>
-<tr>
-<td class="name">1. 전체 디자인 아키텍처</td>
-<td><span class="badge">문서만</span></td>
-<td>
-<ul class="ev">
-<li><a href="detail/diagrams.html">detail/diagrams.html</a>: 구조도</li>
-<li><a href="detail/detailed-design.md">detail/detailed-design.md</a>: L1~L6 상세 설계</li>
-<li><a href="v2/ds-v2.html">v2/ds-v2.html</a>: 통합 설계 방향</li>
+<section id="how-to-read">
+<h2>읽는 법: 정본(발효)과 후보 구분</h2>
+<ul class="topnote">
+<li>정본(발효): main 고정 SHA에 있는 자산이다. 이것이 기준이다.</li>
+<li>후보: dev 작업 브랜치에만 있는 제안 자료다. 발효 전이다.</li>
+<li>시안·참고: 화면 모양을 보여 주는 자료다. 실제 제품 화면이 아니다.</li>
+<li>main에만 있는 자산은 링크 없이 "main에 있음 · 경로"로 적었다. 이 폴더에서 상대 링크로 열 수 없기 때문이다.</li>
+<li>dev 사본 링크는 정본과 다를 수 있다. 정본은 main을 기준으로 본다.</li>
 </ul>
-</td>
-</tr>
-<tr>
-<td class="name">2. 제품·서비스 설계 Workflow</td>
-<td><span class="badge">제안</span></td>
-<td>
-<ul class="ev">
-<li><a href="content/research/psd/psd-integration.md">content/research/psd/psd-integration.md</a>: 상위 체계 통합 제안</li>
-<li><a href="content/research/psd/application-examples.md">content/research/psd/application-examples.md</a>: Finance·Carelog 적용 예시</li>
-<li><a href="content/research/psd/workflow-reuse-check.md">content/research/psd/workflow-reuse-check.md</a>: 기존 예시와 다른 기능 1개로 공통 흐름 재사용성 실증 (제안, 실증 기록)</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td class="name">3. Foundation·Token·Theme</td>
-<td><span class="badge">정본(발효)</span><span class="badge">제안</span></td>
-<td>
-<ul class="ev">
-<li><a href="../../../tokens/README.md">tokens/README.md</a>: 토큰 단일 데이터 정본 안내</li>
-<li><a href="../../../tokens/foundation.tokens.json">tokens/foundation.tokens.json</a>: Foundation 값</li>
-<li><a href="../../../preview/tokens.css">preview/tokens.css</a>: 미리보기용 수기 매핑 (제안 단계)</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td class="name">4. 공통 React UI·Pattern</td>
-<td><span class="badge">Pattern 미구현</span><span class="badge">Card 계열 구현</span></td>
-<td>
-<ul class="ev">
-<li><a href="../../../packages/react-ui/src/index.ts">packages/react-ui/src/index.ts</a>: 실제 export 목록</li>
-<li><a href="../../../packages/react-ui/src/components/card.tsx">packages/react-ui/src/components/card.tsx</a>: Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter</li>
-<li><a href="../../../packages/react-ui/src/lib/cn.ts">packages/react-ui/src/lib/cn.ts</a>: cn 유틸과 FOUNDATION_RADII, FOUNDATION_TYPE_ROLES 등 FOUNDATION_* 상수</li>
-</ul>
-<p class="note">Card 계열과 FOUNDATION_* 상수만 export되어 있다. 버튼·입력 등 Pattern 컴포넌트는 아직 없다(미구현).</p>
-</td>
-</tr>
-<tr>
-<td class="name">5. 브랜드·마케팅·Content Design</td>
-<td><span class="badge">제안</span></td>
-<td>
-<ul class="ev">
-<li><a href="content/design/content-design-system.md">content/design/content-design-system.md</a>: Content Design System 상세 설계</li>
-<li><a href="content/design/rule-execution-map.md">content/design/rule-execution-map.md</a>: 글·반응형 규칙의 실행 위치와 Gap 연결표 (제안)</li>
-<li><a href="content/composition/playground.html">content/composition/playground.html</a>: [구성 원리, 후보] Composition Playground: 패턴 3종의 Grid·Slot·비율·타이포 역할·재배치·세 제품 비교·허용 변형과 잘못된 구성</li>
-<li><a href="content/design/content-composition-system.md">content/design/content-composition-system.md</a>: Content Composition 상세 설계(후보)</li>
-<li><a href="v2/brand-art-direction.md">v2/brand-art-direction.md</a>: 브랜드 아트 디렉션</li>
-<li><a href="landing/landing-v3.html">landing/landing-v3.html</a>: Dev AI 랜딩 시안 (v3)</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td class="name">6. UX Copywriting·Text·String·Typography</td>
-<td><span class="badge">정본(발효)</span><span class="badge">제안</span></td>
-<td>
-<ul class="ev">
-<li><a href="../../../docs/rules/ux-writing.md">docs/rules/ux-writing.md</a>: UX 문구 규칙 (정본)</li>
-<li><a href="content/responsive-content-layout.md">content/responsive-content-layout.md</a>: 반응형 텍스트 상세 설계 (제안)</li>
-</ul>
-<p class="note">String 계약과 Typography 후보 규칙은 제안 단계다.</p>
-</td>
-</tr>
-<tr>
-<td class="name">7. 반응형 Before/After</td>
-<td><span class="badge">제안</span></td>
-<td>
-<ul class="ev">
-<li><a href="content/responsive/index.html">content/responsive/index.html</a>: 반응형 텍스트 측정 결과</li>
-<li><a href="content/mockups-v2/index.html">content/mockups-v2/index.html</a>: 대표 화면 3곳 Before/After 시안과 측정 (RESULTS.md 포함)</li>
-<li><a href="content/mockups-v2/shots-r3/">content/mockups-v2/shots-r3/</a>: 3차 최종본 스크린샷 (KO, 320·390·1440, 사람 시각 검수용)</li>
-<li><b>[비교 시안, 설명 있음]</b> <a href="content/mockups-v2/finance-home.html">content/mockups-v2/finance-home.html</a> 외 Dev AI·Carelog 비교 시안 (Before/After, 노트 포함)</li>
-<li><b>[화면 형태 시안, 설명 없음, 재현]</b> <a href="content/mockups-v2/screens/dev-ai-landing.html">screens/dev-ai-landing.html</a>, <a href="content/mockups-v2/screens/finance-home.html">screens/finance-home.html</a>, <a href="content/mockups-v2/screens/carelog-schedule.html">screens/carelog-schedule.html</a>: 현재 제품 문구 기준 DS 규칙 적용안. 실제 제품 화면이 아니다.</li>
-<li><b>[실제 제품 화면, 로컬 렌더]</b> <a href="content/mockups-v2/product-actual/README.md">product-actual/</a>: 제품 dev 소스를 로컬에서 렌더한 캡처(SHA와 조건은 README). 운영 화면 아님.</li>
-<li><a href="content/mockups-v2/shots-r5/">content/mockups-v2/shots-r5/</a>: 5차 스크린샷(비교 시안 7폭, 화면 형태 시안 375·1440, Finance 375 수정 전후). 사람 시각 검수용.</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td class="name">8. 제품별 대표 화면</td>
-<td><span class="badge">제안</span></td>
-<td>
-<ul class="ev">
-<li><a href="explore/design-exploration.html">explore/design-exploration.html</a>: A/B/C 방향 탐색 (Dev AI 화면)</li>
-<li><a href="v2/screen-devai.png">v2/screen-devai.png</a>, <a href="v2/screen-finance.png">v2/screen-finance.png</a>, <a href="v2/screen-carelog.png">v2/screen-carelog.png</a>: 화면 캡처</li>
-</ul>
-<p class="note">Finance·Carelog 제품 코드는 이 저장소에 없고 바꾸지 않았다.</p>
-</td>
-</tr>
-<tr>
-<td class="name">9. 구현·제안·미구현 상태</td>
-<td><span class="badge">문서만</span></td>
-<td>
-<ul class="ev">
-<li><a href="owner-decisions.md">owner-decisions.md</a>: Owner 결정과 미확정 후보</li>
-<li><a href="content/summary.md">content/summary.md</a>: Content System 요약과 목차</li>
-<li><a href="README.md">README.md</a>: 폴더 역할과 검증 의미</li>
-<li><a href="content/design/ai-state-pattern-pilot.md">content/design/ai-state-pattern-pilot.md</a>: AI 상태 패턴 파일럿 설계 (설계만, 시범 미착수)</li>
-<li><a href="content/design/carelog-schedule-empty-state-plan.md">content/design/carelog-schedule-empty-state-plan.md</a>: Carelog 일정 화면 빈 상태 공통 UI 적용안 (제안만)</li>
-</ul>
-</td>
-</tr>
-<tr>
-<td class="name">10. 공통 이메일 템플릿 (Email Design)</td>
-<td><span class="badge">제안</span></td>
-<td>
-<ul class="ev">
-<li><a href="email/index.html">email/index.html</a>: Email Playground. Minimal·Premium 후보를 ko/en·모바일·데스크톱·Light/Dark·Plain Text로 본다. 발송 후보 링크와 미리보기를 나눠 보여준다.</li>
-<li><a href="email/compare.html">email/compare.html</a>: Minimal과 Premium 후보를 제품·유형별로 나란히 보는 비교 페이지 (후보, Owner 승인 전, 실제 메일 앱 수신 확인 전)</li>
-<li><a href="email/DESIGN.md">email/DESIGN.md</a>: 공통 설계, 브랜드 정본·후보, 보안 계약, SES 인계</li>
-<li><a href="email/RESULTS.md">email/RESULTS.md</a>: 브라우저 렌더 측정과 레퍼런스 비교 (실수신 검증은 NOT_RUN)</li>
-<li><a href="content/research/psd/reuse-check-auth-email.md">content/research/psd/reuse-check-auth-email.md</a>: 공통 인증 메일 템플릿 재사용 실증 (제안 문서)</li>
-</ul>
-<p class="note">Owner 디자인 승인 전 제안이다. Premium 그래픽은 후보이며 실제 메일 앱 수신 확인 전이다(NOT_RUN). SES 발송 코드는 바꾸지 않았다.</p>
-</td>
-</tr>
-</tbody>
-</table>
+<p class="legend note">표기: <span class="badge st-canon">발효된 정본</span> <span class="badge">후보</span> <span class="badge st-mockup">시안·참고</span> · 위치 <span class="badge loc">main</span> <span class="badge loc">dev</span></p>
+<p class="note">정본 기준 SHA: main <code>2492a59a3d336548145f90792919c9c8fb4dd427</code> (2026-12-22 확인).</p>
+<p class="note">이 페이지가 속한 dev 커밋은 고정하지 않는다. 확인: <code>git log -1 --format=%H -- docs/proposals/2026-12-ds-v2/index.html</code></p>
+<p class="note">색인 JSON(id="asset-index")은 후보 형식이며 Console 계약이 아니다. 목록과 JSON은 같은 원본에서 만들고 항목 수를 맞춘다.</p>
+</section>
+<nav class="note cats"><a href="#design-foundation">Design Foundation</a> · <a href="#brand-tokens-themes">Brand·Tokens·Themes</a> · <a href="#component-playground">Component Playground</a> · <a href="#content-design">Content Design</a> · <a href="#composition">Composition</a> · <a href="#email-design">Email Design</a> · <a href="#product-gallery">Product Gallery</a> · <a href="#visual-qa">Visual QA</a></nav>
+<section id="design-foundation"><h2>Design Foundation <span class="count">(11개)</span></h2><p class="desc">설계 구조, 기준 문서, Owner 결정 기록. 기존 상태 보존: 1번 &quot;문서만&quot;, 2번 &quot;제안&quot;, 9번 &quot;문서만&quot;. 이 분류의 문서는 설계 설명이며 Console 기능 확정이 아니다.</p><ul class="assets"><li data-id="df-01"><div class="ttl"><a href="detail/diagrams.html">전체 디자인 아키텍처 구조도</a><span class="sub"><code>detail/diagrams.html</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-02"><div class="ttl"><a href="detail/detailed-design.md">L1~L6 상세 설계</a><span class="sub"><code>detail/detailed-design.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-03"><div class="ttl"><a href="v2/ds-v2.html">통합 설계 방향 (v2)</a><span class="sub"><code>v2/ds-v2.html</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-04"><div class="ttl"><a href="content/research/psd/psd-integration.md">상위 체계 통합 제안 (제품·서비스 설계 Workflow)</a><span class="sub"><code>content/research/psd/psd-integration.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-05"><div class="ttl"><a href="content/research/psd/application-examples.md">Finance·Carelog 적용 예시</a><span class="sub"><code>content/research/psd/application-examples.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span><span class="badge prod">finance</span></div></li><li data-id="df-06"><div class="ttl"><a href="content/research/psd/workflow-reuse-check.md">공통 흐름 재사용성 실증 (제안, 실증 기록)</a><span class="sub"><code>content/research/psd/workflow-reuse-check.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-07"><div class="ttl"><a href="owner-decisions.md">Owner 결정과 미확정 후보</a><span class="sub"><code>owner-decisions.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-08"><div class="ttl"><a href="content/design/ai-state-pattern-pilot.md">AI 상태 패턴 파일럿 설계 (설계만, 시범 미착수)</a><span class="sub"><code>content/design/ai-state-pattern-pilot.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-09"><div class="ttl"><a href="README.md">폴더 역할과 검증 의미</a><span class="sub"><code>README.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="df-10"><div class="ttl">정본 문서 01~10 (Foundation·Guidelines·QA 등)<span class="sub"><code>main에 있음 · docs/01-…docs/10-*.md</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="df-11"><div class="ttl">통합 아키텍처 정본 (docs/11)<span class="sub"><code>main에 있음 · docs/11-integration-architecture.md</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li></ul></section><section id="brand-tokens-themes"><h2>Brand · Tokens · Themes <span class="count">(7개)</span></h2><p class="desc">색·간격·글꼴 토큰과 테마. 정본 값은 main 기준이다. 기존 상태 보존: 3번 &quot;정본(발효) + 제안&quot;. 토큰 값 정본은 main 고정 SHA의 tokens/다.</p><ul class="assets"><li data-id="bt-01"><div class="ttl"><a href="../../../tokens/README.md">Foundation 토큰 단일 정본 안내</a><span class="sub"><code>tokens/README.md</code></span><span class="sub">dev 사본 링크. 정본은 main</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="bt-02"><div class="ttl"><a href="../../../tokens/foundation.tokens.json">Foundation 값</a><span class="sub"><code>tokens/foundation.tokens.json</code></span><span class="sub">dev 사본 링크. 정본은 main</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="bt-03"><div class="ttl">Brand·Density·Semantic 토큰 (tokens/*.json)<span class="sub"><code>main에 있음 · tokens/brand.*.json, tokens/density.*.json, tokens/semantic.*.json</code></span><span class="sub">main 기준 목록. 이 폴더에서 링크 불가</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="bt-04"><div class="ttl"><a href="../../../preview/tokens.css">미리보기용 수기 매핑 (제안 단계)</a><span class="sub"><code>preview/tokens.css</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="bt-05"><div class="ttl">Theme 계약<span class="sub"><code>main에 있음 · themes/theme-contract.md</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="bt-06"><div class="ttl">Theme CSS (Carelog·Finance, light·dark)<span class="sub"><code>main에 있음 · themes/theme.carelog.*.css, themes/theme.finance.*.css</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span><span class="badge prod">carelog, finance</span></div></li><li data-id="bt-07"><div class="ttl"><a href="v2/brand-art-direction.md">브랜드 아트 디렉션</a><span class="sub"><code>v2/brand-art-direction.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li></ul></section><section id="component-playground"><h2>Component Playground <span class="count">(5개)</span></h2><p class="desc">react-ui 공통 컴포넌트와 export 목록. 기존 상태 보존: 4번 &quot;Pattern 미구현 · Card 계열 구현&quot;. Card 계열과 FOUNDATION_* 상수만 export되어 있다. 버튼·입력 등 Pattern 컴포넌트는 아직 없다(미구현).</p><ul class="assets"><li data-id="cp-01"><div class="ttl"><a href="../../../packages/react-ui/src/index.ts">react-ui export 목록</a><span class="sub"><code>packages/react-ui/src/index.ts</code></span><span class="sub">dev 사본 링크. 정본은 main</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="cp-02"><div class="ttl"><a href="../../../packages/react-ui/src/components/card.tsx">Card 계열 (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter)</a><span class="sub"><code>packages/react-ui/src/components/card.tsx</code></span><span class="sub">dev 사본 링크. 정본은 main</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="cp-03"><div class="ttl"><a href="../../../packages/react-ui/src/lib/cn.ts">cn 유틸과 FOUNDATION_* 상수</a><span class="sub"><code>packages/react-ui/src/lib/cn.ts</code></span><span class="sub">dev 사본 링크. 정본은 main</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="cp-04"><div class="ttl">StateView (0.3.0 게시 후보, 아직 미게시)<span class="sub"><code>main에 있음 · packages/react-ui/src/components/state-view.tsx</code></span><span class="sub">main에만 있음. 0.3.0 게시 전</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">main</span><span class="badge prod">carelog</span></div></li><li data-id="cp-05"><div class="ttl">react-ui 패키지 정의와 변경 기록 (0.3.0 후보)<span class="sub"><code>main에 있음 · packages/react-ui/package.json, packages/react-ui/CHANGELOG.md</code></span><span class="sub">main에만 있음. 게시 전 후보</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">main</span></div></li></ul></section><section id="content-design"><h2>Content Design <span class="count">(5개)</span></h2><p class="desc">글, UX 문구, 반응형 텍스트 설계. 기존 상태 보존: 5번 &quot;제안&quot;, 6번 &quot;정본(발효) + 제안&quot;. String 계약과 Typography 후보 규칙은 제안 단계다.</p><ul class="assets"><li data-id="cd-01"><div class="ttl"><a href="content/design/content-design-system.md">Content Design System 상세 설계</a><span class="sub"><code>content/design/content-design-system.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="cd-02"><div class="ttl"><a href="content/design/rule-execution-map.md">글·반응형 규칙의 실행 위치와 Gap 연결표</a><span class="sub"><code>content/design/rule-execution-map.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="cd-03"><div class="ttl"><a href="../../../docs/rules/ux-writing.md">UX 문구 규칙</a><span class="sub"><code>docs/rules/ux-writing.md</code></span><span class="sub">dev 사본 링크. 정본은 main</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="cd-04"><div class="ttl"><a href="content/responsive-content-layout.md">반응형 텍스트 상세 설계</a><span class="sub"><code>content/responsive-content-layout.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="cd-05"><div class="ttl"><a href="content/summary.md">Content System 요약과 목차</a><span class="sub"><code>content/summary.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li></ul></section><section id="composition"><h2>Composition <span class="count">(7개)</span></h2><p class="desc">화면 구성 원리(P1~P3)와 구성 Playground. 발효 전 후보가 많다. 기존 상태 보존: 5번 &quot;제안&quot;. 구성 Playground는 &quot;[구성 원리, 후보]&quot;. N3·N6은 2026-12-22 Owner 결정으로 정본 값 유지(변경 없음).</p><ul class="assets"><li data-id="co-01"><div class="ttl"><a href="content/design/content-composition-system.md">Content Composition 상세 설계 (P1~P3, 후보)</a><span class="sub"><code>content/design/content-composition-system.md</code></span><span class="sub">N3·N6 정본 유지 결정(2026-12-22) 반영</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="co-02"><div class="ttl"><a href="content/composition/playground.html">Composition Playground (구성 원리, 후보)</a><span class="sub"><code>content/composition/playground.html</code></span><span class="sub">비교 보기는 측정 근거로 보존</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="co-03"><div class="ttl"><a href="content/composition/README.md">Playground 안내와 측정 기록</a><span class="sub"><code>content/composition/README.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="co-04"><div class="ttl"><a href="content/composition/cases/index.html">실전 개선 사례 (Finance 판단 기록 · Dev AI 랜딩, 전/후)</a><span class="sub"><code>content/composition/cases/index.html</code></span><span class="sub">dev 후보. 전/후 두 화면 사례</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="co-05"><div class="ttl">반응형 레이아웃 규칙<span class="sub"><code>main에 있음 · docs/rules/responsive-layout.md</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="co-06"><div class="ttl">와이드 레이아웃 규칙<span class="sub"><code>main에 있음 · docs/rules/wide-layout.md</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li><li data-id="co-07"><div class="ttl">장식 규칙<span class="sub"><code>main에 있음 · docs/rules/decoration.md</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li></ul></section><section id="email-design"><h2>Email Design <span class="count">(4개)</span></h2><p class="desc">인증·알림 메일 템플릿 후보와 측정. 기존 상태 보존: 10번 &quot;제안&quot;. Owner 디자인 승인 전 제안이다. Premium 그래픽은 후보이며 실제 메일 앱 수신 확인 전이다(NOT_RUN). SES 발송 코드는 바꾸지 않았다.</p><ul class="assets"><li data-id="em-01"><div class="ttl"><a href="email/index.html">Email Playground (Minimal·Premium 후보)</a><span class="sub"><code>email/index.html</code></span><span class="sub">ko/en·모바일·데스크톱·Light/Dark·Plain Text</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="em-02"><div class="ttl"><a href="email/compare.html">Minimal·Premium 제품별 비교</a><span class="sub"><code>email/compare.html</code></span><span class="sub">후보, Owner 승인 전, 실제 메일 앱 수신 확인 전</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="em-03"><div class="ttl"><a href="email/DESIGN.md">공통 설계·보안 계약·SES 인계</a><span class="sub"><code>email/DESIGN.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="em-04"><div class="ttl"><a href="content/research/psd/reuse-check-auth-email.md">공통 인증 메일 템플릿 재사용 실증</a><span class="sub"><code>content/research/psd/reuse-check-auth-email.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li></ul></section><section id="product-gallery"><h2>Product Gallery <span class="count">(11개)</span></h2><p class="desc">Dev AI·Finance·Carelog별 시안과 실제 화면 캡처. 기존 상태 보존: 8번 &quot;제안&quot;, 7번 비교·화면 형태 시안·실제 제품 화면 표기. Finance·Carelog 제품 코드는 이 저장소에 없고 바꾸지 않았다. 실제 제품 화면 캡처는 운영 화면이 아니다.</p><ul class="assets"><li data-id="pg-01"><div class="ttl"><a href="landing/landing-v3.html">Dev AI 랜딩 시안 (v3)</a><span class="sub"><code>landing/landing-v3.html</code></span><span class="sub">시안. 실제 기능·연결 성공을 꾸미지 않는 표현 검토</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span><span class="badge prod">dev-ai</span></div></li><li data-id="pg-02"><div class="ttl"><a href="explore/design-exploration.html">Dev AI A/B/C 방향 탐색</a><span class="sub"><code>explore/design-exploration.html</code></span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span><span class="badge prod">dev-ai</span></div></li><li data-id="pg-03"><div class="ttl"><a href="content/mockups-v2/index.html">대표 화면 3곳 Before/After 시안</a><span class="sub"><code>content/mockups-v2/index.html</code></span><span class="sub">측정과 RESULTS.md 포함</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span></div></li><li data-id="pg-04"><div class="ttl"><a href="content/mockups-v2/finance-home.html">Finance 홈 비교 시안 (Before/After, 노트 포함)</a><span class="sub"><code>content/mockups-v2/finance-home.html</code></span><span class="sub">설명 있음. 비교 시안</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span><span class="badge prod">finance</span></div></li><li data-id="pg-05"><div class="ttl"><a href="content/mockups-v2/screens/dev-ai-landing.html">Dev AI 랜딩 화면 형태 시안 (설명 없음, 재현)</a><span class="sub"><code>content/mockups-v2/screens/dev-ai-landing.html</code></span><span class="sub">실제 제품 화면이 아니다</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span><span class="badge prod">dev-ai</span></div></li><li data-id="pg-06"><div class="ttl"><a href="content/mockups-v2/screens/finance-home.html">Finance 홈 화면 형태 시안 (설명 없음, 재현)</a><span class="sub"><code>content/mockups-v2/screens/finance-home.html</code></span><span class="sub">실제 제품 화면이 아니다</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span><span class="badge prod">finance</span></div></li><li data-id="pg-07"><div class="ttl"><a href="content/mockups-v2/screens/carelog-schedule.html">Carelog 일정 화면 형태 시안 (설명 없음, 재현)</a><span class="sub"><code>content/mockups-v2/screens/carelog-schedule.html</code></span><span class="sub">실제 제품 화면이 아니다</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span><span class="badge prod">carelog</span></div></li><li data-id="pg-08"><div class="ttl"><a href="content/mockups-v2/product-actual/README.md">실제 제품 화면 로컬 렌더 (SHA와 조건은 README)</a><span class="sub"><code>content/mockups-v2/product-actual/README.md</code></span><span class="sub">운영 화면 아님</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span></div></li><li data-id="pg-09"><div class="ttl"><a href="content/design/carelog-schedule-empty-state-plan.md">Carelog 일정 빈 상태 공통 UI 적용안 (제안만)</a><span class="sub"><code>content/design/carelog-schedule-empty-state-plan.md</code></span><span class="sub">제품 적용 전. 제품 담당 결정 3건</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span><span class="badge prod">carelog</span></div></li><li data-id="pg-10"><div class="ttl"><a href="content/design/product-handoffs.md">제품 적용 준비 문서 (handoffs)</a><span class="sub"><code>content/design/product-handoffs.md</code></span><span class="sub">제품 저장소 변경 없음</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="pg-11"><div class="ttl"><a href="v2/screen-devai.png">제품 화면 캡처 (Dev AI·Finance·Carelog)</a><span class="sub"><code>v2/screen-devai.png</code></span><span class="sub">같은 폴더 v2/screen-finance.png, v2/screen-carelog.png</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span></div></li></ul></section><section id="visual-qa"><h2>Visual QA <span class="count">(7개)</span></h2><p class="desc">측정 결과, 스크린샷, 검수 기록. 자동 측정 PASS는 시각 품질 PASS가 아니다. 기존 상태 보존: 7번 &quot;제안&quot;. 측정 결과 PASS라도 시각 품질 PASS와 콘텐츠 품질 PASS가 아니다. 사람 검수와 NOT_RUN 항목은 각 문서에 남아 있다.</p><ul class="assets"><li data-id="vq-01"><div class="ttl"><a href="content/responsive/index.html">반응형 텍스트 측정 결과</a><span class="sub"><code>content/responsive/index.html</code></span><span class="sub">자동 측정. 시각 PASS 아님</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="vq-02"><div class="ttl"><a href="content/mockups-v2/RESULTS.md">Before/After 측정 결과 (RESULTS.md)</a><span class="sub"><code>content/mockups-v2/RESULTS.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="vq-03"><div class="ttl"><a href="content/mockups-v2/shots-r3/">3차 최종본 스크린샷 (KO, 320·390·1440)</a><span class="sub"><code>content/mockups-v2/shots-r3/</code></span><span class="sub">사람 시각 검수용</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span></div></li><li data-id="vq-04"><div class="ttl"><a href="content/mockups-v2/shots-r5/">5차 스크린샷 (비교 시안 7폭, 화면 형태 시안, Finance 375 수정 전후)</a><span class="sub"><code>content/mockups-v2/shots-r5/</code></span><span class="sub">사람 시각 검수용</span></div><div class="meta"><span class="badge st-mockup">시안·참고</span><span class="badge loc">dev</span></div></li><li data-id="vq-05"><div class="ttl"><a href="email/RESULTS.md">이메일 브라우저 렌더 측정 (실수신 NOT_RUN)</a><span class="sub"><code>email/RESULTS.md</code></span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="vq-06"><div class="ttl"><a href="content/design/composition-skill-verification.md">Composition 검증 설계와 1회 실행 기록 (공식 판정 NOT_RUN)</a><span class="sub"><code>content/design/composition-skill-verification.md</code></span><span class="sub">자동 통과 ≠ 시각 PASS</span></div><div class="meta"><span class="badge st-candidate">후보</span><span class="badge loc">dev</span></div></li><li data-id="vq-07"><div class="ttl">정본 QA 체크리스트 (docs/06)<span class="sub"><code>main에 있음 · docs/06-qa-checklist.md</code></span><span class="sub">main에만 있음 (이 폴더에서 링크 불가)</span></div><div class="meta"><span class="badge st-canon">발효된 정본</span><span class="badge loc">main</span></div></li></ul></section>
+<script type="application/json" id="asset-index">
+{
+ "version": "candidate-v0",
+ "note": "이 색인은 허브 한 파일 안의 후보 형식이며 Console 계약이 아니다.",
+ "base": {
+  "main": "2492a59a3d336548145f90792919c9c8fb4dd427"
+ },
+ "categories": [
+  {
+   "id": "design-foundation",
+   "name": "Design Foundation"
+  },
+  {
+   "id": "brand-tokens-themes",
+   "name": "Brand · Tokens · Themes"
+  },
+  {
+   "id": "component-playground",
+   "name": "Component Playground"
+  },
+  {
+   "id": "content-design",
+   "name": "Content Design"
+  },
+  {
+   "id": "composition",
+   "name": "Composition"
+  },
+  {
+   "id": "email-design",
+   "name": "Email Design"
+  },
+  {
+   "id": "product-gallery",
+   "name": "Product Gallery"
+  },
+  {
+   "id": "visual-qa",
+   "name": "Visual QA"
+  }
+ ],
+ "items": [
+  {
+   "id": "df-01",
+   "category": "design-foundation",
+   "title": "전체 디자인 아키텍처 구조도",
+   "path": "detail/diagrams.html",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "detail/diagrams.html",
+   "pending": false
+  },
+  {
+   "id": "df-02",
+   "category": "design-foundation",
+   "title": "L1~L6 상세 설계",
+   "path": "detail/detailed-design.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "detail/detailed-design.md",
+   "pending": false
+  },
+  {
+   "id": "df-03",
+   "category": "design-foundation",
+   "title": "통합 설계 방향 (v2)",
+   "path": "v2/ds-v2.html",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "v2/ds-v2.html",
+   "pending": false
+  },
+  {
+   "id": "df-04",
+   "category": "design-foundation",
+   "title": "상위 체계 통합 제안 (제품·서비스 설계 Workflow)",
+   "path": "content/research/psd/psd-integration.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/research/psd/psd-integration.md",
+   "pending": false
+  },
+  {
+   "id": "df-05",
+   "category": "design-foundation",
+   "title": "Finance·Carelog 적용 예시",
+   "path": "content/research/psd/application-examples.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "finance",
+   "href": "content/research/psd/application-examples.md",
+   "pending": false
+  },
+  {
+   "id": "df-06",
+   "category": "design-foundation",
+   "title": "공통 흐름 재사용성 실증 (제안, 실증 기록)",
+   "path": "content/research/psd/workflow-reuse-check.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/research/psd/workflow-reuse-check.md",
+   "pending": false
+  },
+  {
+   "id": "df-07",
+   "category": "design-foundation",
+   "title": "Owner 결정과 미확정 후보",
+   "path": "owner-decisions.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "owner-decisions.md",
+   "pending": false
+  },
+  {
+   "id": "df-08",
+   "category": "design-foundation",
+   "title": "AI 상태 패턴 파일럿 설계 (설계만, 시범 미착수)",
+   "path": "content/design/ai-state-pattern-pilot.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/design/ai-state-pattern-pilot.md",
+   "pending": false
+  },
+  {
+   "id": "df-09",
+   "category": "design-foundation",
+   "title": "폴더 역할과 검증 의미",
+   "path": "README.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "README.md",
+   "pending": false
+  },
+  {
+   "id": "df-10",
+   "category": "design-foundation",
+   "title": "정본 문서 01~10 (Foundation·Guidelines·QA 등)",
+   "path": "docs/01-…docs/10-*.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "df-11",
+   "category": "design-foundation",
+   "title": "통합 아키텍처 정본 (docs/11)",
+   "path": "docs/11-integration-architecture.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "bt-01",
+   "category": "brand-tokens-themes",
+   "title": "Foundation 토큰 단일 정본 안내",
+   "path": "tokens/README.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": "../../../tokens/README.md",
+   "pending": false
+  },
+  {
+   "id": "bt-02",
+   "category": "brand-tokens-themes",
+   "title": "Foundation 값",
+   "path": "tokens/foundation.tokens.json",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": "../../../tokens/foundation.tokens.json",
+   "pending": false
+  },
+  {
+   "id": "bt-03",
+   "category": "brand-tokens-themes",
+   "title": "Brand·Density·Semantic 토큰 (tokens/*.json)",
+   "path": "tokens/brand.*.json, tokens/density.*.json, tokens/semantic.*.json",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "bt-04",
+   "category": "brand-tokens-themes",
+   "title": "미리보기용 수기 매핑 (제안 단계)",
+   "path": "preview/tokens.css",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "../../../preview/tokens.css",
+   "pending": false
+  },
+  {
+   "id": "bt-05",
+   "category": "brand-tokens-themes",
+   "title": "Theme 계약",
+   "path": "themes/theme-contract.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "bt-06",
+   "category": "brand-tokens-themes",
+   "title": "Theme CSS (Carelog·Finance, light·dark)",
+   "path": "themes/theme.carelog.*.css, themes/theme.finance.*.css",
+   "ref": "main",
+   "status": "canon",
+   "product": "carelog, finance",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "bt-07",
+   "category": "brand-tokens-themes",
+   "title": "브랜드 아트 디렉션",
+   "path": "v2/brand-art-direction.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "v2/brand-art-direction.md",
+   "pending": false
+  },
+  {
+   "id": "cp-01",
+   "category": "component-playground",
+   "title": "react-ui export 목록",
+   "path": "packages/react-ui/src/index.ts",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": "../../../packages/react-ui/src/index.ts",
+   "pending": false
+  },
+  {
+   "id": "cp-02",
+   "category": "component-playground",
+   "title": "Card 계열 (Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter)",
+   "path": "packages/react-ui/src/components/card.tsx",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": "../../../packages/react-ui/src/components/card.tsx",
+   "pending": false
+  },
+  {
+   "id": "cp-03",
+   "category": "component-playground",
+   "title": "cn 유틸과 FOUNDATION_* 상수",
+   "path": "packages/react-ui/src/lib/cn.ts",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": "../../../packages/react-ui/src/lib/cn.ts",
+   "pending": false
+  },
+  {
+   "id": "cp-04",
+   "category": "component-playground",
+   "title": "StateView (0.3.0 게시 후보, 아직 미게시)",
+   "path": "packages/react-ui/src/components/state-view.tsx",
+   "ref": "main",
+   "status": "candidate",
+   "product": "carelog",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "cp-05",
+   "category": "component-playground",
+   "title": "react-ui 패키지 정의와 변경 기록 (0.3.0 후보)",
+   "path": "packages/react-ui/package.json, packages/react-ui/CHANGELOG.md",
+   "ref": "main",
+   "status": "candidate",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "cd-01",
+   "category": "content-design",
+   "title": "Content Design System 상세 설계",
+   "path": "content/design/content-design-system.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/design/content-design-system.md",
+   "pending": false
+  },
+  {
+   "id": "cd-02",
+   "category": "content-design",
+   "title": "글·반응형 규칙의 실행 위치와 Gap 연결표",
+   "path": "content/design/rule-execution-map.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/design/rule-execution-map.md",
+   "pending": false
+  },
+  {
+   "id": "cd-03",
+   "category": "content-design",
+   "title": "UX 문구 규칙",
+   "path": "docs/rules/ux-writing.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": "../../../docs/rules/ux-writing.md",
+   "pending": false
+  },
+  {
+   "id": "cd-04",
+   "category": "content-design",
+   "title": "반응형 텍스트 상세 설계",
+   "path": "content/responsive-content-layout.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/responsive-content-layout.md",
+   "pending": false
+  },
+  {
+   "id": "cd-05",
+   "category": "content-design",
+   "title": "Content System 요약과 목차",
+   "path": "content/summary.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/summary.md",
+   "pending": false
+  },
+  {
+   "id": "co-01",
+   "category": "composition",
+   "title": "Content Composition 상세 설계 (P1~P3, 후보)",
+   "path": "content/design/content-composition-system.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/design/content-composition-system.md",
+   "pending": false
+  },
+  {
+   "id": "co-02",
+   "category": "composition",
+   "title": "Composition Playground (구성 원리, 후보)",
+   "path": "content/composition/playground.html",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/composition/playground.html",
+   "pending": false
+  },
+  {
+   "id": "co-03",
+   "category": "composition",
+   "title": "Playground 안내와 측정 기록",
+   "path": "content/composition/README.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/composition/README.md",
+   "pending": false
+  },
+  {
+   "id": "co-04",
+   "category": "composition",
+   "title": "실전 개선 사례 (Finance 판단 기록 · Dev AI 랜딩, 전/후)",
+   "path": "content/composition/cases/index.html",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/composition/cases/index.html",
+   "pending": false
+  },
+  {
+   "id": "co-05",
+   "category": "composition",
+   "title": "반응형 레이아웃 규칙",
+   "path": "docs/rules/responsive-layout.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "co-06",
+   "category": "composition",
+   "title": "와이드 레이아웃 규칙",
+   "path": "docs/rules/wide-layout.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "co-07",
+   "category": "composition",
+   "title": "장식 규칙",
+   "path": "docs/rules/decoration.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  },
+  {
+   "id": "em-01",
+   "category": "email-design",
+   "title": "Email Playground (Minimal·Premium 후보)",
+   "path": "email/index.html",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "email/index.html",
+   "pending": false
+  },
+  {
+   "id": "em-02",
+   "category": "email-design",
+   "title": "Minimal·Premium 제품별 비교",
+   "path": "email/compare.html",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "email/compare.html",
+   "pending": false
+  },
+  {
+   "id": "em-03",
+   "category": "email-design",
+   "title": "공통 설계·보안 계약·SES 인계",
+   "path": "email/DESIGN.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "email/DESIGN.md",
+   "pending": false
+  },
+  {
+   "id": "em-04",
+   "category": "email-design",
+   "title": "공통 인증 메일 템플릿 재사용 실증",
+   "path": "content/research/psd/reuse-check-auth-email.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/research/psd/reuse-check-auth-email.md",
+   "pending": false
+  },
+  {
+   "id": "pg-01",
+   "category": "product-gallery",
+   "title": "Dev AI 랜딩 시안 (v3)",
+   "path": "landing/landing-v3.html",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "dev-ai",
+   "href": "landing/landing-v3.html",
+   "pending": false
+  },
+  {
+   "id": "pg-02",
+   "category": "product-gallery",
+   "title": "Dev AI A/B/C 방향 탐색",
+   "path": "explore/design-exploration.html",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "dev-ai",
+   "href": "explore/design-exploration.html",
+   "pending": false
+  },
+  {
+   "id": "pg-03",
+   "category": "product-gallery",
+   "title": "대표 화면 3곳 Before/After 시안",
+   "path": "content/mockups-v2/index.html",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "shared",
+   "href": "content/mockups-v2/index.html",
+   "pending": false
+  },
+  {
+   "id": "pg-04",
+   "category": "product-gallery",
+   "title": "Finance 홈 비교 시안 (Before/After, 노트 포함)",
+   "path": "content/mockups-v2/finance-home.html",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "finance",
+   "href": "content/mockups-v2/finance-home.html",
+   "pending": false
+  },
+  {
+   "id": "pg-05",
+   "category": "product-gallery",
+   "title": "Dev AI 랜딩 화면 형태 시안 (설명 없음, 재현)",
+   "path": "content/mockups-v2/screens/dev-ai-landing.html",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "dev-ai",
+   "href": "content/mockups-v2/screens/dev-ai-landing.html",
+   "pending": false
+  },
+  {
+   "id": "pg-06",
+   "category": "product-gallery",
+   "title": "Finance 홈 화면 형태 시안 (설명 없음, 재현)",
+   "path": "content/mockups-v2/screens/finance-home.html",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "finance",
+   "href": "content/mockups-v2/screens/finance-home.html",
+   "pending": false
+  },
+  {
+   "id": "pg-07",
+   "category": "product-gallery",
+   "title": "Carelog 일정 화면 형태 시안 (설명 없음, 재현)",
+   "path": "content/mockups-v2/screens/carelog-schedule.html",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "carelog",
+   "href": "content/mockups-v2/screens/carelog-schedule.html",
+   "pending": false
+  },
+  {
+   "id": "pg-08",
+   "category": "product-gallery",
+   "title": "실제 제품 화면 로컬 렌더 (SHA와 조건은 README)",
+   "path": "content/mockups-v2/product-actual/README.md",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "shared",
+   "href": "content/mockups-v2/product-actual/README.md",
+   "pending": false
+  },
+  {
+   "id": "pg-09",
+   "category": "product-gallery",
+   "title": "Carelog 일정 빈 상태 공통 UI 적용안 (제안만)",
+   "path": "content/design/carelog-schedule-empty-state-plan.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "carelog",
+   "href": "content/design/carelog-schedule-empty-state-plan.md",
+   "pending": false
+  },
+  {
+   "id": "pg-10",
+   "category": "product-gallery",
+   "title": "제품 적용 준비 문서 (handoffs)",
+   "path": "content/design/product-handoffs.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/design/product-handoffs.md",
+   "pending": false
+  },
+  {
+   "id": "pg-11",
+   "category": "product-gallery",
+   "title": "제품 화면 캡처 (Dev AI·Finance·Carelog)",
+   "path": "v2/screen-devai.png",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "shared",
+   "href": "v2/screen-devai.png",
+   "pending": false
+  },
+  {
+   "id": "vq-01",
+   "category": "visual-qa",
+   "title": "반응형 텍스트 측정 결과",
+   "path": "content/responsive/index.html",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/responsive/index.html",
+   "pending": false
+  },
+  {
+   "id": "vq-02",
+   "category": "visual-qa",
+   "title": "Before/After 측정 결과 (RESULTS.md)",
+   "path": "content/mockups-v2/RESULTS.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/mockups-v2/RESULTS.md",
+   "pending": false
+  },
+  {
+   "id": "vq-03",
+   "category": "visual-qa",
+   "title": "3차 최종본 스크린샷 (KO, 320·390·1440)",
+   "path": "content/mockups-v2/shots-r3/",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "shared",
+   "href": "content/mockups-v2/shots-r3/",
+   "pending": false
+  },
+  {
+   "id": "vq-04",
+   "category": "visual-qa",
+   "title": "5차 스크린샷 (비교 시안 7폭, 화면 형태 시안, Finance 375 수정 전후)",
+   "path": "content/mockups-v2/shots-r5/",
+   "ref": "dev",
+   "status": "mockup",
+   "product": "shared",
+   "href": "content/mockups-v2/shots-r5/",
+   "pending": false
+  },
+  {
+   "id": "vq-05",
+   "category": "visual-qa",
+   "title": "이메일 브라우저 렌더 측정 (실수신 NOT_RUN)",
+   "path": "email/RESULTS.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "email/RESULTS.md",
+   "pending": false
+  },
+  {
+   "id": "vq-06",
+   "category": "visual-qa",
+   "title": "Composition 검증 설계와 1회 실행 기록 (공식 판정 NOT_RUN)",
+   "path": "content/design/composition-skill-verification.md",
+   "ref": "dev",
+   "status": "candidate",
+   "product": "shared",
+   "href": "content/design/composition-skill-verification.md",
+   "pending": false
+  },
+  {
+   "id": "vq-07",
+   "category": "visual-qa",
+   "title": "정본 QA 체크리스트 (docs/06)",
+   "path": "docs/06-qa-checklist.md",
+   "ref": "main",
+   "status": "canon",
+   "product": "shared",
+   "href": null,
+   "pending": false
+  }
+ ]
+}
+</script>
 </main>
 </body>
 </html>
