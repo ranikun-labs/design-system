@@ -144,3 +144,32 @@
 ## 4. 공통 NOT_RUN
 - 실제 기기, 실제 폰트 렌더, 스크린리더, 제품 빌드·테스트 실행은 이번 작업에서 하지 않았다.
 - 제품 적용 결정, 법적 문구 검토자, 베타 일정 영향은 UNKNOWN.
+
+## 5. react-ui 0.3.0 적용 조건
+
+> 상태: 제품 저장소는 바뀌지 않았다. 0.3.0은 main 병합 진행 중이며 게시는 실행하지 않았다(레지스트리 조회 NOT_RUN). 적용 여부와 시점은 제품 담당이 정한다. 아래 Carelog·버튼 높이 관측은 이번 세션의 제품 임시 사본 검증에서 나온 사실이며, 제품 origin/dev 소스 경로는 이 문서에서 재확인하지 않았다.
+
+### 5.1 Finance (`finance-harness-fe`, origin/dev 0a731f8)
+- 확인: `src/styles/globals.css:22`에 `--control-h: 48px`이 있다. `--layout-control-height`는 `src`에서 정의·사용되지 않는다(`git grep` 확인).
+- 문제: 0.3.0이 `--layout-control-height`를 읽는데 제품에 정의가 없으면 버튼 높이가 react-ui 기본값으로 떨어진다. 기준 48px을 유지하지 못한다. 0.3.0 기본 높이 44px은 이번 세션의 제품 임시 사본 검증에서 관측했다(0.3.0 후보 tarball 설치, 버튼 실측 44px). 제품 origin/dev 소스 경로는 재확인하지 않았다.
+- 조건: 제품 `:root`에 한 줄을 추가한다.
+  - `--layout-control-height: var(--control-h);`
+- 확인 방법: 적용 후 버튼 높이 48px을 375와 1440에서 측정 (NOT_RUN).
+
+### 5.2 Carelog (`carelog-fe`, origin/dev 26765da9)
+- 확인: `src/styles/globals.css:28`에 `--control-h: 44px`이 있다. `--layout-control-height`는 `src`에 없다(`git grep` 확인). 기준 44px은 제품 값 그대로다.
+- 관측: 0.3.0 후보 tarball을 설치한 Carelog 임시 사본에서 단위 테스트 985건 중 `design-foundation-drift.test.ts` 1건이 실패했다(0.1.0 기대값). 제품 origin/dev 소스 경로는 재확인하지 않았다. 제품 담당이 lock과 기대값을 0.3.0으로 갱신해야 한다.
+- 참고: `docs/design/carelog/README.md:81`이 이 검사 파일을 설명한다. 파일 존재는 문서로만 확인했다.
+
+### 5.3 두 제품 공통
+- 조건: `pnpm-workspace.yaml`의 `minimumReleaseAgeExclude` 목록에 `- '@ranikun-labs/react-ui@0.3.0'`을 추가하고 lockfile을 갱신한다.
+- 확인: Finance `pnpm-workspace.yaml`에 같은 목록이 있고 형식은 `- '패키지@버전'`이다(`git show` 확인). Carelog 파일의 목록은 이 작업에서 확인하지 않았다(NOT_RUN).
+
+### 5.4 Carelog 빈 화면 StateView 전환
+- 조건: 빈 화면 링크를 StateView로 바꾸면 `SchedulePage.test.tsx`의 클래스 기대값을 갱신해야 한다. 이 테스트 파일의 기대값은 이 작업에서 확인하지 않았다(NOT_RUN, 브리프 인용).
+- 관련: `carelog-schedule-empty-state-plan.md` §5 조건 1~3과 같이 본다.
+
+### 5.5 적용 순서와 결정 (제품 담당)
+- 0.3.0 게시(별도 Gate) 뒤에 5.3 의존성 변경을 한 번에 한다.
+- 5.1과 5.2의 변수 한 줄은 0.3.0 게시 전에 넣어도 되는지 제품 담당이 확인한다. 제품 빌드·테스트 영향은 이 작업에서 실행하지 않았다(NOT_RUN).
+- 결정: 제품별 적용 시점과 테스트 갱신 담당은 제품 담당이 정한다. 이 문서는 조건만 적는다.
