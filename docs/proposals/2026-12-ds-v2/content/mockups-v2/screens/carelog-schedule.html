@@ -60,15 +60,15 @@ h1.h1 { margin: 10px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; 
 .policy { margin-top: 20px; padding: 16px; border-radius: 16px; background: #eef1f4; font-size: 13px; line-height: 20px; color: #4e5968; word-break: keep-all; text-wrap: pretty; }
 .rec { margin-top: 12px; }
 .rec .card { padding: 18px 20px; }
-.week { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
-.week span { flex: 1 1 34px;text-align: center; font-size: 12px; line-height: 18px; color: #5f6b7a; padding: 8px 0; border-radius: 14px; border: 1px solid transparent; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 20px; }
+.week span { min-width: 0;text-align: center; font-size: 12px; line-height: 18px; color: #5f6b7a; padding: 8px 0; border-radius: 14px; border: 1px solid transparent; }
 .week b { display: block; font-size: 17px; line-height: 24px; color: #191f28; }
 .week .on { background: #d9f1ef; border-color: #007974; color: #00605c; }
 .week .on b { color: #00605c; }
 .empty { margin-top: 20px; padding: 32px 20px; text-align: center; }
 .empty .btn { min-width: min(160px, 100%); max-width: 100%; margin: 18px auto 0; }
 .head-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.head-row > div:first-child { flex: 1 1 0; min-width: 0; }
+.head-row > div:first-child { flex: 1 1 0; min-width: min-content; }
 .head-row .btn { width: auto; min-height: 44px; padding: 8px 16px; font-size: 14px; flex: 0 0 auto; }
 .badge-warn { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #ffe9e6; color: #b42318; font-size: 12px; line-height: 18px; font-weight: 700; }
 .cue { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 999px; background: #fff4d6; color: #8a5a00; font-size: 13px; line-height: 19px; font-weight: 700; }
