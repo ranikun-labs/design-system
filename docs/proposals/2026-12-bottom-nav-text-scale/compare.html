@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- 비교 시안(제품 코드 아님, RPL-266). 주소에 v가 있으면 화면 하나만, 없으면 비교표를 그린다.
+ v=now|a|b|c · lang=ko|en · text=100|200 · 모든 일정·고객 값은 가상 데이터 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하단 메뉴 큰 글자 비교 (제안)</title>
+<style>
+@font-face{font-family:"Pretendard Variable";src:url("../2026-12-ds-v2/content/responsive/PretendardVariable.woff2") format("woff2");font-weight:45 920}
+:root{--page:#f2f4f6;--card:#fff;--foreground:#191f28;--text-secondary:#4e5968;--primary:#007974;--on-primary:#fff;--brand-deep:#00605c;--brand-subtle:#d9f1ef;--border:#e5e8eb}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--page);color:var(--foreground);word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.t-page{font-size:22px;line-height:30px;font-weight:700;letter-spacing:-.48px}
+.t-content{font-size:15px;line-height:22px;font-weight:600}
+.t-support{font-size:13px;line-height:19px;color:var(--text-secondary)}
+.t-label{font-size:12px;line-height:17px;font-weight:500}
+
+/* 화면 하나: 제품처럼 본문만 스크롤하고 메뉴는 본문 아래 자기 자리를 차지한다(겹치지 않는다) */
+.app{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.scroll{overflow-y:auto;padding:24px 16px}
+.scroll header p{margin-top:4px}
+.list{margin-top:16px;display:grid;gap:8px}
+.list a{display:block;min-height:44px;padding:12px 16px;background:var(--card);border-radius:16px}
+.add{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin-top:16px;padding:8px 16px;border-radius:10px;background:var(--primary);color:var(--on-primary)}
+
+/* 현재: 제품의 grid-cols-3과 같다. 칸 폭이 늘 같아서 긴 이름은 칸을 넘는다 */
+.nav{background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:var(--text-secondary)}
+.nav span{white-space:nowrap}
+.nav i{width:48px;height:28px;display:grid;place-items:center;border-radius:6px}
+.nav [aria-current]{color:var(--brand-deep);font-weight:700}
+.nav [aria-current] i{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+
+/* 후보 A: 한 줄 유지, 남는 폭만 똑같이 나눠 칸 폭을 이름 길이에 맞춘다 */
+[data-v=a][data-tight] .nav ul{grid-template-columns:repeat(3,auto)}
+
+/* 후보 B·C 공통: 이름이 안 들어갈 때만 아이콘을 이름 옆으로 옮기고, 현재 위치 테두리를 항목 전체에 두른다 */
+:is([data-v=b],[data-v=c])[data-tight] .nav ul{display:flex;flex-wrap:wrap;gap:4px;padding:4px}
+:is([data-v=b],[data-v=c])[data-tight] .nav li{flex:1 1 auto}
+:is([data-v=b],[data-v=c])[data-tight] .nav a{flex-direction:row;gap:6px;min-height:44px;padding:4px 6px;border-radius:10px}
+:is([data-v=b],[data-v=c])[data-tight] .nav i{width:20px;background:none;box-shadow:none}
+:is([data-v=b],[data-v=c])[data-tight] .nav [aria-current]{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+/* 메뉴 항목 사이가 4px이라 바깥 초점선은 옆 항목과 화면 끝에 닿는다. 안쪽에 그린다 */
+:is([data-v=b],[data-v=c])[data-tight] .nav a:focus-visible{outline-offset:-4px}
+/* 후보 C: 항목마다 한 줄 */
+[data-v=c][data-tight] .nav li{flex-basis:100%}
+[data-v=c][data-tight] .nav a{justify-content:flex-start;padding-inline:12px;gap:12px}
+
+/* 비교표 */
+.board{padding:32px;width:max-content;min-width:100%}
+.board>p{max-width:720px;margin-top:8px}
+.board h2{margin:40px 0 4px;font-size:18px;line-height:26px}
+.row{display:flex;gap:24px;margin-top:16px}
+.row h3{margin-bottom:8px;font-size:15px;line-height:22px}
+.row iframe{display:block;border:1px solid #b0b8c1;background:var(--page)}
+</style>
+</head>
+<body>
+<script>
+const q=new URLSearchParams(location.search),v=q.get('v'),root=document.documentElement;
+const NAMES={now:'현재',a:'후보 A · 칸 폭 나누기',b:'후보 B · 두 줄(추천)',c:'후보 C · 세 줄'};
+if(!v){
+  // only=en-200 처럼 주면 그 조건만 그린다(캡처용)
+  const only=q.get('only');
+  document.body.innerHTML=`<main class="board"><h1 class="t-page">하단 메뉴: 글자 200%에서 이름이 붙는 문제</h1>
+<p>제안 시안입니다. 제품에 적용되지 않았습니다. 화면의 일정과 고객은 모두 가상 데이터입니다. 글자 200%는 글자 크기와 줄 높이만 두 배로 만든 재현이며, 실제 기기나 브라우저 확대가 아닙니다.</p>`+
+  [['en',200],['ko',200],['en',100],['ko',100]].filter(([l,t])=>!only||only===l+'-'+t).map(([l,t])=>[[320,640],[375,667]].map(([w,h])=>
+  `<section><h2>${l==='en'?'영어':'한국어'} · 글자 ${t}% · ${w}×${h}</h2><div class="row">${Object.keys(NAMES).map(k=>
+  `<div><h3>${NAMES[k]}</h3><iframe title="${NAMES[k]}, ${l==='en'?'영어':'한국어'}, ${t}%, ${w}px" width="${w+2}" height="${h+2}" src="compare.html?v=${k}&lang=${l}&text=${t}"></iframe></div>`).join('')}</div></section>`).join('')+(l==='en'&&t===200?`<section><h2>영어 · 글자 200% · 320×640 · 후보 B에서 현재 위치가 바뀔 때</h2><div class="row">${['Schedule','Customers','Account'].map((n,i)=>`<div><h3>현재 위치: ${n}</h3><iframe title="후보 B, 영어, 200%, 320px, 현재 위치 ${n}" width="322" height="642" src="compare.html?v=b&lang=en&text=200&cur=${i}"></iframe></div>`).join('')}</div></section>`:'')).join('')+'</main>';
+}else{
+  const en=q.get('lang')==='en',f=+(q.get('text')||100)/100;
+  root.dataset.v=v;root.lang=en?'en':'ko';
+  // 메뉴 이름은 제품에 있는 현재 문구 그대로다. 나머지 글은 시안용 가상 데이터다
+  const T=en?{t:'Schedule',d:'Sample data',e:['Sample event A','Sample event B','Sample event C','Sample event D'],w:'Sample customer',add:'Add event',nav:['Schedule','Customers','Account'],aria:'Primary navigation'}
+  :{t:'일정',d:'가상 데이터',e:['가상 일정 A','가상 일정 B','가상 일정 C','가상 일정 D'],w:'가상 고객',add:'일정 추가',nav:['일정','고객','계정'],aria:'주요 탐색'};
+  const I=['<path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/>','<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>'];
+  const cur=+(q.get('cur')||0);
+  document.body.innerHTML=`<div class="app"><main class="scroll"><header><h1 class="t-page">${T.t}</h1><p class="t-support">${T.d}</p></header>
+<ul class="list">${T.e.map((e,i)=>`<li><a href="#e${i}"><div class="t-content">${e}</div><div class="t-support">${T.w} ${i+1}</div></a></li>`).join('')}</ul><a class="add t-content" href="#new">${T.add}</a></main>
+<nav class="nav" aria-label="${T.aria}"><ul>${T.nav.map((n,i)=>`<li><a class="t-label" href="#n${i}" ${i===cur?'aria-current="page"':''}><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${i===cur?2.5:2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[i]}</svg></i><span>${n}</span></a></li>`).join('')}</ul></nav></div>`;
+  document.querySelectorAll('[class*=t-]').forEach(e=>{const c=getComputedStyle(e);e.style.cssText=`font-size:${parseFloat(c.fontSize)*f}px;line-height:${parseFloat(c.lineHeight)*f}px`});
+  // 바꾸는 조건: 화면 폭이나 언어가 아니라 "같은 폭 3칸에 이름이 들어가는가". 이웃 이름 사이가 글자 크기의 1/3보다 좁으면 전환한다.
+  // 현재 항목은 굵어서 폭이 다르다. 세 이름을 모두 굵게 놓고 재야 탭을 옮길 때 메뉴 모양이 바뀌지 않는다
+  const fit=()=>{delete root.dataset.tight;const l=[...document.querySelectorAll('.nav span')];l.forEach(e=>e.style.fontWeight=700);const r=l.map(e=>e.getBoundingClientRect()),gap=Math.min(r[1].left-r[0].right,r[2].left-r[1].right),need=parseFloat(getComputedStyle(l[0]).fontSize)/3;l.forEach(e=>e.style.fontWeight='');
+    root.dataset.gap=gap.toFixed(1);if(v!=='now'&&(gap<need||r[0].left<4||r[2].right>innerWidth-4))root.dataset.tight=''};
+  Promise.all([500,700].map(w=>document.fonts.load(w+' 12px "Pretendard Variable"','일정A'))).then(()=>{fit();addEventListener('resize',fit);root.dataset.ready='1'});
+}
+</script>
+</body>
+</html>
