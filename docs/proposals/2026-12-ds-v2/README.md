@@ -36,3 +36,4 @@
 - 2026-12-22: Content Composition 후보 설계와 Composition Playground 추가(정본 아님, 발효는 Owner 별도 승인).
 - 2026-12-22: Playground에 비교 보기(N1·N3·N6) 추가. 구성 설계에 Owner 방향, 시각·DOM 순서 구분, 업무 화면 구성 선택지 반영. 제품 적용 준비 문서 갱신(정본 아님). index.html은 수정하지 않음.
 - 2026-12-22: 허브(index.html)를 Design Studio 8개 분류로 재정리하고 자산 색인(asset-index, 후보 형식)을 추가. N3·N6은 Owner 결정으로 정본 유지(변경 없음). Design Skill 검증 문서에 통과 선언 조건과 Finance 대표 사례 방향을 복원·반영.
+- 2026-12-22: react-ui 0.3.0 게시 확인(실행 50978969771, integrity는 허브 JSON), Carelog 인계 갱신, Skill 새 화면 비교 시험 시안 6개 보존(`content/composition/skill-trial/`). 제품 저장소 적용은 없다.
