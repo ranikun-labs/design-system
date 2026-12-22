@@ -5,17 +5,22 @@
 <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6654"/><stop offset="1" stop-color="#244c3d"/></linearGradient>
 <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f6f1"/><stop offset="1" stop-color="#dce3dc"/></linearGradient>
 <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="16" dy="30" stdDeviation="26" flood-color="#000" flood-opacity=".5"/><feDropShadow dx="4" dy="8" stdDeviation="5" flood-color="#000" flood-opacity=".3"/></filter>
+<filter id="sh" filterUnits="userSpaceOnUse" x="-900" y="-700" width="3000" height="1900"><feDropShadow dx="16" dy="30" stdDeviation="26" flood-color="#000" flood-opacity=".5"/><feDropShadow dx="4" dy="8" stdDeviation="5" flood-color="#000" flood-opacity=".3"/></filter>
 </defs>
 <rect width="1200" height="560" fill="url(#bg)"/>
-<g transform="translate(600 300) scale(1.24)">
+<g id="art" transform="translate(36 -41)">
+<g transform="translate(600 300) scale(1.14)">
 <g transform="matrix(0.866 0.5 -0.866 0.5 0 0)">
 <rect x="-190" y="-130" width="380" height="260" rx="44" fill="url(#p1)" transform="translate(0 92)" filter="url(#sh)"/>
 <rect x="-190" y="-130" width="380" height="260" rx="44" fill="url(#p2)" transform="translate(0 46)" filter="url(#sh)"/>
-<g transform="translate(40 -112)" filter="url(#sh)"><path d="M-130 -60 Q-130 -70 -120 -70 L120 -70 Q130 -70 130 -60 L130 -18 A18 18 0 0 0 130 18 L130 60 Q130 70 120 70 L-120 70 Q-130 70 -130 60 L-130 18 A18 18 0 0 0 -130 -18 Z" fill="#f6f6f1"/><path d="M-96 0 H96" stroke="#c5cdc4" stroke-width="3" stroke-dasharray="8 8"/></g>
 <g filter="url(#sh)"><rect x="-190" y="-130" width="380" height="260" rx="44" fill="url(#p3)"/></g>
 <rect x="-190" y="-130" width="380" height="120" rx="44" fill="url(#hl)" opacity=".55"/>
-<rect x="-80" y="-30" width="160" height="12" rx="6" fill="#c5cdc4"/>
+<rect x="-120" y="-44" width="240" height="88" rx="24" fill="#c5cdc4"/>
+<rect x="-120" y="-44" width="240" height="88" rx="24" fill="none" stroke="#162e25" stroke-opacity=".18" stroke-width="3"/>
+<g filter="url(#sh)"><rect x="-96" y="-150" width="192" height="104" rx="22" fill="#e0f4a5"/></g>
+<rect x="-70" y="-124" width="110" height="12" rx="6" fill="#162e25"/>
+<rect x="-70" y="-100" width="72" height="12" rx="6" fill="#162e25" opacity=".55"/>
+</g>
 </g>
 </g>
 </svg>
