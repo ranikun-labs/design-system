@@ -5,7 +5,7 @@ c6ecdb37a13c9fe4bcf24ecc250f7229b0564dd8f0a42323d8069b5627856420  ./content/comp
 742bf52916d8aa4f110ad210bb974eb5d649fd208bd408e41c9c303a3bf20900  ./content/composition/cases/devai-landing-before.html
 1e90d0c4d34d518386663593ea46b86a6d25108e9fb1447a5e56b155fb9cc4b6  ./content/composition/cases/finance-record-after.html
 26e4918b22d9cf7755a96061b525ab70a83e88227043735b0a5f69bce974f3ae  ./content/composition/cases/finance-record-before.html
-cbed253b8bea599ef77d75668451b77f19ddac91a4c4ea951edf27c17421f362  ./content/composition/cases/index.html
+cb1ed125671142d6ff6cdcb45c271906191adf86e6640da17ea616ba0364174d  ./content/composition/cases/index.html
 e1bb2509ddd88933911fe1611aeb346346a5f80a100263472c54d5c44b137fb8  ./content/composition/cases/measure.cjs
 81b59cfefbfb79318f6f51e31e8dab61d73abea48e9edcb66a566cd295317ff7  ./content/composition/cases/measure.json
 213a59ad8ae4fe9ffeef1d3d8d916a2e4b486c016bae380495857e19503ff95e  ./content/composition/cases/shots/devai-landing-after-1280.png
@@ -53,12 +53,12 @@ d3c298c25927f14a6253b55eb4907592b449b785fed7e0122d22b6269e19c77d  ./content/comp
 133d18a0d2f3d538d5152ea56401baf3726e4093405822b966a35d17be1d8fdd  ./content/content-compare.html
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
 3d0bfd8213e739933f9279bc4d194ab5bef838d02e207ee5a69f8198d74a72f3  ./content/design/ai-state-pattern-pilot.md
-b19bc11ff172cd23a1128b67ce3c346e363799796905d343c08fea4c297aed0e  ./content/design/carelog-schedule-empty-state-plan.md
+94db26cc39e7dda567a1e2099c78ba1dd2d9f183bf7d744961aa9d922ef37c87  ./content/design/carelog-schedule-empty-state-plan.md
 8f444daefed253fed574c76a9e7a1074f46857e8be53c87f7d33265fa832c331  ./content/design/composition-skill-verification.md
 f0050836ae57fb62e58bdf521b00e2dfaad28f81ce1eefbcd1f6d7602cf9b167  ./content/design/content-composition-system.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
 bd97dd6df32c6c682c6d2314b7ebba54ed121d1e46d73ef5ddf845a149bb0629  ./content/design/product-handoffs.md
-ecd9dfcbc1743a05adc95d5bfa4718a341fcf97583e16d7792a28c69d9e708b1  ./content/design/rule-execution-map.md
+62babfb193717e70fee0e3953712f34f2e16efe9e542752e230a702c95449be2  ./content/design/rule-execution-map.md
 764ae05be0e31dc8474bca90e2991479997165024770f351ca5575a578ad2f31  ./content/mockups-v2/RESULTS.md
 af49261cca46d9793cd186b4e6dc09cb26b1b511a21117f16679e64cab5f41cb  ./content/mockups-v2/build.js
 96a1c9f6a6df0eb39eece069442760f8544fd575a08864ca073f046592832057  ./content/mockups-v2/carelog-schedule.html
@@ -154,7 +154,7 @@ aa7b3d06e8c1aa6fb7ecf6af520cdd753119f6a9425765905360e5c2c9c883b1  ./content/rese
 f27c2a4f924717e7aaad519ef5a65d9f4b0e4c1895af52e8c04f6d02960356e0  ./content/research/psd/track-l.md
 c7341b5140056d55115a9ec0ece2199b886dc8f018e869764eecce0dfa7b929b  ./content/research/psd/track-m.md
 6e0882e7bf5fe8dcf5cc3273e012dc50458b6d4addb0a5d9e2bfabddcfc34d7c  ./content/research/psd/track-n.md
-d713c7c26ce1b7c5e7d50c2344b6412bb7b3ba6e73dc1ab4033fbd6116d3b577  ./content/research/psd/workflow-reuse-check.md
+804d5e007ae176688e68ccf5ab1614bcea99a2c38f14b9d6e1d8fa4d2124149d  ./content/research/psd/workflow-reuse-check.md
 5858e6fe7904a93d886fb33c9871c5d94dc919614d2a17ef5db1c664fe4062b3  ./content/research/ranikun-gap.md
 afbccdfa2b3087fa7b10ef05d1916f68b5a48b50d6eabe032bdf5db92abc38e4  ./content/research/sources.md
 351afa325fbe3e6a84da96a7503e2557b006317a4a97b191d5000b7b9c9c8b25  ./content/research/workflows.md
