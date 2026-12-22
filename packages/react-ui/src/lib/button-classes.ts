@@ -22,9 +22,14 @@ const VARIANT = {
   'danger-text': `bg-transparent text-[var(--color-status-danger-fg,var(--destructive))] ${DISABLED_TEXT_ONLY}`,
 } as const;
 
-/** hover 모양은 누를 수 있을 때만 붙인다. 로딩 중에는 빼서 커서를 올려도 그대로 보인다. */
-const HOVER: Record<ButtonVariant, string> = {
-  primary: 'hover:brightness-90',
+/*
+ * hover·누름 모양은 누를 수 있을 때만 붙인다. 로딩 중에는 빼서 커서를 올리거나 눌러도 그대로 보인다.
+ * primary를 누르면 면이 brand.deep이 된다(docs/05-specs.md §2). 밝기 효과를 함께 풀어 정확한 색을 쓰고, 전환 시간은 0으로 둔다.
+ * 전환을 남기면 밝기만 먼저 풀려 누르는 순간 잠깐 밝아지고, 짧은 터치에서는 누른 색이 늦게 보인다. 뗄 때는 원래 전환 시간으로 돌아온다.
+ * 비활성은 `disabled:`가 `active:`보다 뒤에 만들어져 이긴다. 링크(StateView)는 `:enabled`가 아니므로 `enabled:`를 쓰지 않는다.
+ */
+const INTERACTION: Record<ButtonVariant, string> = {
+  primary: 'hover:brightness-90 active:bg-brand-deep active:filter-none active:duration-0',
   subtle: 'hover:brightness-90',
   secondary: 'hover:brightness-90',
   ghost: 'hover:bg-accent',
@@ -54,7 +59,7 @@ type ButtonVariant = keyof typeof VARIANT;
 type ButtonSize = keyof typeof SIZE;
 
 function buttonClassName(variant: ButtonVariant, size: ButtonSize, loading = false): string {
-  return cn(BASE, FOCUS, DISABLED, 'disabled:filter-none', VARIANT[variant], !loading && HOVER[variant], SIZE[size]);
+  return cn(BASE, FOCUS, DISABLED, 'disabled:filter-none', VARIANT[variant], !loading && INTERACTION[variant], SIZE[size]);
 }
 
 export { buttonClassName };

@@ -12,6 +12,11 @@
 
 - `Button` `variant`: `text-neutral`(글자 `text.secondary`), `danger-text`(글자 `status.danger.fg`). 화면의 "숨기기"·"취소 처리"처럼 낮은 강도로 두는 행동용입니다. 최종 확정은 확인 Dialog의 `destructive`로 합니다. 크기·여백은 `ghost`와 같습니다.
 - `StatusNotice`·`StateView` `statusLabel?: string`: 스크린리더가 제목 앞에 읽는 상태 이름을 제품 i18n에서 넘깁니다. 넘기지 않으면 0.3.0과 같이 한국어(안내·완료·주의·오류)입니다. **다국어 제품은 꼭 넘겨야 합니다.** 빈 문자열이면 상태 이름을 읽지 않습니다. `StateView`는 `kind="error"`에서만 씁니다. 한국어 기본값은 앞으로 없앨 예정이며, 그때 CHANGELOG에 따로 알립니다.
+- `Button` `primary`의 누른 모양: 누르는 동안 면이 `brand.deep`이 됩니다. 0.3.0에는 누른 모양이 없었습니다. `StateView`의 기본 행동(버튼·링크)과 `Dialog`의 확정 버튼(`destructive`가 아닐 때)도 같습니다.
+  - 글자 대비는 Finance 라이트 7.55·다크 10.32, Carelog 라이트 7.43·다크 12.30입니다. 라이트는 더 진하게, 다크는 더 밝게 바뀝니다. 글자색·크기·높이는 그대로입니다.
+  - 누르면 즉시 바뀌고, 떼면 `--motion-duration-short`에 걸쳐 돌아옵니다. 마우스·터치·Space에서 보이고 비활성·로딩 버튼은 바뀌지 않습니다.
+  - `--color-brand-deep`을 Tailwind `@theme`에서 읽습니다. `subtle`의 글자색과 같은 조건이며 Finance·Carelog에는 이미 있습니다. 없으면 누른 색이 나타나지 않습니다.
+  - `className`으로 `primary`의 면 색을 바꿔 쓰는 곳은 누를 때 `brand.deep`이 보입니다. `active:bg-*`를 함께 덮어씁니다.
 - `StateView` `actionVariant?: 'primary' | 'subtle'`: 다음 행동의 강도. 기본값 `primary`라 기존 화면은 그대로입니다.
 
 ### 변경 (올리면 보이는 모습이 바뀝니다)
@@ -95,7 +100,7 @@ Dialog 안 마지막 입력의 초점 테두리 아래쪽이 잘리던 것도 �
 
 ### 이번에 넣지 않은 것
 
-명세에 값이 없거나 제품 결정이 필요한 항목입니다: 눌림(pressed) 색, 텍스트 버튼의 글자색·좌우 여백, md 좌우 여백, 아이콘 자리, 입력 좌우 여백, Dialog 3택과 버튼 최소 폭, 저장 충돌 상태색.
+명세에 값이 없거나 제품 결정이 필요한 항목입니다: `primary`가 아닌 버튼의 눌림(pressed) 색, 텍스트 버튼의 글자색·좌우 여백, md 좌우 여백, 아이콘 자리, 입력 좌우 여백, Dialog 3택과 버튼 최소 폭, 저장 충돌 상태색.
 
 ## 0.3.0 (private 게시 2026-12-22)
 
