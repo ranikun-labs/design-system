@@ -119,11 +119,12 @@ ${T(P, 'dyn-ko', 'after', 'AI 업무 흐름 정리 프로젝트 가상 이름 �
 /* After: 후보 규칙. Hero는 24px 폴백 + clamp 후보, 본문 keep-all, 버튼은 높이 자동(최소 48px) */
 .after .hero-h1 { font-size: 24px; font-size: clamp(1.5rem, 1.1rem + 2vw, 2.25rem); line-height: 1.25; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; margin: 8px 0 12px; }
 .after .lead { font-size: 16px; line-height: 26px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .card-body, .after .note-label, .after .status { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 .after .btn { min-height: 48px; height: auto; padding: 12px 20px; font-size: 15px; line-height: 22px; font-weight: 600; border-radius: 10px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; text-align: center; }
 .after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
 /* 공통 장치 (Before/After 같은 구조) */
 .pill { margin-bottom: 8px; }
-.pill .t { font-size: 12px; line-height: 18px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--color-surface-inset); color: var(--color-text-strong); }
+.pill .t { font-size: 12px; line-height: 18px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--color-surface-control); color: var(--color-text-strong); }
 .acc { color: var(--color-brand-deep); }
 .lead { color: var(--color-text-secondary); }
 .ctas { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
@@ -234,9 +235,9 @@ function finance() {
 <div class="cta-wrap">${T(P, 'cta', v, '검토 시작 →', 'Start review →', { tag: 'div', cls: 'cta' })}</div>
 <div class="ex-head">${T(P, 'ex-head', v, '이런 질문으로 시작해 보세요', 'Try a question like this')}</div>
 <div class="${examplesCls}">
-<div class="ex">${T(P, 'ex-etf', v, exKo(v, 'etf'), EX.etf[1], { tag: 'div', cls: 'ex-t' })}</div>
-<div class="ex">${T(P, 'ex-earn', v, exKo(v, 'earn'), EX.earn[1], { tag: 'div', cls: 'ex-t' })}</div>
-<div class="ex">${T(P, 'ex-loss', v, exKo(v, 'loss'), EX.loss[1], { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-etf', v, `<span class="ex-s">${exKo(v, 'etf')}</span>`, `<span class="ex-s">${EX.etf[1]}</span>`, { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-earn', v, `<span class="ex-s">${exKo(v, 'earn')}</span>`, `<span class="ex-s">${EX.earn[1]}</span>`, { tag: 'div', cls: 'ex-t' })}</div>
+<div class="ex">${T(P, 'ex-loss', v, `<span class="ex-s">${exKo(v, 'loss')}</span>`, `<span class="ex-s">${EX.loss[1]}</span>`, { tag: 'div', cls: 'ex-t' })}</div>
 </div>
 <div class="policy">${T(P, 'policy', v, policyKo(v), LEGAL.policy[1], { cls: 'legal' })}</div>
 <div class="recent-h">${T(P, 'recent-head', v, '최근 기록', 'Recent records')}</div>
@@ -275,6 +276,9 @@ function finance() {
 .after .cta { min-height: 48px; height: auto; font-size: 15px; font-weight: 700; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
 .after .dyn-val { overflow-wrap: anywhere; font-size: 13px; line-height: 19px; }
 .after .policy { font-size: 13px; line-height: 20px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.after .helper .t, .after .desc .t, .after .cta .t { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+/* 5차: 예시 placeholder도 어절 단위 줄바꿈("될 / 까?" 분리 방지). 문구 불변 */
+.after .qph .t { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 /* 3차: 금액은 별도 줄, 숫자 자간 고정(tabular). 문구 불변. (4차에서 쉼표 뒤 줄바꿈 기회는 제거했다) */
 .after .rec-amt .t { display: block; overflow-wrap: break-word; word-break: normal; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 19px; }
 /* 4차: 금액은 한 줄에 들어가면 끊지 않는다. 320×200%처럼 들어갈 줄이 없을 때만 줄 안에서 끊긴다(media query 대신 실효 폭 기준). 괄호 구절은 nowrap */
@@ -295,6 +299,8 @@ function finance() {
 .ex-head .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
 .examples { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .examples .ex-t { border: 1px solid var(--color-line-divider); border-radius: var(--radius-control); background: var(--color-surface-card); color: var(--color-text-strong); display: flex; align-items: center; }
+/* 5차: .ex-t는 flex 유지(세로 가운데). 문구 전체를 .ex-s 한 span으로 감싸 flex 자식을 1개로 만든다. 의미 묶음 .ku는 그 span 안에만 둔다. */
+.examples .ex-s { display: block; min-width: 0; }
 .policy { margin-top: 16px; padding: 12px; border-radius: var(--radius-control); background: var(--color-surface-inset); color: var(--color-text-secondary); }
 .recent-h .t { font-size: 15px; font-weight: 700; color: var(--color-text-strong); margin-top: 20px; }
 .rec { margin-top: 8px; border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); padding: 12px; }
@@ -411,6 +417,7 @@ ${T(P, 'h1', v, '일정', 'Schedule', { tag: 'h1', cls: 'sh1' })}
 .after .desc .t { font-size: 14px; line-height: 22px; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 .after .add-btn .addb { min-height: 44px; height: auto; padding: 10px 14px; font-size: 14px; font-weight: 600; line-height: 20px; word-break: keep-all; }
 .after .cue-t { font-size: 13px; line-height: 19px; word-break: keep-all; }
+.after .empty-d, .after .empty-t { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 /* 2차 렌더: 일정 제목은 최소 14em을 유지하고, 폭이 부족하면 상태 배지가 제목 아래로 내려간다 (R6 글자 단위 깨짐 방지) */
 .after .agenda-top { flex-wrap: wrap; }
 .after .agenda-title { flex: 1 1 14em; }
@@ -419,6 +426,8 @@ ${T(P, 'h1', v, '일정', 'Schedule', { tag: 'h1', cls: 'sh1' })}
 /* 공통 장치 */
 .cue { margin-bottom: 8px; }
 .cue-t { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--color-status-warning-bg); color: var(--color-status-warning-fg); font-weight: 600; }
+/* 5차 2차: 두 열 모두 제품 primary #007974를 쓴다(carelog-a 토큰 후보색은 파란 기운). Before는 현재 제품 재현. */
+.addb { background: #007974 !important; color: #ffffff !important; }
 .head-row { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
 .ttl-wrap { min-width: 0; flex: 1 1 auto; }
 .add-btn { flex: 0 0 auto; }
@@ -482,6 +491,7 @@ ${T(P, 'h1', v, '일정', 'Schedule', { tag: 'h1', cls: 'sh1' })}
 
   page('carelog-schedule.html', {
     title: 'Carelog 일정 (/app/schedule) Before / After 재현 시안',
+    product: 'carelog-a',
     styleExtra,
     screenClass: 'carelog-screen',
     introLines: [
@@ -510,11 +520,18 @@ ${intro('대표 화면 Before / After 재현 시안 v2 (목차)', [
 <li><a href="finance-home.html#ko">finance-home.html</a>: Finance 검토 홈 (/app). 법적·정책 문구 원문 유지.</li>
 <li><a href="carelog-schedule.html#ko">carelog-schedule.html</a>: Carelog 일정 (/app/schedule). 가상 고객·일정 값.</li>
 </ul>
+<h2>화면 형태 시안 (설명 없음, 재현 시안)</h2>
+<ul>
+<li><a href="screens/dev-ai-landing.html">screens/dev-ai-landing.html</a>: Dev AI 랜딩 화면 형태. 비교 열·노트 없음.</li>
+<li><a href="screens/finance-home.html">screens/finance-home.html</a>: Finance 검토 홈 화면 형태.</li>
+<li><a href="screens/carelog-schedule.html">screens/carelog-schedule.html</a>: Carelog 일정 화면 형태.</li>
+</ul>
 <h2>측정 결과</h2>
 <ul>
 <li><a href="RESULTS.md">RESULTS.md</a>: 요약 표, 케이스 목록, 후보 규칙, 한계.</li>
 <li><a href="results.json">results.json</a>: 요소 단위 원자료. <a href="summary.json">summary.json</a>: 집계.</li>
 <li><a href="shots/">shots/</a>: 360·1440 대표 스크린샷(deviceScaleFactor 1, 용량 작게).</li>
+<li><a href="shots-r5/">shots-r5/</a>: 5차 비교 시안 7개 폭 + 화면 형태 시안 스크린샷.</li>
 </ul>
 <h2>재사용과 생성</h2>
 <ul>
@@ -529,8 +546,246 @@ ${intro('대표 화면 Before / After 재현 시안 v2 (목차)', [
   fs.writeFileSync(path.join(DIR, 'index.html'), html);
 }
 
+// ---------------- 4. 화면 형태 시안 (설명 없음, 화면 전용 CSS) ----------------
+// 색·모서리·면: 제품 소스(devai/finance/carelog CSS)와 현재 제품 캡처 기준 값. 와이어프레임용 공용 CSS를 쓰지 않는다.
+// 문구: 현재 제품 캡처 문구. 비교 열·노트·dyn-* 긴 문자열 없음.
+const ICON = {
+  cal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  people: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/></svg>',
+  person: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  check: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9.5"/></svg>',
+  list: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+};
+
+const SCREEN_CSS = `
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 24px; color: #191f28; background: #f2f4f6; }
+a { color: inherit; text-decoration: none; }
+.app { display: flex; min-height: 812px; }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; background: #fff; border-bottom: 1px solid #eceef1; }
+.brand { font-size: 16px; line-height: 24px; font-weight: 700; color: #191f28; }
+.main { flex: 1; padding: 24px 20px 32px; min-width: 0; }
+.inner { min-width: 0; }
+.tabbar { display: flex; margin-top: auto; background: #fff; border-top: 1px solid #eceef1; padding: 6px 0 10px; }
+.tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; color: #5f6b7a; padding: 4px 0; }
+.tabbar a[aria-current] { color: var(--tab-on); font-weight: 700; }
+.tabbar a[aria-current] .ic { background: var(--tab-face); border-radius: 12px; padding: 4px 16px; }
+.rail { display: none; }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 700; }
+.eyebrow { font-size: 12px; line-height: 18px; font-weight: 700; color: #1d64d8; }
+h1.h1 { margin: 10px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.lead { margin: 12px 0 0; font-size: 15px; line-height: 24px; color: #4e5968; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; word-break: keep-all; text-wrap: balance; }
+.h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 700; word-break: keep-all; text-wrap: pretty; }
+.body { margin: 6px 0 0; font-size: 14px; line-height: 22px; color: #4e5968; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.meta { font-size: 13px; line-height: 19px; color: #5f6b7a; }
+.card { background: #fff; border-radius: 20px; padding: 20px; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 20px; border-radius: 999px; font-size: 15px; line-height: 22px; font-weight: 700; text-align: center; word-break: keep-all; overflow-wrap: break-word; width: 100%; }
+.btn-auto, .btn-inline, .btn-center, .empty .btn { display: inline-flex; width: auto; min-width: 136px; }
+.btn-auto { align-self: flex-start; }
+.btn-r { align-self: flex-end; }
+.btn-center { align-self: center; }
+.btn-brand-g { background: #216247; color: #fff; }
+.btn-white { background: #fff; color: #172520; border: 1px solid #d5dbe2; }
+.btn-blue { background: #1d64d8; color: #fff; border-radius: 16px; }
+.btn-teal { background: #007974; color: #fff; border-radius: 16px; }
+.btn-soft-teal { background: #d9f1ef; color: #00605c; }
+.btn-face { background: #f2f4f6; color: #191f28; }
+.ctas { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+.ctas .btn { width: 100%; }
+.card-dark { margin-top: 28px; padding: 24px 20px; border-radius: 24px; background: #162e25; color: #f6f6f1; }
+.q-dark { margin: 10px 0 0; font-size: 18px; line-height: 27px; font-weight: 700; word-break: keep-all; text-wrap: balance; }
+.step { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(246,246,241,0.16); font-size: 15px; line-height: 22px; word-break: keep-all; }
+.num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 999px; background: #e0f4a5; color: #162e25; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.uses { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+.uses .card { padding: 18px 20px; }
+.uses .card .tag { font-size: 12px; line-height: 18px; font-weight: 700; color: #216247; }
+.field-card { margin-top: 20px; display: flex; flex-direction: column; align-items: stretch; }
+.field-label { font-size: 15px; line-height: 22px; font-weight: 700; }
+.textbox { margin-top: 10px; min-height: 120px; padding: 14px 16px; border: 1px solid #d5dbe2; border-radius: 14px; font-size: 15px; line-height: 24px; color: #5f6b7a; word-break: keep-all; text-wrap: pretty; }
+.helper { margin-top: 8px; font-size: 13px; line-height: 19px; color: #4e5968; word-break: keep-all; }
+.qlist { margin-top: 24px; }
+.qlist .row { padding: 16px 0; border-top: 1px solid #e5e8eb; font-size: 15px; line-height: 22px; word-break: keep-all; }
+.qlist .row:last-child { border-bottom: 1px solid #e5e8eb; }
+.policy { margin-top: 20px; padding: 16px; border-radius: 16px; background: #eef1f4; font-size: 13px; line-height: 20px; color: #4e5968; word-break: keep-all; text-wrap: pretty; }
+.rec { margin-top: 12px; }
+.rec .card { padding: 18px 20px; }
+.week { display: flex; gap: 6px; margin-top: 20px; }
+.week span { flex: 1; text-align: center; font-size: 12px; line-height: 18px; color: #5f6b7a; padding: 8px 0; border-radius: 14px; border: 1px solid transparent; }
+.week b { display: block; font-size: 17px; line-height: 24px; color: #191f28; }
+.week .on { background: #d9f1ef; border-color: #007974; color: #00605c; }
+.week .on b { color: #00605c; }
+.empty { margin-top: 20px; padding: 32px 20px; text-align: center; }
+.empty .btn { min-width: 160px; margin: 18px auto 0; }
+.head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.head-row .btn { width: auto; min-height: 40px; padding: 8px 16px; font-size: 14px; flex: 0 0 auto; }
+.badge-warn { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #ffe9e6; color: #b42318; font-size: 12px; line-height: 18px; font-weight: 700; }
+.cue { display: inline-block; margin-top: 16px; padding: 4px 12px; border-radius: 999px; background: #fff4d6; color: #8a5a00; font-size: 13px; line-height: 19px; font-weight: 700; }
+.agenda { margin-top: 16px; }
+.agenda .row { padding: 18px 0; border-top: 1px solid #e5e8eb; }
+.agenda .row:last-child { border-bottom: 1px solid #e5e8eb; }
+.meta-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.rail-nav { display: none; }
+@media (min-width: 1024px) {
+  .app { min-height: 900px; }
+  .topbar { padding: 0 48px; }
+  .rail { display: flex; flex-direction: column; width: 232px; padding: 32px 16px; background: #fff; border-right: 1px solid #eceef1; }
+  .rail a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 15px; line-height: 22px; color: #4e5968; }
+  .rail a[aria-current] { background: var(--tab-face); color: var(--tab-on); font-weight: 700; }
+  .tabbar { display: none; }
+  .main { padding: 56px 48px 96px; }
+  .inner { max-width: 720px; margin: 0 auto; }
+  h1.h1 { font-size: 34px; line-height: 42px; }
+  .uses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .btn { width: auto; min-width: 150px; align-self: flex-start; }
+  .btn-full { width: 100%; }
+  .btn-r { display: inline-flex; width: auto; min-width: 150px; align-self: flex-end; }
+  .ctas .btn { width: auto; }
+  .ctas { flex-direction: row; flex-wrap: wrap; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .hero h1.h1 { font-size: 52px; line-height: 60px; }
+  .landing-main { padding: 64px 48px 96px; }
+  .wide { max-width: 1120px; margin: 0 auto; }
+}
+`;
+
+const screenPage = (file, { title, product, bodyHtml, vars }) => {
+  const html = `<!doctype html>
+<html lang="ko" data-lang="ko"${product ? ` data-product="${product}"` : ''} data-mode="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<link rel="stylesheet" href="../../responsive/tokens.css">
+<style>:root { ${vars} }</style>
+<style>${SCREEN_CSS}</style>
+</head>
+<body>
+${bodyHtml}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(DIR, 'screens'), { recursive: true });
+  fs.writeFileSync(path.join(DIR, 'screens', file), html);
+};
+
+function screens() {
+  // Dev AI: 제품 팔레트(paper #f6f6f1, ink #172520, green #216247, dark #162e25, lime #e0f4a5). 현재 문구.
+  screenPage('dev-ai-landing.html', {
+    title: 'Dev AI 랜딩 재현 시안 (화면 형태, 설명 없음, 현재 제품 문구 기준)',
+    vars: '--tab-on: #216247; --tab-face: #e3efe8;',
+    bodyHtml: `<div class="app" style="flex-direction:column;background:#f6f6f1">
+<header class="topbar" style="background:#f6f6f1;border-bottom:0"><span class="brand" style="color:#172520">Dev AI</span><span class="meta">준비 중</span></header>
+<main class="main landing-main"><div class="wide">
+<section class="hero">
+<div>
+<span class="pill" style="background:#e3efe8;color:#216247">무료 Open Beta</span>
+<h1 class="h1" style="color:#172520">AI와 일하는 방법을,<br>더 명확하게.</h1>
+<p class="lead" style="color:#4a5a52">Dev AI는 평소 쓰는 AI에 업무 지식, 진행 절차, 확인 기준을 연결해요.</p>
+<p class="body" style="color:#172520;font-weight:600">Open Beta는 운영자 승인 없이 이메일 인증 후 이용하는 방식이에요. 가입·로그인은 열리는 대로 안내드릴게요. 연결은 Claude를 먼저 검증하고, 다른 AI는 연결 검증 예정이에요.</p>
+<p class="body" style="color:#5f6b7a">Dev AI는 업무 방법을 확인하고 안내하며, 실제 작업은 연결한 AI가 수행한다.</p>
+<div class="ctas">
+<a class="btn btn-brand-g" href="#">사용 가이드 보기</a>
+<a class="btn btn-white" href="#">베타 신청 안내</a>
+</div>
+<p class="body" style="margin:12px 0 0;color:#8a4b12;font-weight:700">신청 접수 준비 중</p>
+</div>
+<div class="card-dark" style="background:#162e25">
+<span class="pill" style="background:#f6f6f1;color:#162e25">예시 그림 · 실제 AI 응답 아님</span>
+<p class="q-dark">“이번 작업을 어떤 순서로 진행하면 좋을까?”</p>
+<div class="step"><span class="num">1</span>목표와 필요한 자료 확인</div>
+<div class="step"><span class="num">2</span>작업 순서와 확인 항목 정리</div>
+<div class="step"><span class="num">3</span>완료 기준에 맞춰 결과 점검</div>
+</div>
+</section>
+<section style="margin-top:44px">
+<h2 class="h2" style="color:#172520">실제 업무에서는 이렇게 써요</h2>
+<p class="meta" style="margin-top:4px">예시 화면 · 실제 AI 응답 아님</p>
+<div class="uses">
+<div class="card"><span class="tag">보고서 정리</span><h3 class="h3" style="margin-top:6px;color:#172520">결론과 핵심부터 정리하기</h3><p class="body">“이 보고서를 결론과 핵심부터 정리해 줘.”</p></div>
+<div class="card"><span class="tag">문서 작성</span><h3 class="h3" style="margin-top:6px;color:#172520">읽기 쉬운 한국어로 다듬기</h3><p class="body">“이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘.”</p></div>
+<div class="card"><span class="tag">개발 착수</span><h3 class="h3" style="margin-top:6px;color:#172520">구현 전에 확인할 것</h3><p class="body">“이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.”</p></div>
+</div>
+</section>
+<section style="margin-top:44px">
+<h2 class="h2" style="color:#172520">Open Beta는 개발자 중심이에요</h2>
+<p class="body" style="margin-top:8px">무료로 외부 개발자와 함께 연결 기능을 검증하는 단계예요. 신청 접수가 열리면 안내드릴게요. 가입·로그인 기능도 열리는 대로 안내드릴게요.</p>
+<div class="ctas"><a class="btn btn-brand-g btn-auto" href="#">베타 신청 안내</a></div>
+</section>
+</div></main>
+</div>`,
+  });
+
+  // Finance: 제품 팔레트(page #f2f4f6, card #fff, primary #1d64d8, 정책 면 연한 회색). 현재 문구.
+  const financeMain = `
+<h1 class="h1" style="margin-top:0">어떤 판단을 검토할까요?</h1>
+<p class="lead">예시를 통해 투자 판단 전에 확인할 항목과 근거를 어떤 순서로 살펴보는지 알아보세요.</p>
+<div class="card field-card">
+<p class="body" style="margin-top:0">현재 검토 결과는 입력한 질문에 대한 실제 분석이 아닌 화면 흐름 예시입니다.</p>
+<div class="field-label" style="margin-top:14px">내가 한 질문</div>
+<div class="textbox">예) 보유 중인 반도체 ETF를 지금 추가 매수해도 될까?</div>
+<p class="helper">입력한 질문은 예시 결과 상단에 표시돼요.</p>
+<div class="btn btn-blue btn-r" style="margin-top:16px">예시 검토 시작</div>
+<p class="policy">검토는 매수·매도 추천이나 수익률 예측을 제공하지 않습니다. 확인하지 못한 내용은 모르는 것으로 남깁니다.</p>
+</div>
+<section class="qlist">
+<h2 class="h2" style="margin-bottom:6px">이런 질문으로 시작해 보세요</h2>
+<div class="row">보유 중인 반도체 ETF를 지금 추가 매수해도 될까?</div>
+<div class="row">이번 분기 실적 전망에서 먼저 확인할 것은 무엇일까?</div>
+<div class="row">손실 중인 종목을 계속 보유할 때 어떤 근거를 확인해야 할까?</div>
+</section>
+<section style="margin-top:28px">
+<h2 class="h2">최근 기록</h2>
+<div class="rec"><div class="card"><p class="h3">가상 기록: 반도체 펀드 평가 변동 확인</p><p class="meta" style="margin-top:4px">샘플 데이터</p></div></div>
+<div class="btn btn-white btn-auto" style="margin-top:16px">전체 기록 보기</div>
+</section>`;
+  screenPage('finance-home.html', {
+    title: 'Finance 검토 홈 재현 시안 (화면 형태, 설명 없음, 현재 제품 문구 기준)',
+    product: 'finance',
+    vars: '--tab-on: #1d64d8; --tab-face: #e8f0fd;',
+    bodyHtml: `<div class="app">
+<nav class="rail" aria-label="주요 메뉴"><a href="#" aria-current="page"><span class="ic">${ICON.check}</span>검토</a><a href="#"><span class="ic">${ICON.list}</span>저널</a></nav>
+<div class="col">
+<header class="topbar"><span class="brand">AI 투자 체크리스트</span><span class="meta">로그인</span></header>
+<main class="main"><div class="inner">${financeMain}</div></main>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="#" aria-current="page"><span class="ic">${ICON.check}</span>검토</a><a href="#"><span class="ic">${ICON.list}</span>저널</a></nav>
+</div>
+</div>`,
+  });
+
+  // Carelog: 제품 primary #007974(라이트), subtle #d9f1ef. 빈 상태. 주 행동은 "첫 고객 추가" 하나.
+  const carelogMain = `
+<div class="head-row">
+<div><h1 class="h1" style="margin-top:0">일정</h1><p class="lead" style="margin-top:6px">예정된 일정과 기록을 시간순으로 확인해요.</p></div>
+<a class="btn btn-soft-teal" href="#">+ 일정</a>
+</div>
+<div class="week">
+<span>월<b>10</b></span><span class="on">화<b>11</b></span><span>수<b>12</b></span><span>목<b>13</b></span><span>금<b>14</b></span><span>토<b>15</b></span><span>일<b>16</b></span>
+</div>
+<div class="card empty">
+<p class="h3">먼저 고객을 추가해 주세요</p>
+<p class="body">첫 고객을 추가하면 일정을 시작할 수 있어요.</p>
+<a class="btn btn-teal" href="#">첫 고객 추가</a>
+</div>`;
+  screenPage('carelog-schedule.html', {
+    title: 'Carelog 일정 재현 시안 (화면 형태, 설명 없음, 현재 제품 빈 상태 기준)',
+    product: 'carelog-a',
+    vars: '--tab-on: #007974; --tab-face: #d9f1ef;',
+    bodyHtml: `<div class="app">
+<nav class="rail" aria-label="주요 메뉴"><a href="#" aria-current="page"><span class="ic">${ICON.cal}</span>일정</a><a href="#"><span class="ic">${ICON.people}</span>고객</a><a href="#"><span class="ic">${ICON.person}</span>계정</a></nav>
+<div class="col">
+<header class="topbar"><span class="brand">Carelog</span></header>
+<main class="main"><div class="inner">${carelogMain}</div></main>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="#" aria-current="page"><span class="ic">${ICON.cal}</span>일정</a><a href="#"><span class="ic">${ICON.people}</span>고객</a><a href="#"><span class="ic">${ICON.person}</span>계정</a></nav>
+</div>
+</div>`,
+  });
+}
+
 landing();
 finance();
 carelog();
+screens();
 index();
 console.log('built: index.html dev-ai-landing.html finance-home.html carelog-schedule.html');

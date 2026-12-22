@@ -1,0 +1,9 @@
+{ "targets": [
+  {"id":"dev-ai-landing","src":"dev-ai-landing.html"},
+  {"id":"finance-home","src":"finance-home.html"},
+  {"id":"carelog-schedule","src":"carelog-schedule.html"}],
+  "langs": ["ko","en"],
+  "widths": [320,360,390,430,768,1024,1440],
+  "shotWidths": [320,360,390,430,768,1024,1440],
+  "shotDsf": 1,
+  "shotsDir": "shots-r5" }

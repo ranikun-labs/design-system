@@ -21,7 +21,9 @@
 // 출력(출력 폴더 기준): results.json(요소 단위), summary.json(집계 {browser, summary}).
 //
 // 판정 규칙(자동만): orphan(마지막 줄 KO ≤2자 / EN 1단어, 줄이 2개 이상일 때), hOverflow(scrollWidth > clientWidth+1),
-//                  ellipsis(computed text-overflow 또는 line-clamp), clipped(오른쪽 경계 밖 글자 수). 의미·균형은 판정하지 않는다.
+//                  ellipsis(computed text-overflow 또는 line-clamp), clipped(오른쪽 경계 밖 글자 수),
+//                  textSplit(computed display가 flex/inline-flex/grid/inline-grid인 요소가 공백 아닌 직접 텍스트와 보이는 자식 요소를 함께 가지거나,
+//                  텍스트를 가진 자식이 2개 이상인 경우: 의미 묶음 span이 flex item으로 갈라지는 결함). 의미·균형·그 밖의 시각 결함은 판정하지 않는다.
 // 측정 키: `${id}|${lang}|${width}|100%` 와 `${id}|${lang}|${zoomWidth}|text-${zoomFactor}x`.
 const path = require('path');
 const fs = require('fs');
@@ -123,6 +125,13 @@ function collect() {
     const lang = el.dataset.l;
     const orphan = n >= 2 && (lang === 'ko' ? lastChars <= 2 : lastWords <= 1);
     const clampOn = cs.webkitLineClamp !== 'none' && cs.webkitLineClamp !== '';
+    let textSplit = false;
+    if (/^(inline-)?(flex|grid)$/.test(cs.display)) {
+      const kids = Array.from(el.children).filter((k) => k.getClientRects().length > 0);
+      const hasText = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim() !== '');
+      const textKids = kids.filter((k) => k.textContent.trim() !== '');
+      textSplit = (hasText && kids.length > 0) || textKids.length >= 2;
+    }
     items.push({
       p: el.dataset.p, c: el.dataset.c, v: el.dataset.v, l: lang,
       text: el.textContent.replace(/\s+/g, ' ').trim().slice(0, 70),
@@ -138,6 +147,8 @@ function collect() {
       hOverflow: el.scrollWidth > el.clientWidth + 1,
       ellipsis: cs.textOverflow === 'ellipsis' || clampOn,
       clippedChars: clipped,
+      textSplit,
+      display: cs.display,
     });
   });
   const pageOverflow = document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
@@ -155,8 +166,9 @@ function zoomText(factor) {
 }
 
 function summarize(items) {
-  const s = { elements: items.length, orphans: 0, hOverflow: 0, ellipsis: 0, clipped: 0, multiLine: 0 };
+  const s = { elements: items.length, orphans: 0, hOverflow: 0, ellipsis: 0, clipped: 0, multiLine: 0, textSplit: 0 };
   for (const it of items) {
+    if (it.textSplit) s.textSplit++;
     if (it.orphan) s.orphans++;
     if (it.hOverflow) s.hOverflow++;
     if (it.ellipsis) s.ellipsis++;
