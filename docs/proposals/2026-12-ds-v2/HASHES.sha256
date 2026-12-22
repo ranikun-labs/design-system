@@ -63,13 +63,13 @@ ad41a7709b6f040790147b0af1db0a982508e3efdb72336fc5554a90b3d1d917  ./content/comp
 133d18a0d2f3d538d5152ea56401baf3726e4093405822b966a35d17be1d8fdd  ./content/content-compare.html
 cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/content-system.md
 3d0bfd8213e739933f9279bc4d194ab5bef838d02e207ee5a69f8198d74a72f3  ./content/design/ai-state-pattern-pilot.md
-ca2cde7e52524309c2895c0880deaf1bc70f6f0e245fdeb007b5099138a8ff1b  ./content/design/carelog-schedule-empty-state-plan.md
-bbe9483fba71c9511e20ecf0d8148111e2256ddcc28bc35d88e316926ac5c56f  ./content/design/composition-skill-verification.md
+8b7a7281d0396b094d9023cd8453f137034ac711b9325dedbd3f7e803701aedd  ./content/design/carelog-schedule-empty-state-plan.md
+c2b16493d9af1c8d235e2852eb3a842f7a18531cc84e8aed1878aeec45ca5032  ./content/design/composition-skill-verification.md
 f0050836ae57fb62e58bdf521b00e2dfaad28f81ce1eefbcd1f6d7602cf9b167  ./content/design/content-composition-system.md
 22b14c8df8b00c2b362aa96f34cdc3c91c7734eaf6c7011291228afc9029e99d  ./content/design/content-design-system.md
-3dcb6c93bd9b2ff5e8ad50827370375e73c598fe3c0063e14aef89834f5ac579  ./content/design/product-handoffs.md
+70b6837b56e419cc351bd577a7b041ce3008c15f346d655a35040a1c6fd9c4b0  ./content/design/product-handoffs.md
 62babfb193717e70fee0e3953712f34f2e16efe9e542752e230a702c95449be2  ./content/design/rule-execution-map.md
-13969c26cfde2ab9d44cb1e5d152e6ab60688b8ac3c8193fa353ad5457f05a54  ./content/mockups-v2/RESULTS.md
+98fae8055c9381f872a979f2d4903ad47e335060ac224773b65ceb29441ce64c  ./content/mockups-v2/RESULTS.md
 af49261cca46d9793cd186b4e6dc09cb26b1b511a21117f16679e64cab5f41cb  ./content/mockups-v2/build.js
 96a1c9f6a6df0eb39eece069442760f8544fd575a08864ca073f046592832057  ./content/mockups-v2/carelog-schedule.html
 37053eddcc6635017f012ba695dc20ba3300db79db26e35625306cbfcac2e0f6  ./content/mockups-v2/dev-ai-landing.html
@@ -91,7 +91,7 @@ d4338b895181f79602cd5ef62a55bdac939fb3acc59eda89584e7b8da658f460  ./content/mock
 d560b226b94d326e6629a7f048f34a43a2737022e737d4ae474386a17710a9aa  ./content/mockups-v2/results-r4.json
 1e4c672fa211c0e82e00a0aebb3eb0f69149d6e12ffbe08e44d9afc905a75d8e  ./content/mockups-v2/results-r5.json
 4d2a801db2ee15ebb0cdf87f7dd52d149ad8552e0939fae95b30823d7b9eaaaf  ./content/mockups-v2/results.json
-70ce3a99c1e7490776cfe5c9b895db2d2d03d9a3afe004f2422eb3b5b5400a4d  ./content/mockups-v2/screens/carelog-schedule.html
+c90411b9dfc2e7ef93c5c23b1055fa2915931704341e3e03237684dfb2893d5b  ./content/mockups-v2/screens/carelog-schedule.html
 d60cfd496be4e6621ba719bee0f14ba480a1995f5640a7832d4509a56651d30a  ./content/mockups-v2/screens/dev-ai-landing.html
 497d5a3be447c98b7f492bac5623d6ec0a7abc1e1ac38bd73daccd5253d3984c  ./content/mockups-v2/screens/finance-home.html
 37d1bcc1082ecea00cac89114698fcccb1e79dcfcae6d22e989aad609ad854f5  ./content/mockups-v2/shots-r3/carelog-schedule-w1440-ko.png
@@ -537,7 +537,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-df5527f9380220c826266c865a418f876f758435453ecdbdb405b070b83d0a4b  ./index.html
+04ff65a06e5f3b67f2677b3004ec5d40cf445b7bda59834a4e1361c74f809477  ./index.html
 e7e2f5108133fda59ca174eb8ecb5389b4daed7cbeddeffd45fcf76b4552b51d  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
