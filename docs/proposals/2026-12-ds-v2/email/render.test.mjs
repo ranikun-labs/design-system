@@ -461,3 +461,11 @@ test("premium 그래픽 행: 외부 스크립트·이벤트 속성이 없다", (
   const r = renderEmail({ product: "finance", type: "beta-invite", locale: "ko", vars: { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" }, options: ART_OK_OPTS });
   assert.ok(!/<script/i.test(r.html) && !/\son[a-z]+=/i.test(r.html));
 });
+
+// 긴 인증번호 경계(RPL-592 5차): 7자까지는 기본 크기, 8자부터 .rl-code-long. 모바일에서 넘치면 줄바꿈 대비(.rl-code-p white-space normal).
+test("premium 긴 코드 경계: 7자는 기본 크기, 8자부터 rl-code-long이고 모바일 줄바꿈 대비가 있다", () => {
+  const render = (code) => renderEmail({ product: "finance", type: "verify", locale: "ko", vars: { method: "code", codeLength: code.length, code, expiresMinutes: 10 }, options: { variant: "premium" } }).html;
+  assert.ok(!/class="rl-code rl-code-p rl-code-long"/.test(render("ABCDEFG")), "7자는 기본 크기");
+  assert.ok(/class="rl-code rl-code-p rl-code-long"/.test(render("ABCDEFGH")), "8자부터 긴 코드 클래스");
+  assert.ok(/\.rl-code-p\{white-space:normal !important;word-break:break-all;\}/.test(render("482913")), "모바일 줄바꿈 대비 규칙");
+});
