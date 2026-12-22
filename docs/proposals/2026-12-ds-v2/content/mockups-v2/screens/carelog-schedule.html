@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko" data-lang="ko" data-product="carelog-a" data-mode="light" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carelog 일정 재현 시안 (화면 형태, 설명 없음, 현재 제품 빈 상태 기준)</title>
+<link rel="stylesheet" href="../../responsive/tokens.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-sans); background: var(--color-bg-page); color: var(--color-text-body); font-size: 15px; line-height: 24px; }
+a { color: inherit; }
+.app { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 20px; border-bottom: 1px solid var(--color-line-divider); background: var(--color-surface-card); }
+.brand { font-size: 16px; line-height: 24px; font-weight: 700; color: var(--color-text-strong); }
+.main { padding: 28px 20px 40px; min-width: 0; }
+.main-inner { min-width: 0; }
+.tabbar { display: flex; min-height: 60px; border-top: 1px solid var(--color-line-divider); background: var(--color-surface-card); }
+.tabbar a { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 20px; color: var(--color-text-secondary); text-decoration: none; }
+.tabbar a[aria-current] { color: var(--color-text-strong); font-weight: 700; }
+.rail { display: none; }
+.eyebrow { margin: 0; font-size: 12px; line-height: 18px; font-weight: 700; letter-spacing: 0.04em; color: var(--color-brand-deep); }
+.h1 { margin: 8px 0 0; font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-strong); word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.lead, .desc { margin: 12px 0 0; font-size: 15px; line-height: 24px; color: var(--color-text-secondary); word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.sec { margin-top: 36px; }
+.h2 { margin: 0; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--color-text-strong); word-break: keep-all; text-wrap: balance; }
+.h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--color-text-strong); word-break: keep-all; text-wrap: pretty; }
+.body { margin: 4px 0 0; font-size: 14px; line-height: 22px; color: var(--color-text-body); word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.meta { font-size: 13px; line-height: 19px; color: var(--color-text-tertiary); }
+.status { font-size: 13px; line-height: 19px; font-weight: 600; word-break: keep-all; }
+.ok { color: var(--color-status-success-fg); }
+.wait { color: var(--color-text-secondary); }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--color-surface-inset); color: var(--color-text-strong); font-size: 12px; line-height: 18px; font-weight: 700; }
+.card { padding: 20px; border: 1px solid var(--color-line-border); border-radius: var(--radius-inset); background: var(--color-surface-card); }
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; padding: 12px 20px; border-radius: var(--radius-control); font-size: 15px; line-height: 22px; font-weight: 600; text-align: center; text-decoration: none; word-break: keep-all; overflow-wrap: break-word; }
+.btn-p { background: var(--color-text-strong); color: var(--color-surface-card); }
+.btn-s { background: var(--color-surface-control); color: var(--color-text-strong); }
+.btn-brand { background: var(--color-brand-strong); color: var(--color-brand-on-strong); }
+.btn-out { justify-content: flex-start; text-align: left; background: var(--color-surface-card); border: 1px solid var(--color-line-control); color: var(--color-text-strong); font-weight: 500; }
+.btn-inline { width: auto; min-height: 44px; padding: 10px 16px; font-size: 14px; }
+.stack { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.rows > * { border-top: 1px solid var(--color-line-divider); }
+.rows > *:last-child { border-bottom: 1px solid var(--color-line-divider); }
+.row { padding: 18px 0; }
+.row-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.field-label { margin-top: 16px; font-size: 15px; line-height: 22px; font-weight: 700; color: var(--color-text-strong); }
+.textbox { margin-top: 8px; min-height: 128px; padding: 12px 14px; border: 1px solid var(--color-line-control); border-radius: var(--radius-control); background: var(--color-surface-card); font-size: 15px; line-height: 24px; color: var(--color-text-tertiary); word-break: keep-all; text-wrap: pretty; }
+.helper { margin-top: 6px; font-size: 13px; line-height: 19px; color: var(--color-text-secondary); word-break: keep-all; }
+.policy { margin-top: 20px; padding: 14px 16px; border-radius: var(--radius-control); background: var(--color-surface-inset); font-size: 13px; line-height: 20px; color: var(--color-text-secondary); word-break: keep-all; text-wrap: pretty; }
+.cue { display: inline-block; margin-top: 16px; padding: 2px 10px; border-radius: 999px; background: var(--color-status-warning-bg); color: var(--color-status-warning-fg); font-size: 13px; line-height: 19px; font-weight: 600; }
+.badge-warn { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--color-status-danger-bg); color: var(--color-status-danger-fg); font-size: 12px; line-height: 20px; font-weight: 600; }
+.head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.week { display: flex; justify-content: space-between; gap: 4px; margin-top: 20px; }
+.week span { flex: 1; text-align: center; font-size: 13px; line-height: 18px; color: var(--color-text-secondary); }
+.week b { display: block; font-size: 16px; line-height: 24px; color: var(--color-text-strong); }
+.week .on b { color: var(--color-brand-deep); }
+.empty { margin-top: 20px; padding: 28px 20px; text-align: center; border-radius: var(--radius-inset); background: var(--color-surface-card); border: 1px solid var(--color-line-border); }
+.hero-h1 { margin: 8px 0 0; font-size: 30px; line-height: 38px; font-weight: 800; letter-spacing: -0.02em; color: var(--color-text-strong); word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; }
+.ex-dark { margin-top: 24px; padding: 20px; border-radius: var(--radius-inset); background: var(--color-text-strong); color: var(--color-surface-card); }
+.ex-dark .q { margin: 10px 0 0; font-size: 17px; line-height: 26px; font-weight: 600; word-break: keep-all; text-wrap: balance; }
+.ex-dark .st { margin: 0; padding: 10px 0; border-top: 1px solid rgba(128,128,128,0.4); font-size: 14px; line-height: 22px; word-break: keep-all; }
+.ctas { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+.link { display: inline-block; margin-top: 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-text-strong); }
+@media (min-width: 1024px) {
+  .app { grid-template-columns: 232px minmax(0, 1fr); }
+  .topbar { padding: 0 48px; }
+  .rail { display: block; padding: 32px 16px; border-right: 1px solid var(--color-line-divider); background: var(--color-surface-card); }
+  .rail a { display: block; margin-bottom: 4px; padding: 10px 12px; border-radius: var(--radius-control); font-size: 15px; line-height: 22px; color: var(--color-text-secondary); text-decoration: none; }
+  .rail a[aria-current] { background: var(--color-surface-inset); color: var(--color-text-strong); font-weight: 700; }
+  .tabbar { display: none; }
+  .main { padding: 64px 56px 96px; }
+  .main-inner { max-width: 720px; margin: 0 auto; }
+  .h1 { font-size: 36px; line-height: 44px; }
+  .sec { margin-top: 56px; }
+  .btn { width: auto; align-self: flex-start; padding: 12px 24px; }
+  .btn-inline { align-self: auto; }
+  .btn-full { align-self: stretch; }
+  .record-btn { width: auto; align-self: flex-start; padding: 12px 24px; }
+  .ctas { flex-direction: row; flex-wrap: wrap; }
+  .ctas .btn { width: auto; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+  .hero-h1 { font-size: 52px; line-height: 60px; }
+  .landing-main { padding: 64px 48px 96px; }
+  .landing-wide { max-width: 1120px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<nav class="rail" aria-label="주요 메뉴"><a href="#" aria-current="page">일정</a><a href="#">고객</a><a href="#">계정</a></nav>
+<div style="min-width:0">
+<header class="topbar"><span class="brand">Carelog</span></header>
+<main class="main"><div class="main-inner">
+<div class="head-row">
+<div><h1 class="h1" style="margin-top:0">일정</h1><p class="desc" style="margin-top:4px">예정된 일정과 기록을 시간순으로 확인해요.</p></div>
+<a class="btn btn-brand btn-inline" href="#">+ 일정</a>
+</div>
+<div class="week">
+<span>월<b>10</b></span><span class="on">화<b>11</b></span><span>수<b>12</b></span><span>목<b>13</b></span><span>금<b>14</b></span><span>토<b>15</b></span><span>일<b>16</b></span>
+</div>
+<div class="empty">
+<p class="h3">먼저 고객을 추가해 주세요</p>
+<p class="body">첫 고객을 추가하면 일정을 시작할 수 있어요.</p>
+<a class="btn btn-brand btn-inline" href="#" style="margin:16px auto 0">첫 고객 추가</a>
+</div></div></main>
+<nav class="tabbar" aria-label="하단 메뉴"><a href="#" aria-current="page">일정</a><a href="#">고객</a><a href="#">계정</a></nav>
+</div>
+</div>
+</body>
+</html>
