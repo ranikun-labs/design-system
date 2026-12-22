@@ -34,3 +34,4 @@
 
 - 2026-12-22: 이메일 Premium 디자인 방향과 Dev AI·Finance·Carelog 시안 방향 승인. 제품 인계는 `content/design/product-handoffs.md` 참고(제품 적용·검증은 미실행).
 - 2026-12-22: Content Composition 후보 설계와 Composition Playground 추가(정본 아님, 발효는 Owner 별도 승인).
+- 2026-12-22: Playground에 비교 보기(N1·N3·N6) 추가. 구성 설계에 Owner 방향, 시각·DOM 순서 구분, 업무 화면 구성 선택지 반영. 제품 적용 준비 문서 갱신(정본 아님). index.html은 수정하지 않음.
