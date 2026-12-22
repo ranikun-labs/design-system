@@ -1,0 +1,220 @@
+// Chromium에서 react-ui의 실제 적용값(computed style)과 눌리는 영역을 잰다. 공식 Theme 4종을 대상으로 한다.
+//
+//   pnpm --filter @ranikun-labs/react-ui build && node scripts/react-ui-computed-style.mjs
+//   node scripts/react-ui-computed-style.mjs --dist <다른 버전의 dist 폴더>   # 변경 전 값 비교용
+//
+// playwright는 이 저장소의 의존성이 아니다. 전역 설치(NODE_PATH)에서 찾고, 없으면 통과로 치지 않고 exit 2(NOT_RUN)로 끝낸다.
+// CI에는 연결되어 있지 않다. 종료 코드: 0 모두 통과 | 1 실패 있음 | 2 실행하지 못함.
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pkgDir = join(root, 'packages/react-ui');
+const fixture = join(root, 'fixtures/react-ui-consumer');
+
+let chromium;
+try {
+  ({ chromium } = createRequire(import.meta.url)('playwright'));
+} catch {
+  console.error('NOT_RUN: playwright를 찾지 못했습니다.');
+  process.exit(2);
+}
+
+const distArg = process.argv.indexOf('--dist');
+const dist = resolve(distArg > 0 ? process.argv[distArg + 1] : join(pkgDir, 'dist'));
+// react·clsx 해석이 되도록 패키지 폴더 안의 임시 폴더로 복사한다. 끝나면 지운다.
+const tmp = mkdtempSync(join(pkgDir, 'node_modules/.computed-style-'));
+
+const luminance = (c) => {
+  const [r, g, b] = c.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const rgb = (s) => s.match(/[\d.]+/g).map(Number);
+const FILLED = ['primary', 'subtle', 'secondary', 'destructive'];
+const TEXT = ['ghost', 'text-neutral', 'danger-text'];
+const SURFACES = ['bg-page', 'surface-card', 'surface-inset', 'surface-overlay'];
+
+function compileCss() {
+  const input = join(fixture, 'node_modules/.computed-style.css');
+  const output = join(tmp, 'out.css');
+  writeFileSync(
+    input,
+    `@import 'tailwindcss' source(none);\n@source "${join(tmp, 'dist')}/*.js";\n` +
+      `@import "${join(pkgDir, 'theme-bridge.css')}";\n` +
+      ['finance', 'carelog'].flatMap((p) => ['light', 'dark'].map((m) => `@import "${join(root, `themes/theme.${p}.${m}.css`)}";\n`)).join(''),
+  );
+  const cli = join(dirname(createRequire(join(fixture, 'package.json')).resolve('@tailwindcss/cli/package.json')), 'dist/index.mjs');
+  const r = spawnSync(process.execPath, [cli, '-i', input, '-o', output], { cwd: fixture, encoding: 'utf8' });
+  rmSync(input, { force: true });
+  if (r.status !== 0) throw new Error(`tailwind CLI: ${r.stderr}`);
+  return readFileSync(output, 'utf8');
+}
+
+async function renderBody() {
+  const req = createRequire(join(pkgDir, 'package.json'));
+  const React = req('react');
+  const { renderToStaticMarkup } = req('react-dom/server');
+  const ui = await import(pathToFileURL(join(tmp, 'dist/index.js')).href);
+  const h = React.createElement;
+  const { Button, Card, CardContent, CardFooter, CardHeader, Dialog, Input, StateView } = ui;
+  const row = (...c) => h('div', { style: { display: 'flex', gap: 8, padding: 12 } }, ...c);
+  return renderToStaticMarkup(
+    h('main', { style: { width: 393 } },
+      row(h(Button, { id: 'md' }, '저장하기'), h(Button, { id: 'md-loading', loading: true }, '저장하기')),
+      row(h(Button, { id: 'sm', size: 'sm' }, '저장'), h(Button, { id: 'sm-loading', size: 'sm', loading: true }, '저장')),
+      ...[...FILLED, ...TEXT].map((v) => row(h(Button, { id: `v-${v}`, variant: v }, '행동 이름'))),
+      h('div', { style: { display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 8, padding: 12 } },
+        h(Button, { id: 'stack-a', size: 'sm' }, '위쪽'), h(Button, { id: 'stack-b', size: 'sm' }, '아래쪽')),
+      h(Input, { id: 'input', label: '이름' }),
+      h(Card, null, h(CardHeader, { id: 'card-header' }, '머리'), h(CardContent, { id: 'card-content' }, '본문'), h(CardFooter, { id: 'card-footer' }, '바닥')),
+      h(StateView, { id: 'state', kind: 'empty', title: '기록이 없어요', action: { label: '추가', onClick() {} } }),
+      h(StateView, { id: 'state-subtle', kind: 'empty', title: '기록이 없어요', actionVariant: 'subtle', action: { label: '추가', onClick() {} } }),
+      h(Dialog, { open: true, onClose() {}, title: '숨길까요?', cancelLabel: '취소', confirmLabel: '숨기기', destructive: true }),
+    ),
+  );
+}
+
+const results = [];
+let browser;
+try {
+  cpSync(dist, join(tmp, 'dist'), { recursive: true });
+  writeFileSync(join(tmp, 'package.json'), '{"type":"module"}');
+  const css = compileCss();
+  const body = await renderBody();
+  browser = await chromium.launch();
+  for (const product of ['finance', 'carelog']) {
+    for (const mode of ['light', 'dark']) {
+      const page = await browser.newPage({ viewport: { width: 393, height: 1600 } });
+      await page.setContent(`<!doctype html><html lang="ko" data-product="${product}" data-mode="${mode}"><style>${css}</style><body>${body}</body></html>`);
+      const theme = `${product}/${mode}`;
+      const check = (item, name, actual, ok) => results.push({ theme, item, name, actual: String(actual), ok: Boolean(ok) });
+      const style = (sel, ...props) =>
+        page.locator(sel).evaluate((el, p) => Object.fromEntries(p.map((k) => [k, getComputedStyle(el)[k]])), props);
+      const token = (name) =>
+        page.evaluate((n) => {
+          const probe = document.body.appendChild(document.createElement('i'));
+          probe.style.color = `var(--color-${n})`;
+          const value = getComputedStyle(probe).color;
+          probe.remove();
+          return value;
+        }, name);
+      const comfortable = product === 'finance';
+
+      const md = await style('#md', 'fontSize', 'lineHeight', 'fontWeight', 'height');
+      check(1, 'md 글자', `${md.fontSize}/${parseFloat(md.lineHeight).toFixed(1)}·${md.fontWeight}`,
+        md.fontSize === (comfortable ? '16px' : '15px') && Math.abs(parseFloat(md.lineHeight) - (comfortable ? 24 : 22)) < 0.1 && md.fontWeight === '600');
+
+      // 보이는 높이 / 실제로 눌리는 높이(버튼 가운데 세로선을 0.5px씩 훑는다)
+      const hit = (id) =>
+        page.locator(`#${id}`).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          let n = 0;
+          for (let y = r.top - 12.25; y < r.bottom + 12; y += 0.5) if (el.contains(document.elementFromPoint(r.left + r.width / 2, y))) n += 1;
+          return { visual: r.height, hit: n / 2, width: r.width };
+        });
+      const sm = await hit('sm');
+      check(2, 'sm 보이는 높이/눌리는 높이', `${sm.visual}/${sm.hit}`, sm.visual === 36 && sm.hit >= 44);
+      const [a, b] = [await hit('stack-a'), await hit('stack-b')];
+      const ext = await page.locator('#sm').evaluate((el) => getComputedStyle(el, '::after').height);
+      check(2, 'sm 투명 확장 영역 높이(정확한 값, 위 훑기는 ±1 오차)', ext, ext === '44px');
+      check(2, '세로 간격 8인 sm 두 개가 각각 44', `${a.hit}/${b.hit}`, a.hit >= 44 && b.hit >= 44);
+
+      const control = await token('surface-control');
+      const secondary = await style('#v-secondary', 'backgroundColor');
+      check(3, 'secondary 면 = surface.control', secondary.backgroundColor, secondary.backgroundColor === control);
+
+      const input = await style('#input', 'fontSize', 'lineHeight', 'height', 'paddingLeft');
+      check(4, '입력 글자', `${input.fontSize}/${input.lineHeight}`, input.fontSize === '16px' && input.lineHeight === '24px');
+      check(4, '입력 높이·여백 유지', `${input.height}·${input.paddingLeft}`, input.height === (comfortable ? '48px' : '44px') && input.paddingLeft === '12px');
+
+      const overlay = await token('surface-overlay');
+      await page.evaluate(() => document.querySelector('dialog').showModal());
+      const dialog = await style('dialog', 'backgroundColor');
+      const cancel = await style('dialog button >> nth=0', 'backgroundColor');
+      check(5, 'Dialog 면 = surface.overlay', dialog.backgroundColor, dialog.backgroundColor === overlay);
+      check(5, 'Dialog 면과 취소 버튼 면이 다름', `${dialog.backgroundColor} vs ${cancel.backgroundColor}`, dialog.backgroundColor !== cancel.backgroundColor);
+      await page.evaluate(() => document.querySelector('dialog').close());
+
+      const spinner = '#md-loading > span[aria-hidden]';
+      const running = await style(spinner, 'animationName');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const reduced = await style(spinner, 'animationName');
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      check(6, '스피너 애니메이션 기본/감소 모드', `${running.animationName}/${reduced.animationName}`, running.animationName === 'spin' && reduced.animationName === 'none');
+
+      for (const id of ['md', 'sm']) {
+        const [idle, loading] = [await hit(id), await hit(`${id}-loading`)];
+        const inside = await page.locator(`#${id}-loading`).evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          const s = el.children[0].getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(el.children[1]);
+          const l = range.getBoundingClientRect();
+          return s.left >= r.left && s.right <= l.left + 0.01 && l.right <= r.right;
+        });
+        check(7, `${id} 폭 기본/로딩`, `${idle.width.toFixed(2)}/${loading.width.toFixed(2)}`, Math.abs(idle.width - loading.width) < 0.01);
+        check(7, `${id} 로딩 중 스피너와 라벨이 버튼 안에서 겹치지 않음`, inside, inside);
+        const names = await page.getByRole('button', { name: id === 'md' ? '저장하기' : '저장', exact: true }).count();
+        check(7, `${id} 라벨이 접근성 이름으로 남음`, names, names === 2);
+      }
+
+      const surfaces = await Promise.all(SURFACES.map(token));
+      for (const v of [...FILLED, ...TEXT]) {
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(150); // 색 전환 120ms가 끝난 값
+        await page.hover(`#v-${v}`);
+        await page.waitForTimeout(150);
+        const s = await style(`#v-${v}`, 'color', 'backgroundColor', 'opacity', 'filter');
+        const alpha = Number(s.opacity);
+        const bright = Number(s.filter.match(/brightness\(([\d.]+)\)/)?.[1] ?? 1);
+        const bg = rgb(s.backgroundColor);
+        const worst = Math.min(
+          ...surfaces.map(rgb).map((under) => {
+            const face = bg[3] === 0 ? under : bg;
+            const on = (c) => c.slice(0, 3).map((x, i) => x * bright * alpha + under[i] * (1 - alpha));
+            return contrast(on(rgb(s.color)), on(face));
+          }),
+        );
+        check(TEXT.slice(1).includes(v) ? 12 : 8, `${v} hover 최저 대비`, worst.toFixed(2), worst >= 4.5);
+      }
+      const [neutral, danger] = [await style('#v-text-neutral', 'color'), await style('#v-danger-text', 'color')];
+      check(12, 'text-neutral 글자 = text.secondary', neutral.color, neutral.color === (await token('text-secondary')));
+      check(12, 'danger-text 글자 = status.danger.fg', danger.color, danger.color === (await token('status-danger-fg')));
+
+      await page.keyboard.press('Tab');
+      await page.locator('#input').focus();
+      const focus = await style('#input', 'outlineWidth', 'outlineOffset');
+      check(14, '입력 초점 굵기/offset', `${focus.outlineWidth}/${focus.outlineOffset}`, focus.outlineWidth === '2px' && focus.outlineOffset === '2px');
+
+      const gap = await page.evaluate(() => document.querySelector('#input').getBoundingClientRect().top - document.querySelector('label').getBoundingClientRect().bottom);
+      check(16, '라벨-입력 간격', gap, Math.abs(gap - 8) < 0.01);
+
+      const pad = async () => Promise.all(['header', 'content', 'footer'].map(async (p) => (await style(`#card-${p}`, 'paddingLeft')).paddingLeft));
+      const themed = await pad();
+      check(17, '카드 여백 = layout.card-padding', themed.join(' '), themed.every((x) => x === (comfortable ? '20px' : '16px')));
+      await page.evaluate(() => document.documentElement.style.setProperty('--layout-card-padding', 'initial'));
+      const missing = await pad();
+      check(17, '변수가 없으면 20 유지', missing.join(' '), missing.every((x) => x === '20px'));
+
+      const [strong, subtle] = [await style('#state button', 'backgroundColor'), await style('#state-subtle button', 'backgroundColor')];
+      check(20, 'StateView 기본 = brand.strong', strong.backgroundColor, strong.backgroundColor === (await token('brand-strong')));
+      check(20, 'StateView subtle = brand.subtle', subtle.backgroundColor, subtle.backgroundColor === (await token('brand-subtle')));
+      await page.close();
+    }
+  }
+} finally {
+  await browser?.close();
+  rmSync(tmp, { recursive: true, force: true });
+}
+
+for (const r of results) console.log(`${r.ok ? 'PASS' : 'FAIL'} #${r.item} [${r.theme}] ${r.name}: ${r.actual}`);
+const failed = results.filter((r) => !r.ok).length;
+console.log(`computed style: ${results.length - failed}/${results.length} 통과`);
+process.exit(failed ? 1 : 0);
