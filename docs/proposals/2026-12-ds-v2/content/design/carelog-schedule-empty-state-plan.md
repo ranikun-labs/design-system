@@ -3,23 +3,29 @@
 - 상태: **제안 문서(인계용).** Carelog 코드, react-ui 패키지, 디자인 토큰, 문구를 바꾸지 않는다.
 - 실행 주체: Carelog 제품 담당. DS 세션은 공통 계약과 인계 자료까지만 맡는다.
 - 근거 확인 시점: 2026-12-22. 제품 줄 번호는 carelog-fe `origin/dev` `26765da` 기준이다(읽기 전용 `git show`, 2026-12-22 재확인).
-- 사전 확인(2026-12-22): 아래에서 "사전 확인"은 0.3.0 게시 예행연습이 만든 배포 파일(실행 50957925396)로 DS 세션이 저장소 밖에서 확인한 결과다. 게시나 제품 적용이 아니다. 제품 저장소 안 실행은 NOT_RUN이다.
+- 사전 확인(2026-12-22): 아래 "사전 확인"은 0.3.0 게시본(실행 50978969771)을 DS 세션이 저장소 밖 임시 사본에 설치해 확인한 결과다. 제품 적용이 아니다. 제품 저장소 안 실행은 NOT_RUN이다.
 - 정정 이력: 2026-12-21 초안의 "링크 지원 구현 중", "onClick·navigate 방식", "aria-label 불가" 서술은 2026-12-22 기준으로 틀렸다. 아래에서 고쳤다.
 
 ## 1. 결론
 
-- **지금 적용하지 않는다.** 차단 1개가 남아 있다.
-  - 차단: `@ranikun-labs/react-ui` 0.3.0이 **main에는 병합됐지만 레지스트리에는 게시되지 않았다**(레지스트리 조회: 0.1.0·0.2.0만 있음). 게시는 별도 Gate(OWNER_GATE)다.
+- **지금 적용하지 않는다.** 게시 차단은 해제됐다. 남은 시작 조건은 제품 결정 3건(§7)과 Carelog 제품 담당 승인이다.
+  - 게시 완료: `@ranikun-labs/react-ui` 0.3.0이 2026-12-22에 레지스트리에 게시됐다(실행 50978969771, main `2492a59`에서 게시). 레지스트리 latest는 0.3.0이다. 제품 저장소는 아직 0.1.0을 쓴다.
 - 이전 차단(링크 지원)은 해제됐다. 0.3.0 `StateView` 액션은 `href`(같은 앱 경로)를 받고, 제품 라우터 `Link`는 `render`로 넘긴다. `aria-label`·`data-*`도 `render` 안에서 직접 붙인다(main `packages/react-ui/src/components/state-view.tsx` 확인).
-- 이번 적용 범위에서도 로컬 `EmptyState`는 그대로 둔다. 교체는 0.3.0 게시와 Carelog 제품 승인 뒤다.
+- 이번 적용 범위에서도 로컬 `EmptyState`는 그대로 둔다. 교체는 Carelog 제품 승인 뒤다.
 
 ## 1-1. 제품 담당 시작 안내 (2026-12-22 재확인)
 
-- 재확인: carelog-fe dev는 26765da9f045380a0985e990ff7b3d7cf255fb36로 동일, 0.3.0 미게시.
-- 시작 조건: §8의 1~3. 0.3.0 게시(§8-1, OWNER_GATE)와 제품 결정 3건(§7)을 먼저 확정한다. 추천은 결정 1 ①, 결정 2 ①, 결정 3 ①(200% 측정 후 병합).
-- 첫 작업 순서: §9-3. A(고객 0명) 블록만 교체하고 §6 diff와 §4 의존성 변경을 적용한다.
-- 멈출 조건: 0.3.0이 게시되지 않았거나 integrity가 §4 값과 다르거나, §8-4 측정 전에 병합하려 할 때. 그때는 교체를 멈추고 DS에 보고한다.
-- DS에 돌려줄 증거: §11 완료 조건의 테스트·타입 검사 결과, 200% 확대 캡처, 전후 측정(§10)의 실제 값. 모두 현재 NOT_RUN이다.
+- 재확인: carelog-fe dev는 26765da9f045380a0985e990ff7b3d7cf255fb36로 동일. 0.3.0은 게시됐다(2026-12-22). 제품 저장소 설치와 교체는 아직 없다.
+- 시작 조건: 제품 결정 3건(§7) 확정과 Carelog 제품 담당 승인(제품 범위, OWNER_GATE). 추천은 결정 1 ①, 결정 2 ①, 결정 3 ①(200% 측정 후 병합).
+- 제품 담당 순서(그대로 따라 한다):
+  1. 결정 1~3을 기록하고 승인을 받는다.
+  2. 의존성 변경 5개 파일을 한 커밋에 둔다: `package.json`(react-ui 0.3.0), `pnpm-workspace.yaml`(제외 목록 `'@ranikun-labs/react-ui@0.1.0'`), `pnpm-lock.yaml`, `design-foundation.lock.json`(packageVersion 0.3.0, localSha256 갱신), `src/components/ui/card.tsx` 1행 헤더 주석. integrity는 §4 값이다. `card.tsx` 1행만 바꾼 뒤 localSha256은 `51dbb6ac43d60ac7239843f87e59861c54d086314bb52f0748cddcdde44a0d54`다(임시 사본 관측).
+  3. A(고객 0명) 블록만 `StateView`로 교체한다(§6 diff). B(일정 0건)와 오류 상태는 손대지 않는다.
+  4. 교체 브랜치에서 §10의 320·390·1440 캡처와 200% 확대 측정을 한다. 200%에서 CTA가 잘리면 병합하지 않는다.
+  5. 측정이 통과한 뒤에만 병합한다. 의존성 커밋과 교체 커밋은 나눈다(§11 #10).
+- 멈출 조건: 게시본 integrity가 §4 값과 다르거나, 결정 1~3이 없거나, 200% 측정 전에 병합하려 할 때. 그때는 교체를 멈추고 DS 세션에 보고한다.
+- DS에 돌려줄 증거: §11 완료 조건 1~11 중 제품 저장소에서 실행한 결과(설치 로그, 타입 검사, 단위 테스트, e2e, 버전 고정 검사, 전후 캡처, 200% 캡처, §10 측정 값). 현재 모두 NOT_RUN이다.
+- 저장소 밖 임시 사본 결과(제품 적용 아님): Carelog는 설치·타입·빌드·lint가 통과했다. 버전만 올리면 고정 검사 1건이 실패한다(예상된 실패). 위 5개 파일을 함께 고치면 985개 통과·11개 건너뜀. 제품 저장소 안 테스트와 e2e는 NOT_RUN이다.
 
 ## 2. 목적
 
@@ -43,7 +49,7 @@
 ## 4. 현재 의존성과 교체 시 바뀔 것 (확인됨)
 
 - Carelog는 이미 react-ui **0.1.0**을 쓴다. `src/components/ui/card.tsx`가 `Card`를 재내보내고(`upstream: @ranikun-labs/react-ui@0.1.0`), `src/styles/globals.css`가 `source.css`를 import한다.
-- 이 화면에는 **0.3.0**이 필요하다. 게시 뒤 lock에서 기대하는 integrity는 아래 값이다. main `2492a59`에서 게시할 때만 맞고, 다른 커밋에서 게시하면 다시 확인한다.
+- 이 화면에는 **0.3.0**이 필요하다. 게시본의 integrity는 아래 값이다(main `2492a59`에서 게시, 2026-12-22 확인). 제품 lock에는 이 값을 기록한다.
   - `sha512-AGLUYhKktrbgA5LGwm5HpI+VA7WAMvR8AMk5UCLbIsSvdz2M2cM0f1nPGiRT70vlPB8zQ/6jlteWMTERR4B/xA==`
 - 버전을 올리면 같이 바뀌는 곳(확인함): `package.json`, `pnpm-workspace.yaml`의 제외 목록(`'@ranikun-labs/react-ui@0.1.0'`), `pnpm-lock.yaml`, 레포 루트 `design-foundation.lock.json`(packageVersion·localSha256), `card.tsx` 1행 헤더 주석.
 - 버전 고정 검사 `src/components/ui/design-foundation-drift.test.ts`는 기대 버전을 lock에서 읽는다(코드 읽기로 확인). 테스트 파일 자체 수정은 필요 없어 보인다(추론). 실행 결과는 NOT_RUN이다.
@@ -66,9 +72,9 @@
 | 오류 문구 | — | sr-only "오류: " 접두가 한국어로 고정 | 영어 화면이 있다면 문제(UNKNOWN: Carelog 다국어 범위는 이 문서에서 확인 안 함) |
 | 역할 | — | loading은 `role=status`, error는 `role=alert`(포커스 이동 없음) | 빈 상태에는 영향 적음 |
 
-## 6. 변경 전후 diff 초안 (게시 전 가정, 저장소 밖 컴파일 통과)
+## 6. 변경 전후 diff 초안 (0.3.0 게시본 기준, 저장소 밖 컴파일 통과)
 
-전제: react-ui 0.3.0이 게시되어 설치된 상태. 현재는 아니다.
+전제: 0.3.0 게시본이 설치된 상태. 제품 저장소에는 아직 설치하지 않았다.
 **사전 확인:** 제품의 실제 `routes.ts`, react-router 8.2.0, TypeScript 6.0.3으로 컴파일을 통과했다. 렌더 결과에 `href=/app/customers/new`와 `data-schedule-first-customer-cta`가 남아 있다. 제품 저장소 안의 타입 검사와 테스트는 NOT_RUN이다(§11 조건 2~5).
 
 ```diff
@@ -126,14 +132,14 @@
 
 ## 8. 적용 조건 (1~3 충족 전에는 교체 시작 금지, 4 통과 전에는 병합 금지)
 
-1. react-ui 0.3.0 게시 (**OWNER_GATE**, 패키지 게시). 현재 레지스트리 미게시.
+1. react-ui 0.3.0 게시: 완료(2026-12-22, 실행 50978969771).
 2. Carelog 제품 승인과 의존성 변경 (**OWNER_GATE**, Carelog 제품 범위). 변경 목록은 §4.
 3. 제품 결정 1~3 확정.
 4. §10 전후 측정(200% 확대 포함)은 교체 브랜치에서 하고, 통과 전에는 병합하지 않는다. 전부 NOT_RUN으로 시작한다.
 
 ## 9. 권장 순서 (DS와 제품 역할 분리)
 
-1. (DS) 0.3.0 게시 요청과 게시 확인 절차 인계. **OWNER_GATE.**
+1. (DS) 0.3.0 게시 완료. integrity와 설치 확인 값을 인계한다(§4).
 2. (제품 담당) 결정 1~3 확정.
 3. (제품 담당) 의존성 변경 후 A만 교체, 테스트 갱신, Vertical Slice 검증(§11).
 4. (DS) 결과 증거를 받아 Delta Closure 준비. RPL-576은 실제 적용·검증 전까지 열어 둔다.
@@ -178,7 +184,7 @@
 
 | # | 조건 | 증거 형식 | 상태 |
 |---|---|---|---|
-| 1 | react-ui 0.3.0 설치 (게시 후) | 설치 로그, lock 갱신 diff | NOT_RUN |
+| 1 | react-ui 0.3.0 설치(게시본 확인 완료, 제품 저장소 설치는 제품 담당) | 설치 로그, lock 갱신 diff | NOT_RUN |
 | 2 | 타입 검사 통과 (`render` 시그니처 포함) | 명령 결과 | NOT_RUN |
 | 3 | 단위 테스트 통과 (클래스 기대 갱신 포함) | 명령 결과 | NOT_RUN |
 | 4 | e2e `customer-lifecycle` 통과 (href·data 속성) | 명령 결과 | NOT_RUN |
@@ -198,17 +204,19 @@
 - 제품 문구 변경 없음. 모든 i18n 키를 유지한다.
 - 숨은 비용: react-ui 도입으로 번들 크기와 의존성이 늘어난다.
 - 숨은 비용: 공통 컴포넌트로 옮기면 액션 동작(링크 vs 버튼, 강조 규칙)을 제품이 떠안는다.
-- 숨은 비용: 0.3.0 게시 전에는 Carelog 빈 상태 교체 근거가 저장소 밖 사전 확인뿐이다.
+- 숨은 비용: 현재 근거는 0.3.0 게시본의 저장소 밖 임시 사본 확인뿐이다. 제품 저장소 실행 전이다.
+- 알려진 한계: react-ui 0.3.0의 비활성 버튼 대비는 2.56이다(RPL-291). 이 CTA에 대한 직접 영향은 확인하지 않았다.
 
 ## 13. 미확인 (UNKNOWN 유지)
 
-- react-ui 0.3.0 레지스트리 게시 시점: UNKNOWN (Gate 대기).
+- react-ui 0.3.0 게시: 확인됨(2026-12-22). 제품 저장소 설치는 NOT_RUN.
 - `globals.test.ts`가 새 `:root` 변수를 막는지: UNKNOWN.
 - 영어 화면 sr-only 문구 범위: UNKNOWN.
 - `src/components/common/EmptyState.tsx` 다른 사용처 7개 파일의 교체 영향: UNKNOWN.
 - 디자인 토큰(`type-content-title`, `bg-card`, `rounded-card`)의 Carelog Theme 존재: 이 문서에서 확인 안 함.
 - 3번째 빈 상태(초안의 L381): 해당 파일에 없다. 다른 컴포넌트에 있는지는 확인 안 함.
-- `design-foundation-drift.test.ts` 실패(임시 사본 관측 1건 실패): 실행 결과는 NOT_RUN(제품 origin/dev 재실행 안 함).
+- `design-foundation-drift.test.ts` 실패: 원인 확인됨. 0.3.0으로 버전만 올리면 lock 버전 고정 1건이 실패한다. 제품 lock과 `card.tsx` 1행을 함께 고치면 통과한다(임시 사본). 제품 저장소 재실행은 NOT_RUN이다.
+- `CustomerDetailRecovery.integration.test.tsx` 포커스 테스트: 다른 작업과 겹쳐 돌 때 1회 실패했다. 그 파일만 5회, 전체 1회 재실행은 통과했다. 원인 UNKNOWN(부하에 따른 간헐 실패로 보임).
 
 ## 14. 근거 (저장소 기준)
 
@@ -216,5 +224,5 @@
 - carelog-fe `src/styles/globals.css` (`origin/dev`): `--control-h` 44px(28행), `--layout-control-height` 없음.
 - carelog-fe `src/components/ui/card.tsx`, 레포 루트 `design-foundation.lock.json`, `src/components/ui/design-foundation-drift.test.ts`: 0.1.0 고정과 lock 구조 확인(코드 읽기).
 - carelog-fe `e2e/customer-lifecycle.spec.ts` (`origin/dev` `26765da`, 2026-12-22 재확인): 고객 0명 테스트 207~222, `data-schedule-first-customer-cta` href 검사 215~217, 클릭·URL 검사 219~220.
-- design-system `packages/react-ui` (`origin/main`): `package.json` 0.3.0, `CHANGELOG.md` 0.3.0 "게시 후보, 작성 시점 기준 미게시", `src/components/state-view.tsx`의 href·render·secondaryAction 규칙.
-- 레지스트리(2026-12-22 조회): 0.1.0·0.2.0만. 0.3.0 미게시.
+- design-system `packages/react-ui` (`origin/main`): `package.json` 0.3.0, `CHANGELOG.md` 0.3.0 항목(main 문구에 '게시 후보' 표현이 남아 있다), `src/components/state-view.tsx`의 href·render·secondaryAction 규칙.
+- 레지스트리(2026-12-22 확인): 0.3.0 게시됨(실행 50978969771, integrity §4).

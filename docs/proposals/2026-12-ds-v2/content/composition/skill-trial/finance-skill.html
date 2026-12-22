@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>판단 기록 작성 · AI 투자 체크리스트</title>
+<style>
+@font-face { font-family: "Pretendard Variable"; src: url("../../responsive/PretendardVariable.woff2") format("woff2"); font-weight: 45 920; }
+
+:root {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px;
+  --space-24: 24px; --space-32: 32px; --space-40: 40px; --space-48: 48px;
+    --radius-badge: 6px; --radius-control: 10px; --radius-inset: 12px; --radius-card: 16px; --radius-sheet: 24px; --radius-full: 999px;
+  --touch-min: 44px;
+  --rail-width: 3px;
+    --motion-duration-short: 120ms; --motion-duration-medium: 200ms; --motion-duration-long: 280ms;
+}
+
+[data-mode="light"] {
+  --color-bg-page: #f2f4f6;
+  --color-surface-card: #ffffff;
+  --color-surface-inset: #f2f4f6;
+  --color-surface-control: #e9ecef;
+  --color-surface-overlay: #ffffff;
+  --color-scrim: rgba(15, 17, 20, 0.52);
+  --color-text-strong: #191f28;
+  --color-text-body: #333d4b;
+  --color-text-secondary: #4e5968;
+  --color-text-tertiary: #5b6673;
+  --color-text-disabled: #8b95a1;
+  --color-line-divider: #e5e8eb;
+  --color-line-border: #d1d6db;
+  --color-decor-sheet-back: #d1d6db; --color-decor-sheet-mid: #f2f4f6; --color-decor-sheet-front: #e9ecef;
+  --color-line-control: #78838f;
+  --color-status-success-fg: #0a6b3b; --color-status-success-bg: #e5f4ec;
+  --color-status-warning-fg: #8a4a00; --color-status-warning-bg: #fff1d6;
+  --color-status-danger-fg: #c42336;  --color-status-danger-bg: #fdebed; --color-status-danger-solid: #c42336; --color-status-danger-on-solid: #ffffff;
+  --color-status-conflict-fg: #6b3fb4; --color-status-conflict-bg: #f0eafb;
+  --color-status-info-fg: #2a4f86;    --color-status-info-bg: #e9eff8;
+  --color-status-neutral-fg: #4e5968; --color-status-neutral-bg: #e9ecef;
+  --shadow-overlay: 0 8px 28px rgba(15, 17, 20, 0.16);
+  color-scheme: light;
+}
+[data-mode="dark"] {
+  --color-bg-page: #0f1114;
+  --color-surface-card: #1a1d21;
+  --color-surface-inset: #22262b;
+  --color-surface-control: #2a2f35;
+  --color-surface-overlay: #22262b;
+  --color-scrim: rgba(0, 0, 0, 0.64);
+  --color-text-strong: #f2f4f6;
+  --color-text-body: #d1d6db;
+  --color-text-secondary: #b4bcc5;
+  --color-text-tertiary: #98a2ad;
+  --color-text-disabled: #6b7580;
+  --color-line-divider: #2a2f35;
+  --color-line-border: #3a4048;
+  --color-decor-sheet-back: #2a2f35; --color-decor-sheet-mid: #3a4048; --color-decor-sheet-front: #48505a;
+  --color-line-control: #7f8995;
+  --color-status-success-fg: #5fd08f; --color-status-success-bg: #12301f;
+  --color-status-warning-fg: #f0b44c; --color-status-warning-bg: #33260c;
+  --color-status-danger-fg: #ff8a95;  --color-status-danger-bg: #3a1519; --color-status-danger-solid: #ff7a87; --color-status-danger-on-solid: #1a0508;
+  --color-status-conflict-fg: #b79cf0; --color-status-conflict-bg: #261a40;
+  --color-status-info-fg: #8fb2ea;    --color-status-info-bg: #172538;
+  --color-status-neutral-fg: #b4bcc5; --color-status-neutral-bg: #2a2f35;
+  --shadow-overlay: 0 8px 28px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+[data-product="finance"][data-mode="light"]   { --color-brand-strong: #1d64d8; --color-brand-deep: #174fb0; --color-brand-subtle: #e8f0fd; --color-brand-on-strong: #ffffff; }
+[data-product="finance"][data-mode="dark"]    { --color-brand-strong: #4f95ff; --color-brand-deep: #9cc2ff; --color-brand-subtle: #172a4d; --color-brand-on-strong: #0b1220; }
+[data-product] { --color-focus: var(--color-brand-strong); }
+
+[data-density="comfortable"] {
+  --type-page-title-weight: 700; --type-page-title-tracking: -0.48px; --type-section-title-weight: 700; --type-section-title-tracking: -0.18px; --type-content-title-weight: 600; --type-content-title-tracking: 0px; --type-key-value-weight: 700; --type-key-value-tracking: -0.22px; --type-body-weight: 400; --type-body-tracking: 0px; --type-reading-weight: 400; --type-reading-tracking: 0px; --type-supporting-weight: 400; --type-supporting-tracking: 0px; --type-meta-weight: 400; --type-meta-tracking: 0px; --type-label-weight: 600; --type-label-tracking: 0px;
+  --type-page-title-size: 24px; --type-page-title-line: 32px;
+  --type-section-title-size: 18px; --type-section-title-line: 26px;
+  --type-content-title-size: 16px; --type-content-title-line: 24px;
+  --type-key-value-size: 22px; --type-key-value-line: 30px;
+  --type-body-size: 15px; --type-body-line: 24px;
+  --type-reading-size: 16px; --type-reading-line: 27px;
+  --type-supporting-size: 14px; --type-supporting-line: 20px;
+  --type-meta-size: 13px; --type-meta-line: 18px;
+  --type-label-size: 13px; --type-label-line: 18px;
+  --layout-page-gutter: 16px; --layout-section-gap: 40px; --layout-title-gap: 12px;
+  --layout-card-padding: 20px; --layout-group-gap: 20px; --layout-item-gap: 8px;
+  --control-height: 48px; --control-height-small: 36px; --list-row-min: 56px;
+}
+
+*{box-sizing:border-box}
+html{scroll-padding-bottom:128px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg-page);color:var(--color-text-body);font-family:var(--font-sans);font-size:var(--type-body-size);line-height:var(--type-body-line);word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,p,fieldset,legend{margin:0;padding:0;border:0;min-width:0}
+input,textarea,button{font:inherit;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.t-page-title{font-size:var(--type-page-title-size);line-height:var(--type-page-title-line);font-weight:var(--type-page-title-weight);letter-spacing:var(--type-page-title-tracking);color:var(--color-text-strong)}
+.t-content-title{display:block;font-size:var(--type-content-title-size);line-height:var(--type-content-title-line);font-weight:var(--type-content-title-weight);color:var(--color-text-strong)}
+.t-supporting,.t-meta{text-wrap:pretty}
+.t-supporting{font-size:var(--type-supporting-size);line-height:var(--type-supporting-line);color:var(--color-text-secondary)}
+.t-meta{font-size:var(--type-meta-size);line-height:var(--type-meta-line);color:var(--color-text-tertiary)}
+
+.btn{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-height);padding:0 var(--space-20);border-radius:var(--radius-control);font-size:var(--type-content-title-size);line-height:var(--type-content-title-line);font-weight:600;white-space:nowrap}
+.btn--strong{background:var(--color-brand-strong);color:var(--color-brand-on-strong);width:100%}
+.btn--text,.btn--text-neutral{background:transparent;min-height:var(--touch-min);min-width:var(--touch-min);padding:0 var(--space-8);font-size:var(--type-body-size)}
+.btn--text{color:var(--color-brand-deep)}
+.btn--text-neutral{color:var(--color-text-secondary)}
+
+/* 제품 이동: 폰은 집중 작업이라 숨기고, 태블릿은 위, 넓은 화면은 옆 */
+.nav{display:none}
+.nav a{text-decoration:none}
+.brandmark{font-size:var(--type-content-title-size);line-height:var(--type-content-title-line);font-weight:700;color:var(--color-text-strong)}
+.navitem{display:flex;align-items:center;min-height:var(--touch-min);padding:0 var(--space-12);border-radius:var(--radius-control);font-weight:600;color:var(--color-text-secondary)}
+.navitem[aria-current]{background:var(--color-surface-card);color:var(--color-text-strong)}
+
+main{padding:0 var(--layout-page-gutter)}
+.head{display:grid;grid-template-columns:1fr auto;padding:var(--space-4) var(--space-4) var(--space-24)}
+.head .cancel{justify-self:start;margin-left:calc(-1*var(--space-8))}
+.head .type{margin-right:calc(-1*var(--space-8))}
+.head .title{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-8)}
+
+.record{display:flex;flex-direction:column;gap:var(--space-12)}
+.card{background:var(--color-surface-card);border-radius:var(--radius-card);padding:var(--space-24) var(--layout-card-padding);display:flex;flex-direction:column;gap:var(--space-32);min-width:0}
+.field{display:flex;flex-direction:column;gap:var(--space-12);min-width:0}
+.ask{display:flex;flex-direction:column;gap:var(--space-4)}
+fieldset .ask{margin-bottom:var(--space-12)}
+
+.input{display:block;width:100%;border:0;border-radius:var(--radius-control);background:var(--color-surface-card);box-shadow:inset 0 0 0 1px var(--color-line-control);padding:var(--space-12) var(--space-16);color:var(--color-text-strong)}
+.input::placeholder{color:var(--color-text-tertiary);opacity:1;font-weight:400}
+.subject{font-size:var(--type-section-title-size);line-height:var(--type-section-title-line);font-weight:var(--type-section-title-weight);letter-spacing:var(--type-section-title-tracking)}
+.reason{font-size:var(--type-reading-size);line-height:var(--type-reading-line);padding:var(--space-16);min-height:calc(var(--type-reading-line)*6 + var(--space-32));resize:vertical;field-sizing:content}
+.count{align-self:flex-end;margin-top:calc(-1*var(--space-4))}
+
+/* 하나만 고르기: 네이티브 radio를 그대로 쓴다 */
+.opts{display:grid;gap:var(--space-8)}
+.opt{position:relative;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--space-8);font-weight:500;color:var(--color-text-body);border-radius:var(--radius-control)}
+.opt:has(:checked){background:var(--color-brand-subtle);box-shadow:inset 0 0 0 2px var(--color-brand-strong);color:var(--color-brand-deep);font-weight:700}
+.opt:has(:focus-visible){outline:2px solid var(--color-focus);outline-offset:2px}
+.opt input{outline:0;margin:0;cursor:pointer;accent-color:var(--color-brand-strong)}
+.judge{grid-template-columns:repeat(4,minmax(0,1fr))}
+.judge .opt{min-height:var(--control-height);font-size:var(--type-content-title-size)}
+.judge .opt:not(:has(:checked)){box-shadow:inset 0 0 0 1px var(--color-line-control)}
+.judge input{appearance:none;flex:none;width:16px;height:16px;border-radius:var(--radius-full);box-shadow:inset 0 0 0 1px var(--color-line-control)}
+.judge input:checked{box-shadow:inset 0 0 0 5px var(--color-brand-strong)}
+.mood{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mood .opt{min-height:var(--touch-min);font-size:var(--type-supporting-size);background:var(--color-surface-inset);border-radius:var(--radius-full)}
+.mood .opt:has(:checked){background:var(--color-brand-subtle)}
+.mood input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+
+.when{margin-top:calc(-1*var(--space-4));display:flex;align-items:center;justify-content:space-between;gap:var(--space-12)}
+.when .btn{margin-right:calc(-1*var(--space-8))}
+.when time{margin-left:var(--space-4)}
+.now{color:var(--color-text-strong);font-weight:600}
+
+.save{position:sticky;bottom:0;display:flex;flex-direction:column;gap:var(--space-8);text-align:center;margin:0 calc(-1*var(--layout-page-gutter));padding:var(--space-12) var(--layout-page-gutter) calc(var(--space-12) + env(safe-area-inset-bottom,0px));background:var(--color-bg-page)}
+
+@media (max-width:359px){.judge{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:768px){
+ .phone-only{display:none}
+ .nav{display:flex;align-items:center;gap:var(--space-4);max-width:720px;margin:0 auto;padding:var(--space-12) var(--layout-page-gutter)}
+ .brandmark{margin-right:auto;padding-left:var(--space-4)}
+ main{max-width:720px;margin:0 auto}
+ .head{grid-template-columns:1fr auto auto;align-items:start;padding-top:var(--space-24)}
+ .head .title{grid-column:1;grid-row:1;margin:0}
+ .head .cancel,.head .type{margin:calc(-1*var(--space-4)) 0 0}
+ .head .type{margin-right:calc(-1*var(--space-8))}
+ .card{padding:var(--space-32)}
+}
+@media (min-width:1024px){
+ body{display:grid;grid-template-columns:220px minmax(0,1fr)}
+ .nav{position:sticky;top:0;height:100vh;margin:0;flex-direction:column;align-items:stretch;padding:var(--space-32) var(--space-12)}
+ .brandmark{margin:0;padding:0 var(--space-12) var(--space-24)}
+ main{width:100%;padding:var(--space-32) var(--space-32) var(--space-48)}
+ .head{padding-top:0}
+}
+@media (min-width:1180px){
+ main{max-width:1024px}
+ .record{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:var(--space-20);align-items:start}
+ .side{position:sticky;top:var(--space-32);display:flex;flex-direction:column;gap:var(--space-20)}
+ .side .card{padding:var(--space-24)}
+ .save{position:static;margin:0;padding:0}
+}
+@media (max-width:1179px){.side{display:contents}}
+</style></head>
+<body data-product="finance" data-mode="light" data-density="comfortable">
+<nav class="nav" aria-label="주요 이동"><span class="brandmark">AI 투자 체크리스트</span><a class="navitem" href="#">검토</a><a class="navitem" href="#" aria-current="page">저널</a></nav>
+<main>
+ <header class="head">
+  <button type="button" class="btn btn--text-neutral cancel">취소</button>
+  <button type="button" class="btn btn--text-neutral type">기록 유형 변경</button>
+  <div class="title"><p class="t-meta phone-only">AI 투자 체크리스트 · 저널</p><h1 class="t-page-title">판단 기록</h1><p class="t-supporting">어떤 판단을 했고 왜 그렇게 생각했는지 기록해요.</p></div>
+ </header>
+ <form class="record" novalidate onsubmit="return false">
+  <div class="card">
+   <div class="field">
+    <div class="ask"><label class="t-content-title" for="subject">대상</label><p class="t-supporting" id="subject-h">어떤 대상에 대한 판단인지 적어주세요.</p></div>
+    <input class="input subject" id="subject" name="subject" type="text" maxlength="120" required autocomplete="off" placeholder="종목명 또는 티커" aria-describedby="subject-h" value="가상전자 (예시)">
+   </div>
+   <fieldset role="radiogroup" aria-required="true" aria-labelledby="judge-l" aria-describedby="judge-h">
+    <div class="ask"><span class="t-content-title" id="judge-l">어떤 판단을 내렸나요?</span><p class="t-supporting" id="judge-h">추천이 아닌, 내가 내린 판단을 기록용으로 선택해주세요.</p></div>
+    <div class="opts judge"><label class="opt"><input type="radio" name="judge" value="관심" required>관심</label><label class="opt"><input type="radio" name="judge" value="관망" required checked>관망</label><label class="opt"><input type="radio" name="judge" value="매수" required>매수</label><label class="opt"><input type="radio" name="judge" value="매도" required>매도</label></div>
+   </fieldset>
+   <div class="field">
+    <div class="ask"><label class="t-content-title" for="reason">왜 그렇게 판단했나요?</label><p class="t-supporting" id="reason-h">확인한 사실, 해석한 내용, 아직 모르는 점을 함께 적으면 나중에 판단을 복기하기 쉬워요.</p></div>
+    <textarea class="input reason" id="reason" name="reason" required placeholder="이 시점에 이 행동을 한 이유를 적어보세요." aria-describedby="reason-h reason-c">반기 보고서에서 매출이 늘어난 것은 확인했다. 다만 늘어난 이유가 일회성 계약인지 아직 모른다. 다음 분기 자료를 보고 다시 판단하려고 지금은 지켜보기로 했다.</textarea>
+    <p class="t-meta count" id="reason-c">89 / 4000</p>
+   </div>
+  </div>
+  <div class="side">
+   <div class="card">
+    <fieldset role="radiogroup" aria-labelledby="mood-l" aria-describedby="mood-h">
+     <div class="ask"><span class="t-content-title" id="mood-l">판단 당시 상태는 어땠나요? (선택)</span><p class="t-supporting" id="mood-h">선택하지 않아도 돼요. 당시 상태를 하나만 선택할 수 있어요.</p></div>
+     <div class="opts mood"><label class="opt"><input type="radio" name="mood" value="FOMO">FOMO</label><label class="opt"><input type="radio" name="mood" value="불안">불안</label><label class="opt"><input type="radio" name="mood" value="확신">확신</label><label class="opt"><input type="radio" name="mood" value="관망">관망</label><label class="opt"><input type="radio" name="mood" value="혼란" checked>혼란</label><label class="opt"><input type="radio" name="mood" value="선택 안 함">선택 안 함</label></div>
+    </fieldset>
+    <div role="group" aria-labelledby="when-l" aria-describedby="when-h">
+     <span class="t-content-title" id="when-l">기록 시점</span>
+     <div class="when"><p><span class="now">방금 전</span> <time class="t-meta" datetime="2026-12-22T14:30">2026. 12. 22. 14:30</time></p><button type="button" class="btn btn--text" aria-label="기록 시점 변경">변경</button></div>
+     <p class="t-supporting" id="when-h">시간대 변환 없이 입력한 현지 시각으로 기록해요.</p>
+    </div>
+   </div>
+   <div class="save"><p class="t-meta" id="save-h">기록 저장을 선택하면 기록이 실제로 저장돼요.</p><button type="submit" class="btn btn--strong" aria-describedby="save-h">기록 저장</button></div>
+  </div>
+ </form>
+</main>
+<script>const r=document.getElementById('reason'),c=document.getElementById('reason-c');r.addEventListener('input',()=>{c.textContent=[...r.value].length+' / 4000'})</script>
+</body></html>
