@@ -47,6 +47,8 @@ h1{font-size:24px;line-height:32px;font-weight:700;color:var(--color-text-strong
 
 /* 상태 라벨: 색 1종(중립). 상태 뜻은 글자로만 전달 */
 .badge{display:inline-flex;align-items:center;padding:0 8px;min-height:20px;border-radius:var(--radius-badge);font-size:13px;line-height:18px;font-weight:600;background:var(--color-status-neutral-bg);color:var(--color-status-neutral-fg);white-space:nowrap}
+/* 확인 항목 상태: 색은 중립 1종. "확인함"은 기호·굵기·테두리로 구분 */
+.badge.done{background:#fff;color:var(--color-text-strong);border:1px solid var(--color-text-strong);font-weight:700}
 
 /* 상세: 컨테이너 1개. 안쪽 회색 칸 없이 구분선으로 묶음 */
 .detail{background:var(--color-surface-card);border-radius:var(--radius-card);padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -64,7 +66,14 @@ h1{font-size:24px;line-height:32px;font-weight:700;color:var(--color-text-strong
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--layout-control-height);padding:0 20px;border-radius:var(--radius-control);font-size:16px;line-height:24px;font-weight:600;width:100%}
 .btn.primary{background:var(--color-brand-strong);color:var(--color-brand-on-strong)}
 .notice{font-size:13px;line-height:18px;color:var(--color-text-tertiary)}
-.back{display:inline-flex;align-items:center;min-height:48px;font-size:14px;line-height:20px;color:var(--color-text-secondary);text-decoration:underline;align-self:flex-start}
+.back{display:none;align-items:center;min-height:48px;font-size:14px;line-height:20px;color:var(--color-text-secondary);text-decoration:underline;align-self:flex-start}
+/* 375 상세 상태: 목록 제목·건수 숨김, 뒤로 가기는 카드 밖 맨 위 */
+body:has(#detail:target) .back{display:inline-flex;min-height:32px}
+body:has(#detail:target) .head{display:none}
+body:has(#detail:target) .dhead h2{font-size:24px;line-height:32px}
+/* 375 목록 상태: 상세가 안 보이므로 선택 선 제거 */
+body:not(:has(#detail:target)) .row[aria-current="true"]{box-shadow:none}
+@media (min-width:1024px){body:not(:has(#detail:target)) .row[aria-current="true"]{box-shadow:inset 3px 0 0 var(--color-brand-strong)}}
 
 /* 375 등 좁은 폭: 목록 화면 → 상세 화면 두 상태. #detail 해시가 정적 전환(라우팅 구현 아님) */
 .detail{display:none}
@@ -100,8 +109,8 @@ body:has(#detail:target) .detail{display:flex}
         <li><a class="row" href="#detail"><span class="top"><span class="meta">2026. 11. 12.</span><span class="badge">실행함</span></span><span class="ttl">예시 지수 ETF 적립 금액을 그대로 유지한다</span></a></li>
       </ol>
     </nav>
+    <a class="back" href="#">← 기록 목록으로</a>
     <article class="detail" id="detail" data-region="detail" aria-label="선택한 기록">
-      <a class="back" href="#">기록 목록으로</a>
       <div class="dhead">
         <div class="top"><span class="meta">2026. 12. 18. 기록</span><span class="badge">보류</span></div>
         <h2>예시 반도체 ETF 추가 매수는 분기 실적 확인 뒤로 미룬다</h2>
@@ -114,9 +123,9 @@ body:has(#detail:target) .detail{display:flex}
       <div class="block">
         <h3 class="label">확인 항목 3개 중 1개 확인함</h3>
         <ul class="checks">
-          <li><span class="q">처음 세운 매수 기준을 다시 읽었는가</span><span class="badge">확인함</span><span class="a">기준 메모를 다시 읽고 위 근거에 옮겨 적음</span></li>
-          <li><span class="q">이번 분기 실적 수치를 확인했는가</span><span class="badge">아직 모름</span><span class="a">발표 전이라 확인하지 못함</span></li>
-          <li><span class="q">전체 자산에서 차지하는 비중을 계산했는가</span><span class="badge">아직 모름</span><span class="a">계산하지 않음</span></li>
+          <li><span class="q">처음 세운 매수 기준을 다시 읽었는가</span><span class="badge done">✓ 확인함</span><span class="a">기준 메모를 다시 읽고 위 근거에 옮겨 적음</span></li>
+          <li><span class="q">이번 분기 실적 수치를 확인했는가</span><span class="badge">– 아직 모름</span><span class="a">발표 전이라 확인하지 못함</span></li>
+          <li><span class="q">전체 자산에서 차지하는 비중을 계산했는가</span><span class="badge">– 아직 모름</span><span class="a">계산하지 않음</span></li>
         </ul>
       </div>
       <p class="notice">매수·매도 추천이나 수익률 예측을 제공하지 않습니다.</p>

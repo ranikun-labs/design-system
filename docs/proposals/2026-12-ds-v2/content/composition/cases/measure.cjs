@@ -16,6 +16,8 @@ const CASES = [
     { tag: '375-detail', w: 375, h: 812, hash: '#detail' }], primary: '.btn.primary' },
   { id: 'devai-landing-before', file: 'devai-landing-before.html', states: [{ tag: '1280', w: 1280, h: 800 }, { tag: '375', w: 375, h: 812 }], primary: '.btn-brand-g' },
   { id: 'devai-landing-after', file: 'devai-landing-after.html', states: [{ tag: '1280', w: 1280, h: 800 }, { tag: '375', w: 375, h: 812 }], primary: '.btn-primary' },
+  // 2차 안(2026-12-22): 2배율 스크린샷. 측정값은 같은 규칙으로 계산
+  { id: 'devai-landing-after-v2', file: 'devai-landing-after-v2.html', states: [{ tag: '1280', w: 1280, h: 800, dpr: 2 }, { tag: '375', w: 375, h: 812, dpr: 2 }], primary: '.btn-primary' },
 ];
 
 // 브라우저 안에서 실행되는 측정 함수
@@ -62,11 +64,11 @@ const probe = (primarySel) => {
 
 (async () => {
   const browser = await chromium.launch();
-  const out = { measuredAt: 'run', engine: 'chromium', note: '보조 지표. 수치 개선 = 시각 품질 통과 아님. 사람 시각 검수 NOT_RUN.', cases: {} };
+  const out = { measuredAt: new Date().toISOString(), engine: 'chromium', note: '보조 지표. 수치 개선 = 시각 품질 통과 아님. 사람 시각 검수 NOT_RUN.', cases: {} };
   for (const c of CASES) {
     out.cases[c.id] = {};
     for (const st of c.states) {
-      const page = await browser.newPage({ viewport: { width: st.w, height: st.h } });
+      const page = await browser.newPage({ viewport: { width: st.w, height: st.h }, deviceScaleFactor: st.dpr || 1 });
       const consoleErrors = []; const external = []; const failed = [];
       page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
       page.on('pageerror', (e) => consoleErrors.push(String(e.message || e)));

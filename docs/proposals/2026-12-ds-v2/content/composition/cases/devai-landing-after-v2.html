@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev AI 랜딩 첫 화면 · 2차 안 · 후보 사례 (예시, 정본 아님, 미승인)</title>
+<style>
+/* 색: pilots/devai-candidate/theme.devai.light.candidate.css 후보 값만 정적 사본으로 쓴다(미승인 후보, 정본 아님).
+   paper #f6f6f1 · green #216247 · deep #162e25 · lime #e0f4a5 · ink #172520 · muted #53645c · line #dce3dc
+   새 토큰·새 규칙·새 장식 없음. 면 위 글자·구분선은 paper 색의 투명도로만 만든다(토큰 아님). */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#f6f6f1;color:#172520;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;font-size:15px;line-height:24px;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+.screen{max-width:1024px;margin:0 auto;padding:16px 16px 40px}
+@media (min-width:1024px){.screen{padding:0 32px 48px}}
+
+/* 이름줄: 현행 메뉴 구조 유지. 상단 CTA는 두지 않음(주 행동을 하나로) */
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:16px}
+.mark{font-size:17px;line-height:24px;font-weight:800;color:#172520;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:16px;font-size:13px;line-height:18px;color:#53645c;white-space:nowrap}
+.login{display:inline-flex;align-items:center;gap:6px}
+.soon{display:inline-flex;align-items:center;min-height:20px;font-size:12px;line-height:16px;color:#53645c;border:1px solid #dce3dc;border-radius:999px;padding:0 8px}
+@media (min-width:1024px){.menu{font-size:15px;line-height:22px;gap:24px}.soon{font-size:13px;line-height:18px}}
+
+/* 머리 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:24px}
+@media (min-width:1024px){.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:40px}}
+.copy{display:flex;flex-direction:column;align-items:flex-start}
+/* Lime은 이 면 하나로만 쓴다(글자로 쓰지 않음) */
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 12px;border-radius:999px;background:#e0f4a5;color:#162e25;font-size:13px;line-height:18px;font-weight:700;white-space:nowrap}
+h1{margin-top:16px;font-size:30px;line-height:38px;font-weight:800;letter-spacing:-0.02em;color:#172520}
+h1 .nw{white-space:nowrap}
+@media (min-width:1024px){h1{font-size:52px;line-height:60px}}
+.lead{margin-top:16px;font-size:16px;line-height:26px;color:#172520;text-wrap:pretty}
+@media (min-width:1024px){.lead{font-size:18px;line-height:28px}}
+
+/* 주 행동 1개(채운 면), 보조는 외곽선. 신청은 준비 중이라 주 행동을 가이드로 둔다 */
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:24px;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:999px;font-size:15px;line-height:22px;font-weight:700;text-align:center;text-decoration:none;white-space:nowrap}
+.btn-primary{background:#216247;color:#f6f6f1}
+.btn-secondary{background:transparent;color:#172520;border:1px solid #53645c}
+.help{margin-top:12px;font-size:13px;line-height:20px;color:#53645c;text-wrap:pretty}
+.status{margin-top:12px;font-size:13px;line-height:20px;color:#53645c}
+@media (min-width:1024px){.actions{flex-direction:row;flex-wrap:wrap;width:auto}.btn{min-width:172px}}
+
+/* 증거 면: 이 화면에서 가장 기억에 남는 한 곳. 안에는 글과 구분선만(카드·알약·번호 없음) */
+.face{background:#162e25;color:#f6f6f1;border-radius:16px;padding:24px}
+@media (min-width:1024px){.face{padding:28px 32px}}
+.face li:last-child{padding-bottom:0}
+.face-tag{font-size:13px;line-height:18px;color:#f6f6f1;opacity:.78}
+.face-q{margin-top:12px;font-size:18px;line-height:28px;font-weight:700;color:#f6f6f1;text-wrap:balance}
+.face ol{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid rgba(246,246,241,.2)}
+.face li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(246,246,241,.2)}
+.face li:last-child{border-bottom:0}
+.face .n{flex:none;font-size:15px;line-height:24px;font-weight:700;color:#f6f6f1;min-width:16px}
+.face .v{font-size:15px;line-height:24px;color:#f6f6f1}
+
+/* 아래 구역: 업무 예시는 카드 3장이 아니라 세로 구분선만 둔 가벼운 구분 */
+.zone{margin-top:48px}
+@media (min-width:1024px){.zone{margin-top:56px}}
+.zone-title{font-size:22px;line-height:30px;font-weight:700;color:#172520}
+@media (min-width:1024px){.zone-title{font-size:24px;line-height:32px}}
+.zone-tag{margin-top:4px;font-size:13px;line-height:18px;color:#53645c}
+.zone-list{display:grid;grid-template-columns:minmax(0,1fr);margin-top:16px}
+.zone-list li{padding:16px 0;border-top:1px solid #dce3dc}
+.zone-list li:first-child{border-top:0;padding-top:0}
+.zone-list .tag{font-size:13px;line-height:18px;font-weight:700;color:#216247}
+.zone-list .t{margin-top:4px;font-size:16px;line-height:24px;font-weight:700;color:#172520}
+.zone-list .q{margin-top:4px;font-size:15px;line-height:24px;color:#53645c;text-wrap:balance}
+@media (min-width:1024px){
+  .zone-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zone-list li{padding:0 24px;border-top:0;border-left:1px solid #dce3dc}
+  .zone-list li:first-child{padding-left:0;border-left:0}
+}
+
+/* 베타 안내: 가입·검증 범위 사실을 아래에 옮김. 행동 버튼 없음 */
+.beta{margin-top:40px;padding-top:24px;border-top:1px solid #dce3dc}
+.beta .beta-title{font-size:16px;line-height:24px;font-weight:700;color:#172520}
+.beta p{margin-top:4px;font-size:15px;line-height:24px;color:#53645c;text-wrap:pretty}
+.foot{margin-top:32px;padding-top:16px;border-top:1px solid #dce3dc;font-size:13px;line-height:20px;color:#53645c}
+</style>
+</head>
+<body>
+<main class="screen" aria-label="Dev AI 랜딩 첫 화면 2차 안(예시, 미승인)">
+  <header class="nav">
+    <span class="mark">Dev AI</span>
+    <nav class="menu" aria-label="주요 메뉴">
+      <span>사용 가이드</span>
+      <span>AI 연결</span>
+      <span class="login">로그인<span class="soon">준비 중</span></span>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="copy">
+      <span class="badge">무료 Open Beta</span>
+      <h1><span class="nw">AI와 일하는 방법을,</span><br><span class="nw">더 명확하게.</span></h1>
+      <p class="lead">Dev AI는 평소 쓰는 AI에 업무 지식, 진행 절차, 확인 기준을 연결해요.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#guide">사용 가이드 보기</a>
+        <a class="btn btn-secondary" href="#apply">베타 신청 안내</a>
+      </div>
+      <p class="status">베타 신청 안내: 신청 접수 준비 중</p>
+    </div>
+
+    <section class="face" aria-label="Dev AI 사용 장면(예시)">
+      <p class="face-tag">예시 · 실제 AI 응답 아님</p>
+      <p class="face-q">“이번 작업을 어떤 순서로 진행하면 좋을까?”</p>
+      <ol>
+        <li><span class="n">1</span><span class="v">목표와 필요한 자료 확인</span></li>
+        <li><span class="n">2</span><span class="v">작업 순서와 확인 항목 정리</span></li>
+        <li><span class="n">3</span><span class="v">완료 기준에 맞춰 결과 점검</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="zone" aria-label="실제 업무 예시(예시)">
+    <h2 class="zone-title">실제 업무에서는 이렇게 써요</h2>
+    <p class="zone-tag">예시 화면 · 실제 AI 응답 아님</p>
+    <ul class="zone-list">
+      <li><p class="tag">보고서 정리</p><p class="t">결론과 핵심부터 정리하기</p><p class="q">“이 보고서를 결론과 핵심부터 정리해 줘.”</p></li>
+      <li><p class="tag">문서 작성</p><p class="t">읽기 쉬운 한국어로 다듬기</p><p class="q">“이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘.”</p></li>
+      <li><p class="tag">개발 착수</p><p class="t">구현 전에 확인할 것</p><p class="q">“이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.”</p></li>
+    </ul>
+  </section>
+
+  <section class="beta" aria-label="베타 안내">
+    <p class="beta-title">Open Beta는 개발자 중심이에요</p>
+    <p>운영자 승인 없이 이메일 인증 후 이용하는 방식이에요. 가입·로그인은 열리는 대로 안내드릴게요. 연결은 Claude를 먼저 검증하고, 다른 AI는 연결 검증 예정이에요.</p>
+  </section>
+
+  <p class="foot">Dev AI는 업무 방법을 확인하고 안내하며, 실제 작업은 연결한 AI가 수행한다.</p>
+</main>
+</body>
+</html>
