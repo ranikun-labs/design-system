@@ -122,12 +122,12 @@
 
 ### 6.1 진행 표시·취소 패턴
 
-- 결론: 진행 표시와 취소의 공식 근거는 **있다**. 외부 인증을 취소했을 때 "이전 상태로 되돌린다"는 화면 표준은 **찾지 못했다**. §2.3 BP-03의 처리는 아래 취소 원칙을 빌려 온 제품 결정이다.
+- 결론: 진행 표시와 취소의 공식 근거는 **있다**. 외부 인증을 취소했을 때 "이전 상태로 되돌린다"는 화면 표준은 **찾지 못했다**. §2.3 BP-03의 처리는 아래 취소 원칙을 빌려 온 가상 예시이며, 확정은 제품 결정이다.
 
 | 근거 | 요지 | 확인 |
 |---|---|---|
 | [Apple HIG, Progress indicators](https://developer.apple.com/design/human-interface-guidelines/progress-indicators) | 가능하면 남은 정도가 보이는 표시를 쓴다. 부작용 없이 멈출 수 있으면 취소 버튼을 둔다. 취소로 잃는 것이 있으면 알린다 | 원문 확인(같은 문서의 공개 JSON 본문) |
-| [Microsoft, Progress Bars](https://learn.microsoft.com/en-us/windows/win32/uxguide/progress-bars) | 이전 상태로 돌아가면 "취소", 일부 결과가 남으면 "중지"로 부른다. 몇 초 넘게 걸리면 멈추는 버튼을 둔다 | 원문 확인. Windows 7 기준이며 갱신되지 않았다고 문서가 밝힌다 |
+| [Microsoft, Progress Bars](https://learn.microsoft.com/en-us/windows/win32/uxguide/progress-bars) | 이전 상태로 돌아가면 "취소", 일부 결과가 남으면 "중지"로 부른다. 몇 초 넘게 걸리면 멈추는 버튼을 둔다 | 원문 확인(modal 진행 표시 기준). Windows 7 기준이며 갱신되지 않았다고 문서가 밝힌다 |
 | [W3C, Understanding 4.1.3 Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html) | 진행 상황도 상태 메시지다. 초점을 옮기지 않고 보조기기에 알린다 | 원문 확인(해설 문서) |
 | [RFC 6749 §4.1.2.1](https://www.rfc-editor.org/rfc/rfc6749.html) | 사용자가 인증을 거부하면 `access_denied`로 돌아온다. 이 절에 그 뒤 화면 처리는 없다 | 원문 확인(해당 절) |
 | [Material 3, Progress indicators](https://m3.material.io/components/progress-indicators/guidelines) | 근거로 쓰지 않는다 | 원문 미확인(본문이 열리지 않음) |
