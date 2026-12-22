@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dev AI 랜딩 첫 화면 · 3차 후보 (후보, 시각 승인 전, 정본 아님)</title>
 <style>
-/* 색: 후보 값만 쓴다(미승인). paper #f6f6f1 · green #216247 · deep #162e25 · lime #e0f4a5 · ink #172520 · muted #53645c · line #dce3dc · 상태 주황 #8a4b12
-   새 색·토큰·그라디언트·일러스트·아이콘·모션·외부 폰트 없음. 면 위 글자와 구분선은 paper 색 투명도로만 만든다. */
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:#f6f6f1;color:#172520;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;font-size:15px;line-height:24px;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
@@ -14,69 +12,55 @@ h1,h2,h3,p,ul,li,ol{margin:0;padding:0}
 ul,ol{list-style:none}
 .screen{max-width:1024px;margin:0 auto;padding:16px 16px 40px}
 @media (min-width:1024px){.screen{padding:0 32px 48px}}
-
-/* 이름줄: 현행 메뉴 구조 유지 */
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:16px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:56px;gap:8px 16px}
 .mark{font-size:17px;line-height:24px;font-weight:800;color:#172520;white-space:nowrap}
-.menu{display:flex;align-items:center;gap:16px;font-size:13px;line-height:18px;color:#53645c;white-space:nowrap}
+.menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13px;line-height:18px;color:#53645c}
 .login{display:inline-flex;align-items:center;gap:6px}
 .soon{display:inline-flex;align-items:center;min-height:20px;font-size:12px;line-height:16px;color:#53645c;border:1px solid #dce3dc;border-radius:999px;padding:0 8px}
 @media (min-width:1024px){.menu{font-size:15px;line-height:22px;gap:24px}.soon{font-size:13px;line-height:18px}}
-
-/* 머리: 모바일은 한 열, 데스크톱은 글 쪽을 넓게 */
 .hero{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:24px}
-@media (min-width:1024px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:48px}}
+@media (min-width:1024px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px;align-items:center;margin-top:48px}}
 .copy{display:flex;flex-direction:column;align-items:flex-start}
-/* Lime은 Badge 면 하나에만 쓴다 */
-.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 12px;border-radius:999px;background:#e0f4a5;color:#162e25;font-size:13px;line-height:18px;font-weight:700;white-space:nowrap}
-h1{margin-top:16px;font-size:32px;line-height:40px;font-weight:800;letter-spacing:-0.02em;color:#172520}
-h1 .nw{white-space:nowrap}
+.badge{font-size:14px;line-height:20px;font-weight:700;color:#216247}
+h1{margin-top:12px;font-size:32px;line-height:40px;font-weight:800;letter-spacing:-0.02em;color:#172520}
+@media (min-width:1024px){h1 .nw{white-space:nowrap}}
 @media (min-width:1024px){h1{font-size:56px;line-height:64px}}
-.lead{margin-top:16px;font-size:16px;line-height:26px;color:#172520;text-wrap:pretty}
+.lead{margin-top:16px;font-size:16px;line-height:26px;text-wrap:pretty}
 @media (min-width:1024px){.lead{font-size:18px;line-height:28px}}
-
-/* 주 행동 1개(채운 면), 보조는 외곽선 */
 .actions{display:flex;flex-direction:column;gap:8px;margin-top:24px;width:100%}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:999px;font-size:15px;line-height:22px;font-weight:700;text-align:center;text-decoration:none;white-space:nowrap}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 20px;border-radius:999px;font-size:15px;line-height:22px;font-weight:700;text-decoration:none;white-space:nowrap}
 .btn-primary{background:#216247;color:#f6f6f1}
-.btn-secondary{background:transparent;color:#172520;border:1px solid #53645c}
-.status{margin-top:12px;font-size:15px;line-height:22px;font-weight:700;color:#8a4b12}
-@media (min-width:1024px){.actions{flex-direction:row;flex-wrap:wrap;width:auto}.btn{min-width:172px}}
-
-/* 짙은 면 = 제품이 하는 일의 순서. 위에 부탁 문장(주인공), 아래 세 줄은 "절차 → 확인 기준" 쌍 */
-.face{background:#162e25;color:#f6f6f1;border-radius:16px;padding:24px}
-@media (min-width:1024px){.face{padding:32px}}
-.face-tag{font-size:13px;line-height:18px;color:#f6f6f1;opacity:.78}
-.face-ask{margin-top:12px;font-size:20px;line-height:30px;font-weight:700;color:#f6f6f1;text-wrap:balance}
-@media (min-width:1024px){.face-ask{font-size:24px;line-height:34px}}
-.face-cap{margin-top:8px;font-size:13px;line-height:20px;color:#f6f6f1;opacity:.78}
-.face-steps{margin-top:20px;border-top:1px solid rgba(246,246,241,.2)}
-.face-steps li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 0;border-bottom:1px solid rgba(246,246,241,.2)}
-.face-steps li:last-child{border-bottom:0;padding-bottom:0}
-.face-steps .step{font-size:16px;line-height:24px;font-weight:700;color:#f6f6f1}
-.face-steps .check{font-size:14px;line-height:22px;color:#f6f6f1;opacity:.82}
-
-/* 업무 예시: 부탁 문장이 주인공(18px 굵게), 제목은 작은 라벨 */
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:12px;font-size:14px;line-height:22px}
+.sub a{color:#216247;font-weight:700;text-decoration:underline}
+.status{color:#8a4b12;font-weight:700}
+@media (min-width:1024px){.actions{flex-direction:row;width:auto}.btn{min-width:172px}}
+/* 내 말(라임) 면이 짙은 면 위쪽 가장자리에 겹친다 */
+.stack{position:relative;display:flex;flex-direction:column}
+.ask{position:relative;z-index:1;align-self:flex-start;max-width:100%;background:#e0f4a5;color:#172520;border-radius:16px;padding:16px 20px;margin-bottom:-28px;font-size:22px;line-height:32px;font-weight:800;text-wrap:balance}
+@media (min-width:1024px){.ask{font-size:28px;line-height:38px;padding:20px 28px;margin-bottom:-32px}}
+.face{background:#162e25;color:#f6f6f1;border-radius:16px;padding:44px 20px 24px;margin-left:-16px;margin-right:-16px;border-radius:0}
+@media (min-width:1024px){.face{margin-left:0;margin-right:0;border-radius:16px;padding:48px 32px 28px}}
+.face-tag{font-size:13px;line-height:18px;opacity:.78}
+.face ol{margin-top:20px;display:grid;gap:20px}
+.face li{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;column-gap:16px}
+.face .n{font-size:32px;line-height:36px;font-weight:800}
+.face .v{font-size:18px;line-height:26px;font-weight:700}
+@media (min-width:1024px){.face .n{font-size:40px;line-height:44px}.face .v{font-size:20px;line-height:28px}}
 .zone{margin-top:56px}
-@media (min-width:1024px){.zone{margin-top:72px}}
-.zone-title{font-size:24px;line-height:32px;font-weight:700;color:#172520}
-@media (min-width:1024px){.zone-title{font-size:28px;line-height:36px}}
+.zone-title{font-size:20px;line-height:28px;font-weight:700}
 .zone-tag{margin-top:4px;font-size:13px;line-height:18px;color:#53645c}
-.zone-list{display:grid;grid-template-columns:minmax(0,1fr);margin-top:20px}
-.zone-list li{padding:20px 0;border-top:1px solid #dce3dc}
+.zone-list{margin-top:16px}
+.zone-list li{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0;border-top:1px solid #dce3dc}
 .zone-list li:first-child{border-top:0;padding-top:0}
 .zone-list .tag{font-size:13px;line-height:18px;font-weight:700;color:#216247}
-.zone-list .q{margin-top:8px;font-size:18px;line-height:28px;font-weight:700;color:#172520;text-wrap:balance}
-.zone-list .t{margin-top:8px;font-size:14px;line-height:22px;color:#53645c}
+.zone-list .q{font-size:21px;line-height:30px;font-weight:700;text-wrap:balance}
 @media (min-width:1024px){
-  .zone-list{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .zone-list li{padding:0 28px;border-top:0;border-left:1px solid #dce3dc}
-  .zone-list li:first-child{padding-left:0;border-left:0}
+  .zone-list li{grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:baseline}
+  .zone-list .tag{font-size:15px;line-height:22px}
+  .zone-list .q{font-size:28px;line-height:38px}
 }
-
-/* 베타 안내: 행동 버튼 없음 */
 .beta{margin-top:48px;padding-top:24px;border-top:1px solid #dce3dc}
-.beta .beta-title{font-size:16px;line-height:24px;font-weight:700;color:#172520}
+.beta-title{font-size:16px;line-height:24px;font-weight:700}
 .beta p.body{margin-top:4px;max-width:720px;font-size:15px;line-height:24px;color:#53645c;text-wrap:pretty}
 .foot{margin-top:32px;padding-top:16px;border-top:1px solid #dce3dc;font-size:13px;line-height:20px;color:#53645c}
 </style>
@@ -85,52 +69,41 @@ h1 .nw{white-space:nowrap}
 <main class="screen" aria-label="Dev AI 랜딩 첫 화면 3차 후보(시각 승인 전)">
   <header class="nav">
     <span class="mark">Dev AI</span>
-    <nav class="menu" aria-label="주요 메뉴">
-      <span>사용 가이드</span>
-      <span>AI 연결</span>
-      <span class="login">로그인<span class="soon">준비 중</span></span>
-    </nav>
+    <nav class="menu" aria-label="주요 메뉴"><span>사용 가이드</span><span>AI 연결</span><span class="login">로그인<span class="soon">준비 중</span></span></nav>
   </header>
-
   <div class="hero">
     <div class="copy">
       <span class="badge">무료 Open Beta</span>
       <h1><span class="nw">AI와 일하는 방법을,</span><br><span class="nw">더 명확하게.</span></h1>
       <p class="lead">Dev AI는 평소 쓰는 AI에 업무 지식, 진행 절차, <span class="nw">확인 기준을</span> 연결해요.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#guide">사용 가이드 보기</a>
-        <a class="btn btn-secondary" href="#apply">베타 신청 안내</a>
-      </div>
-      <p class="status">신청 접수 준비 중</p>
+      <div class="actions"><a class="btn btn-primary" href="#guide">사용 가이드 보기</a></div>
+      <p class="sub"><a href="#apply">베타 신청 안내</a><span class="status">신청 접수 준비 중</span></p>
     </div>
-
-    <section class="face" aria-label="Dev AI 사용 장면(예시)">
-      <p class="face-tag">예시 · 실제 AI 응답 아님</p>
-      <p class="face-ask">“이번 작업을 어떤 순서로 진행하면 좋을까?”</p>
-      <p class="face-cap">부탁하면 Dev AI가 아래처럼 순서와 확인 기준을 붙여요.</p>
-      <ol class="face-steps">
-        <li><span class="step">1. 목표와 필요한 자료 확인</span><span class="check">확인 기준: 목표 한 문장과 자료 목록이 있는가</span></li>
-        <li><span class="step">2. 작업 순서와 확인 항목 정리</span><span class="check">확인 기준: 단계마다 완료를 판단할 항목이 있는가</span></li>
-        <li><span class="step">3. 완료 기준에 맞춰 결과 점검</span><span class="check">확인 기준: 처음 정한 목표와 맞는가</span></li>
-      </ol>
-    </section>
+    <div class="stack">
+      <p class="ask">“이번 작업을 어떤 순서로 진행하면 좋을까?”</p>
+      <section class="face" aria-label="Dev AI 진행 순서(예시)">
+        <p class="face-tag">예시 · 실제 AI 응답 아님</p>
+        <ol>
+          <li><span class="n">1</span><span class="v">목표와 필요한 자료 확인</span></li>
+          <li><span class="n">2</span><span class="v">작업 순서와 확인 항목 정리</span></li>
+          <li><span class="n">3</span><span class="v">완료 기준에 맞춰 결과 점검</span></li>
+        </ol>
+      </section>
+    </div>
   </div>
-
   <section class="zone" aria-label="실제 업무 예시(예시)">
     <h2 class="zone-title">실제 업무에서는 이렇게 써요</h2>
     <p class="zone-tag">예시 화면 · 실제 AI 응답 아님</p>
     <ul class="zone-list">
-      <li><p class="tag">보고서 정리 · 결론과 핵심부터 정리하기</p><p class="q">“이 보고서를 결론과 핵심부터 정리해 줘.”</p></li>
-      <li><p class="tag">문서 작성 · 읽기 쉬운 한국어로 다듬기</p><p class="q">“이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘.”</p></li>
-      <li><p class="tag">개발 착수 · 구현 전에 확인할 것</p><p class="q">“이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.”</p></li>
+      <li><p class="tag">보고서 정리</p><p class="q">“이 보고서를 결론과 핵심부터 정리해 줘.”</p></li>
+      <li><p class="tag">문서 작성</p><p class="q">“이 글을 처음 읽는 사람도 이해할 수 있는 한국어로 다듬어 줘.”</p></li>
+      <li><p class="tag">개발 착수</p><p class="q">“이 기능을 구현하기 전에 확인할 개발 절차를 알려 줘.”</p></li>
     </ul>
   </section>
-
   <section class="beta" aria-label="베타 안내">
     <p class="beta-title">Open Beta는 개발자 중심이에요</p>
     <p class="body">무료로 외부 개발자와 함께 연결 기능을 검증하는 단계예요. 운영자 승인 없이 이메일 인증 후 이용하는 방식이에요. 신청 접수와 가입·로그인은 열리는 대로 안내드릴게요. 연결은 Claude를 먼저 검증하고, 다른 AI는 연결 검증 예정이에요.</p>
   </section>
-
   <p class="foot">Dev AI는 업무 방법을 확인하고 안내하며, 실제 작업은 연결한 AI가 수행한다.</p>
 </main>
 </body>
