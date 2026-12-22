@@ -37,6 +37,7 @@
 - 2026-12-22: Playground에 비교 보기(N1·N3·N6) 추가. 구성 설계에 Owner 방향, 시각·DOM 순서 구분, 업무 화면 구성 선택지 반영. 제품 적용 준비 문서 갱신(정본 아님). index.html은 수정하지 않음.
 - 2026-12-22: 허브(index.html)를 Design Studio 8개 분류로 재정리하고 자산 색인(asset-index, 후보 형식)을 추가. N3·N6은 Owner 결정으로 정본 유지(변경 없음). Design Skill 검증 문서에 통과 선언 조건과 Finance 대표 사례 방향을 복원·반영.
 - 2026-12-22: react-ui 0.3.0 게시 확인(실행 50978969771, integrity는 허브 JSON), Carelog 인계 갱신, Skill 새 화면 비교 시험 시안 6개 보존(`content/composition/skill-trial/`). 제품 저장소 적용은 없다.
+- 2026-12-22: Carelog 한국어 새 시안 시각 디자인 조건부 승인(제품 미적용). 반려본은 `content/mockups-v2/regression/`에 회귀 사례로 보존. 상세는 `content/mockups-v2/RESULTS.md` 14절.
 
 ## 허브 자산 인터페이스 (Console 읽기 약속, 2026-12-22)
 
@@ -54,8 +55,8 @@
 
 | status | status_label | 뜻 | 항목 수(2026-12-22) |
 | --- | --- | --- | --- |
-| canon | 발효된 정본 | main 기준 발효 값만 가리킨다 | 25 |
-| approved | 승인된 시안 | Owner가 시각·방향을 승인. 제품 적용·발송 승인이 아니다 | 7 |
+| canon | 발효된 정본 | main 기준 발효 값만 가리킨다 | 24 |
+| approved | 승인된 시안 | Owner가 시각·방향을 승인. 제품 적용·발송 승인이 아니다 | 8 |
 | candidate | 후보 설계 | 검토 중인 설계(dev 후보). 정본 아님 | 32 |
 | experiment | 실험 결과 | 측정·실험 기록. 기준 아님 | 17 |
 
