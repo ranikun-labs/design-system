@@ -469,3 +469,12 @@ test("premium 긴 코드 경계: 7자는 기본 크기, 8자부터 rl-code-long�
   assert.ok(/class="rl-code rl-code-p rl-code-long"/.test(render("ABCDEFGH")), "8자부터 긴 코드 클래스");
   assert.ok(/\.rl-code-p\{white-space:normal !important;word-break:break-all;\}/.test(render("482913")), "모바일 줄바꿈 대비 규칙");
 });
+
+test("다크 모드: 정보 행의 값(rl-line + rl-strong)은 라벨 색이 아니라 강조 색을 쓴다", () => {
+  const r = renderEmail({ product: "devai", type: "verify", locale: "ko", vars: codeVars });
+  assert.ok(r.html.includes('class="rl-line rl-strong"'), "값 칸에 두 클래스가 붙어야 함");
+  const dark = r.html.slice(r.html.indexOf("prefers-color-scheme: dark"));
+  const iLine = dark.indexOf(".rl-line{border-top-color:");
+  const iStrong = dark.indexOf(".rl-line.rl-strong{color:#f2f4f6 !important;}");
+  assert.ok(iLine >= 0 && iStrong > iLine, "강조 규칙이 rl-line 규칙 뒤에 있어야 이긴다");
+});
