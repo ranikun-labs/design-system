@@ -112,11 +112,11 @@
 ### 3.1 앱 아이콘과 파비콘을 만드는 순서
 
 1. 용도와 바탕을 정하고 [Art Direction](../v2/brand-art-direction.md)에서 제품 색 상태를 확인한다. 미확정이면 "후보"로 적는다.
-2. 단색 스케치를 8개 이상 그려 16px까지 줄여 본다. 무엇으로 오인되는지 적고 고른다. 예: [스케치 14개](../app-icon/sketches/sketches.png)
+2. 단색 스케치를 여러 개(이번에는 14개) 그려 16px까지 줄여 본다. 무엇으로 오인되는지 적고 고른다. 예: [스케치 14개](../app-icon/sketches/sketches.png)
 3. [app-icon 폴더](../app-icon/)를 스크래치로 복사하고 `build/shapes.mjs`에 새 뼈대와 16px 보정값을 적는다. 원래 폴더에서 실행하면 기존 후보를 덮어쓴다.
 4. 사본에서 `node build/build.mjs`로 SVG와 크기별 PNG를 만든다(Playwright 필요).
 5. `node build/check.mjs`를 통과시키고, 16px 실제 크기와 1024px 원래 크기를 직접 본다.
-6. 새 파일만 옮기고 출처, 승인 상태, 약점, 하지 않은 확인을 README에 적는다. 예: [아이콘 README](../app-icon/README.md)
+6. 새 파일만 옮기고 출처, 승인 상태, 약점, 하지 않은 확인을 README에 적는다. 상위 `HASHES.sha256`도 갱신한다. 예: [아이콘 README](../app-icon/README.md)
 
 ### 3.2 이메일 그림을 만드는 순서
 
@@ -127,7 +127,7 @@
 3. 스크래치 폴더에 `build-art.mjs`와 **새 SVG만** 둔다. 1200×560으로 그리고 필터에 sRGB를 적는다.
 4. 그 폴더에서 `node build-art.mjs`를 실행한다. PNG가 150KB 이하인지 출력으로 확인한다.
 5. 600px 표시 크기와 원래 크기로 보고, 글자와 외부 주소가 없는지 확인한다.
-6. 새 SVG와 PNG만 `email/art/`로 옮기고 출처와 승인 상태를 적는다.
+6. 새 SVG와 PNG만 `email/art/`로 옮기고 출처와 승인 상태를 적는다. 상위 `HASHES.sha256`도 갱신한다.
 
 이미 `email/art/`에서 실행했다면 `git status`로 기존 PNG 9개가 바뀌었는지 본다. 바뀐 파일이 있으면 내가 일부러 고친 것이 아닌지 확인한 뒤 **그 파일만** 원래대로 돌린다.
 
