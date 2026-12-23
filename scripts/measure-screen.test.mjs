@@ -225,6 +225,45 @@ test('순수한 검정 글자를 투명한 글자로 잘못 보아 시안 표시
   assert.equal(check(r, 'mockup-label').status, 'PASS'); assert.equal(r.status, 0);
 });
 
+const wraps = (r, viewId) => check(r, 'date-wrap', viewId).findings.map((f) => f.lines.join(' / '));
+const WRAP_CSS = '.box { width: 130px; } .row { display: flex; flex-wrap: wrap; gap: 0 8px; width: 130px; } .col { display: flex; flex-direction: column; } .nb { white-space: nowrap; } .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; }';
+
+test('날짜·시각이 줄 사이에서 갈라지면 알린다: 한 문장, 별도 요소, 가로 flex, 영어, 범위', () => {
+  const file = screen('wrap-bad', `<p class="box">12월 22일 (화) 21:10</p><p class="box">2026. 12. 18. 14:30</p><p class="box"><span class="nb">12월 21일 (월)</span> <span class="nb">20:35</span></p>
+    <div class="row"><time class="nb">11월 5일 (목)</time><span class="nb">14:55</span></div><p class="box">Dec 22, 2026, 9:10 PM</p><p class="box">12월 1일 (화) ~ 12월 3일 (목)</p><p style="width:60px">약속 오후 3:00</p>`, '', WRAP_CSS);
+  const r = measure('wrap-bad', [view('m375', 375)], { file });
+  const c = check(r, 'date-wrap');
+  assert.equal(c.level, 'notice'); assert.equal(c.status, 'FAIL'); assert.equal(r.status, 0, '알림이므로 종료 코드는 0');
+  assert.deepEqual(c.findings.map((f) => f.text), ['12월 22일 (화) 21:10', '2026. 12. 18. 14:30', '12월 21일 (월) 20:35', '11월 5일 (목) 14:55', 'Dec 22, 2026, 9:10 PM', '12월 1일 (화) ~ 12월 3일 (목)', '오후 3:00']);
+  assert.deepEqual(c.findings[2].lines, ['12월 21일 (월)', '20:35']); assert.deepEqual(c.findings[3].lines, ['11월 5일 (목)', '14:55']);
+  for (const f of c.findings) { assert.equal(f.width, 375); assert.equal(f.textScale, 1); assert.equal(f.unavoidable, false); assert.ok(f.selector); }
+});
+
+test('갈라지지 않은 날짜·시각은 알리지 않는다: 한 줄, 월 제목과 다음 행, 쌓은 구조, 표, 온전한 날짜 둘, 숨긴 글', () => {
+  const file = screen('wrap-good', `<p>12월 22일 (화) 21:10</p><p>2026. 12. 18. 14:30 · 오후 3:00 · 15:00~16:30</p><p>Dec 22, 9:10 PM</p>
+    <h2>12월</h2><ul><li>22일 (화) 21:10</li></ul><h2>2026년</h2><p>12월 3일</p>
+    <time><span style="display:block">12월 21일 (월)</span><span style="display:block">20:35</span></time><div class="col"><span>12월 20일 (일)</span><span>09:15</span></div><p>12월 19일<br>10:00</p>
+    <table><tr><td>12월 18일</td></tr><tr><td>14:30</td></tr></table><div class="row"><span class="nb">12월 16일 (수)</span><span class="nb">12월 11일 (금)</span></div>
+    <p class="box"><span class="nb">12월 9일 (수)</span> <span class="nb">12월 3일 (목)</span></p>
+    <div style="display:flex;width:300px;align-items:center"><span style="width:100px">길게 적어 두 줄이 되는 말 12월 7일</span><span>19:50</span></div>
+    <p class="box" style="display:none">12월 22일 (화) 21:10</p><details><summary>더 보기</summary><p class="box">12월 22일 (화) 21:10</p></details><p class="sr">12월 22일 (화) 21:10</p><p class="box">3시간 20분 걸림 1:1 상담</p>`, '', WRAP_CSS);
+  const r = measure('wrap-good', [view('m375', 375)], { file });
+  assert.deepEqual(wraps(r), []); assert.equal(check(r, 'date-wrap').status, 'PASS');
+});
+
+test('200%에서 피할 수 있는 갈라짐과 폭보다 길어 피할 수 없는 갈라짐을 구분한다', () => {
+  const file = screen('wrap-zoom', '<div style="display:flex"><p id="squeezed">12월 22일 (화)</p><button type="button" style="flex:none;width:140px">관망</button></div><p id="long">2026년 12월 22일 (화요일) 21:10 ~ 2026년 12월 23일 (수요일) 09:00</p>');
+  const r = measure('wrap-zoom', [view('x1', 1440), view('x2', 375, { textScale: 2 })], { file });
+  assert.equal(check(r, 'date-wrap', 'x1').status, 'PASS');
+  const c = check(r, 'date-wrap', 'x2');
+  assert.deepEqual(c.findings.map((f) => [f.selector, f.unavoidable, f.textScale]), [['#squeezed', false, 2], ['#long', true, 2]]);
+  assert.ok(c.findings[1].neededPx > c.findings[1].roomPx); assert.match(c.findings[1].detail, /피할 수 없음/);
+});
+
+test('날짜 갈라짐을 잴 수 없으면 통과가 아니라 NOT_RUN', () => {
+  for (const name of ['unmeasurable-empty', 'unmeasurable-frame']) assert.equal(check(measure(name, [view('m375', 375)]), 'date-wrap').status, 'NOT_RUN', name);
+});
+
 const expecting = (texts, extra = {}) => view('m375', 375, { expectTexts: texts.map(([id, text, kind = 'text']) => ({ id, kind, text })), ...extra });
 const missingIds = (r, viewId) => check(r, 'expected-text', viewId).findings.map((f) => f.id);
 
