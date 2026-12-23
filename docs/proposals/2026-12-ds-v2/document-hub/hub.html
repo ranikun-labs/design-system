@@ -342,7 +342,9 @@ const blockAt=(root,line)=>$$('[data-l]',root).filter(e=>+e.dataset.l<=line).pop
 const DAY=864e5,TODAY=new Date(2026,11,23);
 const ym=(a,day)=>{const d=new Date(TODAY-a*DAY);return(d.getFullYear()===2026?'':d.getFullYear()+'년 ')+(d.getMonth()+1)+'월'+(day?' '+d.getDate()+'일':'')},dayOf=a=>a?ym(a,1):'오늘';
 const PC=matchMedia('(min-width:56.25em)'),W3=matchMedia('(min-width:75em)');
-const DBS={};const fresh=k=>DBS[k]={cats:[...DATA[k].cats],docs:DATA[k].docs.map(d=>({...d}))};
+const DBS={};// 카테고리는 id로 다룬다. 이름은 언제든 바뀔 수 있다
+const fresh=k=>DBS[k]={cats:DATA[k].cats.map((name,i)=>({id:'c'+(i+1),name})),docs:DATA[k].docs.map(d=>({...d,cat:'c'+(DATA[k].cats.indexOf(d.cat)+1)}))};
+const has=id=>DB.cats.some(c=>c.id===id),nameOf=id=>DB.cats.find(c=>c.id===id)?.name||'';
 let S={},DB,last=null,draft=null,back=null,pages=1,pageKey='',busy=false;
 const doc=id=>DB.docs.find(d=>d.id===id),app=$('#app');
 const KEEP={cat:'category',q:'q',mode:'mode',data:'data'},BASE={mode:'light',data:'few'};
@@ -353,9 +355,10 @@ const wide=()=>PC.matches&&DB.docs.length>0,three=()=>wide()&&W3.matches&&DB.cat
 const dirty=()=>draft&&(draft.title!==draft.t0||draft.text!==draft.x0||draft.id&&draft.cat!==draft.c0);
 const here=()=>S.v+(S.v!=='list'&&S.id?'/'+S.id:'');
 function route(){const h=location.hash.slice(1)||'list';if(h===last)return;
- if(dirty()&&!busy){history.replaceState(null,'','#'+last);return leave(h)}
+ if(dirty()){// 저장 중에도 묻는다. 저장이 끝나 스스로 옮길 때는 draft를 먼저 비워 묻지 않는다
+ history.replaceState(null,'','#'+last);return leave(h)}
  const was=S,mid=$('.mid')?.scrollTop||0,colsTop=$('.cols')?.offsetTop;last=h;draft=null;busy=false;$$('dialog').forEach(d=>d.close());S=parse(h);DB=DBS[S.data]||fresh(S.data);
- if(S.cat&&!DB.cats.includes(S.cat))S.cat='';
+ if(S.cat&&!has(S.cat))S.cat='';
  const key=[S.data,S.cat,S.q].join();if(key!==pageKey){pages=1;pageKey=key}
  const keep=back;back=null;draw();if($('.mid')&&was.cat===S.cat&&was.q===S.q&&was.data===S.data)$('.mid').scrollTop=mid;
  if(!keep)scrollTo(0,$('.cols')&&colsTop?Math.min(scrollY,colsTop):0);place(keep);act(was)}
@@ -370,21 +373,21 @@ const waiting=t=>`<div class="wait" role="status"><span class="sr">${t}</span><i
 const failure=k=>{const[t,p,b]=FAIL[k];return`<section class="none" role="alert"><h2>${t}</h2><p>${p}</p><button class="btn" data-do="${k==='loadfail'||k==='notfound'?'retry':'demo'}">${b}</button></section>`};
 const usageLine=()=>{const u=S.st==='full'?100:S.st==='near'?93:DB.docs.length?42:0;return`<div class="usage"><span>저장 공간 ${u}% 사용 중</span><button class="text" data-do="cats">${DB.cats.length?'카테고리 관리':'카테고리 만들기'}</button></div>`};
 const count=c=>DB.docs.filter(d=>d.cat===c).length;
-const categoryNav=()=>`<nav class="cats" aria-label="카테고리">${[['','전체',DB.docs.length],...DB.cats.map(c=>[c,c,count(c)])].map(([v,t,n])=>`<a href="#${L('list',{cat:v})}"${v===S.cat?' aria-current="true"':''}><span>${esc(t)}</span><span class="meta">${n}</span></a>`).join('')}</nav>`;
-const categorySelect=()=>`<label class="cat"><span class="sr">카테고리</span><select id="pick"><option value="">모든 카테고리 ${DB.docs.length}</option>${DB.cats.map(c=>`<option value="${esc(c)}"${c===S.cat?' selected':''}>${esc(c)} ${count(c)}</option>`).join('')}</select></label>`;
+const categoryNav=()=>`<nav class="cats" aria-label="카테고리">${[['','전체',DB.docs.length],...DB.cats.map(c=>[c.id,c.name,count(c.id)])].map(([v,t,n])=>`<a href="#${L('list',{cat:v})}"${v===S.cat?' aria-current="true"':''}><span>${esc(t)}</span><span class="meta">${n}</span></a>`).join('')}</nav>`;
+const categorySelect=()=>`<label class="cat"><span class="sr">카테고리</span><select id="pick"><option value="">모든 카테고리 ${DB.docs.length}</option>${DB.cats.map(c=>`<option value="${c.id}"${c.id===S.cat?' selected':''}>${esc(c.name)} ${count(c.id)}</option>`).join('')}</select></label>`;
 const spaceNotice=()=>S.st==='full'?'<div class="alert bad" id="full"><strong>저장 공간이 가득 찼어요.</strong> 지금 있는 문서는 그대로 읽을 수 있어요. 안 쓰는 문서를 삭제하면 다시 저장할 수 있어요.</div>':S.st==='near'?'<div class="alert">저장 공간이 얼마 남지 않았어요. 안 쓰는 문서를 정리해 주세요.</div>':'';
 const documentList=()=>`<div class="page list"><div class="top"><h1>문서 허브</h1>${S.st==='full'?'<button class="btn" disabled aria-describedby="full">새 문서</button>':`<a class="btn" href="#${L('new')}">새 문서</a>`}</div>${three()?'':usageLine()}${spaceNotice()}<div id="lead"></div><div class="tools"><input class="find" id="q" type="search" maxlength="100" aria-label="제목으로 찾기" placeholder="제목으로 찾기" value="${esc(S.q)}">${categorySelect()}</div><div id="rows"></div></div>`;
 const hit=d=>d.title.normalize('NFC').toLowerCase().includes(S.q.trim().normalize('NFC').toLowerCase());
 const found=()=>DB.docs.filter(d=>(!S.cat||d.cat===S.cat)&&hit(d)).sort((a,b)=>a.ago-b.ago);
 const group=a=>!a?'오늘':a<8?'지난 7일':ym(a);
-const row=d=>`<li><a class="row" href="#${L('read/'+d.id)}"${wide()&&d.id===S.id?' aria-current="page"':''}><b>${esc(d.title)}</b><span class="meta">${dayOf(d.ago)}</span><span class="meta">${esc(d.cat)}${d.ai?' · AI가 저장':''}</span></a></li>`;
+const row=d=>`<li><a class="row" href="#${L('read/'+d.id)}"${wide()&&d.id===S.id?' aria-current="page"':''}><b>${esc(d.title)}</b><span class="meta">${dayOf(d.ago)}</span><span class="meta">${esc(nameOf(d.cat))}${d.ai?' · AI가 저장':''}</span></a></li>`;
 const none=()=>S.q?'<div class="none"><h2>찾는 문서가 없어요</h2><p>제목에 들어간 낱말로 찾아요. 본문은 찾지 않아요.</p><button class="btn tone" data-do="clear">검색어 지우기</button></div>':'<div class="none"><h2>이 카테고리에는 문서가 없어요</h2><p>새 문서를 쓰거나 다른 문서를 옮겨 오세요.</p></div>';
 function rows(){if(!$('#rows'))return;if(S.st==='loading'){$('#rows').innerHTML=waiting('문서를 불러오고 있어요');return}if(S.st==='listfail'){$('#rows').innerHTML=failure('loadfail');return}
  const all=found(),top=!wide()&&!S.q&&!S.cat&&all[0];
  $('#lead').innerHTML=top?`<a class="lead" href="#${L('read/'+top.id)}"><h2>${esc(top.title)}</h2><p class="ex">${esc(plain(top.text))}</p><p class="meta">${meta(top)}</p></a>`:'';
  const page=all.slice(0,pages*20),rest=top?page.slice(1):page,G=[];for(const d of rest){const g=group(d.ago);if(G.at(-1)?.[0]!==g)G.push([g,[]]);G.at(-1)[1].push(d)}
  $('#rows').innerHTML=(G.map(([t,l])=>`<h2 class="sec">${t}</h2><ul>${l.map(row).join('')}</ul>`).join('')||(all.length?'':none()))+(all.length>page.length?`${S.st==='morefail'?`<p class="alert bad" role="alert">${ERR.TEMPORARILY_UNAVAILABLE}</p>`:''}<button class="btn tone more" data-do="more">더 보기</button>`:'')}
-const meta=d=>[d.cat,dayOf(d.ago),d.ai&&'AI가 저장'].filter(Boolean).map(esc).join(' · ');
+const meta=d=>[nameOf(d.cat),dayOf(d.ago),d.ai&&'AI가 저장'].filter(Boolean).map(esc).join(' · ');
 const documentBody=t=>S.st==='plain'?`<div class="body"><p class="meta">글이 복잡해서 원문 그대로 보여 줘요.</p><p style="white-space:pre-wrap">${esc(t)}</p></div>`:t.trim()?`<div class="body">${md(t)}</div>`:'<div class="body"><p class="meta">아직 내용이 없어요.</p></div>';
 function documentRead(d){if(S.st==='notfound')return`<div class="page">${failure('notfound')}</div>`;if(S.st==='readloading')return`<div class="page read">${waiting('문서를 불러오고 있어요')}</div>`;if(S.st==='readfail')return`<div class="page">${failure('loadfail')}</div>`;if(!d)return'';
  return`<div class="bar read-bar"><div><a class="back" href="#${L('list')}">${BACK}문서 목록</a><span class="sp"></span>${documentMenu(d.id)}<button class="btn tone" data-do="edit" data-id="${d.id}">수정</button></div></div><article class="page read"><h1 class="doc-title" tabindex="-1">${esc(d.title)}</h1><p class="meta">${meta(d)}</p>${documentBody(d.text)}</article>`}
@@ -404,7 +407,8 @@ function draw(){document.documentElement.dataset.mode=S.mode;const E=S.v==='edit
  app.innerHTML=F?`<div class="page"><h1 class="doc-title">문서 허브</h1>${failure(S.st)}</div>`:first?firstDocument()
   :w?`<div class="cols${three()?' three':''}"><button class="skip" data-do="skip">열린 글로 건너뛰기</button>${three()?`<aside>${categoryNav()}${usageLine()}</aside>`:''}<section class="mid" aria-label="문서 목록">${documentList()}</section><div class="pane">${S.st==='loading'?`<div class="page read">${waiting('문서를 불러오고 있어요')}</div>`:main()}</div></div>`
   :S.v==='list'?documentList():main();
- rows();grow();tables();sync()}
+ rows();grow();tables();if(busy&&$('#sv'))lock(true);// 창 폭이 바뀌어 다시 그려도 저장 중 잠금은 남는다
+ sync()}
 // 시안 상태를 바로 보이기
 function act(was){const s=S.st;if(S.v==='new'&&!s)$('#ti').focus({preventScroll:true});// 사람이 고른 글만 제목으로 초점을 옮긴다. PC에서 저절로 열린 첫 글은 옮기지 않는다
  if(S.v==='read'&&!s&&was.v&&!['edit','new'].includes(was.v)&&(was.v!=='read'||was.id!==S.id))$('.doc-title')?.focus({preventScroll:true});if(S.v==='list'&&was.v==='list'&&was.cat!==S.cat)($('.cats [aria-current]')||$('#pick'))?.focus({preventScroll:true});if(s==='delete')del(S.id);if(s==='cats')cats();
@@ -413,21 +417,23 @@ function act(was){const s=S.st;if(S.v==='new'&&!s)$('#ti').focus({preventScroll:
 // ================= 창 =================
 const say=m=>{const p=$('#say');p.textContent=m;p.className='toast on';clearTimeout(say.t);say.t=setTimeout(()=>{p.className='toast';p.textContent=''},4000)};
 function box(title,html,acts){const d=document.createElement('dialog');d.setAttribute('aria-labelledby','dt');d.innerHTML=`<h2 id="dt">${title}</h2>${html}<div class="acts"></div>`;for(const[t,c,f]of acts){const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=()=>{if(f&&f(d)===false)return;d.close()};$('.acts',d).append(b)}d.onclose=()=>d.remove();document.body.append(d);d.showModal();return d}
-function leave(to){box('쓰던 글을 버리고 나갈까요?','<p>저장하지 않은 내용은 되돌릴 수 없어요.</p>',[['버리고 나가기','off',()=>{draft=null;go(to)}],['계속 쓰기','']]);$('dialog .acts .btn:last-child').focus()}
-function move(id){const d=doc(id),o=DB.cats.filter(c=>c!==d.cat);if(!o.length)return box('어디로 옮길까요?','<p>옮길 다른 카테고리가 없어요. 문서 목록에서 카테고리를 먼저 만들어 주세요.</p>',[['취소','off']]);
- const x=box('어디로 옮길까요?',`<fieldset class="pickcat"><legend class="sr">옮길 카테고리</legend>${o.map(c=>`<label><input type="radio" name="mv" value="${esc(c)}">${esc(c)}</label>`).join('')}</fieldset>`,[['취소','off'],['옮기기','',b=>{d.cat=$('input:checked',b).value;draw();say('문서를 옮겼어요.')}]]);const ok=$('.acts .btn:last-child',x);ok.disabled=true;x.onchange=()=>ok.disabled=false}
+function leave(to){$('dialog.leave')?.close();if($('#pick'))$('#pick').value=S.cat;const x=box('쓰던 글을 버리고 나갈까요?','<p>저장하지 않은 내용은 되돌릴 수 없어요.</p>',[['버리고 나가기','off',()=>{draft=null;go(to)}],['계속 쓰기','']]);x.className='leave';$('.acts .btn:last-child',x).focus()}
+function move(id){const d=doc(id),o=DB.cats.filter(c=>c.id!==d.cat);if(!o.length)return box('어디로 옮길까요?','<p>옮길 다른 카테고리가 없어요. 문서 목록에서 카테고리를 먼저 만들어 주세요.</p>',[['취소','off']]);
+ const x=box('어디로 옮길까요?',`<fieldset class="pickcat"><legend class="sr">옮길 카테고리</legend>${o.map(c=>`<label><input type="radio" name="mv" value="${c.id}">${esc(c.name)}</label>`).join('')}</fieldset>`,[['취소','off'],['옮기기','',b=>{d.cat=$('input:checked',b).value;draw();say('문서를 옮겼어요.')}]]);const ok=$('.acts .btn:last-child',x);ok.disabled=true;x.onchange=()=>ok.disabled=false}
 function del(id){box('이 문서를 삭제할까요?',`<p><strong>${esc(doc(id).title)}</strong></p><p>삭제하면 되돌릴 수 없어요.</p>`,[['취소','off'],['삭제하기','danger',()=>{DB.docs=DB.docs.filter(d=>d.id!==id);last=null;location.hash==='#'+L('list')?route():go(L('list'));say('문서를 삭제했어요.')}]])}
-function cats(){const again=()=>{const d=draft;draft=d;draw();setTimeout(cats)};
- const x=box('카테고리 관리',`${DB.cats.length?`<ul class="manage pickcat">${DB.cats.map((c,i)=>`<li><span>${esc(c)} <span class="meta">${count(c)}</span></span><button class="text" data-re="${i}" aria-label="${esc(c)} 이름 바꾸기">이름 바꾸기</button><button class="text red" data-rm="${i}" aria-label="${esc(c)} 삭제">삭제</button></li>`).join('')}</ul>`:''}<div><label for="cn">새 카테고리</label><input class="box-in" id="cn" maxlength="50" placeholder="예: 회의, 레시피" autocomplete="off"><p class="err" id="ce" role="alert"></p></div>`,[['닫기','off'],['만들기','',b=>{if(bad(b))return false;DB.cats.push($('#cn',b).value.trim());again()}]]);
- x.onclick=e=>{const r=e.target.dataset;if(r.re){const o=DB.cats[r.re];x.close();box('카테고리 이름 바꾸기',`<div><label for="cn">새 이름</label><input class="box-in" id="cn" maxlength="50" autocomplete="off" value="${esc(o)}"><p class="err" id="ce" role="alert"></p></div>`,[['취소','off',()=>setTimeout(cats)],['바꾸기','',b=>{const n=$('#cn',b).value.trim();if(n!==o&&bad(b))return false;DB.cats[r.re]=n;DB.docs.forEach(d=>{if(d.cat===o)d.cat=n});if(S.cat===o)S.cat=n;again()}]])}
-  if(r.rm){const c=DB.cats[r.rm];x.close();if(count(c))box('문서를 먼저 옮겨 주세요',`<p>‘${esc(c)}’에 문서가 남아 있어서 삭제할 수 없어요. 문서를 다른 카테고리로 옮기거나 삭제한 뒤 다시 해 주세요.</p>`,[['닫기','off'],['문서 보기','',()=>go(L('list',{cat:c}))]]);else box(`‘${esc(c)}’ 카테고리를 삭제할까요?`,'<p>삭제하면 되돌릴 수 없어요. 문서는 하나도 지워지지 않아요.</p>',[['취소','off'],['삭제하기','danger',()=>{DB.cats.splice(r.rm,1);if(S.cat===c)S.cat='';again()}]])}}}
-function bad(b){const v=$('#cn',b).value.trim(),e=$('#ce',b);e.textContent=!v?'입력한 내용을 다시 확인해 주세요.':DB.cats.includes(v)?'같은 이름의 카테고리가 이미 있어요.':'';if(e.textContent)$('#cn',b).focus();return!!e.textContent}
+function cats(){const again=()=>{draw();setTimeout(cats)};
+ const x=box('카테고리 관리',`${DB.cats.length?`<ul class="manage pickcat">${DB.cats.map((c,i)=>`<li><span>${esc(c.name)} <span class="meta">${count(c.id)}</span></span><button class="text" data-re="${i}" aria-label="${esc(c.name)} 이름 바꾸기">이름 바꾸기</button><button class="text red" data-rm="${i}" aria-label="${esc(c.name)} 삭제">삭제</button></li>`).join('')}</ul>`:''}<div><label for="cn">새 카테고리</label><input class="box-in" id="cn" maxlength="50" placeholder="예: 회의, 레시피" autocomplete="off"><p class="err" id="ce" role="alert"></p></div>`,[['닫기','off'],['만들기','',b=>{if(bad(b))return false;DB.cats.push({id:'c'+Date.now(),name:$('#cn',b).value.trim()});again()}]]);
+ x.onclick=e=>{const r=e.target.dataset;if(r.re){const o=DB.cats[r.re];x.close();box('카테고리 이름 바꾸기',`<div><label for="cn">새 이름</label><input class="box-in" id="cn" maxlength="50" autocomplete="off" value="${esc(o.name)}"><p class="err" id="ce" role="alert"></p></div>`,[['취소','off',()=>setTimeout(cats)],['바꾸기','',b=>{const n=$('#cn',b).value.trim();if(n!==o.name&&bad(b))return false;o.name=n;again()}]])}
+  if(r.rm){const c=DB.cats[r.rm];x.close();if(count(c.id))box('문서를 먼저 옮겨 주세요',`<p>‘${esc(c.name)}’에 문서가 남아 있어서 삭제할 수 없어요. 문서를 다른 카테고리로 옮기거나 삭제한 뒤 다시 해 주세요.</p>`,[['닫기','off'],['문서 보기','',()=>go(L('list',{cat:c.id}))]]);else box(`‘${esc(c.name)}’ 카테고리를 삭제할까요?`,'<p>삭제하면 되돌릴 수 없어요. 문서는 하나도 지워지지 않아요.</p>',[['취소','off'],['삭제하기','danger',()=>{DB.cats=DB.cats.filter(x=>x!==c);if(S.cat===c.id)S.cat='';again()}]])}}}
+function bad(b){const v=$('#cn',b).value.trim(),e=$('#ce',b);e.textContent=!v?'입력한 내용을 다시 확인해 주세요.':DB.cats.some(c=>c.name===v)?'같은 이름의 카테고리가 이미 있어요.':'';if(e.textContent)$('#cn',b).focus();return!!e.textContent}
 function down(id){const d=doc(id),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.text],{type:'text/markdown'}));a.download=d.title+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
 const documentMenu=id=>`<div class="menu"><button class="btn quiet" aria-expanded="false" aria-controls="mn" data-do="menu">관리</button><ul id="mn" hidden><li><button data-do="move" data-id="${id}">이동</button></li><li><button data-do="down" data-id="${id}">파일로 내려받기</button></li><li class="cut"><button class="red" data-do="del" data-id="${id}">삭제</button></li></ul></div>`;
 function menu(on){const b=$('[data-do=menu]');if(!b)return;b.setAttribute('aria-expanded',on);$('#mn').hidden=!on;if(on)$('#mn button').focus()}
 // ================= 쓰기 =================
-function start(id){const d=id&&doc(id)||{title:'',text:'',cat:S.cat||DB.cats[0]||''};draft={id,title:d.title,text:d.text,cat:d.cat,t0:d.title,x0:d.text,c0:d.cat,mode:'write'}}
-const catPick=()=>`<label class="cat">카테고리 <select id="cat">${DB.cats.map(c=>`<option${c===draft.cat?' selected':''}>${esc(c)}</option>`).join('')}</select></label>`;
+function start(id){const d=id&&doc(id)||{title:'',text:'',cat:S.cat||DB.cats[0]?.id||''};draft={id,title:d.title,text:d.text,cat:d.cat,t0:d.title,x0:d.text,c0:d.cat,mode:'write'}}
+// 고른 카테고리가 지워졌으면 다른 것으로 바꿔치지 않고 다시 고르게 한다
+const lost=()=>DB.cats.length>0&&!has(draft.cat);
+const catPick=()=>`<label class="cat">카테고리 <select id="cat" aria-describedby="xe"${lost()?' aria-invalid="true"':''}>${lost()?'<option value="" selected disabled>카테고리 고르기</option>':''}${DB.cats.map(c=>`<option value="${c.id}"${c.id===draft.cat?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label><p class="err" id="xe" role="alert"${lost()?'':' hidden'}>고른 카테고리가 삭제됐어요. 다른 카테고리를 골라 주세요.</p>`;
 const titleIn=()=>`<textarea class="title-in" id="ti" data-grow rows="1" maxlength="200" aria-label="제목" placeholder="제목" autocomplete="off">${esc(draft.title)}</textarea><p class="err" id="te" role="alert" hidden>제목을 입력해 주세요.</p>`;
 const writeIn=()=>`<textarea class="write" id="tx" data-grow aria-label="내용" aria-describedby="hp hp2" placeholder="AI가 써 준 답변을 그대로 붙여 넣어도 돼요.">${esc(draft.text)}</textarea>`;
 const seg=()=>`<div class="seg" role="group" aria-label="쓰기와 미리보기"><button data-do="write" aria-pressed="true">쓰기</button><button data-do="preview" aria-pressed="false">미리보기</button></div>`;
@@ -437,10 +443,14 @@ function fail(code){const c='<button class="text" data-do="copy">내 글 복사�
  :code==='VERSION_CONFLICT'?`<div class="alert" role="alert"><strong>다른 곳에서 먼저 수정됐어요.</strong><p>그 내용을 덮어쓰지 않으려고 저장을 멈췄어요. 내 글을 새 문서로 저장하거나, 최신 글을 불러와 다시 고쳐 주세요. 최신 글을 불러오면 지금 쓴 글은 사라져요.</p><div class="links"><button class="text" data-do="asnew">새 문서로 저장하기</button>${c}<button class="text" data-do="latest">최신 글 불러오기</button></div></div>`
  :`<div class="alert bad" role="alert"><strong>저장하지 못했어요.</strong> 쓴 글은 이 화면에 그대로 있어요.<p>${ERR[code]}</p>${code==='UNAUTHENTICATED'?`<div>${c}</div>`:''}</div>`;
  const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)e.scrollIntoView({block:'center'})}
+const reselect=()=>{$('#xe').hidden=false;$('#cat').focus()};
 function save(asNew){if(busy)return;if(!draft.title.trim()){if(draft.mode!=='write')mode('write');$('#te').hidden=false;const t=$('#ti');t.setAttribute('aria-invalid','true');t.setAttribute('aria-describedby','te');t.focus();return}
+ if(lost())return reselect();
  const t=$('#tx');back={line:caretLine(t),y:null};if(t.selectionStart===0||!t.dataset.used&&!draft.id)back=null;$('#er').hidden=true;$('#er').innerHTML='';lock(true);
- const code=SAVE[S.st],at=draft;setTimeout(()=>{if(draft!==at)return;lock(false);if(code&&!(asNew&&code==='VERSION_CONFLICT')){back=null;return fail(code)}
-  let d=asNew?null:doc(draft.id);if(!d){if(!draft.cat){draft.cat='내 문서';if(!DB.cats.includes('내 문서'))DB.cats.push('내 문서')}d={id:'n'+Date.now(),ai:0};DB.docs.push(d)}
+ const code=SAVE[S.st],at=draft;setTimeout(()=>{if(draft!==at)return;lock(false);
+  // 나갈지 묻는 사이 저장이 끝났다. 실패하면 창을 닫아 이유를 보이고 글을 남긴다. 성공하면 아래에서 저장된 글로 옮긴다
+  $('dialog.leave')?.close();if(lost()){back=null;return reselect()}if(code&&!(asNew&&code==='VERSION_CONFLICT')){back=null;return fail(code)}
+  let d=asNew?null:doc(draft.id);if(!d){if(!has(draft.cat)){DB.cats.push({id:'c'+Date.now(),name:'내 문서'});draft.cat=DB.cats.at(-1).id}d={id:'n'+Date.now(),ai:0};DB.docs.push(d)}
   Object.assign(d,{title:draft.title.trim(),text:draft.text,cat:draft.cat,ago:0});DB.docs=[d,...DB.docs.filter(x=>x!==d)];draft=null;go(L('read/'+d.id));say(asNew?'새 문서로 저장했어요.':'저장했어요.')},500)}
 let hold=null;
 function mode(m){const t=$('#tx'),pv=$('#pv');if(m===draft.mode)return;
@@ -464,11 +474,11 @@ document.addEventListener('click',async e=>{const out=e.target.closest('[data-ou
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mn')&&!$('#mn').hidden){menu(false);$('[data-do=menu]').focus()}if(e.target.id==='ti'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#tx').focus()}});
 // 찾는 동안 주소만 바꾸고 목록만 다시 그린다. PC에서 열어 둔 글은 그대로 남는다. 제품은 글자가 멈추고 0.3초 뒤에 찾는다
 function find(v){S.q=v;pages=1;const h=L(S.v==='list'?'list':here(),{st:S.st});history.replaceState(null,'','#'+h);last=h;pageKey=[S.data,S.cat,S.q].join();rows()}
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='ti'){draft.title=t.value=t.value.replace(/\n/g,' ');$('#te').hidden=true;t.removeAttribute('aria-invalid');grow()}if(t.id==='tx'){draft.text=t.value;t.dataset.used=1;grow()}if(t.id==='cat')draft.cat=t.value;if(t.id==='q')find(t.value)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ti'){draft.title=t.value=t.value.replace(/\n/g,' ');$('#te').hidden=true;t.removeAttribute('aria-invalid');grow()}if(t.id==='tx'){draft.text=t.value;t.dataset.used=1;grow()}if(t.id==='cat'){draft.cat=t.value;$('#xe').hidden=true;t.removeAttribute('aria-invalid')}if(t.id==='q')find(t.value)});
 document.addEventListener('change',e=>{if(e.target.id==='pick')go(L('list',{cat:e.target.value}))});
 // ================= 시안 도구 막대(제품 화면이 아니다) =================
 const SCREENS=[['list','목록'],['read/d5','읽기'],['edit/d5','수정'],['new','새 문서'],['list?data=empty','처음 온 사람'],['list?data=many','글이 많을 때'],['read/d8?data=many','아주 긴 글'],['read/d7?data=many','표시 표본']];
-const STATES=[['list?state=loading','불러오는 중'],['list?state=loadfail','불러오기 실패'],['list?state=listfail','목록만 불러오기 실패'],['list?state=morefail&data=many','더 보기 실패'],['list?state=near','공간 거의 참'],['list?state=full','공간 가득 참'],['list?q=없는말','찾기 결과 없음'],['list?data=many&category=레시피','빈 카테고리'],['list?state=cats','카테고리 관리'],['read/d5?state=delete','삭제 확인'],['read/d5?state=notfound','문서를 찾을 수 없음'],['read/d5?state=readloading','글 불러오는 중'],['read/d5?state=readfail','글 불러오기 실패'],['read/d5?state=plain','원문 그대로 보임'],['edit/d5?state=saving','저장 중'],['edit/d5?state=savefail','저장 실패'],['edit/d5?state=quota','공간 부족으로 저장 안 됨'],['edit/d5?state=conflict','다른 곳에서 먼저 바뀜'],['edit/d5?state=toolong','글이 너무 김'],['edit/d5?state=expired','쓰는 중 로그인 풀림'],['new?state=notitle','제목 없음'],['edit/d5?state=leave','저장 안 하고 나가기'],['list?state=signedout','로그인 안 함'],['list?state=forbidden','권한 없음'],['list?state=closed','문서 허브 닫힘']];
+const STATES=[['list?state=loading','불러오는 중'],['list?state=loadfail','불러오기 실패'],['list?state=listfail','목록만 불러오기 실패'],['list?state=morefail&data=many','더 보기 실패'],['list?state=near','공간 거의 참'],['list?state=full','공간 가득 참'],['list?q=없는말','찾기 결과 없음'],['list?data=many&category=c14','빈 카테고리'],['list?state=cats','카테고리 관리'],['read/d5?state=delete','삭제 확인'],['read/d5?state=notfound','문서를 찾을 수 없음'],['read/d5?state=readloading','글 불러오는 중'],['read/d5?state=readfail','글 불러오기 실패'],['read/d5?state=plain','원문 그대로 보임'],['edit/d5?state=saving','저장 중'],['edit/d5?state=savefail','저장 실패'],['edit/d5?state=quota','공간 부족으로 저장 안 됨'],['edit/d5?state=conflict','다른 곳에서 먼저 바뀜'],['edit/d5?state=toolong','글이 너무 김'],['edit/d5?state=expired','쓰는 중 로그인 풀림'],['new?state=notitle','제목 없음'],['edit/d5?state=leave','저장 안 하고 나가기'],['list?state=signedout','로그인 안 함'],['list?state=forbidden','권한 없음'],['list?state=closed','문서 허브 닫힘']];
 const opt=(l,t)=>`<option value="">${t}</option>`+l.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
 $('#k1').innerHTML=opt(SCREENS,'화면 고르기');$('#k2').innerHTML=opt(STATES,'상태 고르기');
 const jump=h=>{draft=null;last=null;location.hash===new URL('#'+h,location).hash?route():go(h)};
