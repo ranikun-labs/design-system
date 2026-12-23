@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문서 허브 시안: 휴대폰과 PC</title>
+<!-- 시안, 제품 반영 승인 아님. 가상 글만 쓴다. 외부 요청이 없고, 새로고침하면 처음으로 돌아간다. -->
+<style>
+/* 밝은 화면: 제품의 지금 값. 어두운 화면: design-system의 기존 어두운 토큰 값만. 새 토큰은 없다 */
+:root{--paper:#f6f6f1;--card:#fff;--pop:#fff;--ink:#172520;--read:#172520;--muted:#53645c;--line:#dce3dc;--input-line:#7b8b82;--green:#216247;--on-green:#fff;--soft:#e6efe6;--band:#eef2ea;--danger:#c42336;--danger-solid:#c42336;--on-danger:#fff;--neutral:#e9ecef;--warn:#8a4a00;--warn-bg:#fff1d6;--bad:#c42336;--bad-bg:#fdebed;--toast:#162e25;--on-toast:#fff;--scrim:rgba(22,46,37,.45);--dark:#162e25;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+[data-mode=dark]{--paper:#0f1114;--card:#1a1d21;--pop:#22262b;--ink:#f2f4f6;--read:#d1d6db;--muted:#b4bcc5;--line:#2a2f35;--input-line:#7f8995;--green:#f2f4f6;--on-green:#0f1114;--soft:#2a2f35;--band:#22262b;--danger:#ff8a95;--danger-solid:#ff7a87;--on-danger:#1a0508;--neutral:#2a2f35;--warn:#f0b44c;--warn-bg:#33260c;--bad:#ff8a95;--bad-bg:#3a1519;--toast:#f2f4f6;--on-toast:#0f1114;--scrim:rgba(0,0,0,.64);color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box}
+html{font-size:100%;scroll-padding-top:80px}
+body{margin:0;min-height:100dvh;background:var(--paper);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ul,ol,pre,blockquote,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:10px}
+h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 시안 도구 막대: 제품 화면이 아니다 */
+.kit{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding:0 20px;background:var(--dark);color:#fff;font-size:.8125rem}
+.kit b{font-weight:600;padding:8px 0}.kit nav{display:flex;flex-wrap:wrap;gap:0 16px}
+.kit>div{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}.kit button,.kit select{min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:#e0f4a5;font-size:.8125rem;font-weight:600;max-width:11em}.kit button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;color:#fff}.kit option{color:#172520;background:#fff}#kn:empty{display:none}
+.kit :focus-visible{outline-color:#e0f4a5}
+/* 제품 공용 머리글. 이번 시안에서 바꾸지 않는다 */
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;max-width:1120px;margin:0 auto;padding:4px 32px;color:var(--muted)}
+.nav b{margin-right:auto;color:var(--ink);font-weight:700}
+.nav span{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}.nav .on{color:var(--ink);font-weight:600}
+/* 버튼 */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 20px;border:0;border-radius:999px;background:var(--green);color:var(--on-green);font-weight:700;text-align:center;text-decoration:none}
+.btn.quiet{background:none;color:var(--ink);font-weight:600;padding:4px 12px}
+.btn.tone{background:var(--soft);color:var(--green)}
+.btn.off{background:var(--neutral);color:var(--ink)}
+.btn.danger{background:var(--danger-solid);color:var(--on-danger)}
+.btn[disabled]{background:var(--neutral);color:var(--muted);cursor:not-allowed}
+.text{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--green);font-size:.9375rem;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.meta{font-size:.875rem;color:var(--muted)}
+.find{width:100%;min-height:48px;padding:8px 16px;border:1px solid var(--input-line);border-radius:999px;background:var(--card)}
+.find::placeholder,textarea::placeholder,.title-in::placeholder{color:var(--muted);opacity:1}
+.usage{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;color:var(--muted);font-size:.875rem}
+/* 이 문서의 막대: 스크롤해도 남는다 */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper)}
+.bar>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;min-height:56px;margin:0 auto}
+.bar .sp{flex:1}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding-right:12px;color:var(--muted);text-decoration:none;font-weight:600}
+.back svg,.pick svg{width:20px;height:20px;flex:none}
+.menu{position:relative}
+.menu ul{position:absolute;right:0;top:48px;z-index:9;width:max-content;min-width:200px;padding:8px;border-radius:16px;background:var(--pop);box-shadow:0 1px 2px rgba(25,31,40,.06),0 6px 18px -8px rgba(23,37,32,.35)}
+.menu li+li.cut{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.menu li button{width:100%;min-height:48px;padding:4px 12px;border:0;border-radius:10px;background:none;text-align:left}
+.menu li button:hover{background:var(--band)}.menu .red{color:var(--danger)}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--band)}
+.seg button{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--muted);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(25,31,40,.12)}
+/* 본문: 이 화면의 핵심 */
+.doc-title{font-size:1.75rem;line-height:1.3;letter-spacing:-.02em;font-weight:720;text-wrap:balance}
+.body{color:var(--read);font-size:1.0625rem;line-height:1.75;letter-spacing:-.003em}
+.body>*+*{margin-top:1.05em}
+.body h2,.body h3,.body h4,.body strong{color:var(--ink)}
+.body h2,.body h3,.body h4{line-height:1.4;font-weight:700;letter-spacing:-.012em;text-wrap:balance}
+.body h2{font-size:1.375rem}.body h3{font-size:1.1875rem}.body h4{font-size:1.0625rem}
+.body>*+h2{margin-top:2.1em}.body>*+h3{margin-top:1.7em}.body>*+h4{margin-top:1.5em}
+.body>h2+*,.body>h3+*,.body>h4+*{margin-top:.6em}
+.body ul:not(.tasks){list-style:disc;padding-left:1.35em}.body ol{list-style:decimal;padding-left:1.5em}
+.body li::marker{color:var(--muted)}.body li+li{margin-top:.4em}.body li>ul{margin-top:.4em}
+.body blockquote>*+*{margin-top:.6em}.body li>ol,.body li>p{margin-top:.4em}
+.body blockquote{padding:2px 0 2px 18px;border-left:3px solid var(--line);color:var(--muted)}
+.body hr{margin:2.4em 0;border:0;border-top:1px solid var(--line)}
+.body a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.body s{color:var(--muted)}
+.body code{padding:.12em .36em;border-radius:6px;background:var(--band);font-family:var(--mono);font-size:.875em}
+.body pre{overflow-x:auto;padding:16px 20px;border-radius:16px;background:var(--band);line-height:1.65;tab-size:2}
+.body pre code{padding:0;background:none;font-size:.9375rem;white-space:pre;overflow-wrap:normal}
+.tasks>li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 12px}
+.tasks .box{width:22px;height:22px;margin-top:calc((1.75em - 22px)/2);border:1.5px solid var(--input-line);border-radius:7px;background:var(--card)}
+.tasks .box{color:var(--on-green)}.tasks .done .box{border-color:var(--green);background:var(--green)}
+.tasks>.done>div{color:var(--muted)}
+/* 표: 폭을 채우고, 넘칠 때만 가장자리와 글로 알린다. 첫 칸은 남아 있어 어느 줄인지 놓치지 않는다 */
+.tbl{position:relative}
+.tbl .scroll{overflow-x:auto;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.tbl table{width:100%;border-collapse:separate;border-spacing:0;font-size:.9375rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{min-width:96px;padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl th{font-size:.875rem;font-weight:600;color:var(--muted)}
+.tbl th:first-child,.tbl td:first-child{position:sticky;left:0;min-width:72px;padding-left:0;background:var(--on,var(--paper));font-weight:600;color:var(--ink)}
+.tbl .r{text-align:right}.tbl .c{text-align:center}
+.tbl .cue{display:none;margin-top:8px;font-size:.875rem;color:var(--muted)}
+.tbl.more .cue{display:block}
+.tbl.more:not(.end) .scroll{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12));mask:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12))}
+.tbl.more .scroll:focus-visible{-webkit-mask:none;mask:none}
+.pic{padding:12px 16px;border-radius:10px;background:var(--band);color:var(--muted);font-size:.9375rem}
+/* 쓰기 */
+.title-in{display:block;width:100%;padding:0 0 12px;border:0;border-bottom:1px solid var(--input-line);border-radius:0;background:none;resize:none;overflow:hidden;font-size:1.75rem;line-height:1.3;letter-spacing:-.02em;font-weight:720}
+.write{display:block;width:100%;border:0;background:none;resize:none;padding:0;font-size:1.0625rem;line-height:1.75}
+.title-in:focus-visible,.write:focus-visible{outline:none}
+.title-in:focus-visible{border-bottom-color:var(--green);box-shadow:0 1px 0 var(--green)}
+.cat{display:inline-flex;align-items:center;gap:8px;font-size:.9375rem;color:var(--muted)}
+.cat select{min-height:44px;max-width:100%;border:0;border-radius:10px;background:var(--band);padding:0 12px;color:var(--ink);font-weight:600}
+.err{color:var(--danger);font-size:.875rem;font-weight:600}
+.toast:not(.on){display:none}.red{color:var(--danger)!important}
+.toast{position:fixed;left:50%;bottom:24px;z-index:20;transform:translateX(-50%);max-width:calc(100vw - 40px);padding:12px 20px;border-radius:999px;background:var(--toast);color:var(--on-toast);font-weight:600}
+dialog{width:min(440px,calc(100vw - 40px));max-height:calc(100dvh - 40px);padding:24px;border:0;border-radius:24px;background:var(--pop);color:var(--ink)}
+dialog[open]{display:grid;gap:16px}dialog::backdrop{background:var(--scrim)}.pickcat{max-height:50dvh;overflow-y:auto}
+dialog h2{font-size:1.25rem;line-height:1.35}
+dialog label{display:flex;align-items:center;gap:12px;min-height:48px}dialog input[type=radio]{width:20px;height:20px;accent-color:var(--green)}
+.acts{display:flex;justify-content:flex-end;gap:8px}
+@media(min-width:56.25em){.doc-title,.title-in{font-size:2.125rem}}
+@media(max-width:56.24em){.kit{padding:0 20px}.nav{padding:4px 20px;font-size:.9375rem;gap:0}.nav span{padding:0 8px}.acts .btn{flex:1}}
+/* 휴대폰: 목록도, 읽기도, 쓰기도 한 줄 폭 위에 놓인다. PC도 아래 부품을 그대로 쓴다 */
+.page,.bar>div{width:100%;max-width:712px;padding-left:20px;padding-right:20px}
+.page{margin:0 auto;padding-top:24px;padding-bottom:96px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top h1{font-size:1.25rem;font-weight:700}
+.usage{gap:0 12px;justify-content:flex-start}.usage .text{font-size:.875rem}
+.lead{display:block;margin-top:12px;padding:28px 24px 24px;border-radius:24px;background:var(--card);text-decoration:none}
+.lead h2{font-size:1.625rem;line-height:1.3;letter-spacing:-.02em;font-weight:720;text-wrap:balance}
+.lead .ex{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:12px 0 16px;line-height:1.7}
+.lead:hover h2,.row:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:28px}.tools .cat{justify-self:start;max-width:100%}
+.sec{margin-top:28px;font-size:.875rem;font-weight:600;color:var(--muted)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.row b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1.0625rem;line-height:1.45;font-weight:600}
+.row .meta{white-space:nowrap}.row .meta+.meta{grid-column:1/-1;white-space:normal}
+.more{margin-top:24px;width:100%}
+.none{display:grid;justify-items:start;gap:8px;padding:32px 0}.none h2{font-size:1.1875rem;line-height:1.4}.none .btn{margin-top:8px}.none p{color:var(--muted)}
+.read .meta{margin-top:12px}.read .body,.read .wait{margin-top:32px}
+.note{margin-top:12px;font-size:.875rem;color:var(--muted)}
+.edit .cat{margin-top:12px}.edit .write,.edit #pv{margin-top:24px}.edit .write{min-height:50dvh}
+.editing{background:var(--card)}.editing .bar{background:var(--card)}.editing .body,.pane,.sheet{--on:var(--card)}
+.first h1{font-size:1.75rem;line-height:1.3;letter-spacing:-.02em;font-weight:720;text-wrap:balance}.first>p{margin-top:12px;color:var(--muted)}
+.sheet{margin-top:28px;padding:24px;border-radius:24px;background:var(--card)}
+.sheet .title-in{font-size:1.375rem}.sheet .write{min-height:200px;margin-top:16px}.sheet #pv{margin-top:16px}
+.sheet .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+/* 알림: 제품의 안내 상자 색 */
+.alert{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:.9375rem;line-height:1.55;background:var(--warn-bg);color:var(--warn)}
+.alert.bad{background:var(--bad-bg);color:var(--bad)}
+.alert .text{color:inherit}.alert .links{display:flex;flex-wrap:wrap;gap:0 20px}
+.bar>.err-box{display:block;min-height:0;padding-bottom:8px}.bar .alert{margin-top:0}
+.bar .btn[disabled]{padding:4px 12px}.edit-bar .back{padding-right:4px;min-width:44px}.title-in{min-height:44px}.manage .text{min-width:44px;justify-content:center}@media(max-width:374px){.busy .bar .seg{display:none}}
+@media(max-height:599px){.bar{position:static}}
+.wait{display:grid;gap:12px}.wait i{height:64px;border-radius:16px;background:var(--line)}.wait i:nth-of-type(2){opacity:.7}.wait i:nth-of-type(3){opacity:.4}
+#rows .wait{margin-top:20px}
+.manage{padding:4px}.manage li{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:48px}.manage li>span{flex:1;min-width:120px}
+.box-in{width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--input-line);border-radius:10px;background:var(--card)}
+.skip{position:absolute;left:12px;top:8px;z-index:9;padding:10px 16px;border-radius:999px;background:var(--toast);color:var(--on-toast);font-weight:600;min-height:44px}.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;min-height:0;overflow:hidden}
+/* PC: 위 부품을 나란히 놓는 규칙만 있다. 900px(56.25em)부터 두 칸, 1200px(75em)부터 세 칸. em이라 글자를 키운 사람에게는 칸이 먼저 줄어든다 */
+@media(min-width:56.25em){
+.page{padding-top:40px}.first h1{font-size:2.125rem}.sheet{padding:32px}
+.nav{max-width:1360px}
+.cols{display:grid;grid-template-columns:18rem minmax(0,1fr);max-width:85rem;margin:0 auto;padding:0 32px}
+.cols>aside,.cols>.mid{position:sticky;top:0;align-self:start;height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+.cols>aside{padding:20px 16px 140px 0}
+.cats a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border-radius:10px;text-decoration:none;font-weight:600;line-height:1.4}
+.cats a:hover,.cols .row:hover{background:var(--band)}.cats a[aria-current],.cols .row[aria-current]{background:var(--soft)}
+aside .usage{display:grid;justify-items:start;margin-top:16px;padding:0 12px}
+.cols .list{padding:16px 12px 140px}.cols .top h1,.cols .mid .usage{padding-left:12px}
+.cols .tools{margin-top:12px}.cols .sec{margin-top:20px;padding-left:12px}
+.cols .row{display:flex;flex-wrap:wrap;gap:2px 8px;padding:10px 12px;border:0;border-radius:10px}.cols .none{padding:24px 12px}.cols .row b{flex:0 0 100%}
+.cols .row:focus-visible,.cats a:focus-visible{outline-offset:-2px}
+.pane{min-width:0;min-height:100dvh;background:var(--card)}.pane .bar{background:var(--card)}
+.pane .page,.pane .bar>div{max-width:728px;padding-left:28px;padding-right:28px}.pane .page{padding-top:8px}
+.pane .read-bar .back{display:none}}
+@media(min-width:75em){.cols.three{grid-template-columns:11.5rem 19rem minmax(0,1fr)}.three .tools .cat{display:none}}
+</style>
+</head>
+<body>
+<div class="kit"><b>시안, 제품 반영 승인 아님 · 가상 글</b><div role="group" aria-label="시안 도구"><select id="k1" aria-label="시안 화면"></select><select id="k2" aria-label="시안 상태"></select><button id="km">어둡게</button></div><span id="kn"></span></div>
+<header class="nav"><b>Dev AI</b><span>사용 가이드</span><span>AI 연결</span><span class="on">문서 허브</span></header>
+<main id="app"></main>
+<p id="say" class="toast" role="status"></p>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BACK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg>';
+const DOWN='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>';
+const CHECK='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.300 3.300 3.300L15 7"/></svg>';
+// ================= 가상 글 =================
+const LONG=(()=>{const P=[['한 달 전에 정할 것','이사 날짜가 정해지면 할 일의 순서도 함께 정해져요. 먼저 바꾸기 어려운 것부터 적어 두면 나중에 급하게 움직일 일이 줄어요.',[['이사 방식 고르기','짐이 적으면 용달, 많으면 포장 이사가 편해요. 견적은 두세 곳에서 받아 보고, 추가 비용이 붙는 조건을 꼭 물어보세요.',['사다리차가 필요한지','엘리베이터를 쓸 수 있는 시간','큰 가구의 분해와 조립']],['버릴 것 나누기','새집에 가져가지 않을 물건을 먼저 정해요. 대형 폐기물은 신청하고 며칠 뒤에 가져가는 곳이 많아요.',['1년 동안 쓰지 않은 물건','새집에 놓을 자리가 없는 가구','고치는 값이 더 드는 가전']]]],['2주 전에 신청할 것','인터넷과 가스는 원하는 날짜에 기사가 오지 못할 수 있어요. 날짜를 두 개쯤 생각해 두고 신청하세요.',[['주소가 걸린 것','우편물, 은행, 보험처럼 주소를 쓰는 곳을 적어요. 한 번에 바꿀 수 있는 서비스가 있는지도 찾아보세요.',['우편물 옮겨 받기','정기 배송 주소','아이 학교와 병원']],['집에 붙은 것','벽에 단 텔레비전이나 정수기는 떼는 사람이 따로 있을 수 있어요.',['에어컨 떼기와 달기','인터넷 옮기기','정수기 옮기기']]]],['일주일 전에 쌀 것','자주 쓰지 않는 방부터 싸요. 상자에는 방 이름과 안에 든 것을 함께 적어요.',[['깨지는 물건','그릇은 세워서 넣고 빈틈을 채워요. 상자 위쪽에 표시를 해 두면 옮기는 사람이 알아보기 쉬워요.',['그릇과 유리잔','액자와 거울','조명']],['먼저 꺼낼 상자','새집에서 첫날 밤에 쓸 것을 한 상자에 모아요.',['세면도구와 수건','충전기','갈아입을 옷','약']]]],['당일에 볼 것','빈집이 된 뒤에 한 번 더 둘러보세요. 사진을 찍어 두면 나중에 이야기하기 쉬워요.',[['나오기 전','계량기 숫자를 적고 열쇠를 돌려줘요.',['전기와 가스 숫자','창문과 수도','두고 온 물건']],['들어간 뒤','큰 가구 자리를 먼저 잡고 상자를 풀어요.',['물이 잘 내려가는지','벽과 바닥의 흠','현관 비밀번호 바꾸기']]]]];
+return'# 이사 준비 순서\n\n처음 이사하는 사람을 위해 **한 달 전부터 당일까지** 할 일을 순서대로 적었어요. 모두 할 필요는 없고, 내게 맞는 것만 골라 쓰면 돼요.\n\n'+P.map(([h,p,s],i)=>`## ${i+1}. ${h}\n\n${p}\n\n`+s.map(([t,q,l])=>`### ${t}\n\n${q}\n\n${l.map(x=>'- '+x).join('\n')}\n\n이 단계에서 끝내지 못한 일은 다음 단계로 넘겨도 괜찮아요. 다만 날짜가 정해진 신청은 미루지 않는 편이 좋아요.\n`).join('\n')).join('\n')+'\n## 마지막으로\n\n> 다 끝내지 못해도 이사는 할 수 있어요. 급한 것부터 하나씩 지워 가면 돼요.\n'})();
+const SAMPLE=`여러 모양의 글이 어떻게 보이는지 확인하는 표본이에요.
+
+## 넓은 표
+
+| 도시 | 1월 | 2월 | 3월 | 4월 | 5월 | 6월 | 메모 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| 바닷가 마을 | 3도 | 5도 | 9도 | 14도 | 18도 | 22도 | 바람이 강해요 |
+| 산 아래 마을 | -4도 | -1도 | 6도 | 12도 | 17도 | 21도 | 아침이 추워요 |
+
+## 긴 코드 줄
+
+\`\`\`js
+const message = '이 줄은 화면보다 길어요. 줄을 바꾸지 않고 옆으로 밀어서 끝까지 읽을 수 있어요.'; // ** 기호도 그대로
+if (ready) {
+  console.log(message);
+}
+\`\`\`
+
+## 중첩 목록
+
+1. 재료 준비하기
+   - 채소
+     - 양파 반 개
+     - 당근 조금
+   - 양념
+2. 볶기
+   1. 양파부터 볶아요
+   2. 당근을 넣어요
+
+## 인용
+
+> 짧게 적어 두면 나중에 다시 읽기 쉬워요.
+>
+> - 날짜를 적기
+> - **왜** 적었는지 남기기
+
+## 체크리스트
+
+- [x] 표 확인하기
+- [ ] 휴대폰에서 보기
+  - 옆으로 넘기기
+- [ ] 아주 긴 할 일은 줄이 바뀌어도 첫 줄과 같은 자리에서 이어져야 읽기 편해요
+
+## 그림
+
+![창가에 놓인 화분](https://example.com/images/plant.jpg)
+
+## HTML은 글자로
+
+<div class="box"><b>굵은 글씨가 되지 않아요</b></div>
+
+## 긴 주소
+
+https://example.com/reports/2026/december/a-very-long-address-that-does-not-have-any-spaces-and-keeps-going?from=document&view=full
+
+### 세 번째 제목
+
+본문과 제목의 크기 차이를 봐요. \`inline.code()\`와 ~~지운 글~~, *기울인 글*도 있어요.
+
+#### 네 번째 제목
+
+[예시 안내](https://example.com/guide)에서 더 볼 수 있어요.`;
+const FEW={cats:['공부','업무','여행','집안일'],docs:[
+{id:'d1',cat:'업무',title:'1월 고객 설문 정리',ago:0,ai:1,text:`# 한눈에 보기
+
+응답한 **128명** 가운데 가장 많은 의견은 "처음 화면이 어렵다"였어요.
+
+## 자주 나온 의견
+
+- 메뉴 이름이 낯설어요
+- 저장했는지 알기 어려워요
+- 휴대폰에서 글자가 작아요
+
+## 다음에 할 일
+
+1. 첫 화면의 메뉴 이름을 쉬운 말로 바꾸기
+2. 저장이 끝나면 바로 알려 주기
+3. 글자 크기 다시 확인하기
+
+자세한 응답은 [설문 결과](https://example.com/survey)에서 볼 수 있어요. 파일 이름은 \`survey-01.csv\`예요.`},
+{id:'d2',cat:'여행',title:'제주 3박 4일 일정',ago:1,ai:1,text:`## 첫째 날
+
+- 공항 도착
+- 동쪽 바닷길 걷기
+
+![숙소에서 본 바다](https://example.com/sea.jpg)`},
+{id:'d3',cat:'업무',title:'주간 회의 메모',ago:2,ai:0,text:`## 정한 것
+
+- 안내문을 금요일까지 고치기`},
+{id:'d4',cat:'공부',title:'영어 이메일에 자주 쓰는 표현',ago:4,ai:1,text:`- **Thank you for your patience.**`},
+{id:'d5',cat:'공부',title:'전기 요금이 계산되는 방법',ago:9,ai:1,text:`쓴 양이 많을수록 단가가 올라가요. ~~모든 달이 같아요.~~ *여름에는 구간이 달라요.*
+
+## 구간별 예시
+
+| 구간 | 사용량 | 기본요금 | 1kWh 단가 | 여름철 구간 |
+| :--- | ---: | ---: | ---: | :---: |
+| 1단계 | 200kWh 이하 | 900원 | 120원 | 300kWh 이하 |
+| 2단계 | 201~400kWh | 1,600원 | 210원 | 301~450kWh |
+| 3단계 | 400kWh 초과 | 7,300원 | 300원 | 450kWh 초과 |
+
+> 이해를 돕는 예시예요. 실제 요금은 고지서를 확인해 주세요.
+
+## 계산해 보기
+
+\`\`\`js
+const bill = 900 + 150 * 120;
+console.log(bill); // 18,900원
+\`\`\`
+
+## 할 일
+
+- [x] 지난달 고지서 찾기
+- [ ] 줄일 수 있는 것 적기
+  - 대기 전력
+  - 냉장고 온도
+
+---
+
+요금표는 [예시 안내](https://example.com/electricity)에서 볼 수 있어요.`},
+{id:'d6',cat:'집안일',title:'이사 전에 확인할 것',ago:16,ai:0,text:`1. 인터넷 옮기기
+2. 주소 바꾸기`}]};
+const MANY=(()=>{const cats=['공부','업무','여행','집안일','건강','육아','책과 영화','글쓰기','가계부','운동','선물','회사 밖에서 하는 작은 모임과 행사 준비','자격증','레시피'];
+const T=['발표 자료 뼈대','면접 예상 질문','물 마시는 습관','아이와 갈 만한 곳','책 고르는 기준','짧은 소개글','12월 쓴 돈 정리','무릎에 편한 운동','부모님 선물 후보','모임 안내문','시험 공부 계획','고객 답장 초안','주말 장보기 목록','가습기 청소 방법','영화 감상 메모','새해 계획','회의에서 나온 질문','여행 가방 목록','잠이 안 올 때','받아쓰기 연습','독서 모임 질문','감사 편지','통신비 줄이기','스트레칭 순서','집들이 준비','행사 진행표','오답 정리','업무 넘겨주기','겨울 옷 보관','병원에서 물어볼 것'];
+const X=[...FEW.docs,{id:'d7',cat:'글쓰기',title:'표시 확인용 표본: 표, 코드, 목록, 인용, 할 일',ago:3,ai:1,text:SAMPLE},{id:'d8',cat:'집안일',title:'처음 하는 이사 준비, 한 달 전부터 당일까지',ago:5,ai:1,text:LONG},{id:'d9',cat:'업무',title:'다음 분기 고객 안내 메일을 보내기 전에 확인해야 할 내용과 담당자별로 나눠서 준비할 일을 한 번에 볼 수 있게 정리한 긴 제목의 문서',ago:6,ai:1,text:'제목이 길어도 목록에서는 두 줄까지만 보이고, 글을 열면 모두 보여요.'}];
+for(let i=0;i<45;i++)X.push({id:'m'+i,cat:cats[(i*5+4)%13],title:T[i%30]+(i>=30?' 두 번째':''),ago:7+i*3,ai:i%3?1:0,text:`${T[i%30]}에 대해 정리한 가상 글이에요.\n\n## 핵심\n\n- 먼저 할 일 정하기\n- 필요한 것 적기\n\n## 다음에 볼 것\n\n날짜를 정해 다시 읽어 보기로 했어요.`});return{cats,docs:X}})();
+const DATA={few:FEW,many:MANY,empty:{cats:[],docs:[]}};
+const plain=t=>{const L=t.replace(/```[\s\S]*?```/g,'').split('\n').filter(l=>l&&!/^(#|\||-{3}|!\[)/.test(l)),p=L.find(l=>!/^\s*([-*]|\d+\.)\s/.test(l));return(p??L.map(l=>l.replace(/^\s*([-*]|\d+\.)\s+(\[.\]\s)?/,'')).join(', ')).replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/\*\*|~~|[*`>]/g,'').trim()};
+// ---- 시안용 작은 Markdown 표시기. 제품은 지금 쓰는 표시기를 그대로 쓴다. 덩어리마다 원문 줄 번호를 남겨 읽기와 쓰기의 위치를 잇는다.
+const word=s=>s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>`<span class="pic" style="display:block">그림: ${a||'설명 없음'}<br>${u}</span>`).replace(/\[([^\]]+)\]\((https?:[^)\s]+|mailto:[^)\s]+)\)/g,'<a href="$2" rel="noopener noreferrer nofollow" data-out>$1</a>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/~~([^~]+)~~/g,'<s>$1</s>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+// 인라인 코드 안의 기호는 바꾸지 않는다
+const inline=s=>esc(s).split(/(`[^`]+`)/).map((x,i)=>i%2?`<code>${x.slice(1,-1)}</code>`:word(x)).join('');
+function md(src,off=0){const L=src.split('\n'),out=[];let i=0;const at=n=>` data-l="${n+off}"`;
+ const cells=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
+ const list=(ind)=>{const n=i,ol=/^\s*\d+\./.test(L[i]),items=[];let task=false;
+  while(i<L.length){const m=/^(\s*)([-*]|\d+\.)\s+(.*)$/.exec(L[i]);if(!m||m[1].length<ind)break;if(m[1].length>ind){items[items.length-1].sub=list(m[1].length);continue}
+   const t=/^\[([ xX])\]\s+(.*)$/.exec(m[3]);if(t)task=true;items.push({n:i,done:t&&t[1]!==' ',task:!!t,h:inline(t?t[2]:m[3])});i++}
+  const tag=ol?'ol':'ul';return`<${tag}${task?' class="tasks"':''}${at(n)}>`+items.map(x=>x.task?`<li class="${x.done?'done':''}"${at(x.n)}><span class="box" role="img" aria-label="${x.done?'끝낸 일':'남은 일'}">${x.done?CHECK:''}</span><div>${x.h}${x.sub||''}</div></li>`:`<li${at(x.n)}>${x.h}${x.sub||''}</li>`).join('')+`</${tag}>`};
+ while(i<L.length){const l=L[i],n=i;let m;
+  if(!l.trim()){i++;continue}
+  if(/^```/.test(l)){i++;const c=[];while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;out.push(`<pre tabindex="0" role="region" aria-label="코드"${at(n)}><code>${esc(c.join('\n'))}</code></pre>`);continue}
+  if(m=/^(#{1,6})\s+(.*)$/.exec(l)){const h=Math.min(m[1].length+1,4);out.push(`<h${h}${at(n)}>${inline(m[2])}</h${h}>`);i++;continue}
+  if(/^(-{3,}|\*{3,})\s*$/.test(l)){out.push(`<hr${at(n)}>`);i++;continue}
+  if(/^\|/.test(l)&&/^\|?[\s:|-]+$/.test(L[i+1]||'')){const al=cells(L[i+1]).map(a=>/^:-+:$/.test(a)?'c':/^-+:$/.test(a)?'r':'');const row=(l,t)=>'<tr>'+cells(l).map((c,k)=>`<${t}${al[k]?` class="${al[k]}"`:''}>${inline(c)}</${t}>`).join('')+'</tr>';const hd=row(l,'th');i+=2;let b='';while(/^\|/.test(L[i]||''))b+=row(L[i++],'td');out.push(`<div class="tbl"${at(n)}><div class="scroll" tabindex="0" role="region" aria-label="표"><table><thead>${hd}</thead><tbody>${b}</tbody></table></div><p class="cue">옆으로 밀면 나머지 칸이 보여요.</p></div>`);continue}
+  if(/^>/.test(l)){const q=[];while(/^>/.test(L[i]||''))q.push(L[i++].replace(/^>\s?/,''));out.push(`<blockquote${at(n)}>${md(q.join('\n'),n+off)}</blockquote>`);continue}
+  if(/^\s*([-*]|\d+\.)\s+/.test(l)){const k=i;out.push(list(/^\s*/.exec(l)[0].length));if(i===k)i++;continue}
+  const p=[];while(i<L.length&&L[i].trim()&&!/^(#{1,6}\s|```|>|\||\s*[-*]\s|\s*\d+\.\s)/.test(L[i]))p.push(L[i++]);if(!p.length)p.push(L[i++]);out.push(`<p${at(n)}>${p.map(inline).join('<br>')}</p>`)}
+ return out.join('')}
+// 표가 넘칠 때만 안내를 켠다
+function tables(r=document){$$('.tbl',r).forEach(t=>{const s=$('.scroll',t),f=()=>{t.classList.toggle('more',s.scrollWidth-s.clientWidth>2);t.classList.toggle('end',s.scrollLeft+s.clientWidth>=s.scrollWidth-2)};s.onscroll=f;f()})}
+addEventListener('resize',()=>{tables();grow()});
+// ---- 위치 잇기: 읽던 덩어리 ↔ 원문 줄
+const barH=()=>$('.bar')?.getBoundingClientRect().height||0;
+// 화면 위에서 40% 높이에 있던 덩어리를 기준으로 삼는다. 원문은 결과보다 길어서 맨 위를 기준으로 잡으면 보던 곳이 화면 밖으로 밀린다
+function seen(root){const b=$$('[data-l]',root).filter(e=>e.getBoundingClientRect().top<=innerHeight*.4).pop();return b&&scrollY>40?{line:+b.dataset.l,y:Math.max(b.getBoundingClientRect().top,barH()+8)}:null}
+function grow(){$$('textarea[data-grow]').forEach(t=>{const y=scrollY;t.style.height='auto';t.style.height=t.scrollHeight+'px';if(scrollY!==y)scrollTo(0,y)})}
+function lineTop(t,line){const m=document.createElement('div'),s=getComputedStyle(t);for(const k of['font','letterSpacing','lineHeight','width','paddingLeft','paddingRight','wordBreak','overflowWrap','boxSizing'])m.style[k]=s[k];m.style.cssText+=';position:absolute;visibility:hidden;white-space:pre-wrap;top:0;left:0';m.textContent=t.value.split('\n').slice(0,line).join('\n')+(line?'\n':'')+'\u200b';document.body.append(m);const h=m.getBoundingClientRect().height-parseFloat(s.lineHeight);m.remove();return h+parseFloat(s.paddingTop)}
+const lineStart=(t,line)=>t.value.split('\n').slice(0,line).join('\n').length+(line?1:0);
+const caretLine=t=>t.value.slice(0,t.selectionStart).split('\n').length-1;
+const blockAt=(root,line)=>$$('[data-l]',root).filter(e=>+e.dataset.l<=line).pop();
+// ================= 화면 상태: 고른 카테고리와 찾기 말은 늘 주소에 있다. 글을 읽고 돌아와도 남는다 =================
+const DAY=864e5,TODAY=new Date(2026,11,23);
+const ym=(a,day)=>{const d=new Date(TODAY-a*DAY);return(d.getFullYear()===2026?'':d.getFullYear()+'년 ')+(d.getMonth()+1)+'월'+(day?' '+d.getDate()+'일':'')},dayOf=a=>a?ym(a,1):'오늘';
+const PC=matchMedia('(min-width:56.25em)'),W3=matchMedia('(min-width:75em)');
+const DBS={};const fresh=k=>DBS[k]={cats:[...DATA[k].cats],docs:DATA[k].docs.map(d=>({...d}))};
+let S={},DB,last=null,draft=null,back=null,pages=1,pageKey='',busy=false;
+const doc=id=>DB.docs.find(d=>d.id===id),app=$('#app');
+const KEEP={cat:'category',q:'q',mode:'mode',data:'data'},BASE={mode:'light',data:'few'};
+function L(v,o={}){const p=new URLSearchParams(),s={...S,st:'',...o};for(const k in KEEP)if(s[k]&&s[k]!==BASE[k])p.set(KEEP[k],s[k]);if(s.st)p.set('state',s.st);const t=p.toString();return v+(t?'?'+t:'')}
+const go=h=>{location.hash=h};
+function parse(h){const[a,b]=h.split('?'),p=new URLSearchParams(b),[v,id]=a.split('/');return{v,id:id||null,cat:p.get('category')||'',q:p.get('q')||'',mode:p.get('mode')||'light',data:p.get('data')||'few',st:p.get('state')||''}}
+const wide=()=>PC.matches&&DB.docs.length>0,three=()=>wide()&&W3.matches&&DB.cats.length>1;
+const dirty=()=>draft&&(draft.title!==draft.t0||draft.text!==draft.x0||draft.id&&draft.cat!==draft.c0);
+const here=()=>S.v+(S.v!=='list'&&S.id?'/'+S.id:'');
+function route(){const h=location.hash.slice(1)||'list';if(h===last)return;
+ if(dirty()&&!busy){history.replaceState(null,'','#'+last);return leave(h)}
+ const was=S,mid=$('.mid')?.scrollTop||0,colsTop=$('.cols')?.offsetTop;last=h;draft=null;busy=false;$$('dialog').forEach(d=>d.close());S=parse(h);DB=DBS[S.data]||fresh(S.data);
+ if(S.cat&&!DB.cats.includes(S.cat))S.cat='';
+ const key=[S.data,S.cat,S.q].join();if(key!==pageKey){pages=1;pageKey=key}
+ const keep=back;back=null;draw();if($('.mid')&&was.cat===S.cat&&was.q===S.q&&was.data===S.data)$('.mid').scrollTop=mid;
+ if(!keep)scrollTo(0,$('.cols')&&colsTop?Math.min(scrollY,colsTop):0);place(keep);act(was)}
+addEventListener('hashchange',route);addEventListener('beforeunload',e=>{if(dirty())e.preventDefault()});
+for(const m of[PC,W3])m.onchange=()=>draw();
+// ================= 제품 문구(copy.ts, parts.tsx, DocumentEditPage.tsx) =================
+const ERR={TEMPORARILY_UNAVAILABLE:'지금은 연결이 어려워요. 잠시 뒤 다시 해 주세요.',DOCUMENT_TOO_LARGE:'글이 너무 길어요. 둘로 나눠서 저장해 주세요.',UNAUTHENTICATED:'로그인이 필요해요.',DEV_AI_NOT_GRANTED:'로그인한 계정에 문서 허브 이용 권한이 없어요.',DOCUMENT_HUB_CLOSED:'지금은 문서 허브를 쓸 수 없어요.'};
+const FAIL={loadfail:['불러오지 못했어요',ERR.TEMPORARILY_UNAVAILABLE,'다시 불러오기'],signedout:['로그인하면 볼 수 있어요','문서는 내 계정에만 보여요.','로그인하기'],forbidden:['아직 쓸 수 없는 계정이에요',ERR.DEV_AI_NOT_GRANTED,'처음 화면으로'],closed:['문서 허브를 잠시 닫았어요',ERR.DOCUMENT_HUB_CLOSED,'처음 화면으로'],notfound:['문서를 찾을 수 없어요','삭제됐거나 주소가 잘못됐을 수 있어요.','문서 목록으로']};
+const SAVE={savefail:'TEMPORARILY_UNAVAILABLE',toolong:'DOCUMENT_TOO_LARGE',expired:'UNAUTHENTICATED',quota:'STORAGE_QUOTA_EXCEEDED',conflict:'VERSION_CONFLICT'};
+// ================= 부품. 휴대폰과 PC가 같은 함수를 부른다 =================
+const waiting=t=>`<div class="wait" role="status"><span class="sr">${t}</span><i></i><i></i><i></i></div>`;
+const failure=k=>{const[t,p,b]=FAIL[k];return`<section class="none" role="alert"><h2>${t}</h2><p>${p}</p><button class="btn" data-do="${k==='loadfail'||k==='notfound'?'retry':'demo'}">${b}</button></section>`};
+const usageLine=()=>{const u=S.st==='full'?100:S.st==='near'?93:DB.docs.length?42:0;return`<div class="usage"><span>저장 공간 ${u}% 사용 중</span><button class="text" data-do="cats">${DB.cats.length?'카테고리 관리':'카테고리 만들기'}</button></div>`};
+const count=c=>DB.docs.filter(d=>d.cat===c).length;
+const categoryNav=()=>`<nav class="cats" aria-label="카테고리">${[['','전체',DB.docs.length],...DB.cats.map(c=>[c,c,count(c)])].map(([v,t,n])=>`<a href="#${L('list',{cat:v})}"${v===S.cat?' aria-current="true"':''}><span>${esc(t)}</span><span class="meta">${n}</span></a>`).join('')}</nav>`;
+const categorySelect=()=>`<label class="cat"><span class="sr">카테고리</span><select id="pick"><option value="">모든 카테고리 ${DB.docs.length}</option>${DB.cats.map(c=>`<option value="${esc(c)}"${c===S.cat?' selected':''}>${esc(c)} ${count(c)}</option>`).join('')}</select></label>`;
+const spaceNotice=()=>S.st==='full'?'<div class="alert bad" id="full"><strong>저장 공간이 가득 찼어요.</strong> 지금 있는 문서는 그대로 읽을 수 있어요. 안 쓰는 문서를 삭제하면 다시 저장할 수 있어요.</div>':S.st==='near'?'<div class="alert">저장 공간이 얼마 남지 않았어요. 안 쓰는 문서를 정리해 주세요.</div>':'';
+const documentList=()=>`<div class="page list"><div class="top"><h1>문서 허브</h1>${S.st==='full'?'<button class="btn" disabled aria-describedby="full">새 문서</button>':`<a class="btn" href="#${L('new')}">새 문서</a>`}</div>${three()?'':usageLine()}${spaceNotice()}<div id="lead"></div><div class="tools"><input class="find" id="q" type="search" maxlength="100" aria-label="제목으로 찾기" placeholder="제목으로 찾기" value="${esc(S.q)}">${categorySelect()}</div><div id="rows"></div></div>`;
+const hit=d=>d.title.normalize('NFC').toLowerCase().includes(S.q.trim().normalize('NFC').toLowerCase());
+const found=()=>DB.docs.filter(d=>(!S.cat||d.cat===S.cat)&&hit(d)).sort((a,b)=>a.ago-b.ago);
+const group=a=>!a?'오늘':a<8?'지난 7일':ym(a);
+const row=d=>`<li><a class="row" href="#${L('read/'+d.id)}"${wide()&&d.id===S.id?' aria-current="page"':''}><b>${esc(d.title)}</b><span class="meta">${dayOf(d.ago)}</span><span class="meta">${esc(d.cat)}${d.ai?' · AI가 저장':''}</span></a></li>`;
+const none=()=>S.q?'<div class="none"><h2>찾는 문서가 없어요</h2><p>제목에 들어간 낱말로 찾아요. 본문은 찾지 않아요.</p><button class="btn tone" data-do="clear">검색어 지우기</button></div>':'<div class="none"><h2>이 카테고리에는 문서가 없어요</h2><p>새 문서를 쓰거나 다른 문서를 옮겨 오세요.</p></div>';
+function rows(){if(!$('#rows'))return;if(S.st==='loading'){$('#rows').innerHTML=waiting('문서를 불러오고 있어요');return}if(S.st==='listfail'){$('#rows').innerHTML=failure('loadfail');return}
+ const all=found(),top=!wide()&&!S.q&&!S.cat&&all[0];
+ $('#lead').innerHTML=top?`<a class="lead" href="#${L('read/'+top.id)}"><h2>${esc(top.title)}</h2><p class="ex">${esc(plain(top.text))}</p><p class="meta">${meta(top)}</p></a>`:'';
+ const page=all.slice(0,pages*20),rest=top?page.slice(1):page,G=[];for(const d of rest){const g=group(d.ago);if(G.at(-1)?.[0]!==g)G.push([g,[]]);G.at(-1)[1].push(d)}
+ $('#rows').innerHTML=(G.map(([t,l])=>`<h2 class="sec">${t}</h2><ul>${l.map(row).join('')}</ul>`).join('')||(all.length?'':none()))+(all.length>page.length?`${S.st==='morefail'?`<p class="alert bad" role="alert">${ERR.TEMPORARILY_UNAVAILABLE}</p>`:''}<button class="btn tone more" data-do="more">더 보기</button>`:'')}
+const meta=d=>[d.cat,dayOf(d.ago),d.ai&&'AI가 저장'].filter(Boolean).map(esc).join(' · ');
+const documentBody=t=>S.st==='plain'?`<div class="body"><p class="meta">글이 복잡해서 원문 그대로 보여 줘요.</p><p style="white-space:pre-wrap">${esc(t)}</p></div>`:t.trim()?`<div class="body">${md(t)}</div>`:'<div class="body"><p class="meta">아직 내용이 없어요.</p></div>';
+function documentRead(d){if(S.st==='notfound')return`<div class="page">${failure('notfound')}</div>`;if(S.st==='readloading')return`<div class="page read">${waiting('문서를 불러오고 있어요')}</div>`;if(S.st==='readfail')return`<div class="page">${failure('loadfail')}</div>`;if(!d)return'';
+ return`<div class="bar read-bar"><div><a class="back" href="#${L('list')}">${BACK}문서 목록</a><span class="sp"></span>${documentMenu(d.id)}<button class="btn tone" data-do="edit" data-id="${d.id}">수정</button></div></div><article class="page read"><h1 class="doc-title" tabindex="-1">${esc(d.title)}</h1><p class="meta">${meta(d)}</p>${documentBody(d.text)}</article>`}
+// 쓰기: 새 문서, 수정, 처음 온 사람의 첫 글이 같은 칸을 쓴다
+const HELP='<p class="note" id="hp">#이나 * 같은 기호가 있어도 그대로 두세요. 저장하면 읽기 좋은 모양으로 보여요.</p>',PIC='<p class="note" id="hp2">그림과 파일은 저장되지 않아요.</p>';
+const documentFields=()=>`${titleIn()}${DB.cats.length?catPick():''}${HELP}<p class="note" id="pn" hidden>저장하면 이렇게 보여요.</p>${writeIn()}<div id="pv" class="body" role="region" aria-label="미리보기" hidden></div>${PIC}`;
+const saveBtn=()=>'<button class="btn" id="sv" data-do="save">저장하기</button>';
+const documentEditor=()=>`<div class="bar edit-bar"><div><a class="back" href="#${S.id?L('read/'+S.id):L('list')}">취소</a><span class="sp"></span>${seg()}<span class="sp"></span>${saveBtn()}</div><div class="err-box" id="er" hidden></div></div><div class="page edit"><h1 class="sr">${S.id?'문서 수정':'새 문서'}</h1>${documentFields()}</div>`;
+const firstDocument=()=>`<div class="page first"><h1>AI가 써 준 글,<br>여기에 모아 두세요</h1><p>붙여 넣고 저장하면 언제든 다시 꺼내 읽을 수 있어요.</p>${DB.cats.length?usageLine():''}<div class="sheet"><h2 class="sr">첫 문서</h2>${documentFields()}<div id="er" hidden></div><div class="end">${seg()}${saveBtn()}</div>${DB.cats.length?'':'<p class="note">저장하면 ‘내 문서’ 카테고리를 만들어 넣어 둘게요.</p>'}</div></div>`;
+// ================= 놓는 방법만 다르다 =================
+function draw(){document.documentElement.dataset.mode=S.mode;const E=S.v==='edit'||S.v==='new',F=['loadfail','signedout','forbidden','closed'].includes(S.st)&&S.v==='list';
+ if((S.v==='edit'||S.v==='read')&&!doc(S.id))S.st='notfound';
+ const first=S.v==='list'&&!DB.docs.length&&!F&&S.st!=='loading';if((E||first)&&!draft)start(E?S.id:null);if(draft)draft.mode='write';
+ const w=wide()&&!F;document.body.className=E&&!w?'editing':'';
+ if(w&&S.v==='list')S.id=['loading','listfail'].includes(S.st)?null:found()[0]?.id||null;
+ const main=()=>S.st==='notfound'||!E?documentRead(doc(S.id)):documentEditor();
+ app.innerHTML=F?`<div class="page"><h1 class="doc-title">문서 허브</h1>${failure(S.st)}</div>`:first?firstDocument()
+  :w?`<div class="cols${three()?' three':''}"><button class="skip" data-do="skip">열린 글로 건너뛰기</button>${three()?`<aside>${categoryNav()}${usageLine()}</aside>`:''}<section class="mid" aria-label="문서 목록">${documentList()}</section><div class="pane">${S.st==='loading'?`<div class="page read">${waiting('문서를 불러오고 있어요')}</div>`:main()}</div></div>`
+  :S.v==='list'?documentList():main();
+ rows();grow();tables();sync()}
+// 시안 상태를 바로 보이기
+function act(was){const s=S.st;if(S.v==='new'&&!s)$('#ti').focus({preventScroll:true});// 사람이 고른 글만 제목으로 초점을 옮긴다. PC에서 저절로 열린 첫 글은 옮기지 않는다
+ if(S.v==='read'&&!s&&was.v&&!['edit','new'].includes(was.v)&&(was.v!=='read'||was.id!==S.id))$('.doc-title')?.focus({preventScroll:true});if(S.v==='list'&&was.v==='list'&&was.cat!==S.cat)($('.cats [aria-current]')||$('#pick'))?.focus({preventScroll:true});if(s==='delete')del(S.id);if(s==='cats')cats();
+ if((s in SAVE||s==='saving'||s==='leave')&&$('#tx')){if(S.v==='edit'){draft.text='방금 고친 문장이에요. 저장하지 못해도 이 글은 그대로 남아 있어요.\n\n'+draft.text;$('#tx').value=draft.text;grow()}if(s==='saving')lock(true);else if(s==='leave')leave(L('list'));else fail(SAVE[s])}
+ if(s==='notitle')save()}
+// ================= 창 =================
+const say=m=>{const p=$('#say');p.textContent=m;p.className='toast on';clearTimeout(say.t);say.t=setTimeout(()=>{p.className='toast';p.textContent=''},4000)};
+function box(title,html,acts){const d=document.createElement('dialog');d.setAttribute('aria-labelledby','dt');d.innerHTML=`<h2 id="dt">${title}</h2>${html}<div class="acts"></div>`;for(const[t,c,f]of acts){const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=()=>{if(f&&f(d)===false)return;d.close()};$('.acts',d).append(b)}d.onclose=()=>d.remove();document.body.append(d);d.showModal();return d}
+function leave(to){box('쓰던 글을 버리고 나갈까요?','<p>저장하지 않은 내용은 되돌릴 수 없어요.</p>',[['버리고 나가기','off',()=>{draft=null;go(to)}],['계속 쓰기','']]);$('dialog .acts .btn:last-child').focus()}
+function move(id){const d=doc(id),o=DB.cats.filter(c=>c!==d.cat);if(!o.length)return box('어디로 옮길까요?','<p>옮길 다른 카테고리가 없어요. 문서 목록에서 카테고리를 먼저 만들어 주세요.</p>',[['취소','off']]);
+ const x=box('어디로 옮길까요?',`<fieldset class="pickcat"><legend class="sr">옮길 카테고리</legend>${o.map(c=>`<label><input type="radio" name="mv" value="${esc(c)}">${esc(c)}</label>`).join('')}</fieldset>`,[['취소','off'],['옮기기','',b=>{d.cat=$('input:checked',b).value;draw();say('문서를 옮겼어요.')}]]);const ok=$('.acts .btn:last-child',x);ok.disabled=true;x.onchange=()=>ok.disabled=false}
+function del(id){box('이 문서를 삭제할까요?',`<p><strong>${esc(doc(id).title)}</strong></p><p>삭제하면 되돌릴 수 없어요.</p>`,[['취소','off'],['삭제하기','danger',()=>{DB.docs=DB.docs.filter(d=>d.id!==id);last=null;location.hash==='#'+L('list')?route():go(L('list'));say('문서를 삭제했어요.')}]])}
+function cats(){const again=()=>{const d=draft;draft=d;draw();setTimeout(cats)};
+ const x=box('카테고리 관리',`${DB.cats.length?`<ul class="manage pickcat">${DB.cats.map((c,i)=>`<li><span>${esc(c)} <span class="meta">${count(c)}</span></span><button class="text" data-re="${i}" aria-label="${esc(c)} 이름 바꾸기">이름 바꾸기</button><button class="text red" data-rm="${i}" aria-label="${esc(c)} 삭제">삭제</button></li>`).join('')}</ul>`:''}<div><label for="cn">새 카테고리</label><input class="box-in" id="cn" maxlength="50" placeholder="예: 회의, 레시피" autocomplete="off"><p class="err" id="ce" role="alert"></p></div>`,[['닫기','off'],['만들기','',b=>{if(bad(b))return false;DB.cats.push($('#cn',b).value.trim());again()}]]);
+ x.onclick=e=>{const r=e.target.dataset;if(r.re){const o=DB.cats[r.re];x.close();box('카테고리 이름 바꾸기',`<div><label for="cn">새 이름</label><input class="box-in" id="cn" maxlength="50" autocomplete="off" value="${esc(o)}"><p class="err" id="ce" role="alert"></p></div>`,[['취소','off',()=>setTimeout(cats)],['바꾸기','',b=>{const n=$('#cn',b).value.trim();if(n!==o&&bad(b))return false;DB.cats[r.re]=n;DB.docs.forEach(d=>{if(d.cat===o)d.cat=n});if(S.cat===o)S.cat=n;again()}]])}
+  if(r.rm){const c=DB.cats[r.rm];x.close();if(count(c))box('문서를 먼저 옮겨 주세요',`<p>‘${esc(c)}’에 문서가 남아 있어서 삭제할 수 없어요. 문서를 다른 카테고리로 옮기거나 삭제한 뒤 다시 해 주세요.</p>`,[['닫기','off'],['문서 보기','',()=>go(L('list',{cat:c}))]]);else box(`‘${esc(c)}’ 카테고리를 삭제할까요?`,'<p>삭제하면 되돌릴 수 없어요. 문서는 하나도 지워지지 않아요.</p>',[['취소','off'],['삭제하기','danger',()=>{DB.cats.splice(r.rm,1);if(S.cat===c)S.cat='';again()}]])}}}
+function bad(b){const v=$('#cn',b).value.trim(),e=$('#ce',b);e.textContent=!v?'입력한 내용을 다시 확인해 주세요.':DB.cats.includes(v)?'같은 이름의 카테고리가 이미 있어요.':'';if(e.textContent)$('#cn',b).focus();return!!e.textContent}
+function down(id){const d=doc(id),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d.text],{type:'text/markdown'}));a.download=d.title+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)}
+const documentMenu=id=>`<div class="menu"><button class="btn quiet" aria-expanded="false" aria-controls="mn" data-do="menu">관리</button><ul id="mn" hidden><li><button data-do="move" data-id="${id}">이동</button></li><li><button data-do="down" data-id="${id}">파일로 내려받기</button></li><li class="cut"><button class="red" data-do="del" data-id="${id}">삭제</button></li></ul></div>`;
+function menu(on){const b=$('[data-do=menu]');if(!b)return;b.setAttribute('aria-expanded',on);$('#mn').hidden=!on;if(on)$('#mn button').focus()}
+// ================= 쓰기 =================
+function start(id){const d=id&&doc(id)||{title:'',text:'',cat:S.cat||DB.cats[0]||''};draft={id,title:d.title,text:d.text,cat:d.cat,t0:d.title,x0:d.text,c0:d.cat,mode:'write'}}
+const catPick=()=>`<label class="cat">카테고리 <select id="cat">${DB.cats.map(c=>`<option${c===draft.cat?' selected':''}>${esc(c)}</option>`).join('')}</select></label>`;
+const titleIn=()=>`<textarea class="title-in" id="ti" data-grow rows="1" maxlength="200" aria-label="제목" placeholder="제목" autocomplete="off">${esc(draft.title)}</textarea><p class="err" id="te" role="alert" hidden>제목을 입력해 주세요.</p>`;
+const writeIn=()=>`<textarea class="write" id="tx" data-grow aria-label="내용" aria-describedby="hp hp2" placeholder="AI가 써 준 답변을 그대로 붙여 넣어도 돼요.">${esc(draft.text)}</textarea>`;
+const seg=()=>`<div class="seg" role="group" aria-label="쓰기와 미리보기"><button data-do="write" aria-pressed="true">쓰기</button><button data-do="preview" aria-pressed="false">미리보기</button></div>`;
+function lock(on){busy=on;document.body.classList.toggle('busy',on);const b=$('#sv');b.disabled=on;b.textContent=on?'저장하고 있어요':'저장하기';$('#ti').readOnly=$('#tx').readOnly=on;if($('#cat'))$('#cat').disabled=on}
+function fail(code){const c='<button class="text" data-do="copy">내 글 복사하기</button>',e=$('#er');e.hidden=false;
+ e.innerHTML=code==='STORAGE_QUOTA_EXCEEDED'?`<div class="alert bad" role="alert"><strong>저장 공간이 부족해서 저장하지 못했어요.</strong><p>쓴 글은 아직 이 화면에만 있어요. 글을 복사해 두고, 안 쓰는 문서를 삭제한 뒤 다시 저장해 주세요.</p>${c}</div>`
+ :code==='VERSION_CONFLICT'?`<div class="alert" role="alert"><strong>다른 곳에서 먼저 수정됐어요.</strong><p>그 내용을 덮어쓰지 않으려고 저장을 멈췄어요. 내 글을 새 문서로 저장하거나, 최신 글을 불러와 다시 고쳐 주세요. 최신 글을 불러오면 지금 쓴 글은 사라져요.</p><div class="links"><button class="text" data-do="asnew">새 문서로 저장하기</button>${c}<button class="text" data-do="latest">최신 글 불러오기</button></div></div>`
+ :`<div class="alert bad" role="alert"><strong>저장하지 못했어요.</strong> 쓴 글은 이 화면에 그대로 있어요.<p>${ERR[code]}</p>${code==='UNAUTHENTICATED'?`<div>${c}</div>`:''}</div>`;
+ const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)e.scrollIntoView({block:'center'})}
+function save(asNew){if(busy)return;if(!draft.title.trim()){if(draft.mode!=='write')mode('write');$('#te').hidden=false;const t=$('#ti');t.setAttribute('aria-invalid','true');t.setAttribute('aria-describedby','te');t.focus();return}
+ const t=$('#tx');back={line:caretLine(t),y:null};if(t.selectionStart===0||!t.dataset.used&&!draft.id)back=null;$('#er').hidden=true;$('#er').innerHTML='';lock(true);
+ const code=SAVE[S.st],at=draft;setTimeout(()=>{if(draft!==at)return;lock(false);if(code&&!(asNew&&code==='VERSION_CONFLICT')){back=null;return fail(code)}
+  let d=asNew?null:doc(draft.id);if(!d){if(!draft.cat){draft.cat='내 문서';if(!DB.cats.includes('내 문서'))DB.cats.push('내 문서')}d={id:'n'+Date.now(),ai:0};DB.docs.push(d)}
+  Object.assign(d,{title:draft.title.trim(),text:draft.text,cat:draft.cat,ago:0});DB.docs=[d,...DB.docs.filter(x=>x!==d)];draft=null;go(L('read/'+d.id));say(asNew?'새 문서로 저장했어요.':'저장했어요.')},500)}
+let hold=null;
+function mode(m){const t=$('#tx'),pv=$('#pv');if(m===draft.mode)return;
+ if(m==='preview'){const r=t.getBoundingClientRect(),cy=r.top+lineTop(t,caretLine(t)),vis=cy>barH()&&cy<innerHeight;hold={y:scrollY,a:t.selectionStart,b:t.selectionEnd,d:t.selectionDirection};
+  let line=caretLine(t),y=cy;if(!vis){line=0;const n=t.value.split('\n').length;while(line<n-1&&r.top+lineTop(t,line+1)<=barH()+8)line++;y=barH()+16}
+  const top=scrollY<40&&!vis||line===0;draft.mode=m;pv.innerHTML=md(t.value)||'<p class="meta">아직 내용이 없어요.</p>';t.hidden=true;pv.hidden=false;$('#hp').hidden=true;$('#pn').hidden=false;tables(pv);const b=blockAt(pv,line);if(b&&!top)scrollBy(0,b.getBoundingClientRect().top-Math.min(y,innerHeight*.6))}
+ else{draft.mode=m;pv.hidden=true;t.hidden=false;$('#hp').hidden=false;$('#pn').hidden=true;grow();scrollTo(0,hold.y);t.focus({preventScroll:true});t.setSelectionRange(hold.a,hold.b,hold.d)}
+ $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.do==='write')===(m==='write')))}
+// 읽던 덩어리를 같은 높이에 두고 연다
+function place(k){grow();tables();if(!k)return;if(S.v==='edit'){const t=$('#tx');const c=lineStart(t,k.line);t.focus({preventScroll:true});t.setSelectionRange(c,c);if(t.dataset.grow!==undefined)scrollTo(0,scrollY+t.getBoundingClientRect().top+lineTop(t,k.line)-k.y);else t.scrollTop=lineTop(t,k.line)-24;t.dispatchEvent(new Event('scroll'))}
+ else if(S.v==='read'){const b=blockAt($('.body'),k.line);if(b)scrollTo(0,scrollY+b.getBoundingClientRect().top-(k.y??innerHeight*.35))}}
+document.addEventListener('click',async e=>{const out=e.target.closest('[data-out]');if(out){e.preventDefault();return say('시안이라 링크는 열지 않아요.')}
+ const b=e.target.closest('[data-do]');if(!b||b.dataset.do!=='menu')menu(false);if(!b)return;const k=b.dataset.do,id=b.dataset.id;
+ if(k==='menu')menu($('#mn').hidden);else if(k==='move'||k==='del'||k==='down')({move,del,down})[k](id);
+ else if(k==='edit'){back=seen($('.body'));go(L('edit/'+id))}else if(k==='save')save();else if(k==='asnew')save(true);else if(k==='latest'){draft=null;go(L('edit/'+S.id))}
+ else if(k==='write'||k==='preview')mode(k);else if(k==='cats')cats();else if(k==='retry')go(L(S.st==='notfound'?'list':here()));else if(k==='demo')say('시안이라 여기까지만 보여요.');
+ else if(k==='skip')($('.pane .doc-title')||$('.pane textarea')||$('.pane button'))?.focus();
+ else if(k==='clear'){$('#q').value='';find('');$('#q').focus()}
+ else if(k==='more'){const n=$$('.row').length;pages++;S.st='';rows();$$('.row')[n]?.focus({preventScroll:true})}
+ else if(k==='copy'){let m='글을 복사했어요.';try{await navigator.clipboard.writeText(draft.title+'\n\n'+draft.text)}catch{m='복사하지 못했어요. 내용을 직접 선택해서 복사해 주세요.'}say(m)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#mn')&&!$('#mn').hidden){menu(false);$('[data-do=menu]').focus()}if(e.target.id==='ti'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#tx').focus()}});
+// 찾는 동안 주소만 바꾸고 목록만 다시 그린다. PC에서 열어 둔 글은 그대로 남는다. 제품은 글자가 멈추고 0.3초 뒤에 찾는다
+function find(v){S.q=v;pages=1;const h=L(S.v==='list'?'list':here(),{st:S.st});history.replaceState(null,'','#'+h);last=h;pageKey=[S.data,S.cat,S.q].join();rows()}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ti'){draft.title=t.value=t.value.replace(/\n/g,' ');$('#te').hidden=true;t.removeAttribute('aria-invalid');grow()}if(t.id==='tx'){draft.text=t.value;t.dataset.used=1;grow()}if(t.id==='cat')draft.cat=t.value;if(t.id==='q')find(t.value)});
+document.addEventListener('change',e=>{if(e.target.id==='pick')go(L('list',{cat:e.target.value}))});
+// ================= 시안 도구 막대(제품 화면이 아니다) =================
+const SCREENS=[['list','목록'],['read/d5','읽기'],['edit/d5','수정'],['new','새 문서'],['list?data=empty','처음 온 사람'],['list?data=many','글이 많을 때'],['read/d8?data=many','아주 긴 글'],['read/d7?data=many','표시 표본']];
+const STATES=[['list?state=loading','불러오는 중'],['list?state=loadfail','불러오기 실패'],['list?state=listfail','목록만 불러오기 실패'],['list?state=morefail&data=many','더 보기 실패'],['list?state=near','공간 거의 참'],['list?state=full','공간 가득 참'],['list?q=없는말','찾기 결과 없음'],['list?data=many&category=레시피','빈 카테고리'],['list?state=cats','카테고리 관리'],['read/d5?state=delete','삭제 확인'],['read/d5?state=notfound','문서를 찾을 수 없음'],['read/d5?state=readloading','글 불러오는 중'],['read/d5?state=readfail','글 불러오기 실패'],['read/d5?state=plain','원문 그대로 보임'],['edit/d5?state=saving','저장 중'],['edit/d5?state=savefail','저장 실패'],['edit/d5?state=quota','공간 부족으로 저장 안 됨'],['edit/d5?state=conflict','다른 곳에서 먼저 바뀜'],['edit/d5?state=toolong','글이 너무 김'],['edit/d5?state=expired','쓰는 중 로그인 풀림'],['new?state=notitle','제목 없음'],['edit/d5?state=leave','저장 안 하고 나가기'],['list?state=signedout','로그인 안 함'],['list?state=forbidden','권한 없음'],['list?state=closed','문서 허브 닫힘']];
+const opt=(l,t)=>`<option value="">${t}</option>`+l.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
+$('#k1').innerHTML=opt(SCREENS,'화면 고르기');$('#k2').innerHTML=opt(STATES,'상태 고르기');
+const jump=h=>{draft=null;last=null;location.hash===new URL('#'+h,location).hash?route():go(h)};
+for(const i of['#k1','#k2'])$(i).onchange=e=>{const v=e.target.value;if(!v)return;const n=parse(v);S={...n,mode:S.mode};fresh(n.data);e.target.value='';jump(L(v.split('?')[0],{st:n.st}))};
+$('#km').onclick=()=>jump(L(here(),{mode:S.mode==='dark'?'light':'dark',st:S.st}));
+function sync(){$('#km').setAttribute('aria-pressed',S.mode==='dark');$('#kn').textContent=S.mode==='dark'?'어두운 화면은 제품 미지원, 후속 제안':''}
+document.fonts.ready.then(route);
+</script>
+</body>
+</html>
