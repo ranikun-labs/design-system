@@ -1,4 +1,4 @@
-> **상태: 제안. 정본 아님.** 이 제안에서 토큰과 제품 코드는 바꾸지 않았다. Owner 결정(2026-12-22): 입력칸과 버튼은 A, 선택 칩은 지금 색 유지. 이 결정은 [PR #102](https://github.com/ranikun-labs/design-system/pull/102)로 main 정본과 `react-ui` 소스에 반영됐다(`783e0b8`). `react-ui` 0.4.0은 게시하지 않았고 제품에는 적용하지 않았다.
+> **상태: 제안. 정본 아님.** 이 제안에서 토큰과 제품 코드는 바꾸지 않았다. Owner 결정(2026-12-22): 입력칸과 버튼은 A, 선택 칩은 지금 색 유지. 이 결정은 [PR #102](https://github.com/ranikun-labs/design-system/pull/102)로 main 정본과 `react-ui` 소스에 반영됐다(`783e0b8`). `react-ui` 0.4.0은 2026-12-22 게시됐고(게시 run 51093545063) 제품에는 적용하지 않았다.
 
 # 비활성 글자를 읽을 수 있게 만드는 색 후보
 
@@ -97,7 +97,7 @@ compare.html을 Chromium으로 열어 계산된 글자색과 배경색으로 구
 ## 결정 뒤 할 일
 
 1. **`text.disabled`의 값은 바꾸지 않는다.** 정본 참조와 제품의 `--text-disabled` 값도 그대로 둔다. 선택 칩은 이 색을 계속 쓴다.
-2. 정본의 입력칸과 버튼 설명, 미리보기, `react-ui`의 `Button`·`Input`, 검증 기준을 비활성일 때 `text.tertiary`를 쓰도록 함께 바꾼다. **완료:** [PR #102](https://github.com/ranikun-labs/design-system/pull/102)로 main에 병합됐다(`783e0b8`, 2026-12-22). `react-ui` 0.4.0은 게시하지 않았다.
+2. 정본의 입력칸과 버튼 설명, 미리보기, `react-ui`의 `Button`·`Input`, 검증 기준을 비활성일 때 `text.tertiary`를 쓰도록 함께 바꾼다. **완료:** [PR #102](https://github.com/ranikun-labs/design-system/pull/102)로 main에 병합됐다(`783e0b8`, 2026-12-22). 이 내용이 든 `react-ui` 0.4.0은 2026-12-22 게시됐다(게시 run 51093545063).
 3. 두 제품의 입력칸(`text-field.tsx`, Finance `JournalEditor.tsx`)이 비활성일 때 `text.tertiary`에 해당하는 색을 쓰게 한다.
 4. 공용 버튼의 50% 투명을 비활성 면과 `text.tertiary` 글자로 바꾼다. 화면 변화가 크므로 따로 검수한다.
 5. Carelog의 단독 예외를 지운다.

@@ -76,7 +76,7 @@ ad41a7709b6f040790147b0af1db0a982508e3efdb72336fc5554a90b3d1d917  ./content/comp
 133d18a0d2f3d538d5152ea56401baf3726e4093405822b966a35d17be1d8fdd  ./content/content-compare.html
 3495c3bbacfdc2103b0553673ac83e07340df773fb71ecafb003730b7fdc4e15  ./content/content-system.md
 e18188b16b8f68dd4f109967d56914521cfac1645c557c24308fd1d21a15eab1  ./content/design/ai-state-pattern-pilot.md
-2bb06526fadea00ee432300033c5f1c614dbadd3c4e6b9b69725e82587ff0b21  ./content/design/carelog-schedule-empty-state-plan.md
+dec438718ed250556f2fa782a832e3a729e24e741b106a1e5e300484e84113b1  ./content/design/carelog-schedule-empty-state-plan.md
 188ec7ac3b4bd894da8664ee910ad74a8e838c8d7b7a540b342d3b143d7b77a3  ./content/design/composition-skill-verification.md
 b14e376b95f80cda4c9f6e758babc0a1b7bd1d8a8d31d23f8c401050d928a5c2  ./content/design/content-composition-system.md
 fedf68307f0c023fa39712a7337abe6c8a33cd4db786777dd12b15b695ef162b  ./content/design/content-design-system.md
@@ -577,7 +577,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-492e582a72b173f0528610502f8ab27e908f53952e889f115ecb60a7ecad861a  ./index.html
+f21154c1c61e9524ca91fc1d9c2193ad2de30f68e85e57a48c4f789ead6fae80  ./index.html
 c358a7d864b6db1df811acec79f71d1ed231a6ee27203142e853c78978ad2e9b  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
