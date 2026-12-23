@@ -39,10 +39,11 @@
 - 2026-12-22: react-ui 0.3.0 게시 확인(실행 50978969771, integrity는 허브 JSON), Carelog 인계 갱신, Skill 새 화면 비교 시험 시안 6개 보존(`content/composition/skill-trial/`). 제품 저장소 적용은 없다.
 - 2026-12-22: Carelog 한국어 새 시안 시각 디자인 조건부 승인(제품 미적용). 반려본은 `content/mockups-v2/regression/`에 회귀 사례로 보존. 상세는 `content/mockups-v2/RESULTS.md` 14절.
 - 2026-12-22: 이메일 Premium 시각 디자인 최종 승인(RPL-592), 발송 승인 아님.
+- 2026-12-23: Dev AI 표현 기법 비교판(`content/landing-technique/`, 결론은 기존 홈 유지)과 조건별 시안 비교 11개(`content/composition/skill-trial-5way/`) 보존. 제품 반영 승인이 아니다.
 
 ## 허브 자산 인터페이스 (Console 읽기 약속, 2026-12-22)
 
-허브 `index.html`의 JSON(`id="asset-index"`, 81개 항목)이 표의 데이터다. 목록과 JSON은 같은 데이터를 쓴다.
+허브 `index.html`의 JSON(`id="asset-index"`, 83개 항목)이 표의 데이터다. 목록과 JSON은 같은 데이터를 쓴다.
 
 | 표시 | 데이터 필드 | 뜻 | 필수 |
 | --- | --- | --- | --- |
@@ -54,14 +55,14 @@
 | 경로 | `path` | 저장소 안 파일 경로 | 필수 |
 | 이슈·승인·근거 | `issue` / `approval` / `evidence` | Jira 키, Owner 승인 문구, 검증 근거 | 선택 |
 
-| status | status_label | 뜻 | 항목 수(2026-12-22) |
+| status | status_label | 뜻 | 항목 수(2026-12-23) |
 | --- | --- | --- | --- |
 | canon | 발효된 정본 | main 기준 발효 값만 가리킨다 | 24 |
 | approved | 승인된 시안 | Owner가 시각·방향을 승인. 제품 적용·발송 승인이 아니다 | 8 |
-| candidate | 후보 설계 | 검토 중인 설계. main에 있어도 정본 아님 | 32 |
-| experiment | 실험 결과 | 측정·실험 기록. 기준 아님 | 17 |
+| candidate | 후보 설계 | 검토 중인 설계. main에 있어도 정본 아님 | 33 |
+| experiment | 실험 결과 | 측정·실험 기록. 기준 아님 | 18 |
 
 - 라벨 예외: `df-11`(docs/11)은 `status`가 `approved`지만 `status_label`은 "방향 승인 · 발효 전"이다. 시안이 아니라 방향만 승인된 계약 문서이기 때문이다.
 
 - Console 약속: 읽기 전용. 발효된 정본과 후보를 브랜치가 아니라 `status`로 구분해 보여준다(2026-12-22 PR #108로 제안 자료도 main에 있다). 상태는 Git 변경으로만 바뀐다. 별도 DB, 편집기, 검사기는 없다.
-- 데이터 대조(2026-12-22): 항목 81개, id 중복 0, status 4종 모두 이 표에 있음.
+- 데이터 대조(2026-12-23): 항목 83개, id 중복 0, status 4종 모두 이 표에 있음.

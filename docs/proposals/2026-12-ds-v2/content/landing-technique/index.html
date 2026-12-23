@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dev AI 홈: 표현 기법 비교판 (시안)</title>
+<style>
+@font-face{font-family:P;font-weight:45 920;src:url(../responsive/PretendardVariable.woff2)}
+*{box-sizing:border-box}body{margin:0;font:400 16px/1.65 P,sans-serif;color:#172520;background:#fff;word-break:keep-all}
+.w{max-width:1440px;margin:0 auto;padding:0 24px}.t{max-width:760px}
+h1{font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.25;letter-spacing:-.03em;margin:8px 0 16px}h2{font-size:1.5rem;letter-spacing:-.02em;margin:72px 0 8px}h3{font-size:1.0625rem;margin:0 0 4px}p{margin:0 0 12px}
+.tag{font-weight:700;color:#8a4a00;margin-top:40px}ul{padding-left:20px;margin:0 0 12px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.ctl button{font:inherit;min-height:44px;padding:0 16px;border:1px solid #7b8b82;border-radius:10px;background:#fff;color:inherit;cursor:pointer}.ctl button[aria-pressed=true]{background:#216247;border-color:#216247;color:#fff;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible,video:focus-visible{outline:2px solid #216247;outline-offset:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.pair h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.pair a{color:#216247;font-weight:400}
+.box{position:relative;overflow:hidden;border:1px solid #d3dcd3;margin:0 auto}.box iframe{border:0;position:absolute;top:0;left:0;transform-origin:0 0}
+video,img{display:block;width:100%;height:auto;border:1px solid #d3dcd3}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;vertical-align:top;padding:14px 12px;border-bottom:1px solid #d3dcd3}th{white-space:nowrap}
+details{border-bottom:1px solid #d3dcd3}summary{padding:14px 0;font-weight:700;cursor:pointer}details .pair{padding-bottom:20px;align-items:start}.s375{max-width:375px}
+footer{margin:72px 0 48px;color:#53645c}@media(max-width:700px){.pair.v{grid-template-columns:1fr}.pair{gap:12px}.w{padding:0 16px}}
+</style></head><body><main class="w">
+<div class="t"><p class="tag">시안입니다. 기능 준비 중 · 제품 반영 아님</p>
+<h1>지금은 기존 홈을 유지하는 편이 낫습니다</h1>
+<ul><li><b>기존은 한 화면에 다 들어옵니다.</b> 1440×900에서 요청 3개와 결과 3개를 한눈에 봅니다.</li>
+<li><b>적용안은 내용이 늘지 않는데 길어집니다.</b> 1,208px, 화면 1.34개를 더 내려야 “시작 방법”이 나옵니다.</li>
+<li><b>적용안의 첫 단계 그림은 거의 빈 선입니다.</b> 요청과 결과의 높이도 어긋납니다. 1단계는 약 150px, 3단계는 약 140px 차이입니다.</li></ul>
+<p><b>적용안의 장점:</b> 앞에서 살핀 것 위에 한 겹씩 쌓인다는 뜻은 더 잘 보입니다.</p>
+<p>이 결론은 적용안을 만들지 않은 AI 평가자 한 명의 판단입니다. 사용자 시험은 하지 않았습니다.</p>
+<h2>기존에 가져올 만한 것</h2><p>제안이며 제품에 반영하지 않았습니다.</p>
+<ul><li>안내 한 줄: “예시입니다. 실제 답변은 아니며, 기능은 준비 중입니다.”</li><li>버튼과 링크에 마우스를 올리거나 누를 때 0.12초 동안 바뀌는 색</li></ul>
+<h2>다시 비교하려면 필요한 조건</h2>
+<ul><li>요청과 결과를 같은 높이에 두고, 첫 단계부터 세 겹에 옅은 색을 채웁니다.</li><li>늘어나는 길이를 화면 0.5개 이하로 줄입니다. 평가자가 제안한 값입니다.</li><li>제목이나 “동네 행사” 안내가 끝까지 함께 보이게 합니다.</li></ul>
+<h2>다시 잰 값</h2><p>적용안을 만들지 않은 쪽이 다시 측정했습니다. 설명과 그림의 단계가 어긋난 곳은 폭 1440·1920·2560 모두 122곳 중 0곳입니다. 동작에는 문제가 없었고, 결론은 이해하기 쉬운지를 보고 내렸습니다.</p>
+<p>외부 레퍼런스에서는 표현 기법만 참고했습니다. 브랜드, 색, 글꼴, 구역 순서, 버튼은 기존 Dev AI 것이고 문구는 안내 한 줄만 더했습니다.</p></div>
+
+<h2>직접 비교하기</h2><p class="t">한쪽을 스크롤하면 다른 쪽이 같은 구역으로 따라옵니다. “더 깊게” 단추 세 개는 카드 배치인 화면을 카드가 가장 많이 보이는 자리에 둡니다. “더 깊게”에서 오른쪽 그림의 단계 이름을 눌러도 됩니다. 화면 안의 메뉴와 버튼은 이동하지 않습니다.</p>
+<div class="ctl" role="group" aria-label="화면 폭"><button data-w="1440" data-h="900" aria-pressed="true">PC 1440</button><button data-w="1440" data-h="600" aria-pressed="false">낮은 창 1440×600</button><button data-w="768" data-h="1024" aria-pressed="false">태블릿 768</button><button data-w="375" data-h="812" aria-pressed="false">휴대폰 375</button><button data-w="2560" data-h="1440" aria-pressed="false">큰 모니터 2560</button></div>
+<div class="ctl" role="group" aria-label="구역으로 이동"><button data-p="0">첫 화면</button><button data-p="1.4">활용 사례</button><button data-p="2.306">더 깊게 1</button><button data-p="2.584">더 깊게 2</button><button data-p="2.863">더 깊게 3</button><button data-p="3.5">시작 방법</button><button data-p="4.5">앞으로의 방향</button><button data-p="5.5">궁금한 점</button></div>
+<div class="pair"><div><h3>기존 Dev AI <a href="current/index.html">크게 열기</a></h3><div class="box"><iframe title="기존 Dev AI 홈" src="current/index.html"></iframe></div></div><div><h3>표현 기법 적용안 <a href="candidate/index.html">크게 열기</a></h3><div class="box"><iframe title="표현 기법 적용안" src="candidate/index.html"></iframe></div></div></div>
+
+<h2>영상으로 비교하기</h2><p class="t">두 화면을 같은 속도로 내렸다가 되돌리고, 적용안에서는 단계를 눌러 봅니다. 왼쪽이 기존, 오른쪽이 적용안입니다. 같은 거리를 내려도 기존이 먼저 다음 구역에 닿습니다. 소리는 없습니다.</p>
+<video controls muted playsinline preload="metadata" poster="img/cover.webp" src="compare.mp4"></video>
+
+<h2>구역별 차이</h2><div class="tw"><table><thead><tr><th>구역</th><th>바꾼 것</th><th>이해에 도움이 되는 이유</th><th>잃은 것</th><th>판단</th></tr></thead><tbody>
+<tr><th>첫 화면</th><td>버튼에 마우스를 올리거나 누를 때 색 변화만 추가</td><td>눌리는 곳을 바로 압니다. 글과 버튼은 처음부터 다 보입니다.</td><td>없음</td><td>비슷함. 겹친 말풍선은 이미 충분해 움직이지 않았습니다.</td></tr>
+<tr><th>활용 사례</th><td>없음</td><td>상황 세 개는 서로 다른 이야기라 나란히 보는 편이 빠릅니다.</td><td>없음</td><td><b>기존이 나아 그대로 뒀습니다</b></td></tr>
+<tr><th>더 깊게</th><td>넓은 화면에서 오른쪽 그림을 고정하고, 왼쪽 요청을 읽을 때마다 한 겹씩 채움. 단계 이름을 눌러 이동. “예시입니다. 실제 답변은 아니며, 기능은 준비 중입니다.” 한 줄 추가</td><td>앞에서 살핀 것 위에 더해진다는 뜻이 그림으로 남습니다.</td><td>요청과 결과가 한 카드 안에 있던 분명한 짝, 세 단계를 한눈에 보는 속도, 짧은 페이지, 강한 색 대비. 마지막에 요청 3개를 나란히 볼 수 없고, 2·3단계에서는 제목이 화면 밖으로 나갑니다. 처음에는 그림이 거의 빈 선입니다.</td><td><b>기존이 낫습니다</b></td></tr>
+<tr><th>시작 방법</th><td>링크에 마우스를 올릴 때 색 변화만 추가</td><td>실제 순서 세 줄은 멈춘 글이 가장 빠릅니다. “가입 준비 중”도 그대로 보입니다.</td><td>없음</td><td>비슷함</td></tr>
+<tr><th>앞으로의 방향</th><td>없음</td><td>아직 제공하지 않는 일을 움직여 보여 주면 되는 것처럼 보입니다.</td><td>없음</td><td><b>기존이 나아 그대로 뒀습니다</b></td></tr>
+<tr><th>궁금한 점</th><td>없음</td><td>답을 바로 찾는 곳입니다.</td><td>없음</td><td><b>기존이 나아 그대로 뒀습니다</b></td></tr></tbody></table></div>
+
+<h2>쓰지 않은 기법</h2><ul class="t"><li><b>자동으로 재생되는 제품 시연:</b> 기능이 아직 준비 중이라 연결되어 답하는 장면을 만들면 출시된 것처럼 보입니다. 읽는 속도도 빼앗습니다.</li><li><b>글이 스크롤에 맞춰 나타나는 효과:</b> 읽기를 늦춥니다.</li><li><b>화면 끝까지 넓히는 시연:</b> 첫 화면에 이미 있습니다. 새 그림은 폭 1024 안에서 만들었습니다.</li><li><b>반복해서 움직이는 배경:</b> 설명하는 것이 없습니다.</li></ul>
+
+<h2>폭별 그림</h2>
+<details open><summary>1440 폭: “더 깊게” 구역 (적용안은 2단계)</summary><div class="pair"><div><h3>기존</h3><img loading="lazy" src="img/current-1440-deeper.webp" alt="기존 1440폭 더 깊게 구역"></div><div><h3>적용안</h3><img loading="lazy" src="img/candidate-1440-deeper.webp" alt="적용안 1440폭 더 깊게 구역"></div></div></details><details><summary>1440 폭: 전체 (적용안은 1단계에서 멈춘 모습)</summary><div class="pair"><div><h3>기존</h3><img loading="lazy" src="img/current-1440-full.webp" alt="기존 1440폭 전체 화면"></div><div><h3>적용안</h3><img loading="lazy" src="img/candidate-1440-full.webp" alt="적용안 1440폭 전체 화면"></div></div></details><details><summary>768 폭: “더 깊게” 구역 (배치 같음)</summary><div class="pair"><div><h3>기존</h3><img loading="lazy" src="img/current-768-deeper.webp" alt="기존 768폭 더 깊게 구역"></div><div><h3>적용안</h3><img loading="lazy" src="img/candidate-768-deeper.webp" alt="적용안 768폭 더 깊게 구역"></div></div></details><details><summary>768 폭: 전체</summary><div class="pair"><div><h3>기존</h3><img loading="lazy" src="img/current-768-full.webp" alt="기존 768폭 전체 화면"></div><div><h3>적용안</h3><img loading="lazy" src="img/candidate-768-full.webp" alt="적용안 768폭 전체 화면"></div></div></details><details><summary>375 폭: “더 깊게” 구역 (배치 같음)</summary><div class="pair"><div><h3>기존</h3><img class="s375" loading="lazy" src="img/current-375-deeper.webp" alt="기존 375폭 더 깊게 구역"></div><div><h3>적용안</h3><img class="s375" loading="lazy" src="img/candidate-375-deeper.webp" alt="적용안 375폭 더 깊게 구역"></div></div></details><details><summary>375 폭: 전체</summary><div class="pair"><div><h3>기존</h3><img class="s375" loading="lazy" src="img/current-375-full.webp" alt="기존 375폭 전체 화면"></div><div><h3>적용안</h3><img class="s375" loading="lazy" src="img/candidate-375-full.webp" alt="적용안 375폭 전체 화면"></div></div></details><details><summary>2560 폭: “더 깊게” 구역 (적용안은 2단계)</summary><div class="pair"><div><h3>기존</h3><img loading="lazy" src="img/current-2560-deeper.webp" alt="기존 2560폭 더 깊게 구역"></div><div><h3>적용안</h3><img loading="lazy" src="img/candidate-2560-deeper.webp" alt="적용안 2560폭 더 깊게 구역"></div></div></details><details><summary>2560 폭: 전체 (적용안은 1단계에서 멈춘 모습)</summary><div class="pair"><div><h3>기존</h3><img loading="lazy" src="img/current-2560-full.webp" alt="기존 2560폭 전체 화면"></div><div><h3>적용안</h3><img loading="lazy" src="img/candidate-2560-full.webp" alt="적용안 2560폭 전체 화면"></div></div></details>
+<footer>시안 · 기능 준비 중 · 제품 반영 아님 · 화면은 가입이 아직 열리지 않은 상태의 문구입니다. · 실제 휴대폰, Safari·Firefox, 화면 낭독기, 사용자 확인은 하지 않았습니다.</footer></main>
+<script>
+(()=>{const bx=[...document.querySelectorAll('.box')],fr=bx.map(b=>b.firstElementChild);let W=1440,H=900,last={pos:0,y:0};
+const fit=()=>bx.forEach((b,i)=>{const s=Math.min(1,b.parentElement.clientWidth/W,innerHeight*.85/H);b.style.width=W*s+'px';b.style.height=H*s+'px';fr[i].style.cssText=`width:${W}px;height:${H}px;transform:scale(${s})`});
+const send=(m,skip)=>fr.forEach((f,i)=>f!==skip&&f.contentWindow.postMessage({...m,fit:!!m.deep},'*'));
+addEventListener('message',e=>{const f=fr.find(f=>f.contentWindow===e.source);if(f&&typeof e.data?.pos==='number'){last=e.data;send(e.data,f)}});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{W=+b.dataset.w;H=+b.dataset.h;document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));fit();setTimeout(()=>send(last),200)});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=+b.dataset.p;last={pos:p,y:p?1:0,deep:b.textContent.startsWith('더 깊게')};send(last)});
+addEventListener('resize',fit);fit()})();
+</script></body></html>

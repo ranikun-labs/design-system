@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko" data-state="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carelog Assistant</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f2f4f6;--inset:#f2f4f6;--control:#e9ecef;--card:#fff;--foreground:#191f28;
+  --text-body:#333d4b;--text-secondary:#4e5968;--text-tertiary:#5b6673;
+  --primary:#007974;--primary-foreground:#fff;--brand-deep:#00605c;--brand-subtle:#d9f1ef;
+  --danger:#c42336;--border:#e5e8eb;--input:#78838f;--ring:#007974;
+}
+[data-mode=dark]{
+  color-scheme:dark;
+  --page:#0f1114;--inset:#22262b;--control:#2a2f35;--card:#1a1d21;--foreground:#f2f4f6;
+  --text-body:#d1d6db;--text-secondary:#b4bcc5;--text-tertiary:#98a2ad;
+  --primary:#3cb7ab;--primary-foreground:#0b1220;--brand-deep:#8fe0d6;--brand-subtle:#0f2e2c;
+  --danger:#ff8a95;--border:#2a2f35;--input:#7f8995;--ring:#3cb7ab;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding:16px 0 96px;-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  background:var(--page);color:var(--text-body);
+  font:400 .9375rem/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+button,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{border:0;background:none;cursor:pointer;transition:background-color .12s,color .12s}
+button:disabled{cursor:default}
+ul{list-style:none}
+svg{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.strip{background:var(--control);color:var(--text-secondary);font-size:.75rem;line-height:1.4;padding:0 16px}
+.strip details{display:flow-root}
+.strip summary{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;padding:6px 0;cursor:pointer;list-style:none}
+.strip summary::-webkit-details-marker{display:none}
+.strip b{color:var(--foreground)}
+.strip .open{margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.strip nav{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:8px}
+.strip a{display:flex;align-items:center;min-width:44px;min-height:44px;padding:4px 10px;border-radius:10px;color:inherit}
+.strip a[aria-current]{background:var(--card);color:var(--foreground);font-weight:700;text-decoration:none}
+#note:not(:empty){padding-bottom:10px;color:var(--foreground);font-weight:600}
+.frame{flex:1;display:flex;flex-direction:column;min-width:0}
+main{flex:1;min-width:0;padding:0 16px 32px}
+.wrap{width:100%;max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:4px;min-height:56px;margin-left:-10px}
+.back{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:10px;color:var(--text-secondary)}
+.back svg{width:24px;height:24px}
+h1{min-width:0;color:var(--foreground);font-size:1.375rem;line-height:1.36;letter-spacing:-.02em}
+h2{color:var(--foreground);font-size:1.125rem;line-height:1.45;letter-spacing:-.01em}
+h3{color:var(--foreground);font-size:.9375rem;line-height:1.45}
+.context{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:4px 0 16px}
+.context p:first-child{width:100%;color:var(--text-tertiary);font-size:.75rem}
+.context .kind{color:var(--text-secondary);font-size:.875rem}
+.context .name{color:var(--foreground);font-size:1.125rem;font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.side{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-content:start}
+.card{background:var(--card);border-radius:16px;padding:20px}
+.desc{margin-top:4px;color:var(--text-secondary);font-size:.875rem}
+.meta{color:var(--text-tertiary);font-size:.8125rem;line-height:1.5}
+.asked{color:var(--text-secondary);font-size:.875rem;font-weight:600}
+.pick{padding-bottom:8px}
+.pick ul{margin-top:12px}
+.pick li+li{border-top:1px solid var(--border)}
+.pick li button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% + 24px);min-height:56px;margin:0 -12px;padding:12px;border-radius:10px;text-align:left;color:var(--foreground);font-size:1rem;font-weight:600}
+.pick svg{color:var(--text-tertiary)}
+.again ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.again li{max-width:100%}
+.again li button{min-height:44px;padding:9px 14px;border-radius:10px;background:var(--control);color:var(--foreground);font-size:.875rem;font-weight:600;text-align:left}
+.again li button:disabled{color:var(--text-tertiary)}
+label{display:block;color:var(--foreground);font-size:.9375rem;font-weight:600}
+textarea{display:block;width:100%;min-height:52px;margin-top:8px;padding:12px 14px;border:1px solid var(--input);border-radius:10px;background:var(--card);color:var(--foreground);font-size:1rem;font-weight:400;line-height:1.6;resize:none;field-sizing:content}
+textarea::placeholder{color:var(--text-tertiary);opacity:1}
+textarea:disabled{background:var(--control);color:var(--text-tertiary);border-color:transparent;opacity:1;-webkit-text-fill-color:var(--text-tertiary)}
+#memo{min-height:14rem;resize:vertical}
+.btn{display:block;width:100%;min-height:48px;padding:11px 20px;border-radius:10px;font-size:.9375rem;font-weight:700;line-height:1.5}
+.btn.main{background:var(--primary);color:var(--primary-foreground)}
+.btn.sub{background:var(--control);color:var(--foreground)}
+.btn.ghost{color:var(--text-secondary)}
+.btn:disabled{background:var(--control);color:var(--text-tertiary)}
+form .btn{margin-top:10px}
+.answer .lead{margin-top:8px;color:var(--foreground);font-size:1.25rem;font-weight:700;line-height:1.45;letter-spacing:-.01em}
+.answer h3{margin-top:20px}
+.steps{margin-top:4px}
+.steps li{position:relative;padding:9px 0 9px 18px;color:var(--text-body)}
+.steps li+li{border-top:1px solid var(--border)}
+.steps li:before{content:"";position:absolute;left:3px;top:calc(9px + .8em - 3px);width:6px;height:6px;border-radius:50%;background:var(--text-tertiary)}
+.answer .meta{margin:12px 0}
+.saved{padding:12px 14px;border-radius:10px;background:var(--brand-subtle);color:var(--brand-deep);font-size:.9375rem;font-weight:600}
+.bars{display:grid;gap:12px;margin-top:20px}
+.bars i{height:14px;border-radius:6px;background:var(--control)}
+.bars i:first-child{height:24px}
+.bars i:nth-child(2){width:62%;height:24px;margin-bottom:12px}
+.bars i:nth-child(3){width:54%}.bars i:nth-child(4){width:68%}.bars i:nth-child(5){width:60%}
+.fail h2{display:flex;gap:8px;margin-top:6px}
+.fail h2 svg{margin-top:.15em;color:var(--danger)}
+.fail .btn{margin-top:20px}
+.actions{display:flex;flex-direction:column-reverse;gap:4px;margin-top:6px}
+.source .lead{margin-top:6px;color:var(--text-body)}
+.source .steps li{font-size:.875rem;padding-top:6px;padding-bottom:6px}
+.source .steps li:before{top:calc(6px + .8em - 3px)}
+.more summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid var(--input);color:var(--foreground);font-weight:600;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary svg{transform:rotate(90deg);color:var(--text-tertiary)}
+.more[open] summary svg{transform:rotate(-90deg)}
+.more .side{padding-top:12px}
+.nav{position:sticky;bottom:0;z-index:1;background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px;padding:4px;color:var(--text-secondary);font-size:.75rem;font-weight:500;line-height:1.4}
+.nav button:focus-visible{outline-offset:-2px}
+.nav span{display:grid;place-items:center;width:48px;height:28px;border-radius:6px}
+.nav [aria-current]{color:var(--brand-deep);font-weight:700}
+.nav [aria-current] span{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+.nav [aria-current] svg{stroke-width:2.5}
+@media (hover:hover){
+  .pick li button:enabled:hover,.back:hover,.btn.ghost:hover{background:var(--inset)}
+  .again li button:enabled:hover,.btn.sub:enabled:hover{box-shadow:inset 0 0 0 1px var(--input)}
+  .btn.main:enabled:hover{text-decoration:underline;text-underline-offset:3px}
+}
+@media (min-width:768px){
+  .frame{flex-direction:row}
+  main{order:1;padding:8px 24px 48px}
+  .nav{position:static;flex:none;width:80px;border:0;border-right:1px solid var(--border);padding:16px 8px}
+  .nav ul{display:flex;flex-direction:column;gap:8px;height:100%}
+  .nav li:last-child{margin-top:auto}
+  .nav button{border-radius:10px}
+  .nav [aria-current]{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+  .nav [aria-current] span{background:none;box-shadow:none}
+  .card{padding:24px}
+  .pick{padding-bottom:12px}
+  .answer .btn,.fail .btn,form .btn{width:auto}
+  .actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+}
+@media (min-width:1180px) and (orientation:landscape){
+  .wrap{max-width:1024px}
+  .context{padding-bottom:20px}
+  .cols{grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:40px;align-items:start}
+  .cols>.side{padding-top:24px}
+  .card{padding:28px}
+  .pick{padding-bottom:16px}
+  .answer .lead{font-size:1.375rem}
+  .source .lead{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<div class="strip">
+  <details>
+    <summary><b data-ds-slot="product-name">Carelog</b><span>시안 — 제품 반영 승인 아님</span><span>가상 데이터</span><span class="open">상태 보기</span></summary>
+    <nav aria-label="시안 상태" id="switch"></nav>
+  </details>
+  <p id="note" role="status"></p>
+</div>
+<div class="frame">
+  <main id="main">
+    <div class="wrap">
+      <header>
+        <button class="back" type="button" data-out aria-label="원래 화면으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <h1>Assistant</h1>
+      </header>
+      <section class="context" aria-labelledby="ctx">
+        <p id="ctx">현재 보고 있는 맥락</p>
+        <p class="kind">고객</p>
+        <p class="name">한서윤</p>
+      </section>
+      <div class="cols" id="view"></div>
+    </div>
+  </main>
+  <nav class="nav" aria-label="주요 탐색">
+    <ul>
+      <li><button type="button" data-out><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></span>일정</button></li>
+      <li><button type="button" data-out aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></svg></span>고객</button></li>
+      <li><button type="button" data-out><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span>계정</button></li>
+    </ul>
+  </nav>
+</div>
+<script>
+(function(){
+  var STATES={'default':'처음',loading:'기다리는 중',result:'답',memo:'메모 고치기',error:'오류'};
+  var PICKS=['최근 흐름 정리','다음에 확인할 질문','다음 상담 준비','최근 기록에서 중요한 내용 보기'];
+  var ASKED='다음 상담 준비';
+  var SUMMARY='최근 상담에서 일정 변경 이야기가 반복됐습니다.';
+  var STEPS=['일정 변경 이유 확인','다음 방문 가능 시간 확인','이전 요청사항 진행 여부 확인'];
+  var memo='평일 저녁에 연락. 자료는 종이로 받는 편';
+  var root=document.documentElement,view=document.getElementById('view'),note=document.getElementById('note');
+  var asked=ASKED,draft='',saved=false,byUser=false,timer=0,state,mode;
+  var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>';
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function url(s,m){return '#state='+s+'&mode='+m}
+  function picks(first,off){
+    return '<section class="'+(first?'card pick':'again')+'" aria-labelledby="pick-t">'+
+      (first?'<h2 id="pick-t" tabindex="-1">추천 질문</h2><p class="desc">추천 질문을 고르거나 직접 질문을 입력해 보세요.</p>':'<h3 id="pick-t">추천 질문</h3>')+
+      '<ul>'+PICKS.map(function(p,i){
+        return '<li><button type="button" data-pick="'+i+'"'+(off?' disabled':'')+'>'+(first?'<span>'+p+'</span>'+CHEV:p)+'</button></li>';
+      }).join('')+'</ul></section>';
+  }
+  function ask(first,off){
+    return '<form id="ask"><label for="q">직접 질문</label>'+
+      '<textarea id="q" rows="2" enterkeyhint="send" placeholder="이 고객이나 일정에 대해 궁금한 점을 적어 주세요."'+(off?' disabled':'')+'>'+esc(draft)+'</textarea>'+
+      '<button class="btn '+(first?'main':'sub')+'" id="send"'+(off||!draft.trim()?' disabled':'')+'>질문 보내기</button></form>';
+  }
+  function side(off){return '<div class="side">'+ask(false,off)+picks(false,off)+'</div>'}
+  function askedLine(){return '<p class="asked">'+esc(asked)+'</p>'}
+  function answer(){
+    return '<p class="lead">'+SUMMARY+'</p><h3>다음에 할 일</h3><ul class="steps">'+
+      STEPS.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>';
+  }
+  var NOTICE='<p class="meta">프로토타입용 예시 결과예요. 저장하기 전에 내용을 확인해 주세요.</p>';
+  var SCREENS={
+    'default':function(){
+      return picks(true,false)+'<div class="side">'+ask(true,false)+'</div>';
+    },
+    loading:function(){
+      return '<section class="card" role="status">'+askedLine()+
+        '<h2 tabindex="-1">내용을 정리하는 중이에요…</h2>'+
+        '<div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></section>'+side(true);
+    },
+    result:function(){
+      return '<section class="card answer" aria-labelledby="res-t">'+askedLine()+
+        '<h2 id="res-t" tabindex="-1">정리 결과</h2>'+answer()+NOTICE+
+        (saved?'<p class="saved" role="status" tabindex="-1">고객 메모를 저장했어요.</p>'
+              :'<button class="btn main" type="button" id="add">메모에 추가</button>')+
+        '</section>'+side(false);
+    },
+    memo:function(){
+      var text=(memo.trim()?memo.trim()+'\n\n':'')+[SUMMARY].concat(STEPS.map(function(s){return '- '+s})).join('\n');
+      return '<form class="card" id="memo-form"><h2>메모에 추가하기 전 확인</h2>'+
+        '<label for="memo" style="margin-top:16px">고객 메모</label>'+
+        '<textarea id="memo" rows="9" placeholder="저장하기 전에 내용을 확인하고 수정할 수 있어요.">'+esc(text)+'</textarea>'+
+        '<div class="actions"><button class="btn ghost" type="button" id="cancel">추가 취소</button>'+
+        '<button class="btn main">메모 저장</button></div></form>'+
+        '<div class="side"><section class="answer source" aria-labelledby="res-t">'+askedLine()+
+        '<h2 id="res-t">정리 결과</h2>'+answer()+NOTICE+'</section>'+
+        '<details class="more"><summary>직접 질문 · 추천 질문'+CHEV+'</summary>'+side(false)+'</details></div>';
+    },
+    error:function(){
+      return '<section class="card fail" role="alert">'+askedLine()+
+        '<h2 tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5h.01"/></svg><span>정리하지 못했어요</span></h2>'+
+        '<p class="desc">현재 화면과 고객·일정 데이터는 변경되지 않았어요.</p>'+
+        '<button class="btn main" type="button" id="retry">다시 시도</button></section>'+side(false);
+    }
+  };
+  function sync(){
+    var p=new URLSearchParams(location.hash.slice(1)),s=p.get('state'),m=p.get('mode');
+    if(!Object.prototype.hasOwnProperty.call(STATES,s))s='default';
+    mode=m==='dark'?'dark':'light';
+    root.dataset.mode=mode;
+    note.textContent='';
+    if(s!==state){
+      clearTimeout(timer);
+      state=s;
+      root.dataset.state=s;
+      if(!byUser){saved=false;asked=ASKED;draft=s==='default'?'':ASKED}
+      view.setAttribute('aria-busy',s==='loading');
+      view.innerHTML=SCREENS[s]();
+      if(byUser){
+        window.scrollTo(0,0);
+        var f=view.querySelector(s==='memo'?'#memo':saved?'.saved':'h2');
+        if(f)f.focus({preventScroll:!saved});
+        if(s==='loading')timer=setTimeout(function(){go('result')},1400);
+      }
+    }
+    byUser=false;
+    document.getElementById('switch').innerHTML=Object.keys(STATES).map(function(k){
+      return '<a href="'+url(k,mode)+'"'+(k===state?' aria-current="true"':'')+'>'+STATES[k]+'</a>';
+    }).join('')+'<a href="'+url(state,mode==='dark'?'light':'dark')+'">'+(mode==='dark'?'라이트로 보기':'다크로 보기')+'</a>';
+  }
+  function go(s){byUser=true;location.hash=url(s,mode)}
+  function request(q){
+    q=q.trim();
+    if(!q||state==='loading')return;
+    asked=draft=q;saved=false;go('loading');
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button');
+    if(!b)return;
+    if(b.hasAttribute('data-out')){note.textContent='시안에서는 Assistant 화면만 볼 수 있어요.';window.scrollTo(0,0)}
+    else if(b.dataset.pick)request(PICKS[b.dataset.pick]);
+    else if(b.id==='add')go('memo');
+    else if(b.id==='cancel')go('result');
+    else if(b.id==='retry')request(asked);
+  });
+  document.addEventListener('input',function(e){
+    if(e.target.id==='q'){draft=e.target.value;document.getElementById('send').disabled=!draft.trim()}
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();request(draft)}
+  });
+  document.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(e.target.id==='ask')request(draft);
+    else{memo=document.getElementById('memo').value.trim();saved=true;go('result')}
+  });
+  window.addEventListener('hashchange',sync);
+  sync();
+})();
+</script>
+</body>
+</html>

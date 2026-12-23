@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko" data-state="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carelog Assistant</title>
+<style>
+:root{color-scheme:light;--page:#f2f4f6;--control:#e9ecef;--card:#fff;--text-primary:#191f28;--text-body:#333d4b;--text-secondary:#4e5968;--text-tertiary:#5b6673;--brand-deep:#00605c;--brand-subtle:#d9f1ef;--primary:#007974;--primary-foreground:#fff;--danger:#c42336;--border:#e5e8eb;--rule:#e5e8eb;--input:#78838f;--ring:#007974}
+:root[data-mode=dark]{color-scheme:dark;--page:#0f1114;--control:#2a2f35;--card:#1a1d21;--text-primary:#f2f4f6;--text-body:#d1d6db;--text-secondary:#b4bcc5;--text-tertiary:#98a2ad;--brand-deep:#8fe0d6;--brand-subtle:#0f2e2c;--primary:#3cb7ab;--primary-foreground:#0b1220;--danger:#ff8a95;--border:#2a2f35;--input:#7f8995;--ring:#3cb7ab}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-padding:1rem 0 7rem;-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--text-body);font:400 .9375rem/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;word-break:inherit;overflow-wrap:inherit}
+button:disabled{cursor:default}
+ul{list-style:none;padding:0}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+h1,h2,h3{color:var(--text-primary)}
+.shell{display:flex;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:592px;margin:0 auto;padding:0 16px}
+.strip{background:var(--control);color:var(--text-secondary);font-size:.75rem;line-height:1.45;padding:6px 0}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:0 10px}
+.strip b{color:var(--text-primary)}
+.strip [role=status]{flex-basis:100%}
+.strip [role=status]:empty{display:none}
+.top .wrap{display:flex;align-items:center;gap:4px;min-height:56px}
+.back{display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;border:0;border-radius:10px;background:none;color:var(--text-secondary)}
+.back:hover,.ghost:hover{background:var(--control)}
+h1{font-size:1.375rem;line-height:1.36;letter-spacing:-.02em;min-width:0}
+main{flex:1;padding:8px 0 40px}
+.ctx{margin-bottom:28px}
+.ctx p{font-size:.8125rem;line-height:1.46;color:var(--text-tertiary)}
+.ctx .name{color:var(--text-primary);font-size:1.75rem;line-height:1.3;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+html:not([data-state=default]) .ctx{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:0 10px;margin-bottom:12px}
+html:not([data-state=default]) .name{font-size:1.125rem;margin:0}
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.board>*{min-width:0}
+h2{font-size:1.125rem;line-height:1.45;letter-spacing:-.01em}
+.desc{font-size:.875rem;line-height:1.5;color:var(--text-secondary);margin-top:2px}
+.asks{margin-top:8px}
+.asks button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:12px 4px;border:0;border-bottom:1px solid var(--control);background:none;text-align:left;font-weight:500;color:var(--text-primary)}
+.asks li:last-child button{border-bottom:0}
+.asks svg{color:var(--text-tertiary)}
+.asks button:hover:enabled{background:var(--control)}
+.asks button:disabled{color:var(--text-tertiary)}
+.asks button:disabled svg{visibility:hidden}
+[data-state=default] .asks{margin-top:14px}
+[data-state=default] .asks li:first-child button{min-height:76px;padding:18px 16px 18px 20px;margin-bottom:6px;border:0;border-radius:16px;background:var(--brand-subtle);color:var(--brand-deep);font-size:1.25rem;line-height:1.4;font-weight:700}
+[data-state=default] .asks li:first-child button:hover{box-shadow:inset 0 0 0 2px var(--primary)}
+[data-state=default] .asks li:first-child svg{color:inherit}
+label{display:block;font-weight:700;color:var(--text-primary)}
+.ask label{font-size:1.125rem;line-height:1.45}
+textarea{display:block;width:100%;margin-top:10px;padding:11px 12px;border:1px solid var(--input);border-radius:10px;background:var(--card);color:var(--text-primary);font-size:1rem;line-height:1.5;font-weight:400;resize:none;field-sizing:content}
+textarea::placeholder{color:var(--text-tertiary);opacity:1}
+textarea:disabled{background:var(--control);border-color:transparent;color:var(--text-tertiary);-webkit-text-fill-color:currentColor;opacity:1}
+.btn{min-height:48px;padding:11px 20px;border:1px solid transparent;border-radius:10px;font-weight:700;line-height:1.5;width:100%}
+.solid{background:var(--primary);color:var(--primary-foreground)}
+.solid:hover:enabled{box-shadow:inset 0 0 0 2px var(--brand-deep)}
+.ghost{background:none;color:var(--text-secondary)}
+.ask .btn{margin-top:10px}
+html:not([data-state=default]) .ask .btn{background:var(--card);border-color:var(--input);color:var(--text-primary)}
+html .btn:disabled,html:not([data-state=default]) .ask .btn:disabled{background:var(--control);border-color:transparent;color:var(--text-tertiary)}
+.answer{background:var(--card);border-radius:16px;padding:20px}
+.kicker{font-size:.8125rem;line-height:1.46;color:var(--text-tertiary);font-weight:600;letter-spacing:0}
+.asked{font-size:1.25rem;line-height:1.4;font-weight:700;color:var(--text-primary);letter-spacing:-.01em}
+.sum{margin-top:10px;font-size:1rem;line-height:1.6}
+h3{font-size:.8125rem;line-height:1.46;color:var(--text-secondary);margin-top:20px}
+.steps li{position:relative;padding:12px 0 12px 18px;font-size:1.125rem;line-height:1.45;font-weight:700;color:var(--text-primary)}
+.steps li+li{border-top:1px solid var(--border)}
+.steps li:before{content:"";position:absolute;left:2px;top:calc(12px + .6em);width:6px;height:6px;border-radius:50%;background:var(--text-tertiary)}
+.note{font-size:.8125rem;line-height:1.5;color:var(--text-tertiary);margin-top:12px}
+.acts{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.saved{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--brand-subtle);color:var(--brand-deep);font-weight:700}
+.wait{margin-top:10px;font-size:1rem;color:var(--text-secondary)}
+.bars{margin-top:22px;display:grid;gap:18px;padding-bottom:8px}
+.bars i{height:14px;border-radius:6px;background:var(--control)}
+.fail{display:flex;gap:10px;margin-top:14px;color:var(--danger)}
+.fail h2{color:inherit}
+.fail svg{margin-top:2px}
+.memo label{margin-top:16px;font-size:.875rem}
+.memo textarea{min-height:12rem}
+.err{margin-top:12px;color:var(--danger);font-weight:600}
+nav{background:var(--card)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px;color:var(--text-secondary);font-size:.75rem;line-height:1.42;font-weight:500;text-decoration:none;text-align:center}
+nav a span{display:grid;place-items:center;width:48px;height:28px;border-radius:6px}
+nav a[aria-current]{color:var(--brand-deep);font-weight:700}
+nav a[aria-current] svg{stroke-width:2.5}
+@media(max-width:767px){
+ .shell{flex-direction:column}
+ nav{order:2;position:sticky;bottom:0;border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+ nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ nav a[aria-current] span{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+}
+@media(min-width:768px){
+ html{scroll-padding-bottom:1rem}
+ nav{width:80px;flex:none;align-self:flex-start;position:sticky;top:0;height:100vh;border-right:1px solid var(--border);padding:16px 8px}
+ nav ul{display:flex;flex-direction:column;gap:8px;height:100%}
+ nav li:last-child{margin-top:auto}
+ nav a{border-radius:10px}
+ nav a:hover{background:var(--page)}
+ nav a[aria-current]{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+ main{padding-top:16px}
+ .answer{padding:28px}
+ .btn{width:auto}
+ .acts{flex-direction:row;flex-wrap:wrap}
+}
+@media(min-width:1180px) and (orientation:landscape){
+ .wrap{max-width:1024px;padding:0 32px}
+ .board{grid-template-columns:minmax(0,1fr) 320px;grid-template-rows:auto 1fr;gap:32px 56px}
+ .answer{grid-row:1/3;align-self:start;padding:32px}
+ .ctx{margin-bottom:36px}
+ html:not([data-state=default]) .ctx{margin-bottom:20px}
+ .ask .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></symbol>
+</svg>
+<div class="shell">
+ <nav aria-label="주요 탐색"><ul>
+  <li><a href="#" data-out><span><svg width="20" height="20" aria-hidden="true"><use href="#cal"/></svg></span>일정</a></li>
+  <li><a href="#" data-out aria-current="page"><span><svg width="20" height="20" aria-hidden="true"><use href="#users"/></svg></span>고객</a></li>
+  <li><a href="#" data-out><span><svg width="20" height="20" aria-hidden="true"><use href="#user"/></svg></span>계정</a></li>
+ </ul></nav>
+ <div class="col">
+  <aside class="strip" aria-label="시안 안내"><div class="wrap">
+   <b data-ds-slot="product-name">Carelog</b><span>시안 — 제품 반영 승인 아님</span><span>가상 데이터</span>
+   <span role="status" id="out"></span>
+  </div></aside>
+  <header class="top"><div class="wrap">
+   <button class="back" type="button" data-out aria-label="원래 화면으로 돌아가기"><svg width="24" height="24" aria-hidden="true"><use href="#prev"/></svg></button>
+   <h1>Assistant</h1>
+  </div></header>
+  <main id="main"><div class="wrap">
+   <section class="ctx" aria-label="현재 보고 있는 맥락">
+    <p>현재 보고 있는 맥락 · 고객</p>
+    <p class="name">한서윤</p>
+   </section>
+   <div class="board">
+    <section class="answer" id="answer" hidden></section>
+    <section aria-labelledby="sugg">
+     <h2 id="sugg">추천 질문</h2>
+     <p class="desc" id="desc">추천 질문을 고르거나 직접 질문을 입력해 보세요.</p>
+     <ul class="asks" id="asks"></ul>
+    </section>
+    <form class="ask" id="ask">
+     <label for="q">직접 질문</label>
+     <textarea id="q" rows="2" enterkeyhint="send" placeholder="이 고객이나 일정에 대해 궁금한 점을 적어 주세요."></textarea>
+     <button class="btn solid" id="send">질문 보내기</button>
+    </form>
+   </div>
+  </div></main>
+ </div>
+</div>
+<script>
+(function(){
+var STATES=['default','loading','result','memo','error'],MODES=['light','dark'];
+var PREP='다음 상담 준비';
+var ASKS=[PREP,'최근 흐름 정리','다음에 확인할 질문','최근 기록에서 중요한 내용 보기'];
+var SUMMARY='최근 상담에서 일정 변경 이야기가 반복됐습니다.';
+var STEPS=['일정 변경 이유 확인','다음 방문 가능 시간 확인','이전 요청사항 진행 여부 확인'];
+var MEMO='평일 저녁에 연락. 자료는 종이로 받는 편';
+var NOTE='<p class="note">프로토타입용 예시 결과예요. 저장하기 전에 내용을 확인해 주세요.</p>';
+var root=document.documentElement,$=function(id){return document.getElementById(id)};
+var answer=$('answer'),q=$('q'),send=$('send'),timer=0;
+var S={state:'default',mode:'light',asked:'',memo:MEMO,saved:false,failSave:false};
+function esc(s){return s.replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function asked(){return'<p class="asked">'+esc(S.asked)+'</p>'}
+var VIEW={
+ loading:function(){return asked()+'<p class="wait" role="status" tabindex="-1" data-focus>내용을 정리하는 중이에요…</p>'+
+  '<div class="bars" aria-hidden="true"><i style="width:92%"></i><i style="width:64%"></i><i style="width:72%"></i><i style="width:58%"></i></div>'},
+ result:function(){return'<h2 class="kicker" tabindex="-1" data-focus>정리 결과</h2>'+asked()+
+  '<p class="sum">'+SUMMARY+'</p><h3>다음에 할 일</h3><ul class="steps">'+
+  STEPS.map(function(s){return'<li>'+s+'</li>'}).join('')+'</ul>'+NOTE+
+  (S.saved?'<p class="saved" role="status" tabindex="-1" data-focus-first>고객 메모를 저장했어요.</p>'
+   :'<div class="acts"><button class="btn solid" type="button" data-act="edit">메모에 추가</button></div>')},
+ memo:function(){return'<form class="memo" id="memoForm"><h2 tabindex="-1" data-focus>메모에 추가하기 전 확인</h2>'+
+  '<label for="memo">고객 메모</label><textarea id="memo" rows="8" placeholder="저장하기 전에 내용을 확인하고 수정할 수 있어요.">'+
+  esc((S.memo?S.memo+'\n\n':'')+SUMMARY+'\n'+STEPS.map(function(s){return'- '+s}).join('\n'))+'</textarea>'+NOTE+
+  '<p class="err" role="alert" id="saveErr" hidden></p>'+
+  '<div class="acts"><button class="btn solid" id="save">메모 저장</button><button class="btn ghost" type="button" data-act="cancel">추가 취소</button></div></form>'},
+ error:function(){return asked()+'<div role="alert"><div class="fail"><svg width="22" height="22" aria-hidden="true"><use href="#warn"/></svg>'+
+  '<h2 tabindex="-1" data-focus>정리하지 못했어요</h2></div><p class="sum">현재 화면과 고객·일정 데이터는 변경되지 않았어요.</p></div>'+
+  '<div class="acts"><button class="btn solid" type="button" data-act="retry">다시 시도</button></div>'}
+};
+function syncSend(){send.disabled=S.state==='loading'||!q.value.trim()}
+function render(){
+ var busy=S.state==='loading',first=S.state==='default';
+ root.dataset.state=S.state;root.dataset.mode=S.mode;
+ answer.hidden=first;
+ answer.innerHTML=first?'':VIEW[S.state]();
+ $('desc').hidden=!first;
+ $('main').setAttribute('aria-busy',busy);
+ q.disabled=busy;
+ [].forEach.call($('asks').querySelectorAll('button'),function(b){b.disabled=busy});
+ $('out').textContent='';
+ syncSend();
+}
+function go(state){
+ S.state=state;
+ history.replaceState(null,'','#state='+state+'&mode='+S.mode+(S.failSave?'&save=fail':''));
+ render();
+ var f=answer.querySelector('[data-focus-first]')||answer.querySelector('[data-focus]');
+ if(f)f.focus({preventScroll:true});
+ if(S.saved&&f)f.scrollIntoView({block:'nearest'});else window.scrollTo(0,0);
+}
+function request(text){
+ text=text.trim();if(!text||S.state==='loading')return;
+ clearTimeout(timer);S.asked=text;S.saved=false;
+ go('loading');
+ timer=setTimeout(function(){go('result')},900);
+}
+function fromHash(){
+ var p=new URLSearchParams(location.hash.slice(1)),s=p.get('state'),m=p.get('mode');
+ clearTimeout(timer);
+ S.state=STATES.indexOf(s)<0?STATES[0]:s;
+ S.mode=MODES.indexOf(m)<0?MODES[0]:m;
+ S.failSave=p.get('save')==='fail';
+ S.memo=MEMO;S.saved=false;S.asked=PREP;
+ q.value=S.state==='default'?'':PREP;
+ render();
+}
+$('asks').innerHTML=ASKS.map(function(a){return'<li><button type="button"><span>'+a+'</span><svg width="20" height="20" aria-hidden="true"><use href="#next"/></svg></button></li>'}).join('');
+$('asks').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b||b.disabled)return;
+ q.value=b.textContent;request(q.value);
+});
+q.addEventListener('input',syncSend);
+q.addEventListener('keydown',function(e){
+ if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();request(q.value)}
+});
+$('ask').addEventListener('submit',function(e){e.preventDefault();request(q.value)});
+answer.addEventListener('click',function(e){
+ var b=e.target.closest('[data-act]');if(!b)return;
+ if(b.dataset.act==='edit')go('memo');
+ if(b.dataset.act==='cancel'){clearTimeout(timer);go('result')}
+ if(b.dataset.act==='retry')request(S.asked);
+});
+answer.addEventListener('submit',function(e){
+ e.preventDefault();
+ var save=$('save'),err=$('saveErr'),text=$('memo').value.trim();
+ if(save.disabled)return;
+ save.disabled=true;err.hidden=true;err.textContent='';
+ timer=setTimeout(function(){
+  if(S.failSave){save.disabled=false;err.hidden=false;err.textContent='메모를 저장하지 못했어요. 다시 시도해 주세요.';return}
+  S.memo=text;S.saved=true;go('result');
+ },500);
+});
+document.addEventListener('click',function(e){
+ if(!e.target.closest('[data-out]'))return;
+ e.preventDefault();$('out').textContent='이 시안에는 Assistant 화면만 있어요.';window.scrollTo(0,0);
+});
+window.addEventListener('hashchange',fromHash);
+fromHash();
+})();
+</script>
+</body>
+</html>

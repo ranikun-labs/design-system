@@ -48,6 +48,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 | ai-instructions | 개인 정책과 AI 지시문. 디자인 계약은 이 저장소의 `AI_START_HERE.md`를 링크로만 참조합니다(복제 금지) |
 | 제품 (finance-harness-fe, carelog-fe 등) | 제품 요구, 업무 의미, 화면 동작. 이 정본은 소비만 합니다 |
 
+- **시안을 공개하는 기준(Owner 결정 2026-12-23):** 제품 저장소의 공개 여부만으로 정하지 않고 시안의 내용으로 판단합니다. 제안·미출시·실험 상태를 분명히 표시하고, 합성 데이터만 씁니다. 실제 고객 정보, Secret, 내부 계약, 미공개 사업 전략, 보안상 민감한 정보는 넣지 않습니다. 미출시 기능의 공개가 제품 전략에 영향을 주면 Owner가 따로 결정합니다.
 - 이 저장소는 제품 화면을 갖지 않습니다. 인증, API Client, 상태 관리, 도메인 로직, 인프라 설정도 소유하지 않습니다.
 - 디자인 계약 정본은 복제하지 말고 링크로 참조하세요.
 - 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). main 소스는 0.4.0이며 아직 게시하지 않았습니다. 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
