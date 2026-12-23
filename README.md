@@ -51,7 +51,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 - **시안을 공개하는 기준(Owner 결정 2026-12-23):** 제품 저장소의 공개 여부만으로 정하지 않고 시안의 내용으로 판단합니다. 제안·미출시·실험 상태를 분명히 표시하고, 합성 데이터만 씁니다. 실제 고객 정보, Secret, 내부 계약, 미공개 사업 전략, 보안상 민감한 정보는 넣지 않습니다. 미출시 기능의 공개가 제품 전략에 영향을 주면 Owner가 따로 결정합니다. 내부 업무 번호와 내부 문서 번호는 적지 않고 판단 이유와 공개 PR을 적습니다.
 - 이 저장소는 제품 화면을 갖지 않습니다. 인증, API Client, 상태 관리, 도메인 로직, 인프라 설정도 소유하지 않습니다.
 - 디자인 계약 정본은 복제하지 말고 링크로 참조하세요.
-- 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). main 소스는 0.4.0이며 아직 게시하지 않았습니다. 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
+- 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). 0.4.0도 2026-12-22에 게시되었고 [게시 run 51093545063, 원본 main `6b8ce363`], 현재 main 소스와 같은 버전입니다. 레지스트리를 따로 조회하지는 않았고, 공개 범위도 확인하지 못했습니다. 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
 - 차이 기록: v1.0.0 원본 `AI_START_HERE.md` §5는 react-product-foundation을 "React 공통 컴포넌트(이관 단계)"로 적고 있습니다. 2026-11-25 Owner 지시로 공통 React UI 구현은 이 저장소의 `packages/react-ui`가 맡고, react-product-foundation은 개발 표준·Starter Template을 맡습니다. 원본은 고치지 않았습니다.
 - 제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
 

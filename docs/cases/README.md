@@ -49,8 +49,8 @@
 
 | 사례 | 분류 | 문제 유형 태그 | 제품 | 검증 상태 |
 |---|---|---|---|---|
-| [text-zoom-summary-clamp.md](text-zoom-summary-clamp.md) | Candidate | 글자 확대, 줄임(clamp), 정보 소실, WCAG 1.4.4 | Carelog | NOT_RUN |
-| [empty-state-decoration-graphic.md](empty-state-decoration-graphic.md) | Use Case | 빈 상태, 장식 그래픽, 장식 면 대비(1.4.11 참고), 측정 | Finance | 시안 검증(제품 적용 미적용) |
+| [text-zoom-summary-clamp.md](text-zoom-summary-clamp.md) | Candidate | 글자 확대, 줄임(clamp), 정보 소실, WCAG 1.4.4 | Carelog | 제품 dev 반영(2026-12-10), 실제 화면 NOT_RUN |
+| [empty-state-decoration-graphic.md](empty-state-decoration-graphic.md) | Use Case | 빈 상태, 장식 그래픽, 장식 면 대비(1.4.11 참고), 측정 | Finance | 시안 검증, 제품 dev 반영(2026-12-10), 실제 화면 NOT_RUN |
 | [finance-direction-pilot-partial.md](finance-direction-pilot-partial.md) | Use Case | 방향 결정 절차, 계약 대조, 대안 비교, 판정 PARTIAL | Finance | 절차 1회 실행, 시각 우세 미입증 |
 | [comparison-condition-table.md](comparison-condition-table.md) | Candidate | 디자인 비교, 비교 조건 불일치, 평가 방법 | Finance | NOT_RUN(적용 사례 0) |
 | [source-asof-unbroken.md](source-asof-unbroken.md) | Use Case | 데이터 행 메타, 말줄임, 기준일, 결측·잠정 표기, 그래픽 대비(1.4.11 참고) | Finance | 시안 검증(제품 적용 미적용) |
