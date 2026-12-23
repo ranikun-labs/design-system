@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안: Dev AI 외부 앱 연결</title>
+<!-- 시안, 제품 반영 승인 아님. 외부 요청 없음. 색·간격·반경은 제품의 현재 값을 옮긴 것이고 새 토큰이 아니다.
+     어두운 화면은 제품에 아직 없다. 제품의 어두운 면(beta-dark-band)에 쓰는 값만 옮겨 본 예시다. -->
+<style>
+:root{--bg:#f6f6f1;--card:#fff;--ink:#172520;--muted:#53645c;--line:#dce3dc;--input-line:#7b8b82;--accent:#216247;--on-accent:#fff;--soft:#eef2ea;--off:#e9ecef;--off-ink:#53645c;--warn-bg:#fff1d6;--warn:#8a4a00;--deny:#fff;--deny-line:#53645c;--info-bg:#e9eff8;--tile-end:#162e25;color-scheme:light}
+[data-theme=dark]{--bg:#162e25;--card:#1f3b30;--ink:#f1f7f2;--muted:#c6d9ce;--line:#2c4d40;--input-line:#7b8b82;--accent:#e0f4a5;--on-accent:#172520;--soft:#162e25;--off:#2c4d40;--off-ink:#c6d9ce;--warn-bg:#162e25;--warn:#fff1d6;--deny:#2c4d40;--deny-line:#c6d9ce;--info-bg:#162e25;--tile-end:#216247;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 시안 도구 막대: 제품 화면이 아니다 */
+.kit{background:var(--soft);border-bottom:1px solid var(--line);padding:4px 16px;font-size:.875rem;color:var(--muted)}
+.kit summary{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;cursor:pointer;color:var(--ink)}
+.kit summary b{font-weight:600}.kit summary span{text-decoration:underline;text-underline-offset:4px}
+.kit form{display:flex;flex-wrap:wrap;gap:12px;padding:4px 0 12px}
+.kit label{display:grid;gap:4px;flex:1 1 140px;max-width:240px}
+.kit select{min-height:44px;width:100%;border:1px solid var(--input-line);border-radius:10px;background:var(--card);padding:0 12px}
+/* 제품 화면 */
+.top{display:flex;align-items:center;max-width:1120px;margin:auto;padding:8px 32px;min-height:52px;font-weight:700}
+main{display:grid;gap:16px;width:100%;max-width:472px;margin:0 auto;padding:12px 16px 32px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;background:var(--card);border-radius:24px;padding:32px 32px 20px}
+.head{display:grid;gap:8px;text-align:center}
+.panel.login{gap:20px}
+h1{font-size:1.5rem;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+h1:focus{outline:none}
+.lead{color:var(--muted);text-wrap:balance}.who{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:0 8px;color:var(--muted);text-align:left}.who dd{color:var(--ink);font-weight:600}
+/* 글자를 키워 폭이 모자라면 이름과 값을 위아래로 쌓는다. 앱 주소와 가린 계정이 중간에서 끊기지 않게 한다. */
+.head{container-type:inline-size}
+@container (max-width:15rem){.who{grid-template-columns:auto;text-align:center}.who dd+dt{margin-top:8px}}
+.panel.ask{gap:20px}
+/* 연결 표시 */
+.mark{display:grid;grid-template-columns:auto 56px auto;justify-content:center;justify-items:center;margin-bottom:16px;color:var(--ink)}
+.mark svg{display:block;width:72px;height:72px;overflow:visible}
+.mark .way{align-self:center;width:100%;height:32px;display:grid;place-items:center;background:linear-gradient(var(--line),var(--line)) center/100% 4px no-repeat}
+.mark .way svg{width:32px;height:32px}
+.mark p{margin-top:8px;max-width:9em;text-align:center;line-height:1.4}
+.mark p:first-of-type{grid-column:1}.mark p:last-of-type{grid-column:3}
+.example{justify-self:center;font-size:.875rem;font-weight:600;color:var(--ink);background:var(--soft);border-radius:6px;padding:2px 8px}
+/* 권한 */
+.group{display:grid;gap:12px}
+h2{font-size:1rem;line-height:1.5}
+.can li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
+.can{display:grid;gap:8px}.ask .can{gap:4px}
+/* 표시는 글 첫 줄(1.6em) 가운데에 둔다. 글자를 키워도 첫 줄과 맞는다. */
+.can svg{width:24px;height:1.6em}
+.raw{display:block;font-size:.875rem;color:var(--muted)}
+.after{margin-top:4px}ul+.after{margin-top:8px}.also{margin-top:12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem;line-height:1}
+.cannot{display:grid;gap:4px;font-size:.875rem;color:var(--muted)}
+.cannot li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
+.cannot li:before{content:'';justify-self:center;width:4px;height:4px;margin-top:.7em;border-radius:999px;background:currentColor}
+/* 행동 */
+.acts{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 20px;border:1px solid transparent;border-radius:999px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.main{background:var(--accent);color:var(--on-accent)}
+.second{background:var(--deny);color:var(--ink);border-color:var(--deny-line)}
+.btn[disabled]{background:var(--off);color:var(--off-ink);border-color:transparent;cursor:not-allowed}
+.note{font-size:.875rem;color:var(--muted);text-align:center}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;font-size:.875rem}
+.links a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
+.msg{display:grid;gap:4px;border-radius:10px;padding:16px;background:var(--info-bg)}
+.msg.warn{background:var(--warn-bg);color:var(--warn)}
+/* 로그인 */
+.fields{display:grid;gap:16px}.field{display:grid;gap:8px}
+.field label{font-weight:600}
+.field input{width:100%;min-height:48px;border:1px solid var(--input-line);border-radius:10px;background:var(--card);padding:8px 12px}
+.or{display:flex;align-items:center;gap:12px;font-size:.875rem;color:var(--muted)}.or:before,.or:after{content:'';flex:1;border-top:1px solid var(--line)}
+@media(max-width:480px){.top{padding:0 20px;min-height:44px}main{padding:0 0 32px}.panel{border-radius:24px 24px 0 0;padding:24px 20px 16px;gap:20px}.fields,.panel.login,.panel.ask{gap:16px}
+/* 허용 화면만: 글꼴이 바뀌어 한두 줄 늘어도 두 버튼이 첫 화면에 남게 그림과 여백에서 자리를 낸다. 글자와 버튼 크기는 그대로다. */
+.panel.ask{padding-top:16px}.ask .mark{margin-bottom:8px}.ask .mark svg{width:56px;height:56px}.ask .mark .way svg{width:32px;height:32px}.ask .group{gap:4px}.ask .after{margin-top:0}.ask ul+.after{margin-top:4px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background-color .12s}}
+</style>
+</head>
+<body>
+<details class="kit" id="kit"><summary><b>시안, 제품 반영 승인 아님 · 가상 데이터</b><span>상태 바꾸기</span></summary>
+<form id="ctl">
+<label>화면<select name="screen"><option value="consent">연결 허용</option><option value="login">로그인</option></select></label>
+<label>상태<select name="state"><option value="normal">정상</option><option value="loading">불러오는 중</option><option value="unverified">요청 확인 불가</option><option value="refused">서버가 요청 거절(모르는 권한 등)</option><option value="working">처리 중</option><option value="sent">허용 확인 뒤 이동 중</option><option value="denied">거부함</option><option value="login">로그인 없음·만료</option><option value="relogin">다시 로그인 필요(10분)</option><option value="restart">연결 다시 시작</option><option value="ended">요청 만료·응답 없음</option><option value="error">서버 잠시 안 됨</option><option value="limited">요청 과다</option><option value="notgranted">이용 확인 필요</option><option value="pending">자격 확인 대기</option><option value="example">표시 예시: 모르는 권한</option></select></label>
+<label>요청 앱<select name="app"><option value="Claude">Claude</option><option value="ChatGPT">ChatGPT (예시)</option></select></label>
+<label>해제 기능<select name="cut"><option value="on">켠 빌드</option><option value="off">끈 빌드</option></select></label>
+<label>값 길이<select name="len"><option value="short">보통</option><option value="name">긴 앱 이름(가상)</option><option value="mail">긴 이메일(가상)</option><option value="both">둘 다 긴 값(가상)</option></select></label>
+<label>밝기<select name="theme"><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
+</form></details>
+<div class="top">Dev AI</div>
+<main id="app"></main>
+
+<script>
+const $=s=>document.querySelector(s), ctl=$('#ctl'), app=$('#app');
+const S={screen:'consent',state:'normal',app:'Claude',cut:'on',len:'short',theme:'light'};
+const NB='Dev\u00a0AI';
+// 서버가 준 이름(client.name)의 예시. 제목·요청 앱 줄·연결 표시는 모두 이 값 하나에서 나온다.
+// 긴 값 예시: 이름이 두 줄이 되는 가상 앱과, 서버가 가려 준 긴 이메일 형식. 실제 앱이나 계정이 아니다.
+const LONG=()=>['name','both'].includes(S.len);
+const RAW=()=>LONG()?'Example Research Assistant (assistant.example)':S.app==='Claude'?'Claude (claude.ai)':S.app;
+const ACCOUNT=()=>['mail','both'].includes(S.len)?'ex***@<wbr>students.university.example':'exam****';
+// 확인된 권한만 쉬운 말로 옮긴다. 문구는 제품 코드의 권한 표와 같다.
+const PLAIN={'mcp:read':['답변 절차와 점검표 가져오기','요청에 맞는 절차 찾기','보고서 형식 검사하기']};
+// ===== 임시 아이콘: 형태 확정 전이다. 바꿀 때는 아래 devaiIcon() 한 곳만 교체한다(72x72 칸). =====
+const devaiIcon=()=>`<svg viewBox="0 0 72 72"><defs><linearGradient id="g" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#216247"/><stop offset="1" stop-color="var(--tile-end)"/></linearGradient></defs>
+<g filter="url(#s)"><rect width="72" height="72" rx="17" fill="url(#g)"/></g>
+<g transform="translate(0 -1.100) scale(.140625)"><path transform="translate(0 20)" fill="#c5d7cc" d="${L}"/><path fill="url(#n)" d="${L}"/><rect x="296" y="102" width="112" height="112" rx="34" fill="#93ba80"/><rect x="296" y="86" width="112" height="112" rx="34" fill="#e0f4a5"/></g></svg>`;
+// ===== 임시 아이콘 끝 =====
+// 상대 앱 자리는 앱마다 같은 "대화하는 앱" 판이다. 로고·머리글자를 넣지 않고 이름은 아래에 본문 글자로만 쓴다.
+// 제품 규칙과 같게, 확인된 Claude가 아니면 표시에는 "AI 앱"이라고만 쓴다(비슷한 이름의 사칭 방지). 실제 이름은 제목과 요청 앱 줄에 있다.
+const mark=()=>`<div class="mark" aria-hidden="true">
+<svg viewBox="0 0 72 72"><defs><linearGradient id="n" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dce3dc"/></linearGradient><filter id="s" x="-30%" y="-20%" width="160%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#172520" flood-opacity=".22"/></filter></defs>
+<g filter="url(#s)"><rect y="3" width="72" height="69" rx="17" fill="#c5d7cc"/><rect width="72" height="69" rx="17" fill="url(#n)"/></g><path fill="#53645c" d="M24 17H48A9 9 0 0 1 57 26V38A9 9 0 0 1 48 47H35L26.500 54.500A1.500 1.500 0 0 1 24 53.400V47A9 9 0 0 1 15 38V26A9 9 0 0 1 24 17Z"/><g fill="#fff"><circle cx="27" cy="32" r="3"/><circle cx="36" cy="32" r="3"/><circle cx="45" cy="32" r="3"/></g></svg>
+<div class="way"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="var(--soft)"/><path d="M13.500 10.500 19 16l-5.500 5.500" fill="none" stroke="var(--ink)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+${devaiIcon()}
+<p>${S.app==='Claude'&&!LONG()?'Claude':'AI 앱'}</p><p>${NB}</p></div>`;
+const L='M152 104H242A40 40 0 0 1 282 144V200A30 30 0 0 0 312 230H368A40 40 0 0 1 408 270V360A48 48 0 0 1 360 408H152A48 48 0 0 1 104 360V152A48 48 0 0 1 152 104Z';
+// 체크는 색을 채우지 않는다. 이미 허용된 상태(초록 채움)로 읽히지 않게 한다.
+const check='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="8" fill="var(--soft)"/><path d="m7 12.500 3.300 3.300L17 9" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const example=()=>S.app==='ChatGPT'?'<p class="example">예시, 현재 지원 안 함</p>':'';
+const head=(title,lead,withMark)=>`<div class="head">${withMark?mark()+example():''}<h1 id="t" tabindex="-1">${title}</h1>${lead?(lead.startsWith('<dl')?lead:`<p class="lead">${lead}</p>`):''}</div>`;
+// 계정은 가상 값이다. 제품은 로그인 아이디를 앞 네 글자만 남겨 가린다. 확인할 수 없으면 이 줄을 그리지 않는다.
+const who=()=>`<dl class="who"><dt>요청 앱</dt><dd>${RAW()}</dd><dt>로그인한 계정</dt><dd>${ACCOUNT()}</dd></dl>`;
+// 뒤 문장은 연결 해제 기능을 켠 빌드에서만 나온다.
+const period=()=>`<p class="raw" id="period">한 번 허용하면 최대 90일 동안 이어지고, 30일 동안 쓰지 않으면 끊겨요.${S.cut==='on'?' 언제든 직접 끊을 수 있어요.':''}</p>`;
+// 정상 화면의 범위 안내. "요청에 없는 권한은…"은 제품이 확인 전 화면에만 쓴다. 확인된 뒤에는 버튼 아래 only()가 같은 사실을 말한다.
+const limit=`<section class="group" aria-labelledby="no"><h2 id="no">허용해도 주지 않는 범위</h2><p class="raw">${NB}는 안내만 해요. 파일이나 코드를 바꾸지 못하고, 수정과 실행은 연결한 AI가 해요.</p></section>`;
+const cannot=`<section class="group" aria-labelledby="no"><h2 id="no">허용해도 주지 않는 범위</h2><ul class="cannot"><li><span>요청에 없는 권한은 포함되지 않아요.</span></li><li><span>${NB}는 안내만 해요. 파일이나 코드를 바꾸지 못하고, 수정과 실행은 연결한 AI가 해요.</span></li></ul></section>`;
+const back='<a href="#" data-stay>취소하고 연결 안내로 돌아가기</a>', undo='<a href="#" data-stay>나중에 해제하는 방법 보기</a>';
+const links=(...a)=>`<div class="links">${a.join('')}</div>`;
+const panel=(h,c='')=>`<section class="panel ${c}" aria-labelledby="t">${h}</section>`;
+const can=(list,after='')=>`<section class="group" aria-labelledby="yes"><h2 id="yes">허용하면 ${LONG()?'':S.app+'가 '}할 수 있는 일</h2><div id="perm"><ul class="can">${list}</ul>${after}</div></section>`;
+const known=PLAIN['mcp:read'].map(t=>`<li>${check}<span>${t}</span></li>`).join('');
+const knownAfter=`<p class="raw after">권한 이름 <code>mcp:read</code></p><p class="raw after">절차를 찾거나 검사할 때 보낸 글은 ${NB} 서버로 전달돼요.</p>`;
+// 안내만 있는 상태. 문구는 제품 코드에서 옮겼다. [제목, 본문 줄, 버튼(없으면 null), role]
+const again='<button class="btn main" data-to="loading">다시 준비하기</button>';
+const home='<a class="btn second" href="#" data-stay>취소하고 연결 안내로 돌아가기</a>';
+const NOTICE=()=>({
+ refused:['요청 정보를 확인할 수 없어요',['요청을 처리하지 못해 연결이 완료되지 않았어요.','연결 안내로 돌아가 AI 연결을 다시 시작해 주세요.'],home],
+ sent:['허용 확인을 마쳤어요',['연결을 이어가는 화면으로 이동하고 있어요.'],null],
+ denied:['허용하지 않기로 했어요',['<b>연결은 완료되지 않았어요.</b>','이 화면에서는 서버에 요청을 보내지 않아요. 이미 진행 중인 연결이 있는지는 여기서 확인할 수 없어요.',`필요하면 ${S.app}로 돌아가 다시 연결해 주세요.`],null],
+ login:['먼저 로그인해 주세요',['로그인 정보가 없거나 만료됐어요.','로그인하면 이 허용 화면으로 돌아와요.'],'<button class="btn main" data-go="login">로그인하러 가기</button>'],
+ relogin:['다시 로그인해 주세요',['연결을 허용하려면 이 연결 요청에서 로그인한 지 10분이 지나지 않아야 해요.','로그인하면 이 허용 화면으로 돌아와요.'],'<button class="btn main" data-go="login">다시 로그인하기</button>'],
+ restart:[`${S.app}에서 연결을 다시 시작해 주세요`,['이 연결 요청은 더 이어갈 수 없어요. 연결은 완료되지 않았어요.',`${S.app}의 커넥터 설정에서 ${NB}의 연결(Connect)을 다시 눌러 주세요.`,`${NB} 웹은 계속 쓸 수 있어요.`],`<a class="btn main" href="#" data-stay>${S.app} 커넥터 설정 열기(새 탭)</a>`],
+ ended:['허용 요청을 끝내지 못했어요',['같은 요청은 다시 보내지 않아요. 연결이 완료되지 않았어요.',`${S.app}로 돌아가 다시 연결해 주세요.`],again],
+ error:['요청을 처리하지 못했어요',['현재 상태: 연결 오류','다음 행동: 잠시 뒤 다시 시도해 주세요.'],again],
+ limited:['요청이 많아 잠시 제한됐어요',['잠시 뒤 다시 시도해 주세요. 학교나 회사처럼 같은 인터넷을 쓰는 다른 사람의 요청도 함께 세요.','연결은 아직 완료되지 않았어요.'],again],
+ notgranted:['아직 이용할 수 없어요',['현재 상태: 이용 확인 필요','다음 행동: 이메일 인증을 마쳤는지 먼저 확인해 주세요. 인증을 마쳤는데도 안 되면 문의 채널로 문의해 주세요.'],null],
+ pending:['자격을 확인하고 있어요',['현재 상태: 자격 확인 대기','다음 행동: 잠시 뒤 다시 시도해 주세요.'],null],
+});
+const QUIET=['sent','denied','notgranted','pending'];
+
+function consent(){
+  const st=S.state, n=NOTICE()[st];
+  if(n) return panel(head(n[0])+`<div class="msg ${st==='sent'?'':'warn'}" role="${QUIET.includes(st)?'status':'alert'}">${n[1].map(x=>`<p>${x}</p>`).join('')}</div>${n[2]?`<div class="acts">${n[2]}</div>`:''}${st==='sent'?'':st==='refused'?links(undo):links(undo,back)}`);
+  if(st==='loading') return panel(head('연결 허용 요청')+`<p class="msg" role="status">요청 정보를 불러오고 있어요. 처음에는 10초 넘게 걸릴 수 있어요.</p>${cannot}<div class="acts"><button class="btn main" disabled>허용하기</button><button class="btn second" disabled>거부하기</button></div>${links(undo,back)}`);
+  if(st==='unverified') return panel(head('요청 정보를 확인할 수 없어요')+`<div class="msg warn" role="status"><p>요청 앱과 권한이 확인되기 전에는 허용할 수 없어요. 요청 권한도 표시하지 않아요.</p><p>다음 행동: 연결 안내로 돌아가 AI 연결을 다시 시작해 주세요.</p></div>${cannot}<div class="acts"><a class="btn second" href="#" data-stay>취소하고 연결 안내로 돌아가기</a></div>${links(undo)}`);
+  // 서버가 mcp:read만 받는 설정이면 이 화면은 나오지 않는다. 허용할 수 있는 것처럼 보이지 않게 버튼을 두지 않는다.
+  if(st==='example') return panel(`<div class="head"><p class="example">표시 예시, 실제 요청 화면 아님</p><h1 id="t" tabindex="-1">모르는 권한을 보이는 방법</h1></div>`+can(known,knownAfter+`<ul class="can also"><li>${check}<span><code>example:unknown</code><span class="raw">함께 요청한 권한이에요. 쉬운 설명이 아직 없어 원래 이름을 그대로 보여요.</span></span></li></ul>`)+`<p class="msg">서버가 mcp:read만 받는 설정이면 이런 요청은 거절되고 "요청 정보를 확인할 수 없어요" 화면이 나와요. 그래서 이 예시에는 허용 버튼이 없어요.</p>`);
+  // 처리 중 안내는 버튼 아래 같은 한 줄 자리에서 바뀐다. 버튼 위치가 움직이지 않는다.
+  const busy=st==='working';
+  return panel(head(`${LONG()?RAW()+'\u2060':S.app}에 ${NB}를 연결할까요?`,who(),true)+can(known,knownAfter)+limit+period()+
+  `<div class="acts"><button class="btn main" ${busy?'disabled aria-busy="true"':'data-to="working"'} aria-describedby="perm period only">허용하기</button><button class="btn second" ${busy?'disabled':'data-to="denied"'}>거부하기</button></div>
+  <p class="note" id="only" ${busy?'role="status"':''}>${busy?'처리 중이에요. 잠시만 기다려 주세요.':'허용하면 이 요청 앱이 위 권한만 쓰게 돼요.'}</p>
+  ${links(undo,back)}`,'ask');
+}
+function login(){return panel(head(`${S.app}에 ${NB} 연결하기`,'로그인하면 연결을 허용할지 물어봐요.',true)+
+ `<!-- 제품에서는 Google 공식 버튼을 그대로 쓴다. 시안에는 로고를 넣지 않는다. --><button class="btn second" type="button">Google로 계속하기</button><p class="or">또는 아이디로 로그인</p>
+ <form class="fields" id="login"><div class="field"><label for="u">아이디</label><input id="u" autocomplete="off"></div><div class="field"><label for="p">비밀번호</label><input id="p" type="password" autocomplete="off"></div><button class="btn main">로그인</button></form>
+ ${links('<a href="#" data-stay>비밀번호를 잊으셨나요?</a>','<a href="#" data-stay>회원가입</a>')}`,'login')}
+
+function read(){const q=new URLSearchParams(location.hash.slice(1));for(const k in S){const o=[...ctl[k].options].map(x=>x.value);if(o.includes(q.get(k)))S[k]=q.get(k)}}
+function draw(focus){for(const k in S){ctl[k].value=S[k];document.documentElement.dataset[k]=S[k]}ctl.state.disabled=S.screen==='login';app.innerHTML=S.screen==='login'?login():consent();if(focus)$('#t').focus()}
+function go(p,focus){Object.assign(S,p);history.replaceState(null,'','#'+new URLSearchParams(S));draw(focus)}
+ctl.addEventListener('change',e=>go({[e.target.name]:e.target.value}));
+app.addEventListener('click',e=>{const el=e.target.closest('[data-stay],[data-to],[data-go]');if(!el)return;e.preventDefault();if(el.dataset.to)go({state:el.dataset.to},true);if(el.dataset.go)go({screen:'login'},true)});
+app.addEventListener('submit',e=>{e.preventDefault();go({screen:'consent',state:'normal'},true)});
+addEventListener('hashchange',()=>{read();draw()});read();draw();
+</script>
+<!-- 아래 스크립트만 이 흐름 시안에서 덧붙였다. 화면과 문구는 연결 화면 시안 그대로이고, 다음 화면으로 잇는 일만 한다. -->
+<script>
+(()=>{const to=h=>location.href='index.html#'+h;
+app.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const t=b.textContent.trim();
+if(t==='Google로 계속하기')return to('mailcode');
+if(t==='회원가입')return to('signup');if(t==='비밀번호를 잊으셨나요?')return to('reset');
+if(t.includes('연결 해제'))return to('connect/disconnect');if(t.includes('연결 안내'))return to('connect')});
+new MutationObserver(()=>{if(S.state==='working')setTimeout(()=>S.state==='working'&&to('first'),900)}).observe(app,{childList:true});
+const a=document.createElement('a');a.href='index.html';a.textContent='흐름 시안 처음으로';a.style.cssText='display:inline-flex;align-items:center;min-height:44px;color:inherit';$('#kit form').append(a)})();
+</script>
+</body></html>

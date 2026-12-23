@@ -1,0 +1,2132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시안: 홈에서 첫 질문까지</title>
+<!-- 시안, 제품 반영 승인 아님. 가상 데이터만 쓰고 외부 요청이 없다. 앞부분 스타일은 제품의 현재 스타일을 옮긴 것이고, .fr- 로 시작하는 것이 이 시안의 제안이다. -->
+<style>
+
+.beta-landing {
+  --product-paper: #f6f6f1;
+  --product-green: #216247;
+  --product-dark: #162e25;
+  --product-lime: #e0f4a5;
+  --product-ink: #172520;
+  --product-muted: #53645c;
+  --product-line: #dce3dc;
+  --product-band: #eef2ea;
+  --product-dark-line: #2f4a3f;
+  --product-on-dark-muted: #c5d7cc;
+  --beta-bg: var(--product-paper);
+  --beta-strong: var(--product-ink);
+  --beta-body: var(--product-ink);
+  --beta-secondary: var(--product-muted);
+  --beta-tertiary: var(--product-muted);
+  --beta-line: var(--product-line);
+  --beta-accent: var(--product-green);
+  --beta-violet-soft: #e6efe6;
+  --primary: var(--product-green);
+  --primary-foreground: #ffffff;
+  --ring: var(--product-green);
+}
+
+.beta-landing {
+  --beta-font:
+    'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    sans-serif;
+  --beta-space-8: 8px;
+  --beta-space-12: 12px;
+  --beta-space-16: 16px;
+  --beta-space-20: 20px;
+  --beta-space-24: 24px;
+  --beta-space-32: 32px;
+  --beta-space-40: 40px;
+  --beta-space-48: 48px;
+  --beta-radius-control: 10px;
+  --beta-radius-card: 16px;
+  --beta-radius-sheet: 24px;
+  --beta-radius-full: 999px;
+  --beta-touch-min: 44px;
+  --beta-strong: var(--product-ink);
+  --beta-body: var(--product-ink);
+  --beta-secondary: var(--product-muted);
+  --beta-tertiary: var(--product-muted);
+  --beta-line: var(--product-line);
+  --beta-input-line: #7b8b82;
+  --beta-card: #ffffff;
+  --beta-success-fg: #0a6b3b;
+  --beta-success-bg: #e5f4ec;
+  --beta-warning-fg: #8a4a00;
+  --beta-warning-bg: #fff1d6;
+  --beta-danger-fg: #c42336;
+  --beta-danger-bg: #fdebed;
+  --beta-neutral-fg: #4e5968;
+  --beta-neutral-bg: #e9ecef;
+  --beta-info-fg: #2a4f86;
+  --beta-info-bg: #e9eff8;
+  --beta-bg: var(--product-paper);
+  --beta-accent: var(--product-green);
+  --beta-accent-on: #ffffff;
+  --beta-violet-soft: #e6efe6;
+  --beta-coral-soft: #ffe9e2;
+  --beta-mint-soft: #dcf5ee;
+  font-family: var(--beta-font);
+  color: var(--beta-body);
+  background: var(--beta-bg);
+  line-height: 1.6;
+  min-height: 100dvh;
+  word-break: keep-all;
+}
+.beta-landing *,
+.beta-landing *::before,
+.beta-landing *::after {
+  box-sizing: border-box;
+}
+.beta-landing :focus-visible {
+  outline: 2px solid var(--beta-accent);
+  outline-offset: 2px;
+  border-radius: var(--beta-radius-control);
+}
+.beta-landing h1,
+.beta-landing h2,
+.beta-landing h3,
+.beta-landing ul,
+.beta-landing ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.beta-landing p {
+  margin: 0;
+}
+.beta-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--beta-space-32);
+}
+.beta-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--beta-space-8);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--beta-space-12) var(--beta-space-32);
+}
+.beta-nav-logo {
+  font-weight: 700;
+  color: var(--beta-strong);
+  margin-right: auto;
+  min-height: var(--beta-touch-min);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.beta-link {
+  min-height: var(--beta-touch-min);
+  min-width: var(--beta-touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--beta-space-12);
+  color: var(--beta-secondary);
+  text-decoration: none;
+}
+main .beta-link {
+  padding: 0;
+  color: var(--beta-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.beta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--beta-touch-min);
+  padding: 0 var(--beta-space-20);
+  border: 0;
+  border-radius: var(--beta-radius-control);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.beta-btn-primary {
+  background: var(--beta-accent);
+  color: var(--beta-accent-on);
+  border-radius: var(--beta-radius-full);
+}
+.beta-btn-second {
+  background: var(--beta-card);
+  color: var(--beta-strong);
+  border-radius: var(--beta-radius-full);
+  box-shadow:
+    0 1px 2px rgba(25, 31, 40, 0.06),
+    0 6px 18px -8px rgba(23, 37, 32, 0.35);
+}
+.beta-btn[disabled] {
+  background: var(--beta-neutral-bg);
+  color: var(--beta-tertiary);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.beta-link-disabled {
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--beta-tertiary);
+  cursor: not-allowed;
+  gap: 6px;
+}
+.beta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--beta-radius-full);
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--beta-accent);
+  background: var(--beta-violet-soft);
+}
+.beta-status {
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.beta-status-documented {
+  color: var(--beta-warning-fg);
+  background: var(--beta-warning-bg);
+}
+.beta-status-available {
+  color: var(--beta-success-fg);
+  background: var(--beta-success-bg);
+}
+.beta-status-unconfirmed {
+  color: var(--beta-neutral-fg);
+  background: var(--beta-neutral-bg);
+}
+.beta-status-blocked {
+  color: var(--beta-danger-fg);
+  background: var(--beta-danger-bg);
+}
+.beta-status-preparing {
+  color: var(--beta-info-fg);
+  background: var(--beta-info-bg);
+}
+.beta-form {
+  display: grid;
+  gap: var(--beta-space-16);
+  max-width: 480px;
+}
+.beta-field {
+  display: grid;
+  gap: var(--beta-space-8);
+}
+.beta-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--beta-strong);
+}
+.beta-input {
+  width: 100%;
+  min-height: var(--beta-touch-min);
+  padding: var(--beta-space-8) var(--beta-space-12);
+  border: 1px solid var(--beta-input-line);
+  border-radius: var(--beta-radius-control);
+  background: var(--beta-card);
+  font: inherit;
+  color: var(--beta-strong);
+}
+.beta-input[aria-invalid='true'] {
+  border-color: var(--beta-danger-fg);
+}
+.beta-note[role='alert'] {
+  color: var(--beta-danger-fg);
+}
+.beta-input:disabled,
+.beta-input[readonly] {
+  background: var(--beta-neutral-bg);
+  color: var(--beta-tertiary);
+}
+textarea.beta-input {
+  min-height: 96px;
+  resize: vertical;
+}
+.beta-alert {
+  border-radius: var(--beta-radius-control);
+  padding: var(--beta-space-12) var(--beta-space-16);
+  font-size: 14px;
+  color: var(--beta-body);
+  background: var(--beta-info-bg);
+}
+.beta-alert-warn {
+  color: var(--beta-warning-fg);
+  background: var(--beta-warning-bg);
+}
+.beta-alert-danger {
+  color: var(--beta-danger-fg);
+  background: var(--beta-danger-bg);
+}
+.beta-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--beta-space-32);
+  align-items: center;
+  padding-top: var(--beta-space-40);
+  padding-bottom: var(--beta-space-48);
+}
+.beta-hero-text {
+  display: grid;
+  gap: var(--beta-space-20);
+  justify-items: start;
+}
+.beta-hero h1 {
+  font-size: 64px;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 780;
+  color: var(--beta-strong);
+}
+.beta-h2 {
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 720;
+  color: var(--beta-strong);
+}
+.beta-page-title {
+  font-size: 64px;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  font-weight: 780;
+  color: var(--beta-strong);
+}
+.beta-h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 680;
+  color: var(--beta-strong);
+}
+.beta-lead {
+  font-size: 19px;
+  color: var(--beta-secondary);
+  max-width: 32em;
+}
+.beta-note {
+  font-size: 14px;
+  color: var(--beta-tertiary);
+}
+.beta-ctas {
+  display: flex;
+  gap: var(--beta-space-12);
+  flex-wrap: wrap;
+}
+.beta-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.beta-ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--beta-space-24);
+  padding-bottom: var(--beta-space-48);
+}
+.beta-card {
+  display: grid;
+  gap: var(--beta-space-12);
+  align-content: start;
+  justify-items: start;
+  padding: var(--beta-space-32);
+  border-radius: var(--beta-radius-sheet);
+  background: var(--beta-card);
+}
+.beta-row {
+  display: flex;
+  gap: var(--beta-space-12);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.beta-code {
+  font-size: 0.92em;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.beta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.beta-table th,
+.beta-table td {
+  text-align: left;
+  padding: var(--beta-space-12) var(--beta-space-16);
+  border-bottom: 1px solid var(--beta-line);
+}
+.beta-section {
+  display: grid;
+  gap: var(--beta-space-16);
+  padding: var(--beta-space-32) 0;
+}
+.beta-panel {
+  background: none;
+  border-top: 1px solid var(--beta-line);
+  padding: var(--beta-space-32) 0;
+  display: grid;
+  gap: var(--beta-space-12);
+}
+.beta-list {
+  display: grid;
+  gap: var(--beta-space-8);
+  padding-left: var(--beta-space-20);
+  list-style: disc;
+}
+.beta-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.beta-sr-only:focus-visible {
+  position: fixed;
+  top: var(--beta-space-8);
+  left: var(--beta-space-16);
+  z-index: 20;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+  padding: var(--beta-space-8) var(--beta-space-16);
+  border-radius: var(--beta-radius-control);
+  background: var(--beta-card);
+  color: var(--beta-strong);
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .beta-hero,
+  .beta-ways {
+    grid-template-columns: 1fr;
+    gap: var(--beta-space-16);
+  }
+  .beta-hero h1,
+  .beta-page-title {
+    font-size: 40px;
+  }
+  .beta-h2 {
+    font-size: 27px;
+  }
+  .beta-h3 {
+    font-size: 19px;
+  }
+  .beta-lead {
+    font-size: 17px;
+  }
+  .beta-wrap {
+    padding: 0 var(--beta-space-20);
+  }
+  .beta-nav {
+    gap: 0 var(--beta-space-4, 4px);
+    padding: var(--beta-space-8) var(--beta-space-20);
+  }
+  .beta-nav-apply {
+    display: none;
+  }
+  .beta-nav .beta-link {
+    padding: 0 var(--beta-space-8);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .beta-nav-logo {
+    white-space: nowrap;
+  }
+  .beta-card {
+    padding: var(--beta-space-24);
+  }
+}
+.beta-dark-band {
+  background: var(--product-dark);
+  color: #f1f7f2;
+  border-radius: var(--beta-radius-sheet);
+  margin-top: var(--beta-space-40);
+  padding: var(--beta-space-40) var(--beta-space-32);
+}
+.beta-dark-band :focus-visible {
+  outline-color: var(--product-lime);
+}
+.beta-dark-band h2,
+.beta-dark-band .beta-h2 {
+  color: #ffffff;
+}
+.beta-dark-band .beta-card {
+  background: #1f3b30;
+  color: #f1f7f2;
+  border-color: #2c4d40;
+}
+.beta-dark-band .beta-card p,
+.beta-dark-band .beta-note {
+  color: #c6d9ce;
+}
+.beta-dark-band .beta-lead {
+  color: #c6d9ce;
+}
+.beta-btn-lime {
+  background: var(--product-lime);
+  color: var(--product-ink);
+  border-radius: var(--beta-radius-full);
+}
+.beta-feature-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--beta-space-12);
+  padding: var(--beta-space-20) 0;
+  border-top: 1px solid var(--beta-line);
+}
+.beta-state {
+  display: grid;
+  gap: var(--beta-space-8);
+  border-left: 4px solid var(--product-green);
+  padding: var(--beta-space-12) var(--beta-space-16);
+  background: var(--beta-card);
+  border-radius: var(--beta-radius-control);
+}
+.beta-landing .beta-state {
+  padding: var(--beta-space-12) var(--beta-space-16);
+}
+.beta-state strong {
+  color: var(--beta-strong);
+}
+.beta-kv {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--beta-space-8) var(--beta-space-16);
+  margin: 0;
+  font-size: 14px;
+}
+.beta-kv dt {
+  font-weight: 700;
+  color: var(--beta-strong);
+}
+.beta-kv dd {
+  margin: 0;
+  color: var(--beta-body);
+}
+.beta-dark-band .beta-card h3,
+.beta-dark-band .beta-card .beta-h3 {
+  color: #ffffff;
+}
+.beta-dark-band .beta-link {
+  color: #e6f2ea;
+}
+@media (max-width: 640px) {
+  .beta-avail-table thead {
+    display: none;
+  }
+  .beta-avail-table,
+  .beta-avail-table tbody {
+    display: block;
+  }
+  .beta-avail-table tr {
+    display: grid;
+    gap: var(--beta-space-8);
+    padding: var(--beta-space-12) 0;
+    border-bottom: 1px solid var(--beta-line);
+  }
+  .beta-avail-table th,
+  .beta-avail-table td {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+}
+.beta-band {
+  background: var(--product-band);
+  border-radius: var(--beta-radius-sheet);
+  padding: var(--beta-space-32);
+}
+.beta-landing .beta-example-tag {
+  width: fit-content;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--beta-warning-fg);
+  background: var(--beta-warning-bg);
+  border-radius: var(--beta-radius-full);
+  padding: 4px 12px;
+}
+.beta-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--product-green);
+}
+.beta-landing .beta-quote {
+  color: var(--beta-body);
+  background: var(--product-paper);
+  border-radius: var(--beta-radius-control);
+  padding: var(--beta-space-12) var(--beta-space-16);
+  font-size: 15px;
+}
+.beta-grid-3,
+.beta-feature-grid,
+.beta-steps {
+  display: grid;
+  gap: var(--beta-space-16);
+  padding: 0;
+  margin: 0;
+}
+.beta-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.beta-feature-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.beta-feature-grid .beta-card {
+  padding: var(--beta-space-24);
+}
+.beta-num,
+.beta-step-num {
+  font-weight: 800;
+  color: var(--product-green);
+}
+.beta-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.beta-steps li {
+  display: grid;
+  gap: var(--beta-space-8);
+  border-top: 2px solid var(--product-green);
+  padding-top: var(--beta-space-16);
+}
+.beta-status-line {
+  display: flex;
+  align-items: center;
+  gap: var(--beta-space-8);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--beta-warning-fg);
+}
+.beta-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--beta-radius-full);
+  background: currentColor;
+}
+.beta-flow {
+  margin: 0;
+  display: grid;
+  gap: var(--beta-space-12);
+  background: var(--product-dark);
+  color: #ffffff;
+  border-radius: var(--beta-radius-sheet);
+  padding: var(--beta-space-32);
+}
+.beta-flow-q {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin: var(--beta-space-16) 0 var(--beta-space-8);
+}
+.beta-flow-steps {
+  counter-reset: flow;
+}
+.beta-flow-steps li {
+  counter-increment: flow;
+  display: flex;
+  align-items: center;
+  gap: var(--beta-space-12);
+  padding: var(--beta-space-12) 0;
+  border-top: 1px solid var(--product-dark-line);
+  color: var(--beta-violet-soft);
+}
+.beta-flow-steps li::before {
+  content: counter(flow);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--beta-radius-full);
+  background: var(--product-lime);
+  color: var(--product-dark);
+  font-weight: 800;
+  font-size: 14px;
+}
+.beta-flow-caption {
+  font-size: 13px;
+  color: var(--product-on-dark-muted);
+}
+@media (max-width: 720px) {
+  .beta-grid-3,
+  .beta-feature-grid,
+  .beta-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .beta-band {
+    padding: var(--beta-space-24);
+  }
+  .beta-flow {
+    padding: var(--beta-space-24);
+  }
+}
+.beta-landing .beta-section,
+.beta-landing .beta-panel,
+.beta-landing .beta-card,
+.beta-landing main > * {
+  min-width: 0;
+}
+.beta-landing .beta-doc-body,
+.beta-landing .beta-panel p,
+.beta-landing .beta-panel li {
+  overflow-wrap: anywhere;
+}
+.beta-page-head {
+  display: grid;
+  gap: var(--beta-space-12);
+  padding: var(--beta-space-32) 0 var(--beta-space-8);
+}
+.beta-landing .beta-eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--product-green);
+}
+.beta-badge {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--beta-info-fg);
+  background: var(--beta-info-bg);
+  border-radius: var(--beta-radius-full);
+  padding: 2px 10px;
+}
+.beta-scope {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--beta-strong);
+}
+.beta-req {
+  color: var(--beta-strong);
+  background: var(--beta-card);
+  border: 1px solid var(--beta-line);
+  border-radius: var(--beta-radius-control);
+  padding: var(--beta-space-16) var(--beta-space-20);
+  line-height: 1.6;
+}
+.beta-callout {
+  color: var(--beta-strong);
+  border-left: 4px solid var(--product-green);
+  background: var(--beta-card);
+  border-radius: var(--beta-radius-control);
+  padding: var(--beta-space-12) var(--beta-space-16);
+}
+.beta-table-wrap {
+  overflow-x: auto;
+}
+.beta-doc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--beta-space-24);
+  padding-bottom: var(--beta-space-48);
+}
+.beta-doc-body {
+  display: grid;
+  gap: var(--beta-space-16);
+  min-width: 0;
+}
+.beta-toc {
+  min-width: 0;
+  max-width: 100%;
+}
+.beta-toc-summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--beta-touch-min);
+  padding: 0 var(--beta-space-12);
+  border: 1px solid var(--beta-line);
+  border-radius: var(--beta-radius-control);
+  font-weight: 700;
+  color: var(--beta-strong);
+  cursor: pointer;
+}
+.beta-toc ul {
+  display: grid;
+  gap: 0;
+  margin: var(--beta-space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.beta-toc li {
+  min-width: 0;
+}
+.beta-toc a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--beta-touch-min);
+  padding: 0 var(--beta-space-12);
+  border-left: 3px solid transparent;
+  color: var(--beta-body);
+  text-decoration: none;
+  font-size: 15px;
+  text-align: left;
+}
+.beta-toc a:hover {
+  text-decoration: underline;
+}
+.beta-toc a[aria-current='location'] {
+  border-left-color: var(--product-green);
+  color: var(--beta-strong);
+  font-weight: 700;
+  background: var(--beta-violet-soft);
+}
+.beta-toc a:focus-visible,
+.beta-toc-summary:focus-visible {
+  outline: 2px solid var(--product-green);
+  outline-offset: 2px;
+}
+@media (min-width: 900px) {
+  .beta-doc {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+  }
+  .beta-toc {
+    position: sticky;
+    top: var(--beta-space-24);
+  }
+  .beta-toc-summary {
+    display: none;
+  }
+}
+.beta-faq dt {
+  font-weight: 700;
+  color: var(--beta-strong);
+  margin-top: var(--beta-space-12);
+}
+.beta-faq dd {
+  margin: 4px 0 0;
+  color: var(--beta-body);
+}
+.beta-feature-item {
+  display: grid;
+  align-content: start;
+  gap: var(--beta-space-8);
+  border-top: 2px solid var(--product-green);
+  padding-top: var(--beta-space-16);
+}
+.beta-tabs {
+  display: flex;
+  gap: var(--beta-space-8);
+  border-bottom: 1px solid var(--beta-line);
+  margin-bottom: var(--beta-space-16);
+}
+.beta-tab {
+  min-height: var(--beta-touch-min);
+  padding: 0 var(--beta-space-16);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--beta-secondary);
+  cursor: pointer;
+}
+.beta-tab[aria-selected='true'] {
+  color: var(--beta-strong);
+  border-bottom-color: var(--product-green);
+}
+@media (min-width: 900px) {
+  .beta-doc {
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+  }
+  .beta-toc {
+    position: sticky;
+    top: var(--beta-space-24);
+  }
+  .beta-toc ul {
+    flex-direction: column;
+    overflow: visible;
+  }
+}
+.beta-notice {
+  display: grid;
+  gap: var(--beta-space-12);
+  border-left: 4px solid var(--product-green);
+  background: var(--beta-card);
+  border-radius: var(--beta-radius-control);
+  padding: var(--beta-space-16) var(--beta-space-20);
+}
+.beta-password {
+  position: relative;
+  min-width: 0;
+}
+.beta-password .beta-input {
+  padding-right: 80px;
+}
+.beta-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--beta-space-8);
+  transform: translateY(-50%);
+  min-height: var(--beta-touch-min);
+  min-width: 56px;
+  padding: 0 var(--beta-space-12);
+  border: 0;
+  border-radius: var(--beta-radius-control);
+  background: transparent;
+  color: var(--beta-secondary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.beta-password-toggle:focus-visible {
+  outline: 2px solid var(--product-green);
+  outline-offset: 2px;
+}
+.beta-scope-grid {
+  display: grid;
+  gap: var(--beta-space-16);
+  min-width: 0;
+}
+.beta-scope-block {
+  min-width: 0;
+  border: 1px solid var(--beta-line);
+  border-radius: var(--beta-radius-control);
+  background: var(--beta-card);
+  padding: var(--beta-space-16) var(--beta-space-20);
+}
+@media (min-width: 720px) {
+  .beta-scope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.connect-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--beta-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: beta-step;
+}
+.connect-steps > li {
+  counter-increment: beta-step;
+  position: relative;
+  min-width: 0;
+  padding: 0 0 0 var(--beta-space-40);
+  line-height: 1.6;
+}
+.connect-steps > li::before {
+  content: counter(beta-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--beta-radius-full);
+  background: var(--beta-violet-soft);
+  color: var(--product-green);
+  font-size: 14px;
+  font-weight: 700;
+}
+.beta-landing .home-footer {
+  border-top: 1px solid var(--home-line, var(--beta-line));
+  font-size: 0.875rem;
+  color: var(--beta-secondary);
+}
+.beta-landing .home-footer > div {
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+.beta-landing .home-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.beta-landing .home-footer li {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--beta-touch-min);
+  overflow-wrap: anywhere;
+}
+.beta-landing .home-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--beta-touch-min);
+  color: inherit;
+  text-decoration: underline;
+}
+.beta-landing .home-footer p + p {
+  margin-top: 4px;
+}
+
+.auth-frame {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--beta-space-24);
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: var(--beta-space-48) 0;
+}
+.auth-frame .auth-panel,
+.auth-frame .auth-subpanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--beta-space-16);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.auth-frame .auth-subpanel {
+  border-top: 1px solid var(--beta-line);
+  padding-top: var(--beta-space-24);
+}
+.auth-frame .auth-head {
+  display: grid;
+  gap: var(--beta-space-8);
+  margin-bottom: var(--beta-space-8);
+  text-align: center;
+  text-wrap: balance;
+}
+.auth-frame .beta-lead {
+  max-width: none;
+  font-size: 16px;
+}
+.auth-frame .beta-form {
+  max-width: none;
+}
+.auth-frame .beta-btn {
+  width: 100%;
+  min-height: var(--beta-space-48);
+  white-space: normal;
+}
+.auth-frame .beta-alert {
+  display: grid;
+  gap: 4px;
+}
+.auth-frame .beta-alert .beta-btn {
+  margin-top: var(--beta-space-8);
+}
+.auth-frame .beta-alert .beta-link {
+  justify-self: start;
+  color: inherit;
+  font-weight: 600;
+}
+.auth-frame .beta-scope-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.auth-frame .auth-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 var(--beta-space-12);
+  font-size: 14px;
+  color: var(--beta-secondary);
+  text-align: center;
+}
+.auth-frame .auth-or {
+  display: flex;
+  align-items: center;
+  gap: var(--beta-space-12);
+  font-size: 14px;
+  color: var(--beta-secondary);
+}
+.auth-frame .auth-or::before,
+.auth-frame .auth-or::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--beta-line);
+}
+.auth-frame .signup-notice,
+.auth-frame .signup-notice .beta-label {
+  font-size: 1rem;
+  color: var(--beta-body);
+}
+.auth-frame .signup-notice .beta-list {
+  gap: var(--beta-space-12);
+}
+.auth-frame .beta-field:has(> .signup-check) {
+  gap: 0;
+  margin: calc(var(--beta-space-8) * -1) 0;
+}
+.auth-frame .signup-check + .beta-note {
+  margin-bottom: var(--beta-space-12);
+}
+.auth-frame .beta-row > .beta-note {
+  width: 100%;
+}
+.auth-frame .beta-ctas {
+  justify-content: center;
+}
+.auth-frame .connect-mark {
+  display: flex;
+  order: -1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--beta-space-12);
+  margin-bottom: var(--beta-space-12);
+}
+.auth-frame .connect-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 4px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(
+      var(--beta-card) 55%,
+      color-mix(in srgb, var(--beta-line) 60%, var(--beta-card))
+    )
+    var(--beta-card);
+  box-shadow:
+    inset 0 -3px 0 var(--beta-line),
+    inset 0 0 0 1px var(--beta-line),
+    0 8px 16px -6px color-mix(in srgb, var(--product-dark) 35%, transparent);
+  color: var(--beta-strong);
+}
+.auth-frame .connect-tile b {
+  position: relative;
+  max-height: 100%;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.auth-frame .connect-tile-devai {
+  align-items: end;
+  padding-bottom: 9px;
+  background: var(--product-green);
+  box-shadow: 0 8px 16px -6px color-mix(in srgb, var(--product-dark) 55%, transparent);
+  color: var(--beta-accent-on);
+}
+.auth-frame .connect-tile-devai b {
+  font-size: 12px;
+}
+.auth-frame .connect-tile svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.connect-tile .face-light {
+  stop-color: color-mix(in srgb, var(--product-green) 72%, var(--beta-card));
+}
+.connect-tile .face-base {
+  stop-color: var(--product-green);
+}
+.connect-tile .face-dark {
+  stop-color: color-mix(in srgb, var(--product-green) 70%, var(--product-dark));
+}
+.connect-tile .face-edge {
+  fill: var(--product-dark);
+}
+.connect-tile .face-shine,
+.connect-tile .face-sign {
+  fill: none;
+  stroke: var(--beta-card);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.connect-tile .face-shine {
+  stroke-width: 1.5;
+  opacity: 0.35;
+}
+.connect-tile .face-sign {
+  stroke-width: 4;
+}
+.auth-frame .connect-mark i {
+  position: relative;
+  width: var(--beta-space-32);
+  border-top: 2px dashed var(--beta-input-line);
+}
+.auth-frame .connect-mark i::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border: solid var(--beta-input-line);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.auth-frame .auth-head:has(.connect-mark) {
+  word-break: keep-all;
+}
+.auth-frame .consent-app {
+  grid-template-columns: max-content auto;
+  justify-content: center;
+  gap: 2px var(--beta-space-8);
+  margin-top: calc(var(--beta-space-16) * -1);
+}
+.auth-frame .consent-scope h2 {
+  margin-bottom: var(--beta-space-8);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--beta-strong);
+}
+.auth-frame .consent-list {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding: 0;
+  list-style: none;
+}
+.auth-frame .consent-list li {
+  position: relative;
+  padding-left: 28px;
+}
+.auth-frame .consent-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.4em;
+  left: 6px;
+  width: 7px;
+  height: 12px;
+  border: solid var(--beta-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.auth-frame .consent-limits {
+  word-break: keep-all;
+}
+.beta-landing .google-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--beta-space-48);
+  padding: 0 12px;
+  border: 1px solid #747775;
+  border-radius: var(--beta-radius-full);
+  background: #ffffff;
+  color: #1f1f1f;
+  font-family: 'Google Sans', var(--beta-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+}
+.beta-landing .google-button img {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.beta-landing:has(.auth-frame) .home-footer {
+  text-align: center;
+}
+.beta-landing:has(.auth-frame) .home-footer ul {
+  justify-content: center;
+}
+.beta-landing:has(.auth-frame) .home-footer li:first-child {
+  justify-content: center;
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .auth-frame {
+    padding: var(--beta-space-32) 0;
+  }
+  .auth-frame:has(.consent-app) {
+    padding-top: var(--beta-space-16);
+  }
+}
+
+.legal-document,
+.legal-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--beta-space-12);
+}
+.legal-section {
+  padding-top: var(--beta-space-16);
+}
+.legal-document p,
+.legal-document li {
+  max-width: 44em;
+}
+.legal-table {
+  overflow-x: auto;
+}
+.legal-table table {
+  min-width: 640px;
+}
+.legal-table th,
+.legal-table td {
+  vertical-align: top;
+}
+.signup-notice {
+  display: grid;
+  gap: var(--beta-space-12);
+  font-size: 15px;
+}
+.signup-check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--beta-space-12);
+  min-height: 44px;
+  padding: var(--beta-space-8) 0;
+}
+.signup-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+.beta-landing .signup-notice .beta-link {
+  padding-inline: 0;
+  text-decoration: underline;
+}
+.beta-landing .signup-check .beta-link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  text-decoration: underline;
+}
+.beta-landing .legal-document .beta-list,
+.beta-landing .signup-notice .beta-list {
+  padding-left: var(--beta-space-20);
+  list-style: disc;
+}
+.signup-check input[aria-invalid='true'] {
+  box-shadow: 0 0 0 2px var(--beta-danger-fg);
+}
+
+.dev-home {
+  --home-line: #d3dcd3;
+  --home-on-dark: #f1f7f2;
+  --home-on-dark-muted: #c6d9ce;
+  --home-accent: var(--product-green);
+  --home-deep: var(--product-dark);
+  --home-bubble-deep: var(--product-dark);
+  --home-gutter: 20px;
+  container-type: inline-size;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+.dark .dev-home {
+  --beta-bg: var(--product-dark);
+  --beta-strong: #f1f7f2;
+  --beta-body: #f1f7f2;
+  --beta-secondary: #c6d9ce;
+  --beta-tertiary: #c6d9ce;
+  --beta-accent: var(--product-lime);
+  --beta-accent-on: var(--product-ink);
+  --beta-card: #1f3b30;
+  --home-line: var(--product-dark-line);
+  --home-accent: var(--product-lime);
+  --home-deep: #1f3b30;
+  --home-bubble-deep: var(--product-dark-line);
+  color-scheme: dark;
+}
+.dev-home .home-phrase {
+  display: inline-block;
+}
+.dev-home .home-wrap,
+.dev-home .beta-nav {
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding-left: var(--home-gutter);
+  padding-right: var(--home-gutter);
+}
+.dev-home .beta-nav {
+  flex-wrap: wrap;
+  gap: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.dev-home .beta-nav-logo {
+  font-size: 1.0625rem;
+  font-weight: 750;
+}
+.dev-home .beta-nav .beta-link {
+  padding: 0 8px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.dev-home .beta-nav .beta-link:last-child {
+  padding-right: 0;
+}
+.dev-home h1,
+.dev-home h2,
+.dev-home h3 {
+  text-wrap: balance;
+}
+.dev-home p,
+.dev-home dd {
+  text-wrap: pretty;
+}
+.dev-home .home-small {
+  font-size: 0.875rem;
+  color: var(--beta-secondary);
+}
+.dev-home .home-hero {
+  padding-top: 28px;
+}
+.dev-home .home-title {
+  font-size: 18cqw;
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  color: var(--home-accent);
+}
+.dev-home .home-copy {
+  padding: 24px 20px 0;
+}
+.dev-home .home-sub {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-weight: 720;
+}
+.dev-home .home-desc {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  color: var(--beta-secondary);
+}
+.dev-home .home-cta {
+  display: flex;
+  min-height: 54px;
+  margin-top: 24px;
+  padding: 10px 30px;
+  text-align: center;
+  white-space: normal;
+}
+.dev-home .home-hero-note {
+  margin-top: 12px;
+}
+.dev-home .home-bubbles {
+  margin-top: 44px;
+  padding-left: 20px;
+}
+.dev-home .home-bubble-3 {
+  padding-bottom: 28px;
+  border-radius: 0 0 0 40px;
+  background: var(--home-bubble-deep);
+  color: var(--home-on-dark);
+}
+.dev-home .home-bubble-2 {
+  margin-right: 24px;
+  padding-bottom: 20px;
+  border-radius: 0 0 36px 36px;
+  background: var(--product-green);
+  color: #ffffff;
+}
+.dev-home .home-bubble-1 {
+  margin-right: 32px;
+  padding: 24px 22px;
+  border-radius: 0 28px 28px 28px;
+  background: var(--product-lime);
+  color: var(--product-ink);
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+.dev-home .home-bubble-2-text {
+  padding: 22px 22px 0;
+  font-size: 1.625rem;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 720;
+}
+.dev-home .home-bubble-3-text {
+  padding: 26px 22px 0;
+  font-size: 2.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 740;
+}
+.dev-home .home-bubbles-label {
+  margin-top: 14px;
+  padding-right: 20px;
+}
+.dev-home .home-section {
+  padding-top: 112px;
+}
+.dev-home .home-h2 {
+  font-size: 1.875rem;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-weight: 740;
+}
+.dev-home .home-moments {
+  margin-top: 16px;
+}
+.dev-home .home-moments li {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--home-line);
+}
+.dev-home .home-moments li:last-child {
+  border-bottom: 0;
+}
+.dev-home .home-moment-title {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-weight: 720;
+}
+.dev-home .home-moment-request {
+  width: fit-content;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border-radius: 4px 22px 22px 22px;
+  background: var(--product-lime);
+  color: var(--product-ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.dev-home .home-moment-gain {
+  margin-top: 8px;
+  color: var(--beta-secondary);
+}
+.dev-home .home-h2-big {
+  font-size: 2.5rem;
+  line-height: 1.14;
+  letter-spacing: -0.05em;
+  font-weight: 760;
+}
+.dev-home .home-lead {
+  margin-top: 14px;
+  font-size: 1.125rem;
+  color: var(--beta-secondary);
+}
+.dev-home .home-stair {
+  margin-top: 32px;
+}
+.dev-home .home-stair li {
+  padding: 26px 22px 54px;
+  border-radius: 28px 28px 0 0;
+}
+.dev-home .home-stair li + li {
+  margin-top: -30px;
+}
+.dev-home .home-stair li:nth-child(1) {
+  background: var(--product-lime);
+  color: var(--product-ink);
+}
+.dev-home .home-stair li:nth-child(2) {
+  background: var(--product-green);
+  color: #ffffff;
+}
+.dev-home .home-stair li:nth-child(3) {
+  padding-bottom: 30px;
+  border-radius: 28px;
+  background: var(--home-deep);
+  color: var(--home-on-dark);
+}
+.dev-home .home-stair-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.dev-home .home-stair-request {
+  margin-top: 6px;
+  font-size: 1.375rem;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  font-weight: 720;
+}
+.dev-home .home-stair-result {
+  margin-top: 10px;
+}
+.dev-home .home-start {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+.dev-home .home-start-title {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 740;
+}
+.dev-home .home-start-steps {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+  counter-reset: home-start;
+}
+.dev-home .home-start-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--beta-touch-min);
+  font-size: 1rem;
+  font-weight: 680;
+  counter-increment: home-start;
+}
+.dev-home .home-start-step::before {
+  content: counter(home-start);
+  color: var(--beta-secondary);
+  font-weight: 600;
+}
+.dev-home .home-start-step a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--beta-touch-min);
+  color: var(--home-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dev-home .home-start-text {
+  color: var(--beta-secondary);
+  font-size: 0.9375rem;
+}
+.dev-home .home-future {
+  background: var(--home-deep);
+  color: var(--home-on-dark);
+}
+.dev-home .home-future .home-wrap {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.dev-home .home-future-title {
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 740;
+  color: var(--product-lime);
+}
+.dev-home .home-vision {
+  max-width: 14.5em;
+  margin-top: 16px;
+  font-size: 1.875rem;
+  line-height: 1.32;
+  letter-spacing: -0.04em;
+  font-weight: 720;
+}
+.dev-home .home-future-note {
+  margin-top: 24px;
+  color: var(--home-on-dark-muted);
+}
+.dev-home .home-faq {
+  display: grid;
+  gap: 20px;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+.dev-home .home-faq-list {
+  margin: 0;
+}
+.dev-home .home-faq-list > div {
+  padding: 18px 0;
+  border-top: 1px solid var(--home-line);
+}
+.dev-home .home-faq-list > div:first-child {
+  border-top: 0;
+}
+.dev-home .home-faq-list dt {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-weight: 680;
+}
+.dev-home .home-faq-list dd {
+  margin: 4px 0 0;
+  color: var(--beta-secondary);
+}
+@container (max-width: 13rem) {
+  .dev-home .home-h2 {
+    font-size: 1.625rem;
+  }
+  .dev-home .home-h2-big {
+    font-size: 2rem;
+  }
+  .dev-home .home-bubble-3-text {
+    font-size: 1.75rem;
+  }
+  .dev-home .home-vision {
+    font-size: 1.625rem;
+  }
+  .dev-home .home-stair-request {
+    font-size: 1.25rem;
+  }
+}
+@container (min-width: 44rem) {
+  .dev-home .home-wrap,
+  .dev-home .beta-nav {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .dev-home .beta-nav {
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+  .dev-home .beta-nav .beta-link {
+    padding: 0 12px;
+    font-size: 1rem;
+  }
+  .dev-home .home-title {
+    font-size: min(12.6cqw, 146px);
+  }
+  .dev-home .home-copy {
+    padding: 28px 32px 0;
+  }
+  .dev-home .home-sub {
+    font-size: 2rem;
+  }
+  .dev-home .home-desc {
+    font-size: 1.1875rem;
+  }
+  .dev-home .home-cta {
+    display: inline-flex;
+  }
+  .dev-home .home-bubbles {
+    padding-left: 32px;
+  }
+  .dev-home .home-bubble-1 {
+    margin-right: 18%;
+    padding: 32px;
+    font-size: 1.5rem;
+  }
+  .dev-home .home-bubble-2 {
+    margin-right: 14%;
+    padding-bottom: 32px;
+  }
+  .dev-home .home-bubble-3 {
+    padding-bottom: 44px;
+  }
+  .dev-home .home-bubble-2-text {
+    padding: 30px 32px 0;
+    font-size: 2.25rem;
+  }
+  .dev-home .home-bubble-3-text {
+    padding: 36px 32px 0;
+    font-size: 3rem;
+  }
+  .dev-home .home-h2 {
+    font-size: 2.75rem;
+  }
+  .dev-home .home-moments li {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 36px 0;
+  }
+  .dev-home .home-moment-title {
+    font-size: 2rem;
+  }
+  .dev-home .home-moment-request {
+    margin-top: 0;
+    padding: 16px 24px;
+    font-size: 1.25rem;
+  }
+  .dev-home .home-moment-gain {
+    margin-top: 10px;
+    font-size: 1.0625rem;
+  }
+  .dev-home .home-h2-big {
+    font-size: 4.5rem;
+  }
+  .dev-home .home-lead {
+    font-size: 1.375rem;
+  }
+  .dev-home .home-start-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .dev-home .home-vision {
+    font-size: 2.75rem;
+  }
+}
+@container (min-width: 64rem) {
+  .dev-home .home-hero {
+    padding-top: 36px;
+  }
+  .dev-home .home-stage {
+    display: grid;
+    grid-template-columns: 23rem minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+    margin-top: 44px;
+    padding-left: max(32px, calc((100cqw - 1088px) / 2));
+  }
+  .dev-home .home-copy {
+    padding: 0;
+  }
+  .dev-home .home-sub {
+    font-size: 2.25rem;
+  }
+  .dev-home .home-desc {
+    margin-top: 16px;
+    margin-right: -2.5rem;
+  }
+  .dev-home .home-cta {
+    margin-top: 32px;
+  }
+  .dev-home .home-bubbles {
+    margin: 0;
+    padding: 0;
+  }
+  .dev-home .home-bubble-1 {
+    margin-right: 180px;
+    padding: 36px 34px;
+    font-size: 1.625rem;
+  }
+  .dev-home .home-bubble-2 {
+    margin-right: 160px;
+    padding-bottom: 40px;
+  }
+  .dev-home .home-bubble-3 {
+    padding-bottom: 56px;
+    border-bottom-left-radius: 56px;
+  }
+  .dev-home .home-bubble-2-text {
+    padding: 36px 34px 0;
+    font-size: 2.625rem;
+  }
+  .dev-home .home-bubble-3-text {
+    padding: 44px 34px 0;
+    font-size: 3.75rem;
+    letter-spacing: -0.05em;
+  }
+  .dev-home .home-section {
+    padding-top: 168px;
+  }
+  .dev-home .home-moments {
+    margin-top: 36px;
+  }
+  .dev-home .home-h2-big {
+    font-size: 5.5rem;
+  }
+  .dev-home .home-stair {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    margin-top: 56px;
+  }
+  .dev-home .home-stair li:nth-child(n) {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    padding: 32px 30px;
+  }
+  .dev-home .home-stair li:nth-child(1) {
+    min-height: 15.5rem;
+    border-radius: 4px 0 0 32px;
+  }
+  .dev-home .home-stair li:nth-child(2) {
+    min-height: 20rem;
+    border-radius: 0 0 0 32px;
+  }
+  .dev-home .home-stair li:nth-child(3) {
+    min-height: 25rem;
+    border-radius: 0 32px 32px 32px;
+  }
+  .dev-home .home-stair .home-stair-request {
+    margin-top: 12px;
+    font-size: 1.5rem;
+  }
+  .dev-home .home-stair li:nth-child(2) .home-stair-request {
+    font-size: 1.75rem;
+  }
+  .dev-home .home-stair li:nth-child(3) .home-stair-request {
+    font-size: 2.25rem;
+    line-height: 1.25;
+  }
+  .dev-home .home-stair-result {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 1.0625rem;
+  }
+  .dev-home .home-start {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 32px;
+    padding-top: 128px;
+    padding-bottom: 128px;
+  }
+  .dev-home .home-start-steps {
+    margin-top: 0;
+  }
+  .dev-home .home-start-step {
+    margin-top: -9px;
+  }
+  .dev-home .home-future .home-wrap {
+    padding-top: 136px;
+    padding-bottom: 136px;
+  }
+  .dev-home .home-vision {
+    margin-top: 24px;
+    font-size: 3.5rem;
+    line-height: 1.26;
+  }
+  .dev-home .home-future-note {
+    margin-top: 36px;
+    font-size: 1.0625rem;
+  }
+  .dev-home .home-faq {
+    grid-template-columns: 1fr 1.9fr;
+    gap: 64px;
+    padding-top: 128px;
+    padding-bottom: 128px;
+  }
+  .dev-home .home-faq-list > div:first-child {
+    padding-top: 4px;
+  }
+}
+/* 브라우저 기본값 정리(제품은 Tailwind 초기화가 하는 일) */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}h1,h2,h3{font-size:inherit;font-weight:inherit}button,input{font:inherit;color:inherit;letter-spacing:inherit}a{color:inherit}img{display:block}dl,dd,fieldset,legend{margin:0;padding:0;border:0;min-width:0}[hidden]{display:none!important}
+.home-moments,.home-stair,.home-start-steps{list-style:none;padding:0}
+/* 시안 도구 막대와 자리표시. 제품 화면이 아니다 */
+.kit{font:14px/1.6 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#eef2ea;color:#172520;border-bottom:1px solid #dce3dc;padding:0 20px;word-break:keep-all}
+.kit>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}
+.kit button,.kit summary,.kit a{min-height:44px;display:inline-flex;align-items:center;border:0;background:none;padding:0;color:#216247;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.kit nav{display:flex;flex-wrap:wrap;gap:0 16px;padding-bottom:8px}.kit :focus-visible{outline:2px solid #216247;outline-offset:2px}
+.beta-landing .fr-skip{border:2px dashed var(--beta-input-line);border-radius:var(--beta-radius-control);padding:var(--beta-space-16);display:grid;gap:var(--beta-space-12);justify-items:start;font-size:14px;color:var(--beta-secondary)}
+.beta-landing .fr-skip .beta-btn{white-space:normal}
+
+/* 안내 화면의 간격 4단계. 가이드, 연결 안내, 연결 해제가 같은 규칙을 쓴다 */
+.beta-landing .beta-doc-body{display:block}
+.beta-landing .fr-sec{border-top:1px solid var(--beta-line);margin-top:var(--beta-space-48);padding-top:var(--beta-space-24)}   /* 큰 제목 앞 48+1+24 */
+.beta-landing .fr-sec:first-child{margin-top:0}
+.beta-landing .fr-sec>h2{margin-bottom:var(--beta-space-16)}
+.beta-landing .fr-grp>*+*{margin-top:var(--beta-space-12)}        /* 묶음 안 */
+.beta-landing .fr-grp+.fr-grp{margin-top:var(--beta-space-24)}    /* 묶음 사이 */
+.beta-landing .fr-sub{margin-top:var(--beta-space-40)}            /* 소제목 앞 */
+.beta-landing .fr-sec>h2+.fr-sub{margin-top:var(--beta-space-24)}
+.beta-landing .fr-sub>h3{margin-bottom:var(--beta-space-8)}       /* 소제목과 그 내용 */
+.beta-landing .fr-doc-text p,.beta-landing .fr-doc-text li,.beta-landing .fr-doc-text dd{max-width:42em}
+.beta-landing .fr-doc-text .fr-grp>p:has(>.beta-link:only-child){margin-top:4px}
+.beta-landing .fr-doc-text .beta-list{gap:var(--beta-space-12)}
+.beta-landing .connect-steps{gap:var(--beta-space-16)}
+.beta-landing .connect-steps>li>*{margin-top:var(--beta-space-8)}
+/* 문장 안의 44px 링크가 그 줄만 벌리던 것을, 링크를 제 줄에 두어 막는다 */
+.beta-landing .connect-steps>li>a.beta-link{display:flex;width:fit-content;margin-top:0;justify-content:flex-start;text-align:left}
+.beta-landing .fr-doc-text .beta-page-title{overflow-wrap:break-word}
+
+.beta-landing .fr-sub+.fr-grp{margin-top:var(--beta-space-24)}
+
+/* 요청 문장: 폭이 항상 같고, 본문보다 굵다 */
+.beta-landing .fr-label{font-size:14px;font-weight:600;color:var(--beta-secondary)}
+.beta-landing .fr-asks{display:grid;gap:var(--beta-space-8);max-width:42em}
+.beta-landing .fr-ask,.beta-landing .fr-val{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--beta-space-8);background:var(--beta-card);border:1px solid var(--beta-line);border-radius:var(--beta-radius-control);padding:var(--beta-space-8) var(--beta-space-8) var(--beta-space-8) var(--beta-space-16)}
+.beta-landing .fr-ask{font-weight:600;color:var(--beta-strong)}
+.beta-landing .fr-vals{display:grid;gap:4px;max-width:42em}
+.beta-landing .fr-val code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;font-size:.92em;overflow-wrap:anywhere;color:var(--beta-strong)}
+.beta-landing .fr-copy{min-width:64px;min-height:var(--beta-touch-min);border:0;background:none;border-radius:var(--beta-radius-control);font-size:14px;font-weight:700;color:var(--beta-accent);cursor:pointer;white-space:nowrap}
+.beta-landing .fr-copied{font-size:14px;color:var(--beta-accent);font-weight:600}
+.beta-landing .fr-copied:empty{display:none}
+.beta-landing .fr-doc-text .beta-table{table-layout:auto}
+.beta-landing .fr-doc-text .beta-table th[scope=row]{white-space:nowrap}
+.beta-landing .fr-kv dt{font-weight:700}.beta-landing .fr-kv dt+dd{margin-top:4px}.beta-landing .fr-kv dd+dt{margin-top:var(--beta-space-24)}
+.beta-landing .fr-doc-text .beta-btn{white-space:normal}
+
+/* 입력 화면 */
+.beta-landing .fr-set{display:grid;gap:var(--beta-space-16)}
+.beta-landing .fr-set+.fr-set{margin-top:var(--beta-space-8);padding-top:var(--beta-space-24);border-top:1px solid var(--beta-line)}
+.beta-landing .fr-set>legend{float:left;width:100%;font-size:19px;line-height:1.35;font-weight:680;color:var(--beta-strong)}
+.beta-landing .fr-rules{display:grid;gap:4px;font-size:14px;color:var(--beta-secondary)}
+.beta-landing .fr-rules li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:var(--beta-space-8)}
+.beta-landing .fr-rules b{font-weight:600}
+.beta-landing .fr-rules .ok b{color:var(--beta-success-fg)}
+.beta-landing .fr-who{display:flex;flex-wrap:wrap;justify-content:center;gap:0 var(--beta-space-8);font-size:16px}
+.beta-landing .fr-who dt{color:var(--beta-secondary)}.beta-landing .fr-who dd{font-weight:700}
+.beta-landing .fr-again{border-top:1px solid var(--beta-line);padding-top:var(--beta-space-16);display:grid;gap:var(--beta-space-12)}
+.beta-landing .beta-input[aria-invalid=true]{border-width:2px}
+.beta-landing h1:focus{outline:none}
+
+/* 홈: 쓰기 전과 후의 예. 홈의 기존 글자 크기와 모양을 쓴다 */
+.dev-home .fr-ba{border-top:1px solid var(--home-line);padding-top:28px;display:grid;gap:var(--beta-space-16)}
+.dev-home .fr-ba>*{margin:0}
+.dev-home .fr-ba-two{display:grid;gap:var(--beta-space-12)}
+.dev-home .fr-ba-two>div{border:1px solid var(--home-line);border-radius:var(--beta-radius-sheet);padding:var(--beta-space-20)}
+.dev-home .fr-ba-two>div:last-child{border:2px solid var(--product-green);background:var(--beta-card)}
+.dev-home .fr-ba-two h4{margin:0 0 var(--beta-space-8);font-size:1rem;font-weight:700}
+.dev-home .fr-ba-two>div:last-child h4{color:var(--product-green)}
+.dev-home .fr-ba-two p+p,.dev-home .fr-ba-two ul{margin-top:var(--beta-space-12)}
+.dev-home .fr-ba-two li+li{margin-top:var(--beta-space-8)}
+@container (min-width:45rem){.dev-home .fr-ba{padding-top:36px}.dev-home .fr-ba-two{grid-template-columns:1fr 1fr;gap:var(--beta-space-24)}.dev-home .fr-ba-two>div{padding:var(--beta-space-32)}}
+@media(max-width:360px){.beta-landing .fr-rules li{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<div class="kit"><div><b>시안, 제품 반영 승인 아님 · 가상 데이터</b><span><button type="button" id="fill">가상 값 채우기</button> <span id="fill-s" role="status"></span></span></div><details><summary>화면 바로 가기</summary><nav aria-label="시안 화면"><a href="#home">홈</a><a href="#signup">가입</a><a href="#verify">이메일 인증</a><a href="#verified">인증 완료</a><a href="#login">로그인</a><a href="#login-done">로그인 완료</a><a href="#google">Google 가입 확인</a><a href="#google-done">Google 가입 완료</a><a href="#connect">연결 안내</a><a href="#mailcode">연결 확인 코드</a><a href="#first">첫 질문</a><a href="#guide">가이드</a><a href="#reset">비밀번호 재설정</a><a href="#reset-code">새 비밀번호</a><a href="#reset-done">재설정 완료</a><a href="consent.html#screen=login">연결용 로그인</a><a href="consent.html#screen=consent">연결 허용</a></nav></details></div>
+<div id="app"></div>
+<script>
+const HOME="\n<section class=\"home-hero\" aria-labelledby=\"hero-title\"><div class=\"home-wrap\"><h1 id=\"hero-title\" class=\"home-title\" lang=\"en\"><span class=\"home-phrase\">Make more<\/span> <span class=\"home-phrase\">of AI.<\/span><\/h1><\/div><div class=\"home-stage\"><div class=\"home-copy\"><p class=\"home-sub\"><span class=\"home-phrase\">AI를 더 잘<\/span> <span class=\"home-phrase\">쓰는 방법.<\/span><\/p><p class=\"home-desc\"><span class=\"home-phrase\">지금 쓰는 AI에 전문성을 더하세요.<\/span> <span class=\"home-phrase\">무엇을 물어야 할지 몰라도,<\/span> <span class=\"home-phrase\">놓치기 쉬운 것까지 AI가 살피도록 돕습니다.<\/span><\/p><a class=\"beta-btn beta-btn-primary home-cta\" href=\"#signup\">무료로 시작하기<\/a><p class=\"home-small home-hero-note\"><span class=\"home-phrase\">무료 오픈 베타. Claude 웹에서 사용 가능,<\/span> <span class=\"home-phrase\">ChatGPT는 준비 중<\/span><\/p><\/div><div class=\"home-bubbles\"><div class=\"home-bubble-3\"><div class=\"home-bubble-2\"><p class=\"home-bubble-1\"><span class=\"home-phrase\">“우리 가게 예약 기능<\/span> <span class=\"home-phrase\">만들어 줘.”<\/span><\/p><p class=\"home-bubble-2-text\">무엇을 만들지 정하고,<\/p><\/div><p class=\"home-bubble-3-text\"><span class=\"home-phrase\">만든 뒤에는<\/span> <span class=\"home-phrase\">테스트와 검수까지.<\/span><\/p><\/div><p class=\"home-small home-bubbles-label\"><span class=\"home-phrase\">예시: Dev AI가 AI에 알려 주는 것.<\/span> <span class=\"home-phrase\">실제 답변은 아닙니다.<\/span><\/p><\/div><\/div><\/section><section class=\"home-wrap home-section\" aria-labelledby=\"moments-title\"><h2 id=\"moments-title\" class=\"home-h2\">이럴 때 써 보세요<\/h2><ul class=\"home-moments\"><li><h3 class=\"home-moment-title\"><span class=\"home-phrase\">글이 어려워<\/span> <span class=\"home-phrase\">잘 읽히지 않을 때<\/span><\/h3><div><p class=\"home-moment-request\"><span class=\"home-phrase\">“이 내용을 쉽게 풀어 줘.”<\/span><\/p><p class=\"home-moment-gain\">결론부터 쉬운 말로 읽습니다.<\/p><\/div><\/li><li><h3 class=\"home-moment-title\"><span class=\"home-phrase\">결정하기 전,<\/span> <span class=\"home-phrase\">마음에 걸릴 때<\/span><\/h3><div><p class=\"home-moment-request\"><span class=\"home-phrase\">“이 결정에 문제가 있는지<\/span> <span class=\"home-phrase\">봐 줘.”<\/span><\/p><p class=\"home-moment-gain\">놓친 위험이나 더 단순한 방법이 보일 수 있습니다.<\/p><\/div><\/li><li><h3 class=\"home-moment-title\"><span class=\"home-phrase\">끝낸 일을<\/span> <span class=\"home-phrase\">알려야 할 때<\/span><\/h3><div><p class=\"home-moment-request\"><span class=\"home-phrase\">“오늘 한 일을<\/span> <span class=\"home-phrase\">이해하기 쉽게 정리해 줘.”<\/span><\/p><p class=\"home-moment-gain\">끝난 일과 아직 남은 일을 나눠 봅니다.<\/p><\/div><\/li><\/ul><div class=\"fr-ba\"><p class=\"beta-example-tag\">예시<\/p><h3 class=\"home-moment-title\"><span class=\"home-phrase\">같은 요청의<\/span> <span class=\"home-phrase\">연결 전과 후<\/span><\/h3><p class=\"home-moment-gain\">동네 행사 신청을 선착순으로 받기로 했다면<\/p><p class=\"home-moment-request\"><span class=\"home-phrase\">“이 결정에 문제가 있는지<\/span> <span class=\"home-phrase\">봐 줘.”<\/span><\/p><div class=\"fr-ba-two\"><div><h4>연결 전<\/h4><p>선착순은 이해하기 쉽고 운영도 간단한 방법입니다. 큰 문제는 없어 보입니다. 신청 시작 시간을 미리 알리면 더 좋겠습니다.<\/p><\/div><div><h4>Dev AI를 연결한 뒤<\/h4><p><strong>결론:<\/strong> 선착순으로 하되, 먼저 정할 것이 두 가지 있습니다.<\/p><ul><li><strong>빠진 위험:<\/strong> 정원이 찬 뒤 신청한 분께 어떻게 알릴지 정해져 있지 않습니다.<\/li><li><strong>되돌릴 방법:<\/strong> 취소가 나오면 대기자에게 넘길지 정해 두어야 합니다.<\/li><li><strong>모르는 것:<\/strong> 정원이 몇 명인지는 글에 없습니다.<\/li><\/ul><\/div><\/div><p class=\"home-small\">이해를 돕기 위해 쓴 예시입니다. 실제 답변은 요청과 연결한 AI에 따라 다릅니다.<\/p><\/div><\/section><section class=\"home-wrap home-section\" aria-labelledby=\"deeper-title\"><h2 id=\"deeper-title\" class=\"home-h2-big\"><span class=\"home-phrase\">쉽게 시작하고,<\/span> <span class=\"home-phrase\">더 깊게.<\/span><\/h2><p class=\"home-lead\">예를 들어, 동네 행사를 준비한다면<\/p><ol class=\"home-stair\"><li><h3 class=\"home-stair-title\">처음에는 간단히<\/h3><p class=\"home-stair-request\"><span class=\"home-phrase\">“행사 계획을<\/span> <span class=\"home-phrase\">이해하기 쉽게 써 줘.”<\/span><\/p><p class=\"home-stair-result\"><span class=\"home-phrase\">결론이 먼저,<\/span> <span class=\"home-phrase\">남은 일은 따로 보입니다.<\/span><\/p><\/li><li><h3 class=\"home-stair-title\">다음에는 빈틈까지<\/h3><p class=\"home-stair-request\"><span class=\"home-phrase\">“이 계획에 빠진 위험이<\/span> <span class=\"home-phrase\">있는지 검토해 줘.”<\/span><\/p><p class=\"home-stair-result\"><span class=\"home-phrase\">틀어졌을 때 되돌릴 방법도<\/span> <span class=\"home-phrase\">살핍니다.<\/span><\/p><\/li><li><h3 class=\"home-stair-title\">그다음에는 판단까지<\/h3><p class=\"home-stair-request\"><span class=\"home-phrase\">“이대로 진행해도 될지<\/span> <span class=\"home-phrase\">검토해 줘.”<\/span><\/p><p class=\"home-stair-result\"><span class=\"home-phrase\">연결한 AI가 목표에 맞는지 살펴보고,<\/span> <span class=\"home-phrase\">그대로 진행할지, 고칠지 의견을 줍니다.<\/span><\/p><\/li><\/ol><\/section><section class=\"home-wrap home-start\" aria-labelledby=\"start-title\"><h2 id=\"start-title\" class=\"home-start-title\">시작 방법<\/h2><ol class=\"home-start-steps\"><li><h3 class=\"home-start-step\"><a href=\"#signup\">가입하기<\/a><\/h3><p class=\"home-start-text\">초대 없이, 이메일이나 Google 계정으로<\/p><\/li><li><h3 class=\"home-start-step\"><a href=\"#connect\">Claude에 연결하기<\/a><\/h3><p class=\"home-start-text\">설정에서 한 번, 설치 없이<\/p><\/li><li><h3 class=\"home-start-step\"><a href=\"#guide/general\">말 걸기<\/a><\/h3><p class=\"home-start-text\">가이드의 요청 예시로<\/p><\/li><\/ol><\/section><section class=\"home-future\" aria-labelledby=\"future-title\"><div class=\"home-wrap\"><h2 id=\"future-title\" class=\"home-future-title\">앞으로의 방향<\/h2><p class=\"home-vision\"><span class=\"home-phrase\">어떤 AI로 바꾸더라도,<\/span> <span class=\"home-phrase\">그동안 쌓은 지식과 경험을<\/span> <span class=\"home-phrase\">그대로 이어 쓸 수 있게 하려 합니다.<\/span><\/p><p class=\"home-future-note\">지금은 제공하지 않습니다.<\/p><\/div><\/section><section class=\"home-wrap home-faq\" aria-labelledby=\"faq-title\"><h2 id=\"faq-title\" class=\"home-h2\">궁금한 점<\/h2><dl class=\"home-faq-list\"><div><dt>그냥 AI에 시키면 되지 않나요?<\/dt><dd><span class=\"home-phrase\">간단한 일이라면 충분합니다. Dev AI를 연결하면<\/span> <span class=\"home-phrase\">살필 것을 일일이 적지 않아도 AI가 찾아 씁니다.<\/span><\/dd><\/div><div><dt>대화할 때마다 작동하나요?<\/dt><dd><span class=\"home-phrase\">필요한 때를 AI가 판단합니다.<\/span> <span class=\"home-phrase\">직접 쓰려면 “Dev AI로 검토해 줘”라고 말해 보세요.<\/span><\/dd><\/div><div><dt>결과를 그대로 써도 되나요?<\/dt><dd><span class=\"home-phrase\">글과 코드는 연결한 AI가 씁니다.<\/span> <span class=\"home-phrase\">사실과 숫자는 직접 확인해 주세요.<\/span><\/dd><\/div><\/dl><\/section>\n";
+const $=(s,r=document)=>r.querySelector(s),app=$('#app');
+const NB='Dev\u00a0AI';
+// 시안 안에서만 쓰는 기억. 비밀번호와 이메일은 담지 않는다.
+const mem={get id(){try{return sessionStorage.getItem('fr-id')||'example01'}catch{return'example01'}},set id(v){try{sessionStorage.setItem('fr-id',v)}catch{}}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const btn=(to,t,k='primary')=>`<a class="beta-btn beta-btn-${k}" href="#${to}">${t}</a>`;
+const link=(to,t)=>`<a class="beta-link" href="#${to}">${t}</a>`;
+const FOOT=`<footer class="home-footer"><div class="home-wrap"><ul><li><span>문의 <span>support@ranikunlabs.com</span></span></li><li><a href="#" data-stay>개인정보 처리방침</a></li><li><a href="#" data-stay>이용약관</a></li></ul><p>수집한 정보는 마케팅에 활용하지 않아요.</p></div></footer>`;
+const NAV=(apply=1)=>`<header><nav aria-label="주요 메뉴" class="beta-nav"><a class="beta-nav-logo" href="#home">Dev AI</a>${link('guide','사용 가이드')}${link('connect','AI 연결')}${link('login','로그인')}${apply?`<a class="beta-btn beta-btn-primary beta-nav-apply" href="#signup">회원가입</a>`:''}</nav></header>`;
+const page=main=>`<div class="beta-landing">${NAV()}<main id="beta-main" class="beta-wrap">${main}</main><div class="beta-wrap">${FOOT}</div></div>`;
+// 첫 연결까지의 단계 표시. 제품에 있는 부품과 단계 이름을 그대로 쓴다.
+const STEP=['소개','회원가입','이메일 인증·로그인','Claude 연결 안내','권한 허용','연결 확인·첫 사용'];
+const step=n=>n?`<p class="beta-note"><span class="beta-sr-only">첫 연결까지의 단계 </span>${n}/6 · ${STEP[n-1]}</p>`:'';
+const frame=(title,lead,body,{n,below=''}={})=>page(`<div class="beta-section auth-frame"><section aria-labelledby="t" class="auth-panel"><div class="auth-head">${step(n)}<h1 id="t" class="beta-h2" tabindex="-1">${title}</h1>${lead?`<p class="beta-lead">${lead}</p>`:''}</div>${body}</section>${below}</div>`);
+const skip=(where,text,b)=>`<div class="fr-skip"><p><strong>시안 표시: 여기는 ${where} 화면이에요.</strong> ${text}</p>${b}</div>`;
+// 제품은 Google 공식 버튼을 그대로 쓴다. 시안에는 다른 회사 로고를 넣지 않는다.
+const google=to=>`<a class="google-button" href="#${to}">Google로 계속하기</a>`;
+
+/* 입력칸 */
+const field=(id,label,attrs,hint='',more='')=>`<div class="beta-field" data-f="${id}"><label for="${id}" class="beta-label">${label}</label><input id="${id}" class="beta-input" ${attrs} aria-describedby="${id}-h${attrs.includes('data-rules')?' id-rules':''}">${`<p id="${id}-h" class="beta-note"${hint?'':' hidden'}>${hint}</p>`}${more}</div>`;
+const pw=(id,label,ac,hint='',more='')=>`<div class="beta-field" data-f="${id}"><label for="${id}" class="beta-label">${label}</label><div class="beta-password"><input id="${id}" name="${id}" type="password" autocomplete="${ac}" class="beta-input" aria-describedby="${id}-h"><button type="button" class="beta-password-toggle" aria-pressed="false" aria-controls="${id}" aria-label="비밀번호 표시">표시</button></div><p id="${id}-h" class="beta-note"${hint?'':' hidden'}>${hint}</p>${more}</div>`;
+const ID_OK=/^(?=.{4,32}$)[A-Za-z0-9]+(?:[._-][A-Za-z0-9]+)*$/,bytes=s=>new TextEncoder().encode(s).length;
+const ID_ALL='아이디는 영문·숫자·점(.)·밑줄(_)·하이픈(-)을 써서 4~32자로 입력해 주세요. 점·밑줄·하이픈은 연달아 쓸 수 없고, 맨 앞과 맨 끝은 영문이나 숫자여야 해요.';
+// 규칙은 제품의 아이디 규칙을 세 줄로 나눈 것이다. 세 줄을 모두 지키면 제품 규칙과 같다.
+const RULES=[['4~32자',v=>v.length>=4&&v.length<=32],['영문·숫자·점(.)·밑줄(_)·하이픈(-)만 써요',v=>v!==''&&/^[A-Za-z0-9._-]+$/.test(v)],['점·밑줄·하이픈은 연달아 쓸 수 없고, 맨 앞과 맨 끝은 영문이나 숫자여야 해요',v=>v!==''&&!/[._-]{2}/.test(v)&&/^[A-Za-z0-9]/.test(v)&&/[A-Za-z0-9]$/.test(v)]];
+const rules=v=>RULES.map(([t,f])=>{const ok=f(v);return`<li class="${ok?'ok':''}"><b>${ok?'맞아요':'필요해요'}</b><span>${t}</span></li>`}).join('');
+const pwErr='비밀번호는 8자 이상, 72바이트 이하로 입력해 주세요.',pwDiff='비밀번호가 서로 달라요. 같은 비밀번호를 두 번 입력해 주세요.',mailErr='이메일 주소를 확인해 주세요.';
+const mailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+const notice=(info,use,keep)=>`<section aria-labelledby="notice-t" class="signup-notice"><h2 id="notice-t" class="beta-label">가입 전에 확인해 주세요</h2><ul class="beta-list"><li><strong>받는 정보:</strong> ${info}</li><li><strong>쓰는 곳:</strong> ${use}</li><li><strong>보관:</strong> ${keep}</li><li><strong>삭제 요청:</strong> support@ranikunlabs.com</li></ul><p><a class="beta-link" href="#" data-stay>개인정보 처리방침 자세히 보기</a></p></section>
+<div class="beta-field" data-f="age"><label class="signup-check" for="age"><input id="age" type="checkbox" required aria-describedby="age-h"><span>(필수) 만 14세 이상이에요.</span></label><p id="age-h" class="beta-note" hidden></p></div>
+<div class="beta-field" data-f="terms"><label class="signup-check" for="terms"><input id="terms" type="checkbox" required aria-describedby="terms-h"><span>(필수) <a class="beta-link" href="#" data-stay>이용약관</a>을 읽었고 동의해요.</span></label><p id="terms-h" class="beta-note" hidden></p></div>`;
+const checks=[['age',e=>e.checked,'만 14세 이상인지 확인해 주세요.'],['terms',e=>e.checked,'이용약관을 확인하고 동의해 주세요.']];
+
+/* 안내 화면의 공통 부품 */
+const URL_='https://mcp.devai.sampleapp.test/mcp',CID='devai-claude';
+const copy=(v,name)=>`<button type="button" class="fr-copy" data-copy="${esc(v)}" aria-label="${name} 복사">복사</button>`;
+const val=(name,v,show=v)=>`<div class="fr-vals"><p class="beta-label">${name}</p><div class="fr-val"><code>${show}</code>${copy(v,name)}</div></div>`;
+const ask=v=>`<div class="fr-ask"><p>${v}</p>${copy(v,'요청 문장')}</div>`;
+const asks=(...v)=>`<div class="fr-grp"><p class="fr-label">요청 예시</p><div class="fr-asks">${v.map(ask).join('')}</div></div>`;
+const askSub=(...v)=>sub('요청 예시',`<div class="fr-grp"><div class="fr-asks">${v.map(ask).join('')}</div></div>`);
+const g=(...x)=>`<div class="fr-grp">${x.join('')}</div>`,p=t=>`<p>${t}</p>`;
+const sec=(id,h,body)=>`<section id="${id}" class="fr-sec" aria-labelledby="${id}-h"><h2 id="${id}-h" class="beta-h2" tabindex="-1">${h}</h2>${body}${body.includes('fr-copied')||!body.includes('data-copy')?'':'<p class="fr-copied" role="status"></p>'}</section>`;
+const sub=(h,body)=>`<div class="fr-sub"><h3 class="beta-h3">${h}</h3>${body}</div>`;
+const toc=(scr,items)=>`<nav class="beta-toc" aria-label="목차"><details class="beta-toc-details"><summary class="beta-toc-summary">목차</summary><ul>${items.map(([i,t],k)=>`<li><a href="#${scr}/${i}"${k?'':' aria-current="location"'}>${t}</a></li>`).join('')}</ul></details></nav>`;
+const doc=(scr,eyebrow,title,lead,items,body)=>page(`<article class="beta-section fr-doc-text" aria-labelledby="t"><div class="beta-page-head"><p class="beta-eyebrow">${eyebrow}</p><h1 id="t" class="beta-page-title" tabindex="-1">${title}</h1><p class="beta-lead">${lead}</p></div><div class="beta-doc">${toc(scr,items)}<div class="beta-doc-body">${body}</div></div></article>`);
+const table=(cap,head,rows)=>`<div class="beta-table-wrap"><table class="beta-table"><caption class="beta-sr-only">${cap}</caption><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const yes='<span class="beta-status beta-status-available">사용 가능</span>',soon='<span class="beta-status beta-status-preparing">준비 중</span>';
+// 등록 순서. 가이드와 연결 안내가 이 하나를 같이 쓴다. 값은 그 값을 넣는 단계 안에 둔다.
+const claudeSteps=()=>g(`<ol class="connect-steps">
+<li>Claude의 커넥터 설정에서 추가(Add)를 누르고 커스텀 커넥터(Custom connector)를 골라요. <a class="beta-link" href="#" data-stay data-open>Claude 커넥터 설정 열기(새 탭)</a></li>
+<li>아래 서버 주소를 넣고 계속(Continue)을 눌러요. 이름을 물으면 “Dev AI”로 적어요.${val('서버 주소',URL_,'https://mcp.devai.<wbr>sampleapp.test/mcp')}</li>
+<li>로그인 방식에서 OAuth를 고르고 “직접 등록한 OAuth 클라이언트(Your own OAuth client)”를 선택해요. 아래 클라이언트 ID를 넣고, 보안 비밀번호(Client Secret) 칸은 비워 둬요.${val('클라이언트 ID',CID)}</li>
+<li>추가(Add)한 뒤 연결(Connect)을 눌러요. Dev AI 로그인 화면이 열려요.</li></ol>`,'<p class="fr-copied" role="status"></p>')+
+g('<p class="beta-note">서버 주소와 클라이언트 ID를 둘 다 넣어야 연결돼요. 화면 표기는 다를 수 있어요.</p>','<p class="beta-note">Claude 무료 계정은 커스텀 커넥터를 1개까지만 추가할 수 있고, 팀·기업 계정은 관리자가 먼저 추가해야 해요.</p>');
+const FIRST=['이 결정에 문제가 있는지 봐 줘.','이 내용을 쉽게 풀어 줘.','오늘 한 일을 이해하기 쉽게 정리해 줘.'];
+
+const V={
+home:()=>`<div class="beta-landing dev-home">${NAV(0)}<main id="beta-main">${HOME}</main>${FOOT}</div>`,
+
+signup:()=>frame('계정 만들기','계정을 만들면 Claude에 Dev AI를 연결할 수 있어요.',
+`${google('google-pick')}<p class="auth-center">Google로 가입하면 아이디·비밀번호 입력과 이메일 인증이 필요 없어요.</p><p class="auth-or">또는 이메일로 가입</p>
+<form class="beta-form" data-form="signup" novalidate aria-labelledby="t">
+<div class="fr-set">
+${field('login-id','아이디','name="loginId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" data-rules','4~32자. 로그인할 때 이메일 대신 써요.','<ul class="fr-rules" id="id-rules" hidden>'+rules('')+'</ul>')}
+${pw('password','비밀번호','new-password','8자 이상으로 입력해 주세요.')}
+${pw('password2','비밀번호 확인','new-password')}
+${field('email','이메일','name="email" type="email" autocomplete="email"','인증번호를 받을 주소예요. 인증을 마치면 로그인할 수 있어요.')}</div>
+<div class="fr-set">${notice('아이디, 이메일, 비밀번호, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)','가입, 이메일 인증, 로그인, 서비스 보호. 광고에는 쓰지 않아요.','가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요. 인증을 마치지 않아도 가입 정보는 자동으로 지워지지 않아요.')}
+<button class="beta-btn beta-btn-primary">가입하기</button></div></form>`,{n:2,below:`<p class="auth-center">이미 계정이 있으신가요?${link('login','로그인')}</p>`}),
+
+verify:()=>frame('인증번호를 입력해 주세요','메일로 받은 6자리 인증번호를 입력해 주세요.',
+`<dl class="fr-who"><dt>가입한 아이디</dt><dd>${esc(mem.id)}</dd></dl>
+<form class="beta-form" data-form="verify" novalidate aria-labelledby="t">${field('code','인증번호 6자리','name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"','인증번호는 발송 후 15분 동안 유효해요. 5번 틀리면 15분 동안 새 인증번호를 받을 수 없어요.')}
+<button class="beta-btn beta-btn-primary">인증하기</button></form>
+<section class="fr-again" aria-labelledby="again"><h2 id="again" class="beta-label">메일이 오지 않았나요?</h2><p class="beta-note">인증번호 요청을 접수했어요. 계정 정보가 맞다면 가입할 때 입력한 이메일로 인증번호 메일이 발송돼요. 메일함(스팸함 포함)을 확인해 주세요.</p><button type="button" class="beta-btn beta-btn-second" disabled aria-describedby="wait">인증번호 다시 받기</button><p class="beta-note" id="wait">60초 뒤에 다시 받을 수 있어요.</p></section>`,{n:3}),
+
+verified:()=>frame('이메일 인증 완료','이제 평소 쓰는 Claude에 연결하면 돼요.',
+`<dl class="fr-who"><dt>로그인 아이디</dt><dd>${esc(mem.id)}</dd></dl><p class="auth-center">연결하는 중에 Dev AI 로그인 화면이 열려요. 그때 이 아이디와 비밀번호를 써요.</p>${btn('connect','Claude에 연결하기')}`,{n:3,below:`<p class="auth-center">연결은 나중에 할까요?${link('login','로그인 화면으로')}</p>`}),
+
+login:()=>frame('로그인','가입할 때 정한 아이디와 비밀번호로 로그인해 주세요.',
+`${google('google-pick')}<p class="auth-or">또는 아이디로 로그인</p><form class="beta-form" data-form="login" novalidate aria-labelledby="t">${field('login-id','아이디','name="userId" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"','이메일이 아니라 가입할 때 정한 아이디예요.')}${pw('password','비밀번호','current-password')}<button class="beta-btn beta-btn-primary">로그인</button></form>
+<div><p class="auth-center">${link('reset','비밀번호를 잊으셨나요?')}</p><p class="auth-center">아이디가 기억나지 않으면 재설정 코드 메일에서 볼 수 있어요.</p></div>`,{below:`<p class="auth-center">아직 계정이 없으신가요?${link('signup','회원가입')}</p>`}),
+
+'login-done':()=>frame('로그인했어요','아직 Claude에 연결하지 않았다면 이어서 연결해 주세요.',
+`${btn('connect','Claude에 연결하기')}<p class="auth-center">연결할 때는 안전을 위해 Dev AI에 한 번 더 로그인해요.</p>`,{n:3,below:`<p class="auth-center">이미 연결했다면${link('guide/features','요청 예시 보기')}</p>`}),
+
+'google-pick':()=>frame('Google 계정 선택','',skip('Google','계정을 고르는 일은 Google 화면에서 해요. 시안에서는 Google을 열지 않아요.',btn('google','고른 것으로 하고 다음'))),
+google:()=>frame('Google로 계정 만들기','',
+`<dl class="beta-kv"><dt>Google 계정</dt><dd>ex***@example.test</dd></dl><p class="beta-note">본인 계정이 맞는지 확인해 주세요. 이 화면은 10분 안에 마쳐야 해요.</p><form class="beta-form" data-form="google" novalidate aria-labelledby="t">${notice('Google 계정의 이메일과 계정 식별값, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)','가입, 로그인, 서비스 보호. 광고에는 쓰지 않아요.','가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요.')}<button class="beta-btn beta-btn-primary">가입하기</button></form><p class="auth-center">본인 계정이 아니면${link('login','로그인 화면에서 다시 시작')}</p>`,{n:2}),
+'google-done':()=>frame('로그인했어요','ex***@example.test 계정으로 로그인했어요. 이제 평소 쓰는 Claude에 연결하면 돼요.',
+`${btn('connect','Claude에 연결하기')}<p class="auth-center">연결할 때는 Google로 다시 로그인하고, 계정 이메일로 받은 코드를 한 번 확인해요.</p>`,{n:3}),
+
+connect:()=>doc('connect','AI 연결','평소 쓰는 AI에 연결해요','Claude에 등록하고, 로그인해 허용하고, 첫 질문을 보내면 끝나요.',[['add','1. Claude에 등록'],['allow','2. 로그인하고 허용'],['ask','3. 첫 질문 보내기'],['trouble','연결이 안 될 때'],['availability','지원하는 AI'],['disconnect','연결 해제']],
+g('<p class="beta-scope">지금은 Claude 웹 연결만 안내해요. Claude Code·Codex·ChatGPT는 준비 중이에요.</p>',`<p class="beta-note">이메일로 가입했다면 이메일 인증을 먼저 마쳐 주세요.</p>`,`<p>${link('signup','아직 계정이 없다면 회원가입')}</p>`)+
+sec('add','1. Claude에 등록해요',claudeSteps())+
+sec('allow','2. 로그인하고 허용해요',g(p('열린 화면에서 Dev AI에 로그인하고, 요청 앱과 권한을 확인한 뒤 허용해요. 로그인한 뒤 10분 안에 허용해야 해요.'),p('Google로 가입했다면 Google로 로그인하고, 계정 이메일로 받은 코드를 한 번 확인해요.'))+g(skip('Claude','Claude에서 등록하고 연결(Connect)을 누르는 일은 시안에서 건너뛰어요.','<a class="beta-btn beta-btn-second" href="consent.html#screen=login&state=normal&app=Claude&cut=on&len=short&theme=light">누른 것으로 하고 Dev AI 로그인 화면 열기</a>')))+
+sec('ask','3. 첫 질문을 보내요',g(p('Claude로 돌아가 새 대화를 열고, 확인하고 싶은 글과 함께 아래 문장을 보내 보세요.'))+g('<p class="fr-label">요청 예시</p>',`<div class="fr-asks">${FIRST.map(ask).join('')}</div>`,'<p class="fr-copied" role="status"></p>')+g(p('대화에서 Dev AI 도구가 한 번 호출되면 연결이 끝난 것으로 봐요. 이 화면에서는 실제 연결 상태를 아직 확인할 수 없어요.'),`<p>${link('guide/general','더 많은 요청 예시 보기')}</p>`))+
+sec('trouble','연결이 안 될 때',g(`<dl class="fr-kv"><dt>서버가 잠시 응답하지 않아요</dt><dd>잠시 뒤 다시 시도해 주세요. 같은 요청을 짧은 간격으로 연속 재시도하지 않아요. 여러 번 다시 시도해도 같으면 support@ranikunlabs.com으로 문의해 주세요.</dd><dt>다시 연결이 필요해요</dt><dd>Claude의 커넥터 설정에서 Dev AI의 연결(Connect)을 다시 누르고 로그인해 주세요. 그래도 안 되면 Dev AI를 제거한 뒤 다시 등록해 주세요.</dd></dl>`))+
+sec('availability','지원하는 AI',g(table('클라이언트별 지원 상태',['클라이언트','상태'],[['Claude 웹',yes],['Claude Code',soon],['Codex',soon],['ChatGPT 웹',soon]]))+g('<p class="beta-note">이 표는 운영자가 직접 관리하는 값이에요. 실시간 상태가 아니에요.</p>','<p class="beta-note">준비 중인 AI는 서버 주소를 직접 등록해도 지금은 연결되지 않아요.</p>','<p class="beta-note">파일 작업·Hook·Worker·세션 관제는 이 연결에 포함되지 않아요.</p>'))+
+sec('disconnect','연결 해제',g(p('두 곳에서 따로 끊어요.'))+
+sub('Claude에서 제거',g(p('Claude 설정에서 Dev AI를 지우면 Claude가 더 이상 Dev AI 도구를 호출하지 않아요. 이 동작은 지금도 직접 할 수 있어요.'),p('다시 쓰려면 Dev AI를 다시 등록하고 같은 계정으로 로그인해요.')))+
+sub(`${NB} 권한 폐기`,g(p('Dev AI 서버에서 허용한 권한을 폐기하는 절차예요. 아래 버튼으로 시작해요.'),p('버튼을 누른 뒤 오류가 나오면 해제가 끝난 것이 아니에요. 허용한 권한이 그대로 남아 있어요.'))+g('<p class="fr-label">아이디로 가입했다면</p>','<button type="button" class="beta-btn beta-btn-second" data-stay>연결 해제 시작</button>')+g('<p class="fr-label">Google로 가입했다면</p>','<p>Google로 다시 로그인한 뒤 연결을 끊어요. 로그인하고 10분 안에 마쳐야 해요.</p>','<button type="button" class="beta-btn beta-btn-second" data-stay>Google로 로그인하고 연결 끊기</button>')))),
+
+guide:()=>doc('guide','사용 가이드','Dev AI와 일하는 방법','Dev AI는 업무 방법을 안내하고, 실제 작업은 연결한 AI가 해요. 필요한 부분부터 읽어 보세요.',[['start','시작하기'],['general','일반 사용자'],['developer','개발자'],['features','기능별 설명·요청 예시'],['connect-ai','AI별 연결'],['support','지원 범위·오류 해결'],['privacy','개인정보·고객 지원']],
+sec('start','시작하기',g(`<ol class="connect-steps"><li>계정을 만들어요. ${link('signup','회원가입 화면 보기')}</li><li>이메일로 받은 인증번호를 입력해 인증을 마쳐요.</li><li>Claude에 Dev AI를 등록하고, 가입한 계정으로 로그인해 허용해요. ${link('connect','연결 방법 보기')}</li><li>Claude 새 대화에서 첫 요청을 보내요.</li></ol>`)+g('<p class="fr-label">첫 요청 예시</p>',`<div class="fr-asks">${ask(FIRST[0])}</div>`,'<p class="fr-copied" role="status"></p>')+
+g('<p class="beta-scope">신청이나 초대 없이 가입해요. 이메일로 가입했다면 인증을 마쳐야 로그인하고 연결할 수 있어요. 지금은 Claude 웹 연결만 안내해요. Claude Code·Codex·ChatGPT는 준비 중이에요.</p>')+
+sub('누가 무엇을 하나요',g(p('Dev AI는 따로 여는 앱이 아니에요. 평소 쓰는 AI에 연결해 두면, 그 AI가 필요할 때 Dev AI에게 업무 방법을 물어보고 답을 참고해 일해요.'))+g(table('누가 무엇을 하는지',['누가','하는 일'],[['Dev AI','시작 방법, 진행 순서, 확인 기준을 안내해요.'],['연결한 AI','안내를 참고해 문서 작성·정리·구현을 해요.'],['나','요청하고, 결과를 확인하고, 최종 판단을 해요.']]))))+
+sec('general','일반 사용자',g(p('설치나 코드는 필요 없어요. 지금 안내하는 범위는 한국어로 글 다듬기와 시작 전 위험 점검이에요. AI 설정에서 Dev AI를 한 번 연결하면, 평소처럼 대화하면서 요청하면 돼요.'))+
+sub('이렇게 요청해 보세요',g('<ol class="beta-list"><li><strong>무엇을 원하는지 먼저 써요.</strong> “다듬어 줘”보다 “한국어로 자연스럽게 다듬어 줘”가 더 정확해요.</li><li><strong>자료를 함께 붙여요.</strong> 보고서 초안, 회의 메모처럼 AI가 볼 내용을 같이 보내요.</li><li><strong>결과 형식을 정해요.</strong> 보고 형식, 목록처럼 원하는 모양을 말해요.</li><li><strong>결과를 직접 확인해요.</strong> 숫자·이름·날짜는 원본과 한 번 대조해요.</li></ol>'))+askSub('이 글을 한국어로 자연스럽게 다듬어 줘. 전문 용어와 숫자는 그대로 둬.','이 회의 메모를 한국어로 자연스럽게 다듬어 줘. 결론, 결정 사항, 다음 할 일 순서로 써 줘.','이 계획을 시니어 관점으로 검토해 줘.')+g('<p class="beta-callout fr-after">Dev AI는 방법을 안내해요. 문서를 고치거나 보내는 일은 연결한 AI와 내가 해요.</p>'))+
+sec('developer','개발자',g(p('Dev AI는 Remote MCP 서버로 제공되고, 서버 이름은 “Dev AI”예요. Claude에 서버 주소와 클라이언트 ID를 등록하고 OAuth로 허용하면, AI가 대화 중에 Dev AI 도구를 호출해 절차와 확인 기준을 받아 와요.'))+
+sub('1. Remote MCP 서버 등록',g(p('Claude 웹의 커스텀 커넥터 추가 화면에 서버 주소와 클라이언트 ID를 함께 넣어요. 미리 등록한 클라이언트만 받으므로 ID를 비우면 연결되지 않아요. 두 값은 아래 “AI별 연결”에 있어요. 로컬 설치나 API 키는 필요 없어요.')))+
+sub('2. OAuth 허용',g(p('등록하면 브라우저에 Dev AI 로그인과 권한 확인 화면이 열려요. 내용을 확인하고 허용하면 클라이언트가 접근 토큰을 받아요. AI 클라이언트 설정에서 연결을 지울 수 있어요. Dev AI 쪽 권한은 “AI 연결” 화면에서 끊어요.')))+
+sub('3. 도구 호출',g(p('요청하면 AI가 필요할 때 Dev AI 도구를 직접 골라 호출해요. 호출 전에 클라이언트가 실행 허락을 물으면 확인 후 허용해요. 도구는 안내만 돌려주고, 코드 수정·명령 실행은 연결한 AI가 해요.')))+askSub('설계 리스크 검토해 줘.','개발 진행 절차의 순서와 확인 항목을 알려 줘.','개발 결과 보고 절차를 알려 줘.')+g('<p class="beta-callout fr-after">세 기능은 Claude 웹에 연결하면 쓸 수 있어요.</p>'))+
+sec('features','기능별 설명·요청 예시 <span class="beta-badge">사용 가능</span>',g(p('Claude 웹에 연결한 뒤 아래 예시처럼 요청해 보세요.'))+
+sub('작업 경로',g(p('요청에 맞는 절차를 찾아 안내해요.'))+asks('시니어 관점으로 검토해 줘.'))+
+sub('절차',g(p('결과 보고, 한국어 글쓰기, 개발 진행, 시작 전 위험 점검의 진행 순서와 확인 항목, 실행 환경 지원표를 안내해요. 목표 이어가기는 직접 요청할 때만 안내해요.'))+asks('개발 결과 보고 절차를 알려 줘.'))+
+sub('검수 확인',g(p('Dev AI의 개발 결과 보고 형식을 갖췄는지, 한국어로 쓴 보고인지를 참고용으로 확인해요. 다른 보고서 형식이나 내용이 맞는지는 판단하지 않아요.'))+asks('이 개발 결과 보고가 Dev AI의 보고 형식을 갖췄는지 확인해 줘.')))+
+sec('connect-ai','AI별 연결',sub('Claude 웹',claudeSteps()+g(`<p>${link('connect/allow','등록한 다음 할 일 보기')}</p>`))+sub('그 밖의 AI',g(p('지금은 Claude 웹 연결만 안내해요. Claude Code·Codex·ChatGPT는 준비 중이에요. 준비되면 이곳에 단계를 추가해요.'))))+
+sec('support','지원 범위·오류 해결',g(`<dl class="fr-kv">${[['Dev AI가 작업을 해 주나요?','아니요. Dev AI는 방법을 안내하고, 작업은 연결한 AI가 해요.'],['가입했는데 연결이 안 돼요.','이메일 인증을 마쳤는지, 서버 주소와 클라이언트 ID를 둘 다 넣었는지 먼저 확인해 주세요. 그래도 안 되면 아래 문의 주소로 알려 주세요.'],['권한 확인 화면이 열리지 않아요.','브라우저 팝업 차단을 풀고 다시 등록해 주세요.'],['권한을 다시 허용했는데 연결이 안 돼요.','AI 설정에서 Dev AI 연결을 한 번 더 눌러 주세요.'],['AI가 Dev AI를 쓰지 않아요.','클라이언트 설정에서 연결이 켜져 있는지 확인하고, 요청에 “Dev AI로 검토해 줘”를 붙여 보세요.'],['기능이 동작하지 않아요.','AI 설정에서 Dev AI 연결이 켜져 있는지 확인하고, 잠시 뒤 다시 요청해 주세요.']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`)+g(`<p>서버 오류가 나오면 잠시 뒤 다시 시도해 주세요.</p><p>${link('connect/disconnect','연결 해제 안내 보기')}</p>`))+
+sec('privacy','개인정보·고객 지원',g(p('자세한 내용은 개인정보 처리방침에서 볼 수 있어요.'),p('문의 주소: support@ranikunlabs.com'),p('삭제를 요청하면 지체 없이 처리하고 10일 안에 결과를 알려요.'))+g('<button type="button" class="beta-btn beta-btn-second" data-stay>개인정보 안내 보기</button>'))),
+
+mailcode:()=>frame('이메일로 한 번 더 확인할게요','Google로 로그인한 계정을 Claude에 연결할 때는 계정 이메일로 받은 코드를 확인해요.',
+`<p class="beta-note">코드를 확인해도 바로 연결되지 않아요. 다음 화면에서 요청 앱과 권한을 보고 허용할지 정해요.</p><div data-code><button type="button" class="beta-btn beta-btn-primary" data-send>확인 코드 받기</button></div>`,{n:5}),
+first:()=>frame('첫 질문을 보낼 차례예요','',skip('Claude','허용하면 Claude로 돌아가요. 새 대화를 열고, Dev AI 연결 안내의 3번에 있는 문장을 복사해 보내면 첫 질문이 끝나요.',btn('connect/ask','연결 안내 3번으로 돌아가기')),{n:6}),
+
+reset:()=>frame('비밀번호 재설정','가입할 때 쓴 이메일을 입력해 주세요. 비밀번호를 바꿀 때 쓸 코드를 메일로 보내요.',
+`<form class="beta-form" data-form="reset" novalidate aria-labelledby="t">${field('email','이메일','name="email" type="email" autocomplete="email"','아이디가 기억나지 않아도 괜찮아요. 코드 메일에 아이디도 적혀 있어요.')}<button class="beta-btn beta-btn-primary">재설정 코드 받기</button></form>`,{below:`<p class="auth-center">비밀번호가 기억나셨나요?${link('login','로그인')}</p>`}),
+'reset-code':()=>frame('새 비밀번호를 정해 주세요','입력한 주소로 가입한 계정이 있으면 메일을 보냈어요.',
+`<form class="beta-form" data-form="reset-code" novalidate aria-labelledby="t"><fieldset class="fr-set"><legend>메일로 받은 코드</legend>${field('code','재설정 코드 6자리','name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"','10분 동안 쓸 수 있어요. 새 코드를 받으면 이전 코드는 쓸 수 없어요.')}</fieldset><fieldset class="fr-set"><legend>새 비밀번호</legend>${pw('password','새 비밀번호','new-password','8자 이상으로 입력해 주세요.')}${pw('password2','새 비밀번호 확인','new-password')}</fieldset><p class="beta-alert beta-alert-warn">비밀번호를 바꾸면 모든 기기에서 로그아웃되고, 연결한 Claude도 끊겨요. Claude는 새 비밀번호로 로그인한 뒤 다시 연결해야 해요.</p><button class="beta-btn beta-btn-primary">비밀번호 바꾸기</button></form>
+<section class="fr-again" aria-labelledby="again"><h2 id="again" class="beta-label">메일이 오지 않았나요?</h2><p class="beta-note">몇 분 안에 오지 않으면 스팸함을 확인해 주세요. 가입할 때 이메일 인증을 마치지 않았다면 인증부터 마쳐 주세요.</p><button type="button" class="beta-btn beta-btn-second" disabled aria-describedby="wait">새 코드 받기</button><p class="beta-note" id="wait">60초 뒤에 새 코드를 받을 수 있어요.</p><p class="auth-center">${link('reset','이메일 다시 입력')}</p></section>`),
+'reset-done':()=>frame('비밀번호를 바꿨어요','모든 기기에서 로그아웃되고 연결한 Claude도 끊었어요. 새 비밀번호로 로그인한 뒤 Claude를 다시 연결해 주세요.',
+`${btn('connect/trouble','Claude 다시 연결하기')}<p class="beta-note">이미 열려 있던 Dev AI 화면은 최대 30분 동안 보일 수 있어요. 로그인에는 가입할 때 정한 아이디를 써요. 아이디는 재설정 코드 메일에도 적혀 있어요.</p>`,{below:`<p class="auth-center">연결은 나중에 할까요?${link('login','로그인 화면으로')}</p>`})
+};
+
+/* 검사: 첫 오류 칸으로 초점을 옮기고, 오류는 글과 굵은 테두리로 알린다 */
+const F={
+signup:{next:'verify',c:[['login-id',e=>ID_OK.test(e.value.trim()),ID_ALL],['password',e=>e.value.length>=8&&bytes(e.value)<=72,pwErr],['password2',e=>e.value!==''&&e.value===$('#password').value,pwDiff],['email',e=>mailOk(e.value.trim()),mailErr],...checks],done(){mem.id=$('#login-id').value.trim()}},
+verify:{next:'verified',c:[['code',e=>/^\d{6}$/.test(e.value.trim()),'인증번호 6자리 숫자를 입력해 주세요.']]},
+login:{next:'login-done',c:[['login-id',e=>e.value.trim()!==''&&!e.value.includes('@'),e=>e.value.includes('@')?'이메일 주소로는 로그인할 수 없어요. 가입할 때 정한 아이디를 입력해 주세요.':'아이디를 입력해 주세요.'],['password',e=>e.value!=='','비밀번호를 입력해 주세요.']]},
+google:{next:'google-done',c:checks},
+reset:{next:'reset-code',c:[['email',e=>mailOk(e.value.trim()),mailErr]]},
+'reset-code':{next:'reset-done',c:[['code',e=>/^\d{6}$/.test(e.value.trim()),'메일로 받은 숫자 6자리를 입력해 주세요.'],['password',e=>e.value.length>=8&&bytes(e.value)<=72,pwErr],['password2',e=>e.value!==''&&e.value===$('#password').value,pwDiff]]},
+mailcode:{go:'consent.html#screen=consent&state=normal&app=Claude&cut=on&len=short&theme=light',c:[['code',e=>/^\d{6}$/.test(e.value.trim()),'메일로 받은 6자리 숫자를 입력해 주세요.']]}
+};
+const HINT=new Map();
+function mark(id,msg){if(id==='login-id'&&$('#id-rules'))$('#id-rules').hidden=!!msg;const e=$('#'+id),h=$('#'+id+'-h');if(!HINT.has(h))HINT.set(h,h.innerHTML);if(msg){e.setAttribute('aria-invalid','true');h.setAttribute('role','alert');h.textContent='확인 필요: '+msg;h.hidden=false}else{e.removeAttribute('aria-invalid');h.removeAttribute('role');h.innerHTML=HINT.get(h);h.hidden=!HINT.get(h)}}
+app.addEventListener('submit',e=>{e.preventDefault();const f=F[e.target.dataset.form];let first;for(const[id,ok,m]of f.c){const el=$('#'+id),good=ok(el);mark(id,good?'':typeof m==='function'?m(el):m);if(!good&&!first)first=el}if(first)return first.focus();f.done?.();if(f.go)location.href=f.go;else location.hash=f.next});
+const showRules=e=>{const u=$('#id-rules');if(u&&e.target.id==='login-id'){u.hidden=e.target.getAttribute('aria-invalid')==='true';u.innerHTML=rules(e.target.value.trim())}};
+app.addEventListener('focusin',showRules);
+app.addEventListener('input',e=>{showRules(e);if(e.target.getAttribute('aria-invalid')){const f=F[e.target.form?.dataset.form];const c=f?.c.find(x=>x[0]===e.target.id);if(c&&c[1](e.target))mark(c[0],'')}});
+async function toClip(t){try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}}
+app.addEventListener('click',async e=>{
+  const s=e.target.closest('[data-stay]');if(s){e.preventDefault();if('open'in s.dataset){const m=$('.fr-copied',s.closest('.fr-grp'));m.textContent='시안에서는 Claude를 열지 않아요.'}return}
+  const t=e.target.closest('.beta-password-toggle');if(t){const i=$('#'+t.getAttribute('aria-controls')),on=i.type==='password';i.type=on?'text':'password';t.textContent=on?'숨기기':'표시';t.setAttribute('aria-pressed',on);t.setAttribute('aria-label',on?'비밀번호 숨기기':'비밀번호 표시');return}
+  const c=e.target.closest('[data-copy]');if(c){const ok=await toClip(c.dataset.copy);c.focus();c.textContent=ok?'복사됨':'복사';const m=$('.fr-copied',c.closest('.fr-sec'));if(m)m.textContent=!ok?'복사하지 못했어요. 글자를 직접 선택해 복사해 주세요.':c.closest('.fr-ask')?'복사했어요. Claude 새 대화에 붙여 넣어 보내 주세요.':`${c.getAttribute('aria-label').replace(' 복사','')}를 복사했어요.`;setTimeout(()=>c.isConnected&&(c.textContent='복사'),2000);return}
+  if(e.target.closest('[data-send]')){$('[data-code]').innerHTML=`<div class="fr-set"><p class="beta-alert" role="status">ex***@example.test 주소로 코드를 보냈어요. 5분 안에 입력해 주세요. 메일이 안 보이면 스팸함을 확인해 주세요. (시안: 실제로 보내지 않아요)</p><form class="beta-form" data-form="mailcode" novalidate aria-labelledby="t">${field('code','확인 코드 6자리','name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"')}<button class="beta-btn beta-btn-primary">코드 확인하기</button></form><button type="button" class="beta-btn beta-btn-second" disabled aria-describedby="wait">새 코드 받기</button><p class="beta-note" id="wait">60초 뒤에 새 코드를 받을 수 있어요.</p></div>`;$('#code').focus()}
+});
+const SAMPLE={'login-id':'example01',email:'example@example.test',password:'example-pass-1',password2:'example-pass-1',code:'123456'};
+$('#fill').addEventListener('click',()=>{let n=0;for(const k in SAMPLE){const e=$('#'+k);if(e){e.value=SAMPLE[k];e.dispatchEvent(new Event('input',{bubbles:true}));n++}}$('#fill-s').textContent=n?'채웠어요':'채울 칸이 없어요'});
+let cur;
+function route(ev){const[s,id]=(location.hash.slice(1)||'home').split('/');const k=V[s]?s:'home';if(k!==cur){cur=k;HINT.clear();app.innerHTML=V[k]();$('#fill-s').textContent='';const d=$('.beta-toc-details');if(d&&matchMedia('(min-width:900px)').matches)d.open=true;document.title='시안: '+(($('h1',app)||{}).textContent||'').trim()}
+ const to=id&&document.getElementById(id);app.querySelectorAll('.beta-toc a').forEach(a=>a.hash===location.hash?a.setAttribute('aria-current','location'):id&&a.removeAttribute('aria-current'));
+ if(to){to.scrollIntoView();$('h2',to)?.focus({preventScroll:true})}else{scrollTo(0,0);if(ev)$('h1',app)?.focus({preventScroll:true})}}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
