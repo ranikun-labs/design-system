@@ -38,7 +38,7 @@
 - 2026-12-22: 허브(index.html)를 Design Studio 8개 분류로 재정리하고 자산 색인(asset-index, 후보 형식)을 추가. N3·N6은 Owner 결정으로 정본 유지(변경 없음). Design Skill 검증 문서에 통과 선언 조건과 Finance 대표 사례 방향을 복원·반영.
 - 2026-12-22: react-ui 0.3.0 게시 확인(실행 50978969771, integrity는 허브 JSON), Carelog 인계 갱신, Skill 새 화면 비교 시험 시안 6개 보존(`content/composition/skill-trial/`). 제품 저장소 적용은 없다.
 - 2026-12-22: Carelog 한국어 새 시안 시각 디자인 조건부 승인(제품 미적용). 반려본은 `content/mockups-v2/regression/`에 회귀 사례로 보존. 상세는 `content/mockups-v2/RESULTS.md` 14절.
-- 2026-12-22: 이메일 Premium 시각 디자인 최종 승인(RPL-592), 발송 승인 아님.
+- 2026-12-22: 이메일 Premium 시각 디자인 최종 승인, 발송 승인 아님.
 - 2026-12-23: Dev AI 표현 기법 비교판(`content/landing-technique/`, 결론은 기존 홈 유지)과 조건별 시안 비교 11개(`content/composition/skill-trial-5way/`) 보존. 원본과 다른 점은 안내 띠의 글자뿐이다. 제품 반영 승인이 아니다.
 - 2026-12-23: 상세 설계, 통합 설계 초안과 화면, 계획안, 기술 설계, 콘텐츠 설계, 구조도에서 내부 로드맵과 내부 업무 배치만 분리했다. 설계 판단과 이유는 남겼다.
 
@@ -54,7 +54,7 @@
 | 버전 | `version` | 기준 시안 또는 정본의 버전 표시 | 필수 |
 | 출처 | `source` | 근거 문서 또는 Git 경로 | 필수 |
 | 경로 | `path` | 저장소 안 파일 경로 | 필수 |
-| 이슈·승인·근거 | `issue` / `approval` / `evidence` | Jira 키, Owner 승인 문구, 검증 근거 | 선택 |
+| 이슈·승인·근거 | `issue` / `approval` / `evidence` | 이슈는 비워 둔다(내부 업무 번호 비공개), Owner 승인 문구, 검증 근거 | 선택 |
 
 | status | status_label | 뜻 | 항목 수(2026-12-23) |
 | --- | --- | --- | --- |

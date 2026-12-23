@@ -17,4 +17,4 @@
 - 관련 규범: 없음(데이터 시각화 규범 0건). `docs/rules/date-display.md`(날짜 표기 형식).
 - Before/After: 보존 ZIP의 검수 캡처(`04-review-r1/`). 저장소 캡처 NOT_RUN.
 - 승격 조건: 다른 제품(데이터 행이 있는 화면)에서 같은 말줄임 문제가 재현되면 Pattern 후보.
-- Jira·Git HEAD: RPL-146. design-system 기준 `82fd3c0`.
+- Git HEAD: design-system 기준 `82fd3c0`.

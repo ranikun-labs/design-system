@@ -1,8 +1,8 @@
 # v1.1 규칙: UX 문구 (콘텐츠 층)
 
-> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 정식(2026-12-08, Owner 병합 확인). 원 초안 PR #14(`docs/drafts/v1.1-ux-writing.md`, `4af9fd9`), Jira RPL-253. 승격 위치는 2026-12-07 `docs/rules/` 결정.
+> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 정식(2026-12-08, Owner 병합 확인). 원 초안 PR #14(`docs/drafts/v1.1-ux-writing.md`, `4af9fd9`). 승격 위치는 2026-12-07 `docs/rules/` 결정.
 > v1.0.0 원본(`docs/04` §2 포함)과 MANIFEST는 바꾸지 않아. 이 규칙은 `docs/04` §2를 **기본(지금 표) + 상세(말투·상태별 틀·금지어)**로 넓혀. 위치·우선순위는 `docs/rules/README.md`. 제품 정책 문구(Finance disclaimer guide 등)는 이 규칙보다 우선해.
-> 2026-12-17 추가: Content System 확장(CT1~CT6, RPL-148)은 Owner가 **방향만** 승인했고 제품 적용 근거가 없어 전부 §7 **비규범 계획**에 둔다. §1~§4 정식 행은 바꾸지 않았어.
+> 2026-12-17 추가: Content System 확장(CT1~CT6)은 Owner가 **방향만** 승인했고 제품 적용 근거가 없어 전부 §7 **비규범 계획**에 둔다. §1~§4 정식 행은 바꾸지 않았어.
 > 승격 원칙(#15·#16과 같음): **제품에 적용돼 근거가 있는 것만 정식**(§1~§4), 나머지는 §6 **다음 단계 계획(비규범, 규칙 아님)**.
 
 - 재현 기준 SHA: Finance finance-harness-fe `151de2c`(이 세션 확인), Carelog carelog-fe dev `8bd0f1d`(이 세션 열람 불가 → 표시한 곳은 Main 확인, 나머지 **NOT_RUN, Main 대조 필요**).
@@ -66,17 +66,17 @@
 - `[grep]` 제품 문구 파일 대상(정책 문구는 사람이 제외): `rg -n '서버|세션|응답|요청|형식이 올바르지|데이터|보존|오류 코드|중복|두 번|식별자|제출 키|재요청|토큰|합성 계정|비운영|DEV' src/i18n/messages/ko.ts`
 - 근거(적용): Finance 로그인·가입에서 "합성 계정", "비운영 참조", "DEV 계정" 제거(#89·#90, finance-harness-fe `151de2c`에서 0건).
 - **해결(Finance, PR #107 `85a2561`, 근거 https://github.com/ranikun-labs/finance-harness-fe/pull/107):** `app.journalList.loading.description`, `app.journalList.invalidRequest.*`, `app.journalList.invalidResult.*`, `saveFlowNotice`, `invalidResult`, `invalidRequest`, `idempotencyConflict`, `networkError`, `newSubmissionConfirmTitle`·`newSubmissionKeep`·`newSubmission`, `app.journalDetail.loading`·`invalidRequest`·`invalidResult`, `auth.entry.unavailable`·`unavailableDescription`, `signupDone`.
-- **알려진 미충족(Finance `85a2561` origin/dev, 2026-12-10 재확인, 제품 후속 RPL-370):** `app.journalDetail.notFound`(:613 '요청한 기록이 없거나…'), `app.journalReview.notFound`(:690, 같은 문구), DART 분석 문구 `resultStatus.INVALID_REQUEST`(:786 '조회 요청이 올바르지 않습니다.'), `query.httpError`(:830 '조회 요청이 처리되지 않았습니다. 잠시 후 다시 시도해 주세요.'), `query.malformedResponse`(:831 '응답 형식을 확인할 수 없어…'). 85a2561 ko.ts에는 '요청·응답' 문자열이 없다(검색 0건). 그래서 위 항목은 키와 실제 문자열로 적었다.
-- **Owner 결정 예외(RPL-370 RESUME, finance-harness-fe#107 `85a2561`):** `journalNew.form.newSubmissionConfirm`(ko.ts:464-465) "같은 내용의 기록이 하나 더 생길 수 있어요". 중복 생성 경고는 Owner 결정으로 복원했다. 확인창은 새 시작 준비만 하고 사용자가 이후 다시 저장하므로 경고가 필요하다. 이 항목은 §3·§4 위반으로 세지 않는 예외다.
-- 알려진 미충족(Finance `85a2561`, 띄어쓰기·길이, 2026-12-10 재확인, 제품 후속 RPL-370): "~해 주세요"·"~해 보세요" 띄어쓰기 미충족 :129, :176, :335, :367, :467, :472, :488, :518, :536, :598, :750. 빈 화면 설명 30자 초과 :176(31자).
-- **알려진 미충족(Carelog `8bd0f1d` `src/i18n/messages/ko.ts`, Main 독립 검수 확인):** :192 '세션', :193 '데이터는 보존돼요', :194 '요청한 … 존재하지 않아요', :196 '서비스가 잠시 응답하지 않아요', :204 `loadProtocol` '서버 응답을 이해할 수 없어', :48-52 '고객 데이터 연결', :139·:145 '요청', :147 '중복', :157·:159·:164·:169·:173·:175·:180·:186 '세션', :170-171, :204-206, :338, :371. 제품 후속 **RPL-369**.
+- **알려진 미충족(Finance `85a2561` origin/dev, 2026-12-10 재확인, 제품 후속):** `app.journalDetail.notFound`(:613 '요청한 기록이 없거나…'), `app.journalReview.notFound`(:690, 같은 문구), DART 분석 문구 `resultStatus.INVALID_REQUEST`(:786 '조회 요청이 올바르지 않습니다.'), `query.httpError`(:830 '조회 요청이 처리되지 않았습니다. 잠시 후 다시 시도해 주세요.'), `query.malformedResponse`(:831 '응답 형식을 확인할 수 없어…'). 85a2561 ko.ts에는 '요청·응답' 문자열이 없다(검색 0건). 그래서 위 항목은 키와 실제 문자열로 적었다.
+- **Owner 결정 예외(finance-harness-fe#107 `85a2561`):** `journalNew.form.newSubmissionConfirm`(ko.ts:464-465) "같은 내용의 기록이 하나 더 생길 수 있어요". 중복 생성 경고는 Owner 결정으로 복원했다. 확인창은 새 시작 준비만 하고 사용자가 이후 다시 저장하므로 경고가 필요하다. 이 항목은 §3·§4 위반으로 세지 않는 예외다.
+- 알려진 미충족(Finance `85a2561`, 띄어쓰기·길이, 2026-12-10 재확인, 제품 후속): "~해 주세요"·"~해 보세요" 띄어쓰기 미충족 :129, :176, :335, :367, :467, :472, :488, :518, :536, :598, :750. 빈 화면 설명 30자 초과 :176(31자).
+- **알려진 미충족(Carelog `8bd0f1d` `src/i18n/messages/ko.ts`, Main 독립 검수 확인):** :192 '세션', :193 '데이터는 보존돼요', :194 '요청한 … 존재하지 않아요', :196 '서비스가 잠시 응답하지 않아요', :204 `loadProtocol` '서버 응답을 이해할 수 없어', :48-52 '고객 데이터 연결', :139·:145 '요청', :147 '중복', :157·:159·:164·:169·:173·:175·:180·:186 '세션', :170-171, :204-206, :338, :371. 제품 후속으로 남아 있어.
 
 ## 4. 내부 사정은 시스템이 해결한다 (정식)
 
 - 중복 저장 위험은 **문구가 아니라 중복 방지**(`Idempotency-Key`)로 막아. 화면에는 사용자가 할 일만 말하고, "두 번 저장될 수 있어요" 같은 위험이나 "데이터는 보존돼요" 같은 장담을 쓰지 않아.
 - 결과 모름의 상태·다음 행동(생성은 같은 키로 다시 시도, 수정은 다시 불러온 뒤)은 `save-outcome-and-next-action.md` §3.6을 따라. 이 문서에서 다시 정하지 않아.
 - 근거(적용, PR #107 `85a2561`): Finance `saveUnconfirmed`(ko.ts:454-455) "기록이 저장됐는지 확인하지 못했어요. 입력을 바꾸지 말고 다시 저장해 주세요. 입력한 내용은 그대로 남아 있어요." — 위험을 말하지 않음. 이전 '제출' 표현은 제거돼 해결.
-- **알려진 미충족(Carelog):** `network`(ko.ts:197-198)와 `protocol`(ko.ts:199-200) 문구가 "다시 저장하면 두 번 저장될 수 있어요" 성격 → §4 위반. **RPL-345**로 기록, RPL-255 BE 이후 처리 예정. 규칙 충족으로 세지 않아.
+- **알려진 미충족(Carelog):** `network`(ko.ts:197-198)와 `protocol`(ko.ts:199-200) 문구가 "다시 저장하면 두 번 저장될 수 있어요" 성격 → §4 위반. 제품 후속으로 기록했고, 백엔드 작업 이후 처리 예정. 규칙 충족으로 세지 않아.
 
 ## 5. UX 피드백 ①~⑥ 처리
 
@@ -94,14 +94,14 @@
 
 | 항목 | 계획 내용 | 정식으로 넣지 않은 이유 |
 |---|---|---|
-| 결과 모름 문구 두 단계 | 키 적용 전 "저장됐는지 확인하지 못했어요. 목록에서 확인해 주세요." / 키 적용 뒤 "저장이 확인되지 않았어요. 다시 시도해 주세요."(Owner 2026-12-04 확정 문구) | 두 제품 모두 이 문구 미적용(Finance `saveUnconfirmed`는 다른 문장, Carelog RPL-345) |
+| 결과 모름 문구 두 단계 | 키 적용 전 "저장됐는지 확인하지 못했어요. 목록에서 확인해 주세요." / 키 적용 뒤 "저장이 확인되지 않았어요. 다시 시도해 주세요."(Owner 2026-12-04 확정 문구) | 두 제품 모두 이 문구 미적용(Finance `saveUnconfirmed`는 다른 문장, Carelog는 제품 후속) |
 | 결과 모름 틀(상태별 표 행) | [무엇이] 저장됐는지 확인하지 못했어요. + 다음 행동 1개 | 위와 같음 |
-| 이미 삭제됨(404) 틀 | 이미 삭제된 [무엇]이에요. + 다음 행동 1개 (RPL-255 D11) | 제품 적용 근거 없음(Finance `notFound`는 "요청한 기록이…", Carelog NOT_RUN) |
+| 이미 삭제됨(404) 틀 | 이미 삭제된 [무엇]이에요. + 다음 행동 1개 (결정 D11) | 제품 적용 근거 없음(Finance `notFound`는 "요청한 기록이…", Carelog NOT_RUN) |
 | 가입·로그인 아이디 "이메일" 한 칸(UX ①) | 두 제품 공통 | Owner·보안·Finance OAuth-first 정본 확인 전 |
 | 보안 고지·비밀번호 상한 안내(UX ⑥ 세부) | "비밀번호 입력은 제출 즉시 지웁니다"는 화면에서 빼고 동작만 유지, 상한은 입력 제한 + "비밀번호가 너무 길어요" | Owner·보안 확인 전(Finance `signupTooLong`은 이미 적용) |
 | 원 초안 감사 표 40행 | PR #14 §5 | 제품별 수정 목록이라 규칙이 아님. 각 제품 레인 후속 |
 
-## 7. Content System 확장 계획 (비규범 — 규칙 아님, RPL-148 CT1~CT6)
+## 7. Content System 확장 계획 (비규범 — 규칙 아님, CT1~CT6)
 
 > **이 절은 규칙이 아니야.** Owner가 2026-12-17에 CT1~CT6 **방향**을 승인했지만(설계 원문: design-system v2 제안 `content-system.md` §16, 승인 기록 `owner-decisions.md` §0), 제품 적용 근거는 아직 없어. §6과 같은 순서(제품 적용 → 근거 확인 → 승격)로 정식에 올려. 제품 저장소 문구 대조는 **NOT_RUN, Main 대조 필요**. 위 §1~§4의 기존 정식 행은 약화하거나 바꾸지 않아.
 

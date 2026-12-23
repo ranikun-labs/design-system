@@ -1,6 +1,6 @@
-# 공통 이메일 템플릿 (Email Design) — RPL-592
+# 공통 이메일 템플릿 (Email Design)
 
-상태: 시각 디자인 승인(Owner, 2026-12-22, RPL-592). SES 발송·제품 연동·정식 브랜드 확정은 미승인. 실제 SES 발송 코드는 바꾸지 않았다.
+상태: 시각 디자인 승인(Owner, 2026-12-22). SES 발송·제품 연동·정식 브랜드 확정은 미승인. 실제 SES 발송 코드는 바꾸지 않았다.
 이력: 이 문서의 이전 상태 문구는 "Owner 디자인 승인 전"이었다(승인 전 작성 이력은 RESULTS.md 그래픽 라운드 절에 남긴다).
 
 ## 1. 목적과 책임 경계
@@ -8,7 +8,7 @@
 - 목적: Dev AI·Finance·Carelog가 같은 이메일 골격과 구현 자산을 재사용한다. 제품마다 HTML을 복제하지 않는다.
 - Design System(이 문서): 공통 레이아웃, 타이포, 간격, 인증번호·CTA·보안 안내·푸터, HTML·Plain Text 렌더러.
 - 제품: 서비스명, 브랜드 색, 콘텐츠 문구, 서비스 링크, 인증번호 길이·유효시간·URL 계약 값.
-- Notification (RPL-577·RPL-581 SES Dispatch): 발송·전달·재시도. 이 작업 범위 밖.
+- Notification (SES Dispatch): 발송·전달·재시도. 이 작업 범위 밖.
 - Identity: 인증번호 발급·만료·검증 정책. 이 작업은 정책을 정하지 않고 변수로만 받는다.
 
 ## 2. 구현 방식 비교와 결론
@@ -113,7 +113,7 @@
 - SES API 형태: 현재 `SendEmailCommand` + `Simple`. `Raw`는 쓰지 않는다.
 - 이번 작업에서 SES 코드는 바꾸지 않았다. 기존 Plain Text 발송 경로는 그대로다.
 - 인계 항목: (a) 렌더러 호출 시그니처 `renderEmail({ product:"devai", type:"beta-invite", locale, vars })`, (b) 베타 초대 vars는 현재 발송 함수와 같은 값(`inviteUrl`, `expiresHours`, `supportContact`) 사용, (c) `renderEmail`의 `text`를 `Body.Text`로, `html`을 `Body.Html`로 넘기는 것은 Owner 디자인 승인 후 SES 담당이 결정.
-- 발송 전 확인: 인증번호·토큰이 로그에 남지 않는지, 발송 실패 시 재시도 정책 (RPL-577·581).
+- 발송 전 확인: 인증번호·토큰이 로그에 남지 않는지, 발송 실패 시 재시도 정책.
 
 ## 12. NOT_RUN
 
@@ -122,9 +122,9 @@
 - 제품 코드 색 Drift 대조: NOT_RUN
 - 320·375·390·430·1280 외 기기, 실제 Dark 기기: NOT_RUN (Chromium emulation만)
 
-## 13. Premium 시안 (RPL-592 개선 라운드)
+## 13. Premium 시안 (개선 라운드)
 
-> 상태: 시각 디자인 승인(Owner, 2026-12-22, RPL-592). 발송 승인은 아님. 실제 수신 확인 NOT_RUN. 아래 "Visual Slot" 항목은 그래픽 라운드에서 제거되었다(이력으로만 남김).
+> 상태: 시각 디자인 승인(Owner, 2026-12-22). 발송 승인은 아님. 실제 수신 확인 NOT_RUN. 아래 "Visual Slot" 항목은 그래픽 라운드에서 제거되었다(이력으로만 남김).
 
 ### 13-A. Premium 그래픽 라운드 (현재 구현)
 
@@ -307,5 +307,5 @@
 | 이미지 제공 방식 | 현재 발송 입력에 HTML·첨부 없음(cid 방식 미정) | — | 미정 |
 
 - 시각 승인(Owner 2026-12-22)은 시각 디자인 승인이다. 발송, 인증 정책, 운영 활성화 승인이 아니다.
-- 실제 메일 앱 검증: NOT_RUN(RPL-581에서 추적).
-- 담당: 인증 정책 Identity, 발송 RPL-581, 베타 발송 RPL-464(도메인 RPL-426).
+- 실제 메일 앱 검증: NOT_RUN(발송 작업에서 추적).
+- 담당: 인증 정책 Identity, 발송 Notification, 베타 발송(도메인 포함)은 별도 작업.

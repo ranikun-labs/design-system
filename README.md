@@ -4,11 +4,11 @@ Ranikun Labs 제품이 함께 쓰는 **디자인 계약의 정본 저장소**입
 현재 정본은 **Ranikun Labs Design Foundation v1.1.8**입니다(`VERSION`, 2026-12-08). v1.0.0(2026-11-24 Owner 확정)에 v1.1 규칙 층 `docs/rules/`와 움직임 시간 토큰 3개를 더한 판입니다.
 
 - **정본 위치 결정:** 이 저장소를 Git 정본 위치로 정한 것은 Owner 결정입니다.
-  - 근거: Jira RPL-148, CreateRequestId `DS-CREATE-20261124-01`, Owner 승인 2026-11-24
+  - 근거: Owner 승인 2026-11-24
   - 원본에서 이 결정은 Owner 결정 항목으로 남아 있었습니다(`docs/10-followups.md` FD-4, `AI_START_HERE.md` §9).
 - **원본 보존:** 아래 등록용 관리 파일을 뺀 모든 파일은 `ranikun-ds-v1.0.0.zip`의 원본 구조와 내용을 그대로 옮긴 것입니다. v1.1.0에서 바뀐 원본 파일(`AI_START_HERE.md`, `VERSION`, `CHANGELOG.md`, `docs/02`·`docs/04`, `tokens/foundation.tokens.json`·`tokens/README.md`, `preview/tokens.css`, `verification/` 일부)은 `CHANGELOG.md` v1.1.0에 적었습니다.
   - ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
-  - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet` (233개 파일: v1.0.0 원본 215개 + `docs/rules/` 12개(v1.1.0에서 11개, v1.1.8에서 `decoration.md` 1개 추가) + v1.1.3에서 넣은 1440 증거 3개 + RPL-463 대비 예외 목록 `verification/contrast-exceptions.json` 1개 + RPL-456 장식 승인 목록 `verification/decoration-assets.json`과 빈 상태 장식 허용 fixture `preview/screens/fin-home-empty-decor-light.html` 2개)
+  - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet` (233개 파일: v1.0.0 원본 215개 + `docs/rules/` 12개(v1.1.0에서 11개, v1.1.8에서 `decoration.md` 1개 추가) + v1.1.3에서 넣은 1440 증거 3개 + 대비 예외 목록 `verification/contrast-exceptions.json` 1개 + 장식 승인 목록 `verification/decoration-assets.json`과 빈 상태 장식 허용 fixture `preview/screens/fin-home-empty-decor-light.html` 2개)
 - **등록용 관리 파일 (원본 밖):** `README.md`, `products.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`
 - **종료 게이트 (별도 추적):** v1.0.0 원격 태그 푸시는 아직 HTTP 403으로 막혀 있습니다 [Owner 제공]. 이 게이트는 원본 검증과 분리해 따로 추적합니다.
 - **구현 패키지 (원본 밖):** `packages/react-ui/`, 검증용 `fixtures/`·`scripts/`, CI `.github/workflows/`, workspace 설정 `package.json`·`pnpm-workspace.yaml`·`pnpm-lock.yaml`·`.gitignore`
@@ -38,7 +38,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 ## 책임 분리
 
-아래 표는 Jira RPL-148 설명의 "책임 분리" 표(2026-11-24 Owner 지시로 갱신된 판)에서 가져왔습니다. 원본 ZIP에는 없는 정보입니다.
+아래 표는 내부 업무 기록의 "책임 분리" 표(2026-11-24 Owner 지시로 갱신된 판)에서 가져왔습니다. 원본 ZIP에는 없는 정보입니다.
 
 | 저장소 | 책임 |
 |---|---|
@@ -48,7 +48,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 | ai-instructions | 개인 정책과 AI 지시문. 디자인 계약은 이 저장소의 `AI_START_HERE.md`를 링크로만 참조합니다(복제 금지) |
 | 제품 (finance-harness-fe, carelog-fe 등) | 제품 요구, 업무 의미, 화면 동작. 이 정본은 소비만 합니다 |
 
-- **시안을 공개하는 기준(Owner 결정 2026-12-23):** 제품 저장소의 공개 여부만으로 정하지 않고 시안의 내용으로 판단합니다. 제안·미출시·실험 상태를 분명히 표시하고, 합성 데이터만 씁니다. 실제 고객 정보, Secret, 내부 계약, 미공개 사업 전략, 보안상 민감한 정보는 넣지 않습니다. 미출시 기능의 공개가 제품 전략에 영향을 주면 Owner가 따로 결정합니다.
+- **시안을 공개하는 기준(Owner 결정 2026-12-23):** 제품 저장소의 공개 여부만으로 정하지 않고 시안의 내용으로 판단합니다. 제안·미출시·실험 상태를 분명히 표시하고, 합성 데이터만 씁니다. 실제 고객 정보, Secret, 내부 계약, 미공개 사업 전략, 보안상 민감한 정보는 넣지 않습니다. 미출시 기능의 공개가 제품 전략에 영향을 주면 Owner가 따로 결정합니다. 내부 업무 번호와 내부 문서 번호는 적지 않고 판단 이유와 공개 PR을 적습니다.
 - 이 저장소는 제품 화면을 갖지 않습니다. 인증, API Client, 상태 관리, 도메인 로직, 인프라 설정도 소유하지 않습니다.
 - 디자인 계약 정본은 복제하지 말고 링크로 참조하세요.
 - 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). main 소스는 0.4.0이며 아직 게시하지 않았습니다. 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
@@ -77,7 +77,7 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 ## 게시본(캔버스) 링크
 
-- 원본 문서 4곳에 Claude 캔버스(Design System 게시본) 링크가 있었습니다. 공개 전환을 위해 현재 파일에서는 이 링크를 "비공개 정본 참조"로 대체했습니다(RPL-519 #57). 이전 값은 Git 이력에 남아 있습니다.
+- 원본 문서 4곳에 Claude 캔버스(Design System 게시본) 링크가 있었습니다. 공개 전환을 위해 현재 파일에서는 이 링크를 "비공개 정본 참조"로 대체했습니다(#57). 이전 값은 Git 이력에 남아 있습니다.
   - `handoff/APPLY_RESULT_v1.0.0.md:5`
   - `handoff/archive/SOL_REVIEW_before-rc1.md:89`
   - `prompts/sonnet-apply.md:7`

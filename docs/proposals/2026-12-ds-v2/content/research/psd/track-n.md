@@ -13,7 +13,7 @@ Track N 조사 결과 (읽기 전용, 한국어). 쓰기·설치·git 상태 변
 |---|---|---|---|
 | L1 | `oh-my-ai/skills/research/SKILL.md` (+`references/delegation.md`, `references/research-procedure.md`) | 전문 읽음 | 근거 기반 조사·비교·추천. 입력은 결정 대상·제약·청중, 출력은 결론 우선 한국어 보고. 읽기 전용. 제품 기획 조사 절차에 바로 쓸 수 있음. 분석 위임 기준(L39)과 독립 검수 금지(L47) 명시 |
 | L2 | `oh-my-ai/skills/senior/SKILL.md` | 전문 읽음 (references 없음) | Preflight·Review·Delta·Prompt Preflight 4모드. 판정 READY/CHANGES_REQUIRED/BLOCKED(L27), 심각도 4단계와 MAJOR 4조건(L62–70), Prompt Preflight 8항목 체크리스트(L40–48). 제품 계획 검토에 재사용 가능. 설계 역량용 템플릿은 없음 |
-| L3 | `oh-my-ai/skills/dev-main-flow/SKILL.md` | 전문 읽음 | 개발 착수·재개 진입. 모든 명시 실행 종료 시 F1 필수(L19). 상위 Jira RPL-113(진입)·RPL-120(F4)·RPL-119(F1). 계획 단계 결과의 인계 지점 |
+| L3 | `oh-my-ai/skills/dev-main-flow/SKILL.md` | 전문 읽음 | 개발 착수·재개 진입. 모든 명시 실행 종료 시 F1 필수(L19). 계획 단계 결과의 인계 지점 |
 | L4 | `oh-my-ai/skills/adaptive-goal-closure/SKILL.md` | 설명만 읽음(frontmatter) | F4 명시 전용. 본문 미확인 |
 | L5 | `oh-my-ai/skills/f1/SKILL.md` | 전문 읽음 | 개발 결과 정식 보고 형식. 일반 설계·연구 답에는 강제하지 않음(L11, L15) |
 | L6 | `oh-my-ai/skills/project-context/SKILL.md` | 전문 읽음 | `docs/context/<도메인>/<서비스>.md` 결정 로그·체크포인트. 사용자 확인 전 저장 금지. Knowledge 축적의 사실상 유일한 자산 |

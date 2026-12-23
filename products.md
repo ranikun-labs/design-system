@@ -29,7 +29,7 @@
 - **Carelog Teal 확정(2026-12-09, Owner):** 브랜드 Teal이 확정됐습니다. 근거는 canon `carelog-architecture` `4e777ac`의 `contracts/carelog-brand-color.md`(PR #14)이고, 구현 기준은 carelog-fe dev `606d3be`입니다. carelog-fe main은 근거로 쓰지 않습니다.
   - 사용 제약: 연한 Teal 면(`brand.subtle`) 위 글자는 `brand.deep`만 씁니다. `brand.strong` 글자를 `brand.subtle` 위에 올리는 것은 금지입니다(라이트 4.46:1).
   - 다크 기본 버튼은 배경 `#3cb7ab`(`brand.strong`)과 글자 `#0b1220`(`brand.on-strong`)만 씁니다.
-  - design-system 검사는 이 조합의 토큰 대비 미달을 `verification/contrast-exceptions.json` 예외로 추적합니다(RPL-463, RPL-468). 제품이 금지 조합을 실제로 쓰지 않는지는 Carelog 렌더 실측이 담당합니다.
+  - design-system 검사는 이 조합의 토큰 대비 미달을 `verification/contrast-exceptions.json` 예외로 추적합니다. 제품이 금지 조합을 실제로 쓰지 않는지는 Carelog 렌더 실측이 담당합니다.
 - **Carelog 확인 범위(2026-11-24):** dev `963f173`(PR #37 병합, 2026-11-24)의 `src/styles/globals.css` 머리 주석에 "Foundation v1.0.0 — Carelog (Light/Dark · Compact · brand.carelog Teal)"이 적혀 있는 것까지만 확인했습니다. 값 대조는 NOT_RUN입니다. main(`c4d67d49`)에는 아직 병합되지 않았습니다.
 - **Finance 확인 범위:** `globals.css` 머리 주석에 "Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있는 것까지만 확인했습니다. 토큰 값 대조는 2026-12-08까지 NOT_RUN이었습니다(2026-12-22 결과는 위 "토큰 차이 검사").
 - **Finance 이후 커밋:** dev는 `7dd9590` 뒤로 진행됐습니다(확인 시점 HEAD `fda50a6`, PR #52 병합).
@@ -79,4 +79,4 @@ Finance F3 작업에서 나온 후보입니다 [Owner 제공]. 실제 제품에�
 
 ## Owner 결정이 남은 항목
 
-- 없음. Registry와 `AI_START_HERE.md` 책임은 RPL-148에서 정리됐습니다(2026-11-24).
+- 없음. Registry와 `AI_START_HERE.md` 책임은 정리됐습니다(2026-11-24).

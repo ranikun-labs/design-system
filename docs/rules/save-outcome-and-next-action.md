@@ -185,7 +185,7 @@ Carelog에서 확인한 사실(Main 대조, eab5a93):
 | 2 | Finance는 "쓰기 성공 후 재조회 실패"를 별도 표현하지 않음 | 현재 흐름(성공 즉시 상세 이동)에서는 문제없음 | 목록에서 바로 갱신하는 화면이 생기면 §3.4 적용 |
 | 3 | Carelog 재조회 재시도의 쓰기 0회 단언 없음 | 부분 결과 표시와 create 1회는 시험되지만, "다시 불러오기" 뒤 쓰기 요청 수는 단언되지 않음(Main 대조, eab5a93) | 제품 FE 레인 후보: 재시도 테스트에 create 호출 수 단언 추가 |
 | 5 | **Carelog 생성 409 안내(Owner 2026-12-07, §3.6.1 정본):** 자동 재전송 없음·키 폐기·다음 제출 때 새 키는 §3.6.1과 일치(`src/integrations/carelog/idempotency.ts:24-27,48-60`, `errorMapping.ts:43`). 다만 확인 창 없이 "최신 일정 상태와 충돌했어요. 화면을 새로 확인해 주세요."(ko.ts:195)만 안내 — §3.6.1의 "이전 요청이 이미 저장됐을 수 있음"·"새 요청 시작 확인"과 다름 | 사용자가 이전 요청 저장 여부를 모른 채 다시 제출할 수 있음 | Carelog 레인 후보(기록만) |
-| 6 | Carelog 네트워크 결과 모름 문구 "다시 저장하면 두 번 저장될 수 있어요"(ko.ts:194-200) | 같은 키 재시도(#73)와 맞지 않음 | Jira RPL-345 후속(기록만) |
+| 6 | Carelog 네트워크 결과 모름 문구 "다시 저장하면 두 번 저장될 수 있어요"(ko.ts:194-200) | 같은 키 재시도(#73)와 맞지 않음 | 제품 후속(기록만) |
 | 4 | Carelog 실패 단정 문구 "저장되지 않았습니다"(carelog-fe `src/i18n/messages/ko.ts:188-189`, carelog-fe `1de2e03` 확인됨(독립 Delta 검토)) | 결과를 확정할 수 없는 경우에도 실패로 단정하면 §3.6 위반 | **수정 진행 중(Codex)**: carelog-fe PR #69에서 결과 미확인 문구로 수정 중(미병합), head 확인 대기 |
 
 ## 7. 후속 범위와 의존성
@@ -211,7 +211,7 @@ Carelog에서 확인한 사실(Main 대조, eab5a93):
 | §3.2 진행 중 중복 제출 제한 | `JournalNewPage.tsx`의 진행 플래그·버튼 비활성, 같은 payload 같은 키(`d4e066b`, 이 세션 확인) | 같은 본문이면 같은 키로 사용자 재제출, 자동 재시도 없음(`idempotency.ts:48-61`, `httpClient.ts`에 retry 없음) (Main 대조, carelog-fe dev `8bd0f1d`) |
 | §3.3 저장 확인 = 201 + 식별자 | `HttpJournalCreatePort.ts`(201만 성공, 그 밖 2xx는 `invalid_result`) | 이번 대조 범위 밖(NOT_RUN) |
 | §3.4 쓰기 성공 후 재조회 실패 | 해당 없음(성공 즉시 상세 이동, §6 차이 2) | `CustomerDetailRecovery.integration.test.tsx`(Main 대조 `eab5a93`) |
-| §3.5 4xx 거절 = 저장 안 됨 | 409는 확정 실패(키 폐기, `idempotency.ts:24-27`, `errorMapping.ts:43`). 404는 확정 아님으로 키 유지(RPL-255 D11과 일치, `errorMapping.ts:42-48`) (Main 대조, carelog-fe dev `8bd0f1d`) |
+| §3.5 4xx 거절 = 저장 안 됨 | 409는 확정 실패(키 폐기, `idempotency.ts:24-27`, `errorMapping.ts:43`). 404는 확정 아님으로 키 유지(이미 삭제됨 문구 결정 D11과 일치, `errorMapping.ts:42-48`) (Main 대조, carelog-fe dev `8bd0f1d`) |
 | §3.6 결과 미확인(5xx·네트워크·비정상 2xx), 같은 키 재시도 | 5xx `save_unconfirmed`(`:63-65`), 네트워크 `network_error`, 키 유지(`JournalNewPage.tsx`) — `9880b7e`/`d4e066b` | 5xx·네트워크·404 확정 아님 → 같은 본문 같은 키, 사용자 재제출만(`idempotency.ts:48-61`, `errorMapping.ts:42-48,79-87`, ko.ts:194-200) (Main 대조, carelog-fe dev `8bd0f1d`). 문구 불일치는 §6 차이 6 |
 | §3.6 수정·삭제·복구 재시도 | 수정 409 → 다시 읽기(`journalEdit.conflict`), 삭제·복구 불명확 → "최신 기록 다시 읽기"(`journalEdit.lifecycleFailed`, ko.ts:27) | 해당 확인 대기 |
 | §3.6.1 생성 충돌(409) | `idempotency_conflict` → "새 요청 시작" 확인(`newSubmissionConfirm`) | 자동 재전송 없음·다음 제출 때 새 키(일치). 확인 창 없이 충돌 문구만(ko.ts:195) → §6 차이 5 (Main 대조, carelog-fe dev `8bd0f1d`) |

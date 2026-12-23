@@ -6,7 +6,7 @@
 | 파일 | 내용 |
 |---|---|
 | foundation.tokens.json | Primitive: palette, space, radius, size, font, shadow, motion(v1.1.0: `motion.duration.short`·`medium`·`long` = 120·200·280ms, 쓰임새는 `docs/rules/motion.md`. 이징은 토큰 아님, 키워드 유지) |
-| semantic.light.tokens.json / semantic.dark.tokens.json | 모드별 의미 색(모든 제품 공통, 브랜드를 참조하지 않음). RPL-498: 장식 시트 전용 `color.decor.sheet.back\|mid\|front` 3개 추가(`docs/rules/decoration.md` §3) |
+| semantic.light.tokens.json / semantic.dark.tokens.json | 모드별 의미 색(모든 제품 공통, 브랜드를 참조하지 않음). 장식 시트 전용 `color.decor.sheet.back\|mid\|front` 3개 추가(`docs/rules/decoration.md` §3) |
 | brand.finance.{light,dark}.tokens.json | Finance 브랜드 4개 + focus |
 | brand.carelog-a.{light,dark}.tokens.json | Carelog A(현행 청색) 비교안 |
 | brand.carelog-b.{light,dark}.tokens.json | Carelog B(Teal) 비교안 |

@@ -1,4 +1,4 @@
-# Pilot 결과 (RPL-148) — Mock 데이터 · Dev AI 후보는 미승인 · 제품 적용 아님
+# Pilot 결과 — Mock 데이터 · Dev AI 후보는 미승인 · 제품 적용 아님
 
 공통 React UI(`@ranikun-labs/react-ui`)에 Theme 5종을 입혀 본 Pilot이다. 모든 데이터는 예시다. 병합은 Owner Gate.
 

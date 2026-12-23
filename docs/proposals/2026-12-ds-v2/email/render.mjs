@@ -177,7 +177,7 @@ function titleHtml(text) {
   return `<tr><td class="rl-pad" style="padding:28px 32px 0 32px;"><h1 class="rl-title" style="margin:0;font-family:${FONT};font-size:22px;line-height:30px;font-weight:700;letter-spacing:-0.44px;color:#191f28;word-break:keep-all;overflow-wrap:anywhere;">${meaningBreakHtml(text)}</h1></td></tr>`;
 }
 
-// premium 그래픽 행 (RPL-592 개선). 이미지는 호출자가 준 artSrc(cid 또는 허용 호스트 https)만 쓴다.
+// premium 그래픽 행 (개선). 이미지는 호출자가 준 artSrc(cid 또는 허용 호스트 https)만 쓴다.
 // 장식 이미지라 alt="". 의미는 제목·본문 텍스트가 전달한다.
 // 차단 시 빈 색 배너가 남지 않도록 셀 배경·img 높이 속성·고정 높이를 두지 않는다. 높이는 이미지 비율로만 정해진다.
 // width(600)는 Outlook 폭 유지용으로 남긴다.

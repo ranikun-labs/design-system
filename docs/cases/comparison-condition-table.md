@@ -20,4 +20,4 @@
 - 제외 조건: 규칙 위반 판정(검수 모드는 규칙 기준으로 판정).
 - 관련 규범: 없음(평가 방법).
 - 승격 조건: Carelog Pilot 비교에서 실제로 쓰고, 판정이 바뀐 사례가 1건 이상 나오면 Use Case로 보강.
-- Jira·Git HEAD: RPL-146. design-system 기준 `82fd3c0`.
+- Git HEAD: design-system 기준 `82fd3c0`.

@@ -2,7 +2,7 @@
   "name": "ds-v2-pilot",
   "version": "0.0.0",
   "private": true,
-  "description": "RPL-148 Pilot: shared react-ui + product Themes. Mock data only. Not a product app.",
+  "description": "Pilot: shared react-ui + product Themes. Mock data only. Not a product app.",
   "type": "module",
   "scripts": {
     "build": "pnpm --filter @ranikun-labs/react-ui build && tsc --noEmit && vite build",

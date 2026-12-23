@@ -144,7 +144,7 @@
 | M5 | 알림 | §1.6~§1.8을 따름(여기서 다시 정하지 않음) | §1.1 알림 200/120 | §1.2 |
 
 - 근거(제품 적용): Carelog dev `8bd0f1d` — M3는 **인라인 패널**(`MotionPanel`: opacity + 짧은 translateY 8px, 덮개 없음), M4는 `ConfirmDialog`(주석 "창 opacity·작은 이동, scale 없음"). 둘 다 `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`(`motion.ts`, Main 확인). **바텀시트 + 덮개 형태는 제품 미적용** → §9 계획.
-- 감소 모드: 충족 (carelog-fe dev `3c052d6`, RPL-367: fade 분기 120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN.
+- 감소 모드: 충족 (carelog-fe dev `3c052d6`: fade 분기 120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN.
 - 근거(관찰): Owner 2026-12-07 "280/200 동작과 감소 모드 fade 좋아요"(§7).
 - Finance: 공통 `Dialog`(`src/components/ui/dialog.tsx`)에 전환 미적용(`151de2c`). 제품 후속.
 - `[테스트]` 대상 요소의 `getAnimations()`에서 등장 280·퇴장 200, 이징 `ease-out`/`ease-in`. `reducedMotion: 'reduce'`에서 transform 변화 없음·duration ≤ 120.
@@ -161,7 +161,7 @@
 - 근거(제품 적용): Carelog #81, dev `a29600e` — `RouteEnterMotion.tsx`, `routeEnterVariant.ts`, `AdaptiveHost.tsx`(Main 확인). Main 실측: 앞 200, 뒤 120, 탭 200, 감소 모드 전부 120 fade. 이징 키워드는 실측하지 않음(NOT_RUN).
 - 근거(관찰): Owner 2026-12-08 "자연스러워요".
 - Finance: **미적용**(화면 이동 전환 없음).
-- **알려진 한계(MINOR):** Carelog 첫 진입 때 뒤로 애니메이션이 나옴. 제품 후속 **RPL-378**.
+- **알려진 한계(MINOR):** Carelog 첫 진입 때 뒤로 애니메이션이 나옴. 제품 후속으로 남아 있어.
 - `[테스트]` 브라우저 단언은 NOT_RUN.
 
 ### 1.11 불러오는 화면의 배치 (뼈대 화면, Owner 승인 2026-12-23)
@@ -178,7 +178,7 @@
 
 ### 1.12 화면 쓰임새: 업무 화면과 소개 화면
 
-> main에 병합된 때부터 정식이야(승격 조건: Owner 병합 승인, RPL-576). 병합 전 브랜치에서는 규범이 아니야. 제품 적용 확인은 NOT_RUN.
+> main에 병합된 때부터 정식이야(승격 조건: Owner 병합 승인). 병합 전 브랜치에서는 규범이 아니야. 제품 적용 확인은 NOT_RUN.
 
 | 쓰임새 | 어떤 화면 | 움직임 |
 |---|---|---|
@@ -371,16 +371,16 @@ C3 위반 3건:
   - 근거 영상: Carelog dev `8bd0f1d`에서 375(일반·감소 모드)·1440 폭으로 저장 성공·네트워크 실패·서버 실패를 녹화(Main 준비)
 - 반영된 Owner 확정 항목: 주의 강조 감쇠 1회·배경색만·2초 이하(§1.5), 잠깐 뜨는 알림은 본문을 밀지 않음(§1.6), 떠 있는 알림에 `shadow.overlay` 사용·반전 배경 없음·넓은 화면 최대 폭 360(§1.8), 시간 값 토큰화는 승격 때 결정(아래), 본문 위치 `docs/rules/motion.md`(§6.1).
 - **시간 값 토큰화(Owner 결정 2026-12-07):** v1.1.0 릴리스 때 `120`·`200`·`280` 세 값을 토큰으로 추가. 이징은 키워드(`ease-out`/`ease-in`) 유지.
-- **토큰화 완료(v1.1.0, 2026-12-08, RPL-391):** `tokens/foundation.tokens.json` `motion.duration.short`(120ms)·`motion.duration.medium`(200ms)·`motion.duration.long`(280ms), `$type: duration`. 미리보기 `preview/tokens.css` `--motion-duration-short|medium|long`, `verification/check.py`가 값 대조. 이징 토큰은 만들지 않았어. 제품 코드(Carelog `MOTION_ENTER_MS`/`MOTION_EXIT_MS` 등)를 토큰으로 옮기는 일은 각 제품 후속이야.
+- **토큰화 완료(v1.1.0, 2026-12-08):** `tokens/foundation.tokens.json` `motion.duration.short`(120ms)·`motion.duration.medium`(200ms)·`motion.duration.long`(280ms), `$type: duration`. 미리보기 `preview/tokens.css` `--motion-duration-short|medium|long`, `verification/check.py`가 값 대조. 이징 토큰은 만들지 않았어. 제품 코드(Carelog `MOTION_ENTER_MS`/`MOTION_EXIT_MS` 등)를 토큰으로 옮기는 일은 각 제품 후속이야.
 
 ## 8. 구현 근거
 
 | 규칙 | Finance | Carelog (Main 대조, carelog-fe dev `8bd0f1d`) |
 |---|---|---|
 | §1.1 알림 200/120 | 해당 없음(잠깐 뜨는 알림 없음) | `EventSavedNotice.tsx` 등장 200ms `ease-out`(8px 상승)·퇴장 120ms `ease-in`, 표시 6초 |
-| §1.1·§1.9 패널·확인창 280/200 | 공통 `Dialog`에 전환 없음(`151de2c` `dialog.tsx`, 검수 확인) — 미적용 | `MotionPanel`(인라인 패널, 덮개 없음)·`ConfirmDialog` 280/200(`motion.ts` `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`). 감소 모드 fade는 120ms 충족 (carelog-fe dev `3c052d6`, RPL-367: fade 분기 120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN |
+| §1.1·§1.9 패널·확인창 280/200 | 공통 `Dialog`에 전환 없음(`151de2c` `dialog.tsx`, 검수 확인) — 미적용 | `MotionPanel`(인라인 패널, 덮개 없음)·`ConfirmDialog` 280/200(`motion.ts` `MOTION_ENTER_MS=280`, `MOTION_EXIT_MS=200`). 감소 모드 fade는 120ms 충족 (carelog-fe dev `3c052d6`: fade 분기 120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN |
 | §1.1 색·눌림 120(전역 기본값 1곳) | `transition-colors` 기본 150ms 사용(`button.tsx:25` 등) — 미적용 | NOT_RUN |
-| §1.2 감소 모드 | 로딩 깜빡임 `motion-safe:`(#86, `151de2c` 확인) | 알림 fade만(JS 분기 `EventSavedNotice.tsx:170-178`, `globals.css:509-546`). 퇴장 fade 120ms **충족**. 등장 fade 120ms 충족 (carelog-fe dev `3c052d6`, RPL-367: 감소 모드 등장 200→120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN |
+| §1.2 감소 모드 | 로딩 깜빡임 `motion-safe:`(#86, `151de2c` 확인) | 알림 fade만(JS 분기 `EventSavedNotice.tsx:170-178`, `globals.css:509-546`). 퇴장 fade 120ms **충족**. 등장 fade 120ms 충족 (carelog-fe dev `3c052d6`: 감소 모드 등장 200→120ms, 코드·단위 테스트 기준). 런타임 실측 NOT_RUN |
 | §1.3 `transition-all` 0 | 0건(`151de2c`, 이 세션) | 0건(`1de2e03`, 2026-12-03 독립 Delta 검토). `8bd0f1d` 재확인 NOT_RUN |
 | §1.5 주의 강조 감쇠 | 해당 없음 | 1.6초 강조(`globals.css:427`, `SchedulePage.tsx:283-285`, `1de2e03`) |
 | §1.6 알림 본문 밀지 않음 | 해당 없음 | `EventSavedNotice.tsx`(떠 있는 알림) |

@@ -21,7 +21,7 @@
 | 스크린샷 비교 | 부분: preview/shoot.js 캡처·측정만, 기준 비교 없음 |
 | 직접값 lint | 있음, DS 시안 대상만 (check.py task3) |
 | 대비 자동 검사 | 있음, 토큰 행렬·시안 대상만 (check.py task2) |
-| 토큰 Drift (RPL-454) | 검색 범위에서 미발견, README:66 "계획" |
+| 토큰 Drift | 검색 범위에서 미발견, README:66 "계획" |
 → 신규 도구 구현이 아니라 기존 check.py·shoot.js의 대상을 제품 빌드로 넓히는 것이 1순위 후보.
 
 ## 4. 내부 계획(공개본에서 분리)
@@ -33,9 +33,9 @@
 
 ## 6. 부수 Finding (후속 티켓 후보)
 - react-ui 게시 상태 문서 불일치(PUBLISHING.md vs README·CHANGELOG·products.md·RPF AI_START_HERE)
-- RPL-291 문자열이 저장소 어디에도 없음 → Jira 본문 확인 필요(UNKNOWN)
+- 비활성 대비 작업의 업무 번호가 저장소 어디에도 없음 → 업무 기록 본문 확인 필요(UNKNOWN)
 
 ## 7. 내부 계획(공개본에서 분리)
 
 ## 8. 미확인
-RPL-291·RPL-454 Jira 본문, react-ui 레지스트리 상태, run-gate.sh 전체 실행, Confluence·Jira 내 역량 확장 문서 검색.
+비활성 대비·값 차이 검사의 업무 기록 본문, react-ui 레지스트리 상태, run-gate.sh 전체 실행, Confluence·Jira 내 역량 확장 문서 검색.

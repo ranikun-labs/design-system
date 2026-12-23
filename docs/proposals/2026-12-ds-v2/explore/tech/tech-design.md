@@ -6,7 +6,7 @@
 
 ## 0. 결론 (30초)
 
-- **값 차이 검사(RPL-454)는 재정의가 필요하다.** 기준이 `tokens-baseline.json`(해시 지문)이라 "기대값 맵" 설계와 다르다. "매핑 계약 부재"는 기술 선행 조건이다.
+- **값 차이 검사는 재정의가 필요하다.** 기준이 `tokens-baseline.json`(해시 지문)이라 "기대값 맵" 설계와 다르다. "매핑 계약 부재"는 기술 선행 조건이다.
 - **Dev AI 파랑 `#3182f6`은 사실상 Toss 팔레트 리터럴이다**(`#191f28`, `#8b95a1`, `#4e5968`, `#f04452`와 같은 묶음). "Toss 색 복제 금지" 원칙과 부딪힌다. 단 현재 라우트는 전부 `.beta-landing` 안이라 화면에는 **녹색 `#216247`이 이미 `--primary`로 덮어쓴다**(dev 53c744c). 파랑은 Portal·미라우팅 Starter 페이지에서만 남을 수 있다 [추정].
 - **react-ui 0.1.0 Card는 Dev AI에서 그대로 못 쓴다.** `rounded-card`, `bg-inset`, `type-content-title` 등 Foundation 유틸리티를 각 제품 `globals.css`가 정의해야 하는데 Finance·Carelog만 정의한다. Dev AI Card는 border+shadow-sm로 Foundation 규칙(테두리·그림자 없음)과도 다르다.
 - **Theme 매핑 계약이 없다.** design-system에 `brand.devai.*` 토큰 파일이 없다(finance, carelog-a/b만). 계약 정의가 Drift 검사보다 먼저다(§1).
@@ -18,16 +18,16 @@ U1~U3은 내부 계획이라 공개본에서 분리했다.
 | # | 이전 UNKNOWN | 결과 | 근거 |
 |---|---|---|---|
 | U4 | Confluence 4~5 페이지 현재 내용 | **해소** — §6 표 | getConfluenceContent outline |
-| U5 | 디자인 시스템 전용 Confluence 페이지 | **해소: 없음.** 제목·본문 검색 31건 중 전용 페이지 없음(RLAB 스페이스 단일). 관련 본문은 42500098, 36470785 §05, 51347457 §8, 45481985 등에 흩어져 있음 | searchConfluence CQL 2종 |
+| U5 | 디자인 시스템 전용 Confluence 페이지 | **해소: 없음.** 제목·본문 검색 31건 중 전용 페이지 없음. 관련 본문은 여러 내부 문서에 흩어져 있음 | searchConfluence CQL 2종 |
 | U6 | RPF 현황 | **해소** — main `c0aa5db`(2026-11-25), Starter 템플릿(Button·Badge·Card 사본, Theme 코드 **없음**, CODEOWNERS 없음, CI 1개 `pr-verify.yml`). Theme 런타임은 설계 문서만 | RPF origin/main |
 | U7 | Dev AI 색 출처 | **해소** — §2 | oh-my-ai-fe@53c744c |
 | U8 | react-ui 소유권·Card 의존 | **해소** — §3 | design-system@feadbae |
 | U9 | Skill·Validator 위치 | **해소** — §4 | oh-my-ai@1c1feb9 |
 | U10 | Foundation 금지 표현 원문 | **해소** — §5 | design-system@feadbae |
-| U11 | PNG·HTML 첨부 가능 | **부분 해소** — 도구는 존재(`createConfluenceAttachment`, `listConfluenceAttachments`, `createArtifactsUpload`/`publishArtifact`). 54427649의 첨부 0건. **실행 안 함(쓰기 금지)** | discover, executeRead |
-| 남음 | Confluence 5개 페이지 각 부모 중 54427649 외 4개의 부모, 페이지 권한·승인 절차 | UNKNOWN | 54427649만 조회(부모: Dev AI Goal-driven Agent Harness 52658177) |
-| 남음 | design-system GitHub 브랜치 보호·필수 체크(RPL-499) 실제 값, CODEOWNERS 부재의 의미 | UNKNOWN(API 미조회). 로컬 트리에는 CODEOWNERS 없음 | |
-| 남음 | `@ranikun-labs/react-ui` 실제 게시 여부 | 0.1.0은 Finance·Carelog `package.json`에 고정 소비 중. 게시본 직접 조회 NOT_RUN. RPL-165 완료 조건(인증 설치·배포·Smoke)은 NOT_RUN | RPL-165 코멘트 11594 |
+| U11 | PNG·HTML 첨부 가능 | **부분 해소** — 도구는 존재(`createConfluenceAttachment`, `listConfluenceAttachments`, `createArtifactsUpload`/`publishArtifact`). 대상 페이지의 첨부 0건. **실행 안 함(쓰기 금지)** | discover, executeRead |
+| 남음 | Confluence 5개 페이지 중 4개의 부모, 페이지 권한·승인 절차 | UNKNOWN | 한 페이지만 조회 |
+| 남음 | design-system GitHub 브랜치 보호·필수 체크 실제 값, CODEOWNERS 부재의 의미 | UNKNOWN(API 미조회). 로컬 트리에는 CODEOWNERS 없음 | |
+| 남음 | `@ranikun-labs/react-ui` 실제 게시 여부 | 0.1.0은 Finance·Carelog `package.json`에 고정 소비 중. 게시본 직접 조회 NOT_RUN. 제품 소비 완료 조건(인증 설치·배포·Smoke)은 NOT_RUN | 내부 기록 |
 | 남음 | DTCG 2025.10 형식·Style Dictionary 지원 | NOT_VERIFIED(이전과 동일) | |
 | 남음 | 제품 앱 실제 렌더 비교 | NOT_RUN(이 작업은 읽기 전용) | |
 
@@ -52,7 +52,7 @@ U1~U3은 내부 계획이라 공개본에서 분리했다.
 **RPF** `origin/main` `c0aa5db`(2026-11-25): Vite+React Starter. `components/ui/{badge,button,card}.tsx`(사본), `styles/globals.css`, `docs/conventions/theme-runtime-design.md`(설계만, 구현 없음), `docs/golden-path/2026-11-assessment.md`, CI `pr-verify.yml`. 소비: Dev AI `oh-my-ai-fe`가 Starter에서 시작한 흔적(`components/ui`, 같은 `theme-runtime-design.md`)이 있다. 제품이 RPF를 의존성으로 가져오는 것이 아니라 **복사 출발점**이다 [추정: package 의존 없음].
 
 **react-ui** `design-system@feadbae`(main) `packages/react-ui`: `0.1.0`, Card 6종 + `cn` + `source.css`(@source 한 줄), 기준 Foundation v1.0.0, 레지스트리 `npm.pkg.github.com`, peer react ^19.2. CI `react-ui.yml`, `react-ui-publish.yml`. dev(`a36a8b2`)는 main의 조상(main이 앞섬).
-- **소유권:** 파일 소유는 design-system(RPL-148 책임표: "토큰·규범·QA, 공통 React UI 구현체/패키지"). **CODEOWNERS 없음**(두 저장소 모두). 소유는 문서상 합의이지 강제가 아니다.
+- **소유권:** 파일 소유는 design-system(README 책임표: "토큰·규범·QA, 공통 React UI 구현체/패키지"). **CODEOWNERS 없음**(두 저장소 모두). 소유는 문서상 합의이지 강제가 아니다.
 - **소비:** Finance `package.json:39` `"@ranikun-labs/react-ui": "0.1.0"`(`JournalDetailPage.tsx` 등), Carelog `package.json:38`(`components/ui/card.tsx`). Dev AI 소비 **없음**.
 - **Card가 Finance 전용 클래스에 의존하는가:** Finance 전용은 아니다. 코드는 Finance `card.tsx` 본문 그대로(`card.tsx:1` upstream 주석)이고 쓰는 클래스(`rounded-card`, `rounded-inset`, `bg-inset`, `type-content-title`, `type-supporting`, `text-text-secondary`)는 **Foundation 이름**이다. 그러나 이 유틸리티는 제품 `globals.css`가 정의해야 한다. Finance(`globals.css:167,198,244`)와 Carelog(`:238,246`)는 정의, **Dev AI는 `rounded-card`·`bg-inset`·`type-*` 모두 없음.** → "제품 이름 비의존"은 만족, "Theme 변수 계약 선행"은 불만족.
 - Dev AI 로컬 Card(`components/ui/card.tsx`): `border-border rounded-lg border shadow-sm` — Foundation 규칙과 반대.
@@ -61,11 +61,11 @@ U1~U3은 내부 계획이라 공개본에서 분리했다.
 
 | 항목 | 위치 | 비고 |
 |---|---|---|
-| Design Skill | `oh-my-ai@1c1feb9 skills/design/SKILL.md` + `references/{ux-writing,graphic,motion,media,tools,evidence,verdict-format,exploration-log,case-index,pilot-io}.md`, `evals/cases.json`, `agents/openai.yaml` | RPL-444(Jira는 "할 일"이지만 코드는 merge, 코멘트 11500 "완료 처리 보류"). 규범은 복사하지 않고 design-system 경로만 가리킨다 |
+| Design Skill | `oh-my-ai@1c1feb9 skills/design/SKILL.md` + `references/{ux-writing,graphic,motion,media,tools,evidence,verdict-format,exploration-log,case-index,pilot-io}.md`, `evals/cases.json`, `agents/openai.yaml` | 코드는 merge됨. 규범은 복사하지 않고 design-system 경로만 가리킨다 |
 | 역량 지도 | `docs/harness/capability-map.md` (8개 영역) | Design Foundation 행: "정본 v1.1.8, oh-my-ai는 경로만 참조" |
-| 증거 검사(경고 전용) | `scripts/design-evidence-check.mjs`, `scripts/test-design-evidence-check.mjs`, 브랜치 `feat/RPL-444-design-evidence-check` | 근거 파일·sha256·DS 버전 표기만 확인. 미적 판단 아님 |
-| 정본 Validator(DS 내부) | `design-system verification/{run-gate.sh, check.py, interaction-test.js, tokens-baseline.json, contrast-exceptions.json, literal-exceptions.json}` | CI `design-gate.yml`(RPL-507). 제품 소스는 보지 않는다 |
-| 제품 대상 Validator | **없음** | RPL-454 범위 |
+| 증거 검사(경고 전용) | `scripts/design-evidence-check.mjs`, `scripts/test-design-evidence-check.mjs`, 별도 브랜치 | 근거 파일·sha256·DS 버전 표기만 확인. 미적 판단 아님 |
+| 정본 Validator(DS 내부) | `design-system verification/{run-gate.sh, check.py, interaction-test.js, tokens-baseline.json, contrast-exceptions.json, literal-exceptions.json}` | CI `design-gate.yml`. 제품 소스는 보지 않는다 |
+| 제품 대상 Validator | **없음** | 제품 값 차이 검사의 범위 |
 | 색 정책 검사 | D1-a·b·c(카드 그림자·테두리 0, 허용 밖 아이콘) 자동, 의미 판정은 사람 | `docs/06-qa-checklist.md` D1 |
 
 ## 5. Foundation "절대 금지"성 표현 원문 위치 (design-system@feadbae, VERSION v1.1.8)
@@ -84,19 +84,18 @@ U1~U3은 내부 계획이라 공개본에서 분리했다.
 | 한쪽 테두리 | `docs/rules/decoration.md:127-129` | **원문 미확인**(출처 UNKNOWN, 검증 NOT_RUN), D1-b와 긴장 |
 | 서문 | `docs/04-guidelines.md:3` "모든 규칙은 기본 원칙 + 합리적 예외… 예외는 그 화면 README에 사유" | **"절대 규칙"이 아니라 예외 허용이 원칙.** 원칙 §1-0은 "원칙, 절대 규칙 아님"(`docs/02:104`) |
 
-시사점 [제안]: Owner가 레일을 기본에서 빼려면 **정본을 금지로 바꿀 필요는 없다.** 레일은 이미 "Carelog 계약"이다. 바꿔야 할 것은 (a) Carelog 계약(carelog-architecture, RPL-468이 확정한 Teal과 별개) (b) `size.rail` 사용 범위 한정 (c) 타임라인 예외 문구다. 반대로 Dev AI의 한쪽 4px 테두리는 현재 D1-b 대상 밖(`beta-landing.css`가 DS 게이트 입력이 아님)이라 **기계가 못 잡는 위반**이다.
+시사점 [제안]: Owner가 레일을 기본에서 빼려면 **정본을 금지로 바꿀 필요는 없다.** 레일은 이미 "Carelog 계약"이다. 바꿔야 할 것은 (a) Carelog 계약(carelog-architecture, 확정된 Teal과 별개) (b) `size.rail` 사용 범위 한정 (c) 타임라인 예외 문구다. 반대로 Dev AI의 한쪽 4px 테두리는 현재 D1-b 대상 밖(`beta-landing.css`가 DS 게이트 입력이 아님)이라 **기계가 못 잡는 위반**이다.
 
-## 6. Confluence 현재 구조 (모두 스페이스 RLAB, 읽기만)
+## 6. Confluence 현재 구조 (읽기만)
 
-| ID | 제목 | 버전 | 디자인 관련 절 | 판단 |
+| 문서 | 제목 | 버전 | 디자인 관련 절 | 판단 |
 |---|---|---|---|---|
-| 51347457 | Ranikun Labs — 제품 철학, 성장 전략 및 엔지니어링 원칙 | v2 (2026-12-11) | §2.3 Brand Philosophy, §8.1~8.2 공통화·제품 독립성 | **철학 문서의 정본 Projection.** 디자인 철학은 §2.3·§8 보강으로 충분. 새 최상위 철학 페이지 불필요 |
-| 36470785 | PKG-WM-01 목표 중심 Jira 업무 관리 전략 | v3 (2026-11-25) | §05 "Design System — 신규 Epic 후보"(RPL-148 포함 Feature 6개) | **Epic 계층 계획의 근거 문서.** Jira 매핑의 출처 |
-| 53641259 | Finance — 화면별 기능 및 UX 상세 설계 | v2 (2026-12-15) | §7 공통 UX 상태 계약, 컴포넌트 매핑 NOT_RUN | Finance 제품 UX. 디자인 시스템 페이지 아님 |
-| 54427649 | Dev AI 홈페이지 운영 반영 및 Design v2 종결 (2026-12-16) | v1 | §4 Design v2 종결 | **릴리즈 기록 페이지**(Dev AI 하위, 첨부 0). 디자인 시스템 문서가 아니다. 이름 혼동 방지 문구만 필요 |
-| 42500098 | AI Native Design Engineering — 외부 기술 흡수와 디자인 시스템 발전 전략 | v2 (2026-11-24) | 전체(§4 구조, §5 B+C 디자인 언어, §6 로드맵) | **디자인 시스템 전략 연구의 사실상 본체.** "연구 후보, 승인 계약 아님" 상태 |
+| 제품 철학 | Ranikun Labs — 제품 철학, 성장 전략 및 엔지니어링 원칙 | v2 (2026-12-11) | §2.3 Brand Philosophy, §8.1~8.2 공통화·제품 독립성 | **철학 문서의 정본 Projection.** 디자인 철학은 §2.3·§8 보강으로 충분. 새 최상위 철학 페이지 불필요 |
+| Finance UX | Finance — 화면별 기능 및 UX 상세 설계 | v2 (2026-12-15) | §7 공통 UX 상태 계약, 컴포넌트 매핑 NOT_RUN | Finance 제품 UX. 디자인 시스템 페이지 아님 |
+| Dev AI 릴리즈 기록 | Dev AI 홈페이지 운영 반영 및 Design v2 종결 (2026-12-16) | v1 | §4 Design v2 종결 | **릴리즈 기록 페이지**(Dev AI 하위, 첨부 0). 디자인 시스템 문서가 아니다. 이름 혼동 방지 문구만 필요 |
+| 전략 연구 | AI Native Design Engineering — 외부 기술 흡수와 디자인 시스템 발전 전략 | v2 (2026-11-24) | 전체(§4 구조, §5 B+C 디자인 언어, §6 로드맵) | **디자인 시스템 전략 연구의 사실상 본체.** "연구 후보, 승인 계약 아님" 상태 |
 
-주의: 42500098 §5 "B+C"는 이번 Design Exploration의 **A·B·C와 다른 개념**(표현 문법 B/C)이다. 이름 충돌 방지 필요.
+주의: 전략 연구 문서 §5 "B+C"는 이번 Design Exploration의 **A·B·C와 다른 개념**(표현 문법 B/C)이다. 이름 충돌 방지 필요.
 
 ## 7. Token·Theme 매핑 계약 초안 (Drift 검사보다 먼저) [제안, 값은 결정 대기]
 
@@ -138,7 +137,7 @@ U1~U3은 내부 계획이라 공개본에서 분리했다.
 4. Dev AI 신규 값(녹색 계열, 중립, 반경, 밀도)은 **Owner 방향 결정 후에만** `brand.devai.*` 토큰으로 승격. 승격 전 값은 "후보" 표시 유지.
 
 ### 7.4 연결 방식 비교 (이전 결론 유지, 보강)
-- 과도기 **A 수작업+Drift**: 위 §7.2 표가 먼저 있어야 비교 대상(변수명↔토큰)이 정해진다. RPL-454 기존 설계(`tokens-baseline.json` 해시)는 "정본이 안 바뀌었나"만 보고 "제품 값이 정본과 같은가"는 못 본다 → 재정의 필요.
+- 과도기 **A 수작업+Drift**: 위 §7.2 표가 먼저 있어야 비교 대상(변수명↔토큰)이 정해진다. 값 차이 검사의 기존 설계(`tokens-baseline.json` 해시)는 "정본이 안 바뀌었나"만 보고 "제품 값이 정본과 같은가"는 못 본다 → 재정의 필요.
 - 최종형 후보 **B 작은 생성 스크립트 → 제품 import**: 수작업 복사 제거. 최종 아키텍처로 **고정하지 않는다**(반복 Drift 3회 또는 3번째 제품 가입 등 근거가 쌓일 때 결정).
 - **C Style Dictionary**: DTCG 지원 NOT_VERIFIED. 필요성 입증 전 보류.
 
@@ -159,8 +158,8 @@ U1~U3은 내부 계획이라 공개본에서 분리했다.
 
 | 구분 | 항목 | 근거 | 방향 결정 의존 |
 |---|---|---|---|
-| **필수** | M1. Theme 매핑 계약(§7) 문서+표를 Git 정본으로 | 계약 부재, RPL-454 선행 | 구조는 독립, `devai` 값은 의존 |
-| **필수** | M2. RPL-454를 "제품 값↔정본 비교"로 재정의한다. 제품 저장소에 검사를 넣는 일은 그 제품 담당의 승인을 받는다 | 지금 기준은 해시 지문이라 제품 값이 어긋나도 모른다 | 독립 |
+| **필수** | M1. Theme 매핑 계약(§7) 문서+표를 Git 정본으로 | 계약 부재, 값 차이 검사의 선행 조건 | 구조는 독립, `devai` 값은 의존 |
+| **필수** | M2. 값 차이 검사를 "제품 값↔정본 비교"로 재정의한다. 제품 저장소에 검사를 넣는 일은 그 제품 담당의 승인을 받는다 | 지금 기준은 해시 지문이라 제품 값이 어긋나도 모른다 | 독립 |
 | **필수** | M3. Dev AI 브랜드·중립 정본 결정과 `brand.devai.*` 토큰 신설 | `brand.devai` 부재, `#3182f6`/`#216247` 이중 | **의존(Owner 방향)** |
 | **필수** | M4. react-ui가 요구하는 Foundation 유틸리티를 패키지가 제공(`source.css` 확장 또는 토큰 CSS export) | Dev AI에서 Card 사용 불가 | 독립 |
 | **필수** | M5. 버전 표기 정합(제품 헤더 v1.0.0 → 정본 v1.1.8) | 표기 Drift | 독립 |
@@ -169,38 +168,38 @@ U1~U3은 내부 계획이라 공개본에서 분리했다.
 | 선택 | S3. CODEOWNERS 또는 보호 규칙으로 react-ui 소유 강제 | 소유가 문서 합의뿐 | 독립 |
 | 선택 | S4. Dev AI `.beta-landing` 덮어쓰기를 `[data-product]` Theme로 수렴 | 임시 브리지 | **의존** |
 | 선택 | S5. 상태 레일·한쪽 테두리 정책(허용 범위·예외 문구)과 D1 검사 범위 | §5 시사점 | **의존** |
-| 선택 | S6. 제품 대상 시각 스냅샷·접근성 CI | RPL-232 | 독립 |
-| 과설계 | O1. shadcn 전체 일괄 설치, O2. Style Dictionary 선도입, O3. 새 Hook/Gate/플랫폼, O4. 미적 판단의 CI 강제, O5. 제품별 예외 컴포넌트 복사, O6. Dev AI V0.1(RPL-519) 범위 확대·지연, O7. 방향 미결 상태의 Foundation 토큰 변경·발효 | | |
+| 선택 | S6. 제품 대상 시각 스냅샷·접근성 CI | 접근성 CI 작업 | 독립 |
+| 과설계 | O1. shadcn 전체 일괄 설치, O2. Style Dictionary 선도입, O3. 새 Hook/Gate/플랫폼, O4. 미적 판단의 CI 강제, O5. 제품별 예외 컴포넌트 복사, O6. Dev AI V0.1 범위 확대·지연, O7. 방향 미결 상태의 Foundation 토큰 변경·발효 | | |
 
-**원칙:** 방향 결정 전에는 **구조(M1·M2·M4·M5)만** 진행 가능하고 **값(M3·S1·S4·S5)은 대기**한다. Dev AI V0.1(RPL-519, 코멘트 11663 기준 dev=53c744c, 기능 OFF)과 섞지 않는다.
+**원칙:** 방향 결정 전에는 **구조(M1·M2·M4·M5)만** 진행 가능하고 **값(M3·S1·S4·S5)은 대기**한다. Dev AI V0.1(기준 dev=53c744c, 기능 OFF)과 섞지 않는다.
 
 ## 10. 문서 배치 계획 — Confluence / Git / Jira
 
-**배분 원칙(36470785 §10 재사용):** Confluence=기획·의도·시각 자료·결정 근거·Git 링크(복제 금지) / Git=승인된 계약·토큰·구현·검증 / Jira=범위·AC·의존성·상태.
+**배분 원칙:** Confluence=기획·의도·시각 자료·결정 근거·Git 링크(복제 금지) / Git=승인된 계약·토큰·구현·검증 / Jira=범위·AC·의존성·상태.
 
 | # | 문서 | Confluence | Git(승인 후) | 방향 의존 |
 |---|---|---|---|---|
-| 1 | Ranikun Labs 디자인 철학·품질 원칙 | **기존 보강** 51347457 §2.3·§8 + 42500098 §1 | `design-system docs/04-guidelines.md`(원칙 §1) 보강 제안 → PR | 일부(Apple·Toss 기준 문구는 방향 무관) |
-| 2 | Visual Language 상세 | **신규 하위 페이지**(부모: 42500098 또는 새 "Design System" 허브) — 시각 비교 PNG·결정 근거 | `docs/02-foundation.md`·토큰 JSON | **결정 대기** |
+| 1 | Ranikun Labs 디자인 철학·품질 원칙 | **기존 보강** 제품 철학 문서 + 전략 연구 문서 | `design-system docs/04-guidelines.md`(원칙 §1) 보강 제안 → PR | 일부(Apple·Toss 기준 문구는 방향 무관) |
+| 2 | Visual Language 상세 | **신규 하위 페이지**(부모: 전략 연구 문서 또는 새 "Design System" 허브) — 시각 비교 PNG·결정 근거 | `docs/02-foundation.md`·토큰 JSON | **결정 대기** |
 | 3 | Experience Language 상세 | 신규 하위 페이지 | `docs/rules/ux-writing.md`, `docs/rules/*` | 일부(UX Writing은 방향 무관) |
 | 4 | Product Brand Identity 공통 계약 | 신규 하위 페이지(템플릿) | `docs/` 신규 1파일(`brand-contract.md` 후보) + `tokens/brand.*` | 구조 독립, 값 대기 |
-| 5 | Design Quality·Review Criteria | 42500098 §7 Pilot AC 보강 | `docs/06-qa-checklist.md`(44항목) 변경 제안 | 독립 |
+| 5 | Design Quality·Review Criteria | 전략 연구 문서의 Pilot 완료 조건 보강 | `docs/06-qa-checklist.md`(44항목) 변경 제안 | 독립 |
 | 6 | Dev AI Brand & Art Direction | 신규 하위 페이지 | `tokens/brand.devai.*`, `docs/` | **결정 대기** |
-| 7 | Finance Brand & Art Direction | 53641259와 **연결**(중복 방지: UX는 거기, 브랜드는 신규) | `tokens/brand.finance.*`, `density.data` 제안 | §8 일부 대기 |
-| 8 | Carelog Brand & Art Direction | 신규 하위 페이지, 정본은 `carelog-architecture contracts/carelog-brand-color.md`(4e777ac) 링크 | 변경 없음(RPL-468 반영 완료) | 레일 정책만 대기 |
-| 9 | 통합 아키텍처 | 42500098 §4·§6 보강 | `design-system` 신규 ADR 1개 | 독립 |
+| 7 | Finance Brand & Art Direction | Finance UX 문서와 **연결**(중복 방지: UX는 거기, 브랜드는 신규) | `tokens/brand.finance.*`, `density.data` 제안 | §8 일부 대기 |
+| 8 | Carelog Brand & Art Direction | 신규 하위 페이지, 정본은 `carelog-architecture contracts/carelog-brand-color.md`(4e777ac) 링크 | 변경 없음(Teal 반영 완료) | 레일 정책만 대기 |
+| 9 | 통합 아키텍처 | 전략 연구 문서 보강 | `design-system` 신규 ADR 1개 | 독립 |
 | 10 | Foundation·Token·Theme 계약 | 요약만(링크) | **Git 단독**: §7 표 → `docs/` + `tokens/README.md` | 구조 독립 |
 | 11 | 공통 React UI·Patterns | 요약만 | `packages/react-ui/README.md`, 패턴 문서 | S1 의존 |
-| 12 | React Product Foundation | 42500098 §4 + RPF `docs/golden-path` 링크 | RPF `docs/conventions/theme-runtime-design.md` | 독립 |
+| 12 | React Product Foundation | 전략 연구 문서 + RPF `docs/golden-path` 링크 | RPF `docs/conventions/theme-runtime-design.md` | 독립 |
 | 13 | Design Skill·Validator·QA·CI | 요약 링크 | `oh-my-ai skills/design`, `design-system verification/`, 제품 CI | 독립 |
 | 14 | 제품별 점진 적용 계획 | 요약 | Jira가 정본(AC·의존성). Git에는 두지 않음 | 순서만 재확인 |
 
-신규 페이지는 **허브 1개 + 하위**(상위 페이지는 목표·링크만)로 한정하고, 중복을 막기 위해 42500098을 허브 후보로 먼저 검토한다(이미 디자인 시스템 전략 본체). 첨부(PNG·HTML)는 `createConfluenceAttachment`로 가능하지만 **업로드는 Owner 승인 후**. HTML은 Atlassian Artifacts 업로드 여부를 Owner에게 묻는 규칙이 있다.
+신규 페이지는 **허브 1개 + 하위**(상위 페이지는 목표·링크만)로 한정하고, 중복을 막기 위해 전략 연구 문서를 허브 후보로 먼저 검토한다(이미 디자인 시스템 전략 본체). 첨부(PNG·HTML)는 `createConfluenceAttachment`로 가능하지만 **업로드는 Owner 승인 후**. HTML은 Atlassian Artifacts 업로드 여부를 Owner에게 묻는 규칙이 있다.
 
 ## 11~12. 내부 계획(공개본에서 분리)
 
 ## 13. 한계
 - 읽기 전용: Jira·Confluence 쓰기 없음, 앱 렌더·테스트·CI 실행 없음(NOT_RUN).
-- Confluence 부모 구조는 54427649만 확인. Epic 쿼리는 `issuetype = Epic`이 0건이어서(한국어 유형명 "에픽") 부모 필드로 Epic을 역추적했다. 전수 Epic 목록은 아니다.
+- Confluence 부모 구조는 한 페이지만 확인했다.
 - Dev AI 파랑이 화면에서 보이는지는 코드 근거 추정이다(렌더 NOT_RUN).
 - Toss 계열이라는 판단은 hex 값 일치에 근거한 추정이며, 출처 문서는 확인하지 못했다.

@@ -1,6 +1,6 @@
 # v1.1 규칙: 넓은 화면 두 칸 동작
 
-> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 정식(2026-12-08, Owner 병합 확인). 원 초안 PR #13(`docs/drafts/v1.2-wide-layout.md`, `18333f7`), Jira RPL-256. 승격 위치는 2026-12-07 `docs/rules/` 결정.
+> **정식 규칙(v1.1 규칙 층, `docs/rules/`).** 정식(2026-12-08, Owner 병합 확인). 원 초안 PR #13(`docs/drafts/v1.2-wide-layout.md`, `18333f7`). 승격 위치는 2026-12-07 `docs/rules/` 결정.
 > v1.0.0 원본과 MANIFEST는 바꾸지 않아. 위치·우선순위는 `docs/rules/README.md`. **제품 Host 계약·LOCK이 우선해**(Finance Tablet Portrait 상단 한 줄 내비, Carelog 가로 1100 2단 LOCK). 구간 값(768/1100 등)은 권고 그대로야(`responsive-layout.md` R1).
 > 승격 원칙(Owner 2026-12-08): **제품 코드 근거로 적용이 확인된 W만 정식**(§1), 근거 없는 W는 §3 **다음 단계 계획(비규범, 규칙 아님)**, 위반이 알려진 것은 §2 **알려진 미충족**.
 
@@ -26,10 +26,10 @@
 
 ## 2. 알려진 미충족
 
-| # | 내용 | 근거 | 티켓 |
+| # | 내용 | 근거 | 상태 |
 |---|---|---|---|
-| W3 | Carelog 두 칸에서도 뒤로 버튼이 보임 | `CustomerDetailPage.tsx:324-327` (Main 확인) | RPL-376 |
-| W5 | Carelog 미선택 상태 없음, 없음·권한 없음 구분 없음 | `AdaptiveHost.tsx:436` `hasSecondary`, `CustomerDetailPage.tsx:181` `AppNotFoundPage` | RPL-376 |
+| W3 | Carelog 두 칸에서도 뒤로 버튼이 보임 | `CustomerDetailPage.tsx:324-327` (Main 확인) | 제품 후속 |
+| W5 | Carelog 미선택 상태 없음, 없음·권한 없음 구분 없음 | `AdaptiveHost.tsx:436` `hasSecondary`, `CustomerDetailPage.tsx:181` `AppNotFoundPage` | 제품 후속 |
 
 ## 3. 다음 단계 계획 (비규범 — 규칙 아님)
 
@@ -37,7 +37,7 @@
 
 | # | 계획 내용(원 초안) | 정식으로 넣지 않은 이유 |
 |---|---|---|
-| W1 | 목록 칸 기본 선호 폭 360, 상세 칸은 남은 폭(상세 폭은 R4). "원래 기록 \| 복기 작성"에는 미적용 | 두 제품 모두 미구현: Finance 비율 폭 `minmax(300px, 0.38fr)`(`src/styles/globals.css:392`), Carelog `AdaptiveHost.tsx:814` `grid-cols-2`(1:1)·두 칸 상세 폭 상한 없음(:842-851). 티켓 Finance **RPL-375**, Carelog **RPL-376** |
+| W1 | 목록 칸 기본 선호 폭 360, 상세 칸은 남은 폭(상세 폭은 R4). "원래 기록 \| 복기 작성"에는 미적용 | 두 제품 모두 미구현: Finance 비율 폭 `minmax(300px, 0.38fr)`(`src/styles/globals.css:392`), Carelog `AdaptiveHost.tsx:814` `grid-cols-2`(1:1)·두 칸 상세 폭 상한 없음(:842-851). 후속은 각 제품에서 해 |
 | W3 보강 | 두 칸에서도 상세 안 하위 경로 복귀와 브라우저 뒤로가기는 유지 | 인용한 e2e(`journal-adaptive.spec.ts:282`)는 복귀 링크 숨김만 확인. 하위 경로·브라우저 뒤로 근거 없음 |
 | W4 보강 | 긴 제목·200% 확대에서 겹치면 행동을 다음 줄로 허용 | 인용한 e2e(`:144`)는 44px 대상만 확인. 줄바꿈 근거 없음 |
 | W2 | 같은 위계의 두 칸 제목은 공통 시작선(상자 정렬 ≤1px + 글자 기준선 캡처) | 두 제품 모두 정렬 장치·테스트 근거 없음(Carelog 목록 h1 `CustomersPage.tsx:56`, 상세 `PageHeader` :324-327, 렌더링 NOT_RUN) |
