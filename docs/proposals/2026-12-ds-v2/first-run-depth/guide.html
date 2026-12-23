@@ -1998,8 +1998,10 @@ body{margin:0}h1,h2,h3{font-size:inherit;font-weight:inherit}button,input{font:i
 .beta-landing.dp .connect-steps{gap:0}
 .beta-landing.dp .connect-steps>li{padding-bottom:var(--beta-space-24)}
 .beta-landing.dp .connect-steps>li:last-child{padding-bottom:0}
-.beta-landing.dp .connect-steps>li:not(:last-child)::after{content:'';position:absolute;left:13px;top:34px;bottom:6px;width:2px;background:var(--product-line)}
-.beta-landing.dp .connect-steps>li::before{background:var(--product-green);color:#fff}
+.beta-landing.dp .connect-steps>li:not(:last-child)::after{content:'';position:absolute;left:calc(.875em - 1px);top:calc(1.75em + 6px);bottom:6px;width:2px;background:var(--product-line)}
+/* 번호 원, 본문 자리, 잇는 선이 글자 크기를 함께 따른다 (16px에서 28px 원, 40px 자리) */
+.beta-landing.dp .connect-steps>li{padding-left:2.5em}
+.beta-landing.dp .connect-steps>li::before{width:2em;height:2em;font-size:.875em;background:var(--product-green);color:#fff}
 .beta-landing.dp .connect-steps>li>.dp-go{margin-top:var(--beta-space-12)}
 /* 복사할 값: 눌린 회색 면 */
 .beta-landing.dp .fr-vals{margin-top:var(--beta-space-12)}
