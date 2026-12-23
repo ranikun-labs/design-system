@@ -1,0 +1,589 @@
+#!/usr/bin/env node
+// 완성된 HTML 화면 한 장을 폭·글자 크기·상태별로 열어 재고, 합격·불합격 근거를 result.json으로 남긴다.
+// 표식(data-m) 없이 보이는 모든 요소를 잰다. 결함이 있거나 못 쟀으면 종료 코드가 0이 아니다.
+//
+// 실행: node scripts/measure-screen.mjs --config <설정.json> --out <출력 폴더>
+//   playwright는 이 저장소, NODE_PATH, `npm root -g` 순으로 찾는다. 저장소 의존성으로 넣지 않는다.
+// 설정: { schema: 1, file: "/절대/index.html",
+//         views: [{ id, width, height, textScale, hash, expectAttrs, allowedColors }],
+//         name: { expected: [], forbidden: [] }, requireLabels: { mockup, sampleData } }
+// 출력: <출력 폴더>/result.json, <view id>.png. result.json은 끝까지 잰 경우에만 생긴다(시작할 때 이전 것을 지운다).
+// 종료 코드: 0 = 불합격 0·못 잰 검사 0, 1 = 불합격 있음, 2 = 못 잰 검사(NOT_RUN) 있음 또는 실행 실패.
+//   불합격과 NOT_RUN이 함께 있으면 2다. 두 수는 summary에 따로 있다.
+// status: PASS | FAIL | NOT_RUN | SKIPPED(설정이 요구하지 않음). level: fail(불합격 사유) | notice(알림).
+//   notice의 FAIL은 "살펴볼 것이 있음"이라는 뜻이고 종료 코드에 영향이 없다.
+//   summary.fail·notice·notRun은 (view × 검사) 수다. 건수는 각 검사의 findings, 20건을 넘으면 total에 있다.
+//
+// 검출하는 것(fail): 페이지 가로 넘침(overflow-x:hidden이 가린 것 포함), 말줄임 없이 잘린 글자·조작 요소,
+//   JS 오류, 요청한 상태 속성 미반영, 제품 이름 자리·문서 제목의 틀린 이름, 금지한 이름, 시안·가상 데이터 표시 누락.
+// 알리기만 하는 것(notice): 말줄임, 스크롤 영역, 이름 자리 없음, 허용 목록 밖의 색, 정렬 축 차이, 겹침, 대비, 44px 미만 조작 요소.
+//   정렬·겹침·색은 의도한 디자인일 수 있어 판정하지 않는다.
+// 못 하는 것: 디자인 품질·카피, 이미지·canvas·SVG 안의 글자와 색, 그라데이션·이미지 위 글자의 대비,
+//   실제 조작(클릭·키보드), 화면 낭독기, 브라우저 확대(textScale은 글자만 키운다), Chromium 외 브라우저,
+//   속성만 바꾸고 화면은 그대로인 상태. iframe·shadow DOM은 재지 못하므로 있으면 NOT_RUN으로 둔다.
+// 오탐 가능: overflow:hidden으로 만든 캐러셀의 화면 밖 카드는 잘림으로 나온다.
+//
+// 계산 출처: 잘림·글자 확대 = docs/proposals/2026-12-ds-v2/content/mockups-v2/measure-v2.js,
+//   대비·JS 오류 = preview/shoot.js. 두 파일은 불러오면 바로 실행되는 형태라 계산만 옮겼고 원본은 바꾸지 않았다.
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const MAX_FINDINGS = 20;
+const STEP_TIMEOUT_MS = 30_000;
+const LEVELS = {
+  'page-overflow': 'fail', 'text-clipped': 'fail', 'text-ellipsis': 'notice', 'scroll-region': 'notice',
+  'js-error': 'fail', 'state-rendered': 'fail', 'product-name': 'fail', 'product-name-missing': 'notice',
+  'mockup-label': 'fail', 'sample-data-label': 'fail', 'off-theme-color': 'notice', 'align-axis': 'notice',
+  overlap: 'notice', contrast: 'notice', 'touch-target': 'notice',
+};
+const TEXT_CHECKS = ['text-clipped', 'text-ellipsis', 'product-name', 'product-name-missing', 'mockup-label', 'sample-data-label', 'contrast'];
+// iframe·shadow DOM 안을 못 재면 "문제 없음"이라고 말할 수 없는 검사
+const DOM_FAIL_CHECKS = ['page-overflow', 'text-clipped', 'product-name'];
+
+const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+const die = (message) => { throw new Error(message); };
+
+function parseArgs(argv) {
+  const args = {};
+  for (let i = 0; i < argv.length; i += 2) {
+    if (!['--config', '--out'].includes(argv[i]) || !argv[i + 1]) die('사용법: node scripts/measure-screen.mjs --config <설정.json> --out <출력 폴더>');
+    args[argv[i].slice(2)] = resolve(argv[i + 1]);
+  }
+  return args;
+}
+
+function checkConfig(cfg) {
+  const strings = (v) => v === undefined || (Array.isArray(v) && v.every((s) => typeof s === 'string' && s.trim()));
+  if (cfg?.schema !== 1) die('설정 schema는 1이어야 한다');
+  if (typeof cfg.file !== 'string' || !isAbsolute(cfg.file)) die('설정 file은 절대 경로여야 한다');
+  if (!Array.isArray(cfg.views) || cfg.views.length === 0) die('설정 views가 비어 있다. 0개는 통과가 아니다');
+  const ids = new Set();
+  for (const v of cfg.views) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(v.id ?? '')) die(`views[].id 형식 오류: ${v.id}`);
+    if (ids.has(v.id)) die(`views[].id 중복: ${v.id}`);
+    ids.add(v.id);
+    for (const k of ['width', 'height']) if (!Number.isInteger(v[k]) || v[k] < 1) die(`${v.id}: ${k}는 양의 정수여야 한다`);
+    if (v.textScale !== undefined && !(v.textScale >= 1 && v.textScale <= 4)) die(`${v.id}: textScale은 1~4여야 한다`);
+    if (v.hash !== undefined && typeof v.hash !== 'string') die(`${v.id}: hash는 문자열이어야 한다`);
+    if (!strings(v.allowedColors)) die(`${v.id}: allowedColors는 문자열 배열이어야 한다`);
+  }
+  if (!strings(cfg.name?.expected) || !strings(cfg.name?.forbidden)) die('name.expected·forbidden은 문자열 배열이어야 한다');
+}
+
+function loadPlaywright() {
+  const require = createRequire(import.meta.url); // NODE_PATH 포함
+  const attempts = [() => require('playwright'), () => {
+    const root = execFileSync('npm', ['root', '-g'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return require(join(root, 'playwright'));
+  }];
+  for (const attempt of attempts) try { return attempt(); } catch { /* 다음 위치 */ }
+  return die('playwright를 찾지 못했다(저장소, NODE_PATH, npm root -g). 측정하지 않았다');
+}
+
+// ---- 아래 세 함수는 브라우저 안에서 실행된다 ----
+
+function settle() {
+  return document.fonts.ready.then(() => new Promise((done) => {
+    let timer = setTimeout(finish, 200);
+    const observer = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(finish, 200); });
+    observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+    const limit = setTimeout(finish, 2000);
+    function finish() {
+      observer.disconnect(); clearTimeout(timer); clearTimeout(limit);
+      for (const a of document.getAnimations()) try { a.finish(); } catch { /* 끝이 없는 애니메이션 */ }
+      window.scrollTo(0, 0);
+      done(true);
+    }
+  }));
+}
+
+// 글자 전용 확대(measure-v2.js zoomText). 표식 대신 글자를 가진 모든 요소에 적용한다.
+// 부모를 먼저 키우면 자식 값이 두 번 커지므로 값을 모두 읽은 뒤 쓴다.
+function zoomText(factor) {
+  const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  const targets = [...document.body.querySelectorAll('*')].filter((el) => own(el) || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+  const sizes = targets.map((el) => { const cs = getComputedStyle(el); return [el, parseFloat(cs.fontSize), parseFloat(cs.lineHeight)]; });
+  for (const [el, size, line] of sizes) {
+    el.style.setProperty('transition', 'none', 'important');
+    el.style.setProperty('font-size', `${size * factor}px`, 'important');
+    if (line) el.style.setProperty('line-height', `${line * factor}px`, 'important');
+  }
+  return targets.length;
+}
+
+function collect(opts) {
+  const root = document.documentElement;
+  const body = document.body;
+  const vw = root.clientWidth;
+  const vh = window.innerHeight;
+  const found = {};
+  const reasons = {};
+  const notRun = {};
+  const add = (id, el, detail, text) => (found[id] ??= []).push({ selector: el ? selectorOf(el) : '', text: norm(text ?? el?.textContent ?? '').slice(0, 40), detail });
+  const norm = (s) => s.normalize('NFC').replace(/\s+/g, ' ').trim();
+  const styles = new Map();
+  const S = (el) => { let s = styles.get(el); if (!s) styles.set(el, (s = getComputedStyle(el))); return s; };
+  const px = Math.round;
+
+  function selectorOf(el) {
+    const parts = [];
+    for (let n = el; n && n !== root; n = n.parentElement) {
+      if (n === body) { parts.unshift('body'); break; }
+      if (n.id && document.querySelectorAll('#' + CSS.escape(n.id)).length === 1) { parts.unshift('#' + CSS.escape(n.id)); break; }
+      const same = n.parentElement ? [...n.parentElement.children].filter((c) => c.tagName === n.tagName) : [];
+      parts.unshift(n.tagName.toLowerCase() + (same.length > 1 ? `:nth-of-type(${same.indexOf(n) + 1})` : ''));
+    }
+    return parts.join(' > ') || el.tagName.toLowerCase();
+  }
+
+  const visible = (el) => el.getClientRects().length > 0 && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  const all = [...body.querySelectorAll('*')].filter((el) => !/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|OPTION|OPTGROUP|BR|WBR)$/.test(el.tagName) && visible(el));
+  const containing = (cs) => cs.transform !== 'none' || cs.filter !== 'none' || cs.translate !== 'none' || /paint|layout|strict|content/.test(cs.contain);
+  const hides = (v) => v === 'hidden' || v === 'clip';
+  // body의 overflow는 html이 visible일 때 화면 전체에 적용된다
+  const rootOverflow = (axis) => { const h = S(root)[axis]; return h === 'visible' ? S(body)[axis] : h; };
+  const rootHidesX = hides(rootOverflow('overflowX'));
+  const modalOpen = all.some((el) => el.matches('dialog[open], [role="dialog"], [aria-modal="true"]'));
+  const rootHidesY = hides(rootOverflow('overflowY')) && !modalOpen; // 대화상자의 배경 스크롤 잠금은 잘림이 아니다
+
+  // 사각형 하나가 조상들의 overflow에 얼마나 잘리는지 따라 올라간다
+  function trace(el, rect) {
+    const r = { ...rect };
+    const cuts = [];
+    let pos = 'static';
+    let inlineChain = true;
+    let floating = false;
+    let hidden = false;
+    const cutBy = (axis, lo, hi, node, ellipsis) => {
+      const [a, b] = axis === 'x' ? ['l', 'r'] : ['t', 'b'];
+      const over = Math.max(r[b] - hi, lo - r[a]);
+      if (over > 1) cuts.push({ axis, over, node, ellipsis, gone: r[a] >= hi || r[b] <= lo });
+    };
+    const clamp = (axis, lo, hi) => { for (const k of axis === 'x' ? ['l', 'r'] : ['t', 'b']) r[k] = Math.min(Math.max(r[k], lo), hi); };
+    for (let n = el; n && n !== body && n !== root; n = n.parentElement) {
+      const cs = S(n);
+      const applies = n === el || !((pos === 'absolute' && cs.position === 'static' && !containing(cs)) || (pos === 'fixed' && !containing(cs)));
+      if (applies) {
+        if (cs.clip === 'rect(0px, 0px, 0px, 0px)' || /^inset\((50|100)%/.test(cs.clipPath)) hidden = true;
+        if (cs.display !== 'inline') {
+          const b = n.getBoundingClientRect();
+          const box = { l: b.left + parseFloat(cs.borderLeftWidth), r: b.right - parseFloat(cs.borderRightWidth), t: b.top + parseFloat(cs.borderTopWidth), b: b.bottom - parseFloat(cs.borderBottomWidth) };
+          const flexish = /flex|grid/.test(cs.display);
+          const clamped = !['none', ''].includes(cs.webkitLineClamp) && /-webkit|flow-root/.test(cs.display);
+          for (const [axis, v, lo, hi] of [['x', cs.overflowX, box.l, box.r], ['y', cs.overflowY, box.t, box.b]]) {
+            if (v === 'visible') continue;
+            if (hides(v)) {
+              if (hi - lo <= 1) hidden = true; // 접힌 영역, 화면 낭독기 전용 글자
+              cutBy(axis, lo, hi, n, axis === 'x' ? cs.textOverflow !== 'clip' && !flexish && inlineChain : clamped);
+            }
+            clamp(axis, lo, hi);
+          }
+        }
+        if (cs.position === 'fixed' || cs.position === 'absolute' || cs.transform !== 'none' || cs.translate !== 'none') floating = true;
+        pos = cs.position;
+      }
+      if (!cs.display.startsWith('inline')) inlineChain = false;
+    }
+    const fixed = pos === 'fixed';
+    const outX = r.l >= vw || r.r <= 0;
+    // 닫힌 서랍, 건너뛰기 링크처럼 일부러 화면 밖에 둔 것
+    if (floating && (outX || r.b <= 0 || (fixed && r.t >= vh))) hidden = true;
+    if (!hidden) {
+      cutBy('x', 0, vw, null, false);
+      if (rootHidesY || fixed) cutBy('y', 0, vh, null, false);
+    }
+    return { hidden, cuts, fixed, shown: !hidden && r.r - r.l > 1 && r.b - r.t > 1 && !cuts.some((c) => c.gone && c.node) };
+  }
+
+  // ---- 글자와 조작 요소 모으기 ----
+  const CONTROL = 'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="tab"], [role="checkbox"], [role="switch"], [role="radio"], [role="menuitem"]';
+  const texts = [];
+  const textParts = [];
+  const blockOf = (el) => { let n = el; while (n !== body && S(n).display.startsWith('inline')) n = n.parentElement; return n; };
+  const pseudo = (el, which) => { const m = /^"(.*)"$/.exec(getComputedStyle(el, which).content); return m ? m[1] : ''; };
+  for (const el of [body, ...all]) {
+    const before = pseudo(el, '::before'); const after = pseudo(el, '::after');
+    if (before.trim()) textParts.push({ block: {}, text: before });
+    if (after.trim()) textParts.push({ block: {}, text: after });
+  }
+  const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+  const shownSet = new Set(all).add(body);
+  const byElement = new Map();
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement;
+    if (!shownSet.has(el)) continue;
+    if (!node.textContent.trim()) { textParts.push({ block: blockOf(el), text: ' ' }); continue; }
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const size = parseFloat(S(el).fontSize);
+    const lines = [...range.getClientRects()].filter((q) => q.width > 0).map((q) => {
+      // 글꼴 상자는 줄 높이보다 커서 정상인 줄도 넘친다. 글자가 실제로 차지하는 높이로 줄인다.
+      const mid = (q.top + q.bottom) / 2; const half = Math.min(q.height / 2, size * 0.42);
+      const rect = { l: q.left, r: q.right, t: mid - half, b: mid + half };
+      return { rect, ...trace(el, rect) };
+    });
+    if (lines.some((l) => l.shown)) textParts.push({ block: blockOf(el), text: node.textContent });
+    const open = lines.filter((l) => !l.hidden);
+    if (!open.length) continue;
+    const item = byElement.get(el) ?? { el, lines: [] };
+    item.lines.push(...open);
+    if (!byElement.has(el)) { byElement.set(el, item); texts.push(item); }
+  }
+  const controls = all.filter((el) => el.matches(CONTROL)).map((el) => {
+    const b = el.getBoundingClientRect();
+    const rect = { l: b.left, r: b.right, t: b.top, b: b.bottom };
+    return { el, rect, ...trace(el, rect) };
+  }).filter((c) => !c.hidden && c.rect.r - c.rect.l > 1);
+  for (const { el } of controls) if (/^(INPUT|TEXTAREA)$/.test(el.tagName) && !/^(checkbox|radio|range|color|file|password)$/.test(el.type)) textParts.push({ block: {}, text: el.value || el.placeholder || '' });
+  let shownText = ''; let last = null;
+  for (const p of textParts) { shownText += (last && p.block !== last ? '\n' : '') + p.text; last = p.block; }
+  const flat = norm(shownText);
+
+  // ---- 넘침, 잘림 ----
+  const isShell = (n) => { const b = n.getBoundingClientRect(); return b.left <= 1 && b.right >= vw - 1 && b.height >= vh - 1; };
+  const media = all.filter((el) => /^(IMG|VIDEO)$/.test(el.tagName) && !el.closest('[aria-hidden="true"]')).map((el) => {
+    const b = el.getBoundingClientRect();
+    return { el, ...trace(el, { l: b.left, r: b.right, t: b.top, b: b.bottom }) };
+  }).filter((m) => !m.hidden);
+  const over = root.scrollWidth - vw;
+  const overflowed = new Set();
+  for (const { el, cuts } of [...texts.map((t) => ({ el: t.el, cuts: t.lines.flatMap((l) => l.cuts) })), ...controls, ...media]) {
+    const hit = cuts.filter((c) => c.axis === 'x' && !c.ellipsis && (!c.node || isShell(c.node))).sort((a, b) => b.over - a.over)[0];
+    if (!hit || overflowed.has(el)) continue;
+    overflowed.add(el);
+    add('page-overflow', el, `화면 폭 ${vw}px를 ${px(hit.over)}px 벗어남${hit.node || rootHidesX ? '(overflow-x가 가려서 스크롤로도 볼 수 없음)' : ''}`);
+  }
+  if (over > 1 && !found['page-overflow']) {
+    const wide = all.filter((el) => el.getBoundingClientRect().right > vw + 1).pop();
+    add('page-overflow', wide ?? body, `문서 폭 ${root.scrollWidth}px > 화면 폭 ${vw}px`);
+  }
+  const side = (c) => (c.axis === 'x' ? '가로' : '세로');
+  for (const { el, lines } of texts) {
+    const cuts = lines.flatMap((l) => l.cuts).filter((c) => c.node || c.axis === 'y');
+    const bad = cuts.filter((c) => !c.ellipsis).sort((a, b) => b.over - a.over)[0];
+    const soft = cuts.filter((c) => c.ellipsis).sort((a, b) => b.over - a.over)[0];
+    if (bad) add('text-clipped', el, `${side(bad)} ${px(bad.over)}px 잘림(자르는 요소: ${bad.node ? selectorOf(bad.node) : '화면'})`);
+    else if (soft) add('text-ellipsis', el, `${side(soft)} ${px(soft.over)}px를 말줄임으로 줄임`);
+  }
+  const textEls = new Set((found['text-clipped'] ?? []).map((f) => f.selector));
+  for (const { el, cuts } of controls) {
+    if (S(el).display === 'inline') continue;
+    const bad = cuts.filter((c) => (c.node || c.axis === 'y') && !c.ellipsis && c.over > 2)[0];
+    if (bad && !textEls.has(selectorOf(el))) add('text-clipped', el, `조작 요소가 ${side(bad)} ${px(bad.over)}px 잘림(자르는 요소: ${bad.node ? selectorOf(bad.node) : '화면'})`, el.textContent || el.value || el.placeholder);
+  }
+  // 입력칸 안의 글자는 DOM 글자로 보이지 않아 글꼴 폭으로 잰다
+  const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  for (const { el } of controls) {
+    const field = el.tagName === 'SELECT' || el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !/^(checkbox|radio|range|color|file|image|password)$/.test(el.type));
+    if (!field) continue;
+    const text = el.tagName === 'SELECT' ? el.selectedOptions[0]?.textContent.trim() ?? '' : el.value || el.placeholder || '';
+    if (!text) continue;
+    const cs = S(el); const size = parseFloat(cs.fontSize);
+    if (size * 0.84 > el.clientHeight + 1) add('text-clipped', el, `입력칸 높이 ${el.clientHeight}px보다 글자 ${px(size)}px가 커서 세로로 잘림`, text);
+    if (el.tagName === 'TEXTAREA') continue;
+    pen.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const more = pen.measureText(text).width - (el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    if (more <= 2) continue;
+    if (cs.textOverflow === 'ellipsis') add('text-ellipsis', el, `입력칸 글자 ${px(more)}px를 말줄임으로 줄임`, text);
+    else if (el.tagName === 'INPUT' && el.value) add('scroll-region', el, `입력한 값이 칸보다 ${px(more)}px 김`, text);
+    else add('text-clipped', el, `입력칸 안내 글자가 가로 ${px(more)}px 잘림`, text);
+  }
+  for (const el of all) {
+    const cs = S(el); if (/^(INPUT|SELECT)$/.test(el.tagName)) continue;
+    const x = /auto|scroll/.test(cs.overflowX) && el.scrollWidth - el.clientWidth; const y = /auto|scroll/.test(cs.overflowY) && el.scrollHeight - el.clientHeight;
+    if (x > 1) add('scroll-region', el, `가로로 ${x}px 더 스크롤됨`);
+    if (y > 1) add('scroll-region', el, `세로로 ${y}px 더 스크롤됨`);
+  }
+
+  // ---- 상태, 이름, 표시 ----
+  for (const [k, v] of Object.entries(opts.expectAttrs ?? {})) {
+    if (root.getAttribute(k) !== v && body.getAttribute(k) !== v) add('state-rendered', root, `${k}="${v}"를 기대했지만 html=${JSON.stringify(root.getAttribute(k))}, body=${JSON.stringify(body.getAttribute(k))}`, '');
+  }
+  const expected = (opts.name?.expected ?? []).map(norm);
+  const squash = (s) => s.toLowerCase().replace(/[\s·._-]+/g, '');
+  const spans = (text, name) => {
+    const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
+    const re = new RegExp((/^\w/.test(name) ? '(?<![A-Za-z0-9])' : '') + esc + (/\w$/.test(name) ? '(?![A-Za-z0-9])' : ''), 'gi');
+    return [...text.matchAll(re)].map((m) => [m.index, m.index + m[0].length]);
+  };
+  const title = norm(document.title);
+  if (expected.length) {
+    const slots = [...document.querySelectorAll('[data-ds-slot="product-name"]')].filter((el) => shownSet.has(el));
+    let seen = 0;
+    for (const el of slots) {
+      const image = el.matches('img, svg') ? el : el.querySelector('img, svg');
+      const text = norm(el.innerText ?? '') || norm(image?.getAttribute('alt') ?? image?.getAttribute('aria-label') ?? el.getAttribute('aria-label') ?? '');
+      const b = el.getBoundingClientRect();
+      if (trace(el, { l: b.left, r: b.right, t: b.top, b: b.bottom }).hidden) continue;
+      seen++;
+      if (!expected.includes(text)) add('product-name', el, `이름 자리의 글자가 정본 이름(${expected.join(', ')})과 다름`, text);
+    }
+    if (!seen) add('product-name-missing', null, '화면에 제품 이름 자리(data-ds-slot="product-name")가 보이지 않음', '');
+    if (!expected.some((n) => title.includes(n))) {
+      if (expected.some((n) => squash(title).includes(squash(n)))) add('product-name', null, `문서 제목의 이름 표기가 정본(${expected.join(', ')})과 다름`, title);
+      else add('product-name-missing', null, '문서 제목에 정본 이름이 없음', title);
+    }
+  }
+  for (const name of (opts.name?.forbidden ?? []).map(norm)) {
+    for (const [where, text] of [['보이는 글자', flat], ['문서 제목', title]]) {
+      const ok = expected.flatMap((n) => spans(text, n));
+      const hit = spans(text, name).find(([a, b]) => !ok.some(([c, d]) => c <= a && b <= d));
+      if (!hit) continue;
+      const at = where === '보이는 글자' ? texts.find((t) => norm(t.el.textContent).toLowerCase().includes(name.toLowerCase()))?.el : null;
+      add('product-name', at ?? null, `쓰면 안 되는 이름 "${name}"이 ${where}에 있음`, text.slice(Math.max(0, hit[0] - 10), hit[1] + 10));
+    }
+  }
+  const labelText = norm(texts.length ? flat : '');
+  if (opts.requireLabels?.mockup) {
+    const missing = ['시안', '제품 반영 승인 아님'].filter((s) => !labelText.includes(s));
+    if (missing.length) add('mockup-label', null, `보이는 글자에 없음: ${missing.join(', ')}`, '');
+  }
+  if (opts.requireLabels?.sampleData && !labelText.includes('가상 데이터')) add('sample-data-label', null, '보이는 글자에 "가상 데이터"가 없음', '');
+
+  // ---- 색, 대비 (대비 계산식·기준: preview/shoot.js) ----
+  pen.canvas.width = pen.canvas.height = 1;
+  const colorCache = new Map();
+  function rgba(color) { // oklch·color-mix도 실제 화면 색으로 바꾼다
+    if (colorCache.has(color)) return colorCache.get(color);
+    pen.fillStyle = '#000'; pen.fillStyle = color; const first = pen.fillStyle;
+    pen.fillStyle = '#fff'; pen.fillStyle = color;
+    let out = null;
+    if (first === pen.fillStyle) { pen.clearRect(0, 0, 1, 1); pen.fillRect(0, 0, 1, 1); const d = pen.getImageData(0, 0, 1, 1).data; out = [d[0], d[1], d[2], d[3] / 255]; }
+    colorCache.set(color, out);
+    return out;
+  }
+  const allowed = (opts.allowedColors ?? []).map((c) => [c, rgba(c)]);
+  const invalid = allowed.filter(([, c]) => !c).map(([c]) => c);
+  const valid = allowed.filter(([, c]) => c).map(([, c]) => c);
+  if (!allowed.length) reasons['off-theme-color'] = '허용 색 목록이 없음';
+  else if (!valid.length) notRun['off-theme-color'] = `허용 색을 하나도 읽지 못함: ${invalid.slice(0, 5).join(', ')}`;
+  else {
+    if (invalid.length) reasons['off-theme-color'] = `읽지 못한 허용 색 ${invalid.length}개: ${invalid.slice(0, 5).join(', ')}`;
+    const groups = new Map();
+    const use = (el, what, color) => {
+      const c = rgba(color);
+      if (!c || c[3] === 0) return;
+      const slack = c[3] < 1 ? Math.ceil(1 / c[3]) + 1 : 1; // 반투명 색은 되돌리는 계산에서 오차가 커진다
+      if (valid.some((v) => v[3] > 0 && [0, 1, 2].every((i) => Math.abs(v[i] - c[i]) <= slack))) return;
+      const key = what + color; const g = groups.get(key) ?? { el, what, c, n: 0 }; g.n++; groups.set(key, g);
+    };
+    const withText = new Set(texts.map((t) => t.el));
+    for (const el of [root, body, ...all]) {
+      if (el instanceof SVGElement) continue;
+      const cs = S(el);
+      use(el, '배경', cs.backgroundColor);
+      if (withText.has(el)) use(el, '글자', cs.color);
+      for (const s of ['Top', 'Right', 'Bottom', 'Left']) if (parseFloat(cs[`border${s}Width`]) > 0 && !/none|hidden/.test(cs[`border${s}Style`])) { use(el, '테두리', cs[`border${s}Color`]); }
+    }
+    for (const g of groups.values()) add('off-theme-color', g.el, `${g.what} rgb(${g.c.slice(0, 3).join(' ')}${g.c[3] < 1 ? ` / ${g.c[3].toFixed(2)}` : ''})가 허용 목록에 없음, ${g.n}곳`);
+  }
+  const lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const lum = (c) => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+  const mix = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3]));
+  function backdrop(el) {
+    const layers = [];
+    for (let n = el; n; n = n.parentElement) {
+      const cs = S(n); if (cs.backgroundImage !== 'none') return null;
+      const c = rgba(cs.backgroundColor); if (!c) return null;
+      if (c[3] > 0) layers.push(c); if (c[3] === 1) break;
+    }
+    return layers.reverse().reduce((under, top) => mix(top, under), [255, 255, 255]);
+  }
+  let unknownContrast = 0;
+  for (const { el } of texts) {
+    if (el.closest('[disabled], [aria-disabled="true"]')) continue;
+    const cs = S(el); const bg = backdrop(el); const fg = rgba(cs.color);
+    if (!bg || !fg) { unknownContrast++; continue; }
+    const a = lum(mix(fg, bg)); const b = lum(bg); const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    const size = parseFloat(cs.fontSize) / (opts.textScale ?? 1);
+    const need = size >= 24 || (size >= 18.66 && Number(cs.fontWeight) >= 700) ? 3 : 4.5;
+    if (ratio < need) add('contrast', el, `대비 ${ratio.toFixed(2)}:1 (기준 ${need}:1)`);
+  }
+  if (unknownContrast) reasons.contrast = `이미지·그라데이션 위 글자 ${unknownContrast}개는 재지 못함`;
+
+  // ---- 정렬 축: 포장 요소가 아니라 실제로 보이는 덩어리의 좌우 경계를 비교한다 ----
+  const linesOf = new Map(texts.map((t) => [t.el, t.lines.map((l) => l.rect)]));
+  const extents = new Map();
+  function extent(el) {
+    if (extents.has(el)) return extents.get(el);
+    const cs = S(el); const b = el.getBoundingClientRect(); let out = null;
+    const solid = el.matches(CONTROL + ', img, video, svg, canvas, table, hr') && cs.display !== 'inline';
+    const painted = (rgba(cs.backgroundColor)?.[3] ?? 0) > 0 || cs.backgroundImage !== 'none' || cs.boxShadow !== 'none' || ['Left', 'Right'].some((s) => parseFloat(cs[`border${s}Width`]) > 0);
+    if (solid || painted || hides(cs.overflowX) || /auto|scroll/.test(cs.overflowX)) out = { l: b.left, r: b.right, t: b.top, b: b.bottom };
+    else {
+      const parts = [...(linesOf.get(el) ?? []), ...[...el.children].filter((c) => shownSet.has(c) && !/absolute|fixed/.test(S(c).position)).map(extent).filter(Boolean)];
+      if (parts.length) out = { l: Math.min(...parts.map((p) => p.l)), r: Math.max(...parts.map((p) => p.r)), t: Math.min(...parts.map((p) => p.t)), b: Math.max(...parts.map((p) => p.b)) };
+    }
+    extents.set(el, out);
+    return out;
+  }
+  for (const parent of [body, ...all]) {
+    if (parent.children.length < 2 || S(parent).display.startsWith('inline')) continue;
+    const cs = S(parent); const b = parent.getBoundingClientRect();
+    const inner = { l: b.left + parseFloat(cs.paddingLeft), r: b.right - parseFloat(cs.paddingRight) };
+    const blocks = [...parent.children].filter((c) => shownSet.has(c) && !/absolute|fixed|sticky/.test(S(c).position) && S(c).display !== 'inline')
+      .map((el) => ({ el, e: extent(el) })).filter(({ e }) => e && e.r - e.l >= 48 && e.r - e.l < inner.r - inner.l - 8);
+    let worst = null;
+    for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
+      const p = blocks[i].e; const q = blocks[j].e;
+      if (Math.max(p.r - p.l, q.r - q.l) < 160) continue; // 작은 것끼리는 정렬 축으로 보지 않는다
+      if (Math.min(p.b, q.b) - Math.max(p.t, q.t) > 2) continue; // 옆으로 나란한 것은 비교하지 않는다
+      const left = Math.abs(p.l - q.l); const right = Math.abs(p.r - q.r); const mid = Math.abs((p.l + p.r) / 2 - (q.l + q.r) / 2);
+      const gap = Math.min(left, right, mid);
+      if (gap > 4 && (!worst || gap > worst.gap)) worst = { gap, left, mid, a: blocks[i].el, b: blocks[j].el };
+    }
+    if (worst) add('align-axis', worst.b, `${selectorOf(worst.a)}와 왼쪽 선 ${px(worst.left)}px, 중심 ${px(worst.mid)}px 차이`);
+  }
+
+  // ---- 겹침, 터치 크기 ----
+  const items = [
+    ...texts.filter((t) => !t.el.closest(CONTROL)).flatMap((t) => t.lines.filter((l) => l.shown).map((l) => ({ el: t.el, rect: l.rect }))),
+    ...controls.filter((c) => c.shown && S(c.el).display !== 'inline').map((c) => ({ el: c.el, rect: c.rect, control: true })),
+  ].filter(({ el }) => { for (let n = el; n && n !== body; n = n.parentElement) if (/fixed|sticky/.test(S(n).position)) return false; return true; })
+    .sort((a, b) => a.rect.t - b.rect.t);
+  const inside = (a, b) => a.l >= b.l - 1 && a.r <= b.r + 1 && a.t >= b.t - 1 && a.b <= b.b + 1;
+  const pairs = new Set();
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length && items[j].rect.t < items[i].rect.b; j++) {
+    const p = items[i]; const q = items[j];
+    if (p.el === q.el || p.el.contains(q.el) || q.el.contains(p.el)) continue;
+    const w = Math.min(p.rect.r, q.rect.r) - Math.max(p.rect.l, q.rect.l); const h = Math.min(p.rect.b, q.rect.b) - Math.max(p.rect.t, q.rect.t);
+    if (w <= 4 || h <= 4) continue;
+    // 입력칸 안의 아이콘 버튼·떠 있는 라벨, 카드 전체를 덮는 빈 링크는 정상 구성이다
+    const holds = (big, small) => big.control && inside(small.rect, big.rect) && (/^(INPUT|SELECT|TEXTAREA)$/.test(big.el.tagName) || !norm(big.el.textContent));
+    if (holds(p, q) || holds(q, p)) continue;
+    const key = selectorOf(p.el) + '|' + selectorOf(q.el);
+    if (pairs.has(key)) continue; pairs.add(key);
+    add('overlap', q.el, `${selectorOf(p.el)}와 ${px(w)}×${px(h)}px 겹침`, q.el.textContent || q.el.value || q.el.placeholder);
+  }
+  for (const { el } of controls) {
+    if (S(el).display === 'inline') continue; // 문장 속 링크
+    const target = /^(checkbox|radio)$/.test(el.type) ? el.closest('label') ?? el.labels?.[0] ?? el : el;
+    const b = target.getBoundingClientRect();
+    if (b.width < 43.5 || b.height < 43.5) add('touch-target', el, `${px(b.width)}×${px(b.height)}px (기준 44px)`, el.textContent || el.value || el.getAttribute('aria-label') || '');
+  }
+
+  const opaque = all.filter((el) => /^(IFRAME|OBJECT|EMBED)$/.test(el.tagName) || el.shadowRoot);
+  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf) };
+}
+
+// ---- 실행 ----
+
+const withTimeout = (promise, what) => {
+  let timer;
+  return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what} 시간 초과`)), STEP_TIMEOUT_MS); })]).finally(() => clearTimeout(timer));
+};
+
+function buildChecks(cfg, view, raw, errors) {
+  const skipped = {
+    'state-rendered': !Object.keys(view.expectAttrs ?? {}).length && '기대 속성이 설정에 없음',
+    'product-name': !cfg.name?.expected?.length && !cfg.name?.forbidden?.length && '제품 이름이 설정에 없음',
+    'product-name-missing': !cfg.name?.expected?.length && '정본 이름이 설정에 없음',
+    'mockup-label': !cfg.requireLabels?.mockup && '설정이 요구하지 않음',
+    'sample-data-label': !cfg.requireLabels?.sampleData && '설정이 요구하지 않음',
+    'off-theme-color': !view.allowedColors?.length && '허용 색 목록이 없음',
+  };
+  const found = { ...raw.found, ...(errors.length ? { 'js-error': errors.map((e) => ({ selector: '', text: e.slice(0, 40), detail: e.slice(0, 300) })) } : {}) };
+  return Object.entries(LEVELS).map(([id, level]) => {
+    const all = found[id] ?? [];
+    const check = { id, level, status: all.length ? 'FAIL' : 'PASS', findings: all.slice(0, MAX_FINDINGS) };
+    if (all.length > MAX_FINDINGS) Object.assign(check, { truncated: true, total: all.length });
+    if (raw.reasons[id]) check.reason = raw.reasons[id];
+    const cannot = raw.notRun[id]
+      ?? (raw.measured.textElements === 0 && TEXT_CHECKS.includes(id) ? '보이는 글자가 0개. 0개는 통과가 아니다' : null)
+      ?? (raw.opaque.length && DOM_FAIL_CHECKS.includes(id) && !all.length ? `안을 잴 수 없는 요소가 있음(iframe·shadow DOM): ${raw.opaque.slice(0, 3).join(', ')}` : null);
+    if (skipped[id]) return { id, level, status: 'SKIPPED', findings: [], reason: skipped[id] };
+    if (cannot) return { ...check, status: 'NOT_RUN', reason: cannot };
+    return check;
+  });
+}
+
+async function measureView(browser, cfg, view, out, blocked) {
+  const textScale = view.textScale ?? 1;
+  const base = { id: view.id, width: view.width, height: view.height, textScale };
+  const shot = `${view.id}.png`;
+  rmSync(join(out, shot), { force: true });
+  const context = await browser.newContext({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', offline: true });
+  try {
+    const block = (url) => blocked.push({ view: view.id, url: url.slice(0, 300) });
+    await context.route('**/*', (route) => {
+      const url = route.request().url();
+      if (/^(file|data):/.test(url)) return route.continue();
+      block(url);
+      return route.abort();
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e?.message ?? e)));
+    page.on('websocket', (ws) => block(ws.url()));
+    const url = pathToFileURL(cfg.file).href;
+    await page.goto(view.hash ? `${url}#${view.hash.replace(/^#/, '')}` : url, { timeout: STEP_TIMEOUT_MS });
+    // 화면의 스크립트가 측정 함수를 바꿔치기하지 못하도록 분리된 실행 공간에서 잰다
+    const cdp = await context.newCDPSession(page);
+    const { frameTree } = await cdp.send('Page.getFrameTree');
+    const { executionContextId } = await cdp.send('Page.createIsolatedWorld', { frameId: frameTree.frame.id, worldName: 'measure-screen' });
+    const run = async (fn, arg) => {
+      const r = await withTimeout(cdp.send('Runtime.evaluate', { expression: `(${fn})(${JSON.stringify(arg) ?? ''})`, contextId: executionContextId, returnByValue: true, awaitPromise: true }), fn.name);
+      if (r.exceptionDetails) throw new Error(`${fn.name}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
+      return r.result.value;
+    };
+    await run(settle);
+    if (textScale !== 1) { await run(zoomText, textScale); await run(settle); }
+    const raw = await run(collect, { expectAttrs: view.expectAttrs, allowedColors: view.allowedColors, textScale, name: cfg.name, requireLabels: cfg.requireLabels });
+    const png = await page.screenshot({ path: join(out, shot), fullPage: true, timeout: STEP_TIMEOUT_MS });
+    if (page.url().split('#')[0] !== url) throw new Error('화면이 다른 주소로 이동했다');
+    return { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, checks: buildChecks(cfg, view, raw, errors) };
+  } catch (e) {
+    const reason = `측정 실패: ${String(e?.message ?? e).split('\n')[0]}`;
+    rmSync(join(out, shot), { force: true });
+    return { ...base, screenshot: null, screenshotSha256: null, measured: { elements: 0, textElements: 0 }, checks: Object.entries(LEVELS).map(([id, level]) => ({ id, level, status: 'NOT_RUN', findings: [], reason })) };
+  } finally {
+    await context.close().catch(() => {});
+  }
+}
+
+async function main(argv) {
+  const args = parseArgs(argv);
+  if (!args.config || !args.out) die('사용법: node scripts/measure-screen.mjs --config <설정.json> --out <출력 폴더>');
+  mkdirSync(args.out, { recursive: true });
+  const target = join(args.out, 'result.json');
+  rmSync(target, { force: true });
+  const configBytes = readFileSync(args.config);
+  const cfg = JSON.parse(configBytes);
+  checkConfig(cfg);
+  if (!existsSync(cfg.file)) die(`측정할 파일이 없다: ${cfg.file}`);
+  const inputSha256 = sha256(readFileSync(cfg.file));
+  const browser = await loadPlaywright().chromium.launch();
+  const blockedRequests = [];
+  const views = [];
+  let version;
+  try {
+    version = browser.version();
+    for (const view of cfg.views) views.push(await measureView(browser, cfg, view, args.out, blockedRequests));
+  } finally {
+    await browser.close().catch(() => {});
+  }
+  if (sha256(readFileSync(cfg.file)) !== inputSha256) die('재는 동안 파일이 바뀌었다. 결과를 남기지 않는다');
+  const count = (test) => views.flatMap((v) => v.checks).filter(test).length;
+  const summary = {
+    fail: count((c) => c.level === 'fail' && c.status === 'FAIL'),
+    notice: count((c) => c.level === 'notice' && c.status === 'FAIL'),
+    notRun: count((c) => c.status === 'NOT_RUN'),
+  };
+  const result = { schema: 1, tool: 'measure-screen', toolVersion: '1', toolSha256: sha256(readFileSync(join(HERE, 'measure-screen.mjs'))), browser: `chromium ${version}`, inputSha256, configSha256: sha256(configBytes), blockedRequests, views, summary };
+  writeFileSync(`${target}.tmp`, `${JSON.stringify(result, null, 1)}\n`);
+  renameSync(`${target}.tmp`, target);
+  console.log(`measure-screen: 화면 ${views.length}개, 불합격 ${summary.fail}, 알림 ${summary.notice}, 못 잰 검사 ${summary.notRun}`);
+  return summary.notRun ? 2 : summary.fail ? 1 : 0;
+}
+
+try {
+  process.exitCode = await main(process.argv.slice(2));
+} catch (e) {
+  console.error(`measure-screen 실행 실패(통과 아님): ${String(e?.message ?? e).split('\n')[0]}`);
+  process.exitCode = 2;
+}
