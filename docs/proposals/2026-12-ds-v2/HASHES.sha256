@@ -65,10 +65,10 @@ cd021c01262b1f437b74d7e7fa2a11316c0d08fb354b9f4dab19a6373f30a37a  ./content/cont
 567d21f20671244426862257009522b3effd1c37a22b56b4b19b55c583582d7d  ./content/design/ai-state-pattern-pilot.md
 139b1717d2ab477be7946a1c383ca8cd88ae914001365c62cea8604f7599e55c  ./content/design/carelog-schedule-empty-state-plan.md
 51248c24a35e4746dd9075e30e21b44f956c692a1cb77f931168227041ce8c04  ./content/design/composition-skill-verification.md
-f0050836ae57fb62e58bdf521b00e2dfaad28f81ce1eefbcd1f6d7602cf9b167  ./content/design/content-composition-system.md
-d61ef9139704226d609df8fb4e4357b436bf05ce4714d9ba0c46bd0b3834e4c4  ./content/design/content-design-system.md
+1d80c9c00faa5b7811ffdc00d434606931edf0d547cb56774bd380139c9c6015  ./content/design/content-composition-system.md
+e57c8846bf37c6f7d5dccfce88792bcfff6845d24867c1ff3cd612ffb838cee3  ./content/design/content-design-system.md
 4cb4ee49420ed3490eddf6ad27b9ef307180032e70aca4d6d41097d68c39c575  ./content/design/product-handoffs.md
-62babfb193717e70fee0e3953712f34f2e16efe9e542752e230a702c95449be2  ./content/design/rule-execution-map.md
+f608699db1791218ad568fbd91c1f32cf553bb044cf68e13db3808596d0d4d81  ./content/design/rule-execution-map.md
 79fefa37097b7f485d827e3e7e02515c52616772c1f525cb6e1d03d762e99b2e  ./content/mockups-v2/RESULTS.md
 49e0e488e6e5b543723b5737c68d9d5735eedf095282fd89f00608ed3313c1c8  ./content/mockups-v2/build.js
 96a1c9f6a6df0eb39eece069442760f8544fd575a08864ca073f046592832057  ./content/mockups-v2/carelog-schedule.html
