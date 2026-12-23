@@ -212,9 +212,6 @@ pre{margin:0;background:var(--surface2);border:1px solid var(--line);border-radi
 /* compare */
 .cmp td,.cmp th{font-size:.84rem}
 .cmp tr.sup td:first-child{padding-left:20px}
-.phases{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
-.phases div{border:1px solid var(--line);border-radius:8px;padding:8px;font-size:.8rem;background:var(--surface2)}
-.phases b{display:block;color:var(--accent)}
 .flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .flow span{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:6px 10px;font-size:.84rem;font-weight:600}
 .flow i{font-style:normal;color:var(--muted)}
@@ -223,7 +220,6 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
   .diagram,.grid3,.grid2,.codes,.cardrow,.ann{grid-template-columns:1fr}
   .roles{grid-template-columns:1fr 1fr}
   .ins{grid-template-columns:1fr 1fr}
-  .phases{grid-template-columns:1fr 1fr}
   .branches{gap:6px}.prod{font-size:.85rem;padding:8px 4px}
   section{padding:14px}
 }
@@ -245,7 +241,7 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
   </div>
 </header>
 <nav class="top" aria-label="섹션">
-  <a href="#principle">원칙·레퍼런스</a><a href="#layers">A 계층</a><a href="#brands">제품 브랜드</a><a href="#components">B 컴포넌트</a><a href="#screens">C 대표 화면</a><a href="#philosophy">Foundation 대조</a><a href="#build">책임·토큰</a><a href="#roadmap">로드맵</a><a href="#compare">D V1 vs 목표</a><a href="#decisions">Owner 결정</a>
+  <a href="#principle">원칙·레퍼런스</a><a href="#layers">A 계층</a><a href="#brands">제품 브랜드</a><a href="#components">B 컴포넌트</a><a href="#screens">C 대표 화면</a><a href="#philosophy">Foundation 대조</a><a href="#build">책임·토큰</a><a href="#scope">필수·선택</a><a href="#compare">D V1 vs 목표</a><a href="#decisions">Owner 결정</a>
 </nav>
 
 <section id="principle" aria-labelledby="h-pr">
@@ -517,29 +513,21 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
   <p class="sub"><b>RPL-454</b>: 제품 대상 Drift 검사기는 어디에도 없다(README "계획"). 정본↔제품 변수 매핑 계약과 기대값 맵이 없는 것이 차단 원인의 근거 있는 추정이다. Jira 본문의 실제 사유는 UNKNOWN. 연결안: ① 기대값 맵 생성 → ② 제품 CI에 <code>design:drift</code> 스텝 1개 → ③ 대비 테스트(Carelog 형태)를 세 제품에.</p>
 </section>
 
-<section id="roadmap" aria-labelledby="h-rm">
-  <h2 id="h-rm">필수 · 선택 · 하지 않을 것 + 단계</h2>
+<section id="scope" aria-labelledby="h-rm">
+  <h2 id="h-rm">필수 · 선택 · 하지 않을 것</h2>
   <div class="grid3">
-    <div class="box must"><h3>필수 구현</h3><ul><li>Phase 0 정리(사본 차이표·Jira 매핑)</li><li>Theme 매핑 계약</li><li>Drift 검사(A안)</li><li>react-ui Button(근거표 있는 것부터)</li><li>Carelog → Finance 소비 전환</li><li>Dev AI 브랜드 정본·대비 결정</li></ul></div>
+    <div class="box must"><h3>필수 구현</h3><ul><li>사본 차이표 정리</li><li>Theme 매핑 계약</li><li>Drift 검사(A안)</li><li>react-ui Button(근거표 있는 것부터)</li><li>제품의 공통 패키지 소비 전환</li><li>Dev AI 브랜드 정본·대비 결정</li></ul></div>
     <div class="box opt"><h3>선택적 개선</h3><ul><li>Badge·Input 추가</li><li>로딩·오류·빈 상태 패턴</li><li>Radix(Dialog 필요 시)</li><li>접근성 CI·시각 스냅샷</li><li>차트 색 규칙·표 밀도</li></ul></div>
     <div class="box over"><h3>과설계 — 하지 않음</h3><ul><li>shadcn 전체 일괄 설치</li><li>Style Dictionary 등 신규 도구(입증 전)</li><li>새 Hook·Gate·플랫폼</li><li>미적 판단 CI 강제</li><li>Dev AI V0.1 확대·지연</li><li>모바일 카드 일괄 통일</li><li>브랜드 색 교체</li></ul></div>
   </div>
-  <h3>단계</h3>
-  <div class="phases">
-    <div><b>Phase 0</b>정리 · 코드 변경 없음</div>
-    <div><b>Phase 1</b>토큰 연결 + Drift</div>
-    <div><b>Phase 2</b>Theme 계약</div>
-    <div><b>Phase 3</b>react-ui Button → 근거 있는 것</div>
-    <div><b>Phase 4</b>제품 전환 Carelog→Finance→Dev AI(V0.1 이후)</div>
-    <div><b>Phase 5</b>Patterns·CI 확장</div>
-  </div>
+  <p class="sub">내부 계획은 공개본에서 분리했다.</p>
 </section>
 
 <section id="compare" aria-labelledby="h-cmp">
   <h2 id="h-cmp">D. V1 현재 vs 목표</h2>
   <p class="sub">DONE 완료 · PARTIAL 일부 · NOT_STARTED 미착수 · UNKNOWN 확인 못함</p>
   <div class="scroll"><table class="tbl cmp min" style="min-width:680px">
-    <thead><tr><th>계층</th><th>V1 현재</th><th>목표</th><th>Jira</th></tr></thead>
+    <thead><tr><th>계층</th><th>V1 현재</th><th>목표</th></tr></thead>
     <tbody id="cmpBody"></tbody>
   </table></div>
   <p class="sub" style="margin-top:10px">Jira·Confluence·Git에는 아무것도 쓰지 않았다. 독립 검수도 받지 않았다.</p>
@@ -548,8 +536,8 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
 <section id="decisions" aria-labelledby="h-dc">
   <h2 id="h-dc">Owner 결정 (각 추천 1개)</h2>
   <ol class="dec">
-    <li><b>D-1 작업명·Jira 구조</b> — "Design System 통합 아키텍처 및 제품화 고도화", RPL-148 하위 Epic 1개 신규. 추천: 승인</li>
-    <li><b>D-2 Phase 0 착수·적용 순서</b> — Carelog → Finance → Dev AI(V0.1 이후). 추천: 승인</li>
+    <li><b>D-1</b> — 내부 계획은 공개본에서 분리했다.</li>
+    <li><b>D-2</b> — 내부 계획은 공개본에서 분리했다.</li>
     <li><b>D-3 Dev AI 브랜드 정본·대비</b> — 현행 파랑 vs 후보 초록, 3.71:1 처리. 추천: A 임시 유지, 정본 먼저 결정</li>
     <li><b>D-4 Button 상태 통일값</b> — focus ring·disabled·높이. 추천: Foundation 값 기준 근거표 후 결정</li>
     <li><b>D-5 토큰 연결 방식</b> — 추천: A(수작업 + Drift 검사), C는 입증 전 보류</li>
@@ -687,18 +675,18 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
   ];
   fill('patBody',PT,function(tr,r){td(tr,r[0],1);td(tr,r[1]);td(tr,r[2])});
   var R=[
-    ["1 철학","DONE","Foundation v1.1.8","Apple×Toss 기준을 보강 문서로 연결","RPL-148",0],
-    ["2 Foundation","PARTIAL","JSON 수작업, 제품 복사, 버전 표기 어긋남","기대값 맵 + Drift 검사","신규 + RPL-454",0],
-    ["3 Brand·Theme","NOT_STARTED","매핑 계약 없음, Dev AI 파랑/초록 공존","[data-product] 변수 계약, 브랜드 정본 결정","신규, RPL-165",0],
-    ["4 공통 React UI","PARTIAL","0.1.0 = Card+cn, 사본 4곳","근거 있는 것만 소유·게시","신규 + RPL-165",0],
-    ["5 공통 Patterns","NOT_STARTED","입력 4종, EmptyState 3중","로딩·오류·빈 상태부터","신규",0],
-    ["6 제품 FE","PARTIAL","Finance·Carelog dev만 소비","사본 0","RPL-165 · 신규 · RPL-519 이후",0],
-    ["RPF","UNKNOWN","확인 못함","세 제품 공통 출발점","Phase 0 확인",1],
-    ["Design Skill","DONE","oh-my-ai Design Skill","새 계약 반영","RPL-444",1],
-    ["Design Validator·QA 게이트","PARTIAL","DS 저장소 안만(완료)","제품 CI 연결","RPL-507(완료) · 신규",1],
-    ["Drift 검사","NOT_STARTED","RPL-454 BLOCKED","제품 Drift 자동 감지","RPL-454",1]
+    ["1 철학","DONE","Foundation v1.1.8","Apple×Toss 기준을 보강 문서로 연결",0],
+    ["2 Foundation","PARTIAL","JSON 수작업, 제품 복사, 버전 표기 어긋남","기대값 맵 + Drift 검사",0],
+    ["3 Brand·Theme","NOT_STARTED","매핑 계약 없음, Dev AI 파랑/초록 공존","[data-product] 변수 계약, 브랜드 정본 결정",0],
+    ["4 공통 React UI","PARTIAL","0.1.0 = Card+cn, 사본 4곳","근거 있는 것만 소유·게시",0],
+    ["5 공통 Patterns","NOT_STARTED","입력 4종, EmptyState 3중","로딩·오류·빈 상태부터",0],
+    ["6 제품 FE","PARTIAL","Finance·Carelog dev만 소비","사본 0",0],
+    ["RPF","UNKNOWN","확인 못함","세 제품 공통 출발점",1],
+    ["Design Skill","DONE","oh-my-ai Design Skill","새 계약 반영",1],
+    ["Design Validator·QA 게이트","PARTIAL","DS 저장소 안만(완료)","제품 CI 연결",1],
+    ["Drift 검사","NOT_STARTED","RPL-454 BLOCKED","제품 Drift 자동 감지",1]
   ];
-  fill('cmpBody',R,function(tr,r){if(r[5])tr.className='sup';td(tr,r[0],1);var c=td(tr,'');var s=document.createElement('span');s.className='pill '+r[1];s.textContent=r[1];c.appendChild(s);c.appendChild(document.createElement('br'));c.appendChild(document.createTextNode(r[2]));td(tr,r[3]);td(tr,r[4])});
+  fill('cmpBody',R,function(tr,r){if(r[4])tr.className='sup';td(tr,r[0],1);var c=td(tr,'');var s=document.createElement('span');s.className='pill '+r[1];s.textContent=r[1];c.appendChild(s);c.appendChild(document.createElement('br'));c.appendChild(document.createTextNode(r[2]));td(tr,r[3])});
 
   /* ---------- 테마 ---------- */
   var root=document.documentElement;

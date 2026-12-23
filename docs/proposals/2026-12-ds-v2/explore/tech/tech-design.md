@@ -6,19 +6,17 @@
 
 ## 0. 결론 (30초)
 
-- **Jira 구조 가정 하나가 틀렸다.** RPL-148은 Epic이 아니라 **기능(Feature, 계층 0)**이고 부모가 없다. Epic은 계층 1이라 **RPL-148 하위 Epic은 만들 수 없다.** Design System Epic은 "신규 Epic 후보"로 Confluence 36470785에만 있고 Jira에는 없다. 만든다면 RPL-148의 **상위**가 된다(Parent 변경).
-- **RPL-454의 실제 차단 사유(코멘트 11274, 2026-12-09)**: "제품 저장소 쓰기는 각 제품 세션의 승인이 필요하다." 기술 사유가 아니라 **작업 권한(소유 세션) 문제**다. 이전 초안의 "매핑 계약 부재" 추정은 *추가 선행 조건*으로 유지하되 Jira가 말한 사유는 아니다. 또 RPL-454는 기준이 `tokens-baseline.json`(해시 지문)이라 "기대값 맵" 설계와 다르다 → 재정의 필요.
+- **값 차이 검사(RPL-454)는 재정의가 필요하다.** 기준이 `tokens-baseline.json`(해시 지문)이라 "기대값 맵" 설계와 다르다. "매핑 계약 부재"는 기술 선행 조건이다.
 - **Dev AI 파랑 `#3182f6`은 사실상 Toss 팔레트 리터럴이다**(`#191f28`, `#8b95a1`, `#4e5968`, `#f04452`와 같은 묶음). "Toss 색 복제 금지" 원칙과 부딪힌다. 단 현재 라우트는 전부 `.beta-landing` 안이라 화면에는 **녹색 `#216247`이 이미 `--primary`로 덮어쓴다**(dev 53c744c). 파랑은 Portal·미라우팅 Starter 페이지에서만 남을 수 있다 [추정].
 - **react-ui 0.1.0 Card는 Dev AI에서 그대로 못 쓴다.** `rounded-card`, `bg-inset`, `type-content-title` 등 Foundation 유틸리티를 각 제품 `globals.css`가 정의해야 하는데 Finance·Carelog만 정의한다. Dev AI Card는 border+shadow-sm로 Foundation 규칙(테두리·그림자 없음)과도 다르다.
 - **Theme 매핑 계약이 없다.** design-system에 `brand.devai.*` 토큰 파일이 없다(finance, carelog-a/b만). 계약 정의가 Drift 검사보다 먼저다(§1).
 
 ## 1. 해소된 UNKNOWN / 남은 UNKNOWN
 
+U1~U3은 내부 계획이라 공개본에서 분리했다.
+
 | # | 이전 UNKNOWN | 결과 | 근거 |
 |---|---|---|---|
-| U1 | RPL-454 차단 사유 원문 | **해소** — 제품 저장소 쓰기에 제품 세션 승인 필요. 상태 "할 일", Blocks 링크 없음, 코멘트 1건 | Jira RPL-454 코멘트 11274 |
-| U2 | RPL-148 계층 | **해소** — 기능(계층 0), parent 없음, subtasks 0, 상태 "할 일", 코멘트 9건 | Jira RPL-148 |
-| U3 | 디자인 Epic 존재 | **해소** — 디자인 전용 Epic 없음. RPL-165→RPL-46(Carelog MVP Epic), RPL-444→RPL-112(Personal AI Epic), RPL-519→RPL-422(Platform V2 Epic). RPL-146·RPL-148·RPL-454·RPL-507은 부모 없음 | Jira search |
 | U4 | Confluence 4~5 페이지 현재 내용 | **해소** — §6 표 | getConfluenceContent outline |
 | U5 | 디자인 시스템 전용 Confluence 페이지 | **해소: 없음.** 제목·본문 검색 31건 중 전용 페이지 없음(RLAB 스페이스 단일). 관련 본문은 42500098, 36470785 §05, 51347457 §8, 45481985 등에 흩어져 있음 | searchConfluence CQL 2종 |
 | U6 | RPF 현황 | **해소** — main `c0aa5db`(2026-11-25), Starter 템플릿(Button·Badge·Card 사본, Theme 코드 **없음**, CODEOWNERS 없음, CI 1개 `pr-verify.yml`). Theme 런타임은 설계 문서만 | RPF origin/main |
@@ -28,7 +26,6 @@
 | U10 | Foundation 금지 표현 원문 | **해소** — §5 | design-system@feadbae |
 | U11 | PNG·HTML 첨부 가능 | **부분 해소** — 도구는 존재(`createConfluenceAttachment`, `listConfluenceAttachments`, `createArtifactsUpload`/`publishArtifact`). 54427649의 첨부 0건. **실행 안 함(쓰기 금지)** | discover, executeRead |
 | 남음 | Confluence 5개 페이지 각 부모 중 54427649 외 4개의 부모, 페이지 권한·승인 절차 | UNKNOWN | 54427649만 조회(부모: Dev AI Goal-driven Agent Harness 52658177) |
-| 남음 | Jira 설정에 Epic 생성 권한·Create Governance 승인 경로 현재 유효 여부 | UNKNOWN. RPL-148 코멘트 10873: "Epic 계층 정합화는 Create Governance 승인 절차 필요해 보류" | |
 | 남음 | design-system GitHub 브랜치 보호·필수 체크(RPL-499) 실제 값, CODEOWNERS 부재의 의미 | UNKNOWN(API 미조회). 로컬 트리에는 CODEOWNERS 없음 | |
 | 남음 | `@ranikun-labs/react-ui` 실제 게시 여부 | 0.1.0은 Finance·Carelog `package.json`에 고정 소비 중. 게시본 직접 조회 NOT_RUN. RPL-165 완료 조건(인증 설치·배포·Smoke)은 NOT_RUN | RPL-165 코멘트 11594 |
 | 남음 | DTCG 2025.10 형식·Style Dictionary 지원 | NOT_VERIFIED(이전과 동일) | |
@@ -202,33 +199,11 @@
 
 ## 11. Jira 재사용 매핑
 
-| 키 | 역할 | 조치 제안 |
-|---|---|---|
-| RPL-148 | 정본 저장소·Foundation 등록(기능). 코드는 진행됐으나 Jira "할 일". 코멘트 9건에 이후 작업 이력 | 상태 정리 요청. **하위 Epic 불가.** Epic을 만든다면 상위 |
-| RPL-165 | Carelog 공통 React UI 소비(부모 RPL-46) | Phase 4 첫 소비자. 완료 조건 일부 NOT_RUN |
-| RPL-444 | Design Skill(부모 RPL-112) | 새 계약 반영 시 갱신 |
-| RPL-454 | 값 차이 검사(차단: 제품 세션 승인) | 범위 재정의 + 제품 세션 승인 요청 |
-| RPL-468 | Carelog Teal 정본 반영 | **완료.** 링크만 |
-| RPL-507 | 디자인 게이트 PR CI | **완료.** 기준선 |
-| RPL-519 | Dev AI V0.1 FE(부모 RPL-422) | **범위 확장 금지.** 링크만. 동의 화면 후속 N-R2-01(코멘트 11663) 유지 |
-| 관련 | RPL-146 Finance 리디자인(기능, 부모 없음), RPL-232 접근성 CI(부모 RPL-230), RPL-453 장식 규칙(완료), RPL-438·439(완료) | 링크 |
-
-계층 사실: RPL 계층 = Epic(1) > 기능·작업·스토리 등(0) > 하위 작업(−1). RPL-148·RPL-146은 부모 없는 기능. 계획은 36470785 §05(Design System 신규 Epic 후보, Feature 6개).
+내부 계획은 공개본에서 분리했다.
 
 ## 12. 신규 Jira 후보 — 티켓 요청 표 (**생성하지 않음**, 독립 완료 조건이 있는 것만)
 
-| # | 제목(안) | 유형 | 완료 조건(독립) | 부모·연결 | 선행 | 방향 의존 |
-|---|---|---|---|---|---|---|
-| T1 | Design System Epic 신설 및 RPL-148·146 부모 지정 | Epic | Epic 존재, 기존 기능 2건 이상 Parent 지정, 완료 이슈 이동 없음 | 36470785 §05. **Create Governance 승인 필요**(RPL-148 코멘트 10873) | Owner 승인 | 없음 |
-| T2 | Foundation↔shadcn Theme 매핑 계약 문서화 | 작업 | §7.2 표가 Git 정본에 병합, 독립 검수 1회, 값 변경 0 | RPL-148 | 없음 | 구조만 독립 |
-| T3 | react-ui 소비 선행조건: Foundation 유틸리티 제공 방식 결정·구현 | 작업 | Dev AI 샘플에서 Card 렌더가 Carelog와 같은 토큰 클래스로 동작(코드 변경은 별도 승인) | RPL-165 | T2 | 독립 |
-| T4 | RPL-454 재정의 + 제품 세션 승인 경로 | (기존 수정) | 코멘트/AC 수정 요청, 제품 세션 담당 지정 | RPL-454 | T2 | 독립 |
-| T5 | Dev AI 브랜드 정본 결정 및 `brand.devai.*` 토큰 신설 | 작업 | Owner 결정 기록, 토큰 파일+대비 검사 통과 | RPL-148 relates. **RPL-519와 분리(V0.1 범위 밖)** | **디자인 방향 승인** | **의존** |
-| T6 | Finance 고밀도 영역 밀도 규칙(R1) 결정 | Research | Owner 결정, 지원 조합·QA 항목 영향표 | RPL-146 relates | 방향 | 부분 의존 |
-| T7 | 상태 레일·한쪽 테두리 정책 정리 | 작업 | Foundation 문구+D1 검사 범위 변경안, Carelog 계약 영향 확인 | RPL-148 | **방향 승인** | **의존** |
-| T8 | react-ui Button 등 확장(사본 차이표 근거) | 작업 | 차이표 + 컴포넌트 1개 + 상태·접근성 테스트 | RPL-165 | T3, T5 | **의존** |
-
-중복 점검: RPL-438·439·468·477·479·498·503·507은 완료 또는 범위 다름. 제품 값 비교는 RPL-454가 이미 보유(T4는 수정). 각 후보는 Owner 승인 전 생성 안 함.
+내부 계획은 공개본에서 분리했다.
 
 ## 13. 한계
 - 읽기 전용: Jira·Confluence 쓰기 없음, 앱 렌더·테스트·CI 실행 없음(NOT_RUN).
