@@ -1,29 +1,14 @@
-# Design System V2 Epic 정렬 결과 (2026-12-16, 읽기 전용 · Jira/Confluence/Git 쓰기 0건)
+# Design System V2 정렬 결과 (2026-12-16, 읽기 전용 · Jira/Confluence/Git 쓰기 0건)
 
-결론: 디자인 시스템 전용 Epic은 Jira에 없다(Epic 검색 0건). 관련 업무 8건은 흩어져 있고 6건이 Epic 미연결. 새 Epic 1개 + 기존 업무 재연결이 맞다. Create Gate는 아직 미충족(Owner Preview 승인 없음).
+결론: 저장소·문서의 실제 상태와 기록이 어긋난 곳이 있다. 아래에는 그 차이와 다시 쓸 참고 자료만 남긴다. 내부 계획은 공개본에서 분리했다.
 
-## (a) Jira 재사용 표
-내부 계획은 공개본에서 분리했다.
-
-- AC 본문은 compact 조회라 미확인(UNKNOWN). 등록 전 각 이슈 evidence 조회 필요.
-- 중복: Design System·AI Native·Product Planning 관련 Epic 없음 → 중복 없음.
-
-## (b) 드리프트 vs 완료
+## 드리프트 vs 완료
 - 완료: RPL-507(CI 게이트 연결).
 - 드리프트:
   - RPL-148 "할 일"인데 Foundation v1과 정본 저장소는 이미 존재(DIAG) → 상태 정리 필요.
   - RPL-454 Drift 검사는 저장소에 없음(README "계획") → 실제 미완료, 상태와 일치.
   - react-ui: 과거 게시 기록 있음(PUBLISHING.md: 0.1.0 게시 2026-11-26T01:32Z, run 46340720045). 현재 레지스트리 상태는 UNKNOWN(gh 조직 패키지 API 403, 세션이 저장소 범위로 제한). README·CHANGELOG 등 문서 불일치는 PLAN §6 그대로.
-  - Confluence 42500098(AI Native Design Engineering)은 "신규 Jira 미승인" 상태로 멈춤 → V2 Epic이 그 후속.
-
-## (c) 새 Epic + 첫 하위 업무 초안 (등록 전)
-내부 계획은 공개본에서 분리했다.
-
-## (d) Create Gate 충족 여부 — 미충족
-내부 계획은 공개본에서 분리했다.
-
-## (e) Confluence 최소 Diff 제안
-내부 계획은 공개본에서 분리했다.
+  - Confluence 42500098(AI Native Design Engineering)은 "신규 Jira 미승인" 상태로 멈춤.
 
 ## 참고 자료
 - Confluence 검색(제목): AI Native(42500098), 13. Dev AI Native Client(53510148, 2026-12-15, Client 전략·DS 무관). Modular Monorepo·Product Planning·Marketing & Growth·Product Analytics·Design Foundation 제목 페이지 없음.

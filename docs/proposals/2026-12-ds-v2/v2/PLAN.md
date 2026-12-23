@@ -24,8 +24,7 @@
 | 토큰 Drift (RPL-454) | 검색 범위에서 미발견, README:66 "계획" |
 → 신규 도구 구현이 아니라 기존 check.py·shoot.js의 대상을 제품 빌드로 넓히는 것이 1순위 후보.
 
-## 4. 단계 · 완료 조건
-내부 계획은 공개본에서 분리했다.
+## 4. 내부 계획(공개본에서 분리)
 
 ## 5. 자체 설계 vs 외부 구현 경계
 - 자체: 토큰, 타입 스케일, CTA 위계, 화면 패턴, 콘텐츠·Art Direction.
@@ -36,8 +35,7 @@
 - react-ui 게시 상태 문서 불일치(PUBLISHING.md vs README·CHANGELOG·products.md·RPF AI_START_HERE)
 - RPL-291 문자열이 저장소 어디에도 없음 → Jira 본문 확인 필요(UNKNOWN)
 
-## 7. Confluence 최소 보강 Diff (게시 전 초안)
-내부 계획은 공개본에서 분리했다.
+## 7. 내부 계획(공개본에서 분리)
 
 ## 8. 미확인
 RPL-291·RPL-454 Jira 본문, react-ui 레지스트리 상태, run-gate.sh 전체 실행, Confluence·Jira 내 역량 확장 문서 검색.

@@ -79,7 +79,7 @@ ad41a7709b6f040790147b0af1db0a982508e3efdb72336fc5554a90b3d1d917  ./content/comp
 139b1717d2ab477be7946a1c383ca8cd88ae914001365c62cea8604f7599e55c  ./content/design/carelog-schedule-empty-state-plan.md
 51248c24a35e4746dd9075e30e21b44f956c692a1cb77f931168227041ce8c04  ./content/design/composition-skill-verification.md
 1d80c9c00faa5b7811ffdc00d434606931edf0d547cb56774bd380139c9c6015  ./content/design/content-composition-system.md
-26fc9f518e197634df666dc284a430f3c191f0e17d4906ed4f474f91c7c20f28  ./content/design/content-design-system.md
+8ca81a5fdab64e2ffc94425e5421755eb589e5729d2840802a0ed280c1318a5c  ./content/design/content-design-system.md
 4cb4ee49420ed3490eddf6ad27b9ef307180032e70aca4d6d41097d68c39c575  ./content/design/product-handoffs.md
 cf0c2e2c9d4cbaf361873929c07b10a28bd43aef6c88379b043b16360fe90ccb  ./content/design/rule-execution-map.md
 18bc3f05bb1ce8898e0500331c7b818219fd55d891cdb4325e05d9f154067556  ./content/landing-technique/bridge.js
@@ -210,7 +210,7 @@ c7341b5140056d55115a9ec0ece2199b886dc8f018e869764eecce0dfa7b929b  ./content/rese
 5858e6fe7904a93d886fb33c9871c5d94dc919614d2a17ef5db1c664fe4062b3  ./content/research/ranikun-gap.md
 afbccdfa2b3087fa7b10ef05d1916f68b5a48b50d6eabe032bdf5db92abc38e4  ./content/research/sources.md
 351afa325fbe3e6a84da96a7503e2557b006317a4a97b191d5000b7b9c9c8b25  ./content/research/workflows.md
-91a839f6c6aa2b3ca2d3e53f6af66152ce2052e7133aff92249aca5ad44a9b49  ./content/responsive-content-layout.md
+46509630f160db6afd7324113ab0cb19728479fd666efba244764d0d9640c740  ./content/responsive-content-layout.md
 9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4  ./content/responsive/PretendardVariable.woff2
 ee06afaa24a571a8a3eb34a07043520de1ffa78dd609b3cb38a87e1365e82f29  ./content/responsive/RESULTS.md
 5bb72b7f829800aaf5ffa46d0b680329dc189bfbeac87f20f6e9afa07879c605  ./content/responsive/index.html
@@ -228,7 +228,7 @@ efdd96159718c836a09c56ad58ad0eb8bc37ea6618138119d056c3893744cfe0  ./content/resp
 2fcfef89318c6b5af4aeae317e03698379d7635ee81fd81b939078c9045e58f2  ./content/summary.md
 d74017aee18a579b6a40fe63bb2306d3fd7dd952103806a5919f415d15c7bb93  ./content/verify.js
 70405c3960799ed65c3292730cb23b3f37e4dbe103ab9fa6bbbe04c0f1af21f0  ./detail/arch-layers.png
-3397923037ba26c2f4c681e9eae2f41e18fcbd80d7200afe4a1bb5dee1b1bc53  ./detail/detailed-design.md
+6f2b8d96447b7bbe5905fac2fdb986ad90552f2bbaf5f326c2935925cab4f935  ./detail/detailed-design.md
 06ce34d6c4d25f05f02c0b783ead2fab89307155c060f694841a683f759e3a24  ./detail/diagrams.html
 a30ed4d5e61a65cffbce2c7873762604820592b7b2f5924494e1cb2115c8ab73  ./detail/html/dev-ai-detail.html
 a461fa764a5b2af71f2ba856fe569bfab462882485adefdef11bc577e6e85fef  ./detail/html/notes.md
@@ -573,7 +573,7 @@ c203b3261302a8bca62da3e91e2f80fef0fb90da707e8c4e613c5944bf5e2a46  ./explore/src/
 70e65f230130411cfa43e9766fb92924446720654321bea683b9664bfdc339ce  ./explore/src/shell.html
 aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/sprite.html
 4befa79bf6dd8773c793cb59cd9b048cb09b02ba6ae8c03b90ab5f961b980577  ./explore/states-abc.png
-27a33d764e3e5f61b61ad6ef997f341027fde09eafceacd47e8f67427e96d5ef  ./explore/tech/tech-design.md
+bbd5573589d9e9e3f1c22d42100e5354bd51872e25c3b990e0c04510fc57c2fd  ./explore/tech/tech-design.md
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
@@ -598,9 +598,9 @@ cec15248032f41b9f271f25f29fddfd5fc1b25ce4047eb2dacd624fb8cd4c588  ./landing/png/
 fff1ce0513d353f3687c788648e10f3b39511138fe71373adbc4ba946573706d  ./landing/png/work-768-light.png
 590e760679136bfd56afbaa5488dfcb388470a73121083bf4377855648cbb297  ./landing/verify.js
 d451f6a498d76e6c6677dcd5f9a882101daa5d79e698fe857bb7b9cd1122db99  ./owner-decisions.md
-ba3f83d5e115283abbc95b0ba0448003ccd9d70001ed843412e534e85b751288  ./v2/ALIGN.md
+1c810fcbd796717e88590fedd87e478ed0ddfc9219274856698bffc9bd7e5715  ./v2/ALIGN.md
 24f9eee740631d0739c907db81a096c7c3c868d72f702a13725c049880645fa5  ./v2/DIAG.md
-5e565dfc7496f5984cad3529acce70b946e9ff101c4a5cb233efdb4f167bbc05  ./v2/PLAN.md
+36812e7727cff8f60b29208b221890e2309117348c0010e9437b8cc42e07f6d1  ./v2/PLAN.md
 613cb663dd2ab4779fd9fb78c61f0ba0cedf6f9cd6d9ad19cefa95a94ce5af5e  ./v2/brand-art-direction.md
 eb75fab3e7e823a5dd83aaba86428f57a5b7ef6ab91174cefe027e8282d49556  ./v2/buttons.png
 07a924d23106756ca4327690b6fae7f3c64cb7adbfd808c5207a89c2e8d913c0  ./v2/check-dark-components.png
@@ -608,7 +608,7 @@ d42b38e5f615653bd5e362cca18b1e50cfc89dcb1a763de3d7b0fd4c06b24ae9  ./v2/check-dar
 182760ccffb4b98c99f828503bf29f4f942084cf77190c08f95160135a53531f  ./v2/check-mobile.png
 2716ba06ec5a28441c0311bf866ccd1049b252f999918ad3a4c51022c24df2ee  ./v2/compare.png
 fd38c9cf19efaffb3fb2688c488edb69739d4f09764fa771f936fe5996ffd03c  ./v2/components.png
-c9649bcffd8973350e05570b1e868c463c32e0fef47bcb575787e0a3d4adba46  ./v2/confluence-draft.md
+2a6413d40aba824dc09dbe7dd13f0c8432095bffbe4cd81bd0ec52c4fcd68221  ./v2/confluence-draft.md
 cd27ba1a435e94048c167cc8a2f7ca2c4ed8b8fd2baf82a9768dc8b80662e43e  ./v2/ds-v2.html
 975f56c81bc7bfe51fdb61a12a67d8676f2830b9ad9038e801efbd32162dc5cd  ./v2/layers.png
 9af1e0b3417cf9dede305da0d2b5bd2db4d6a4f3ed9e23f5c1d203edece87e05  ./v2/render.js
