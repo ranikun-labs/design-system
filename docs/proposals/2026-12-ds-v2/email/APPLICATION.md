@@ -29,16 +29,17 @@
 ## 3. 적용 추적
 
 적용 상태는 담당 없음 / 대기 / 구현 중 / 병합됨 / 적용 확인됨 중 하나다. "적용"은 이 디자인의 HTML 메일이 나가는 것을 뜻한다. 관련 이슈: 내부 추적.
+"대기"는 담당과 이슈가 모두 정해졌고 아직 시작하지 않은 상태다. 하나라도 없으면 "담당 없음"이다.
 
-| 메일 | 유형 | 적용 대상(저장소·클래스) | 담당 | 적용 상태 | 검증 증거 |
-|---|---|---|---|---|---|
-| 가입 이메일 인증번호 | `verify` | platform-services `SesVerificationCodeSender` | 미정 | 담당 없음 | 시안 렌더·자동 검사만. 실제 수신 NOT_RUN |
-| 비밀번호 재설정 코드 | `password-reset` | platform-services `SesPasswordResetMailer.sendCode` | 미정 | 담당 없음 | 시안 렌더·자동 검사만(`shots/types/`). 실제 수신 NOT_RUN |
-| 비밀번호 변경 알림 | `notice` | platform-services `SesPasswordResetMailer.sendChanged` | 미정 | 담당 없음 | 실제 문구를 `notice`에 넣은 자동 검사. 실제 수신 NOT_RUN |
-| Google 가입자 로그인 안내 | `notice` | platform-services `SesPasswordResetMailer.sendGoogleNotice` | 미정 | 담당 없음 | 위와 같음. 실제 수신 NOT_RUN |
-| 외부 앱 연결 확인 코드 | `connect-code` | platform-services `SesConnectCodeMailer` | 미정 | 담당 없음 | 시안 렌더·자동 검사만(`shots/types/`). 실제 수신 NOT_RUN |
-| 베타 승인·초대 | `beta-invite` | oh-my-ai `server/beta/ses-sender.mjs`, `mail-templates.mjs` | 미정 | 담당 없음 | 시안 렌더·자동 검사만. 실제 수신 NOT_RUN |
-| 가입 미완료·재가입 안내 | 없음 | platform-services `VerificationCodeSender.notifyRegistrationNotCreated` | 제품 결정 필요 | 대기 | 없음 |
+| 메일 | 유형 | 적용 대상(저장소·클래스) | 담당 | 적용 상태 | 검증 증거 | 비고 |
+|---|---|---|---|---|---|---|
+| 가입 이메일 인증번호 | `verify` | platform-services `SesVerificationCodeSender` | Dev AI 제품 담당 | 대기 | 시안 렌더·자동 검사만. 실제 수신 NOT_RUN | V0.1 공개 뒤 시작 |
+| 비밀번호 재설정 코드 | `password-reset` | platform-services `SesPasswordResetMailer.sendCode` | 미정 | 담당 없음 | 시안 렌더·자동 검사만(`shots/types/`). 실제 수신 NOT_RUN | — |
+| 비밀번호 변경 알림 | `notice` | platform-services `SesPasswordResetMailer.sendChanged` | 미정 | 담당 없음 | 실제 문구를 `notice`에 넣은 자동 검사. 실제 수신 NOT_RUN | — |
+| Google 가입자 로그인 안내 | `notice` | platform-services `SesPasswordResetMailer.sendGoogleNotice` | 미정 | 담당 없음 | 위와 같음. 실제 수신 NOT_RUN | — |
+| 외부 앱 연결 확인 코드 | `connect-code` | platform-services `SesConnectCodeMailer` | 미정 | 담당 없음 | 시안 렌더·자동 검사만(`shots/types/`). 실제 수신 NOT_RUN | — |
+| 베타 승인·초대 | `beta-invite` | oh-my-ai `server/beta/ses-sender.mjs`, `mail-templates.mjs` | 미정 | 담당 없음 | 시안 렌더·자동 검사만. 실제 수신 NOT_RUN | — |
+| 가입 미완료·재가입 안내 | 없음 | platform-services `VerificationCodeSender.notifyRegistrationNotCreated` | 미정 | 담당 없음 | 없음 | 제품 결정 필요(계정 존재 안내 범위, 발송 정책) |
 
 제품별 구분:
 
@@ -50,7 +51,8 @@
 
 ## 4. 적용할 때 발송 담당이 정할 것
 
-- HTML을 만드는 방법. 렌더러는 JavaScript이고 platform-services 발송 코드는 Java라 그대로 부를 수 없다. HTML과 글자 본문을 함께 보내야 한다.
+- HTML을 만드는 방법. 추천은 자리표시가 든 완성 서식(HTML과 글자 본문)을 미리 만들어 두고 발송 코드가 값만 채우는 방식이다. Java에서 렌더러를 부를 필요가 없다. 가입 이메일 인증번호 메일은 이 방식으로 인계했다. 재설정 코드와 연결 확인 코드도 같은 방식으로 할 수 있지만 서식은 아직 만들지 않았다.
+- 값의 HTML 이스케이프. 이 방식에서는 렌더러가 값을 거르지 않으므로, HTML에 채우는 값(아이디, 앱 이름 등)의 이스케이프는 발송 코드 책임이다.
 - 문구 차이. 재설정·연결 확인·초대 유형은 실제 메일과 뜻은 같지만 문장이 조금 다르다. 가입 인증번호 메일은 지금 영어 두 문장뿐이다.
 - 재설정 메일의 "Dev AI는 코드를 물어보지 않아요"는 "코드는 다른 사람에게 알려주지 마세요"로 바꿔 담았다. 원래 문장이 꼭 필요하면 제품이 정한다.
 - 언어 선택과 문의처. platform-services 발송 코드에는 두 입력이 없다.
