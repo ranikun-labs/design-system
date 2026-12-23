@@ -61,7 +61,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem}
 .btn[disabled]{background:var(--off);color:var(--off-ink);border-color:transparent;cursor:not-allowed}
 .note{font-size:.875rem;color:var(--muted);text-align:center}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;font-size:.875rem}
-.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
+.links a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
 .msg{display:grid;gap:4px;border-radius:10px;padding:16px;background:var(--info-bg)}
 .msg.warn{background:var(--warn-bg);color:var(--warn)}
 /* 로그인 */
@@ -120,8 +120,9 @@ const known=PLAIN['mcp:read'].map(t=>`<li>${check}<span>${t}</span></li>`).join(
 const knownAfter=`<p class="raw after">권한 이름 <code>mcp:read</code></p><p class="raw after">절차를 찾거나 검사할 때 보낸 글은 ${NB} 서버로 전달돼요.</p>`;
 // 안내만 있는 상태. 문구는 제품 코드에서 옮겼다. [제목, 본문 줄, 버튼(없으면 null), role]
 const again='<button class="btn main" data-to="loading">다시 준비하기</button>';
+const home='<a class="btn second" href="#" data-stay>취소하고 연결 안내로 돌아가기</a>';
 const NOTICE=()=>({
- refused:['요청 정보를 확인할 수 없어요',['요청 앱과 권한이 확인되기 전에는 허용할 수 없어요.','요청을 처리하지 못했어요. 연결이 완료되지 않았어요.',`${S.app}로 돌아가 다시 연결해 주세요.`],again],
+ refused:['요청 정보를 확인할 수 없어요',['요청을 처리하지 못해 연결이 완료되지 않았어요.','연결 안내로 돌아가 AI 연결을 다시 시작해 주세요.'],home],
  sent:['허용 확인을 마쳤어요',['연결을 이어가는 화면으로 이동하고 있어요.'],null],
  denied:['허용하지 않기로 했어요',['<b>연결은 완료되지 않았어요.</b>','이 화면에서는 서버에 요청을 보내지 않아요. 이미 진행 중인 연결이 있는지는 여기서 확인할 수 없어요.',`필요하면 ${S.app}로 돌아가 다시 연결해 주세요.`],null],
  login:['먼저 로그인해 주세요',['로그인 정보가 없거나 만료됐어요.','로그인하면 이 허용 화면으로 돌아와요.'],'<button class="btn main" data-go="login">로그인하러 가기</button>'],
@@ -137,7 +138,7 @@ const QUIET=['sent','denied','notgranted','pending'];
 
 function consent(){
   const st=S.state, n=NOTICE()[st];
-  if(n) return panel(head(n[0])+`<div class="msg ${st==='sent'?'':'warn'}" role="${QUIET.includes(st)?'status':'alert'}">${n[1].map(x=>`<p>${x}</p>`).join('')}</div>${n[2]?`<div class="acts">${n[2]}</div>`:''}${st==='sent'?'':links(undo,back)}`);
+  if(n) return panel(head(n[0])+`<div class="msg ${st==='sent'?'':'warn'}" role="${QUIET.includes(st)?'status':'alert'}">${n[1].map(x=>`<p>${x}</p>`).join('')}</div>${n[2]?`<div class="acts">${n[2]}</div>`:''}${st==='sent'?'':st==='refused'?links(undo):links(undo,back)}`);
   if(st==='loading') return panel(head('연결 허용 요청')+`<p class="msg" role="status">요청 정보를 불러오고 있어요. 처음에는 10초 넘게 걸릴 수 있어요.</p>${cannot}<div class="acts"><button class="btn main" disabled>허용하기</button><button class="btn second" disabled>거부하기</button></div>${links(undo,back)}`);
   if(st==='unverified') return panel(head('요청 정보를 확인할 수 없어요')+`<div class="msg warn" role="status"><p>요청 앱과 권한이 확인되기 전에는 허용할 수 없어요. 요청 권한도 표시하지 않아요.</p><p>다음 행동: 연결 안내로 돌아가 AI 연결을 다시 시작해 주세요.</p></div>${cannot}<div class="acts"><a class="btn second" href="#" data-stay>취소하고 연결 안내로 돌아가기</a></div>${links(undo)}`);
   // 서버가 mcp:read만 받는 설정이면 이 화면은 나오지 않는다. 허용할 수 있는 것처럼 보이지 않게 버튼을 두지 않는다.
