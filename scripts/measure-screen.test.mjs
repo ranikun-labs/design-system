@@ -262,12 +262,53 @@ test('있어야 할 조작: 보이는 이름과 aria 이름으로 찾고, 글자
   assert.match(check(r, 'expected-text').findings.at(-1).detail, /조작 요소가 없음/);
 });
 
+test('문장 부호가 든 문구도 오류 없이 찾는다', () => {
+  const marks = '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~·…–—「」％';
+  const html = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const each = [...marks].map((m, i) => [`m${i}`, `앞${m}뒤`]);
+  const file = screen('expect-marks', `<p>${html(marks)}</p>${each.map(([, t]) => `<p>${html(t)}</p>`).join('')}<button type="button">옵트-인 (선택)</button>`);
+  const r = measure('expect-marks', [expecting([['all', marks], ...each, ['action', '옵트-인 (선택)', 'action'], ['none', '없는-문구 [1]']])], { file });
+  assert.deepEqual(missingIds(r), ['none'], check(r, 'expected-text').reason); assert.equal(r.status, 0);
+});
+
+test('변수 자리는 문단을 넘지 않고 비어 있을 수 없으며, 변수가 많아도 느려지지 않는다', () => {
+  const file = screen('expect-vars', `<p>총 금액 안내</p><p>설명</p><p>이용 조건 보기</p><p>합계 건</p><p>님, 안녕하세요</p><p>모두 <b>3</b>건</p><p>샘플 12월 기록</p><p>${'가 '.repeat(9000)}</p>`);
+  const start = Date.now();
+  const r = measure('expect-vars', [expecting([['문단 넘음', '총 {{n}}건'], ['빈 변수', '합계 {{n}}건'], ['빈 첫 변수', '{{name}}님, 안녕하세요'], ['빈 끝 변수', '안녕하세요{{x}}'],
+    ['있음', '모두 {{n}}건'], ['이어진 변수', '{{a}}{{b}} {{c}}월 기록'], ['많은 변수', `${'{{a}}가'.repeat(12)}끝`], ['이어진 많은 변수', `가${'{{a}}'.repeat(12)}끝`]])], { file });
+  assert.deepEqual(missingIds(r), ['문단 넘음', '빈 변수', '빈 첫 변수', '빈 끝 변수', '많은 변수', '이어진 많은 변수'], check(r, 'expected-text').reason);
+  assert.ok(Date.now() - start < 15_000);
+});
+
+test('보이는 아이콘 버튼은 낭독기 전용 글자, alt, SVG title도 이름으로 인정한다', () => {
+  const pic = '<img width="24" height="24" src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E"';
+  const file = screen('expect-icons', `<button type="button"><i aria-hidden="true">close</i><span class="sr">닫기</span></button><button type="button">${pic} alt="검색"></button>
+    <button type="button"><svg width="24" height="24"><title>설정</title></svg></button><button type="button" class="sr">숨긴 버튼</button>
+    <button type="button" class="off">${pic} alt="화면 밖"></button><button type="button" style="color:transparent">투명 이름</button><button type="button">열기<span style="display:none">감춘 이름</span></button>`, '',
+  '.sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); } .off { position: absolute; left: -9999px; } button { position: relative; }');
+  const r = measure('expect-icons', [expecting(['닫기', '검색', '설정', '숨긴 버튼', '화면 밖', '투명 이름', '감춘 이름'].map((n) => [n, n, 'action']))], { file });
+  assert.deepEqual(missingIds(r), ['숨긴 버튼', '화면 밖', '투명 이름', '감춘 이름'], check(r, 'expected-text').reason);
+});
+
+test('visibleActions: 보이는 조작의 이름만 중복 없이 남기고 입력한 값은 넣지 않으며 300개에서 자르고 표시한다', () => {
+  const file = screen('actions', `<button type="button">기록 추가</button><button type="button">기록 추가</button><button type="button" aria-label="닫기">×</button><input type="submit" value="저장">
+    <input aria-label="이메일" value="입력한 값"><input placeholder="이름 검색"><button type="button" style="display:none">숨긴 버튼</button><p>본문</p>`);
+  const r = measure('actions', [expecting([['값', '입력한 값', 'action']])], { file });
+  const v = r.result.views[0];
+  assert.deepEqual(v.visibleActions, ['기록 추가', '×', '닫기', '저장', '이메일', '이름 검색']); assert.ok(!('visibleActionsTruncated' in v));
+  assert.deepEqual(missingIds(r), ['값']);
+  const many = screen('actions-many', Array.from({ length: 310 }, (_, i) => `<button type="button">버튼 ${i}</button>`).join(''));
+  const m = measure('actions-many', [expecting([['끝', '버튼 309', 'action']])], { file: many }).result.views[0];
+  assert.equal(m.visibleActions.length, 300); assert.equal(m.visibleActionsTruncated, true);
+  assert.equal(m.checks.find((c) => c.id === 'expected-text').status, 'PASS');
+});
+
 test('모두 있으면 PASS, 요청하지 않으면 SKIPPED이고 visibleText도 없다', () => {
   const r = measure('defect-color', [expecting([['버튼', '계속하기', 'action'], ['제목', '기록']]), view('plain', 375), view('empty', 375, { expectTexts: [] })]);
   assert.equal(check(r, 'expected-text', 'm375').status, 'PASS');
   for (const id of ['plain', 'empty']) {
     assert.equal(check(r, 'expected-text', id).status, 'SKIPPED');
-    assert.ok(!('visibleText' in r.result.views.find((v) => v.id === id)));
+    for (const k of ['visibleText', 'visibleActions']) assert.ok(!(k in r.result.views.find((v) => v.id === id)));
   }
 });
 
