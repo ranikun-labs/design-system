@@ -15,11 +15,11 @@ export const SLOTS = { CODE: "ZQXJKV", MINUTES: 1437, LOGIN_ID: "QZLOGINQZ", APP
 const code = (v) => ({ codeLength: 6, code: v.CODE, expiresMinutes: v.MINUTES });
 const verify = (v) => ({ method: "code", ...code(v) });
 // slots: 자리표시별로 HTML·글자 본문에 나오는 횟수 [html, text]. subject가 없으면 렌더러 제목을 쓴다.
-// notice 유형은 제목에 제품 이름이 없어서 현재 발송 코드의 제목을 그대로 쓴다.
+// 가입 인증번호를 뺀 4종은 현재 발송 코드의 제목을 그대로 쓴다(제품 결정).
 export const MAILS = {
   "verify-code-ko": { type: "verify", art: "cid:devai-verify", vars: verify, slots: { CODE: [1, 1], MINUTES: [2, 1] } },
   "verify-code-ko-noart": { type: "verify", textOf: "verify-code-ko", vars: verify, slots: { CODE: [1, 1], MINUTES: [2, 1] } },
-  "password-reset-ko": { type: "password-reset", vars: (v) => ({ loginId: v.LOGIN_ID, ...code(v) }), slots: { CODE: [1, 1], MINUTES: [2, 1], LOGIN_ID: [1, 1] } },
+  "password-reset-ko": { type: "password-reset", subject: "[Dev AI] 비밀번호 재설정 코드", vars: (v) => ({ loginId: v.LOGIN_ID, ...code(v) }), slots: { CODE: [1, 1], MINUTES: [2, 1], LOGIN_ID: [1, 1] } },
   "password-changed-ko": {
     type: "notice", subject: "[Dev AI] 비밀번호가 바뀌었어요", slots: { CHANGED_AT: [2, 1] },
     vars: (v) => ({ title: "비밀번호가 바뀌었어요", body: `${v.CHANGED_AT}(한국 시간)에 비밀번호가 바뀌었어요. 모든 기기에서 로그아웃되고 연결한 AI도 끊었어요. 이미 열려 있던 화면은 최대 30분 동안 보일 수 있어요. 직접 바꾸지 않았다면 바로 비밀번호를 다시 재설정하고 고객 지원에 알려 주세요.` }),
@@ -28,7 +28,7 @@ export const MAILS = {
     type: "notice", subject: "[Dev AI] 로그인 방법 안내", slots: {},
     vars: () => ({ title: "로그인 방법 안내", body: '이 이메일은 Google로 가입했어요. 비밀번호 없이 "Google로 계속"을 눌러 로그인하세요. 직접 요청하지 않았다면 이 메일을 무시하세요.' }),
   },
-  "connect-code-ko": { type: "connect-code", vars: (v) => ({ appName: v.APP_NAME, ...code(v) }), slots: { CODE: [1, 1], MINUTES: [2, 1], APP_NAME: [2, 2] } },
+  "connect-code-ko": { type: "connect-code", subject: "[Dev AI] 연결 확인 코드", vars: (v) => ({ appName: v.APP_NAME, ...code(v) }), slots: { CODE: [1, 1], MINUTES: [2, 1], APP_NAME: [2, 2] } },
 };
 
 export function renderMail(name, values) {

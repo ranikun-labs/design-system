@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { escapeHtml, EmailTemplateError } from "../render.mjs";
+import { escapeHtml, renderEmail, EmailTemplateError } from "../render.mjs";
 import { MAILS, OUT, buildTemplates, renderMail } from "./make-send-templates.mjs";
 
 const read = (n) => readFileSync(join(OUT, n), "utf8");
@@ -55,6 +55,13 @@ test("위험한 문자: HTML은 이스케이프하고 글자 본문은 그대로
     // 줄바꿈은 이스케이프로 막을 수 없다. 렌더러도 거부하므로 발송 코드도 채우기 전에 거부한다.
     for (const bad of ["a\nb", "a\r\nb"]) assert.throws(() => renderMail(name, { ...VALUES, [key]: bad }), EmailTemplateError);
   }
+});
+
+test("재설정 메일은 제품이 유지하기로 한 문장을 그대로 담고, 다른 메일과 다른 제품에는 넣지 않는다", () => {
+  const line = "Dev AI는 코드를 물어보지 않아요.";
+  for (const name of Object.keys(MAILS)) for (const body of [read(`${name}.html`).replace(/<[^>]+>/g, ""), txt(name)]) assert.equal(body.includes(line), name === "password-reset-ko", name);
+  assert.ok(txt("password-reset-ko").includes("코드는 다른 사람에게 알려주지 마세요."));
+  for (const product of ["finance", "carelog"]) assert.ok(!renderEmail({ product, type: "password-reset", locale: "ko", vars: MAILS["password-reset-ko"].vars(VALUES) }).text.includes("물어보지"));
 });
 
 test("제목·미리보기에 번호·아이디·앱 이름이 없고, HTML에 링크·버튼·외부 주소가 없다", () => {

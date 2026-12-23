@@ -6,6 +6,8 @@ export const BRANDS = {
   devai: {
     id: "devai",
     serviceName: { ko: "Dev AI", en: "Dev AI" },
+    // 재설정 메일에만 넣는 제품 약속(제품 결정). 약속이 확인되지 않은 제품에는 두지 않는다.
+    resetPromise: { ko: "Dev AI는 코드를 물어보지 않아요.", en: "Dev AI never asks for your code." },
     nameStatus: "후보", // 정식 이름 결정 전까지 "Dev AI"로 표기
     colorStatus: "후보", // 브랜드 색 미정. 파란색은 새로 도입하지 않고 중립 잉크 계열 후보로 둔다.
     colorBasis: "미정. 중립 잉크(palette.gray.900) 후보. 기존 Dev AI 파란 계열은 근거 없이 쓰지 않는다.",
