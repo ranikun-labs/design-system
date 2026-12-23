@@ -1573,7 +1573,7 @@ textarea.beta-input {
 .dev-home .story-rows dt { font-size: 0.875rem; color: var(--product-muted); }
 .dev-home .story-rows dd { margin: 0; font-weight: 600; }
 .dev-home .story-rows .story-hit { background: var(--product-lime); border-top-color: var(--beta-card); border-radius: 8px; }
-.dev-home .story-pin { display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 6px; border-radius: var(--beta-radius-full); background: var(--product-dark); color: #fff; font-size: 0.8125rem; font-weight: 700; }
+.dev-home .story-pin { display: inline-flex; align-items: center; justify-content: center; gap: 0.25em; white-space: nowrap; min-width: 1.5rem; height: 1.5rem; padding: 0 6px; border-radius: var(--beta-radius-full); background: var(--product-dark); color: #fff; font-size: 0.8125rem; font-weight: 700; }
 .dev-home .story-fit { background: var(--product-green); }
 .dev-home .story-left { margin-top: 12px; padding: 12px 14px; border-radius: 10px; background: var(--beta-violet-soft); }
 .dev-home .story-left ul { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 2px; }
@@ -1593,9 +1593,17 @@ textarea.beta-input {
 .dev-home .story-verdict .story-sum { padding: 0; }
 .dev-home .story-verdict-why { margin-top: 6px; font-size: 0.9375rem; line-height: 1.5; }
 
+/* 한 줄로 쌓는 화면에서는 앞 단계와 같은 줄을 되풀이하지 않는다. 바뀐 줄에는 색 말고 글자로도 표시한다. */
+@container (width < 64rem) {
+  .dev-home .story-step:not(:first-child) :is(.story-concl, .story-left), .dev-home [data-n='2'] .story-goal, .dev-home [data-n='3'] :is(.story-side, .story-wide) { display: none; }
+  .dev-home .story-step:not(:first-child) .story-doc { align-self: start; }
+  .dev-home .story-step:not(:first-child) .story-rows > div:not(.story-hit) { border-top: 0; }
+}
 @container (min-width: 36rem) {
   .dev-home .story-fig { padding: 24px 24px 26px; }
-  .dev-home .story-desk { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 16px; }
+  .dev-home .story-desk { gap: 16px; }
+  .dev-home [data-n='1'] .story-desk { grid-template-columns: 12.5rem minmax(0, 1fr); }
+  .dev-home [data-n='2'] .story-desk { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dev-home .story-sum { font-size: 2.5rem; }
   .dev-home .story-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 28px; align-items: center; }
   .dev-home .story-verdict-why { margin: 0; }
@@ -1605,15 +1613,31 @@ textarea.beta-input {
 }
 @container (min-width: 64rem) {
   /* 첫 화면의 말풍선처럼 오른쪽 끝까지 닿는다. 왼쪽 선은 본문과 같다. */
-  .dev-home .story { --stage-h: 35.5rem; margin-top: 56px; gap: 48px; padding: 0 0 0 max(32px, calc((100cqw - 1088px) / 2)); }
+  .dev-home .story { --stage-h: clamp(35.5rem, 74vh, 46rem); margin-top: 56px; gap: 48px; padding: 0 0 0 max(32px, calc((100cqw - 1088px) / 2)); }
   .dev-home .story-step { grid-template-columns: 21.5rem minmax(0, 1fr); gap: 56px; align-items: center; }
   .dev-home .story-request { font-size: 2.25rem; line-height: 1.25; }
   .dev-home .story-result { font-size: 1.1875rem; }
-  .dev-home .story-fig { min-height: var(--stage-h); padding: 28px 28px 28px; border-radius: 4px 0 0 48px; }
-  .dev-home .story-fig > * { width: 100%; max-width: 43rem; }
-  .dev-home .story-fig > .story-sum { font-size: 3.25rem; line-height: 1.1; }
-  .dev-home .story-doc { padding: 22px 24px; }
-  .dev-home .story-desk { grid-template-columns: 13rem minmax(0, 1fr); }
+  .dev-home .story-fig { min-height: var(--stage-h); padding: 28px; border-radius: 4px 0 0 48px; gap: 20px; grid-template-rows: minmax(0, 1fr) 6.25rem; align-content: stretch; }
+  .dev-home .story-fig > * { width: 100%; max-width: 64rem; }
+  /* 문서와 메모·표시가 면을 채우고, 아래 문구 칸은 세 단계가 같은 높이다. 그래야 문서 자리가 움직이지 않는다. */
+  .dev-home .story-fig .story-desk.story-desk { grid-template-columns: clamp(11.5rem, 16.5cqw, 17rem) minmax(0, 1fr); --story-text: clamp(0.875rem, min(1.35cqw, 2.2vh), 1.25rem); }
+  .dev-home .story-side { grid-area: 1 / 1; align-content: stretch; }
+  .dev-home .story-doc { grid-area: 1 / 2; display: flex; flex-direction: column; padding: 20px 24px; }
+  .dev-home .story-doc-head { font-size: 1rem; }
+  .dev-home .story-doc .beta-example-tag { font-size: 0.875rem; }
+  .dev-home .story-concl { margin-top: 10px; }
+  .dev-home .story-concl p + p { font-size: clamp(1.375rem, 1.85cqw, 1.875rem); }
+  .dev-home .story-rows { flex: 1; display: grid; grid-auto-rows: 1fr; margin-top: 12px; }
+  .dev-home .story-rows dt { font-size: var(--story-text); }
+  .dev-home .story-rows dd { font-size: clamp(1rem, min(1.5cqw, 2.7vh), 1.5rem); }
+  .dev-home .story-rows .story-pin, .dev-home .story-pin { font-size: 0.875rem; }
+  .dev-home .story-memo p + p { font-size: var(--story-text); line-height: 1.7; }
+  .dev-home .story-gap-head, .dev-home .story-gap p + p { font-size: clamp(0.9375rem, min(1.4cqw, 2.5vh), 1.375rem); }
+  .dev-home .story-fig > .story-sum { align-self: center; font-size: clamp(3rem, 5.4cqw, 4.5rem); line-height: 1.1; }
+  .dev-home .story-verdict { align-self: stretch; padding: 12px 24px; }
+  .dev-home .story-verdict-why { font-size: clamp(0.9375rem, 1.2cqw, 1.125rem); }
+  .dev-home .story-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dev-home .story-narrow { display: none; }
 }
 
 /* 고정은 넓고, 높이가 충분하고, 움직임을 줄이지 않았고, 스크립트가 실제로 돌 때만 켠다. 하나라도 아니면 위의 쌓인 모습 그대로다. */
@@ -1670,12 +1694,11 @@ body { margin: 0; }
 <ol class="story" id="story">
 <li class="story-step">
 <div class="story-text"><h3 class="story-title"><span class="story-num" aria-hidden="true">1</span>처음에는 간단히</h3><p class="story-request"><span class="home-phrase">“행사 계획을</span> <span class="home-phrase">이해하기 쉽게 써 줘.”</span></p><p class="story-result"><span class="home-phrase">결론이 먼저,</span> <span class="home-phrase">남은 일은 따로 보입니다.</span></p></div>
-<figure class="story-fig" data-n="1" aria-label="예시 문서, 1단계"><div class="story-desk"><div class="story-side"><div class="story-memo"><p class="story-label">정리하기 전 메모</p><p>토요일에 벼룩시장 하자는 얘기가 나왔고 장소는 주차장도 봤는데 공원이 나을 듯. 시간은 오전은 어렵다고 해서 2시쯤. 신청은 먼저 온 순서로 20팀이면 될 것 같고 안내문도 붙여야 하고 천막은 빌려야 함. 이웃끼리 얼굴 익히자고 하는 거니까 너무 크지 않게.</p></div></div>
-<div class="story-doc">
+<figure class="story-fig" data-n="1" aria-label="예시 문서, 1단계"><div class="story-desk"><div class="story-side"><div class="story-memo"><p class="story-label">정리하기 전 메모</p><p>토요일에 벼룩시장 하자는 얘기가 나왔고 장소는 주차장도 봤는데 공원이 나을 듯. 시간은 오전은 어렵다고 해서 2시쯤. 신청은 먼저 온 순서로 20팀이면 될 것 같고 안내문도 붙여야 하고 천막은 빌려야 함. 이웃끼리 얼굴 익히자고 하는 거니까 너무 크지 않게.</p></div></div><div class="story-doc">
 <div class="story-doc-head"><p>동네 행사 계획</p><p class="beta-example-tag">예시</p></div>
 <div class="story-concl"><p class="story-label">결론</p><p><span class="home-phrase">토요일 오후 2시,</span> <span class="home-phrase">공원에서</span> <span class="home-phrase">벼룩시장을 엽니다.</span></p></div>
 <dl class="story-rows">
-<div><dt>목표</dt><dd>이웃과 얼굴 익히기</dd></div>
+<div class="story-goal"><dt>목표</dt><dd>이웃과 얼굴 익히기</dd></div>
 <div><dt>장소</dt><dd>동네 공원, 실외</dd></div>
 <div><dt>신청</dt><dd>선착순 20팀</dd></div>
 </dl>
@@ -1685,34 +1708,32 @@ body { margin: 0; }
 </li>
 <li class="story-step">
 <div class="story-text"><h3 class="story-title"><span class="story-num" aria-hidden="true">2</span>다음에는 빈틈까지</h3><p class="story-request"><span class="home-phrase">“이 계획에 빠진 위험이</span> <span class="home-phrase">있는지 검토해 줘.”</span></p><p class="story-result"><span class="home-phrase">틀어졌을 때 되돌릴 방법도</span> <span class="home-phrase">살핍니다.</span></p></div>
-<figure class="story-fig" data-n="2" aria-label="예시 문서, 2단계"><div class="story-desk"><div class="story-side"><div class="story-gap story-move"><p class="story-gap-head"><span class="story-pin"><span class="beta-sr-only">빈틈 </span>1</span>빠진 위험</p><p>비가 오면 어디서 할지 적혀 있지 않습니다.</p></div>
-<div class="story-gap story-move"><p class="story-gap-head"><span class="story-pin"><span class="beta-sr-only">빈틈 </span>2</span>되돌릴 방법</p><p>미루게 되면 신청한 20팀에 어떻게 알릴지 정해야 합니다.</p></div></div>
-<div class="story-doc">
+<figure class="story-fig" data-n="2" aria-label="예시 문서, 2단계"><div class="story-desk"><div class="story-doc">
 <div class="story-doc-head"><p>동네 행사 계획</p><p class="beta-example-tag">예시</p></div>
 <div class="story-concl"><p class="story-label">결론</p><p><span class="home-phrase">토요일 오후 2시,</span> <span class="home-phrase">공원에서</span> <span class="home-phrase">벼룩시장을 엽니다.</span></p></div>
 <dl class="story-rows">
-<div><dt>목표</dt><dd>이웃과 얼굴 익히기</dd></div>
-<div class="story-hit"><dt>장소</dt><dd>동네 공원, 실외</dd><dd><span class="story-pin"><span class="beta-sr-only">빈틈 </span>1</span></dd></div>
-<div class="story-hit"><dt>신청</dt><dd>선착순 20팀</dd><dd><span class="story-pin"><span class="beta-sr-only">빈틈 </span>2</span></dd></div>
+<div class="story-goal"><dt>목표</dt><dd>이웃과 얼굴 익히기</dd></div>
+<div class="story-hit"><dt>장소</dt><dd>동네 공원, 실외</dd><dd><span class="story-pin"><span class="story-word">빈틈 </span>1</span></dd></div>
+<div class="story-hit"><dt>신청</dt><dd>선착순 20팀</dd><dd><span class="story-pin"><span class="story-word">빈틈 </span>2</span></dd></div>
 </dl>
 <div class="story-left"><p class="story-label">남은 일</p><ul><li>안내문 붙이기</li><li>천막 빌리기</li></ul></div>
-</div></div>
+</div><div class="story-side"><div class="story-gap story-move"><p class="story-gap-head"><span class="story-pin"><span class="story-word">빈틈 </span>1</span>빠진 위험</p><p>비가 오면 어디서 할지 적혀 있지 않습니다.</p></div>
+<div class="story-gap story-move"><p class="story-gap-head"><span class="story-pin"><span class="story-word">빈틈 </span>2</span>되돌릴 방법</p><p>미루게 되면 신청한 20팀에 어떻게 알릴지 정해야 합니다.</p></div></div></div>
 <p class="story-sum">빈틈 2곳</p></figure>
 </li>
 <li class="story-step">
 <div class="story-text"><h3 class="story-title"><span class="story-num" aria-hidden="true">3</span>그다음에는 판단까지</h3><p class="story-request"><span class="home-phrase">“이대로 진행해도 될지</span> <span class="home-phrase">검토해 줘.”</span></p><p class="story-result"><span class="home-phrase">연결한 AI가 목표에 맞는지 살펴보고,</span> <span class="home-phrase">그대로 진행할지, 고칠지 의견을 줍니다.</span></p></div>
-<figure class="story-fig" data-n="3" aria-label="예시 문서, 3단계"><div class="story-desk"><div class="story-side"><div class="story-gap"><p class="story-gap-head"><span class="story-pin"><span class="beta-sr-only">빈틈 </span>1</span>빠진 위험</p><p>비가 오면 어디서 할지 적혀 있지 않습니다.</p></div>
-<div class="story-gap"><p class="story-gap-head"><span class="story-pin"><span class="beta-sr-only">빈틈 </span>2</span>되돌릴 방법</p><p>미루게 되면 신청한 20팀에 어떻게 알릴지 정해야 합니다.</p></div></div>
-<div class="story-doc">
+<figure class="story-fig" data-n="3" aria-label="예시 문서, 3단계"><div class="story-desk"><div class="story-doc">
 <div class="story-doc-head"><p>동네 행사 계획</p><p class="beta-example-tag">예시</p></div>
 <div class="story-concl"><p class="story-label">결론</p><p><span class="home-phrase">토요일 오후 2시,</span> <span class="home-phrase">공원에서</span> <span class="home-phrase">벼룩시장을 엽니다.</span></p></div>
 <dl class="story-rows">
-<div><dt>목표</dt><dd>이웃과 얼굴 익히기</dd><dd class="story-pin story-fit">맞음</dd></div>
-<div class="story-hit"><dt>장소</dt><dd>동네 공원, 실외</dd><dd><span class="story-pin"><span class="beta-sr-only">빈틈 </span>1</span></dd></div>
-<div class="story-hit"><dt>신청</dt><dd>선착순 20팀</dd><dd><span class="story-pin"><span class="beta-sr-only">빈틈 </span>2</span></dd></div>
+<div class="story-goal"><dt>목표</dt><dd>이웃과 얼굴 익히기</dd><dd class="story-pin story-fit">맞음</dd></div>
+<div class="story-hit"><dt>장소</dt><dd>동네 공원, 실외</dd><dd><span class="story-pin"><span class="story-wide"><span class="story-word">빈틈 </span>1</span><span class="story-narrow">고칠 곳</span></span></dd></div>
+<div class="story-hit"><dt>신청</dt><dd>선착순 20팀</dd><dd><span class="story-pin"><span class="story-wide"><span class="story-word">빈틈 </span>2</span><span class="story-narrow">고칠 곳</span></span></dd></div>
 </dl>
 <div class="story-left"><p class="story-label">남은 일</p><ul><li>안내문 붙이기</li><li>천막 빌리기</li></ul></div>
-</div></div>
+</div><div class="story-side"><div class="story-gap"><p class="story-gap-head"><span class="story-pin"><span class="story-word">빈틈 </span>1</span>빠진 위험</p><p>비가 오면 어디서 할지 적혀 있지 않습니다.</p></div>
+<div class="story-gap"><p class="story-gap-head"><span class="story-pin"><span class="story-word">빈틈 </span>2</span>되돌릴 방법</p><p>미루게 되면 신청한 20팀에 어떻게 알릴지 정해야 합니다.</p></div></div></div>
 <div class="story-verdict story-move"><div><p class="story-label">의견</p><p class="story-sum">고친 뒤 진행</p></div><p class="story-verdict-why">목표에는 맞습니다. 비 올 때의 장소와 알릴 방법을 먼저 정하는 편이 좋습니다. 결정은 직접 합니다.</p></div></figure>
 </li>
 </ol>
