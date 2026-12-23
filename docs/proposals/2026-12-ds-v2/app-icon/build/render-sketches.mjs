@@ -1,0 +1,6 @@
+import S from "./sketches.mjs"; import { shoot } from "./shoot.mjs"; import { writeFileSync } from "fs";
+const dir = new URL("..", import.meta.url).pathname;
+const v = (s, sfx, cls) => `<svg class="${cls}" viewBox="0 0 512 512">${cls.includes("m") ? "" : '<rect width="512" height="512" rx="116" class="bg"/>'}${s.replace(/(id="|#)([a-z])(["\)])/g, `$1$2${sfx}$3`)}</svg>`;
+const html = `<!doctype html><html lang="ko"><meta charset="utf-8"><title>아이콘 스케치 비교 (시안)</title><style>body{margin:0;padding:32px;background:#f6f6f1;color:#172520;font:15px/1.5 Pretendard,'Noto Sans KR',sans-serif}h1{font-size:22px;margin:0 0 20px}.g{display:grid;grid-template-columns:repeat(5,1fr);gap:28px 20px}.r{display:flex;align-items:center;gap:10px}.t{width:128px}.s{width:32px}.x{width:16px}.m{width:48px}.bg{fill:#1b4a39}.w{fill:#fff}.l{fill:#e0f4a5}.gap{stroke:#1b4a39;stroke-width:44;paint-order:stroke}.m .w,.m .l{fill:#172520}.m .gap{stroke:#f6f6f1}</style><h1>시안, 정식 브랜드 아님. 형태 스케치 ${S.length}개 (128, 32, 16px, 단색)</h1><div class="g">${S.map(([id, n, s], i) => `<div><div class="r">${v(s, i + "t", "t")}${v(s, i + "s", "s")}${v(s, i + "x", "x")}${v(s, i + "m", "m")}</div><b>${id}</b> ${n}</div>`).join("")}</div></html>`;
+writeFileSync(dir + "sketches/sketches.html", html);
+await shoot([{ html, w: 1400, h: 200, full: true, scale: 1.4, out: dir + "sketches/sketches.png" }]);
