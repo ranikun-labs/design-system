@@ -1,4 +1,4 @@
-7caeaf1095d231ee9a61fb2cd82f91784ff7515c30408f94f0b8e43362e562b8  ./README.md
+9b18e2c1172d3500e1e6a8aa9bd62ee1dc69220d0f4dd408c1b7e87790bd07f5  ./README.md
 2e2a1c85c511848bdb827e2464fc6bf454e4049fd8d78e9a2a5b72f1a61ee372  ./content/composition/README.md
 c6ecdb37a13c9fe4bcf24ecc250f7229b0564dd8f0a42323d8069b5627856420  ./content/composition/cases/devai-landing-after-v2.html
 38b82479fcaf795002e8bc89b97afbfb807bce2ff168eb2b272770683be6b8e8  ./content/composition/cases/devai-landing-after-v3.html
@@ -210,8 +210,6 @@ baceb94931565ca1e4032c10d17353154a3262ae54be5ca489d4368a98e18a32  ./detail/html/
 8011b762f0b9e268d2f262e7307ce059956d8ea3ae9cc616039e2901ebc59b3c  ./detail/html/png/x-landing-anno.png
 9868e8b57690a4868543a876a7cb6c6a0d7d2a7555226b186fb47e95281f9ffc  ./detail/html/png/x-theme-compare-390.png
 1f2ac963ed7e93e08579a6174c9e772cda9efaf15b3ffe6cf8fcc59e6ec3f9f6  ./detail/html/png/x-theme-compare-dark.png
-ba91265b57ef8cc8cc838e3aaabebfa079e43b085f8aff70a823c4dc8a6dde3c  ./detail/html/ref/care.css
-6f306451e57d432cfbe2b5ad94b85bc9aca445c109cb9560b7ad936599d70fa9  ./detail/html/ref/fin.css
 5e4f8cacd22eef54b2515d790eec595774b375a697974caccbee44a28c61c0ce  ./detail/html/src/app.js
 daffbc16816423315c235f5192e9ff6a08ee007e31ac44f2ee0892eaab504c58  ./detail/html/src/base.css
 fc69b189d04329d9508face0669e4ddd63a93f40af91c31313e271f6347cacf3  ./detail/html/src/build.sh

@@ -27,6 +27,7 @@
 - `v2/src/`: main의 사본(`git archive`)이라 중복이다.
 - `render-results.json`·`verify-results.json` 등 원시 렌더 덤프: `explore/verify/`, `detail/html/verify/`에는 스크립트와 요약만 둔다.
 - 공개 가입·인증 설계: 디자인 시스템과 분리해 다른 정본 저장소에서 보관한다.
+- 제품 저장소가 소유하는 스타일 사본(2026-12-23 정리). 불러오던 화면은 없다.
 - 외부 사이트(Apple·Toss) 캡처 원본은 포함하지 않았다.
 
 ## 경로 정리
