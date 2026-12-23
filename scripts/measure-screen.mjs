@@ -30,9 +30,10 @@
 //   200% 확대가 되돌려지면 NOT_RUN이다. 시계처럼 글자가 계속 바뀌는 화면도 여기에 든다.
 // 오탐 가능: overflow:hidden으로 만든 캐러셀의 화면 밖 카드는 잘림으로 나온다.
 // expected-text: 원래 화면 높이에서 실제로 보이는 글자와 비교한다(공백 무시, 자르지 않고 모두 남김). 스크롤하면 보이는 글자는 있는 것으로 본다.
-//   숨김·투명·화면 밖·잘리거나 말줄임으로 가려진 글자는 없는 것으로 본다. {{이름}} 자리는 200자까지 허용한다.
-//   action은 조작 요소의 이름 전체가 같아야 한다(앞뒤 기호는 무시). 이름에 개수 등이 붙으면 {{이름}}으로 적는다.
-//   요청한 화면에는 visibleText(보이는 글자, 최대 2만 자, 넘으면 visibleTextTruncated: true)를 함께 남긴다.
+//   숨김·투명·화면 밖·잘리거나 말줄임으로 가려진 글자는 없는 것으로 본다. {{이름}} 자리는 같은 덩어리 안의 1~200자다.
+//   action은 조작 요소의 이름 전체가 같아야 한다(앞뒤 기호는 무시). 보이는 조작 요소라면 숨긴 이름(aria-label, 낭독기 전용 글자, alt, SVG title)도 인정한다. 이름에 개수 등이 붙으면 {{이름}}으로 적는다.
+//   요청한 화면에는 visibleText(보이는 글자, 최대 2만 자, 넘으면 visibleTextTruncated: true)와
+//   visibleActions(보이는 조작의 이름, 입력한 값 제외, 최대 300개, 넘으면 visibleActionsTruncated: true)를 함께 남긴다.
 //   놓칠 수 있음: 짧은 문구가 더 긴 다른 문장 안에 있거나 반대 뜻의 문장 안에 있어도 있음으로 본다.
 //
 // 계산 출처: 잘림·글자 확대 = docs/proposals/2026-12-ds-v2/content/mockups-v2/measure-v2.js,
@@ -47,6 +48,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MAX_FINDINGS = 20;
 const MAX_VISIBLE_TEXT = 20_000;
+const MAX_VISIBLE_ACTIONS = 300;
 const STEP_TIMEOUT_MS = 20_000;
 const PARALLEL_VIEWS = 4;
 const FIRST_SETTLE = { min: 2000, quiet: 300, max: 5000 }; // 늦게 그려지는 화면을 기다린다
@@ -526,6 +528,7 @@ function collect(opts) {
 
   // ---- 있어야 할 문구와 조작 ----
   let visibleText;
+  let visibleActions;
   if (opts.expectTexts?.length) {
     const inked = (el) => { const cs = S(el); return parseFloat(cs.fontSize) >= 1 && (!clear(cs.webkitTextFillColor) || cs.webkitBackgroundClip === 'text'); };
     const onScreen = (el, rect) => {
@@ -579,20 +582,58 @@ function collect(opts) {
     const whole = tidy([gather(body, (n) => n.textContent), ...fields].join('\n')); // 가려진 글자까지. 이유를 적을 때만 쓴다
     visibleText = page.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 
-    const esc = (ch) => ch.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&');
+    const esc = (ch) => ch.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'); // u 정규식은 -처럼 특수하지 않은 글자의 이스케이프를 오류로 본다
     // 낱말 안에서는 줄이 바뀌지 않아야 한다. 떨어진 두 덩어리의 끝과 처음이 우연히 이어지는 것을 막는다
-    const fixed = (piece) => piece.trim().split(/\s+/).map((word) => [...word].map(esc).join('[^\\S\\n]*')).join('\\s*');
-    const pattern = (text) => tidy(text).split(/\{\{[^{}]*\}\}/).map(fixed).join('[\\s\\S]{0,200}?');
-    const has = (hay, text) => new RegExp(pattern(text), 'u').test(hay);
-    const isName = (name, text) => {
-      if (!name?.trim()) return false;
-      const edge = '[^\\p{L}\\p{N}]*';
-      return new RegExp(`^${edge}${pattern(text)}${edge}$`, 'u').test(tidy(name).trim());
-    };
+    const fixed = (piece) => new RegExp(piece.trim().split(/\s+/).map((word) => [...word].map(esc).join('[^\\S\\n]*')).join('\\s*'), 'gu');
+    const value = (t) => t.length <= 200 && !t.includes('\n') && t.trim() !== ''; // {{이름}} 자리에 올 수 있는 글자
+    const symbols = (t) => !/[\p{L}\p{N}]/u.test(t);
+    // 고정된 조각을 차례로 찾는다. 가능한 끝 자리만 이어 가므로 변수가 많아도 되짚느라 느려지지 않는다
+    function find(hay, text, whole) {
+      const pieces = tidy(text).trim().split(/(?:\{\{[^{}]*\}\}\s*)+/); // 이어진 변수는 하나로 본다
+      const open = pieces[0] === ''; const close = pieces.at(-1) === '';
+      const spots = pieces.filter((x) => x !== '').map((x) => {
+        const re = fixed(x); const out = [];
+        for (let m = re.exec(hay); m; m = re.exec(hay)) { out.push([m.index, m.index + m[0].length]); re.lastIndex = m.index + 1; }
+        return out;
+      });
+      const lineStart = (i) => hay.lastIndexOf('\n', i - 1) + 1;
+      const lineEnd = (i) => { const n = hay.indexOf('\n', i); return n < 0 ? hay.length : n; };
+      let live = spots[0].filter(([a]) => (whole ? (open ? value : symbols)(hay.slice(0, a)) : !open || hay.slice(lineStart(a), a).trim() !== ''));
+      for (const next of spots.slice(1)) {
+        let from = 0;
+        live = next.filter(([a]) => {
+          while (from < live.length && live[from][1] < a - 200) from++;
+          for (let k = from; k < live.length && live[k][1] < a; k++) if (value(hay.slice(live[k][1], a))) return true;
+          return false;
+        });
+      }
+      return live.some(([, b]) => (whole ? (close ? value : symbols)(hay.slice(b)) : !close || hay.slice(b, lineEnd(b)).trim() !== ''));
+    }
+    const has = (hay, text) => find(hay, text, false);
+    const isName = (name, text) => Boolean(name?.trim()) && find(tidy(name).trim(), text, true);
     const ACTION = 'button, a[href], input:not([type="hidden"]), [role="button"], [role="link"], [role="tab"], [role="radio"]';
     const labelText = (l) => (shownSet.has(l) ? gather(l, seenText) : '');
+    // 화면 낭독기가 읽는 이름: 보이는 글자 + 일부러 숨긴 글자, 그림의 alt, SVG의 제목. 잘린 글자와 투명한 글자는 넣지 않는다
+    function readName(el) {
+      let out = '';
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        const host = n.nodeType === 3 ? n.parentElement : n;
+        if (!shownSet.has(host) || host.closest('[aria-hidden="true"]')) continue;
+        if (n.nodeType === 3) {
+          const seen = seenText(n, host);
+          ranged.selectNodeContents(n);
+          const tucked = !seen.trim() && !clear(S(host).webkitTextFillColor) && [...ranged.getClientRects()].every((q) => trace(host, rectOf(q, parseFloat(S(host).fontSize))).hidden);
+          out += tucked ? n.textContent : seen;
+        } else if (n.tagName === 'IMG') out += ` ${n.alt} `;
+        else if (n.tagName.toLowerCase() === 'svg') out += ` ${n.getAttribute('aria-label') ?? n.querySelector(':scope > title')?.textContent ?? ''} `;
+      }
+      return out.replace(/\s+/g, ' ');
+    }
+    // 사용자가 넣은 값은 이름이 아니다. 버튼의 value와 빈칸 안내 글자만 이름으로 본다
+    const buttonText = (el) => (/^(submit|button|reset)$/.test(el.type) && el.tagName === 'INPUT' ? el.value : el.value ? '' : el.placeholder ?? '');
     const names = (el) => [
-      gather(el, seenText), inked(el) ? fieldText(el) : '', el.getAttribute('aria-label') ?? '',
+      gather(el, seenText), readName(el), inked(el) ? buttonText(el) : '', el.getAttribute('aria-label') ?? '',
       (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)?.textContent ?? '').join(' '),
       el.type === 'image' ? el.alt : '', ...[...(el.tagName === 'INPUT' ? el.labels ?? [] : [])].map(labelText),
     ];
@@ -600,6 +641,7 @@ function collect(opts) {
     const actions = [...new Set([...usable.map((c) => c.el), ...body.querySelectorAll('input[type="checkbox"], input[type="radio"]')])].filter((el) => el.matches(ACTION))
       .filter((el) => usable.some((c) => c.el === el) || [...(el.labels ?? [])].some((l) => labelText(l).trim()));
     const actionNames = actions.map(names);
+    visibleActions = [...new Set(actionNames.flat().map((n) => tidy(n).replace(/\s+/g, ' ').trim()).filter(Boolean))];
     for (const { id, kind, text } of opts.expectTexts) {
       if (kind === 'text' ? has(page, text) : actionNames.some((list) => list.some((n) => isName(n, text)))) continue;
       const detail = has(page, text) ? '글자는 보이지만 같은 이름의 조작 요소가 없음'
@@ -609,7 +651,7 @@ function collect(opts) {
   }
 
   const opaque = all.filter((el) => /^(IFRAME|OBJECT|EMBED)$/.test(el.tagName) || el.shadowRoot);
-  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf), domText, visibleText, fullHeight: root.scrollHeight };
+  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf), domText, visibleText, visibleActions, fullHeight: root.scrollHeight };
 }
 
 // ---- 실행 ----
@@ -663,10 +705,13 @@ function mergeRuns(runs) {
   return { ...runs.at(-1), found, reasons: Object.assign({}, ...runs.map((x) => x.reasons)), notRun: Object.assign({}, ...runs.map((x) => x.notRun)), opaque: [...new Set(runs.flatMap((x) => x.opaque))] };
 }
 
-function textField(text) {
-  if (text === undefined) return {};
-  const chars = [...text];
-  return chars.length > MAX_VISIBLE_TEXT ? { visibleText: chars.slice(0, MAX_VISIBLE_TEXT).join(''), visibleTextTruncated: true } : { visibleText: text };
+function seenFields({ visibleText, visibleActions }) {
+  if (visibleText === undefined) return {};
+  const chars = [...visibleText];
+  return {
+    visibleText: chars.slice(0, MAX_VISIBLE_TEXT).join(''), ...(chars.length > MAX_VISIBLE_TEXT ? { visibleTextTruncated: true } : {}),
+    visibleActions: visibleActions.slice(0, MAX_VISIBLE_ACTIONS), ...(visibleActions.length > MAX_VISIBLE_ACTIONS ? { visibleActionsTruncated: true } : {}),
+  };
 }
 
 async function measureView(browser, cfg, view, out) {
@@ -730,7 +775,7 @@ async function measureView(browser, cfg, view, out) {
     }
     if (page.url().split('#')[0] !== target) throw new Error('화면이 다른 주소로 이동했다');
     const raw = mergeRuns(runs);
-    return { blocked, result: { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, ...textField(raw.visibleText), checks: buildChecks(cfg, view, raw, errors) } };
+    return { blocked, result: { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, ...seenFields(raw), checks: buildChecks(cfg, view, raw, errors) } };
   } catch (e) {
     const reason = `측정 실패: ${String(e?.message ?? e).split('\n')[0]}`;
     rmSync(join(out, shot), { force: true });
