@@ -2,6 +2,6 @@
 <!-- 후보, 정식 브랜드 아님. 내부 제작. 색은 제품 후보색(green #216247, dark #162e25, lime #e0f4a5, paper #f6f6f1, line #dce3dc, ink #172520)과 그 명암만 쓴다. -->
 <!-- 16칸 격자에 맞춰 그림자와 두께를 뺀 작은 크기 전용 원본 -->
 <rect width="32" height="32" rx="7" fill="#216247"/>
-<path fill="#ffffff" d="M9 6H11A3 3 0 0 1 14 9V16A2 2 0 0 0 16 18H23A3 3 0 0 1 26 21V23A3 3 0 0 1 23 26H9A3 3 0 0 1 6 23V9A3 3 0 0 1 9 6Z"/>
-<rect x="16" y="6" width="10" height="10" rx="3" fill="#e0f4a5"/>
+<path fill="#ffffff" d="M8 4H15A3 3 0 0 1 18 7V12A2 2 0 0 0 20 14H25A3 3 0 0 1 28 17V24A4 4 0 0 1 24 28H8A4 4 0 0 1 4 24V8A4 4 0 0 1 8 4Z"/>
+<rect x="20" y="4" width="8" height="8" rx="2.500" fill="#e0f4a5"/>
 </svg>
