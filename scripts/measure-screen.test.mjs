@@ -144,6 +144,82 @@ test('옆에 있는 로컬 파일은 이미지·iframe·스타일·fetch·이동
   for (const r of [sub, frame, moved]) assert.ok(!JSON.stringify(r.result).includes(secret));
 });
 
+// 결함 없는 바탕 화면에 내용만 바꿔 넣는다
+function screen(name, body, script = '', css = '') {
+  const file = join(WORK, `${name}.html`);
+  writeFileSync(file, readFileSync(join(FIXTURES, 'defect-color.html'), 'utf8').replace(/<main>[\s\S]*<\/main>/, () => `<style>${css}</style><main>${body}</main><script>${script}</script>`));
+  return file;
+}
+const CUT = '<div style="width:120px;overflow:hidden;white-space:nowrap">말줄임 없이 잘리는 아주 긴 글자입니다</div>';
+const reasonOf = (r) => check(r, 'text-clipped').reason ?? '';
+
+test('늦게 그려지는 화면: 0.5초·1.5초 뒤 내용과 늦은 등장 효과의 결함을 놓치지 않는다', () => {
+  const late = (ms, extra = '') => `setTimeout(() => { document.getElementById('r').innerHTML = ${JSON.stringify(CUT)}; ${extra} }, ${ms});`;
+  for (const [name, body, script, css] of [
+    ['late-500', '<div id="r">불러옴</div>', late(500)],
+    ['late-1500', '<div id="r">불러옴</div>', late(1500, 'undefinedFunction();')],
+    ['late-fade', `<div id="r">${CUT}</div>`, "setTimeout(() => { document.getElementById('r').style.opacity = 1; }, 400);", '#r { opacity: 0; transition: opacity 0.3s; }'],
+  ]) {
+    const r = measure(name, [view('m375', 375)], { file: screen(name, body, script, css) });
+    assert.equal(check(r, 'text-clipped').status, 'FAIL', name); assert.equal(r.status, 1, name);
+    if (name === 'late-1500') assert.equal(check(r, 'js-error').status, 'FAIL');
+  }
+});
+
+test('멈추지 않는 화면은 NOT_RUN, 종료 2', () => {
+  const file = screen('ticking', '<p id="r">0</p>', "let n = 0; setInterval(() => { document.getElementById('r').textContent = ++n; }, 100);");
+  const r = measure('ticking', [view('m375', 375)], { file });
+  assert.equal(r.status, 2); assert.match(reasonOf(r), /멈추지 않아/);
+});
+
+test('이미지에 담긴 글자가 잰 글자와 다르면 NOT_RUN, 종료 2', () => {
+  const file = screen('swap', '<p id="r">잴 때 문구</p><div style="height:1500px"></div>', "addEventListener('resize', () => { document.getElementById('r').textContent = innerHeight > 1000 ? '찍을 때 문구' : '잴 때 문구'; });");
+  const r = measure('swap', [view('m375', 375)], { file });
+  assert.equal(r.status, 2); assert.match(reasonOf(r), /이미지와 측정 결과/); assert.equal(r.result.views[0].screenshot, null);
+});
+
+test('크기가 바뀔 때 다시 배치하는 정상 화면, 100vh, 하단 고정 메뉴는 통과한다', () => {
+  const file = screen('relayout', '<div class="hero"><p>첫 화면</p></div><div style="height:1200px"></div><p>마지막 문단</p><nav class="tab"><button type="button">홈</button></nav>',
+    "addEventListener('resize', () => { document.body.classList.toggle('tall', innerHeight > 1000); });", '.hero { min-height: 100vh; } .tall p { padding-left: 8px; } .tab { position: fixed; left: 0; right: 0; bottom: 0; }');
+  const r = measure('relayout', [view('m375', 375), view('x2', 375, { textScale: 2 })], { file });
+  assert.equal(r.status, 0, JSON.stringify(failed(r, 'fail')) + reasonOf(r));
+});
+
+test('실제 화면 높이에서만 잘리는 글자(50vh)를 전체 높이로 펼친 촬영이 가리지 않는다', () => {
+  const file = screen('vh', `<div id="target" style="height:50vh;overflow:hidden">${'<p>여러 줄 안내</p>'.repeat(14)}</div><div style="height:1500px"></div>`);
+  const r = measure('vh', [view('m375', 375)], { file });
+  assert.equal(check(r, 'text-clipped').status, 'FAIL'); assert.equal(r.status, 1);
+});
+
+test('글자 200% 확대를 화면이 되돌리면 NOT_RUN, 종료 2', () => {
+  const file = screen('unzoom', '<div style="height:24px;width:200px;overflow:hidden">확대하면 잘리는 문구입니다</div>',
+    "new MutationObserver(() => { for (const e of document.querySelectorAll('*')) if (e.style.fontSize) { e.style.removeProperty('font-size'); e.style.removeProperty('line-height'); } }).observe(document, { subtree: true, attributes: true, attributeFilter: ['style'] });");
+  const r = measure('unzoom', [view('x2', 375, { textScale: 2 })], { file });
+  assert.equal(r.status, 2); assert.match(reasonOf(r), /확대가 유지되지 않은/);
+});
+
+test('무한 반복하는 화면도 NOT_RUN으로 기록하고 끝난다', () => {
+  const file = screen('loop', '<p>본문</p>', "addEventListener('load', () => setTimeout(() => { while (true); }, 0));");
+  const start = Date.now();
+  const r = measure('loop', [view('m375', 375)], { file });
+  assert.equal(r.status, 2); assert.equal(check(r, 'js-error').status, 'NOT_RUN'); assert.ok(Date.now() - start < 60_000);
+});
+
+test('view 12개를 나눠 재도 순서와 결과가 그대로다', (t) => {
+  const views = Array.from({ length: 12 }, (_, i) => view(`v${i}`, 320 + i * 100, i % 3 === 2 ? { textScale: 2 } : {}));
+  const start = Date.now();
+  const r = measure('normal-list', views);
+  t.diagnostic(`view 12개 ${((Date.now() - start) / 1000).toFixed(1)}초`);
+  assert.equal(r.status, 0); assert.deepEqual(r.result.views.map((v) => v.id), views.map((v) => v.id));
+});
+
+test('인자가 틀려도 --out의 이전 결과를 지운다', () => {
+  const out = mkdtempSync(join(WORK, 'args-'));
+  writeFileSync(join(out, 'result.json'), '{}');
+  assert.equal(spawnSync(process.execPath, [TOOL, '--out', out, '--unknown', 'x']).status, 2);
+  assert.ok(!existsSync(join(out, 'result.json')));
+});
+
 test('허용 색이 없으면 색 검사는 통과가 아니라 생략(SKIPPED)이고, 읽을 수 없는 색만 있으면 NOT_RUN', () => {
   const r = measure('defect-color', [view('none', 375, { allowedColors: [] }), view('bad', 375, { allowedColors: ['var(--x)'] })]);
   assert.equal(check(r, 'off-theme-color', 'none').status, 'SKIPPED');

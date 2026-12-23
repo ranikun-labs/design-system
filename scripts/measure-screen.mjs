@@ -21,7 +21,11 @@
 //   정렬·겹침·색은 의도한 디자인일 수 있어 판정하지 않는다.
 // 못 하는 것: 디자인 품질·카피, 이미지·canvas·SVG 안의 글자와 색, 그라데이션·이미지 위 글자의 대비,
 //   실제 조작(클릭·키보드), 화면 낭독기, 브라우저 확대(textScale은 글자만 키운다), Chromium 외 브라우저,
-//   속성만 바꾸고 화면은 그대로인 상태. iframe·shadow DOM은 재지 못하므로 있으면 NOT_RUN으로 둔다.
+//   속성만 바꾸고 화면은 그대로인 상태, 닫힌 shadow DOM 안의 내용(알아채지도 못한다), 글꼴이 대체됐는지,
+//   처음 2초가 지난 뒤 늦게 바뀌는 화면(재는 동안 바뀌면 NOT_RUN), 다른 요소에 덮인 시안 표시 문구,
+//   끝없는 애니메이션의 첫 장면 외의 순간. iframe·shadow DOM은 재지 못하므로 있으면 NOT_RUN으로 둔다.
+// 조건: 실제 화면 높이와 전체 높이(촬영 조건) 양쪽에서 재고 결함을 합친다. 촬영 앞뒤 결과가 다르거나, 계속 바뀌는 화면이거나,
+//   200% 확대가 되돌려지면 NOT_RUN이다. 시계처럼 글자가 계속 바뀌는 화면도 여기에 든다.
 // 오탐 가능: overflow:hidden으로 만든 캐러셀의 화면 밖 카드는 잘림으로 나온다.
 //
 // 계산 출처: 잘림·글자 확대 = docs/proposals/2026-12-ds-v2/content/mockups-v2/measure-v2.js,
@@ -35,7 +39,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MAX_FINDINGS = 20;
-const STEP_TIMEOUT_MS = 30_000;
+const STEP_TIMEOUT_MS = 20_000;
+const PARALLEL_VIEWS = 4;
+const FIRST_SETTLE = { min: 2000, quiet: 300, max: 5000 }; // 늦게 그려지는 화면을 기다린다
+const NEXT_SETTLE = { min: 400, quiet: 300, max: 3000 };
 const LEVELS = {
   'page-overflow': 'fail', 'text-clipped': 'fail', 'text-ellipsis': 'notice', 'scroll-region': 'notice',
   'js-error': 'fail', 'state-rendered': 'fail', 'product-name': 'fail', 'product-name-missing': 'notice',
@@ -88,19 +95,33 @@ function loadPlaywright() {
 
 // ---- 아래 세 함수는 브라우저 안에서 실행된다 ----
 
-function settle() {
-  return document.fonts.ready.then(() => new Promise((done) => {
-    let timer = setTimeout(finish, 200);
-    const observer = new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(finish, 200); });
-    observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
-    const limit = setTimeout(finish, 2000);
-    function finish() {
-      observer.disconnect(); clearTimeout(timer); clearTimeout(limit);
-      for (const a of document.getAnimations()) try { a.finish(); } catch { /* 끝이 없는 애니메이션 */ }
-      window.scrollTo(0, 0);
-      done(true);
+// 최소 min 동안 지켜본 뒤 quiet 동안 DOM 변화가 없으면 멈춘 것으로 본다. max까지 안 멈추면 false.
+// 끝이 있는 애니메이션은 끝 상태로, 끝이 없는 것은 첫 장면에 세워 측정과 촬영이 같은 장면을 보게 한다.
+async function settle({ min, quiet, max }) {
+  await document.fonts.ready;
+  const start = performance.now();
+  let last = start;
+  const observer = new MutationObserver(() => { last = performance.now(); });
+  observer.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  const freeze = () => {
+    let moved = false;
+    for (const a of document.getAnimations()) {
+      if (a.playState === 'finished' || a.playState === 'paused') continue;
+      moved = true;
+      try { a.finish(); } catch { a.pause(); a.currentTime = 0; }
     }
-  }));
+    return moved;
+  };
+  for (;;) {
+    await new Promise((done) => setTimeout(done, 50));
+    const now = performance.now();
+    if (now - start >= min && freeze()) last = now;
+    if (now - start >= min && now - last >= quiet) break;
+    if (now - start >= max) { observer.disconnect(); return false; }
+  }
+  observer.disconnect();
+  window.scrollTo(0, 0);
+  return true;
 }
 
 // 글자 전용 확대(measure-v2.js zoomText). 표식 대신 글자를 가진 모든 요소에 적용한다.
@@ -114,7 +135,18 @@ function zoomText(factor) {
     el.style.setProperty('font-size', `${size * factor}px`, 'important');
     if (line) el.style.setProperty('line-height', `${line * factor}px`, 'important');
   }
+  globalThis.zoomed = new Map(sizes.map(([el, size]) => [el, size * factor])); // 분리된 실행 공간이라 화면 스크립트가 바꾸지 못한다
   return targets.length;
+}
+
+// 확대가 그대로인지: 되돌려졌거나 확대 뒤 새로 그려진 글자의 수
+function zoomLost() {
+  const own = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  return [...document.body.querySelectorAll('*')].filter((el) => {
+    if (/^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT)$/.test(el.tagName) || !(own(el) || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return false;
+    const want = globalThis.zoomed.get(el);
+    return want === undefined || Math.abs(parseFloat(getComputedStyle(el).fontSize) - want) > 0.5;
+  }).length;
 }
 
 function collect(opts) {
@@ -206,7 +238,7 @@ function collect(opts) {
   const texts = [];
   const textParts = [];
   const blockOf = (el) => { let n = el; while (n !== body && S(n).display.startsWith('inline')) n = n.parentElement; return n; };
-  const pseudo = (el, which) => { const m = /^"(.*)"$/.exec(getComputedStyle(el, which).content); return m ? m[1] : ''; };
+  const pseudo = (el, which) => { const cs = getComputedStyle(el, which); const m = /^"(.*)"$/.exec(cs.content); return m && cs.opacity !== '0' && cs.visibility === 'visible' && cs.display !== 'none' ? m[1] : ''; };
   for (const el of [body, ...all]) {
     const before = pseudo(el, '::before'); const after = pseudo(el, '::after');
     if (before.trim()) textParts.push({ block: {}, text: before });
@@ -215,9 +247,11 @@ function collect(opts) {
   const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
   const shownSet = new Set(all).add(body);
   const byElement = new Map();
+  let domText = ''; // 잘림과 무관한 글자. 화면 높이가 달라도 같은 내용인지 비교할 때 쓴다
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement;
     if (!shownSet.has(el)) continue;
+    domText += node.textContent;
     if (!node.textContent.trim()) { textParts.push({ block: blockOf(el), text: ' ' }); continue; }
     const range = document.createRange();
     range.selectNodeContents(node);
@@ -228,7 +262,7 @@ function collect(opts) {
       const rect = { l: q.left, r: q.right, t: mid - half, b: mid + half };
       return { rect, ...trace(el, rect) };
     });
-    if (lines.some((l) => l.shown)) textParts.push({ block: blockOf(el), text: node.textContent });
+    if (lines.some((l) => l.shown) && size >= 6 && !/, 0\)$|\/ 0\)$/.test(S(el).color)) textParts.push({ block: blockOf(el), text: node.textContent });
     const open = lines.filter((l) => !l.hidden);
     if (!open.length) continue;
     const item = byElement.get(el) ?? { el, lines: [] };
@@ -472,14 +506,14 @@ function collect(opts) {
   }
 
   const opaque = all.filter((el) => /^(IFRAME|OBJECT|EMBED)$/.test(el.tagName) || el.shadowRoot);
-  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf) };
+  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf), domText, fullHeight: root.scrollHeight };
 }
 
 // ---- 실행 ----
 
-const withTimeout = (promise, what) => {
+const withTimeout = (promise, what, ms = STEP_TIMEOUT_MS) => {
   let timer;
-  return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what} 시간 초과`)), STEP_TIMEOUT_MS); })]).finally(() => clearTimeout(timer));
+  return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what} 시간 초과`)), ms); })]).finally(() => clearTimeout(timer));
 };
 
 function buildChecks(cfg, view, raw, errors) {
@@ -506,13 +540,28 @@ function buildChecks(cfg, view, raw, errors) {
   });
 }
 
-async function measureView(browser, cfg, view, out, blocked) {
+// 화면 높이와 전체 높이 두 조건에서 잰 결과를 합친다. 한쪽에서만 나온 결함도 남긴다
+function mergeRuns(runs) {
+  const key = (f) => `${f.selector}|${f.detail.replace(/\d+/g, '')}`;
+  const [first, ...rest] = runs;
+  const found = structuredClone(first.found);
+  for (const { found: more } of rest) for (const [id, list] of Object.entries(more)) {
+    const known = new Set((found[id] ?? []).map(key));
+    const extra = list.filter((f) => !known.has(key(f)));
+    if (extra.length) found[id] = [...(found[id] ?? []), ...extra];
+  }
+  return { ...runs.at(-1), found, reasons: Object.assign({}, ...runs.map((x) => x.reasons)), notRun: Object.assign({}, ...runs.map((x) => x.notRun)), opaque: [...new Set(runs.flatMap((x) => x.opaque))] };
+}
+
+async function measureView(browser, cfg, view, out) {
   const textScale = view.textScale ?? 1;
   const base = { id: view.id, width: view.width, height: view.height, textScale };
   const shot = `${view.id}.png`;
+  const blocked = [];
   rmSync(join(out, shot), { force: true });
-  const context = await browser.newContext({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', offline: true });
+  let context;
   try {
+    context = await withTimeout(browser.newContext({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', offline: true }), '브라우저 준비');
     const target = pathToFileURL(cfg.file).href;
     const block = (url) => blocked.push({ view: view.id, url: url.slice(0, 300) });
     await context.route('**/*', (route) => {
@@ -522,36 +571,62 @@ async function measureView(browser, cfg, view, out, blocked) {
       block(url);
       return route.abort('aborted'); // 다른 문서로 이동하려 해도 지금 화면이 유지된다
     });
-    const page = await context.newPage();
+    const page = await withTimeout(context.newPage(), '브라우저 준비');
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e?.message ?? e)));
     page.on('websocket', (ws) => block(ws.url()));
     await page.goto(view.hash ? `${target}#${view.hash.replace(/^#/, '')}` : target, { timeout: STEP_TIMEOUT_MS });
     // 화면의 스크립트가 측정 함수를 바꿔치기하지 못하도록 분리된 실행 공간에서 잰다
-    const cdp = await context.newCDPSession(page);
-    const { frameTree } = await cdp.send('Page.getFrameTree');
-    const { executionContextId } = await cdp.send('Page.createIsolatedWorld', { frameId: frameTree.frame.id, worldName: 'measure-screen' });
+    const cdp = await withTimeout(context.newCDPSession(page), '측정 준비');
+    const { frameTree } = await withTimeout(cdp.send('Page.getFrameTree'), '측정 준비');
+    const { executionContextId } = await withTimeout(cdp.send('Page.createIsolatedWorld', { frameId: frameTree.frame.id, worldName: 'measure-screen' }), '측정 준비');
     const run = async (fn, arg) => {
       const r = await withTimeout(cdp.send('Runtime.evaluate', { expression: `(${fn})(${JSON.stringify(arg) ?? ''})`, contextId: executionContextId, returnByValue: true, awaitPromise: true }), fn.name);
       if (r.exceptionDetails) throw new Error(`${fn.name}: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
       return r.result.value;
     };
-    await run(settle);
-    if (textScale !== 1) { await run(zoomText, textScale); await run(settle); }
-    const raw = await run(collect, { expectAttrs: view.expectAttrs, allowedColors: view.allowedColors, textScale, name: cfg.name, requireLabels: cfg.requireLabels });
+    const rest = async (limits) => { if (!await run(settle, limits)) throw new Error(`화면이 ${limits.max / 1000}초 안에 멈추지 않아 잴 수 없다`); };
+    const read = async () => {
+      const lost = textScale === 1 ? 0 : await run(zoomLost);
+      if (lost) throw new Error(`글자 ${textScale}배 확대가 유지되지 않은 요소가 ${lost}개 있다`);
+      return run(collect, { expectAttrs: view.expectAttrs, allowedColors: view.allowedColors, textScale, name: cfg.name, requireLabels: cfg.requireLabels });
+    };
+    await rest(FIRST_SETTLE);
+    if (textScale !== 1) { await run(zoomText, textScale); await rest(NEXT_SETTLE); }
+    // 1) 실제 화면 높이에서 잰다. 100vh·고정 요소의 결함은 이 조건에서만 보인다.
+    const runs = [await read()];
+    // 2) 전체 높이로 펼쳐 잰 뒤 그대로 찍는다. 촬영이 화면 크기를 몰래 바꾸지 않게 하기 위해서다.
+    const tall = runs[0].fullHeight > view.height;
+    if (tall) {
+      await withTimeout(page.setViewportSize({ width: view.width, height: Math.min(runs[0].fullHeight, 16_000) }), '화면 펼치기');
+      await rest(NEXT_SETTLE);
+      runs.push(await read());
+    }
     const png = await page.screenshot({ path: join(out, shot), fullPage: true, timeout: STEP_TIMEOUT_MS });
+    const same = await read();
+    if (JSON.stringify(same) !== JSON.stringify(runs.at(-1))) throw new Error('촬영 앞뒤의 화면이 달라 이미지와 측정 결과를 짝지을 수 없다');
+    // 3) 원래 높이로 돌려 한 번 더 잰다. 이미지에 담긴 글자와 다르면 잰 화면이 아니다.
+    if (tall) {
+      await withTimeout(page.setViewportSize({ width: view.width, height: view.height }), '화면 되돌리기');
+      await rest(NEXT_SETTLE);
+      runs.push(await read());
+      if (runs.at(-1).domText !== same.domText) throw new Error('화면 높이에 따라 글자가 달라져 이미지와 측정 결과를 짝지을 수 없다');
+    }
     if (page.url().split('#')[0] !== target) throw new Error('화면이 다른 주소로 이동했다');
-    return { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, checks: buildChecks(cfg, view, raw, errors) };
+    const raw = mergeRuns(runs);
+    return { blocked, result: { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, checks: buildChecks(cfg, view, raw, errors) } };
   } catch (e) {
     const reason = `측정 실패: ${String(e?.message ?? e).split('\n')[0]}`;
     rmSync(join(out, shot), { force: true });
-    return { ...base, screenshot: null, screenshotSha256: null, measured: { elements: 0, textElements: 0 }, checks: Object.entries(LEVELS).map(([id, level]) => ({ id, level, status: 'NOT_RUN', findings: [], reason })) };
+    return { blocked, result: { ...base, screenshot: null, screenshotSha256: null, measured: { elements: 0, textElements: 0 }, checks: Object.entries(LEVELS).map(([id, level]) => ({ id, level, status: 'NOT_RUN', findings: [], reason })) } };
   } finally {
-    await context.close().catch(() => {});
+    if (context) await withTimeout(context.close(), '닫기', 2000).catch(() => {});
   }
 }
 
 async function main(argv) {
+  const at = argv.indexOf('--out');
+  if (at >= 0 && argv[at + 1]) rmSync(join(resolve(argv[at + 1]), 'result.json'), { force: true }); // 인자가 틀려도 이전 결과를 남기지 않는다
   const args = parseArgs(argv);
   if (!args.config || !args.out) die('사용법: node scripts/measure-screen.mjs --config <설정.json> --out <출력 폴더>');
   mkdirSync(args.out, { recursive: true });
@@ -563,15 +638,18 @@ async function main(argv) {
   if (!existsSync(cfg.file)) die(`측정할 파일이 없다: ${cfg.file}`);
   const inputSha256 = sha256(readFileSync(cfg.file));
   const browser = await loadPlaywright().chromium.launch();
-  const blockedRequests = [];
-  const views = [];
+  const measured = [];
   let version;
   try {
     version = browser.version();
-    for (const view of cfg.views) views.push(await measureView(browser, cfg, view, args.out, blockedRequests));
+    let next = 0;
+    const worker = async () => { while (next < cfg.views.length) { const i = next++; measured[i] = await measureView(browser, cfg, cfg.views[i], args.out); } };
+    await Promise.all(Array.from({ length: PARALLEL_VIEWS }, worker));
   } finally {
-    await browser.close().catch(() => {});
+    await withTimeout(browser.close(), '닫기', 5000).catch(() => {});
   }
+  const views = measured.map((m) => m.result);
+  const blockedRequests = measured.flatMap((m) => m.blocked);
   if (sha256(readFileSync(cfg.file)) !== inputSha256) die('재는 동안 파일이 바뀌었다. 결과를 남기지 않는다');
   const count = (test) => views.flatMap((v) => v.checks).filter(test).length;
   const summary = {
@@ -586,9 +664,10 @@ async function main(argv) {
   return summary.notRun ? 2 : summary.fail ? 1 : 0;
 }
 
+let code = 2;
 try {
-  process.exitCode = await main(process.argv.slice(2));
+  code = await main(process.argv.slice(2));
 } catch (e) {
   console.error(`measure-screen 실행 실패(통과 아님): ${String(e?.message ?? e).split('\n')[0]}`);
-  process.exitCode = 2;
 }
+process.exit(code); // 무한 반복하는 화면이 있어도 남은 연결을 기다리지 않는다
