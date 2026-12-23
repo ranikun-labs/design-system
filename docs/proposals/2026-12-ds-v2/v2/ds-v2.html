@@ -233,7 +233,7 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
     <h1>Design System 통합 아키텍처 및 제품화 고도화</h1>
     <p class="sub">V1을 이어서 보강하는 목표 구조 시안. 메이저 버전은 정하지 않았다. 폐기·재설계 아님.</p>
     <p><span class="tag real">실제 = 저장소에서 읽은 현행 값</span> <span class="tag ex">예시 = 확정 아님</span> <span class="tag cand">후보·미승인</span></p>
-    <p class="sub">"Dev AI Design v2"(Confluence 54427649)는 별개 작업이다. 브랜드 색을 바꾸거나 새로 확정하지 않는다.</p>
+    <p class="sub">"Dev AI Design v2"라는 내부 기록은 별개 작업이다. 브랜드 색을 바꾸거나 새로 확정하지 않는다.</p>
   </div>
   <div class="seg" role="group" aria-label="테마">
     <button id="th-light" aria-pressed="true" type="button" class="btn-ui">라이트</button>
@@ -267,9 +267,9 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
     <div class="support" id="support"><h3>지원체계</h3></div>
   </div>
   <div class="branches" aria-label="제품 분기">
-    <div class="prod">Dev AI<i>V0.1(RPL-519) 이후 편입</i></div>
+    <div class="prod">Dev AI<i>V0.1 이후 편입</i></div>
     <div class="prod">Finance<i>두 번째</i></div>
-    <div class="prod">Carelog<i>첫 번째(RPL-165)</i></div>
+    <div class="prod">Carelog<i>첫 번째</i></div>
   </div>
   <div class="detail" id="detail" aria-live="polite"></div>
   <div class="roles" aria-label="실행과 검증 분리">
@@ -358,7 +358,7 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
       <li>① 제목 한 문장 + 부제 한 줄로 위계 단순화</li>
       <li>② 단계마다 번호·상태·다음 행동 하나만 강조(Toss식 명확한 다음 행동)</li>
       <li>③ 지원 상태를 표 대신 상태 배지 3가지로 요약</li>
-      <li>④ 빈 상태 문구에 "다음에 무엇이 가능한지" 포함 — <b>V0.1 범위 밖이라 방향 참고만</b>(RPL-519 확장 금지)</li>
+      <li>④ 빈 상태 문구에 "다음에 무엇이 가능한지" 포함 — <b>V0.1 범위 밖이라 방향 참고만</b>(범위 확장 금지)</li>
       <li>접근성: Primary 흰 글자 3.71:1, 입력 테두리 ≈1.35:1은 미해결(D-3)</li></ul></div>
   </div>
 
@@ -494,11 +494,11 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
   </div>
   <h3>토큰 연결 흐름</h3>
   <div class="flow"><span>Foundation</span><i>→</i><span>Semantic</span><i>→</i><span>Product Theme</span><i>→</i><span>Component Token</span><i>→</i><span>CSS / React UI</span></div>
-  <p class="sub">현행: JSON→CSS 변환이 없어 세 제품이 값을 손으로 복사한다. 버전 표기도 어긋나 있다(Finance 헤더 "v1.0.0", 정본 v1.1.8). 제품 CI에는 값 비교가 없다(RPL-454).</p>
+  <p class="sub">현행: JSON→CSS 변환이 없어 세 제품이 값을 손으로 복사한다. 버전 표기도 어긋나 있다(Finance 헤더 "v1.0.0", 정본 v1.1.8). 제품 CI에는 값 비교가 없다.</p>
   <div class="scroll"><table class="tbl min">
     <thead><tr><th>대안</th><th>장점</th><th>비용·위험</th><th>시각 회귀</th></tr></thead>
     <tbody>
-      <tr><td><b>A. 수작업 + Drift 검사</b> <span class="pill keep">추천</span><br><span class="sub">기대값 맵(JSON)과 제품 CSS 변수를 CI에서 비교</span></td><td>변경 최소, 화면 변화 0, RPL-454와 직결</td><td>복사 작업은 남음</td><td>없음</td></tr>
+      <tr><td><b>A. 수작업 + Drift 검사</b> <span class="pill keep">추천</span><br><span class="sub">기대값 맵(JSON)과 제품 CSS 변수를 CI에서 비교</span></td><td>변경 최소, 화면 변화 0, 제품 값 차이 검사와 직결</td><td>복사 작업은 남음</td><td>없음</td></tr>
       <tr><td><b>B. 작은 JSON→CSS 스크립트</b><br><span class="sub">~100줄, 생성 CSS를 제품이 import</span></td><td>복사 제거, 버전 자동 표기</td><td>Dev AI oklch·Carelog 별칭 등 제품별 구조 흡수 설계 필요</td><td>중간(출력이 다르면 조용한 변화)</td></tr>
       <tr><td><b>C. Style Dictionary 등 도구</b></td><td>확장성</td><td>새 의존성·설정, DTCG 2025.10 지원 미확인. <b>필요성 입증 전 비추천</b></td><td>중간~큼</td></tr>
     </tbody></table></div>
@@ -509,8 +509,8 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
     <tbody id="patBody"></tbody></table></div>
   <p class="sub" style="margin-top:8px">모바일 카드 통일을 일괄 강요하지 않는다. 데스크톱 고밀도 화면(Finance 표·차트, Carelog 2단)도 같은 체계에서 다룬다.</p>
   <h3>Skill / React UI / Theme / Validator·CI / Visual Review</h3>
-  <p class="sub">객관 검증(토큰 drift, 접근성, 컴포넌트 계약)을 먼저 자동화한다. 미적 판단은 CI 강제 대상이 아니다. 새 Hook·Gate·플랫폼은 만들지 않고 기존 게이트(RPL-507)·<code>shoot.js</code>를 제품 렌더로 넓힌다.</p>
-  <p class="sub"><b>RPL-454</b>: 제품 대상 Drift 검사기는 어디에도 없다(README "계획"). 정본↔제품 변수 매핑 계약과 기대값 맵이 없는 것이 차단 원인의 근거 있는 추정이다. Jira 본문의 실제 사유는 UNKNOWN. 연결안: ① 기대값 맵 생성 → ② 제품 CI에 <code>design:drift</code> 스텝 1개 → ③ 대비 테스트(Carelog 형태)를 세 제품에.</p>
+  <p class="sub">객관 검증(토큰 drift, 접근성, 컴포넌트 계약)을 먼저 자동화한다. 미적 판단은 CI 강제 대상이 아니다. 새 Hook·Gate·플랫폼은 만들지 않고 기존 게이트·<code>shoot.js</code>를 제품 렌더로 넓힌다.</p>
+  <p class="sub"><b>제품 값 차이 검사</b>: 제품 대상 Drift 검사기는 어디에도 없다(README "계획"). 정본↔제품 변수 매핑 계약과 기대값 맵이 없는 것이 차단 원인의 근거 있는 추정이다. 업무 기록 본문의 실제 사유는 UNKNOWN. 연결안: ① 기대값 맵 생성 → ② 제품 CI에 <code>design:drift</code> 스텝 1개 → ③ 대비 테스트(Carelog 형태)를 세 제품에.</p>
 </section>
 
 <section id="scope" aria-labelledby="h-rm">
@@ -556,13 +556,13 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
     ["Brand·Theme","제품 Brand Identity + Theme 변수","devai / finance / carelog. 브랜드 5토큰(strong·deep·subtle·on-strong·focus)과 semantic↔shadcn 매핑이 여기 산다.",["현재: 제품마다 globals.css 수작업. Dev AI는 파랑 전역 + 초록 후보(.beta-landing) 공존","목표: [data-product] 변수 매핑 계약. 기존 브랜드 색은 바꾸지 않음"]],
     ["공통 React UI","@ranikun-labs/react-ui","shadcn 소스를 패키지가 소유, 제품은 import로만 소비. 구현·접근성·상태·키보드·테스트.",["현재: 0.1.0 = Card + cn. Button/Badge 사본 4곳","목표: 실제 중복 근거가 있는 것부터 점진 확장, 일괄 도입 금지"]],
     ["공통 Patterns","로딩·오류·빈 상태, 폼, 목록·상세 등","컴포넌트를 조합한 반복 패턴. 제품 업무 흐름은 포함하지 않는다.",["현재: 입력 구현 4종, EmptyState 3중 복사","목표: 중복 근거 있는 것부터(선택)"]],
-    ["제품 FE·경험","Dev AI · Finance · Carelog","업무 로직·도메인 컴포넌트·화면 구성·Theme 설정. 독립적인 제품 경험.",["현재: Finance·Carelog dev만 react-ui 소비","목표: 사본 0. Dev AI는 V0.1(RPL-519) 이후"]]
+    ["제품 FE·경험","Dev AI · Finance · Carelog","업무 로직·도메인 컴포넌트·화면 구성·Theme 설정. 독립적인 제품 경험.",["현재: Finance·Carelog dev만 react-ui 소비","목표: 사본 0. Dev AI는 V0.1 이후"]]
   ];
   var S=[
     ["RPF","제품 템플릿","react-product-foundation. 세 제품 공통 출발점. 현재 상태 UNKNOWN."],
-    ["Design Skill","oh-my-ai (RPL-444)","작성 규칙을 안내한다. 코드를 강제하지 않는다. 새 계약 반영 필요."],
+    ["Design Skill","oh-my-ai","작성 규칙을 안내한다. 코드를 강제하지 않는다. 새 계약 반영 필요."],
     ["Design Validator","객관 검증","토큰 drift·접근성(대비·포커스)·컴포넌트 계약. 미적 판단은 하지 않는다."],
-    ["Design QA·CI","게이트 + Drift","게이트는 DS 저장소 안만(RPL-507 완료). 제품 CI 연결·Drift는 미착수(RPL-454 BLOCKED). 인상은 사람(Visual Review)."]
+    ["Design QA·CI","게이트 + Drift","게이트는 DS 저장소 안만(완료). 제품 CI 연결·Drift는 미착수(BLOCKED). 인상은 사람(Visual Review)."]
   ];
   var stack=document.getElementById('stack'),support=document.getElementById('support'),detail=document.getElementById('detail'),btns=[];
   function show(el,t,s,d,pts){btns.forEach(function(b){b.setAttribute('aria-pressed',b===el?'true':'false')});detail.textContent='';
@@ -591,7 +591,7 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
      src:'finance-harness-fe@dev:src/styles/globals.css · design-system@dev:tokens/brand.finance.*'},
     {n:'Carelog',imp:'빠르고 틀리지 않는 반복. 일정·기록·정리 필요가 바로 보임.',den:'Compact · 컨트롤 44 · 상태 레일 3px',
      sw:[['Primary (Teal)','#007974','실제'],['brand-deep','#00605c','실제'],['brand-subtle','#d9f1ef','실제'],['brand-border','#9fcfcb','실제'],['Dark Primary','#3cb7ab','실제'],['Dark deep','#8fe0d6','실제'],['Dark subtle','#0f2e2c','실제'],['Dark brand-border','#2a6b65','후보']],
-     note:'#007974 위 흰 글자 '+ratio('#007974','#ffffff').toFixed(2)+':1 충족. Teal 확정 Owner 2026-12-09(RPL-468). Dark #3cb7ab 위 #0b1220 '+ratio('#3cb7ab','#0b1220').toFixed(2)+':1. (이전 초안의 #0b7a73은 예시였고 실제 아님)',
+     note:'#007974 위 흰 글자 '+ratio('#007974','#ffffff').toFixed(2)+':1 충족. Teal 확정 Owner 2026-12-09. Dark #3cb7ab 위 #0b1220 '+ratio('#3cb7ab','#0b1220').toFixed(2)+':1. (이전 초안의 #0b7a73은 예시였고 실제 아님)',
      src:'carelog-fe@dev:src/styles/globals.css · design-system@dev:tokens/brand.carelog-b.*'}
   ];
   var bc=document.getElementById('bcards');
@@ -684,7 +684,7 @@ ol.dec{margin:0;padding-left:1.3em}ol.dec li{margin:.5em 0;font-size:.9rem}
     ["RPF","UNKNOWN","확인 못함","세 제품 공통 출발점",1],
     ["Design Skill","DONE","oh-my-ai Design Skill","새 계약 반영",1],
     ["Design Validator·QA 게이트","PARTIAL","DS 저장소 안만(완료)","제품 CI 연결",1],
-    ["Drift 검사","NOT_STARTED","RPL-454 BLOCKED","제품 Drift 자동 감지",1]
+    ["Drift 검사","NOT_STARTED","BLOCKED","제품 Drift 자동 감지",1]
   ];
   fill('cmpBody',R,function(tr,r){if(r[4])tr.className='sup';td(tr,r[0],1);var c=td(tr,'');var s=document.createElement('span');s.className='pill '+r[1];s.textContent=r[1];c.appendChild(s);c.appendChild(document.createElement('br'));c.appendChild(document.createTextNode(r[2]));td(tr,r[3])});
 

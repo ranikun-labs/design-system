@@ -13,4 +13,4 @@
 - 제외 조건: 실제 분석이 연결된 제품 화면.
 - 관련 규범: `docs/rules/ux-writing.md` §1(말투).
 - 승격 조건: Carelog·Dev AI 시안에서도 같은 고지가 필요하면 Pattern 후보.
-- Jira·Git HEAD: RPL-146. design-system 기준 `82fd3c0`.
+- Git HEAD: design-system 기준 `82fd3c0`.

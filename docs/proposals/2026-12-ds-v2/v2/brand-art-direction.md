@@ -29,7 +29,7 @@
 | Finance | 전역 토큰(`--primary #1d64d8`, `--control-h 48px` 등) | `ranikun-labs/finance-harness-fe@dev(8dd9d01):src/styles/globals.css` |
 | Finance | Foundation 헤더가 "v1.0.0" 표기 | 같은 파일 상단 주석 (정본은 v1.1.8 — 표기 Drift) |
 | Carelog | 전역 토큰(`--primary #007974`, Compact, 상태 레일) | `ranikun-labs/carelog-fe@dev(7bd2bac):src/styles/globals.css` |
-| Carelog | Teal 확정(Owner 2026-12-09, RPL-468) | 같은 파일 주석 + Foundation `docs/02` §2 조합 표 |
+| Carelog | Teal 확정(Owner 2026-12-09) | 같은 파일 주석 + Foundation `docs/02` §2 조합 표 |
 | Foundation | 브랜드 5토큰, palette, density, 규칙 | `ranikun-labs/design-system@dev(a36a8b2):tokens/*.tokens.json`, `docs/02·04`, `docs/rules/*` (VERSION: Foundation v1.1.8, 2026-12-08) |
 
 주의: 위 SHA는 이 세션이 fetch한 `origin/dev` 시점이다. 로컬 체크아웃 브랜치(`claude/...`)는 dev가 아니다.
@@ -39,7 +39,7 @@
 ### 2.1 목적·주요 사용자·사용 상황
 | 항목 | 내용 |
 |---|---|
-| 목적 | 평소 쓰는 AI(Claude 등)에 Dev AI 개발 도구를 연결해, 개발 작업의 반복을 줄인다. 현재 V0.1 출시 준비 중(RPL-519, 범위 확장 금지). |
+| 목적 | 평소 쓰는 AI(Claude 등)에 Dev AI 개발 도구를 연결해, 개발 작업의 반복을 줄인다. 현재 V0.1 출시 준비 중(범위 확장 금지). |
 | 주요 사용자 | AI로 개발하는 개발자·팀. 승인된 베타 계정. |
 | 사용 상황 | 처음 연결할 때(단계 따라 하기) → 이후 상태 확인·도구 관리. 짧고 반복이 적은 방문. |
 | 현재 가능한 일 | 연결 안내 화면은 "안내"만 보여준다. 실제 연결 상태 API는 없다(ConnectPage 주석 [실제]). |
@@ -116,7 +116,7 @@
 | 해요체·정직한 상태 문구 | 단계 안내를 번호+상태 점으로 한눈에(다음 행동 하나 강조) |
 | Pretendard, 파랑 Primary(승인 전) | 입력 테두리 3:1·보조 글자 4.5:1 |
 | 서버 주소 표시 | 주소 복사 결과를 같은 자리에서 알려주기 |
-| V0.1 범위(연결 안내) | **범위 확장은 하지 않는다**(RPL-519). 시안은 방향 참고용 |
+| V0.1 범위(연결 안내) | **범위 확장은 하지 않는다**. 시안은 방향 참고용 |
 
 ## 3. Finance
 
@@ -252,5 +252,5 @@ Apple·Toss는 **품질 기준(철학·디테일·문구)**이지 시각 복제 
 
 ## 7. 이번 문서의 한계
 - 현행 화면을 직접 렌더해 비교하지 않았다. 코드·토큰·문구만 읽었다(NOT_RUN: 제품 앱 실행, 시각 비교).
-- Jira 본문(RPL-468·519 등)은 읽지 않았다(UNKNOWN). 파일 주석의 확정 일자를 인용했다.
+- 업무 기록 본문은 읽지 않았다(UNKNOWN). 파일 주석의 확정 일자를 인용했다.
 - 시안의 모든 [예시]·[제안] 값은 확정이 아니며, 독립 검수를 받지 않았다.

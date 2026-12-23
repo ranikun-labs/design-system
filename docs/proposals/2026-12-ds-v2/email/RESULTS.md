@@ -1,4 +1,4 @@
-# Email Design 렌더 측정 결과 (RPL-592)
+# Email Design 렌더 측정 결과
 
 이 결과는 Playwright Chromium 브라우저 렌더링 결과입니다. Gmail·Outlook·Apple Mail 실수신 검증은 NOT_RUN입니다.
 
@@ -52,7 +52,7 @@
 
 반영한 작은 개선 2개: 보안 안내의 의미 단위 줄바꿈(끝 두 단어 nowrap), 브랜드 띠를 카드 위쪽 둥근 테두리로 정리. 나머지는 참고만 했다.
 
-## Premium 비교 (RPL-592 개선 라운드)
+## Premium 비교 (개선 라운드)
 
 최종 시각 승인은 Owner 몫이다. 이 절은 기술 측정과 직접 본 소감이며, 디자인 승인이 아니다.
 
@@ -95,7 +95,7 @@
 - 실제 Dark 기기: NOT_RUN. `prefers-color-scheme` 에뮬레이션만 했다.
 - Visual Slot 오른쪽 여백과 제품별 면 색은 Owner 시각 승인 대상이다.
 
-## Premium 2차 다듬기 (RPL-592)
+## Premium 2차 다듬기
 
 변경 요지: 면 높이 축소, 옅은 겹침 원, bgcolor 단색 fallback을 둔 그라디언트, Premium 상단 4px 띠 제거, Premium 제목 끝 3어절 묶음.
 
@@ -117,7 +117,7 @@
 - NOT_RUN: 실제 메일 클라이언트(Gmail·Outlook·Apple Mail)의 그라디언트 렌더링, 실기기 Dark. 그라디언트 빠짐은 Chromium에서 background-image를 끈 상태로 근사하지 않았고 NOT_RUN이다.
 
 
-## Premium 그래픽 라운드 (RPL-592 후속, 상태: 시각 디자인 승인 2026-12-22, SES 발송·정식 브랜드 미승인)
+## Premium 그래픽 라운드 (후속, 상태: 시각 디자인 승인 2026-12-22, SES 발송·정식 브랜드 미승인)
 
 - 원인: 기존 Premium은 색 띠와 같은 도형의 색 교체였다. 제품마다 구도가 같아 Art Direction이 없었다. 해결은 공통 레이아웃 1개에 제품별 그래픽 PNG를 붙이는 방식이다.
 - 자동 검사 결과(단위 테스트 48개 통과)는 시각 품질 통과가 아니다. 아래는 PNG와 메일 렌더를 직접 열어 본 소견이다.
@@ -175,7 +175,7 @@
 - minimal: 바이트 동일 확인 대상은 기준선(f461bb7의 out/)과 비교한 77개 파일 중 premium 케이스 1개(out/long/carelog-long-welcome-en-premium.html)를 뺀 76개다. 나머지 76개는 동일하다.
 - 테스트: node --test render.test.mjs, 49개 중 49 PASS. (2026-12-22 재실행 확인)
 
-## 다크 모드 정보 행 값 색 수정 (RPL-592, 2A)
+## 다크 모드 정보 행 값 색 수정 (2A)
 
 - 원인: 정보 행 값 칸(`rl-line rl-strong`)에서 `.rl-line` 다크 규칙(#98a2ad)이 뒤에 있어 `.rl-strong`(#f2f4f6)을 이겼다. 값(예: 유효시간 10분)이 라벨과 같은 회색이 됐다.
 - 수정: `render.mjs` 다크 규칙에 `.rl-line.rl-strong{color:#f2f4f6 !important;}` 한 줄을 더했다. 라벨 색은 그대로다.
@@ -186,7 +186,7 @@
 - 소견: 로컬 렌더에서 상단 장식 이미지가 깨진 아이콘으로 보인다. 수정 전에도 같았다. 원인은 이번 작업에서 확인하지 않았다.
 - NOT_RUN: 실제 메일 앱(Gmail, Outlook, Apple Mail)의 다크 모드 표시.
 
-## 이미지 차단 시 붕괴 · 베타 초대 문구 · 로고 구조 (RPL-592, 2단계 1차)
+## 이미지 차단 시 붕괴 · 베타 초대 문구 · 로고 구조 (2단계 1차)
 
 - 배너 셀: 배경색(bgcolor)·img 높이 속성·고정 높이를 뺐다. width(600)와 alt=""는 유지한다. 이미지가 보이면 높이는 비율로만 정해진다.
 - 차단 시 Chromium 측정(이미지 경로를 없는 파일로 바꿔 재현): 배너 높이 375px 폭 164px→0px, 600px 폭 269px→0px. 배경은 단색 면→투명.

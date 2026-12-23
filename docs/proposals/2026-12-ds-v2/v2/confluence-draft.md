@@ -2,7 +2,7 @@
 
 > 상태: **시안(Draft)** · 확정 아님 · Git·Jira·Confluence에 아무것도 쓰지 않았다.
 > 작업명: **Design System 통합 아키텍처 및 제품화 고도화.** V1을 폐기하거나 처음부터 다시 설계하는 작업이 아니다. 메이저 버전(V2 등)은 정하지 않는다.
-> 이름 주의: Confluence 54427649의 "Dev AI Design v2"는 Dev AI 화면 작업이다. 이 문서의 작업과 이름을 섞지 않는다.
+> 이름 주의: "Dev AI Design v2"라는 내부 기록은 Dev AI 화면 작업이다. 이 문서의 작업과 이름을 섞지 않는다.
 > 값 표기: **[실제]** 저장소에서 읽은 현행 값 · **[예시]** 이번 시안이 만든 값(확정 토큰 아님) · **[제안]** 승인 필요 · **[계산]** 이 세션 계산값.
 > 짝 문서: `brand-art-direction.md`(제품별 Brand·Art Direction 상세) · `ds-v2.html`(시각 시안)
 
@@ -26,7 +26,7 @@
 | Dev AI Button/Card | Button h46·shadow-xs·disabled 50% / Card border+shadow-sm — `oh-my-ai-fe@dev:src/components/ui/*` (Foundation: 카드 테두리·그림자 없음) |
 | Finance 실제 Primary | `#1d64d8`(Dark `#4f95ff`), 컨트롤 48, Comfortable — `finance-harness-fe@dev:src/styles/globals.css` |
 | Finance 헤더 표기 | "Design Foundation v1.0.0" (정본은 v1.1.8) — 표기 Drift |
-| Carelog 실제 Teal | `#007974`(Dark `#3cb7ab`, 글자 `#0b1220`), Compact, 컨트롤 44, 상태 레일 3px — `carelog-fe@dev:src/styles/globals.css` (Owner 확정 2026-12-09, RPL-468) |
+| Carelog 실제 Teal | `#007974`(Dark `#3cb7ab`, 글자 `#0b1220`), Compact, 컨트롤 44, 상태 레일 3px — `carelog-fe@dev:src/styles/globals.css` (Owner 확정 2026-12-09) |
 | 이전 초안의 Carelog `#0b7a73` | **예시였고 실제 값이 아니다.** 이번 문서는 실제 `#007974`로 교체 |
 | 세 제품 공통 | Pretendard Variable, 반경 card 16/control 10, 포커스 2px+offset 2px, 상태색은 브랜드와 독립 |
 | react-ui 현황 | `@ranikun-labs/react-ui@0.1.0` = Card + `cn` — `design-system@dev:packages/react-ui` |
@@ -134,11 +134,11 @@ Dev AI `#3182f6` 대비 옵션(확정 아님): A 현행 유지+큰 글씨 규칙
 1. JSON→CSS 변환이 없다. 세 제품이 `globals.css`에 값을 **손으로 복사**한다. Carelog는 파일 안에 `[FOUNDATION]`/`[CARELOG]` 구획과 "Finance origin/dev 7dd9590과 값이 같아야 한다"는 주석으로 사람이 Drift를 감시한다.
 2. 제품마다 파일 구성이 다르다(Dev AI는 oklch 중립색, Finance는 셸 CSS 혼합, Carelog는 호환 별칭 포함).
 3. 버전 표기가 어긋난다(제품 헤더 "v1.0.0" vs 정본 v1.1.8).
-4. 제품 CI에는 값 비교가 없다(RPL-454).
+4. 제품 CI에는 값 비교가 없다.
 
 | 대안 | 내용 | 장점 | 비용·위험 | 시각 회귀 위험 |
 |---|---|---|---|---|
-| A. 수작업 + Drift 검사 | 지금 구조 유지. 정본에서 기대값 맵(JSON)을 읽어 제품 `globals.css` 변수와 비교하는 작은 스크립트를 CI에 둠 | 변경 가장 작음, 화면 변화 0, RPL-454와 직결 | 복사 작업은 남음. 검사 유지 필요 | **없음**(값을 바꾸지 않음) |
+| A. 수작업 + Drift 검사 | 지금 구조 유지. 정본에서 기대값 맵(JSON)을 읽어 제품 `globals.css` 변수와 비교하는 작은 스크립트를 CI에 둠 | 변경 가장 작음, 화면 변화 0, 제품 값 차이 검사와 직결 | 복사 작업은 남음. 검사 유지 필요 | **없음**(값을 바꾸지 않음) |
 | B. 작은 JSON→CSS 스크립트 | design-system에 ~100줄 스크립트. 정본 JSON에서 토큰 CSS(`tokens.generated.css`)를 만들어 제품이 import | 복사 제거, 버전 자동 표기 | 제품 CSS 구조(Dev AI oklch, Carelog 별칭) 흡수 설계 필요 | 중간: 출력이 현행과 다르면 조용한 화면 변화 |
 | C. Style Dictionary 등 도구 | 표준 도구로 다중 출력 | 확장성 | 새 의존성·학습·설정, DTCG 2025.10 지원 확인 필요(NOT_VERIFIED) | 중간~큼 |
 
@@ -167,18 +167,18 @@ Dev AI `#3182f6` 대비 옵션(확정 아님): A 현행 유지+큰 글씨 규칙
 
 | 영역 | 책임 | 증거 방식 |
 |---|---|---|
-| Skill(oh-my-ai Design, RPL-444) | 작성 규칙·체크리스트 안내, 새 계약(Theme·react-ui) 반영 | 문서 |
+| Skill(oh-my-ai Design) | 작성 규칙·체크리스트 안내, 새 계약(Theme·react-ui) 반영 | 문서 |
 | React UI | 구현·접근성·상태 | 컴포넌트 테스트 |
 | Theme | 변수 값 매핑 | 매핑표 |
 | Validator·CI | **객관 검증**: ① 토큰 drift ② 접근성(대비·포커스) ③ 컴포넌트 계약 | 자동 |
 | Visual Review | 인상·밀도·톤 | 사람 + 스크린샷 |
 
-원칙: 객관 검증을 먼저 자동화하고, **미적 판단은 CI 강제 대상이 아니다.** **새 Hook·Gate·플랫폼을 만들지 않는다.** 기존 `design-system` 게이트 스크립트(`verification/check.py` 등, RPL-507)와 `shoot.js`를 제품 렌더에 확장하는 쪽이 새 도구보다 싸다.
+원칙: 객관 검증을 먼저 자동화하고, **미적 판단은 CI 강제 대상이 아니다.** **새 Hook·Gate·플랫폼을 만들지 않는다.** 기존 `design-system` 게이트 스크립트(`verification/check.py` 등)와 `shoot.js`를 제품 렌더에 확장하는 쪽이 새 도구보다 싸다.
 
-### RPL-454가 막힌 이유와 제품 CI 연결안
+### 제품 값 차이 검사가 막힌 이유와 제품 CI 연결안
 - 확인된 사실: 제품 대상 토큰 Drift 검사기는 어느 저장소에서도 찾지 못했다. design-system README는 "정본 대비 Drift 검사: 없음(계획)"이다. 기존 대조(`check.py`)는 정본 자기 회귀이지 제품 비교가 아니다. (DIAG.md 조사 근거)
 - 구조적 선행 조건 부족: 제품 `globals.css`를 정본 값과 비교하려면 ① 정본→제품 변수 매핑 계약(semantic↔shadcn 이름)과 ② 기대값 맵이 필요한데 둘 다 없다. 이것이 **차단 원인의 근거 있는 추정**이다.
-- Jira 본문의 실제 차단 사유: **UNKNOWN**(읽지 않음). 확인 방법: RPL-454 코멘트·링크 읽기(`getJiraIssue`, 읽기 전용).
+- 업무 기록 본문의 실제 차단 사유: **UNKNOWN**(읽지 않음).
 - 제품 CI 연결안(제안): ① 정본에서 기대값 맵(JSON) 생성 → ② 제품 CI에 `design:drift` 스텝 1개(변수 이름·값·헤더 버전 비교) → ③ 접근성은 기존 대비 테스트(Carelog `contrast.test.ts` 형태)를 세 제품에 맞춤. 시각 스냅샷 비교는 이번 범위가 아니다(선택).
 
 ## 10. 필수 · 선택 · 하지 않을 것
@@ -187,7 +187,7 @@ Dev AI `#3182f6` 대비 옵션(확정 아님): A 현행 유지+큰 글씨 규칙
 |---|---|
 | **필수 구현** | 사본 차이표 정리 · 토큰 연결 계약(Theme 매핑표) · Drift 검사(A안) · react-ui Button(근거표 있는 것부터) · 제품의 공통 패키지 소비 전환 · Dev AI 브랜드 정본·대비 결정 |
 | **선택적 개선** | Badge·Input 추가 · 로딩·오류·빈 상태 공통 패턴 · Radix(Dialog 필요 시) · 접근성 CI · 시각 스냅샷 · 다크 테마 전 토큰 · 차트 색 규칙 · Finance 데스크톱 표 밀도 |
-| **과설계(하지 않을 것)** | shadcn 전체 일괄 설치 · Style Dictionary 등 신규 도구(필요성 입증 전) · 새 Hook·Gate·플랫폼 · 미적 판단의 CI 강제 · 제품별 예외 컴포넌트 복사 · Dev AI V0.1(RPL-519) 범위 확대·지연 · 모바일 카드 일괄 통일 · 브랜드 색 교체 |
+| **과설계(하지 않을 것)** | shadcn 전체 일괄 설치 · Style Dictionary 등 신규 도구(필요성 입증 전) · 새 Hook·Gate·플랫폼 · 미적 판단의 CI 강제 · 제품별 예외 컴포넌트 복사 · Dev AI V0.1 범위 확대·지연 · 모바일 카드 일괄 통일 · 브랜드 색 교체 |
 
 내부 계획은 공개본에서 분리했다.
 
@@ -205,8 +205,8 @@ Dev AI `#3182f6` 대비 옵션(확정 아님): A 현행 유지+큰 글씨 규칙
 | 6 제품 FE | PARTIAL — Finance·Carelog dev만 소비 | 사본 0 |
 | 지원: RPF | UNKNOWN | 세 제품 공통 출발점 |
 | 지원: Design Skill | DONE | 새 계약 반영 |
-| 지원: QA·CI 게이트 | PARTIAL — DS 저장소 안만(RPL-507 완료) | 제품 CI 연결 |
-| 지원: QA·CI Drift | NOT_STARTED — RPL-454 BLOCKED | 제품 Drift 검사 |
+| 지원: QA·CI 게이트 | PARTIAL — DS 저장소 안만(완료) | 제품 CI 연결 |
+| 지원: QA·CI Drift | NOT_STARTED — BLOCKED | 제품 Drift 검사 |
 
 ## 12~13. 내부 계획(공개본에서 분리)
 
@@ -225,7 +225,7 @@ Dev AI `#3182f6` 대비 옵션(확정 아님): A 현행 유지+큰 글씨 규칙
 ## 15. 한계·UNKNOWN·NOT_RUN
 
 - 실제 값은 `origin/dev`를 git show로 읽었다. 제품 앱 실행·현행 화면 렌더 비교: **NOT_RUN**.
-- Jira 본문(RPL-454 차단 사유·RPL-468 등), Confluence 4개 페이지 현재 내용: **UNKNOWN**(읽지 않음).
+- 업무 기록 본문(값 차이 검사의 차단 사유 등), Confluence 4개 페이지 현재 내용: **UNKNOWN**(읽지 않음).
 - react-product-foundation 현재 상태: **UNKNOWN**. DTCG 2025.10 Resolver·Style Dictionary 지원 범위: **NOT_VERIFIED**.
 - 시안의 모든 [예시]·[제안]은 확정이 아니며 독립 검수를 받지 않았다.
 - Jira·Confluence·Git 쓰기, 배포: **하지 않았다.**

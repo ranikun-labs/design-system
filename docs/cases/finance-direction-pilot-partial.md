@@ -28,4 +28,4 @@
 - 제품 계약(링크): finance-harness-fe `docs/nav-map.md`·`docs/product-policy.md`(기준 `5a1b65b`), finance-harness-docs `service-policy/finance-product-policy.md`(기준 `8d0a951`).
 - Before/After: 시안 파일은 저장소 밖 보존 ZIP(`finance-direction-pilot-v051.zip`, 시안 index.html sha256 `be06aedd…f762`). 저장소 캡처는 NOT_RUN.
 - 승격 조건: Carelog Pilot에서 같은 절차 효과(계약 대조·대표 화면 선택·재작업 감소)가 재현되면 Pattern 후보로 제안.
-- Jira·Git HEAD·원본 링크: RPL-146, RPL-444(Direction 모드 범위), RPL-298(실제 데이터). design-system 기준 `82fd3c0`.
+- Git HEAD·원본 링크: design-system 기준 `82fd3c0`. Direction 모드 범위와 실제 데이터 작업은 내부 기록에 있다.

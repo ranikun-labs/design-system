@@ -26,7 +26,7 @@
 | 사례 | 비규범 사례 6건 | `docs/cases/README.md` |
 | 참조 | 캔버스 v1.1 컴포넌트 12종 README(Badge, BottomSheet, Button, Card, Choice, Field, InfoRow, ListItem, Modal, Navigation, Notice, StateViews) — 아직 05로 미통합(FD-1) | `reference/canvas-v1.1/`, `products.md:50` |
 | 시안 | `preview/tokens.css`·`ds.css`·`screens/*.html` 23개(Finance·Carelog만) | `verification/check.py:38-44` |
-| 검증 | `verification/run-gate.sh` = check.py + qa_static.py + interaction-test.js, CI `design-gate.yml`(RPL-507) | `.github/workflows/design-gate.yml:1-6` |
+| 검증 | `verification/run-gate.sh` = check.py + qa_static.py + interaction-test.js, CI `design-gate.yml` | `.github/workflows/design-gate.yml:1-6` |
 | 패키지 | `packages/react-ui` 0.1.0, fixtures 2개(소비자·React 불일치 회귀), `scripts/verify-pack.mjs`·`rehearse-publish.mjs` | `package.json:10-20` |
 | 파일럿 | `pilots/rpl-445/round-2`(Finance 빈 화면 장식) | 트리 |
 | 제품 적용표 | `products.md` | 아래 |
@@ -62,14 +62,14 @@ react-ui가 내보내는 것 (`packages/react-ui/src/index.ts:1-14`)
 
 ## 2. 검증 도구 지원 현황
 
-검색 경로: design-system origin/main 전체(사본), RPF origin/main 전체, oh-my-ai origin/master `scripts/`·`skills/design`. 검색어: pixelmatch, toHaveScreenshot, toMatchSnapshot, reg-suit, chromatic, percy, backstop, stylelint, axe-core, drift, RPL-454. 제품 FE(oh-my-ai-fe)는 CODE.md 결과 인용.
+검색 경로: design-system origin/main 전체(사본), RPF origin/main 전체, oh-my-ai origin/master `scripts/`·`skills/design`. 검색어: pixelmatch, toHaveScreenshot, toMatchSnapshot, reg-suit, chromatic, percy, backstop, stylelint, axe-core, drift, 값 차이 검사의 업무 번호. 제품 FE(oh-my-ai-fe)는 CODE.md 결과 인용.
 
 | 도구 | 판정 | 근거·호출·범위 |
 |---|---|---|
 | 스크린샷 **비교**(시각 회귀) | **부분(PARTIAL)** | `preview/shoot.js:1` — 캡처+넘침+대비+작은 대상 측정만 하고 **기준 이미지 비교 없음**. `images/compare-*.png`는 사람이 보는 나란히 놓은 그림. 비교 라이브러리는 검색 경로에서 0건. 제품 FE: UNKNOWN(CODE.md "디자인 검수 체계") |
 | 직접값(색·크기) lint | **있음(EXISTS), 범위 한정** | `verification/check.py:3-8,736-771` task3. `preview/ds.css`와 시안 inline style만 스캔, `literal-exceptions.json` 대조. 이번 실행 142건(예외 97·부채 45·미등록 0). **제품 CSS(예: beta-landing.css 직접값 ~101줄)는 대상 아님** |
 | 대비 자동 검사 | **있음, 범위 한정** | (a) 토큰 대비 행렬 `check.py:575-648` → `verification/contrast-matrix.md`, 예외 `contrast-exceptions.json`(WARN 1건 carelog-b 4.46). (b) 렌더 대비 `preview/shoot.js:4-6`(시안만). 제품 화면 대상 없음. Carelog는 제품 측 자체 실측 보고만 인용 (`products.md:17`) |
-| 토큰 Drift 검사(RPL-454) | **없음(NOT FOUND, 검색 경로 내)** | `README.md:66` "이 정본 대비 Drift 검사: 없음(계획)", `products.md:8`. RPL-454는 main에 문자열 0건, 비규범 브랜치 `claude/astra-design-review:review/astra-2026-12-11/harness/handoff/devai-design-enforcement.md:20,35` "관련 PR 없음, UNKNOWN". 있는 것: v1.0.0 기준선 대조(`check.py:1009-1014`, `verification/tokens-baseline.json`)는 **정본 자기 회귀**이지 제품 Drift가 아님. carelog-fe 복사본 Drift 시험은 Finance 복사본 대비일 뿐 (`README.md:67-68`) |
+| 토큰 Drift 검사 | **없음(NOT FOUND, 검색 경로 내)** | `README.md:66` "이 정본 대비 Drift 검사: 없음(계획)", `products.md:8`. 해당 업무 번호는 main에 문자열 0건, 비규범 브랜치 `claude/astra-design-review:review/astra-2026-12-11/harness/handoff/devai-design-enforcement.md:20,35` "관련 PR 없음, UNKNOWN". 있는 것: v1.0.0 기준선 대조(`check.py:1009-1014`, `verification/tokens-baseline.json`)는 **정본 자기 회귀**이지 제품 Drift가 아님. carelog-fe 복사본 Drift 시험은 Finance 복사본 대비일 뿐 (`README.md:67-68`) |
 | 기타 | 있음 | qa_static.py(06 체크리스트 정적), interaction-test.js(playwright, 시안 상호작용), 금지어 task4, 계약 문자열 48개, oh-my-ai `scripts/design-evidence-check.mjs`(근거 파일·sha256·DS 버전 표기, 경고 전용·항상 exit 0, `:1-11`) |
 
 ## 3. 기존 규범 커버리지
@@ -82,8 +82,8 @@ react-ui가 내보내는 것 (`packages/react-ui/src/index.ts:1-14`)
 | 제품별 Art Direction 자유도 | 부분 | 제품 Host·계약 우선 `docs/02-foundation.md:136`, 장식은 지정 화면만 `docs/rules/decoration.md:18-23,48`, 등급 "자유" 정의 `docs/rules/README.md:21` | 무엇이 공통 고정이고 무엇이 제품 자유인지(팔레트·Hero·일러스트·톤) 표 없음. Dev AI 방향 연구는 비규범 브랜치만 |
 | 문서·내비게이션 패턴 | 부분 | Navigation(앱 하단 탭) `reference/canvas-v1.1/components/Navigation/README.md:1-12`, 구간 권고 `docs/02-foundation.md:136`, 랜딩 틀 1024/글 열 720 `docs/rules/responsive-layout.md:16` | **가이드·문서형 페이지 목차/앵커/탭 패턴 없음** |
 | 기능 상태(준비 중·비활성·출시 예정) | 부분 | Disabled 모양·이유 텍스트 `docs/02-foundation.md:111`, `docs/05-specs.md:21`, 활성 행동에 Disabled 모양 금지 W7 `docs/rules/wide-layout.md:22`, 빈 화면 틀 `docs/rules/ux-writing.md:27-35`, StateViews(Empty/Loading/Error) | **"준비 중/출시 예정" 기능의 노출 정책(숨김 vs 1회 표기, 비활성 폼 노출 금지 등) 없음** |
-| Disabled 가독성(RPL-291) | 부분 / RPL-291 문자열 NOT FOUND | 토큰 `text.disabled`, 대비 행렬 대상, "비활성 버튼은 이유가 화면 텍스트로" `docs/rules/save-outcome-and-next-action.md:88`. W7 대비 검사 NOT_RUN `docs/rules/wide-layout.md:24` | RPL-291은 design-system 전 브랜치·oh-my-ai `.md`에서 0건(커밋 메시지 포함). 규칙화 여부 UNKNOWN |
-| 반응형(RPL-266) | 있음(정식) | `docs/rules/responsive-layout.md` R1~R5, R2·R3 랜딩 `:15-16`, Jira RPL-266 `:3` | 목록·폼 틀·틀 컴포넌트(PageFrame 등)는 §3 계획(비규범) `:37` |
+| Disabled 가독성 | 부분 / 업무 번호 문자열 NOT FOUND | 토큰 `text.disabled`, 대비 행렬 대상, "비활성 버튼은 이유가 화면 텍스트로" `docs/rules/save-outcome-and-next-action.md:88`. W7 대비 검사 NOT_RUN `docs/rules/wide-layout.md:24` | 업무 번호는 design-system 전 브랜치·oh-my-ai `.md`에서 0건(커밋 메시지 포함). 규칙화 여부 UNKNOWN |
+| 반응형 | 있음(정식) | `docs/rules/responsive-layout.md` R1~R5, R2·R3 랜딩 `:15-16` | 목록·폼 틀·틀 컴포넌트(PageFrame 등)는 §3 계획(비규범) `:37` |
 
 추가로 바로 쓰이는 규범
 - 해요체 일관 `docs/04-guidelines.md:19,31`, `docs/rules/ux-writing.md:20`.
@@ -151,10 +151,10 @@ Owner 게이트 위치
 ## 7. V2 계획에 주는 시사점 (진단에서 나온 것만)
 1. 규범 확장 대상(2): Display/Hero 타입 역할, 랜딩 CTA 반복 규칙, 준비 중·출시 예정 노출 정책, 문서형 목차 패턴, 보조글 비율·카드 밀도 기준, 공통 vs 제품 AD 경계표.
 2. 배선(4): react-ui에 토큰 CSS + Button/Badge, shadcn 변수 ↔ Foundation 토큰 매핑 규약, Dev AI 브랜드 토큰 파일과 products.md 등재.
-3. 검수(5): 기존 check.py task2·task3·shoot.js를 **제품 렌더/CSS 대상으로 넓히는** 것이 최소 비용. 새 플랫폼보다 재사용 우선. RPL-454 범위 확인 필요.
+3. 검수(5): 기존 check.py task2·task3·shoot.js를 **제품 렌더/CSS 대상으로 넓히는** 것이 최소 비용. 새 플랫폼보다 재사용 우선. 값 차이 검사의 범위 확인 필요.
 4. 문서 정합: react-ui 게시 상태 4곳(README·CHANGELOG·PUBLISHING·products.md, RPF AI_START_HERE) 불일치 — 후속 티켓 후보.
 
 ## 미확인
-- RPL-291·RPL-454 Jira 본문: 조회 안 함(UNKNOWN).
+- 비활성 대비·값 차이 검사의 업무 기록 본문: 조회 안 함(UNKNOWN).
 - run-gate.sh 전체(playwright): NOT_RUN. 제품 FE 재렌더: NOT_RUN(감사 결과 재사용).
 - react-ui 0.1.0 현재 레지스트리 존재: UNKNOWN(PUBLISHING 기준).

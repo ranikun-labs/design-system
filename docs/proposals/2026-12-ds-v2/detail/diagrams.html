@@ -146,7 +146,7 @@ nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <div class="layer" role="listitem">
         <div class="no">L1</div>
         <div><span class="nm">철학·품질 기준</span><div class="tag"><span class="chip c-acc">공통</span><span class="chip c-ok">기존 계약</span></div></div>
-        <div><span class="k">책임 · 정본</span>Apple×Toss 품질 기준, 기본 차분(B)+핵심 강조(C), 복제 금지<br><span class="muted small">Confluence 51347457 · docs/02 §10 · docs/04 §1</span></div>
+        <div><span class="k">책임 · 정본</span>Apple×Toss 품질 기준, 기본 차분(B)+핵심 강조(C), 복제 금지<br><span class="muted small">내부 제품 철학 문서 · docs/02 §10 · docs/04 §1</span></div>
         <div><span class="k">승인 · 소비</span>Owner · 읽기만</div>
       </div>
       <div class="dep">↓ 순응</div>
@@ -188,7 +188,7 @@ nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <aside class="support" aria-label="지원체계">
       <h3>지원체계 (계층 밖에서 돕는다)</h3>
       <div class="sbox"><b>RPF (react-product-foundation)</b>신규 제품 출발점. 패키지 소비·Theme 초기화·CI 골격<div class="rd">L2~L4를 소비하도록 안내</div></div>
-      <div class="sbox"><b>Design Skill (RPL-444)</b>정본 조회 경로·체크리스트 안내<div class="rd">규범은 복사 금지, 가리키기만</div></div>
+      <div class="sbox"><b>Design Skill</b>정본 조회 경로·체크리스트 안내<div class="rd">규범은 복사 금지, 가리키기만</div></div>
       <div class="sbox"><b>Validator</b>객관 검증: 토큰 해시·대비·포커스·금지 패턴<div class="rd">L2·L3 값을 읽음 · 미적 판단 안 함</div></div>
       <div class="sbox"><b>Design Gate / Review</b>자동 게이트 + 독립 Reviewer + Visual Review<div class="rd">자동 PASS ≠ 품질 PASS</div></div>
     </aside>
@@ -258,13 +258,13 @@ nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <h2 id="h3a">3. Design Skill · Validator · CI · Visual Review — 책임과 실행 흐름</h2>
   <p class="lead">객관 규칙은 자동으로, 인상·의미는 사람이. 새 Hook·Gate·플랫폼은 근거가 생길 때만 만든다.</p>
   <div class="lanes">
-    <div class="lane"><span class="n">1</span><h3>Design Skill</h3><span class="chip c-plain">oh-my-ai · RPL-444</span>
+    <div class="lane"><span class="n">1</span><h3>Design Skill</h3><span class="chip c-plain">oh-my-ai</span>
       <ul><li>정본 조회 경로 안내</li><li>체크리스트 호출</li></ul><div class="no">하지 않음: 규범 복사, 코드 강제</div></div>
     <div class="lane"><span class="n">2</span><h3>작성 (제품 FE / react-ui)</h3><span class="chip c-plain">Writer</span>
       <ul><li>Theme import, 컴포넌트 소비</li><li>접근성·상태는 react-ui가 보장</li></ul><div class="no">하지 않음: 리터럴 색, 사본 복사</div></div>
     <div class="lane"><span class="n">3</span><h3>Validator</h3><span class="chip c-acc">design-system verification/</span>
       <ul><li>토큰 해시·대비·리터럴(T1)·D1-a·b·c</li><li>제품 입력은 제품 적용 때</li></ul><div class="no">하지 않음: 미적 판단</div></div>
-    <div class="lane"><span class="n">4</span><h3>CI Gate</h3><span class="chip c-acc">design-gate.yml · RPL-507</span>
+    <div class="lane"><span class="n">4</span><h3>CI Gate</h3><span class="chip c-acc">design-gate.yml</span>
       <ul><li>자동 항목 FAIL이면 차단</li><li>결과 파일 없으면 FAIL(MISSING)</li></ul><div class="no">경고 항목은 먼저 경고만</div></div>
     <div class="lane"><span class="n">5</span><h3>독립 Reviewer</h3><span class="chip c-seam">사람 / 독립 AI</span>
       <ul><li>의미 판정(배지·아이콘·카드 필요성)</li><li>게이트 변경 검수 끝까지</li></ul><div class="no">자기 점검은 독립 검수가 아님</div></div>
@@ -278,7 +278,7 @@ nav.toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
   <div class="split2">
     <div class="chk"><b>해시(tokens-baseline) ≠ 제품 값 비교</b><br>해시 = 정본이 의도 없이 바뀌지 않았나(제품 소스 안 봄). 제품 값 비교 = 제품 CSS가 정본 파생값과 같나. 생성기 도입 후엔 “생성물 해시 + import 무수정”으로 단순화.</div>
-    <div class="chk"><b>RPL-454 — 두 차단 분리</b><br><span class="chip c-risk">권한</span> 제품 저장소 쓰기=제품 세션 승인 · <span class="chip c-new">기술</span> Theme 매핑 계약 부재, 해시 기준 재정의 필요. 하나가 풀려도 다른 하나가 남는다.</div>
+    <div class="chk"><b>제품 값 차이 검사 — 두 차단 분리</b><br><span class="chip c-risk">권한</span> 제품 저장소 쓰기=제품 세션 승인 · <span class="chip c-new">기술</span> Theme 매핑 계약 부재, 해시 기준 재정의 필요. 하나가 풀려도 다른 하나가 남는다.</div>
   </div>
   <div class="eq">자동 PASS ≠ 디자인 품질 PASS</div>
 </section>

@@ -1,7 +1,7 @@
 # Design System — Content System(텍스트·콘텐츠 설계 체계) 보강 설계
 
 > **상태: 검토 대기 초안(설계 보강).** 구현·계약 발효·병합·게시 아님. Git·Jira·Confluence에 쓰지 않았다. 작성일 2026-12-17.
-> 이 문서는 `ds-detail/detailed-design.md`(상세 설계)에 **더하는** 문서다. 그 문서를 다시 쓰지 않는다. D1~D7은 확정하지 않는다. Dev AI V0.1(RPL-519) 일정·기능 범위는 바꾸지 않는다.
+> 이 문서는 `ds-detail/detailed-design.md`(상세 설계)에 **더하는** 문서다. 그 문서를 다시 쓰지 않는다. D1~D7은 확정하지 않는다. Dev AI V0.1 일정·기능 범위는 바꾸지 않는다.
 > 근거 표기: **[실제]** 저장소에서 읽은 값 · **[계산/추정]** 이 세션 값 · **UNKNOWN/NOT_RUN** 확인 못함.
 > 분류 태그(절마다 붙임): **[정본 후보]** 기존 정본과 충돌 없이 승격 가능한 내용 · **[제안]** 근거 있는 제안, 승인 필요 · **[결정 필요]** Owner 결정 없이는 확정 불가 · **[기존 계약]** 이미 정본에 있음(재사용).
 > 정본 기준점: design-system `docs/rules/ux-writing.md`·`date-display.md`·`responsive-layout.md`·`save-outcome-and-next-action.md`(읽기 전용 열람), Dev AI 실제 문구는 omai-bplus `origin/dev` `ce6d089`(`git show`로 열람).
@@ -422,14 +422,14 @@
 - 자동 PASS는 "객관 조건이 맞다"일 뿐 **콘텐츠 품질 PASS가 아니다.** 보고서에 두 줄로 분리해 적는다(자동 PASS / 콘텐츠 품질 PASS=Reviewer).
 - 경고는 병합을 막지 않는다. **경고로 시작**하고, 오탐률을 보고 차단 승격 기준을 정한다(제품 CI 검사와 같은 방식, **결정 필요 CT5**).
 - 고정 글자 수는 **경고(B)** 에만 쓴다. 차단(A)은 렌더 결과로만 한다.
-- 새 검사 도구 도입 전 기존 `verification/`·`design-gate.yml`·RPL-232(접근성 CI) 재사용 가능성부터 본다. 신규 검사기는 필요가 입증된 항목부터 1개씩.
+- 새 검사 도구 도입 전 기존 `verification/`·`design-gate.yml`·접근성 CI 재사용 가능성부터 본다. 신규 검사기는 필요가 입증된 항목부터 1개씩.
 
 ### 12.2 연결 지점(기존 체계에)
 | 기존 | Content Review 연결 |
 |---|---|
-| Design Skill(RPL-444) | "글을 만들거나 고칠 때 읽을 정본" 경로에 `ux-writing`·`date-display`·본 문서를 **가리키기만**(복사 금지) |
-| Validator(`verification/`) | 층 A 항목을 경고 모드 스텝으로 추가(제품 CI 연결은 RPL-454 선행조건과 같음) |
-| `design-gate.yml`(RPL-507) | 층 A만. 층 B는 PR 코멘트·요약 |
+| Design Skill | "글을 만들거나 고칠 때 읽을 정본" 경로에 `ux-writing`·`date-display`·본 문서를 **가리키기만**(복사 금지) |
+| Validator(`verification/`) | 층 A 항목을 경고 모드 스텝으로 추가(제품 CI 연결은 제품 값 차이 검사의 선행조건과 같음) |
+| `design-gate.yml` | 층 A만. 층 B는 PR 코멘트·요약 |
 | 독립 Reviewer | 층 C. 검수 요청에 §14 체크리스트와 "자동 PASS와 품질 PASS 분리" 명시 |
 | 보호 규칙 변경 | Content 규칙이 게이트 데이터(금지어 허용 목록 등)를 바꾸면 **게이트 변경**으로 독립 검수를 끝까지 반복(기존 `CLAUDE.md` 위험도 기준) |
 

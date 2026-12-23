@@ -109,7 +109,7 @@
   --type-label-size: 12px;
   --type-label-lh: 17px;
 
-  /* [CARELOG] 간격 — RPL-56 번호 이름 유지 (재배열 금지) */
+  /* [CARELOG] 간격 — 번호 이름 유지 (재배열 금지) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -126,7 +126,7 @@
   --status-rail-neutral: var(--border);
 
   /*
-   * [CARELOG] RPL-56 호환 별칭 — 화면 파일이 아직 쓰는 이름. 값은 Foundation으로 흐른다.
+   * [CARELOG] 호환 별칭 — 화면 파일이 아직 쓰는 이름. 값은 Foundation으로 흐른다.
    * 화면 PR이 Foundation 이름으로 옮기고 PR-10에서 삭제한다(종료 조건: grep 0건).
    */
   --bg-page: var(--page);
@@ -194,7 +194,7 @@
   --popover-foreground: #f2f4f6;
 
   /*
-   * Teal strong(Dark) #3cb7ab 위 글자. Owner 확정(2026-12-09, RPL-63): #0b1220.
+   * Teal strong(Dark) #3cb7ab 위 글자. Owner 확정(2026-12-09): #0b1220.
    * #3cb7ab 위 7.63:1(contrast.test.ts가 4.5 이상을 고정). #007974 위에는 사용 금지(3.55:1),
    * 흰 글자 금지(#ffffff on #3cb7ab = 2.46:1). Dark 버튼 배경은 #3cb7ab이다.
    */
@@ -293,7 +293,7 @@
   --color-danger-solid: var(--danger-solid);
   --color-on-danger-solid: var(--on-danger-solid);
 
-  /* [CARELOG] RPL-56 호환 이름 (PR-10에서 삭제) */
+  /* [CARELOG] 호환 이름 (PR-10에서 삭제) */
   --color-surface: var(--bg-surface);
   --color-surface-overlay: var(--surface-overlay);
   --color-subtle: var(--bg-subtle);
@@ -366,7 +366,7 @@
 }
 
 /*
- * RPL-491: 요약 문구는 기본 크기에서 1줄 말줄임, 루트 글자 크기 확대 시(<html data-text-scaled>)
+ * 요약 문구는 기본 크기에서 1줄 말줄임, 루트 글자 크기 확대 시(<html data-text-scaled>)
  * 줄바꿈해 내용 손실을 막는다(WCAG 1.4.4). 트리거는 루트 font-size이며 폭이 아니다.
  */
 @utility summary-clamp {
@@ -382,7 +382,7 @@
 }
 
 /*
- * RPL-491: 글자가 커지면 시간 열(4.75rem)이 가로 폭을 먹어 본문 열이 링크 최소 터치 폭(44px*2)보다 좁아진다.
+ * 글자가 커지면 시간 열(4.75rem)이 가로 폭을 먹어 본문 열이 링크 최소 터치 폭(44px*2)보다 좁아진다.
  * 확대 시에만 시간 아래로 본문을 쌓아 조작 요소가 행 밖으로 밀려나지 않게 한다.
  */
 @utility agenda-row-stack {
@@ -662,7 +662,7 @@ dialog[data-motion='fade'][data-motion-state='exit']::backdrop {
   animation: event-saved-notice-fade 120ms ease-in reverse both;
 }
 
-/* 폼 안 저장 실패 안내(EventForm): 나타날 때만 opacity 200ms ease-out. 위치·스크롤 계약(RPL-258)을 바꾸지 않도록 이동은 없다. */
+/* 폼 안 저장 실패 안내(EventForm): 나타날 때만 opacity 200ms ease-out. 위치·스크롤 계약을 바꾸지 않도록 이동은 없다. */
 @keyframes event-form-notice-fade {
   from {
     opacity: 0;

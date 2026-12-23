@@ -20,4 +20,4 @@
 - 제외 조건: 잘리면 판단이 달라지는 금액·상태 정보. 이런 정보는 잘리면 안 되므로 별도 처리한다.
 - Before/After: NOT_RUN (구현 전).
 - 승격 조건: Carelog에 구현하고 375·480·768 폭과 200% 확대에서 E2E가 PASS하면 Use Case로 갱신한다.
-- Jira·Git HEAD·원본 링크: RPL-491 / carelog-fe#90 (UNVERIFIED)
+- Git HEAD·원본 링크: carelog-fe#90 (UNVERIFIED)

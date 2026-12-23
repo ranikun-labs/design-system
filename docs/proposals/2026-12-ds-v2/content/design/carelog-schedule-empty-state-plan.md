@@ -14,7 +14,7 @@
 - 적용 기준: StateView kind `empty`, 액션은 `href`와 `render`(라우터 Link), 화면에서 직접 import. 토큰 값은 바꾸지 않고 새 전역 변수도 넣지 않는다. 높이는 §6의 `min-h-(--control-h)`가 맡는다.
 - 완료 조건: 전후 비교 320·390·1440, 기능(href·키보드 포커스), 반응형(글자 200% 확대와 실제 브라우저 확대를 구분), E2E `customer-lifecycle`.
 - UNKNOWN: 포커스 테스트 `CustomerDetailRecovery.integration.test.tsx`가 다른 작업과 겹쳐 돌 때 1회 간헐 실패. 그 파일만 5회, 전체 재실행은 0.1.0·0.3.0 각각 통과(985건)로 기록돼 있으나, 횟수는 기록 불일치로 확인 불가(15행 2회, 229행 1회). 0.1.0에서도 재현되지 않아 0.3.0 영향 여부를 확정할 수 없다. 원인 UNKNOWN. "부하 때문으로 보임"은 추정이다.
-- 실제 화면 적용, 제품 수락, RPL-576 완료는 아직 아니다.
+- 실제 화면 적용, 제품 수락, 상위 작업 완료는 아직 아니다.
 - 시안 상태: 반려본(4+3)은 `content/mockups-v2/regression/carelog-schedule-rejected.html`에 회귀 사례로 보존. 수정 과정과 측정은 `content/mockups-v2/RESULTS.md` 14절.
 
 ## 1. 결론
@@ -77,7 +77,7 @@
 | 액션 강조 | A strong, B subtle | `action`은 항상 primary. `secondaryAction`은 `action`이 유효할 때만 그려진다 | **B는 subtle 단독으로 못 그린다.** `SchedulePage.tsx:418` 주석 "고객 0명 CTA만 Strong 1" 규칙과 맞물림 → 제품 결정 1 |
 | 링크 | `Link` (href·중클릭·새 탭 보존) | `href` 또는 `render`로 제품 `Link` 전달 | `render`로 `Link`를 넘기면 현재 동작 유지(확인: 0.3.0 render 지원) |
 | aria-label·data 속성 | `aria-label`, `data-schedule-first-customer-cta` 있음 | `render` 안에서 직접 붙인다 | `data-*`·`aria-label` 유지 가능. e2e `customer-lifecycle.spec.ts:215~217`의 `href` 검사도 유지 가능 |
-| 높이 | `min-h-(--control-h)` (`SchedulePage.test.tsx:278` 클래스 검사) | 액션 높이는 고정 높이 변수(`h-[var(--layout-control-height,44px)]`) | 그대로 쓰면 클래스 기대값 1건이 실패하고, 영어 "Add first customer"가 폭 320·글자 200%에서 두 줄이 되어 위아래 16px씩 잘린다(예행). §6의 `h-auto min-h-(--control-h)`를 넣으면 둘 다 해결되고 버튼이 84px로 늘어난다(예행). Carelog 로컬 button 패치(RPL-56)와 충돌 가능 → 제품 결정 3 |
+| 높이 | `min-h-(--control-h)` (`SchedulePage.test.tsx:278` 클래스 검사) | 액션 높이는 고정 높이 변수(`h-[var(--layout-control-height,44px)]`) | 그대로 쓰면 클래스 기대값 1건이 실패하고, 영어 "Add first customer"가 폭 320·글자 200%에서 두 줄이 되어 위아래 16px씩 잘린다(예행). §6의 `h-auto min-h-(--control-h)`를 넣으면 둘 다 해결되고 버튼이 84px로 늘어난다(예행). Carelog 로컬 button 패치와 충돌 가능 → 제품 결정 3 |
 | 버튼 글자·크기 | 글자 15px, 줄 높이 24px, 폭 104px | 글자 14px, 줄 높이 21px, 폭 99px | 버튼이 조금 작아 보인다(폭은 예행, 제품 글꼴·폭 390 실측). §6 보완 뒤에도 남는 차이다 |
 | 설명과 버튼 간격 | `mt-2` 있음, 블록 높이 191px | `mt-2` 없음, 블록 높이 183px | 그대로 쓰면 간격이 20px에서 12px로 8px 좁아진다. §6처럼 `mt-2`를 덧붙이면 20px이 유지된다(예행) |
 | hover | 진한 브랜드색 | 투명도 90% | 그대로 쓰면 라이트의 글자 대비가 7.43에서 4.38로 떨어져 4.5:1에 못 미친다. §6의 `hover:bg-brand-deep hover:opacity-100`을 넣으면 7.43이 유지된다(예행). 누르는 순간의 색 변화는 0.3.0에 없어 차이로 남는다(코드 확인) |
@@ -174,7 +174,7 @@
 1. (DS) 0.3.0 게시 완료. integrity와 설치 확인 값을 인계한다(§4).
 2. (제품 담당) 결정 1~3 확정.
 3. (제품 담당) 의존성 변경 후 A만 교체, Vertical Slice 검증(§11).
-4. (DS) 결과 증거를 받아 Delta Closure 준비. RPL-576은 실제 적용·검증 전까지 열어 둔다.
+4. (DS) 결과 증거를 받아 Delta Closure 준비. 상위 작업은 실제 적용·검증 전까지 열어 둔다.
 
 ## 10. 전후 측정 계획 (실행 주체: 제품 담당, 전부 NOT_RUN)
 
@@ -240,7 +240,7 @@
 - 숨은 비용: react-ui 도입으로 번들 크기와 의존성이 늘어난다.
 - 숨은 비용: 공통 컴포넌트로 옮기면 액션 동작(링크 vs 버튼, 강조 규칙)을 제품이 떠안는다.
 - 숨은 비용: 현재 근거는 0.3.0 게시본의 저장소 밖 임시 사본 확인과 예행뿐이다. 제품 저장소 실행 전이다.
-- 알려진 한계: react-ui 0.3.0의 비활성 버튼 대비는 2.56이다(RPL-291). 이 CTA에 대한 직접 영향은 확인하지 않았다.
+- 알려진 한계: react-ui 0.3.0의 비활성 버튼 대비는 2.56이다. 이 CTA에 대한 직접 영향은 확인하지 않았다.
 
 ## 13. 미확인 (UNKNOWN 유지)
 

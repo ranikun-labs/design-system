@@ -72,7 +72,7 @@
 
 ### 1.10 react-ui 적용 현황 (제품 origin/dev 1dece25, PR 47 확인 2026-12-22)
 
-- origin/dev에는 react-ui가 없다. 열린 PR 47(RPL-148, base `6d7fce4`, HEAD `c093f7c`, CI verify 성공, 리뷰 0건)이 0.2.0을 적용하려 한다.
+- origin/dev에는 react-ui가 없다. 열린 PR 47(base `6d7fce4`, HEAD `c093f7c`, CI verify 성공, 리뷰 0건)이 0.2.0을 적용하려 한다.
 - 방향: 새 PR을 만들지 않고 PR 47을 0.3.0으로 올린 뒤 병합한다(추천, 최종 결정은 제품 담당). 바꿀 곳은 3개(`package.json:36`, `pnpm-workspace.yaml:5`, `pnpm-lock.yaml`)이고 화면 코드는 바꾸지 않는다. integrity 값(react-ui 0.3.0 게시본)은 `content/design/carelog-schedule-empty-state-plan.md`의 게시 항목(63행)에 있다.
 - 확인됨: 임시 사본(c093f7c + 0.3.0)에서 설치·타입·테스트 889건·빌드·lint PASS. 정리한 형태의 `--frozen-lockfile` 설치, `format:check`, `verify:leakage`는 NOT_RUN.
 - 충돌: `AI_START_HERE.md:30`의 "공통 UI 패키지는 아직 없다"는 PR 47 병합 시 어긋난다. 같은 PR에서 고치는 것을 추천한다(제품 담당). DS 세션은 제품 문서를 고치지 않는다.
@@ -182,7 +182,7 @@
 
 ### 5.4 Carelog 빈 화면 StateView 전환
 - 확인(제품 origin/dev 읽기 수집, 2026-12-22): `SchedulePage.test.tsx:278`이 `toHaveClass('bg-primary','min-h-(--control-h)')`를 검사하고, `:256~270`이 링크 이름·href를 검사한다. StateView 액션은 고정 높이 변수를 써서 이 클래스 기대가 깨진다. `render`로 클래스를 덧붙이면 유지할 수 있다.
-- 확대 텍스트: 저장소 밖 예행에서 보완 없이는 영어 200%·폭 320의 CTA가 잘렸고, 적용안 §6의 보완 클래스로 해결됐다(2026-12-22, 제품 측정은 NOT_RUN). 로컬 button 패치(RPL-56)와 충돌 가능.
+- 확대 텍스트: 저장소 밖 예행에서 보완 없이는 영어 200%·폭 320의 CTA가 잘렸고, 적용안 §6의 보완 클래스로 해결됐다(2026-12-22, 제품 측정은 NOT_RUN). 로컬 button 패치와 충돌 가능.
 - 관련: `carelog-schedule-empty-state-plan.md` §8 조건과 같이 본다.
 - 관련: `carelog-schedule-empty-state-plan.md` §8 조건 1~3과 같이 본다.
 

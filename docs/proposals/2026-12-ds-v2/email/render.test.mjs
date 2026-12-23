@@ -215,7 +215,7 @@ test("긴 값 측정 케이스는 한 정의(long-cases.mjs)에서 만들고 서
   assert.equal(renderLongCases()["carelog-long-code-ko"], out["carelog-long-code-ko"], "같은 입력이면 같은 바이트");
 });
 
-// premium variant (RPL-592). 기본값(minimal)과 계약은 같고, 시각 층만 다르다.
+// premium variant. 기본값(minimal)과 계약은 같고, 시각 층만 다르다.
 test("variant 기본값은 minimal이고 명시한 minimal과 출력이 같다", () => {
   const base = { product: "finance", type: "verify", locale: "ko", vars: codeVars };
   const a = renderEmail(base);
@@ -243,7 +243,7 @@ test("premium: 제목·본문·plain text는 minimal과 같고 HTML 시각 층�
   }
 });
 
-// RPL-592 Visual Slot(색 띠·원형 글리프)은 Owner 불승인으로 제거했다. 그래픽 없이도 서비스명·제목 텍스트가 남는다.
+// Visual Slot(색 띠·원형 글리프)은 Owner 불승인으로 제거했다. 그래픽 없이도 서비스명·제목 텍스트가 남는다.
 test("premium: 그래픽이 없어도 서비스명과 제목이 텍스트로 남고 글리프 장식은 없다", () => {
   const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "테스터" }, options: { variant: "premium" } });
   assert.ok(!/aria-hidden="true">✦</.test(r.html), "글리프 장식 제거");
@@ -251,7 +251,7 @@ test("premium: 그래픽이 없어도 서비스명과 제목이 텍스트로 남
   assert.ok(r.html.includes("<h1"), "제목은 h1 텍스트");
 });
 
-// 계약 좁힘(RPL-592 개선): 이전 "premium에 img 0개"는 "artSrc가 없으면 img 0개"로 좁힌다. 이유: Owner가 그래픽 행을 승인한 범위다.
+// 계약 좁힘(개선): 이전 "premium에 img 0개"는 "artSrc가 없으면 img 0개"로 좁힌다. 이유: Owner가 그래픽 행을 승인한 범위다.
 test("premium: artSrc가 없으면 이미지·외부 자원·script가 없고, style 블록은 하나", () => {
   for (const type of ["verify", "welcome", "beta-invite"]) {
     const vars = type === "verify" ? codeVars : type === "welcome" ? { displayName: "테스터" } : { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" };
@@ -298,7 +298,7 @@ test("premium 제목: 끝 3어절을 nowrap으로 묶어 '오신 / 것을 환영
   assert.ok(!min.html.includes("오신 것을 환영해요</span>"), "minimal 제목 묶음은 기존 2어절 규칙을 유지");
 });
 
-// 숨은 문자 범위 확장 (RPL-592 후속). Default_Ignorable_Code_Point + 누락된 U+FFF9–FFFB를 거부한다.
+// 숨은 문자 범위 확장 (후속). Default_Ignorable_Code_Point + 누락된 U+FFF9–FFFB를 거부한다.
 test("숨은 문자 확장: U+061C·U+00AD·U+034F·U+3164·U+180E·U+FFF9–FFFB·태그 문자(U+E0001)를 거부한다", () => {
   const chars = ["\u061C", "\u00AD", "\u034F", "\u115F", "\u3164", "\u180E", "\uFFF9", "\uFFFB", "\u{E0001}", "\u{E0041}"];
   for (const ch of chars) {
@@ -324,7 +324,7 @@ test("숨은 문자 확장: 정상 한국어·영어 문구와 문장부호는 �
   assert.ok(en.text.includes("Please review"));
 });
 
-// 포트 제한 (RPL-592 후속). 기본 443만 허용한다. URL 파서가 :443을 정규화하므로 :443은 통과하고 그 밖의 포트는 거부한다.
+// 포트 제한 (후속). 기본 443만 허용한다. URL 파서가 :443을 정규화하므로 :443은 통과하고 그 밖의 포트는 거부한다.
 test("포트 제한: 443 이외의 명시 포트는 거부하고 기본 포트는 정규화해 허용한다", () => {
   for (const u of ["https://a.com:8443/x", "https://a.com:80/x", "https://a.com:444/", "https://a.com:0/"]) {
     assert.throws(() => validateHttpsUrl(u, "verifyUrl"), EmailTemplateError, u);
@@ -352,7 +352,7 @@ test("긴 토큰: 꼬리 2어절에 20자 넘는 단어가 있으면 nowrap으�
   assert.ok(meaningBreakHtml("인증번호는 다른 사람에게 알려주지 마세요.").includes('<span style="white-space:nowrap;">알려주지 마세요.</span>'), "일반 단어는 기존대로 묶는다");
 });
 
-// Variation Selector 정책 (RPL-592 후속). VS16(U+FE00–FE0F, 이모지 표시 선택자)은 허용하고,
+// Variation Selector 정책 (후속). VS16(U+FE00–FE0F, 이모지 표시 선택자)은 허용하고,
 // U+E0100–E01EF(VS17–256)는 숨은 데이터를 실을 수 있어 계속 거부한다.
 test("Variation Selector: 이모지 표시 선택자 U+FE0F가 든 displayName은 통과하고, U+E0101은 거부한다", () => {
   const r = renderEmail({ product: "carelog", type: "welcome", locale: "ko", vars: { displayName: "지은\u2764\uFE0F" } });
@@ -362,7 +362,7 @@ test("Variation Selector: 이모지 표시 선택자 U+FE0F가 든 displayName�
   assert.throws(() => validateLine("값\u{E0101}", "title", 80), EmailTemplateError);
 });
 
-// 선택자 운반 방지 (RPL-592 MINOR). 단일 선택자만 허용한다. 연속 선택자와 글자 없이 앞에 오는 선택자는
+// 선택자 운반 방지 (MINOR). 단일 선택자만 허용한다. 연속 선택자와 글자 없이 앞에 오는 선택자는
 // 문자당 여러 비트를 실을 수 있어 거부한다.
 test("선택자: 연속 선택자는 validateLine·URL·렌더 모두 거부한다", () => {
   const run = "\uFE00\uFE01\uFE0E\uFE0F".repeat(20);
@@ -383,7 +383,7 @@ test("선택자: 단일 선택자가 글자·기호 뒤에 붙은 정상 이모�
   }
 });
 
-// ---------- premium 그래픽 원본 artSrc (RPL-592 개선) ----------
+// ---------- premium 그래픽 원본 artSrc (개선) ----------
 // 허용: cid:<이름> 또는 허용 호스트의 https URL. 그 밖은 모두 거부한다. 오류 메시지에는 값을 넣지 않는다.
 const ART_OK_OPTS = { variant: "premium", artSrc: "cid:devai-verify" };
 test("artSrc 허용: cid 이름과 허용 호스트의 https URL", () => {
@@ -456,7 +456,7 @@ test("premium 그래픽 행: 외부 스크립트·이벤트 속성이 없다", (
   assert.ok(!/<script/i.test(r.html) && !/\son[a-z]+=/i.test(r.html));
 });
 
-// 긴 인증번호 경계(RPL-592 5차): 7자까지는 기본 크기, 8자부터 .rl-code-long. 모바일에서 넘치면 줄바꿈 대비(.rl-code-p white-space normal).
+// 긴 인증번호 경계(5차): 7자까지는 기본 크기, 8자부터 .rl-code-long. 모바일에서 넘치면 줄바꿈 대비(.rl-code-p white-space normal).
 test("premium 긴 코드 경계: 7자는 기본 크기, 8자부터 rl-code-long이고 모바일 줄바꿈 대비가 있다", () => {
   const render = (code) => renderEmail({ product: "finance", type: "verify", locale: "ko", vars: { method: "code", codeLength: code.length, code, expiresMinutes: 10 }, options: { variant: "premium" } }).html;
   assert.ok(!/class="rl-code rl-code-p rl-code-long"/.test(render("ABCDEFG")), "7자는 기본 크기");
@@ -473,7 +473,7 @@ test("다크 모드: 정보 행의 값(rl-line + rl-strong)은 라벨 색이 아
   assert.ok(iLine >= 0 && iStrong > iLine, "강조 규칙이 rl-line 규칙 뒤에 있어야 이긴다");
 });
 
-// RPL-592 실제 발송 전 보완: 이미지 차단 시 빈 색 배너가 남지 않도록 셀 배경·고정 높이를 두지 않는다.
+// 실제 발송 전 보완: 이미지 차단 시 빈 색 배너가 남지 않도록 셀 배경·고정 높이를 두지 않는다.
 test("차단 시 붕괴: 그래픽 셀은 bgcolor·배경색·고정 높이가 없고 img는 height 속성이 없다", () => {
   for (const product of PRODUCT_IDS) {
     const r = renderEmail({ product, type: "welcome", locale: "ko", vars: { displayName: "테스터" }, options: { variant: "premium", artSrc: `cid:${product}-welcome` } });
@@ -489,7 +489,7 @@ test("차단 시 붕괴: 그래픽 셀은 bgcolor·배경색·고정 높이가 �
   }
 });
 
-// RPL-592 실제 발송 전 보완: 베타 초대 본문의 '아래 …' 지시가 실제 버튼·Plain Text 링크와 맞아야 한다.
+// 실제 발송 전 보완: 베타 초대 본문의 '아래 …' 지시가 실제 버튼·Plain Text 링크와 맞아야 한다.
 test("베타 초대: HTML은 '아래 버튼'(ko)·'Use the button below'(en)을 쓰고, 버튼 라벨과 일치한다", () => {
   // 문장 꼬리는 nowrap span으로 감싸므로 태그를 걷어낸 본문으로 비교한다.
   const flat = (h) => h.replace(/<[^>]+>/g, "");

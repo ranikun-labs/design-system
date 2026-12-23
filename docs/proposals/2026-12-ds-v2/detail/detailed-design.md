@@ -2,7 +2,7 @@
 
 > **상태: 검토·승인 대기 초안.** 구현·게시 아님. Git·Jira·Confluence에 쓰지 않았고 배포도 하지 않았다. 작성일 2026-12-17.
 > V1(Foundation v1.1.8)을 폐기·재설계하는 문서가 아니다. V1 위에서 "철학 → 제품 코드" 사이의 끊긴 길을 잇는 설계다. 메이저 버전은 정하지 않는다.
-> 이름 주의: Confluence 54427649의 "Dev AI Design v2"는 Dev AI 화면 릴리즈 기록이다. 이 작업과 다르다.
+> 이름 주의: "Dev AI Design v2"라는 내부 기록은 Dev AI 화면 릴리즈 기록이다. 이 작업과 다르다.
 > 근거 표기: **[실제]** 저장소에서 읽은 값(`저장소@SHA:경로:줄`) · **[계산]** 이 세션 계산 · **[추정]** 간접 근거 · **UNKNOWN/NOT_RUN** 확인 못함.
 > 항목 분류 태그: **[기존 계약]**(이미 정본에 있음) · **[필수 구현]**(없으면 목표 불가) · **[시니어 제안]**(근거 있는 제안, 승인 필요) · **[제품 결정 필요]**(Owner/제품 세션 결정) · **[향후 seam]**(자리만 예약, 지금 구현 안 함) · **[과설계]**(지금 하지 않음).
 > 정본 기준점: design-system `feadbae`(main, Foundation v1.1.8), oh-my-ai-fe `origin/dev 53c744c`(기준 저장소 확인: `ranikun-labs/oh-my-ai-fe`에서 `53c744c` 존재 확인, Content System이 쓴 omai-bplus `ce6d089`는 같은 저장소에서 존재하며 `53c744c`의 3커밋 이전 조상. omai-bplus 자체는 접근 불가(HTTP 403)라 이름 변경 여부는 UNKNOWN, 추정 안 함), finance-harness-fe `origin/dev 8dd9d01`, carelog-fe `origin/dev 7bd2bac`, react-product-foundation `c0aa5db`.
@@ -16,14 +16,14 @@
   2. Token→Theme 연결은 **작은 CSS 생성 스크립트**(수작업 복사 제거, 생성물은 정본 저장소에 두고 해시 검사). Style Dictionary·Component Token은 필요 입증 전 [과설계].
   3. react-ui는 **P0 소비 계약**(Foundation 유틸리티 제공·Theme 적용·CSS import)을 먼저 닫고 나서 컴포넌트를 1개씩 늘린다. Dev AI가 Card를 못 쓰는 문제가 P0의 첫 증거다.
   4. Validator는 **객관 검증만** 자동 차단하고, 미적 판단은 사람·독립 Reviewer가 한다. 자동 PASS ≠ 디자인 품질 PASS.
-- **지금 가능 / 이번 변경 / 아직 안 되는 것**: 지금 가능 = Foundation 문서·토큰·DS 내부 게이트·Design Skill. 이번 변경 = 이 설계 문서와 구조도(제안). 아직 안 됨 = 제품 CI 값 비교(RPL-454 차단), Theme 생성, Dev AI 토큰, react-ui Button 등.
+- **지금 가능 / 이번 변경 / 아직 안 되는 것**: 지금 가능 = Foundation 문서·토큰·DS 내부 게이트·Design Skill. 이번 변경 = 이 설계 문서와 구조도(제안). 아직 안 됨 = 제품 CI 값 비교(차단), Theme 생성, Dev AI 토큰, react-ui Button 등.
 - **Owner 결정**: §15의 7개.
 
 ### 이번에 바로잡은 사실(이전 초안 정정 포함)
 
 | 항목 | 정정 후 | 근거 |
 |---|---|---|
-| 값 차이 검사(RPL-454) | 기술 선행조건은 **Theme 매핑 계약 부재**다 | tech-design §0 |
+| 값 차이 검사 | 기술 선행조건은 **Theme 매핑 계약 부재**다 | tech-design §0 |
 | Carelog 3px Status Rail | **금지가 아니라 허용 계약**(`docs/04-guidelines.md:71`, `tokens/foundation.tokens.json:904-909`, `docs/05-specs.md:11,140`) | 아래 §6 |
 | Finance 36px | 표 행 높이가 아니라 **작은 버튼 높이**(`size.control-small`, `foundation.tokens.json:924`) | |
 | Dev AI 파랑 vs 녹색 | 전역 `globals.css:21,39`는 파랑, 실제 라우트는 전부 `.beta-landing`(`AppRouter.tsx`)이라 **화면에서는 녹색**(`product-tokens.css:26,28`). 둘을 섞어 말하지 않는다 | §4.1 |
@@ -36,11 +36,11 @@
 | 항목 | 내용 | 태그 |
 |---|---|---|
 | 이름 | **Design System 통합 아키텍처 및 제품화 고도화** (V1 폐기·재설계 아님, 메이저 버전 미정) | [제품 결정 반영] |
-| 원칙 | 하나의 공통 디자인 철학 / 제품별 브랜드 정체성 / 하나의 공통 UI 구현 체계 / 독립적인 제품 경험 | [기존 계약: 51347457 §8] |
+| 원칙 | 하나의 공통 디자인 철학 / 제품별 브랜드 정체성 / 하나의 공통 UI 구현 체계 / 독립적인 제품 경험 | [기존 계약: 내부 제품 철학 문서] |
 | 품질 기준 | Apple×Toss 수준의 정제·위계·문구·접근성. **복제 금지.** 전문 서비스(Linear·Vercel·TradingView 등)는 **기능·정보구조 참고만**, 시각 스타일 채택 안 함 | [제품 결정 반영] |
 | Dev AI | **C안 Refined Identity 기본.** A에서 Forest Green·Deep Green+Lime·차분한 인상·브랜드 메시지를 계승. B에서 타이포·위계·여백·카드/테두리/그림자 최소·간결한 폼·목록·구분선을 흡수. 후보 팔레트(정본 아님): Primary `#216247` · Deep Green `#162E25` · Lime `#E0F4A5` · Paper `#FBFBF8` · Ink `#18221E` · Muted `#56635D`. **파랑 도입 금지** | [제품 결정 반영] |
 | Finance·Carelog | 브랜드 색(Finance `#1d64d8`, Carelog `#007974`) **재선정 금지.** 값 변경 없이 구조·소비만 정리 | [제품 결정 반영] |
-| Dev AI V0.1 | RPL-519 범위·일정 **불변.** 이 작업은 V0.1 범위를 넓히지도 지연시키지도 않는다 | [제품 결정 반영] |
+| Dev AI V0.1 | 범위·일정 **불변.** 이 작업은 V0.1 범위를 넓히지도 지연시키지도 않는다 | [제품 결정 반영] |
 | 방법 | 일괄 마이그레이션·출시 차단 금지. 근거가 쌓인 것부터 1개씩 | [시니어 제안] |
 
 **계산으로 확인한 후보 팔레트 대비 [계산]**
@@ -66,16 +66,16 @@
 
 | 계층 | 책임 | 정본 위치 | 의존 방향 | 변경 승인 | 소비 방식 | 공통/제품 독립 |
 |---|---|---|---|---|---|---|
-| **L1 철학·품질 기준** | 왜·무엇을 지키나(Apple×Toss 기준, 기본 차분 B + 핵심 강조 C, 복제 금지) | Confluence 51347457 §2.3·§8(요약) + `design-system docs/02 §10`, `docs/04 §1`(규범) | 없음(최상위) | Owner | 읽기. 코드로 소비하지 않음 | **공통** |
+| **L1 철학·품질 기준** | 왜·무엇을 지키나(Apple×Toss 기준, 기본 차분 B + 핵심 강조 C, 복제 금지) | 내부 제품 철학 문서(요약) + `design-system docs/02 §10`, `docs/04 §1`(규범) | 없음(최상위) | Owner | 읽기. 코드로 소비하지 않음 | **공통** |
 | **L2 Foundation** | Primitive·Semantic·Mode·Density·Radius·Motion·접근성·반응형 규칙과 토큰 | `design-system tokens/*.tokens.json`, `docs/02·04·05·06`, `docs/rules/*` | L1에 순응 | Owner + 디자인 게이트 통과 | JSON/문서. 제품은 L3 Theme 경유로만 | **공통(값 하나)** |
 | **L3 Brand·Theme** | 제품 정체성(색 5토큰, 허용 위치, Density 선택, 표현 강도) → 제품별 CSS 변수 | `tokens/brand.<product>.<mode>.tokens.json` + **Theme 매핑 계약(§7, 신설)** + 제품별 Identity 문서 | L2만 읽음 | **제품 Owner 결정** + L2 게이트 | 생성된 Theme CSS(`[data-product]`) | **제품 독립** (구조는 공통) |
 | **L4 공통 React UI** | 접근성·상태·키보드가 보장된 컴포넌트 | `design-system packages/react-ui` (`@ranikun-labs/react-ui`) | L2·L3 변수만 읽음. 제품 이름·업무 로직 의존 금지 | 패키지 PR + 컴포넌트 테스트 + 독립 검수 | npm 패키지(GitHub Packages) + CSS export | **공통** |
 | **L5 Patterns** | 컴포넌트 조합·화면 구조 가이드(로딩·오류·빈 상태, 폼, 목록·상세…) | 규범 가이드는 `design-system docs/`, 조합 코드는 중복 근거가 생기면 react-ui, 도메인 흐름은 제품 | L4 위 | 가이드=Owner, 코드=패키지 PR | 문서 + (선택) 조합 컴포넌트 | 구조 공통, **업무 흐름은 제품** |
 | **L6 제품 FE·경험** | 업무 로직·화면·제품 용어·라우팅 | 각 제품 저장소 | L3·L4·L5 소비 | 제품 세션/Owner | 제품 코드 | **제품 독립** |
 | 지원 **RPF** | 신규 제품 출발점(Starter, Theme 초기화, CI 골격) | `react-product-foundation` | L2~L4를 *소비하도록 안내* | RPF Owner | 복사 출발 → 이후 패키지 소비 | 공통 |
-| 지원 **Design Skill** | 작업 때 정본 조회 경로·체크리스트 안내(규범 복사 금지) | `oh-my-ai skills/design` (RPL-444) | L1~L5를 **가리키기만** | 하네스 변경 절차 | 에이전트 호출 | 공통 |
-| 지원 **Validator** | 객관 검증(토큰 해시·대비·포커스·금지 패턴) | `design-system verification/`(정본), 제품 CI 연결은 RPL-454 | L2·L3 값 읽음 | Gate 변경=Owner | CI 스텝 | 공통(제품 입력만 다름) |
-| 지원 **Design Gate/Review** | 병합 전 판정: 자동 게이트 + 독립 Reviewer + Visual Review | `design-gate.yml`(RPL-507) + 검수 체크리스트(`docs/06`) | Validator 결과 + 사람 판정 | Owner | PR 체크 | 공통 |
+| 지원 **Design Skill** | 작업 때 정본 조회 경로·체크리스트 안내(규범 복사 금지) | `oh-my-ai skills/design` | L1~L5를 **가리키기만** | 하네스 변경 절차 | 에이전트 호출 | 공통 |
+| 지원 **Validator** | 객관 검증(토큰 해시·대비·포커스·금지 패턴) | `design-system verification/`(정본), 제품 CI 연결은 값 차이 검사 작업 | L2·L3 값 읽음 | Gate 변경=Owner | CI 스텝 | 공통(제품 입력만 다름) |
+| 지원 **Design Gate/Review** | 병합 전 판정: 자동 게이트 + 독립 Reviewer + Visual Review | `design-gate.yml` + 검수 체크리스트(`docs/06`) | Validator 결과 + 사람 판정 | Owner | PR 체크 | 공통 |
 
 **의존 방향 규칙 [필수 구현]**: 화살표는 위(L1)→아래(L6) 한 방향이다. 하위가 상위를 *읽는* 것은 허용, 상위가 하위를 아는 것은 금지(예: react-ui가 `if (product === 'carelog')` 금지, L2가 제품 이름 언급 금지). 현재 `foundation.tokens.json` 설명에 "Carelog LOCK card 12"처럼 제품 문맥이 섞인 곳이 있는데(`:855` 인근) 설명 문구라 영향은 없지만 정리 후보다 [시니어 제안, 후순위].
 
@@ -182,7 +182,7 @@
 | 반복 문제 | 목록 행마다 반복되면 **색 막대가 세로로 줄지어** 시선을 빼앗고(탐색 시안 Before/After 1번), Compact 행에서 8~16px 간격과 겹쳐 밀도가 높아 보인다. 문서가 "금지"로 쓰는 곳은 **없다**(허용 계약) |
 | 대체 표현 후보 | 상태 라벨(글자) + 작은 상태 아이콘(+ 위 §3 상태 아이콘 허용 목록) + 같은 상태는 그룹 헤더로 한 번 |
 | 타임라인 예외 | 순서·시간을 잇는 타임라인은 선(2px, `docs/04:70`)을 이미 허용 → **레일을 타임라인에서는 유지**하는 원칙 후보 |
-| 제품 계약 변경 후보 | Carelog 제품 의미 계약(`carelog-architecture` `03-screen-specs.md` 등)과 Teal 확정(RPL-468)과는 **별개 축**이다. 변경한다면 (a) Carelog 계약의 "행 레일" 항목, (b) `size.rail` 사용 범위 한정 문구, (c) 타임라인 예외 문구 3곳만. 정본(Foundation)을 "레일 금지"로 바꾸지 않는다 |
+| 제품 계약 변경 후보 | Carelog 제품 의미 계약(`carelog-architecture` `03-screen-specs.md` 등)과 Teal 확정과는 **별개 축**이다. 변경한다면 (a) Carelog 계약의 "행 레일" 항목, (b) `size.rail` 사용 범위 한정 문구, (c) 타임라인 예외 문구 3곳만. 정본(Foundation)을 "레일 금지"로 바꾸지 않는다 |
 | 추천 | **지금 계약 유지.** Carelog 제품 적용 단계에서 "대체 표현" 시안 1세트를 만들어 같은 대표 화면에서 비교한 뒤 **Carelog 세션이** 결정. 가정만으로 계약 변경 금지 [제품 결정 필요] |
 
 ---
@@ -262,7 +262,7 @@
 
 | # | 유지·변경 제안 / 제품별 예외 | 자동 검사 영향 | 회귀 위험 | Owner 결정 |
 |---|---|---|---|---|
-| C1 | **Foundation 변경 없음.** Dev AI가 Theme 전환 때 `Card`·`Button` 그림자·테두리 제거(react-ui Card로 대체) | DS 게이트: 없음. 제품 CI 연결 시(RPL-454 이후) Dev AI FAIL → **Dev AI를 먼저 맞추고 연결** | 중: 랜딩 시각 변화. 카드 제거 후 구분선·여백으로 대체 확인 필요 | 불필요 |
+| C1 | **Foundation 변경 없음.** Dev AI가 Theme 전환 때 `Card`·`Button` 그림자·테두리 제거(react-ui Card로 대체) | DS 게이트: 없음. 제품 CI 연결 시(값 차이 검사 도입 이후) Dev AI FAIL → **Dev AI를 먼저 맞추고 연결** | 중: 랜딩 시각 변화. 카드 제거 후 구분선·여백으로 대체 확인 필요 | 불필요 |
 | C2 | **정본에 한쪽 테두리 허용을 추가하지 않는다.** 원문 확인(NOT_RUN) 전까지 비규범 유지. Dev AI는 C안에서 "구분선 한 겹"으로 대체하고 4px 한쪽선 제거 | D1-b는 `.card`만 판정, 제품 CSS는 입력 밖 → **현재 기계가 못 잡음.** 제품 CI 연결 시 grep 후보(`border-left:\s*[2-9]px`) 경고 | 낮음 | 불필요(변경 없음) |
 | C3 | 유지 | 부분(inset 제외 카드 판정은 있으나 중첩 판정 코드 존재는 미확인) | — | 불필요 |
 | C4 | **"브랜드 면(band)" 정의 추가(제안·미승인)**: 제품 소개 지정 화면에서만 Deep Green 면 1곳 허용, 업무 화면 0. 판단 기준·적용 제한은 §6.3-1. `decoration.md`에 "브랜드 면" 한 줄 정의(§3 확장) — **새 금지·새 토큰 없음**. Deep Green은 후보 색이며 정본 승인 전 제품 적용 금지 | `decoration.md` 검증은 D3 사람 판정. 자동 영향 0 | 중: 문구가 느슨하면 A안(전면 녹색)으로 회귀 → "화면당 1곳·랜딩 한정"을 명시 | **예(D3)**. 기존 `decoration.md:48` 예외보다 넓은 부분은 §6.3-1의 "Owner 결정 필요"로 분리 |
@@ -436,7 +436,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 
 | 방식 | 요지 | 장점 | 비용·위험 | 시각 회귀 |
 |---|---|---|---|---|
-| **A. 수작업 + Drift 검사** | 현재 구조 유지, 기대값 맵을 읽어 제품 CSS와 비교(RPL-454 재정의) | 변경 최소 | 복사 138곳 유지 + **검사기가 제품마다 다른 CSS 구조(Dev AI oklch, Carelog 별칭, Finance 셸 혼합)를 파싱**해야 함 → 검사기가 "생성기만큼 복잡"해짐. 기대값 맵·매핑표는 어차피 필요 | 없음 |
+| **A. 수작업 + Drift 검사** | 현재 구조 유지, 기대값 맵을 읽어 제품 CSS와 비교(값 차이 검사 재정의) | 변경 최소 | 복사 138곳 유지 + **검사기가 제품마다 다른 CSS 구조(Dev AI oklch, Carelog 별칭, Finance 셸 혼합)를 파싱**해야 함 → 검사기가 "생성기만큼 복잡"해짐. 기대값 맵·매핑표는 어차피 필요 | 없음 |
 | **B. 작은 CSS 생성 스크립트** | 9개 JSON → `theme.<product>.<mode>.css` 생성(약 100~150줄, Node/Python, 의존성 0). 결과를 **정본 저장소에 커밋**, `tokens-baseline.json` 류 해시로 "생성물이 JSON과 일치" 검사 | 복사 제거, 버전·sha 자동 표기, 변경 영향 목록 출력, 검사기 불필요(=생성물 비교) | 제품 CSS 구조 흡수 설계 필요, **출력이 현행과 다르면 조용한 화면 변화** → 수용 기준 "Finance·Carelog 현행 값과 변수 단위 동일"을 먼저 통과시키고 제품 전환은 그 뒤에 한다 | 중(수용 기준으로 통제) |
 | **C. 패키지 CSS export** | B의 생성물을 react-ui 패키지 `exports`(`./themes/finance.css`)로 배포, 제품은 `@import` | 제품 코드에 값 0, 한 번에 갱신 | 패키지 릴리즈 주기에 Theme가 묶임(Theme 변경=패키지 릴리즈), GitHub Packages 인증·CI 의존, 제품이 부분 업그레이드할 때 버전 불일치 | 중 |
 
@@ -459,7 +459,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | CSS export/import | 없음 | 제품 CSS 한 줄: `@import "@ranikun-labs/react-ui/theme/<product>.css"` + `@import "@ranikun-labs/react-ui/source.css"` (C 방식은 생성기 설계 때 결정, 그 전엔 복사본 import) | 제품 빌드 통과 |
 | Tailwind `@source` | `source.css`가 `./dist/*.js` 등록(Tailwind v4) | 유지. Tailwind v3 제품이 생기면 별도 안내(현재 세 제품 모두 v4 [추정: 확인 NOT_RUN]) | |
 | React·버전 호환 | peer `react ^19.2`, `@types/react ^19.2` | 유지. 제품 React 버전 매트릭스를 README에 | 세 제품 `package.json` 확인 |
-| 제품별 설치·빌드·렌더 검증 | Finance·Carelog 고정 소비(`0.1.0`, 2026-12-22 제품 origin/dev 기준. DS 게시본은 0.3.0). Dev AI 없음. RPL-165 인증 설치·Smoke **NOT_RUN** | 각 제품 CI에 "설치→빌드→컴포넌트 1개 렌더(Smoke)" | RPL-165 AC |
+| 제품별 설치·빌드·렌더 검증 | Finance·Carelog 고정 소비(`0.1.0`, 2026-12-22 제품 origin/dev 기준. DS 게시본은 0.3.0). Dev AI 없음. 인증 설치·Smoke **NOT_RUN** | 각 제품 CI에 "설치→빌드→컴포넌트 1개 렌더(Smoke)" | 설치·빌드·렌더 통과 |
 | GitHub Packages 인증·CI | `npm.pkg.github.com`, `react-ui.yml`·`react-ui-publish.yml` | 제품 CI의 `NODE_AUTH_TOKEN` 읽기 권한 방식 문서화(비밀값은 기재하지 않음) | 실제 게시본 조회 NOT_RUN(UNKNOWN) |
 | 책임 경계 | 문서상 합의(CODEOWNERS 없음) | 소유 강제는 [시니어 제안, 후순위]: CODEOWNERS/보호 규칙 | |
 
@@ -527,7 +527,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | Theme 초기화 | 없음 | `data-product/mode/density` 3속성을 `index.html`에서 설정, Theme CSS 1줄 import |
 | 디렉터리·스타일 구조 | Starter 구조 | `styles/theme.css`(생성 import) / `styles/app.css`(제품 고유)로 **생성물과 제품 CSS 분리** — 이것이 Drift를 구조적으로 줄이는 핵심 |
 | a11y·반응형 기본값 | 일부 | 포커스·320px·`prefers-reduced-motion` 기본 |
-| 디자인 CI 연결 | 없음 | RPL-454 이후 제품 CI 스텝 템플릿 제공 |
+| 디자인 CI 연결 | 없음 | 값 차이 검사 도입 이후 제품 CI 스텝 템플릿 제공 |
 | **신규 제품 Brand Theme 등록 절차** | 없음 | ① `brand.<product>.{light,dark}` 5토큰 작성 ② 대비 검사 통과 ③ 지원 조합 표에 행 추가 ④ 생성기 실행 ⑤ Identity 문서(§4 틀) 작성 — **Owner 승인 후** 병합 |
 
 **Starter 복사 후 Drift 감소 설계 [시니어 제안]**: (1) 생성물(`theme.css`)과 제품 CSS를 *파일로* 분리, (2) 생성물 헤더에 `foundation:`·`theme sha8` 자동 기록, (3) 제품 CI가 헤더 vs 정본 VERSION 비교(경고→차단), (4) UI 컴포넌트는 **복사하지 않고 import**. 복사 허용은 "아직 react-ui에 없는 컴포넌트"뿐이며 이 경우 `source:` 헤더 주석 + Carelog식 lock은 선택. RPF에 **새 플랫폼·도구를 넣지 않는다.**
@@ -538,7 +538,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 
 | 책임 | 소유 | 하는 일 | 하지 않는 일 |
 |---|---|---|---|
-| Design Skill(`oh-my-ai skills/design`, RPL-444) | 하네스 | **정본 조회 경로 안내**, 체크리스트 호출, 근거 형식(`references/evidence.md`) | 규범 본문 **복사 금지**(경로만), 코드 강제 |
+| Design Skill(`oh-my-ai skills/design`) | 하네스 | **정본 조회 경로 안내**, 체크리스트 호출, 근거 형식(`references/evidence.md`) | 규범 본문 **복사 금지**(경로만), 코드 강제 |
 | Foundation | design-system | 규범·토큰 정본 | |
 | React UI | react-ui | 구현·접근성·상태 | 제품 색·업무 결정 |
 | Theme | 제품 Owner + 생성기 | 값 매핑 | 컴포넌트 구조 변경 |
@@ -548,7 +548,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 
 - **정본 조회 경로**: Skill → `design-system AI_START_HERE.md` §2 읽는 순서 → `docs/02`>`docs/rules/`>`docs/04`(`docs/rules/README.md:읽는 순서`) → `tokens/`. 이 순서를 Skill이 **복사하지 않고 링크**한다.
 - **신규 Hook·Skill·Validator는 근거 있을 때만 [과설계 방지]**: 근거 = (a) 같은 실수가 3회 이상 반복, (b) 사람이 반복 판정하는 객관 항목. 지금 새로 만들 것은 없다. 기존 `scripts/design-evidence-check.mjs`(경고 전용)는 유지. 경고 모드는 신규 제품 검사에만 적용하고 기존 필수 Gate는 낮추지 않는다(§6.3-5).
-- **AI Native Design Engineering(Confluence 42500098)과의 관계**: 그 문서는 *연구·전략 후보(승인 계약 아님)*다. 이 상세 설계는 그 §4 구조·§6 로드맵을 **구체 계약으로 좁히는** 문서이며, 충돌 시 승인된 Foundation이 우선한다. 42500098의 "B+C 디자인 언어"는 이번 탐색의 A/B/C와 **다른 개념**이라 이름을 섞지 않는다.
+- **AI Native Design Engineering(내부 전략 연구 문서)과의 관계**: 그 문서는 *연구·전략 후보(승인 계약 아님)*다. 이 상세 설계는 그 문서의 구조와 방향을 **구체 계약으로 좁히는** 문서이며, 충돌 시 승인된 Foundation이 우선한다. 그 문서의 "B+C 디자인 언어"는 이번 탐색의 A/B/C와 **다른 개념**이라 이름을 섞지 않는다.
 
 ---
 
@@ -560,7 +560,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 
 | 분류 | 항목 | 현재 | 비고 |
 |---|---|---|---|
-| **자동 차단 후보** | ① 토큰 값 지문 일치(정본 자기 회귀) | **있음**(`check.py`+`tokens-baseline.json`, RPL-507 `design-gate.yml`) | DS 내부 |
+| **자동 차단 후보** | ① 토큰 값 지문 일치(정본 자기 회귀) | **있음**(`check.py`+`tokens-baseline.json`, `design-gate.yml`) | DS 내부 |
 | | ② Theme 생성물 = JSON 일치(해시) | 신규(생성기 도입 때) | 생성기 도입의 결과 |
 | | ③ 지원 조합 밖·Brand 5토큰 누락·대비 미달(`on-strong` 4.5, `focus` 3, 입력 경계 3) | 대비는 DS에 **있음**(`contrast-matrix.md`), 제품은 Finance·Carelog `contrast.test.ts` 보유 | Dev AI 없음 |
 | | ④ 제품 CSS가 생성물을 **수정 없이 import**하는지(파일 해시) | 신규(제품 적용 때) | |
@@ -571,7 +571,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 
 ### 12.2 해시 기반 vs 제품 값 비교 — 무엇이 다른가
 
-| | `tokens-baseline.json`(현행) | 제품 값 비교(RPL-454 목표) |
+| | `tokens-baseline.json`(현행) | 제품 값 비교(목표) |
 |---|---|---|
 | 질문 | "정본 토큰 파일이 **의도 없이 바뀌지 않았나**" | "제품 CSS가 정본에서 **파생된 값과 같나**" |
 | 입력 | 정본 JSON 11개의 sha256·값 지문 | **제품 저장소의 CSS**(+생성 규칙) |
@@ -579,11 +579,11 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | 생성기 도입 후 | 그대로 유지(입력=정본) | "값 비교"가 **"생성물 해시 + import 무수정"으로 단순화**(제품 CSS를 파싱할 필요 없음) |
 | 권한 | DS 저장소(쓰기 가능) | **제품 저장소 쓰기 → 제품 세션 승인 필요** |
 
-### 12.3 RPL-454 — 기술 선행조건
+### 12.3 제품 값 차이 검사 — 기술 선행조건
 
 | 구분 | 내용 | 해소 방식 | 담당 |
 |---|---|---|---|
-| **기술 선행조건** | ① Theme 매핑 계약 부재 ② RPL-454가 `tokens-baseline.json` 해시 기준이라 "제품 값 ↔ 정본 비교"와 다름 → 재정의 필요 | 매핑표·생성기로 해소 | DS 저장소 작업 |
+| **기술 선행조건** | ① Theme 매핑 계약 부재 ② 현행 설계가 `tokens-baseline.json` 해시 기준이라 "제품 값 ↔ 정본 비교"와 다름 → 재정의 필요 | 매핑표·생성기로 해소 | DS 저장소 작업 |
 
 ### 12.4 Storybook · Visual Regression — 비용 비교 후 결정 [추정 포함]
 
@@ -601,7 +601,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 
 ## 13. Confluence · Git 문서 배치안 (쓰기 아님)
 
-**배분 원칙(36470785 §10 재사용)**: Confluence = 목표·의도·시각 자료·결정 근거·Git 링크(복제 금지) / Git = 승인된 계약·토큰·구현·검증 / Jira = 범위·AC·의존성·상태.
+**배분 원칙**: Confluence = 목표·의도·시각 자료·결정 근거·Git 링크(복제 금지) / Git = 승인된 계약·토큰·구현·검증 / Jira = 범위·AC·의존성·상태.
 
 ### 13.1 Confluence
 
@@ -612,7 +612,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | 종류 | 위치 | 상태 |
 |---|---|---|
 | 네이티브 본문 | Confluence 페이지 본문(표·텍스트) | 표준 |
-| PNG 구조도 3장 | 페이지 첨부 → 본문에 삽입. 도구 `createConfluenceAttachment`/`listConfluenceAttachments` **존재 확인**(tech-design U11), 54427649 첨부 0건 | **실행 안 함(쓰기 금지)**. 업로드는 Owner 승인 후 |
+| PNG 구조도 3장 | 페이지 첨부 → 본문에 삽입. 도구 `createConfluenceAttachment`/`listConfluenceAttachments` **존재 확인**(tech-design U11), 대상 페이지 첨부 0건 | **실행 안 함(쓰기 금지)**. 업로드는 Owner 승인 후 |
 | `diagrams.html`(구조도 원본) | Atlassian Artifacts 업로드 후 링크 | 도구 존재 확인(`createArtifactsUpload`/`publishArtifact`), **업로드 여부는 Owner에게 묻는 규칙**. **Confluence에서 HTML이 "실행"되는지는 UNKNOWN(추측 안 함)** → PNG를 정본 시각 자료로, HTML은 보조 링크로만 |
 
 ### 13.3 Git 정본(design-system 저장소)
@@ -663,7 +663,7 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
   4. 태그 분류 적정성(특히 [과설계]·[향후 seam] 판정, Finance `density.data` 하향).
   5. **게이트·보호 규칙 변경 식별**: C6(D1-c 허용 목록)·C9(`literal-exceptions.json`)·`MANIFEST.sha256` — 게이트 변경으로 다룬 것이 맞는가.
   6. 인증·OAuth·결제 **보안 계약을 재정의하지 않았는가**(§9).
-  7. Dev AI V0.1(RPL-519) 범위 불변, Finance·Carelog 브랜드 색 재선정 없음.
+  7. Dev AI V0.1 범위 불변, Finance·Carelog 브랜드 색 재선정 없음.
 - **범위 밖**: 시각 취향 평가, 구현 코드, 안전 경계를 넘지 않는 공격적 우회 시나리오.
 
 ---
@@ -676,8 +676,8 @@ C4·C6·C9·C12는 각각 따로 Owner 승인을 받는다.
 | Dev AI 파랑이 화면에서 보이는 경로 | 코드 근거만(렌더 NOT_RUN) | Portal 도입 전 렌더 확인 |
 | 한쪽 테두리 출처(`decoration.md:127-129`) | **UNKNOWN**(원문 미확인) | Owner에게 원문 요청 |
 | `#3182f6`의 출처 | **UNKNOWN**(색 코드 일치만으로 외부 복제 단정 안 함) | 작성자 확인 |
-| `@ranikun-labs/react-ui` 게시본 실제 조회·RPL-165 인증 설치·Smoke | **NOT_RUN** | `npm view`(인증 필요) |
-| design-system 브랜치 보호·필수 체크(RPL-499), CODEOWNERS 부재 의미 | UNKNOWN(REST 미조회) | `gh api` 조회 |
+| `@ranikun-labs/react-ui` 게시본 실제 조회·인증 설치·Smoke | **NOT_RUN** | `npm view`(인증 필요) |
+| design-system 브랜치 보호·필수 체크, CODEOWNERS 부재 의미 | UNKNOWN(REST 미조회) | `gh api` 조회 |
 | Confluence 5개 페이지 중 4개의 부모·편집 권한·승인 절차 | UNKNOWN | 페이지 정보 조회 |
 | Confluence에서 HTML 첨부 실행 여부 | **UNKNOWN**(추측 안 함) | Owner 확인 |
 | DTCG 2025.10·Style Dictionary 지원 | NOT_VERIFIED | 필요 입증 후 |
