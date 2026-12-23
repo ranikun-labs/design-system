@@ -197,7 +197,7 @@ function collect(opts) {
       cutBy('x', 0, vw, null, false);
       if (rootHidesY || fixed) cutBy('y', 0, vh, null, false);
     }
-    return { hidden, cuts, fixed, shown: !hidden && r.r - r.l > 1 && r.b - r.t > 1 && !cuts.some((c) => c.gone && c.node) };
+    return { hidden, cuts, clip: r, shown: !hidden && r.r - r.l > 1 && r.b - r.t > 1 && !cuts.some((c) => c.gone && c.node) };
   }
 
   // ---- 글자와 조작 요소 모으기 ----
@@ -419,6 +419,7 @@ function collect(opts) {
       const parts = [...(linesOf.get(el) ?? []), ...[...el.children].filter((c) => shownSet.has(c) && !/absolute|fixed/.test(S(c).position)).map(extent).filter(Boolean)];
       if (parts.length) out = { l: Math.min(...parts.map((p) => p.l)), r: Math.max(...parts.map((p) => p.r)), t: Math.min(...parts.map((p) => p.t)), b: Math.max(...parts.map((p) => p.b)) };
     }
+    if (out && /^(UL|OL)$/.test(el.tagName) && cs.listStyleType !== 'none') out.l = Math.min(out.l, b.left); // 글머리표 자리
     extents.set(el, out);
     return out;
   }
@@ -426,7 +427,9 @@ function collect(opts) {
     if (parent.children.length < 2 || S(parent).display.startsWith('inline')) continue;
     const cs = S(parent); const b = parent.getBoundingClientRect();
     const inner = { l: b.left + parseFloat(cs.paddingLeft), r: b.right - parseFloat(cs.paddingRight) };
-    const blocks = [...parent.children].filter((c) => shownSet.has(c) && !/absolute|fixed|sticky/.test(S(c).position) && S(c).display !== 'inline')
+    // 화면 틀(머리말·메뉴)과 본문은 원래 정렬 기준이 다르다
+    const frame = [...parent.children].some((c) => c.tagName === 'MAIN') ? /^(HEADER|NAV|FOOTER|ASIDE)$/ : /^$/;
+    const blocks = [...parent.children].filter((c) => shownSet.has(c) && !frame.test(c.tagName) && !/absolute|fixed|sticky/.test(S(c).position) && S(c).display !== 'inline')
       .map((el) => ({ el, e: extent(el) })).filter(({ e }) => e && e.r - e.l >= 48 && e.r - e.l < inner.r - inner.l - 8);
     let worst = null;
     for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
@@ -442,8 +445,8 @@ function collect(opts) {
 
   // ---- 겹침, 터치 크기 ----
   const items = [
-    ...texts.filter((t) => !t.el.closest(CONTROL)).flatMap((t) => t.lines.filter((l) => l.shown).map((l) => ({ el: t.el, rect: l.rect }))),
-    ...controls.filter((c) => c.shown && S(c.el).display !== 'inline').map((c) => ({ el: c.el, rect: c.rect, control: true })),
+    ...texts.filter((t) => !t.el.closest(CONTROL)).flatMap((t) => t.lines.filter((l) => l.shown).map((l) => ({ el: t.el, rect: l.clip }))),
+    ...controls.filter((c) => c.shown && S(c.el).display !== 'inline').map((c) => ({ el: c.el, rect: c.clip, control: true })),
   ].filter(({ el }) => { for (let n = el; n && n !== body; n = n.parentElement) if (/fixed|sticky/.test(S(n).position)) return false; return true; })
     .sort((a, b) => a.rect.t - b.rect.t);
   const inside = (a, b) => a.l >= b.l - 1 && a.r <= b.r + 1 && a.t >= b.t - 1 && a.b <= b.b + 1;

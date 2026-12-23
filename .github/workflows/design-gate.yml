@@ -72,7 +72,14 @@ jobs:
             exit 1
           fi
 
-      - name: 4) Report tracked output drift (informational, does not fail)
+      - name: 4) Screen measurement regression (measure-screen.test.mjs)
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          trap 'echo "| measure-screen | $((SECONDS-start))s | exit $? |" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          node --test scripts/measure-screen.test.mjs
+
+      - name: 5) Report tracked output drift (informational, does not fail)
         if: always()
         run: |
           set -uo pipefail

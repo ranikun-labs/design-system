@@ -1,0 +1,159 @@
+// NODE_PATH=$(npm root -g) node --test scripts/measure-screen.test.mjs  (playwright와 chromium 필요)
+// 정상 화면이 불합격하지 않는지, 결함 화면이 잡히는지, 재지 못한 화면이 통과로 보이지 않는지 확인한다.
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const TOOL = join(ROOT, 'scripts/measure-screen.mjs');
+const FIXTURES = join(ROOT, 'fixtures/measure-screen');
+const WORK = mkdtempSync(join(tmpdir(), 'measure-screen-'));
+after(() => rmSync(WORK, { recursive: true, force: true }));
+
+const COLORS = {
+  light: ['#f2f4f6', '#fff', '#191f28', '#4e5968', '#78838f', '#1d64d8'],
+  dark: ['#101216', '#1b1f26', '#f2f4f6', '#b0b8c1', '#8b95a1', '#8ab4ff'],
+};
+const view = (id, width, extra = {}) => {
+  const { mode = 'light', state = 'default', ...rest } = extra;
+  return { id, width, height: 812, textScale: 1, hash: `state=${state}&mode=${mode}`, expectAttrs: { 'data-state': state, 'data-mode': mode }, allowedColors: COLORS[mode], ...rest };
+};
+let seq = 0;
+function measure(name, views, { file = join(FIXTURES, `${name}.html`), env, edit, out = join(WORK, `out-${++seq}`) } = {}) {
+  const cfg = { schema: 1, file, views, name: { expected: ['샘플 앱'], forbidden: ['다른 앱'] }, requireLabels: { mockup: true, sampleData: true } };
+  edit?.(cfg);
+  const config = join(WORK, `cfg-${++seq}.json`);
+  writeFileSync(config, JSON.stringify(cfg));
+  const r = spawnSync(process.execPath, [TOOL, '--config', config, '--out', out], { encoding: 'utf8', env: { ...process.env, ...env } });
+  const path = join(out, 'result.json');
+  return { status: r.status, stderr: r.stderr, out, config, result: existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null };
+}
+const check = (r, id, viewId) => (viewId ? r.result.views.find((v) => v.id === viewId) : r.result.views[0]).checks.find((c) => c.id === id);
+const failed = (r, level) => r.result.views.flatMap((v) => v.checks.filter((c) => c.level === level && c.status === 'FAIL').map((c) => `${v.id}:${c.id}(${c.total ?? c.findings.length})`));
+
+const NORMAL_VIEWS = [
+  view('m320', 320), view('m375', 375), view('d1440', 1440, { height: 900 }),
+  view('m375-dark', 375, { mode: 'dark', state: 'empty' }), view('m320-x2', 320, { textScale: 2 }),
+];
+// 정상 화면에서 실제로 있는 것을 알리는 검사. 나머지 알림은 오탐이다.
+const EXPECTED_NOTICE = { 'normal-form': [], 'normal-list': ['text-ellipsis', 'scroll-region'] };
+
+for (const [name, expected] of Object.entries(EXPECTED_NOTICE)) {
+  test(`정상 화면 ${name}: 5개 화면 모두 불합격 0`, (t) => {
+    const r = measure(name, NORMAL_VIEWS);
+    assert.deepEqual(failed(r, 'fail'), [], JSON.stringify(r.result?.views.flatMap((v) => v.checks.filter((c) => c.level === 'fail').flatMap((c) => c.findings))));
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(r.result.summary.notRun, 0);
+    const notices = failed(r, 'notice');
+    const wrong = notices.filter((n) => !expected.some((id) => n.includes(`:${id}(`)));
+    t.diagnostic(`알림 오탐 ${wrong.length}건 ${wrong.join(' ')} / 실제로 있는 것을 알린 알림 ${notices.length - wrong.length}건`);
+    for (const id of expected) assert.equal(check(r, id, 'm375').status, 'FAIL', `${id}를 알려야 한다`);
+    for (const v of r.result.views) {
+      assert.ok(v.measured.textElements > 0);
+      const png = readFileSync(join(r.out, v.screenshot));
+      assert.equal(createHash('sha256').update(png).digest('hex'), v.screenshotSha256);
+    }
+    assert.equal(r.result.inputSha256, createHash('sha256').update(readFileSync(join(FIXTURES, `${name}.html`))).digest('hex'));
+    assert.equal(r.result.configSha256, createHash('sha256').update(readFileSync(r.config)).digest('hex'));
+  });
+}
+
+const DEFECTS = [
+  ['defect-clip-x', 'text-clipped', '#target', /가로/],
+  ['defect-clip-y', 'text-clipped', '#target', /세로/],
+  ['defect-flex-ellipsis', 'text-clipped', '#target', /가로/],
+  ['defect-page-overflow', 'page-overflow', null, /벗어남|문서 폭/],
+  ['defect-masked-overflow', 'page-overflow', '#target', /가려서/],
+  ['defect-js-error', 'js-error', null, /undefinedFunction/],
+  ['defect-no-label', 'mockup-label', null, /시안/],
+  ['defect-no-label', 'sample-data-label', null, /가상 데이터/],
+  ['defect-wrong-name', 'product-name', '#target', /다른 앱/],
+  ['defect-tamper', 'text-clipped', '#target', /가로/],
+];
+for (const [name, id, selector, detail] of DEFECTS) {
+  test(`결함 화면 ${name}: ${id} 불합격, 종료 1`, () => {
+    const r = measure(name, [view('m375', 375)]);
+    const c = check(r, id);
+    assert.equal(c.status, 'FAIL'); assert.equal(c.level, 'fail'); assert.equal(r.status, 1);
+    assert.ok(c.findings.some((f) => detail.test(f.detail) && (!selector || f.selector === selector)), JSON.stringify(c.findings));
+  });
+}
+
+test('틀린 이름: 이름 자리와 문서 제목의 표기 차이도 각각 잡는다', () => {
+  const details = check(measure('defect-wrong-name', [view('m375', 375)]), 'product-name').findings.map((f) => f.detail).join('\n');
+  assert.match(details, /이름 자리의 글자/); assert.match(details, /문서 제목의 이름 표기/);
+});
+
+test('200%에서만 잘리는 화면: 100%는 통과, 200%만 불합격', () => {
+  const r = measure('defect-zoom-only', [view('x1', 375), view('x2', 375, { textScale: 2 })]);
+  assert.equal(check(r, 'text-clipped', 'x1').status, 'PASS');
+  assert.equal(check(r, 'text-clipped', 'x2').status, 'FAIL');
+  assert.equal(r.status, 1);
+});
+
+test('상태 미반영: 요청한 상태 속성이 화면에 없으면 불합격', () => {
+  const r = measure('defect-state-ignored', [view('m375', 375, { state: 'error' })]);
+  assert.equal(check(r, 'state-rendered').status, 'FAIL'); assert.equal(r.status, 1);
+});
+
+for (const [name, id, selector] of [['defect-color', 'off-theme-color', '#target'], ['defect-axis', 'align-axis', 'body > main > div:nth-of-type(2)'], ['defect-overlap', 'overlap', 'body > main > p']]) {
+  test(`${name}: ${id}는 알리기만 하고 종료 코드는 0`, () => {
+    const r = measure(name, [view('d1440', 1440)]);
+    const c = check(r, id);
+    assert.equal(c.level, 'notice'); assert.equal(c.status, 'FAIL'); assert.deepEqual(c.findings.map((f) => f.selector), [selector]);
+    assert.deepEqual(failed(r, 'fail'), []); assert.equal(r.status, 0);
+  });
+}
+
+test('외부 요청은 막고 목록으로 남긴다', () => {
+  const r = measure('defect-tamper', [view('m375', 375)]);
+  assert.deepEqual(r.result.blockedRequests, [{ view: 'm375', url: 'https://example.invalid/a.png' }]);
+});
+
+test('허용 색이 없으면 색 검사는 통과가 아니라 생략(SKIPPED)이고, 읽을 수 없는 색만 있으면 NOT_RUN', () => {
+  const r = measure('defect-color', [view('none', 375, { allowedColors: [] }), view('bad', 375, { allowedColors: ['var(--x)'] })]);
+  assert.equal(check(r, 'off-theme-color', 'none').status, 'SKIPPED');
+  assert.equal(check(r, 'off-theme-color', 'bad').status, 'NOT_RUN');
+  assert.equal(r.status, 2);
+});
+
+test('글자가 0개면 글자 검사는 NOT_RUN, 종료 2', () => {
+  const r = measure('unmeasurable-empty', [view('m375', 375)]);
+  assert.equal(r.status, 2);
+  for (const id of ['text-clipped', 'product-name', 'mockup-label', 'contrast']) assert.equal(check(r, id).status, 'NOT_RUN');
+});
+
+test('iframe 안은 잴 수 없으므로 잘림 검사는 NOT_RUN, 종료 2', () => {
+  const r = measure('unmeasurable-frame', [view('m375', 375)]);
+  assert.equal(check(r, 'text-clipped').status, 'NOT_RUN'); assert.equal(r.status, 2);
+});
+
+test('실행 실패(없는 파일, 브라우저 없음, playwright 없음, 잘못된 설정)는 종료 2이고 이전 결과를 남기지 않는다', () => {
+  const cases = {
+    '없는 파일': { file: join(WORK, 'missing.html') },
+    '브라우저 없음': { env: { PLAYWRIGHT_BROWSERS_PATH: join(WORK, 'no-browsers') } },
+    'playwright 없음': { env: { NODE_PATH: '', PATH: '', HOME: WORK } },
+    'view 0개': { edit: (c) => { c.views = []; } },
+    '상대 경로': { edit: (c) => { c.file = 'index.html'; } },
+  };
+  for (const [name, opts] of Object.entries(cases)) {
+    const out = mkdtempSync(join(WORK, 'stale-'));
+    writeFileSync(join(out, 'result.json'), '{"summary":{"fail":0,"notice":0,"notRun":0}}');
+    const r = measure('normal-form', [view('m375', 375)], { ...opts, out });
+    assert.equal(r.status, 2, name); assert.equal(r.result, null, `${name}: 이전 결과가 남아 있다`); assert.match(r.stderr, /통과 아님/, name);
+  }
+  assert.equal(spawnSync(process.execPath, [TOOL]).status, 2);
+});
+
+test('20건을 넘는 지적은 잘렸다고 표시하고 전체 수를 남긴다', () => {
+  const file = join(WORK, 'many.html');
+  copyFileSync(join(FIXTURES, 'defect-clip-x.html'), file);
+  writeFileSync(file, readFileSync(file, 'utf8').replace(/<div class="box">.*<\/div>/, (m) => m.replace(' id="target"', '').repeat(25)));
+  const c = check(measure('many', [view('m375', 375)], { file }), 'text-clipped');
+  assert.equal(c.findings.length, 20); assert.equal(c.truncated, true); assert.equal(c.total, 25);
+});
