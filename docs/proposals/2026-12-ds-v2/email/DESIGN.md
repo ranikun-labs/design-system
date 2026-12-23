@@ -25,8 +25,8 @@
 | `render.mjs` | 공통 렌더러. `renderEmail({ product, type, locale, vars, options })` → `{ subject, preheader, html, text }` |
 | `brands.mjs` | 제품 Brand Profile 3개 (정본·후보 상태와 근거 경로 포함) |
 | `content.mjs` | 유형별 문구(ko/en)와 변수 스키마 |
-| `render.test.mjs` | `node --test` 단위 테스트 49개 (minimal·premium·artSrc 포함) |
-| `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (minimal 36개, `out/premium/` premium 36개) |
+| `render.test.mjs` | `node --test` 단위 테스트 58개 (minimal·premium·artSrc 포함) |
+| `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (minimal 48개, `out/premium/` premium 48개) |
 | `measure.mjs` | Playwright Chromium 렌더 측정 (`require('playwright')`, 설치 없음) |
 | `index.html` | Email Design Playground (정적 한 장) |
 | `out/` | build 결과 (제품 3 × 유형 8 × ko/en) |

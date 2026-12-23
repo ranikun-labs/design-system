@@ -122,12 +122,13 @@ const COPY = {
       },
     },
   },
+  // 큰 제목은 사실만 적는다. 요청하지 않은 사람에게 행동을 시키지 않도록 입력 안내는 본문에 둔다.
   // 코드 이름은 이용자가 입력하는 화면의 말(재설정 코드, 확인 코드)과 같게 둔다. 제목·미리보기에 코드·아이디를 넣지 않는다.
   "password-reset": {
     ko: {
       subject: (v, s) => `${s} 비밀번호 재설정 코드 안내`,
       preheader: (v) => `재설정 코드는 ${v.expiresMinutes}분 안에 입력해 주세요.`,
-      title: () => "비밀번호를 다시 설정해 주세요",
+      title: () => "비밀번호 재설정 코드예요",
       body: (v, s) => `${s} 비밀번호 재설정 화면에 아래 코드를 입력해 주세요.`,
       codeLabel: () => "재설정 코드",
       info: (v) => [["로그인 아이디", v.loginId, true], ["유효시간", `${v.expiresMinutes}분, 새 코드를 받으면 이전 코드는 쓸 수 없어요`]],
@@ -136,7 +137,7 @@ const COPY = {
     en: {
       subject: (v, s) => `${s} password reset code`,
       preheader: (v) => `Enter the reset code within ${v.expiresMinutes} minutes.`,
-      title: () => "Reset your password",
+      title: () => "This is your password reset code",
       body: (v, s) => `Enter the code below on the ${s} password reset screen.`,
       codeLabel: () => "Reset code",
       info: (v) => [["Login ID", v.loginId, true], ["Valid for", `${v.expiresMinutes} minutes. A new code replaces this one`]],
@@ -147,8 +148,8 @@ const COPY = {
     ko: {
       subject: (v, s) => `${s} 연결 확인 코드 안내`,
       preheader: (v) => `확인 코드는 ${v.expiresMinutes}분 안에 입력해 주세요.`,
-      title: () => "연결 확인 코드를 입력해 주세요",
-      body: (v, s) => `${v.appName}에서 ${s} 연결을 확인하는 코드예요.`,
+      title: () => "연결 확인 코드예요",
+      body: (v, s) => `${v.appName}에서 ${s}를 연결하려면 연결 화면에 아래 코드를 입력해 주세요.`,
       codeLabel: () => "확인 코드",
       info: (v) => [["연결할 앱", v.appName, true], ["유효시간", `${v.expiresMinutes}분, 새 코드를 받으면 이전 코드는 쓸 수 없어요`]],
       notice: () => "직접 요청하지 않았다면 코드를 입력하거나 다른 사람에게 알려주지 마세요. 코드를 입력하고 연결을 허용하기 전에는 연결되지 않아요.",
@@ -156,8 +157,8 @@ const COPY = {
     en: {
       subject: (v, s) => `${s} connection code`,
       preheader: (v) => `Enter the code within ${v.expiresMinutes} minutes.`,
-      title: () => "Enter your connection code",
-      body: (v, s) => `This code confirms connecting ${v.appName} to ${s}.`,
+      title: () => "This is your connection code",
+      body: (v, s) => `To connect ${s} in ${v.appName}, enter the code below on the connection screen.`,
       codeLabel: () => "Connection code",
       info: (v) => [["App", v.appName, true], ["Valid for", `${v.expiresMinutes} minutes. A new code replaces this one`]],
       notice: () => "If you did not request this, do not enter this code or share it with anyone. Nothing is connected until you enter the code and allow the connection.",
