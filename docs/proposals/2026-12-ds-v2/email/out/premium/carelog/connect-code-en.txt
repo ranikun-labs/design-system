@@ -1,8 +1,8 @@
 Carelog
 
-Enter your connection code
+This is your connection code
 
-This code confirms connecting Example AI to Carelog.
+To connect Carelog in Example AI, enter the code below on the connection screen.
 
 Connection code: 482913
 
