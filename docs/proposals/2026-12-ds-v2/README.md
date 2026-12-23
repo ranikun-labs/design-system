@@ -39,7 +39,7 @@
 - 2026-12-22: react-ui 0.3.0 게시 확인(실행 50978969771, integrity는 허브 JSON), Carelog 인계 갱신, Skill 새 화면 비교 시험 시안 6개 보존(`content/composition/skill-trial/`). 제품 저장소 적용은 없다.
 - 2026-12-22: Carelog 한국어 새 시안 시각 디자인 조건부 승인(제품 미적용). 반려본은 `content/mockups-v2/regression/`에 회귀 사례로 보존. 상세는 `content/mockups-v2/RESULTS.md` 14절.
 - 2026-12-22: 이메일 Premium 시각 디자인 최종 승인(RPL-592), 발송 승인 아님.
-- 2026-12-23: Dev AI 표현 기법 비교판(`content/landing-technique/`, 결론은 기존 홈 유지)과 조건별 시안 비교 11개(`content/composition/skill-trial-5way/`) 보존. 제품 반영 승인이 아니다.
+- 2026-12-23: Dev AI 표현 기법 비교판(`content/landing-technique/`, 결론은 기존 홈 유지)과 조건별 시안 비교 11개(`content/composition/skill-trial-5way/`) 보존. 원본과 다른 점은 안내 띠의 글자뿐이다. 제품 반영 승인이 아니다.
 
 ## 허브 자산 인터페이스 (Console 읽기 약속, 2026-12-22)
 
