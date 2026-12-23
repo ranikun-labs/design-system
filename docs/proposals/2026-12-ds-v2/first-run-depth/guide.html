@@ -2046,8 +2046,8 @@ body{margin:0}h1,h2,h3{font-size:inherit;font-weight:inherit}button,input{font:i
 .beta-landing.dp .dp-now>h2{font-size:2.75rem;gap:var(--beta-space-20);margin-bottom:var(--beta-space-32)}
 .dp .dp-now .dp-n{font-size:2.75rem}
 .beta-landing.dp .dp-go{width:fit-content;padding:0 var(--beta-space-32)}
-.beta-landing.dp .dp-next{display:grid;grid-template-columns:96px minmax(0,1fr)}
-.dp .dp-next .dp-n{font-size:5rem;margin:0}
+.beta-landing.dp .dp-next{display:grid;grid-template-columns:minmax(96px,max-content) minmax(0,1fr)}
+.dp .dp-next .dp-n{font-size:5rem;margin:0;padding-right:var(--beta-space-20)}
 .beta-landing.dp .dp-next .dp-body>h2{font-size:2.125rem;margin:var(--beta-space-16) 0 var(--beta-space-16)}
 .beta-landing.dp .dp-zone{margin:var(--beta-space-48) 0 0;padding:var(--beta-space-40);border-radius:var(--beta-radius-sheet)}
 .dp .dp-guide .dp-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 var(--beta-space-32);align-items:center}
@@ -2081,11 +2081,14 @@ body{margin:0}h1,h2,h3{font-size:inherit;font-weight:inherit}button,input{font:i
 @media(max-width:899px){.dp .dp-art{display:none}}
 /* 글자를 키우면 숫자가 제목 위로 올라가 낱말이 끊기지 않는다 */
 .beta-landing.dp .dp-now>h2>span:last-child{flex:1 1 5em;min-width:0}
+/* 글자를 키워도 진한 면의 긴 낱말이 잘리지 않고 줄을 바꾼다 */
+.beta-landing.dp .dp-top,.beta-landing.dp .dp-top .beta-page-title{overflow-wrap:anywhere}
+.beta-landing.dp .beta-table .beta-status{white-space:normal}
 </style>
 </head>
 <body>
 <div class="kit"><div><b>시안, 제품 반영 승인 아님 · 가상 데이터</b><span><a href="connect.html">연결 안내</a> <a href="guide.html">가이드</a></span></div></div>
-<div id="app"><div class="beta-landing dp"><header><nav aria-label="주요 메뉴" class="beta-nav"><a class="beta-nav-logo" href="../first-run/index.html#home">Dev AI</a><a class="beta-link" href="guide.html">사용 가이드</a><a class="beta-link" href="connect.html">AI 연결</a><a class="beta-link" href="../first-run/index.html#login">로그인</a><a class="beta-btn beta-btn-primary beta-nav-apply" href="../first-run/index.html#signup">회원가입</a></nav></header><main id="beta-main" class="beta-wrap"><article class="beta-section fr-doc-text dp-guide" aria-labelledby="t"><div class="dp-top"><div><p class="beta-eyebrow">사용 가이드</p><h1 id="t" class="beta-page-title" tabindex="-1">Dev AI와 일하는 방법</h1><p class="beta-lead">Dev AI는 업무 방법을 안내하고, 실제 작업은 연결한 AI가 해요. 필요한 부분부터 읽어 보세요.</p><div class="dp-first"><p class="fr-label">첫 요청 예시</p><div class="fr-ask"><p>이 결정에 문제가 있는지 봐 줘.</p><button type="button" class="fr-copy" data-copy="이 결정에 문제가 있는지 봐 줘." aria-label="요청 문장 복사">복사</button></div><p class="fr-copied" role="status"></p></div></div><svg class="dp-art" xmlns="http://www.w3.org/2000/svg" viewBox="190 100 840 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+<div id="app"><div class="beta-landing dp"><header><nav aria-label="주요 메뉴" class="beta-nav"><a class="beta-nav-logo" href="../first-run/index.html#home">Dev AI</a><a class="beta-link" href="guide.html">사용 가이드</a><a class="beta-link" href="connect.html">AI 연결</a><a class="beta-link" href="../first-run/index.html#login">로그인</a><a class="beta-btn beta-btn-primary beta-nav-apply" href="../first-run/index.html#signup">회원가입</a></nav></header><main id="beta-main" class="beta-wrap"><article class="beta-section fr-doc-text dp-guide" aria-labelledby="t"><div class="dp-top"><div><p class="beta-eyebrow">사용 가이드</p><h1 id="t" class="beta-page-title" tabindex="-1">Dev AI와 일하는 방법</h1><p class="beta-lead">Dev AI는 업무 방법을 안내하고, 실제 작업은 연결한 AI가 해요. 필요한 부분부터 읽어 보세요.</p><div class="dp-first"><p class="fr-label">연결을 마친 뒤 보낼 첫 요청</p><div class="fr-ask"><p>이 결정에 문제가 있는지 봐 줘.</p><button type="button" class="fr-copy" data-copy="이 결정에 문제가 있는지 봐 줘." aria-label="요청 문장 복사">복사</button></div><p class="fr-copied" role="status"></p></div></div><svg class="dp-art" xmlns="http://www.w3.org/2000/svg" viewBox="190 100 840 350" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c5443"/><stop offset="1" stop-color="#1b3a2e"/></linearGradient>
 <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a6654"/><stop offset="1" stop-color="#244c3d"/></linearGradient>
@@ -2118,7 +2121,7 @@ async function toClip(t){try{await navigator.clipboard.writeText(t);return true}
 const near=(e)=>{for(let n=e;n&&n!==app;n=n.parentElement){const m=n.querySelector('.fr-copied');if(m)return m}};
 app.addEventListener('click',async e=>{const o=e.target.closest('[data-open],[data-off],[data-stay]');if(o){e.preventDefault();if('open'in o.dataset)near(o).textContent='시안에서는 Claude를 열지 않아요.';return}
 const t=e.target.closest('.beta-toc a');if(t&&!wide.matches)d.open=false;
-const c=e.target.closest('[data-copy]');if(!c)return;const ok=await toClip(c.dataset.copy);c.focus();c.textContent=ok?'복사됨':'복사';near(c).textContent=!ok?'복사하지 못했어요. 글자를 직접 선택해 복사해 주세요.':c.closest('.fr-ask')?'복사했어요. Claude 새 대화에 붙여 넣어 보내 주세요.':c.getAttribute('aria-label').replace(' 복사','')+'를 복사했어요.';setTimeout(()=>{c.textContent='복사'},2000)});
+const c=e.target.closest('[data-copy]');if(!c)return;const ok=await toClip(c.dataset.copy);c.focus();c.textContent=ok?'복사됨':'복사';near(c).textContent=!ok?'복사하지 못했어요. 글자를 직접 선택해 복사해 주세요.':c.closest('.fr-ask')?'복사했어요. Dev AI를 연결한 Claude의 새 대화에 붙여 넣어 보내 주세요.':c.getAttribute('aria-label').replace(' 복사','')+'를 복사했어요.';setTimeout(()=>{c.textContent='복사'},2000)});
 const at=()=>{const id=location.hash.slice(1),to=id&&document.getElementById(id);app.querySelectorAll('.beta-toc a').forEach((a,i)=>(id?a.hash===location.hash:!i)?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));if(to)to.querySelector('h2')?.focus({preventScroll:true})};addEventListener('hashchange',at);at();
 </script>
 </body>
