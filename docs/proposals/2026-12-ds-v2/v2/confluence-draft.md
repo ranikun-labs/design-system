@@ -181,80 +181,47 @@ Dev AI `#3182f6` 대비 옵션(확정 아님): A 현행 유지+큰 글씨 규칙
 - Jira 본문의 실제 차단 사유: **UNKNOWN**(읽지 않음). 확인 방법: RPL-454 코멘트·링크 읽기(`getJiraIssue`, 읽기 전용).
 - 제품 CI 연결안(제안): ① 정본에서 기대값 맵(JSON) 생성 → ② 제품 CI에 `design:drift` 스텝 1개(변수 이름·값·헤더 버전 비교) → ③ 접근성은 기존 대비 테스트(Carelog `contrast.test.ts` 형태)를 세 제품에 맞춤. 시각 스냅샷 비교는 이번 범위가 아니다(선택).
 
-## 10. 필수 · 선택 · 하지 않을 것 + 단계 로드맵
+## 10. 필수 · 선택 · 하지 않을 것
 
 | 구분 | 항목 |
 |---|---|
-| **필수 구현** | Phase 0 정리 · 토큰 연결 계약(Theme 매핑표) · Drift 검사(A안) · react-ui Button(근거표 있는 것부터) · Carelog→Finance 소비 전환 · Dev AI 브랜드 정본·대비 결정 |
+| **필수 구현** | 사본 차이표 정리 · 토큰 연결 계약(Theme 매핑표) · Drift 검사(A안) · react-ui Button(근거표 있는 것부터) · 제품의 공통 패키지 소비 전환 · Dev AI 브랜드 정본·대비 결정 |
 | **선택적 개선** | Badge·Input 추가 · 로딩·오류·빈 상태 공통 패턴 · Radix(Dialog 필요 시) · 접근성 CI · 시각 스냅샷 · 다크 테마 전 토큰 · 차트 색 규칙 · Finance 데스크톱 표 밀도 |
 | **과설계(하지 않을 것)** | shadcn 전체 일괄 설치 · Style Dictionary 등 신규 도구(필요성 입증 전) · 새 Hook·Gate·플랫폼 · 미적 판단의 CI 강제 · 제품별 예외 컴포넌트 복사 · Dev AI V0.1(RPL-519) 범위 확대·지연 · 모바일 카드 일괄 통일 · 브랜드 색 교체 |
 
-| Phase | 이름 | 완료 기준(안) |
-|---|---|---|
-| 0 | 정리 | 사본 차이표·Jira 매핑·Owner 결정. 코드 변경 없음 |
-| 1 | 토큰 연결 + Drift | 기대값 맵 + 제품 CI Drift 스텝, 현행 값과 출력 동일(회귀 0) |
-| 2 | Theme 계약 | semantic↔shadcn 매핑표 + 제품 3개 Theme 파일 시안 |
-| 3 | react-ui 확장 | Button 먼저, 이후 근거 있는 컴포넌트. 상태·접근성 테스트 |
-| 4 | 제품 점진 전환 | Carelog → Finance → Dev AI(V0.1 이후). 사본 0 |
-| 5 | Patterns·CI 확장 | 로딩·오류·빈 상태 패턴, 접근성 CI |
-
-**Dev AI는 V0.1(RPL-519) 완료 전 편입하지 않는다.** V0.1 범위를 넓히거나 지연시키는 작업은 이 계획에 넣지 않았다.
+내부 계획은 공개본에서 분리했다.
 
 ## 11. V1 vs 목표 비교
 
 상태: DONE / PARTIAL / NOT_STARTED / UNKNOWN(확인 못함)
 
-| 계층 | V1 현재 | 목표 | 담당 Jira |
-|---|---|---|---|
-| 1 철학 | DONE — Foundation v1.1.8 | Apple×Toss 기준을 보강 문서로 연결 | RPL-148 |
-| 2 Foundation | PARTIAL — JSON 수작업, 제품 복사, 버전 표기 어긋남 | 기대값 맵 + Drift 검사 | 신규 + RPL-454 |
-| 3 Brand·Theme | NOT_STARTED — 매핑 계약 없음 | `[data-product]` 변수 계약, 브랜드 정본 결정 | 신규, RPL-165 |
-| 4 공통 React UI | PARTIAL — 0.1.0 Card+cn | Button 등 근거 있는 것만 소유 | 신규 + RPL-165 |
-| 5 공통 Patterns | NOT_STARTED | 로딩·오류·빈 상태부터 | 신규 |
-| 6 제품 FE | PARTIAL — Finance·Carelog dev만 소비 | 사본 0 | RPL-165, 신규, RPL-519 이후 |
-| 지원: RPF | UNKNOWN | 세 제품 공통 출발점 | Phase 0 확인 |
-| 지원: Design Skill | DONE | 새 계약 반영 | RPL-444 |
-| 지원: QA·CI 게이트 | PARTIAL — DS 저장소 안만(RPL-507 완료) | 제품 CI 연결 | 신규 |
-| 지원: QA·CI Drift | NOT_STARTED — RPL-454 BLOCKED | 제품 Drift 검사 | RPL-454 |
+| 계층 | V1 현재 | 목표 |
+|---|---|---|
+| 1 철학 | DONE — Foundation v1.1.8 | Apple×Toss 기준을 보강 문서로 연결 |
+| 2 Foundation | PARTIAL — JSON 수작업, 제품 복사, 버전 표기 어긋남 | 기대값 맵 + Drift 검사 |
+| 3 Brand·Theme | NOT_STARTED — 매핑 계약 없음 | `[data-product]` 변수 계약, 브랜드 정본 결정 |
+| 4 공통 React UI | PARTIAL — 0.1.0 Card+cn | Button 등 근거 있는 것만 소유 |
+| 5 공통 Patterns | NOT_STARTED | 로딩·오류·빈 상태부터 |
+| 6 제품 FE | PARTIAL — Finance·Carelog dev만 소비 | 사본 0 |
+| 지원: RPF | UNKNOWN | 세 제품 공통 출발점 |
+| 지원: Design Skill | DONE | 새 계약 반영 |
+| 지원: QA·CI 게이트 | PARTIAL — DS 저장소 안만(RPL-507 완료) | 제품 CI 연결 |
+| 지원: QA·CI Drift | NOT_STARTED — RPL-454 BLOCKED | 제품 Drift 검사 |
 
 ## 12. Jira 재사용 매핑 + 티켓 요청 표 (생성 아님)
 
-### 기존 티켓 재사용
-| 티켓 | 이번 작업에서의 역할 | 조치 |
-|---|---|---|
-| RPL-148 | 정본(DS 독립 저장소·Foundation). **코드는 완료인데 Jira는 '할 일'**(이전 조사) | 정본 유지, 상태 정리 요청(권한자) |
-| RPL-165 | Carelog 공통 React UI 소비 | Phase 4 첫 소비자로 연결 |
-| RPL-444 | Design Skill | 새 계약 반영 시 갱신 |
-| RPL-454 | Drift 검사(BLOCKED) | 범위를 §9 연결안으로 재정의 요청, 차단 사유 확인 |
-| RPL-507 | 디자인 게이트 PR CI(완료) | 기준선, 링크만 |
-| RPL-519 | Dev AI V0.1 | **범위 확장 금지**, 링크만 |
-
-### 신규 필요 후보 — 티켓 요청 표 (Jira 생성 권한 없음 → 오더 전달용)
-| # | 제목(안) | 목적(한 줄) | 연결 | 비고 |
-|---|---|---|---|---|
-| N1 | Design System 통합 아키텍처 및 제품화 고도화 (Epic) | 이 문서의 상위 묶음 | RPL-148 하위/relates | 이전 조사에서 Epic 생성 경로가 막혀 있었음(PREVIEW.md) → 오더가 생성 |
-| N2 | 제품 토큰 Drift 검사 연결(기대값 맵+CI 스텝) | 어긋남을 PR에서 잡는다 | RPL-454 재정의 | A안 |
-| N3 | semantic↔shadcn Theme 매핑 계약 | `--primary`·`--ring` 출처 고정 | RPL-148 | 문서+표 |
-| N4 | react-ui Button 확장(사본 4곳 차이표 근거) | 사본 제거의 첫 컴포넌트 | RPL-165 | 상태 값 D-4 |
-| N5 | Finance react-ui 소비 전환 | Finance 사본 0 | N4 이후 | |
-| N6 | Dev AI 브랜드 정본·대비 처리 결정 | 파랑/초록, 3.71:1 | RPL-519와 분리 | **Owner 결정 티켓, V0.1 범위 밖** |
-| N7 | 공통 Patterns: 로딩·오류·빈 상태 | EmptyState 3중 복사 정리 | | 선택 |
-| N8 | Foundation 보강 제안: Apple×Toss 기준·데스크톱 표 밀도·차트 색 | 문서 보강 | RPL-148 | 계약 변경은 Owner 승인 후 |
+내부 계획은 공개본에서 분리했다.
 
 ## 13. Confluence 구성 (쓰기 아님)
 
-- **상위 페이지**: 목표·요약·링크만(이 문서 §0, §4, §10 요약). 상세를 담지 않는다.
-- **하위 페이지**: §2 대조, §5·brand-art-direction, §7 토큰, §8 패턴, §12 티켓.
-- **기존 페이지 보강 우선**(새 페이지 남발 금지): 51347457(철학) · 36470785(Epic 구조) · 53641259(Finance 컴포넌트 매핑) · 54427649(Dev AI Design v2 — 이름 구분 문구만 추가).
-- 이 세션은 위 페이지를 **읽지 않았다**(UNKNOWN: 현재 내용·중복 여부). 확인 방법: 각 페이지 읽기 전용 조회 후 중복 절 표시.
-- **PNG·HTML 첨부 가능 여부 UNKNOWN.** 확인 방법: ① 대상 페이지 편집 화면에서 PNG 1장 첨부 테스트(사람) ② Atlassian MCP `discover`로 첨부·Artifacts 작업 존재 확인(읽기). HTML은 Atlassian Artifacts 업로드를 쓸지 사용자에게 묻는 규칙이 있다 → 승인 후에만.
+내부 계획은 공개본에서 분리했다.
 
 ## 14. Owner 결정 항목 (각 추천 1개, 7개)
 
 | ID | 결정 | 추천 |
 |---|---|---|
-| D-1 | 작업명 "Design System 통합 아키텍처 및 제품화 고도화" 확정 + Jira 구조(RPL-148 하위 Epic 1개 신규, 나머지 기존 연결) | 승인 |
-| D-2 | Phase 0 착수(코드 변경 없음)와 적용 순서 Carelog→Finance→Dev AI(V0.1 이후) | 승인 |
+| D-1 | 내부 계획은 공개본에서 분리했다. | — |
+| D-2 | 내부 계획은 공개본에서 분리했다. | — |
 | D-3 | Dev AI 브랜드 정본(현행 파랑 vs 후보 초록)과 `#3182f6` 대비 처리 | A 임시 유지 → 브랜드 정본 먼저 결정 |
 | D-4 | Button 상태 통일값(focus ring, disabled opacity, 높이) | Foundation 값(2px+2px, 높이는 제품 density) 기준 근거표 작성 후 결정 |
 | D-5 | 토큰 연결 방식 | A(수작업+Drift). C 도구는 필요성 입증 전 보류 |

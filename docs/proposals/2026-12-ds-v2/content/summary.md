@@ -1,5 +1,5 @@
 # Content System 보강 — 요약 (설계 보강, 구현·병합·게시 아님)
-> 상세 설계(제안, 정본 아님): `design/content-design-system.md` — 8개 영역 절차, 공통 구조 8개, 패턴 규칙, Design Skill 절차, 내부·외부 경계, 로드맵, Owner 결정.
+> 상세 설계(제안, 정본 아님): `design/content-design-system.md` — 8개 영역 절차, 공통 구조 8개, 패턴 규칙, Design Skill 절차, 내부·외부 경계, Owner 결정.
 > 연구 산출물(요약 근거, 수정 없이 반입): `research/` — ranikun-gap·sources·workflows 3종.
 > 대표 화면 3곳 재현 시안과 측정 결과(제품 아님): `mockups-v2/index.html`, 결과 `mockups-v2/RESULTS.md`.
 > PSD 상위 체계 통합 제안(제안 문서, 정본 발효는 별도 Owner 승인): `research/psd/psd-integration.md` — Track J–N 근거 포함. 적용 예시: `research/psd/application-examples.md`.
@@ -11,7 +11,7 @@
 5. Dev AI 현행 문구 관찰(origin/dev ce6d089): 베타 화면은 번역 키 없이 한글 직접 기술(`useTranslation` 0건), 앱 셸 사전(`src/i18n`)은 이미 있음. 해요체·합니다체 혼재, 금지어 후보(서버·요청) 다수. 변경은 제안하지 않았다.
 6. 화면 계약은 현재 null·OFF 상태(로그인·가입·수락·서버 주소 미개방)에 맞췄다. 성공 위조·미지원 홍보·연령 인증 표현·계정 존재 노출을 금지로 명시했다.
 7. 검증: 자동 PASS와 콘텐츠 품질 PASS를 분리했다. 자동 검사는 경고 모드로 시작한다(차단은 오탐률 확인 후).
-8. Phase/Jira 영향: 새 Epic·티켓 불필요 권장(Phase 1 문서 작업에 흡수, RPL-165·444·454 범위 보강). Finance·Carelog 미충족은 기존 RPL-369/370/345가 이미 추적하므로 중복 안 만든다. V0.1 영향 0.
+8. 규칙 영향: 새 규칙은 없고 기존 컴포넌트 계약에 슬롯·길이 정책만 더한다. V0.1 영향 0.
 9. 추가 Owner 결정 CT1~CT6(각 추천 1개): 정본 위치, 개발자 영역 금지어 variant, 법적 고지 합니다체, i18n 이전 시점, 검사 강도, 용어집 위치. D1~D7은 확정하지 않았다.
 10. 비교 시안 렌더 1회(light/dark × 1440/390): 페이지 가로 넘침 0, 프레임 내 넘침 0, 필수 표시 슬롯 말줄임 0, 대비 최소 6.29(light)/8.00(dark), JS 오류 0. 의도된 실패 예 1건(고정폭+nowrap)은 넘침으로 검출됨.
 

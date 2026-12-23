@@ -24,17 +24,8 @@
 | 토큰 Drift (RPL-454) | 검색 범위에서 미발견, README:66 "계획" |
 → 신규 도구 구현이 아니라 기존 check.py·shoot.js의 대상을 제품 빌드로 넓히는 것이 1순위 후보.
 
-## 4. 단계 · 완료 조건 · 기존 Jira 재사용
-| Phase | 내용 | 완료 조건 | 재사용 Jira | Owner Gate |
-|---|---|---|---|---|
-| 1 진단·계획 | 이 문서 | Owner가 Epic 구성 승인 | RPL-148(참조), RPL-444 | Epic Create Gate |
-| 2 Dev AI Pilot | B안 시안 → 외부 평가 → Owner 시각 승인 → 일괄 구현 | Owner 수용 + 외부 평가 기록 + 운영 반영 후 확인 | RPL-519 | §3.4a 방향 승인, 병합·승격 |
-| 3 공통 규범 범위 확정 | (2)분류 4건 중 Pilot에서 효과 확인된 것만 | 규범 Diff + 근거 | RPL-444, RPL-266 | 규범 변경 승인 |
-| 4 공통 UI·토큰 | react-ui에 토큰 CSS·Button 추가 여부, RPF shadcn 변수→Foundation 토큰 매핑 | 제품 1곳 실제 소비 + 단일 인스턴스 | RPL-165(패턴), RPL-148 | 패키지 재게시·토큰 LOCK |
-| 5 Skill·검수 보강 | design Skill에 "제품 화면 품질 판정" 절차, check.py·shoot.js 대상 확대 | 제품 1곳에서 실제 실행 결과 | RPL-507, RPL-454 | Gate 변경 승인 |
-| 6 Finance·Carelog 적용 | 검증된 요소만 | 제품별 화면 비교 근거 | RPL-165, 제품 Jira | 제품별 병합 |
-- 후속 Phase 이슈는 미리 만들지 않는다. Phase 1 승인 시 Epic + Phase 2~3 하위 업무만 등록안 제출.
-- 역량 확장(Planning·Marketing·Analytics): 기본 브랜치에 문서 없음(비병합 브랜치에만 존재). Epic 영역 A·B는 "기존 브랜치 자료 수집·판단"으로만 시작, 분석 도구 도입 없음.
+## 4. 단계 · 완료 조건
+내부 계획은 공개본에서 분리했다.
 
 ## 5. 자체 설계 vs 외부 구현 경계
 - 자체: 토큰, 타입 스케일, CTA 위계, 화면 패턴, 콘텐츠·Art Direction.
@@ -46,8 +37,7 @@
 - RPL-291 문자열이 저장소 어디에도 없음 → Jira 본문 확인 필요(UNKNOWN)
 
 ## 7. Confluence 최소 보강 Diff (게시 전 초안)
-- "Dev AI — Goal-driven Agent Harness" 하위 54427649 페이지에 §"제품 품질 Pilot" 1절 추가: Finding 분류 표(§2) + B안 상태 링크.
-- Design System 정본 페이지(위치 확인 필요)에 "V2 Epic 후보 — 승인 대기" 1줄과 이 계획 요약 링크만.
+내부 계획은 공개본에서 분리했다.
 
 ## 8. 미확인
 RPL-291·RPL-454 Jira 본문, react-ui 레지스트리 상태, run-gate.sh 전체 실행, Confluence·Jira 내 역량 확장 문서 검색.

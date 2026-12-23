@@ -9,11 +9,11 @@
 ## 폴더별 역할
 | 폴더 | 역할 | 주요 파일 |
 |---|---|---|
-| `v2/` | 통합 설계 방향·브랜드 아트 디렉션·Confluence 게시용 초안·정합성/진단 기록 | `confluence-draft.md`, `brand-art-direction.md`, `ds-v2.html`, `ALIGN.md`, `DIAG.md`, `PLAN.md`, `PREVIEW.md` |
+| `v2/` | 통합 설계 방향·브랜드 아트 디렉션·Confluence 게시용 초안·정합성/진단 기록 | `confluence-draft.md`, `brand-art-direction.md`, `ds-v2.html`, `ALIGN.md`, `DIAG.md`, `PLAN.md` |
 | `explore/` | A/B/C 방향 탐색(Dev AI 화면 비교)과 기술 설계 | `exploration.md`, `design-exploration.html`, `tech/tech-design.md`, `src/` |
 | `content/` | Content System(글·UX Writing) 보강 설계: 책임과 L1~L6 연결, 슬롯·반응형 길이, 문자열 소유권·i18n 계약, Dev AI 화면별 콘텐츠 계약, 비교 시안 | `content-system.md`, `content-compare.html`, `summary.md`, `png/`, `verify.js` |
 | `landing/` | Dev AI 랜딩 시각 방향 보강 시안(v3)과 현행 대비. 실제 기능·연결 성공을 꾸미지 않는 표현 검토 | `landing-v3.html`, `landing-notes.md`, `png/`, `verify.js` |
-| `detail/` | L1~L6 상세 설계, 구조도, Dev AI 상세 시안(C안) | `detailed-design.md`, `diagrams.html`, `arch-layers.png`, `token-flow.png`, `skill-validator-flow.png`, `roadmap.png`, `html/dev-ai-detail.html` |
+| `detail/` | L1~L6 상세 설계, 구조도, Dev AI 상세 시안(C안) | `detailed-design.md`, `diagrams.html`, `arch-layers.png`, `token-flow.png`, `skill-validator-flow.png`, `html/dev-ai-detail.html` |
 
 `owner-decisions.md`는 Owner 결정(D1~D7, CT1~CT6)과 미확정 후보를 한 표로 모은 문서다(방향 승인 기록 포함, 발효 아님).
 
@@ -40,6 +40,7 @@
 - 2026-12-22: Carelog 한국어 새 시안 시각 디자인 조건부 승인(제품 미적용). 반려본은 `content/mockups-v2/regression/`에 회귀 사례로 보존. 상세는 `content/mockups-v2/RESULTS.md` 14절.
 - 2026-12-22: 이메일 Premium 시각 디자인 최종 승인(RPL-592), 발송 승인 아님.
 - 2026-12-23: Dev AI 표현 기법 비교판(`content/landing-technique/`, 결론은 기존 홈 유지)과 조건별 시안 비교 11개(`content/composition/skill-trial-5way/`) 보존. 원본과 다른 점은 안내 띠의 글자뿐이다. 제품 반영 승인이 아니다.
+- 2026-12-23: 상세 설계, 통합 설계 초안과 화면, 계획안, 기술 설계, 콘텐츠 설계, 구조도에서 내부 로드맵과 내부 업무 배치만 분리했다. 설계 판단과 이유는 남겼다.
 
 ## 허브 자산 인터페이스 (Console 읽기 약속, 2026-12-22)
 

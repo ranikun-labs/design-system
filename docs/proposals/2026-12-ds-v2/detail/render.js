@@ -16,7 +16,7 @@ const dir = __dirname;
     });
     out[scheme+'-'+w]={...r,errs};
     if (scheme==='light' && w===1280) {
-      for (const [id,name] of [['arch','arch-layers'],['tokens','token-flow'],['skill','skill-validator-flow'],['road','roadmap']]) {
+      for (const [id,name] of [['arch','arch-layers'],['tokens','token-flow'],['skill','skill-validator-flow']]) {
         await p.locator('#'+id).screenshot({ path: dir+'/'+name+'.png' });
       }
     }
