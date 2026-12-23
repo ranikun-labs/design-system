@@ -1,5 +1,6 @@
 import { createRequire } from "module";
 const { chromium } = createRequire(import.meta.url)("playwright");
+export const noOverflow = async (p) => { const x = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (x > 0) throw new Error("가로 넘침 " + x); };
 export async function shoot(jobs) { // [{html|url, out, w, h, sel, scale, transparent, act}]
   const b = await chromium.launch();
   await Promise.all(jobs.map(async (j) => {

@@ -1,4 +1,4 @@
-import { CANDS } from "./shapes.mjs"; import { shoot } from "./shoot.mjs"; import { writeFileSync, readFileSync } from "fs";
+import { CANDS } from "./shapes.mjs"; import { shoot, noOverflow } from "./shoot.mjs"; import { writeFileSync, readFileSync } from "fs";
 const dir = new URL("..", import.meta.url).pathname;
 const NOTE = "<!-- 시안, 정식 브랜드 아님. 내부 제작. 색은 기존 이메일 그림의 후보색과 그 명암만 쓴다. -->";
 const svg = (label, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="${label}">\n${NOTE}\n${body}\n</svg>\n`;
@@ -11,7 +11,7 @@ for (const { id, name, base, small } of CANDS) {
 <linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#216247"/><stop offset="1" stop-color="#1b3a2e"/></linearGradient>
 <linearGradient id="paper" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce3dc"/></linearGradient>
 <linearGradient id="hl" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".4"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
-<filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#172520" flood-opacity=".42"/></filter>
+<filter id="sh" color-interpolation-filters="sRGB" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#172520" flood-opacity=".42"/></filter>
 </defs>
 <rect width="512" height="512" rx="116" fill="url(#bg)"/>
 <g filter="url(#sh)">${side(w, "#b3c8bc")}${side(l, "#93b676")}</g>
@@ -32,7 +32,7 @@ for (const { id, name, base, small } of CANDS) {
 await shoot(jobs);
 
 // 확대 비교표
-const css = `body{margin:0;padding:32px;background:#f6f6f1;color:#172520;font:15px/1.6 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}main{max-width:1240px;margin:auto}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 12px}p{margin:0;color:#53645c}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}@media(max-width:860px){.g{grid-template-columns:1fr}}.r{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:20px;border-radius:16px;background:#fff;margin-top:12px}.k{background:#162e25}.px{image-rendering:pixelated}img{display:block}`;
+const css = `body{margin:0;padding:32px;background:#f6f6f1;color:#172520;font:15px/1.6 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}main{max-width:1240px;margin:auto}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 12px}p{margin:0;color:#53645c}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){body{padding:24px 16px}.r{flex-wrap:wrap!important}}.r{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding:20px;border-radius:16px;background:#fff;margin-top:12px}.k{background:#162e25}.px{image-rendering:pixelated}img{display:block}`;
 const col = (f) => `<div class="g">${CANDS.map((c) => `<div>${f(c)}</div>`).join("")}</div>`;
 const im = (s, w, x = "") => `<img src="${s}" width="${w}" height="${w}" alt="" ${x}>`;
 const sheet = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>아이콘 후보 비교표 (시안)</title><style>${css}</style></head><body><main><p>시안, 정식 브랜드 아님</p><h1>Dev AI 앱 아이콘 개선 후보 3개</h1>
@@ -44,4 +44,4 @@ ${col((c) => `<div class="r">${`<img src="icons/${c.id}-raised.svg" width="200" 
 </main></body></html>`;
 writeFileSync(dir + "index.html", sheet);
 await shoot(CANDS.map((c) => ({ html: `<style>html,body{margin:0}svg{display:block;width:16px;height:16px}</style>${readFileSync(`${dir}icons/${c.id}-flat.svg`)}`, w: 16, h: 16, transparent: true, out: `${dir}shots/${c.id}-16-uncorrected.png` })));
-await shoot([{ url: "file://" + dir + "index.html", w: 1320, h: 200, full: true, out: dir + "shots/sheet.png" }]);
+await shoot([{ url: "file://" + dir + "index.html", w: 1320, h: 200, full: true, out: dir + "shots/sheet.png" }, { url: "file://" + dir + "index.html", w: 375, h: 200, full: true, act: noOverflow, out: dir + "shots/sheet-375.png" }]);
