@@ -187,7 +187,7 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 | C12 | 후보 등록만. 발효는 Phase 5에서 D2와 함께 결정 |
 | D5 | Carelog Status Rail 현행 유지 |
 | D6 | 공통 Dialog 개발과 Dev AI 적용 분리 |
-| H1(하단 브랜드 밴드), H2(Hero 정보 패널·장식), H3(Hero 외 제목 크기·자간) | **보류.** Pilot 시안과 측정 후 결정. 승인 전에는 Foundation 준수로 쓰지 않음 |
+| H1(하단 브랜드 밴드), H2(Hero 정보 패널·장식), H3(Hero 외 제목 크기·자간) | **보류.** Pilot 시안과 측정 후 결정. 승인 전에는 Foundation 준수로 쓰지 않음. H2 가운데 정보를 담은 브랜드 머리 면 하나는 2026-12-23 Owner 결정으로 `docs/rules/decoration.md` §1.2·§1.3이 정하고, 패널과 도형의 구성은 계속 보류 |
 | H4(Dev AI 팔레트·Art Direction) | D2에 흡수. 별도 승인 없음 |
 | Foundation 발효, Token 확정, Validator·CI 변경, 제품 적용·배포 | 이 문서 범위 밖. 별도 Owner 승인 |
 
@@ -202,7 +202,7 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 | 랜딩 후보의 자동 검사, 390px, 200% 확대, Reflow, 비텍스트 대비, 스크린리더 | NOT_RUN(실행 전까지 유지) |
 | Hero 장식 개수·높이 1/3 측정 | NOT_RUN |
 | Dev AI 다크 모드 | 공식 미지원, 탐색용 시안. 대비 미검증 |
-| 한쪽 테두리 출처(`docs/rules/decoration.md:127-129`) | UNKNOWN |
+| 한쪽 테두리 출처(`docs/rules/decoration.md` §9) | UNKNOWN |
 | `omai-bplus`와 `oh-my-ai-fe`의 관계(이름 변경 여부) | UNKNOWN. 접근 불가(HTTP 403), 추정하지 않음 |
 | design-system 브랜치 보호·필수 체크, CODEOWNERS 부재 의미 | UNKNOWN |
 | Tailwind v4 전 제품 사용 | UNKNOWN |
