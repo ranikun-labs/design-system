@@ -31,7 +31,11 @@ main{display:grid;gap:16px;width:100%;max-width:472px;margin:0 auto;padding:12px
 .panel.login{gap:20px}
 h1{font-size:1.5rem;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 h1:focus{outline:none}
-.lead{color:var(--muted);text-wrap:balance}.addr b{color:var(--ink);font-weight:600}
+.lead{color:var(--muted);text-wrap:balance}.who{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:0 8px;color:var(--muted);text-align:left}.who dd{color:var(--ink);font-weight:600}
+/* 글자를 키워 폭이 모자라면 이름과 값을 위아래로 쌓는다. 앱 주소와 가린 계정이 중간에서 끊기지 않게 한다. */
+.head{container-type:inline-size}
+@container (max-width:15rem){.who{grid-template-columns:auto;text-align:center}.who dd+dt{margin-top:8px}}
+.panel.ask{gap:20px}
 /* 연결 표시 */
 .mark{display:grid;grid-template-columns:auto 56px auto;justify-content:center;justify-items:center;margin-bottom:16px;color:var(--ink)}
 .mark svg{display:block;width:72px;height:72px;overflow:visible}
@@ -69,7 +73,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem}
 .field label{font-weight:600}
 .field input{width:100%;min-height:48px;border:1px solid var(--input-line);border-radius:10px;background:var(--card);padding:8px 12px}
 .or{display:flex;align-items:center;gap:12px;font-size:.875rem;color:var(--muted)}.or:before,.or:after{content:'';flex:1;border-top:1px solid var(--line)}
-@media(max-width:480px){.top{padding:0 20px;min-height:44px}main{padding:0 0 32px}.panel{border-radius:24px 24px 0 0;padding:24px 20px 16px;gap:20px}.fields,.panel.login{gap:16px}}
+@media(max-width:480px){.top{padding:0 20px;min-height:44px}main{padding:0 0 32px}.panel{border-radius:24px 24px 0 0;padding:24px 20px 16px;gap:20px}.fields,.panel.login,.panel.ask{gap:16px}}
 @media(prefers-reduced-motion:no-preference){.btn{transition:background-color .12s}}
 </style>
 </head>
@@ -79,6 +83,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem}
 <label>화면<select name="screen"><option value="consent">연결 허용</option><option value="login">로그인</option></select></label>
 <label>상태<select name="state"><option value="normal">정상</option><option value="loading">불러오는 중</option><option value="unverified">요청 확인 불가</option><option value="refused">서버가 요청 거절(모르는 권한 등)</option><option value="working">처리 중</option><option value="sent">허용 확인 뒤 이동 중</option><option value="denied">거부함</option><option value="login">로그인 없음·만료</option><option value="relogin">다시 로그인 필요(10분)</option><option value="restart">연결 다시 시작</option><option value="ended">요청 만료·응답 없음</option><option value="error">서버 잠시 안 됨</option><option value="limited">요청 과다</option><option value="notgranted">이용 확인 필요</option><option value="pending">자격 확인 대기</option><option value="example">표시 예시: 모르는 권한</option></select></label>
 <label>요청 앱<select name="app"><option value="Claude">Claude</option><option value="ChatGPT">ChatGPT (예시)</option></select></label>
+<label>해제 기능<select name="cut"><option value="on">켠 빌드</option><option value="off">끈 빌드</option></select></label>
 <label>밝기<select name="theme"><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
 </form></details>
 <div class="top">Dev AI</div>
@@ -86,7 +91,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem}
 
 <script>
 const $=s=>document.querySelector(s), ctl=$('#ctl'), app=$('#app');
-const S={screen:'consent',state:'normal',app:'Claude',theme:'light'};
+const S={screen:'consent',state:'normal',app:'Claude',cut:'on',theme:'light'};
 const NB='Dev\u00a0AI';
 // 서버가 준 이름(client.name)의 예시. 제목·요청 앱 줄·연결 표시는 모두 이 값 하나에서 나온다.
 const RAW=()=>S.app==='Claude'?'Claude (claude.ai)':S.app;
@@ -109,8 +114,11 @@ const L='M152 104H242A40 40 0 0 1 282 144V200A30 30 0 0 0 312 230H368A40 40 0 0 
 // 체크는 색을 채우지 않는다. 이미 허용된 상태(초록 채움)로 읽히지 않게 한다.
 const check='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="8" fill="var(--soft)"/><path d="m7 12.500 3.300 3.300L17 9" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const example=()=>S.app==='ChatGPT'?'<p class="example">예시, 현재 지원 안 함</p>':'';
-const head=(title,lead,withMark)=>`<div class="head">${withMark?mark()+example():''}<h1 id="t" tabindex="-1">${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}</div>`;
-const who=()=>`<span class="addr">요청 앱 <b>${RAW()}</b></span>`;
+const head=(title,lead,withMark)=>`<div class="head">${withMark?mark()+example():''}<h1 id="t" tabindex="-1">${title}</h1>${lead?(lead.startsWith('<dl')?lead:`<p class="lead">${lead}</p>`):''}</div>`;
+// 계정은 가상 값이다. 제품은 로그인 아이디를 앞 네 글자만 남겨 가린다. 확인할 수 없으면 이 줄을 그리지 않는다.
+const who=()=>`<dl class="who"><dt>요청 앱</dt><dd>${RAW()}</dd><dt>로그인한 계정</dt><dd>exam****</dd></dl>`;
+// 뒤 문장은 연결 해제 기능을 켠 빌드에서만 나온다.
+const period=()=>`<p class="raw" id="period">한 번 허용하면 최대 90일 동안 이어지고, 30일 동안 쓰지 않으면 끊겨요.${S.cut==='on'?' 언제든 직접 끊을 수 있어요.':''}</p>`;
 const cannot=`<section class="group" aria-labelledby="no"><h2 id="no">허용해도 주지 않는 범위</h2><ul class="cannot"><li><span>요청에 없는 권한은 포함되지 않아요.</span></li><li><span>${NB}는 안내만 해요. 파일이나 코드를 바꾸지 못하고, 수정과 실행은 연결한 AI가 해요.</span></li></ul></section>`;
 const back='<a href="#" data-stay>취소하고 연결 안내로 돌아가기</a>', undo='<a href="#" data-stay>나중에 해제하는 방법 보기</a>';
 const links=(...a)=>`<div class="links">${a.join('')}</div>`;
@@ -144,9 +152,9 @@ function consent(){
   // 서버가 mcp:read만 받는 설정이면 이 화면은 나오지 않는다. 허용할 수 있는 것처럼 보이지 않게 버튼을 두지 않는다.
   if(st==='example') return panel(`<div class="head"><p class="example">표시 예시, 실제 요청 화면 아님</p><h1 id="t" tabindex="-1">모르는 권한을 보이는 방법</h1></div>`+can(known,knownAfter+`<ul class="can also"><li>${check}<span><code>example:unknown</code><span class="raw">함께 요청한 권한이에요. 쉬운 설명이 아직 없어 원래 이름을 그대로 보여요.</span></span></li></ul>`)+`<p class="msg">서버가 mcp:read만 받는 설정이면 이런 요청은 거절되고 "요청 정보를 확인할 수 없어요" 화면이 나와요. 그래서 이 예시에는 허용 버튼이 없어요.</p>`);
   const busy=st==='working';
-  return panel(head(`${S.app}에 ${NB}를 연결할까요?`,who(),true)+can(known,knownAfter)+cannot+
-  `<div class="acts">${busy?'<p class="note" role="status">처리 중이에요. 잠시만 기다려 주세요.</p>':''}<button class="btn main" ${busy?'disabled aria-busy="true"':'data-to="working"'} aria-describedby="perm">허용하기</button><button class="btn second" ${busy?'disabled':'data-to="denied"'}>거부하기</button></div>
-  ${links(undo,back)}`);
+  return panel(head(`${S.app}에 ${NB}를 연결할까요?`,who(),true)+can(known,knownAfter)+cannot+period()+
+  `<div class="acts">${busy?'<p class="note" role="status">처리 중이에요. 잠시만 기다려 주세요.</p>':''}<button class="btn main" ${busy?'disabled aria-busy="true"':'data-to="working"'} aria-describedby="perm period">허용하기</button><button class="btn second" ${busy?'disabled':'data-to="denied"'}>거부하기</button></div>
+  ${links(undo,back)}`,'ask');
 }
 function login(){return panel(head(`${S.app}에 ${NB} 연결하기`,'로그인하면 연결을 허용할지 물어봐요.',true)+
  `<!-- 제품에서는 Google 공식 버튼을 그대로 쓴다. 시안에는 로고를 넣지 않는다. --><button class="btn second" type="button">Google로 계속하기</button><p class="or">또는 아이디로 로그인</p>
