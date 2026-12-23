@@ -132,7 +132,7 @@ const COPY = {
       body: (v, s) => `${s} 비밀번호 재설정 화면에 아래 코드를 입력해 주세요.`,
       codeLabel: () => "재설정 코드",
       info: (v) => [["로그인 아이디", v.loginId, true], ["유효시간", `${v.expiresMinutes}분, 새 코드를 받으면 이전 코드는 쓸 수 없어요`]],
-      notice: () => "직접 요청하지 않았다면 이 메일을 무시해 주세요. 비밀번호는 바뀌지 않아요. 코드는 다른 사람에게 알려주지 마세요.",
+      notice: (v, promise) => `직접 요청하지 않았다면 이 메일을 무시해 주세요. 비밀번호는 바뀌지 않아요. ${promise ? `${promise} ` : ""}코드는 다른 사람에게 알려주지 마세요.`,
     },
     en: {
       subject: (v, s) => `${s} password reset code`,
@@ -141,7 +141,7 @@ const COPY = {
       body: (v, s) => `Enter the code below on the ${s} password reset screen.`,
       codeLabel: () => "Reset code",
       info: (v) => [["Login ID", v.loginId, true], ["Valid for", `${v.expiresMinutes} minutes. A new code replaces this one`]],
-      notice: () => "If you did not request this, you can ignore this email. Your password will not change. Do not share this code with anyone.",
+      notice: (v, promise) => `If you did not request this, you can ignore this email. Your password will not change. ${promise ? `${promise} ` : ""}Do not share this code with anyone.`,
     },
   },
   "connect-code": {
@@ -263,7 +263,7 @@ export const FOOTER = {
 export const CODE_TYPES = ["password-reset", "connect-code"];
 
 // 유형별 블록 구성. 반환: { subject, preheader, blocks[] }
-export function composeContent(type, locale, vars, serviceName) {
+export function composeContent(type, locale, vars, serviceName, resetPromise = "") {
   const c = type === "verify" ? COPY.verify[locale][vars.method] : COPY[type][locale];
   const s = serviceName;
   const blocks = [];
@@ -273,7 +273,7 @@ export function composeContent(type, locale, vars, serviceName) {
     blocks.push({ kind: "body", text: c.body(vars, s), breakable: type === "connect-code" });
     blocks.push({ kind: "code", label: c.codeLabel(), code: vars.code });
     blocks.push({ kind: "info", rows: c.info(vars) });
-    blocks.push({ kind: "notice", text: c.notice(vars) });
+    blocks.push({ kind: "notice", text: c.notice(vars, resetPromise) });
   } else if (type === "verify") {
     blocks.push({ kind: "title", text: c.title(vars, s) });
     blocks.push({ kind: "body", text: c.body(vars, s) });

@@ -417,7 +417,7 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
   const premium = variant === "premium";
   const v = validateVars(type, vars, options);
   const serviceName = brand.serviceName[locale];
-  const { subject, preheader, blocks } = composeContent(type, locale, v, serviceName);
+  const { subject, preheader, blocks } = composeContent(type, locale, v, serviceName, brand.resetPromise?.[locale]);
 
   // 제목·preheader는 개행과 제어문자를 거부하고 길이 상한을 둔다.
   const subj = validateLine(subject, "subject", 120);
