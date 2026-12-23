@@ -1,0 +1,14 @@
+Carelog
+
+Enter your connection code
+
+This code confirms connecting Example AI to Carelog.
+
+Connection code: 482913
+
+App: Example AI
+Valid for: 5 minutes. A new code replaces this one
+
+If you did not request this, do not enter this code or share it with anyone. Nothing is connected until you enter the code and allow the connection.
+
+This email was sent automatically by Carelog.

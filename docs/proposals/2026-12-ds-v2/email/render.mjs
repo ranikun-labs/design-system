@@ -133,6 +133,8 @@ export function validateVars(type, vars, options = {}) {
       if (out.verifyUrl === undefined) fail("verifyUrl", "필수 변수가 없습니다");
     }
   }
+  // 번호형 유형도 인증번호형과 같이 codeLength와 실제 길이가 같아야 한다.
+  if ((type === "password-reset" || type === "connect-code") && out.code.length !== out.codeLength) fail("code", "codeLength와 길이가 다릅니다");
   return out;
 }
 
@@ -226,11 +228,13 @@ function premiumCtaHtml(label, url, brand) {
 </td></tr></table></td></tr>`;
 }
 
-function bodyHtml(text, premium = false) {
+// breakable: 공백 없는 긴 변수(앱 이름)가 들어가는 본문만 어디서든 줄바꿈을 허용한다. 나머지는 기존 출력 그대로다.
+function bodyHtml(text, premium = false, breakable = false) {
+  const wrap = breakable ? "overflow-wrap:anywhere;" : "";
   if (premium) {
-    return `<tr><td class="rl-pad rl-pad-p" style="padding:4px 40px 0 40px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:16px;line-height:26px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
+    return `<tr><td class="rl-pad rl-pad-p" style="padding:4px 40px 0 40px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:16px;line-height:26px;font-weight:400;color:#4e5968;word-break:keep-all;${wrap}">${meaningBreakHtml(text)}</p></td></tr>`;
   }
-  return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;font-weight:400;color:#4e5968;word-break:keep-all;">${meaningBreakHtml(text)}</p></td></tr>`;
+  return `<tr><td class="rl-pad" style="padding:12px 32px 0 32px;"><p class="rl-body" style="margin:0;font-family:${FONT};font-size:15px;line-height:24px;font-weight:400;color:#4e5968;word-break:keep-all;${wrap}">${meaningBreakHtml(text)}</p></td></tr>`;
 }
 
 function codeHtml(label, code, brand) {
@@ -265,7 +269,8 @@ function infoHtml(rows, premium = false) {
   const cls = premium ? "rl-pad rl-pad-p" : "rl-pad";
   const items = rows
     .map(
-      ([k, v]) => `<tr><td class="rl-line" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;width:96px;vertical-align:top;">${escapeHtml(k)}</td><td class="rl-line rl-strong" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:14px;line-height:20px;font-weight:600;color:#191f28;vertical-align:top;word-break:keep-all;">${escapeHtml(v)}</td></tr>`,
+      // 셋째 값 true: 공백 없는 긴 값(아이디 등)이 표를 넓히지 않게 어디서든 줄바꿈을 허용한다. 없으면 기존 출력 그대로다.
+      ([k, v, breakable]) => `<tr><td class="rl-line" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:13px;line-height:20px;color:#5b6673;width:96px;vertical-align:top;">${escapeHtml(k)}</td><td class="rl-line rl-strong" style="padding:10px 0;border-top:1px solid #e5e8eb;font-family:${FONT};font-size:14px;line-height:20px;font-weight:600;color:#191f28;vertical-align:top;word-break:keep-all;${breakable ? "overflow-wrap:anywhere;" : ""}">${escapeHtml(v)}</td></tr>`,
     )
     .join("");
   return `<tr><td class="${cls}" style="padding:${pad};"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${items}</table></td></tr>`;
@@ -419,7 +424,7 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
   const pre = validateLine(preheader, "preheader", 160);
 
   // artSrc: premium 전용 그래픽 원본. 없으면 그래픽 행을 만들지 않고 메일은 텍스트만으로 완결된다.
-  // security-alert·notice는 그래픽 유형이 아니라서 artSrc를 검증한 뒤 무시한다(단순한 쪽 선택, RESULTS 참고).
+  // security-alert·notice·password-reset·connect-code는 그래픽 유형이 아니라서 artSrc를 검증한 뒤 무시한다(단순한 쪽 선택, RESULTS 참고).
   const hasArt = options.artSrc !== undefined && options.artSrc !== null;
   if (hasArt && !premium) fail("artSrc", "premium 변형에서만 쓸 수 있습니다");
   const artSrc = hasArt ? validateArtSrc(options.artSrc, options.allowedHosts ?? null) : null;
@@ -440,7 +445,7 @@ export function renderEmail({ product, type, locale, vars = {}, options = {} }) 
         rows.push(premium ? premiumTitleHtml(b.text) : titleHtml(b.text));
         break;
       case "body":
-        rows.push(bodyHtml(b.text, premium));
+        rows.push(bodyHtml(b.text, premium, b.breakable === true));
         break;
       case "code":
         rows.push(premium ? premiumCodeHtml(b.label, b.code) : codeHtml(b.label, b.code, brand));

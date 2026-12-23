@@ -15,6 +15,9 @@ rmSync(OUT, { recursive: true, force: true });
 const SAMPLES = {
   "verify-code": { codeLength: 6, code: "482913", expiresMinutes: 10, supportContact: "support@example.com" },
   "verify-link": { verifyUrl: "https://example.com/verify?t=sample-token", expiresMinutes: 30 },
+  // 재설정·연결 확인: 앱 이름·아이디·번호·유효시간은 모두 예시 값이다. 실제 값은 발송 코드가 넘긴다.
+  "password-reset": { loginId: "sample-user", codeLength: 6, code: "482913", expiresMinutes: 10 },
+  "connect-code": { appName: "Example AI", codeLength: 6, code: "482913", expiresMinutes: 5 },
   welcome: { displayName: "홍길동", ctaUrl: "https://example.com/start" },
   "beta-invite": { inviteUrl: "https://example.com/invite#t=sample_TOKEN-1", expiresHours: 72, supportContact: "support@example.com" },
   "security-alert": { eventTime: "2026-12-21 09:00", deviceName: "Example Browser on Linux", locationText: "서울", actionUrl: "https://example.com/security" },
@@ -29,6 +32,8 @@ const SAMPLE_VARS = {
   "beta-invite": SAMPLES["beta-invite"],
   "security-alert": SAMPLES["security-alert"],
   notice: SAMPLES.notice,
+  "password-reset": SAMPLES["password-reset"],
+  "connect-code": SAMPLES["connect-code"],
 };
 const TYPE_IDS = Object.keys(SAMPLE_VARS);
 const ITEMS = {};

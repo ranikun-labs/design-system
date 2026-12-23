@@ -10,6 +10,8 @@ export const LONG_CASE_NAMES = [
   "carelog-long-code-ko",
   "carelog-long-welcome-en-minimal",
   "carelog-long-welcome-en-premium",
+  "devai-long-password-reset-ko-premium",
+  "devai-long-connect-ko-premium",
 ];
 
 // 반환: { [LONG_CASE_NAMES 중 하나]: html }
@@ -36,11 +38,17 @@ export function renderLongCases() {
     const welcomeVars = { displayName: NO_SPACE_NAME };
     const welcomeMinimal = renderEmail({ product: "carelog", type: "welcome", locale: "en", vars: welcomeVars }).html;
     const welcomePremium = renderEmail({ product: "carelog", type: "welcome", locale: "en", vars: welcomeVars, options: { variant: "premium" } }).html;
+    // 공백 없는 긴 아이디·앱 이름과 10자 코드가 정보 표와 번호 면을 넘기지 않는지 본다.
+    const premium = { variant: "premium" };
+    const resetPremium = renderEmail({ product: "devai", type: "password-reset", locale: "ko", vars: { loginId: "a1b2c3d4e5".repeat(6), codeLength: 10, code: "AB12CD34EF", expiresMinutes: 10 }, options: premium }).html;
+    const connectPremium = renderEmail({ product: "devai", type: "connect-code", locale: "ko", vars: { appName: NO_SPACE_NAME, codeLength: 10, code: "AB12CD34EF", expiresMinutes: 5 }, options: premium }).html;
     return {
       "carelog-long-security-ko": securityHtml,
       "carelog-long-code-ko": codeHtml,
       "carelog-long-welcome-en-minimal": welcomeMinimal,
       "carelog-long-welcome-en-premium": welcomePremium,
+      "devai-long-password-reset-ko-premium": resetPremium,
+      "devai-long-connect-ko-premium": connectPremium,
     };
   } finally {
     BRANDS.carelog.serviceName.ko = saved;

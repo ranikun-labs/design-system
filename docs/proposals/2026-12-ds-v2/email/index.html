@@ -86,7 +86,10 @@ a{color:#191f28}
   var state = { theme: "light", view: "both", variant: "minimal" };
   var PREM = window.EMAIL_BUILD_PREMIUM ? window.EMAIL_BUILD_PREMIUM.items : {};
   var $ = function (id) { return document.getElementById(id); };
-  var typeLabels = { "verify-code": "이메일 인증 (인증번호)", "verify-link": "이메일 인증 (링크)", welcome: "가입 환영", "beta-invite": "베타 초대", "security-alert": "보안 알림 (새 기기 로그인)", notice: "일반 알림·리마인더" };
+  var typeLabels = { "verify-code": "이메일 인증 (인증번호)", "verify-link": "이메일 인증 (링크)", welcome: "가입 환영", "beta-invite": "베타 초대", "security-alert": "보안 알림 (새 기기 로그인)", notice: "일반 알림·리마인더", "password-reset": "비밀번호 재설정 (코드)", "connect-code": "외부 앱 연결 확인 (코드)" };
+
+  // 지금 발송 코드가 있는 조합만 실사용 대상이다(근거: APPLICATION.md). 나머지는 형식 확인용 출력이다.
+  var realUse = { devai: ["verify-code", "password-reset", "connect-code", "notice", "beta-invite"] };
 
   Object.keys(B.products).forEach(function (id) {
     var p = B.products[id];
@@ -118,7 +121,7 @@ a{color:#191f28}
     var item = current();
     var p = B.products[$("product").value];
     var status = "시안: " + (state.variant === "premium" ? "Premium (그래픽 행, 후보)" : "Minimal") + " · 제품 색: " + (p.colorStatus) + " · 서비스명: " + p.nameStatus + " (" + p.colorBasis + ")";
-    $("status").textContent = status + " · 제목: " + item.subject;
+    $("status").textContent = status + " · " + ((realUse[$("product").value] || []).indexOf($("type").value) >= 0 ? "실사용 대상(적용 전)" : "형식 확인용") + " · 제목: " + item.subject;
     $("file-links").innerHTML = "";
     var a = document.createElement("a");
     // minimal 항목의 file은 out/ 기준 상대 경로다(manifest 바이트 동일 유지). premium 항목은 out/ 접두를 이미 가진다.

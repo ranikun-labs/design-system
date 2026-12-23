@@ -29,7 +29,7 @@
 | `build.mjs` | `out/`에 발송용 HTML 후보와 .txt 생성 (minimal 36개, `out/premium/` premium 36개) |
 | `measure.mjs` | Playwright Chromium 렌더 측정 (`require('playwright')`, 설치 없음) |
 | `index.html` | Email Design Playground (정적 한 장) |
-| `out/` | build 결과 (제품 3 × 유형 6 × ko/en) |
+| `out/` | build 결과 (제품 3 × 유형 8 × ko/en) |
 | `shots/` | 측정 스크린샷과 `results.json` |
 
 ## 4. 공통 자산과 제품 자산
@@ -38,13 +38,18 @@
 
 제품 자산: `brands.mjs`의 서비스명(ko/en), 브랜드 색(light·dark), 상태, 근거. 링크 호스트 허용 목록은 호출자 `options.allowedHosts`로 받는다.
 
-## 5. 유형 (5개, 인증은 method로 선택)
+## 5. 유형 (7개, 인증은 method로 선택)
 
 1. 이메일 인증: `type: "verify"`, `vars.method: "code" | "link"`. 한 이메일에 두 방식을 동시에 넣지 않는다. 다른 방식의 변수가 같이 들어오면 거부한다.
 2. 가입 환영 (`welcome`)
 3. 베타 초대 (`beta-invite`): 기존 Plain Text 구조와 같은 정보(승인 안내, 링크, 유효시간·1회 사용, 문의처)를 담는다. 문구는 해요체로 바꿨다.
 4. 보안 알림 (`security-alert`): 시간·기기·위치는 변수. 정책 문구는 추정하지 않았다.
 5. 일반 알림·리마인더 (`notice`)
+6. 비밀번호 재설정 코드 (`password-reset`): 로그인 아이디, 코드, 유효시간. 번호형만 있다.
+7. 외부 앱 연결 확인 코드 (`connect-code`): 앱 이름, 코드, 유효시간. 번호형만 있다.
+
+- 6·7은 승인된 구조와 부품을 그대로 쓴다. 보안 확인 메일이라 `security-alert`처럼 그림을 넣지 않는다. 버린 대안은 인증 그림 재사용이다. 가입 인증 메일과 첫인상이 같아져 무엇을 확인하는 코드인지 헷갈릴 수 있다.
+- 메일별 입력값, 판정 이유, 제품 적용 상태는 `APPLICATION.md`에서 관리한다.
 
 ## 6. 타이포·간격·색 수치 (근거 토큰)
 
