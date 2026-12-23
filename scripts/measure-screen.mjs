@@ -19,6 +19,7 @@
 // 검출하는 것(fail): 페이지 가로 넘침(overflow-x:hidden이 가린 것 포함), 말줄임 없이 잘린 글자·조작 요소,
 //   JS 오류, 요청한 상태 속성 미반영, 제품 이름 자리·문서 제목의 틀린 이름, 금지한 이름, 시안·가상 데이터 표시 누락.
 // 알리기만 하는 것(notice): 말줄임, 스크롤 영역, 이름 자리 없음, 허용 목록 밖의 색, 정렬 축 차이, 겹침, 대비, 44px 미만 조작 요소,
+//   줄 사이에서 갈라진 날짜·시각(date-wrap),
 //   expectTexts 중 보이지 않는 것(expected-text). 없다는 사실만 말하고, 일부러 바꿨는지 빠뜨렸는지는 판정하지 않는다.
 //   정렬·겹침·색은 의도한 디자인일 수 있어 판정하지 않는다.
 // 못 하는 것: 디자인 품질·카피, 이미지·canvas·SVG 안의 글자와 색, 그라데이션·이미지 위 글자의 대비,
@@ -35,6 +36,11 @@
 //   요청한 화면에는 visibleText(보이는 글자, 최대 2만 자, 넘으면 visibleTextTruncated: true)와
 //   visibleActions(보이는 조작의 이름, 입력한 값 제외, 최대 300개, 넘으면 visibleActionsTruncated: true)를 함께 남긴다.
 //   놓칠 수 있음: 짧은 문구가 더 긴 다른 문장 안에 있거나 반대 뜻의 문장 안에 있어도 있음으로 본다.
+// date-wrap: 한 덩어리로 읽는 날짜·시각(요일, 오전·오후, ~ 범위, 영어 표기 포함)이 글자 상자 기준으로 두 줄 이상에 놓이면 알린다.
+//   같은 글줄이나 가로 flex의 한 줄 안에서만 잇는다. 각자 블록, 표의 칸, 세로 flex, grid, <br>로 나눈 것은 의도한 배치로 본다.
+//   각 건에 width, textScale, lines(줄별 글자), neededPx(한 줄에 필요한 폭), roomPx(형제를 비켜 놓을 때 쓸 수 있는 폭)가 있다.
+//   unavoidable: true는 neededPx가 roomPx보다 커서 배치를 바꿔도 한 줄에 둘 수 없다는 뜻이다.
+//   못 하는 것: 입력칸·::before의 날짜, "다음 주 화요일"·"3일 전" 같은 표현, 한국어·영어 외의 표기.
 //
 // 계산 출처: 잘림·글자 확대 = docs/proposals/2026-12-ds-v2/content/mockups-v2/measure-v2.js,
 //   대비·JS 오류 = preview/shoot.js. 두 파일은 불러오면 바로 실행되는 형태라 계산만 옮겼고 원본은 바꾸지 않았다.
@@ -58,10 +64,11 @@ const LEVELS = {
   'js-error': 'fail', 'state-rendered': 'fail', 'product-name': 'fail', 'product-name-missing': 'notice',
   'mockup-label': 'fail', 'sample-data-label': 'fail', 'off-theme-color': 'notice', 'align-axis': 'notice',
   overlap: 'notice', contrast: 'notice', 'touch-target': 'notice', 'expected-text': 'notice',
+  'date-wrap': 'notice',
 };
-const TEXT_CHECKS = ['text-clipped', 'text-ellipsis', 'product-name', 'product-name-missing', 'mockup-label', 'sample-data-label', 'contrast', 'expected-text'];
+const TEXT_CHECKS = ['text-clipped', 'text-ellipsis', 'product-name', 'product-name-missing', 'mockup-label', 'sample-data-label', 'contrast', 'expected-text', 'date-wrap'];
 // iframe·shadow DOM 안을 못 재면 "문제 없음"이라고 말할 수 없는 검사
-const DOM_FAIL_CHECKS = ['page-overflow', 'text-clipped', 'product-name'];
+const DOM_FAIL_CHECKS = ['page-overflow', 'text-clipped', 'product-name', 'date-wrap'];
 
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 const die = (message) => { throw new Error(message); };
@@ -647,6 +654,75 @@ function collect(opts) {
       const detail = has(page, text) ? '글자는 보이지만 같은 이름의 조작 요소가 없음'
         : has(whole, text) ? '글자는 있으나 잘림·말줄임·투명·화면 밖이라 보이지 않음' : '보이는 화면에 없음';
       (found['expected-text'] ??= []).push({ id, kind, text, selector: '', detail });
+    }
+  }
+
+  // ---- 줄 사이에서 갈라진 날짜·시각 ----
+  const W = '[^\\S\\n]*'; // 줄바꿈 문자(덩어리 경계)는 넘지 않는다
+  const DAY = `(?:${W}\\([월화수목금토일](?:요일)?\\)|${W}[월화수목금토일]요일)?`;
+  const MONTH = '(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\\.?';
+  const WEEK = `(?:(?:Mon|Tue(?:s)?|Wed(?:nes)?|Thu(?:rs)?|Fri|Sat(?:ur)?|Sun)(?:day)?\\.?,?${W})?`;
+  const DATE = `(?:(?:\\d{4}년${W})?\\d{1,2}월${W}\\d{1,2}일${DAY}|\\d{4}년${W}\\d{1,2}월|\\d{4}\\.${W}\\d{1,2}\\.${W}\\d{1,2}\\.?${DAY}|\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}${DAY}|${WEEK}\\b${MONTH}${W}\\d{1,2}(?:st|nd|rd|th)?(?![\\d:])(?:,?${W}\\d{4}(?![\\d:]))?|${WEEK}\\d{1,2}${W}${MONTH}(?![A-Za-z])(?:,?${W}\\d{4}(?![\\d:]))?)`;
+  const TIME = `(?:(?:오전|오후)${W}\\d{1,2}(?::\\d{2}|시(?!간)(?:${W}\\d{1,2}분)?)|\\d{1,2}시(?!간)(?:${W}\\d{1,2}분)?|\\d{1,2}:\\d{2}(?::\\d{2})?(?:${W}[AaPp]\\.?[Mm]\\b\\.?)?|\\d{1,2}${W}[AP]M\\b)`;
+  const MOMENT = `(?:${DATE}(?:${W}(?:[,·]|at\\b)?${W}${TIME})?|${TIME})`;
+  const WHEN = new RegExp(`(?<![\\d:.A-Za-z])${MOMENT}(?:${W}[~〜–—-]${W}(?:${MOMENT}|\\d{1,2}일${DAY}))?(?![\\d:])`, 'g');
+  // 같은 글줄(블록 하나) 또는 가로 flex 한 줄에 놓인 글자를 순서대로 잇는다
+  const flows = new Map();
+  let flowNow = null; let blockNow = null;
+  const flowWalker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+  for (let n = flowWalker.nextNode(); n; n = flowWalker.nextNode()) {
+    if (n.nodeType === 1) { if (n.tagName === 'BR' && flowNow) flowNow.text.push(['\n']); continue; }
+    const el = n.parentElement;
+    if (!shownSet.has(el)) continue;
+    if (!n.data.trim()) { flowNow?.text.push([' ']); continue; }
+    const block = blockOf(el); const up = block !== body && block.parentElement;
+    const holder = up && /flex/.test(S(up).display) && S(up).flexDirection.startsWith('row') ? up : block;
+    if (!flows.has(holder)) flows.set(holder, { box: holder, text: [] });
+    const flow = flows.get(holder);
+    if (flow !== flowNow) flow.text.push(['\n']); // 사이에 다른 블록이 끼었다
+    else if (block !== blockNow) flow.text.push([' ']);
+    flowNow = flow; blockNow = block;
+    const keep = S(el).whiteSpace.startsWith('pre');
+    for (let i = 0; i < n.data.length; i++) flow.text.push([/\s/.test(n.data[i]) ? (keep && n.data[i] === '\n' ? '\n' : ' ') : n.data[i], n, i]);
+  }
+  // 옆 요소를 비켜 놓을 때 이 글줄이 쓸 수 있는 최대 폭
+  const roomOf = (el) => {
+    const chain = []; for (let n = el; n && n !== root; n = n.parentElement) chain.unshift(n);
+    return chain.reduce((room, n) => {
+      const cs = S(n); if (cs.display === 'inline') return room;
+      const edge = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((sum, k) => sum + parseFloat(cs[k]), 0);
+      const max = cs.maxWidth.endsWith('px') ? parseFloat(cs.maxWidth) + (cs.boxSizing === 'border-box' ? 0 : edge) : Infinity;
+      return Math.min(room, max) - edge;
+    }, vw);
+  };
+  const charRange = document.createRange();
+  for (const { box, text } of flows.values()) {
+    const joined = text.map(([ch]) => ch).join('');
+    for (const m of joined.matchAll(WHEN)) {
+      const rows = [];
+      for (const [ch, node, at] of text.slice(m.index, m.index + m[0].length)) {
+        if (!node || ch === ' ') { if (rows.length) rows.at(-1).text += ' '; continue; }
+        charRange.setStart(node, at); charRange.setEnd(node, at + 1);
+        const q = [...charRange.getClientRects()].at(-1);
+        if (!q || !q.width) continue;
+        const c = { l: q.left, r: q.right, t: q.top, b: q.bottom };
+        const seen = trace(node.parentElement, c);
+        if (seen.hidden || seen.cuts.some((x) => x.gone && x.node)) continue;
+        const mid = (c.t + c.b) / 2; const row = rows.at(-1);
+        // 다음 줄로 넘어간 글자는 아래에 있으면서 앞 글자보다 왼쪽에서 다시 시작한다
+        if (!row || (mid - row.mid > (c.b - c.t) / 2 && c.l < row.r)) rows.push({ mid, l: c.l, r: c.r, text: ch, el: node.parentElement });
+        else { row.l = Math.min(row.l, c.l); row.r = Math.max(row.r, c.r); row.text += ch; }
+      }
+      if (rows.length < 2) continue;
+      const lines = rows.map((x) => norm(x.text));
+      const space = parseFloat(S(rows[0].el).fontSize) * 0.25;
+      const neededPx = Math.ceil(rows.reduce((sum, x) => sum + x.r - x.l, 0) + space * (rows.length - 1));
+      const roomPx = Math.floor(roomOf(box));
+      const unavoidable = neededPx > roomPx;
+      (found['date-wrap'] ??= []).push({
+        selector: selectorOf(rows[0].el), text: norm(m[0]), width: vw, textScale: opts.textScale ?? 1, lines, neededPx, roomPx, unavoidable,
+        detail: `날짜·시각이 ${rows.length}줄로 갈라짐: ${lines.join(' / ')}${unavoidable ? `(한 줄에 ${neededPx}px가 필요한데 쓸 수 있는 폭이 ${roomPx}px라 피할 수 없음)` : ''}`,
+      });
     }
   }
 
