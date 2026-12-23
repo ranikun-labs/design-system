@@ -204,7 +204,7 @@ test("비가시·방향 제어 문자: 제목·본문·URL에서 거부하고 �
 });
 
 test("비가시 문자 거부는 preheader·subject 경로에도 적용된다 (본문 변수에서 preheader로 흘러감)", () => {
-  // notice는 preheader = body 앞 120자, subject = title이므로 두 변수 모두 같은 검사를 거친다.
+  // notice는 preheader = body 앞 120자 안의 문장, subject = title이므로 두 변수 모두 같은 검사를 거친다.
   assert.throws(() => renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "Hi\u202Ethere", body: "본문" } }), EmailTemplateError);
   assert.throws(() => renderEmail({ product: "finance", type: "notice", locale: "en", vars: { title: "제목", body: "Body\u2067text" } }), EmailTemplateError);
 });

@@ -2,6 +2,16 @@
 // 인증번호 길이·유효시간은 정책이 아니라 호출자가 넘기는 변수다. 시안에서는 예시 값만 쓴다.
 // 블록 종류: title, body, code, cta, notice, info, meta, link. render.mjs가 같은 블록을 HTML과 Plain Text로 만든다.
 
+// 미리보기 문구: 본문 앞에서 120자 안에 들어가는 문장까지만 쓴다. 첫 문장이 더 길면 낱말 사이에서 줄이고 줄임표를 붙인다.
+const PREVIEW_MAX = 120;
+function previewText(body) {
+  if (body.length <= PREVIEW_MAX) return body;
+  const ends = [...body.matchAll(/[.!?](?=\s|$)/g)].map((m) => m.index + 1).filter((end) => end <= PREVIEW_MAX);
+  if (ends.length) return body.slice(0, ends.at(-1));
+  const head = Array.from(body.slice(0, PREVIEW_MAX - 1)).filter((ch) => !/^[\ud800-\udfff]$/.test(ch)).join("");
+  return `${head.replace(/\s+\S*$/, "")}…`;
+}
+
 export const LOCALES = ["ko", "en"];
 
 // 변수 스키마 타입: line(한 줄 텍스트), text(여러 줄 본문 허용 안 함, 개행 거부), int(범위), code(영숫자), https(허용 호스트 옵션)
@@ -229,14 +239,14 @@ const COPY = {
   notice: {
     ko: {
       subject: (v) => v.title,
-      preheader: (v) => v.body.slice(0, 120),
+      preheader: (v) => previewText(v.body),
       title: (v) => v.title,
       body: (v) => v.body,
       cta: (v) => v.ctaLabel || "자세히 보기",
     },
     en: {
       subject: (v) => v.title,
-      preheader: (v) => v.body.slice(0, 120),
+      preheader: (v) => previewText(v.body),
       title: (v) => v.title,
       body: (v) => v.body,
       cta: (v) => v.ctaLabel || "View details",

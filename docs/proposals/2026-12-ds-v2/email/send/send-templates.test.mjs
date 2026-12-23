@@ -73,3 +73,17 @@ test("제목·미리보기에 번호·아이디·앱 이름이 없고, HTML에 �
     assert.equal((html.match(/<img/g) ?? []).length, MAILS[name].art ? 1 : 0, name);
   }
 });
+
+test("미리보기 문구는 완결된 문장으로 끝나고, 본문이 길어도 문장 중간에서 끊기지 않는다", () => {
+  const pre = (html) => html.match(/<div style="display:none[^>]*>(.*?)<\/div>/)[1];
+  for (const name of Object.keys(MAILS)) assert.match(pre(read(`${name}.html`)), /[.!?]$/, name);
+  const changed = pre(read("password-changed-ko.html"));
+  assert.ok(txt("password-changed-ko").includes(`${changed} `), "본문에 있는 문장을 그대로 쓴다");
+  const notice = (body, locale = "ko") => renderEmail({ product: "devai", type: "notice", locale, vars: { title: "제목", body } }).preheader;
+  assert.equal(notice("가".repeat(119) + "."), "가".repeat(119) + ".");
+  assert.equal(notice("Version 1.5 is ready. " + "word ".repeat(30) + "end.", "en"), "Version 1.5 is ready.");
+  // 첫 문장이 상한보다 길면 낱말 사이에서 줄이고 줄임표로 끊긴 것을 드러낸다.
+  const long = notice("낱말 ".repeat(60) + "끝.");
+  assert.ok(long.length <= 120 && long.endsWith("낱말…"), long);
+  assert.equal(notice("가".repeat(200)), "가".repeat(119) + "…");
+});
