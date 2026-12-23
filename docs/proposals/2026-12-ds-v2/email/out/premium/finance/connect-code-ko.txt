@@ -2,7 +2,7 @@ Finance
 
 연결 확인 코드예요
 
-Example AI에서 Finance를 연결하려면 연결 화면에 아래 코드를 입력해 주세요.
+Example AI에서 Finance를 연결하려면 Finance 연결 화면에 아래 코드를 입력해 주세요.
 
 확인 코드: 482913
 

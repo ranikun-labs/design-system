@@ -2,7 +2,7 @@ Finance
 
 This is your connection code
 
-To connect Finance in Example AI, enter the code below on the connection screen.
+To connect Finance in Example AI, enter the code below on the Finance connection screen.
 
 Connection code: 482913
 

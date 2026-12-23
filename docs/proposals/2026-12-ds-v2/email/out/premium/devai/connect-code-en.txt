@@ -2,7 +2,7 @@ Dev AI
 
 This is your connection code
 
-To connect Dev AI in Example AI, enter the code below on the connection screen.
+To connect Dev AI in Example AI, enter the code below on the Dev AI connection screen.
 
 Connection code: 482913
 

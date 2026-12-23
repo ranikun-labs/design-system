@@ -4,7 +4,7 @@
 // 주의: 오류 메시지에는 필드 이름만 넣고 값(인증번호·토큰·URL)은 절대 넣지 않는다.
 
 import { BRANDS } from "./brands.mjs";
-import { TYPES, LOCALES, FOOTER, KICKER, composeContent } from "./content.mjs";
+import { TYPES, LOCALES, FOOTER, KICKER, CODE_TYPES, composeContent } from "./content.mjs";
 
 export class EmailTemplateError extends Error {
   constructor(message) {
@@ -134,7 +134,7 @@ export function validateVars(type, vars, options = {}) {
     }
   }
   // 번호형 유형도 인증번호형과 같이 codeLength와 실제 길이가 같아야 한다.
-  if ((type === "password-reset" || type === "connect-code") && out.code.length !== out.codeLength) fail("code", "codeLength와 길이가 다릅니다");
+  if (CODE_TYPES.includes(type) && out.code.length !== out.codeLength) fail("code", "codeLength와 길이가 다릅니다");
   return out;
 }
 
