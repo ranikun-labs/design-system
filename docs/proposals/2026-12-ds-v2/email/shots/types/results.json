@@ -1,0 +1,34 @@
+{
+ "browser": "158.0.8127.36",
+ "types": [
+  "password-reset",
+  "connect-code"
+ ],
+ "minimalRows": 120,
+ "minimalFailures": [],
+ "premiumRows": 120,
+ "premiumFailures": [],
+ "lowContrast": [],
+ "longRows": [
+  {
+   "name": "devai-long-password-reset-ko-premium",
+   "width": 320,
+   "overflowX": false
+  },
+  {
+   "name": "devai-long-password-reset-ko-premium",
+   "width": 375,
+   "overflowX": false
+  },
+  {
+   "name": "devai-long-connect-ko-premium",
+   "width": 320,
+   "overflowX": false
+  },
+  {
+   "name": "devai-long-connect-ko-premium",
+   "width": 375,
+   "overflowX": false
+  }
+ ]
+}

@@ -6,6 +6,8 @@ import { PRODUCT_IDS } from "./brands.mjs";
 import { renderLongCases, LONG_CASE_NAMES } from "./long-cases.mjs";
 
 const CODE = "482913";
+const resetVars = { loginId: "sample-user", codeLength: 6, code: CODE, expiresMinutes: 10 };
+const connectVars = { appName: "Example AI", codeLength: 6, code: CODE, expiresMinutes: 5 };
 const codeVars = { method: "code", codeLength: 6, code: CODE, expiresMinutes: 10, supportContact: "support@example.com" };
 
 test("escaping: 텍스트와 속성 값에서 HTML 특수문자를 이스케이프한다", () => {
@@ -103,7 +105,7 @@ test("console 호출 0건 (spy)", async () => {
   assert.equal(calls.length, 0);
 });
 
-test("15개 이상 조합 렌더 성공: 제품 3 × 유형 6 변형 × ko/en", () => {
+test("15개 이상 조합 렌더 성공: 제품 3 × 유형 8 변형 × ko/en", () => {
   const vars = {
     "verify-code": { type: "verify", vars: codeVars },
     "verify-link": { type: "verify", vars: { method: "link", verifyUrl: "https://example.com/v?x=1", expiresMinutes: 10 } },
@@ -111,6 +113,8 @@ test("15개 이상 조합 렌더 성공: 제품 3 × 유형 6 변형 × ko/en", 
     "beta-invite": { type: "beta-invite", vars: { inviteUrl: "https://example.com/i#t=abc", expiresHours: 72, supportContact: "support@example.com" } },
     "security-alert": { type: "security-alert", vars: { eventTime: "2026-12-21 09:00", deviceName: "Example Browser on Linux", locationText: "서울" } },
     notice: { type: "notice", vars: { title: "예약이 내일 오전 9시예요", body: "잊지 않도록 미리 확인해 보세요.", ctaLabel: "확인하기", ctaUrl: "https://example.com/n" } },
+    "password-reset": { type: "password-reset", vars: resetVars },
+    "connect-code": { type: "connect-code", vars: connectVars },
   };
   let n = 0;
   for (const p of PRODUCT_IDS)
@@ -120,7 +124,7 @@ test("15개 이상 조합 렌더 성공: 제품 3 × 유형 6 변형 × ko/en", 
         assert.ok(r.html.startsWith("<!doctype html>") && r.text.length > 0 && r.subject && r.preheader);
         n += 1;
       }
-  assert.equal(n, 36);
+  assert.equal(n, 48);
 });
 
 test("다크 모드 CSS는 head 스타일에만 있고 본문 style 블록은 없다", () => {
@@ -512,4 +516,70 @@ test("베타 초대: Plain Text(버튼 없음)는 '아래 링크'를 쓰고 바�
   const en = renderEmail({ product: "finance", type: "beta-invite", locale: "en", vars });
   assert.ok(en.text.includes("Use the link below to continue signing up."), "en text");
   assert.ok(!en.text.includes("button"), "en text에 button 표현 없음");
+});
+
+const CODE_TYPES = [["password-reset", resetVars, "loginId"], ["connect-code", connectVars, "appName"]];
+
+test("재설정·연결 확인: 코드·아이디·앱 이름은 본문에만 있고 제목·미리보기에는 없다", () => {
+  for (const [type, vars, nameField] of CODE_TYPES)
+    for (const product of PRODUCT_IDS)
+      for (const locale of ["ko", "en"])
+        for (const variant of ["minimal", "premium"]) {
+          const r = renderEmail({ product, type, locale, vars, options: { variant } });
+          for (const secret of [CODE, vars[nameField]]) {
+            assert.ok(!r.subject.includes(secret) && !r.preheader.includes(secret), `${type} 제목·미리보기`);
+            assert.ok(r.html.includes(secret) && r.text.includes(secret), `${type} HTML·글자 본문`);
+          }
+          assert.ok(r.text.includes(String(vars.expiresMinutes)));
+        }
+});
+
+test("재설정·연결 확인: 링크와 버튼이 없고, 링크 변수를 넘겨도 출력에 나오지 않는다", () => {
+  for (const [type, vars] of CODE_TYPES)
+    for (const variant of ["minimal", "premium"]) {
+      const r = renderEmail({ product: "devai", type, locale: "ko", vars: { ...vars, verifyUrl: "https://example.com/x", actionUrl: "https://example.com/x" }, options: { variant } });
+      assert.ok(!r.html.includes("<a ") && !r.html.includes("https://") && !r.text.includes("https://"));
+    }
+});
+
+test("재설정·연결 확인: 필수값 누락·길이 불일치·줄바꿈을 거부하고 오류에 값을 넣지 않는다", () => {
+  for (const [type, vars, nameField] of CODE_TYPES) {
+    const bad = [
+      ...Object.keys(vars).map((k) => ({ ...vars, [k]: undefined })),
+      { ...vars, code: CODE.slice(1) },
+      { ...vars, code: "48 913" },
+      { ...vars, expiresMinutes: 0 },
+      { ...vars, [nameField]: "a\r\nBcc: x" },
+    ];
+    for (const v of bad)
+      assert.throws(() => renderEmail({ product: "devai", type, locale: "ko", vars: v }), (e) => e instanceof EmailTemplateError && !e.message.includes(CODE) && !e.message.includes(CODE.slice(1)));
+  }
+});
+
+test("재설정·연결 확인: 앱 이름·아이디의 HTML은 이스케이프한다", () => {
+  for (const [type, vars, nameField] of CODE_TYPES) {
+    const r = renderEmail({ product: "devai", type, locale: "ko", vars: { ...vars, [nameField]: "<img src=x>" }, options: { variant: "premium" } });
+    assert.ok(!r.html.includes("<img") && r.html.includes("&lt;img src=x&gt;"));
+  }
+});
+
+test("재설정·연결 확인: 그래픽 유형이 아니라서 artSrc를 검증한 뒤 무시한다", () => {
+  for (const [type, vars] of CODE_TYPES) {
+    const r = renderEmail({ product: "devai", type, locale: "ko", vars, options: { variant: "premium", artSrc: "cid:devai-verify" } });
+    assert.ok(!r.html.includes("<img"));
+    assert.throws(() => renderEmail({ product: "devai", type, locale: "ko", vars, options: { variant: "premium", artSrc: "javascript:x" } }), EmailTemplateError);
+  }
+});
+
+// 새 유형을 만들지 않은 두 메일. 실제 발송 문구가 기존 notice 유형의 입력 상한 안에서 빠짐없이 나오는지 본다.
+test("비밀번호 변경 알림·Google 로그인 안내는 기존 notice로 전달된다", () => {
+  const mails = [
+    { title: "비밀번호가 바뀌었어요", body: "2026-12-23 10:00(한국 시간)에 비밀번호가 바뀌었어요. 모든 기기에서 로그아웃되고 연결한 AI도 끊었어요. 이미 열려 있던 화면은 최대 30분 동안 보일 수 있어요. 직접 바꾸지 않았다면 바로 비밀번호를 다시 재설정하고 고객 지원에 알려 주세요." },
+    { title: "로그인 방법 안내", body: "이 이메일은 Google로 가입했어요. 비밀번호 없이 \"Google로 계속\"을 눌러 로그인하세요. 직접 요청하지 않았다면 이 메일을 무시하세요." },
+  ];
+  for (const vars of mails) {
+    const r = renderEmail({ product: "devai", type: "notice", locale: "ko", vars, options: { variant: "premium" } });
+    assert.equal(r.subject, vars.title);
+    assert.ok(r.text.includes(vars.body));
+  }
 });

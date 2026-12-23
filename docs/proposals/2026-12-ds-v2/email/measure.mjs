@@ -17,7 +17,11 @@ mkdirSync(SHOTS, { recursive: true });
 const WIDTHS = [320, 375, 390, 430, 1280];
 const SCHEMES = ["light", "dark"];
 const PRODUCTS = ["devai", "finance", "carelog"];
-const TYPES = ["verify-code", "verify-link", "welcome", "beta-invite", "security-alert", "notice"];
+const ALL_TYPES = ["verify-code", "verify-link", "welcome", "beta-invite", "security-alert", "notice", "password-reset", "connect-code"];
+// --types=a,b : 고른 유형만 재고 shots/types/에 저장한다. 기존 유형의 스크린샷·results.json은 건드리지 않는다. 옵션이 없으면 전체 측정이다.
+const only = process.argv.find((a) => a.startsWith("--types="))?.slice("--types=".length).split(",") ?? null;
+if (only && (!only.length || only.some((t) => !ALL_TYPES.includes(t)))) throw new Error("--types: 알 수 없는 유형입니다");
+const TYPES = only ?? ALL_TYPES;
 const LOCALES = ["ko", "en"];
 
 // 긴 동적 값 케이스: 정의는 long-cases.mjs 한 곳에만 두고 build.mjs와 함께 쓴다.
@@ -109,7 +113,7 @@ for (const job of jobs) {
 }
 
 // 긴 동적 값 케이스
-for (const name of Object.keys(longCases)) {
+for (const name of only ? [] : Object.keys(longCases)) {
   for (const w of [320, 375]) {
     for (const scheme of SCHEMES) {
       await page.setViewportSize({ width: w, height: 900 });
@@ -121,6 +125,46 @@ for (const name of Object.keys(longCases)) {
       if (name.includes("code") && scheme === "light" && w === 320) await page.screenshot({ path: join(SHOTS, "long-code-w320-light.png"), fullPage: true });
     }
   }
+}
+
+// 고른 유형만: 밝게·어둡게·좁은 폭·PC·이미지 차단을 저장하고 끝낸다.
+if (only) {
+  const dir = join(SHOTS, "types");
+  mkdirSync(dir, { recursive: true });
+  const ctx = async (block) => {
+    const p = await browser.newPage({ deviceScaleFactor: 2 });
+    if (block) await p.route(/\.(png|jpe?g|gif|webp|svg)(\?|$)/i, (r) => r.abort());
+    return p;
+  };
+  const open = await ctx(false);
+  const blocked = await ctx(true);
+  const snap = async (p, product, t, l, w, scheme, suffix = "") => {
+    await p.setViewportSize({ width: w, height: 600 });
+    await p.emulateMedia({ colorScheme: scheme });
+    await p.goto(pathToFileURL(join(OUT, "premium-preview", product, `${t}-${l}.html`)).href, { waitUntil: "load" });
+    await p.screenshot({ path: join(dir, `${product}-${t}-${l}-w${w}-${scheme}${suffix}.png`), fullPage: true });
+  };
+  for (const t of only) {
+    for (const p of PRODUCTS) for (const scheme of SCHEMES) await snap(open, p, t, "ko", 375, scheme);
+    await snap(open, "devai", t, "en", 375, "light");
+    await snap(open, "devai", t, "ko", 320, "light");
+    await snap(open, "devai", t, "ko", 1280, "light");
+    await snap(blocked, "devai", t, "ko", 375, "light", "-imgblocked");
+  }
+  const longRows = [];
+  for (const name of Object.keys(longCases).filter((n) => only.some((t) => n.includes(t.replace("-code", ""))))) {
+    for (const w of [320, 375]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      await page.goto(pathToFileURL(join(OUT, "long", `${name}.html`)).href, { waitUntil: "load" });
+      const m = await page.evaluate(MEASURE);
+      longRows.push({ name, width: w, overflowX: m.overflowX });
+    }
+  }
+  await browser.close();
+  const summary = { browser: results.browser, types: only, minimalRows: results.rows.length, minimalFailures: results.failures, premiumRows: results.premiumRows.length, premiumFailures: results.premiumFailures, lowContrast: [...results.rows, ...results.premiumRows].filter((r) => Object.keys(r.contrastWorst).length).map((r) => `${r.variant} ${r.key} ${r.width} ${r.scheme}`), longRows };
+  writeFileSync(join(dir, "results.json"), JSON.stringify(summary, null, 1) + "\n", "utf8");
+  console.log(JSON.stringify(summary));
+  process.exit(0);
 }
 
 // 스크린샷 세트

@@ -19,6 +19,28 @@ export const TYPES = {
       supportContact: { type: "line", max: 120, required: false },
     },
   },
+  // 비밀번호 재설정 코드. 실제 발송은 번호형뿐이라 링크 입력을 두지 않는다(누르면 바로 바뀌는 링크를 넣지 않는 계약).
+  "password-reset": {
+    label: { ko: "비밀번호 재설정", en: "Password reset" },
+    schema: {
+      loginId: { type: "line", max: 255, required: true },
+      codeLength: { type: "int", min: 4, max: 10, required: true },
+      code: { type: "code", required: true },
+      expiresMinutes: { type: "int", min: 1, max: 1440, required: true },
+      supportContact: { type: "line", max: 120, required: false },
+    },
+  },
+  // 외부 앱 연결 확인 코드. appName은 등록된 앱의 고정 이름만 넘긴다(요청에서 받은 값 금지). 승인 링크 입력을 두지 않는다.
+  "connect-code": {
+    label: { ko: "외부 앱 연결 확인", en: "App connection check" },
+    schema: {
+      appName: { type: "line", max: 60, required: true },
+      codeLength: { type: "int", min: 4, max: 10, required: true },
+      code: { type: "code", required: true },
+      expiresMinutes: { type: "int", min: 1, max: 1440, required: true },
+      supportContact: { type: "line", max: 120, required: false },
+    },
+  },
   welcome: {
     label: { ko: "가입 환영", en: "Welcome" },
     schema: {
@@ -98,6 +120,47 @@ const COPY = {
         fallback: () => "If the button does not open, paste this address into your browser.",
         notice: () => "If you did not request this, you can ignore this email.",
       },
+    },
+  },
+  // 코드 이름은 이용자가 입력하는 화면의 말(재설정 코드, 확인 코드)과 같게 둔다. 제목·미리보기에 코드·아이디를 넣지 않는다.
+  "password-reset": {
+    ko: {
+      subject: (v, s) => `${s} 비밀번호 재설정 코드 안내`,
+      preheader: (v) => `재설정 코드는 ${v.expiresMinutes}분 안에 입력해 주세요.`,
+      title: () => "비밀번호를 다시 설정해 주세요",
+      body: (v, s) => `${s} 비밀번호 재설정 화면에 아래 코드를 입력해 주세요.`,
+      codeLabel: () => "재설정 코드",
+      info: (v) => [["로그인 아이디", v.loginId, true], ["유효시간", `${v.expiresMinutes}분, 새 코드를 받으면 이전 코드는 쓸 수 없어요`]],
+      notice: () => "직접 요청하지 않았다면 이 메일을 무시해 주세요. 비밀번호는 바뀌지 않아요. 코드는 다른 사람에게 알려주지 마세요.",
+    },
+    en: {
+      subject: (v, s) => `${s} password reset code`,
+      preheader: (v) => `Enter the reset code within ${v.expiresMinutes} minutes.`,
+      title: () => "Reset your password",
+      body: (v, s) => `Enter the code below on the ${s} password reset screen.`,
+      codeLabel: () => "Reset code",
+      info: (v) => [["Login ID", v.loginId, true], ["Valid for", `${v.expiresMinutes} minutes. A new code replaces this one`]],
+      notice: () => "If you did not request this, you can ignore this email. Your password will not change. Do not share this code with anyone.",
+    },
+  },
+  "connect-code": {
+    ko: {
+      subject: (v, s) => `${s} 연결 확인 코드 안내`,
+      preheader: (v) => `확인 코드는 ${v.expiresMinutes}분 안에 입력해 주세요.`,
+      title: () => "연결 확인 코드를 입력해 주세요",
+      body: (v, s) => `${v.appName}에서 ${s} 연결을 확인하는 코드예요.`,
+      codeLabel: () => "확인 코드",
+      info: (v) => [["연결할 앱", v.appName, true], ["유효시간", `${v.expiresMinutes}분, 새 코드를 받으면 이전 코드는 쓸 수 없어요`]],
+      notice: () => "직접 요청하지 않았다면 코드를 입력하거나 다른 사람에게 알려주지 마세요. 코드를 입력하고 연결을 허용하기 전에는 연결되지 않아요.",
+    },
+    en: {
+      subject: (v, s) => `${s} connection code`,
+      preheader: (v) => `Enter the code within ${v.expiresMinutes} minutes.`,
+      title: () => "Enter your connection code",
+      body: (v, s) => `This code confirms connecting ${v.appName} to ${s}.`,
+      codeLabel: () => "Connection code",
+      info: (v) => [["App", v.appName, true], ["Valid for", `${v.expiresMinutes} minutes. A new code replaces this one`]],
+      notice: () => "If you did not request this, do not enter this code or share it with anyone. Nothing is connected until you enter the code and allow the connection.",
     },
   },
   welcome: {
@@ -183,6 +246,8 @@ const COPY = {
 // Visual Slot 그래픽 라벨(유형명). 이미지가 막혀도 보이는 텍스트이며 문구 정책이 아니라 그래픽 라벨이다.
 export const KICKER = {
   verify: { ko: "이메일 인증", en: "Email verification" },
+  "password-reset": { ko: "비밀번호 재설정", en: "Password reset" },
+  "connect-code": { ko: "외부 앱 연결 확인", en: "App connection check" },
   welcome: { ko: "가입 환영", en: "Welcome" },
   "beta-invite": { ko: "베타 초대", en: "Beta invite" },
   "security-alert": { ko: "보안 알림", en: "Security alert" },
@@ -218,6 +283,13 @@ export function composeContent(type, locale, vars, serviceName) {
       blocks.push({ kind: "notice", text: cc.notice(vars) });
     }
   }
+  if (type === "password-reset" || type === "connect-code") {
+    blocks.push({ kind: "title", text: c.title(vars, s) });
+    blocks.push({ kind: "body", text: c.body(vars, s), breakable: true });
+    blocks.push({ kind: "code", label: c.codeLabel(), code: vars.code });
+    blocks.push({ kind: "info", rows: c.info(vars) });
+    blocks.push({ kind: "notice", text: c.notice(vars) });
+  }
   if (type === "welcome") {
     blocks.push({ kind: "title", text: c.title(vars, s) });
     blocks.push({ kind: "body", text: c.body(vars, s) });
@@ -241,6 +313,6 @@ export function composeContent(type, locale, vars, serviceName) {
     blocks.push({ kind: "body", text: c.body(vars, s) });
     if (vars.ctaUrl) blocks.push({ kind: "cta", label: c.cta(vars), url: vars.ctaUrl });
   }
-  if (type === "verify" && vars.supportContact) blocks.push({ kind: "meta", text: `${locale === "ko" ? "문의" : "Contact"}: ${vars.supportContact}` });
+  if (["verify", "password-reset", "connect-code"].includes(type) && vars.supportContact) blocks.push({ kind: "meta", text: `${locale === "ko" ? "문의" : "Contact"}: ${vars.supportContact}` });
   return { subject: c.subject(vars, s), preheader: c.preheader(vars, s), blocks };
 }
