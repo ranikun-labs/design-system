@@ -229,7 +229,7 @@ efdd96159718c836a09c56ad58ad0eb8bc37ea6618138119d056c3893744cfe0  ./content/resp
 d74017aee18a579b6a40fe63bb2306d3fd7dd952103806a5919f415d15c7bb93  ./content/verify.js
 a5695198806b3f0825febafa67c80a81a0a8fccc1538b64e52071e5d5f822b10  ./detail/arch-layers.png
 49a037774c2b7e2dce96c8d631385eab88ec762dcb5277966d296e3dd380198c  ./detail/detailed-design.md
-5cee98c97706e5fbbe299305f7faf3a8ebf79f168ef0c537de27252173b329ae  ./detail/diagrams.html
+3a5c02f93d09ae07a0df1a9c6d290ac36f0057a6bc844b0a25cda5263e9e3751  ./detail/diagrams.html
 a30ed4d5e61a65cffbce2c7873762604820592b7b2f5924494e1cb2115c8ab73  ./detail/html/dev-ai-detail.html
 a461fa764a5b2af71f2ba856fe569bfab462882485adefdef11bc577e6e85fef  ./detail/html/notes.md
 0bcad79022233cf1063021d6f55980c9f315fb627848cc712b3516d20c6ec35f  ./detail/html/png/before-after.png
@@ -259,7 +259,7 @@ a06526413de59ca3c9fa33e69bd52b2bc182078c6982fc8a169520cc32a17d03  ./detail/html/
 9c63a5fbb5e49cd3b9569fef89c3b6ebc90eb8c111c57a2393e3fee1d39fae0b  ./detail/html/verify/png.js
 fbb77fd1ea880fed751532275dc2f1185840f36c6a3333b59a366710bae1815d  ./detail/html/verify/verify.js
 680ccf6558e89f4f60c07af5f1e4d6b65003893df266d0238759cf92db33108b  ./detail/render.js
-2b2373539659a005d849ce7cad2a8c4e461c442bdeb1a6f1872cfe19c2315c5f  ./detail/skill-validator-flow.png
+4b0d06664fe1e91bebfda19a7c84fdcaebd24e3ecc5ff501e8b68efead538b91  ./detail/skill-validator-flow.png
 de20b58018fd6e1e5ee5001eea45551955a818168d9d20f573817f4e8b4a64ea  ./detail/token-flow.png
 eccf47a9c747a2fe2054d69cf7ec7d6b5005685003f8ef76dbaaa68ec6e23309  ./email/DESIGN.md
 976f2fda740fca4f7d2a1bde3393472236848f557e379ebfa2dcea24bc7a5cea  ./email/RESULTS.md
@@ -577,7 +577,7 @@ aa1be99cd85313ea257b16330bb99a776a5ed2791904e2931a3c997dc7cea0e0  ./explore/src/
 9b3ccaa44103cea5145e3598fc2ad21bd6ec6cab95ba754274151fe1adf1e76c  ./explore/verify/contrast.txt
 d46bb5feded91208d0007bbd1c73a05dc0e7e2774fe3da7a6b9f1940092ef1bc  ./explore/verify/recheck.js
 f5652e5b0a6d7f181fc6e9f425542c4a981b27bfc419cbbf52744752483c8843  ./explore/verify/verify.js
-3c1d972547398d260af4f791579da0826e50ec7f9ec7eb88c88889e84c241fd5  ./index.html
+492e582a72b173f0528610502f8ab27e908f53952e889f115ecb60a7ecad861a  ./index.html
 c358a7d864b6db1df811acec79f71d1ed231a6ee27203142e853c78978ad2e9b  ./landing/landing-notes.md
 fd86877eec30190107dd0d42f1a955536d7457ecc945ba3f104265d52be8e6c1  ./landing/landing-v3.html
 8396771b3cc2b5350590816b587715b9bf6c689399b16cd4788081f9a45bcc05  ./landing/png/after-1280-dark.png
