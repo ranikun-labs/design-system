@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>조건별 시안 비교 11개 (실험)</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f6;color:#333d4b;font:16px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;line-height:1.35;color:#191f28;margin:16px 0 8px}
+h2{font-size:18px;color:#191f28;margin:32px 0 4px}
+p{margin:0 0 8px}
+.mark{background:#fff1d6;color:#6b3a00;font-weight:600;padding:12px 16px;border-radius:12px}
+ul{list-style:none;margin:12px 0 0;padding:0 16px;background:#fff;border-radius:16px}
+li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding:12px 0;border-top:1px solid #e5e8eb}
+li:first-child{border-top:0}
+li span{display:flex;flex-wrap:wrap;gap:0 16px}
+a{color:#1b57b8;display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible{outline:2px solid #1b57b8;outline-offset:2px}
+i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<main>
+<p class="mark">실험 · 미출시 · 가상 데이터 · 제품 반영 승인 아님</p>
+<h1>조건별 시안 비교 11개</h1>
+<p>같은 요청을 서로 다른 조건의 AI에게 맡겨 만든 화면입니다. 기존 Design Agent가 일반 AI보다 좋은 디자인을 만든다는 근거는 없었습니다.</p>
+<p>조건마다 화면별 시안이 1개뿐이고 AI가 평가했습니다. 사람 평가는 하지 않았습니다. <a href="README.md">조건과 평가 결과</a></p>
+<h2>첫차: 오늘 출고</h2>
+<p>실제로 없는 가상 제품입니다.</p>
+<ul>
+<li><b>A. 일반 AI</b><span><a href="N-A.html">처음 화면<i> N-A</i></a><a href="N-A.html#state=inspect&amp;mode=light">점검 중<i> N-A</i></a><a href="N-A.html#state=default&amp;mode=dark">어두운 화면<i> N-A</i></a></span></li>
+<li><b>B. 디자인 규칙</b><span><a href="N-B.html">처음 화면<i> N-B</i></a><a href="N-B.html#state=inspect&amp;mode=light">점검 중<i> N-B</i></a><a href="N-B.html#state=default&amp;mode=dark">어두운 화면<i> N-B</i></a></span></li>
+<li><b>C. 디자인 규칙 + Design Skill</b><span><a href="N-C.html">처음 화면<i> N-C</i></a><a href="N-C.html#state=inspect&amp;mode=light">점검 중<i> N-C</i></a><a href="N-C.html#state=default&amp;mode=dark">어두운 화면<i> N-C</i></a></span></li>
+<li><b>D. 기존 Design Agent</b><span><a href="N-D.html">처음 화면<i> N-D</i></a><a href="N-D.html#state=inspect&amp;mode=light">점검 중<i> N-D</i></a><a href="N-D.html#state=default&amp;mode=dark">어두운 화면<i> N-D</i></a></span></li>
+<li><b>E. Design Agent + 추가 지식 10줄</b><span><a href="N-E.html">처음 화면<i> N-E</i></a><a href="N-E.html#state=inspect&amp;mode=light">점검 중<i> N-E</i></a><a href="N-E.html#state=default&amp;mode=dark">어두운 화면<i> N-E</i></a></span></li>
+</ul>
+<h2>Carelog: Assistant</h2>
+<p>아직 출시되지 않은 기능의 화면입니다. 고객과 답은 모두 가상입니다.</p>
+<ul>
+<li><b>A. 일반 AI</b><span><a href="K-A.html">처음 화면<i> K-A</i></a><a href="K-A.html#state=result&amp;mode=light">답을 받은 뒤<i> K-A</i></a><a href="K-A.html#state=default&amp;mode=dark">어두운 화면<i> K-A</i></a></span></li>
+<li><b>B. 디자인 규칙</b><span><a href="K-B.html">처음 화면<i> K-B</i></a><a href="K-B.html#state=result&amp;mode=light">답을 받은 뒤<i> K-B</i></a><a href="K-B.html#state=default&amp;mode=dark">어두운 화면<i> K-B</i></a></span></li>
+<li><b>C. 디자인 규칙 + Design Skill</b><span><a href="K-C.html">처음 화면<i> K-C</i></a><a href="K-C.html#state=result&amp;mode=light">답을 받은 뒤<i> K-C</i></a><a href="K-C.html#state=default&amp;mode=dark">어두운 화면<i> K-C</i></a></span></li>
+<li><b>D. 기존 Design Agent</b><span><a href="K-D.html">처음 화면<i> K-D</i></a><a href="K-D.html#state=result&amp;mode=light">답을 받은 뒤<i> K-D</i></a><a href="K-D.html#state=default&amp;mode=dark">어두운 화면<i> K-D</i></a></span></li>
+<li><b>E. Design Agent + 추가 지식 10줄</b><span><a href="K-E.html">처음 화면<i> K-E</i></a><a href="K-E.html#state=result&amp;mode=light">답을 받은 뒤<i> K-E</i></a><a href="K-E.html#state=default&amp;mode=dark">어두운 화면<i> K-E</i></a></span></li>
+<li><b>P. Design Agent + 제품 프로필</b><span><a href="K-P.html">처음 화면<i> K-P</i></a><a href="K-P.html#state=result&amp;mode=light">답을 받은 뒤<i> K-P</i></a><a href="K-P.html#state=default&amp;mode=dark">어두운 화면<i> K-P</i></a></span></li>
+</ul>
+</main>
+</body>
+</html>

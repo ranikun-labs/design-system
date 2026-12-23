@@ -1,0 +1,85 @@
+/* 표현 기법 적용안. 기존 홈 CSS 뒤에 더해지는 층이며, 색·글꼴·모서리는 기존 값만 쓴다. */
+
+/* 1. 작은 반응: 눌리는 곳에만, 색 120ms */
+.dev-home .home-cta,
+.dev-home .home-start-step a,
+.dev-home .beta-nav a { transition: background-color 120ms ease-out, color 120ms ease-out, text-decoration-color 120ms ease-out; }
+.dev-home a.home-cta:hover { background: var(--home-cta-hover); }
+.dev-home a.home-cta:active { background: var(--product-ink); color: #fff; }
+.dev-home { --home-cta-hover: var(--product-dark); }
+.dark .dev-home { --home-cta-hover: #f1f7f2; }
+.dev-home .home-start-step a:hover { color: var(--beta-strong); }
+.dev-home .beta-nav a:hover { color: var(--beta-strong); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 2. 더 깊게: 기본은 기존 계단 그대로. 아래 조건이 모두 맞을 때만 고정 그림으로 바뀐다. */
+.dev-home .home-depth { display: none; }
+.dev-home .home-example-note { margin-top: 14px; }
+
+@media (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  html:has(.home-deeper[data-live]) { scroll-behavior: smooth; }
+  @container (min-width: 64rem) {
+    .dev-home .home-deeper[data-live] {
+      --stage-h: 29rem;
+      --travel: 12px;
+      & .home-deeper-body {
+        display: grid; grid-template-columns: minmax(0, 1fr) 35rem; column-gap: 64px;
+        max-width: 1024px; margin-top: 56px;
+      }
+      & .home-stair { display: block; margin: 0; }
+      & .home-stair li:nth-child(n) {
+        display: flex; flex-direction: column; justify-content: center;
+        min-height: min(80svh, 40rem); margin: 0; padding: 0; border-radius: 0;
+        background: none; color: var(--beta-secondary);
+        scroll-margin-top: calc(50svh - min(40svh, 20rem));
+        transition: color 200ms ease-out;
+      }
+      /* 처음과 끝은 그림 높이와 같게 해서 제목 아래 빈칸과 긴 꼬리를 줄인다. */
+      & .home-stair li:first-child,
+      & .home-stair li:last-child { min-height: var(--stage-h); scroll-margin-top: calc(50svh - var(--stage-h) / 2); }
+      & .home-stair li:nth-child(n) .home-stair-request { margin-top: 10px; font-size: 1.875rem; line-height: 1.3; }
+      & .home-stair li::before {
+        content: ''; width: 32px; height: 4px; margin-bottom: 14px; border-radius: 999px; background: var(--home-accent);
+        transform: scaleX(0); transform-origin: left; transition: transform 200ms ease-out;
+      }
+      & .home-stair li[aria-current] { color: var(--beta-strong); }
+      & .home-stair li[aria-current]::before { transform: none; }
+      /* 결과는 오른쪽 그림이 보여 준다. 화면 낭독에는 원래 글이 그대로 남는다. */
+      & .home-stair-result { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+      & .home-depth {
+        display: block; position: sticky; top: calc(50svh - var(--stage-h) / 2); align-self: start;
+        height: var(--stage-h); margin: 0;
+      }
+      & .home-depth > div { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+      & .home-depth > div::before {
+        content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--fill);
+        opacity: 0; transform: translateY(calc(var(--travel) * -1));
+        transition: opacity 200ms ease-in, transform 200ms ease-in;
+      }
+      & .home-depth > div { box-shadow: inset 0 0 0 1px var(--home-line); isolation: isolate; padding: 0 30px 20px; }
+      & .home-depth > div:nth-child(3) { z-index: 1; --fill: var(--home-deep); --on: var(--home-on-dark); width: 100%; height: 29rem; border-radius: 0 32px 32px 56px; padding-bottom: 28px; }
+      & .home-depth > div:nth-child(2) { z-index: 2; --fill: var(--product-green); --on: #fff; width: 86%; height: 18rem; border-radius: 0 0 36px 36px; }
+      & .home-depth > div:nth-child(1) { z-index: 3; --fill: var(--product-lime); --on: var(--product-ink); width: 68%; height: 8.75rem; border-radius: 0 28px 28px 28px; }
+      & .home-depth a {
+        display: flex; align-items: center; width: fit-content; min-height: 44px;
+        color: var(--beta-secondary); font-size: 0.9375rem; font-weight: 700; text-decoration: none;
+        transition: color 120ms ease-out;
+      }
+      & .home-depth a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      & .home-depth p { font-weight: 720; letter-spacing: -0.03em; line-height: 1.35; opacity: 0; transition: opacity 120ms ease-in; }
+      & .home-depth > div:nth-child(3) p { font-size: 1.625rem; }
+      & .home-depth > div:nth-child(2) p { font-size: 1.375rem; }
+      & .home-depth > div:nth-child(1) p { font-size: 1.125rem; }
+      /* 채워진 겹: 면이 먼저, 글이 바로 뒤. 합쳐서 400ms 안에 끝난다. */
+      & .home-depth > div[data-on]::before { opacity: 1; transform: none; transition: opacity 280ms ease-out, transform 280ms ease-out; }
+      & .home-depth > div[data-on] :is(a, p) { color: var(--on); }
+      & .home-depth > div[data-on] p { opacity: 1; transition: opacity 200ms ease-out 120ms; }
+      & .home-depth > div[data-on] a:focus-visible { outline-color: var(--on); }
+      /* 예시 표시는 그림에 붙어 다닌다. 원래 줄은 화면 낭독용으로만 남긴다. */
+      & .home-depth .home-depth-note { position: absolute; top: calc(100% + 12px); left: 0; opacity: 1; font-weight: 400; letter-spacing: 0; line-height: 1.6; }
+      & .home-deeper-body { margin-bottom: 40px; }
+      & .home-example-note { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .dev-home *, .dev-home *::before { transition: none !important; } }

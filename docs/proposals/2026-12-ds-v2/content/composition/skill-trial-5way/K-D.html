@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko" data-state="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carelog Assistant</title>
+<style>
+:root{color-scheme:light;--page:#f2f4f6;--inset:#f2f4f6;--control:#e9ecef;--card:#fff;--foreground:#191f28;--text-body:#333d4b;--text-secondary:#4e5968;--text-tertiary:#5b6673;--brand-deep:#00605c;--brand-subtle:#d9f1ef;--primary:#007974;--primary-foreground:#fff;--border:#e5e8eb;--input:#78838f;--ring:#007974;--danger:#c42336;--danger-bg:#fdebed;--info:#2a4f86;--info-bg:#e9eff8}
+[data-mode=dark]{color-scheme:dark;--page:#0f1114;--inset:#22262b;--control:#2a2f35;--card:#1a1d21;--foreground:#f2f4f6;--text-body:#d1d6db;--text-secondary:#b4bcc5;--text-tertiary:#98a2ad;--brand-deep:#8fe0d6;--brand-subtle:#0f2e2c;--primary:#3cb7ab;--primary-foreground:#0b1220;--border:#2a2f35;--input:#7f8995;--ring:#3cb7ab;--danger:#ff8a95;--danger-bg:#3a1519;--info:#8fb2ea;--info-bg:#172538}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding:16px 0 96px}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--page);color:var(--text-body);font:400 .9375rem/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{color:var(--foreground)}
+h1{font-size:1.375rem;line-height:1.36;letter-spacing:-.02em}
+h2,.lab{font-size:1.125rem;line-height:1.45;font-weight:700;letter-spacing:-.01em;color:var(--foreground)}
+button,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;word-break:inherit;overflow-wrap:inherit}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.proto{position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:0 16px;background:var(--info-bg);color:var(--info);font-size:.75rem;line-height:1.45}
+.proto summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.proto summary::-webkit-details-marker{display:none}
+.proto details{margin-left:auto}
+.panel{position:absolute;right:8px;top:100%;width:min(300px,calc(100% - 16px));display:grid;gap:8px;padding:16px;border:1px solid var(--input);border-radius:12px;background:var(--card);color:var(--foreground);font-size:.8125rem}
+.panel label{display:grid;gap:4px}
+.panel .chk{display:flex;align-items:center;gap:8px;min-height:44px}
+.panel select{width:100%;min-height:44px;padding:4px 8px;border:1px solid var(--input);border-radius:10px;background:var(--card)}
+.panel input{width:20px;height:20px;flex:none;accent-color:var(--primary)}
+#note{flex-basis:100%}
+#note:not(:empty){padding-bottom:8px}
+.app{flex:1;display:flex;flex-direction:column}
+main{flex:1;min-width:0;padding-bottom:32px}
+.wrap{width:100%;max-width:592px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:4px;min-height:56px}
+.back{display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;border:0;border-radius:10px;background:none;color:var(--text-secondary)}
+.back:hover{background:var(--control)}
+.back svg{width:24px;height:24px}
+.ctx{padding:4px 0 20px}
+.ctx p{font-size:.75rem;line-height:1.45;color:var(--text-tertiary)}
+.ctx div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:.875rem;color:var(--text-secondary)}
+.ctx strong{font-size:1.125rem;color:var(--foreground)}
+.cols{display:grid;gap:32px}
+.cols>*,.ask>*{min-width:0}
+.card{padding:20px;border-radius:16px;background:var(--card)}
+.q{font-size:.8125rem;line-height:1.5;color:var(--text-secondary);margin-bottom:2px}
+.sum{margin-top:8px;font-size:1rem;color:var(--text-body)}
+h3{margin-top:20px;font-size:.8125rem;line-height:1.5;color:var(--text-secondary)}
+.steps li{position:relative;padding:10px 0 10px 18px;font-size:1.0625rem;line-height:1.5;font-weight:600;color:var(--foreground)}
+.steps li+li{border-top:1px solid var(--border)}
+.steps li:before{content:"";position:absolute;left:2px;top:calc(10px + .75em - 3px);width:6px;height:6px;border-radius:50%;background:var(--text-tertiary)}
+.fine{margin-top:12px;font-size:.8125rem;line-height:1.5;color:var(--text-tertiary)}
+.btn{min-height:44px;padding:10px 18px;border:0;border-radius:10px;font-weight:600;font-size:.9375rem;line-height:1.5;background:var(--control);color:var(--foreground);transition:background-color .12s}
+.btn.pri{background:var(--primary);color:var(--primary-foreground)}
+.btn.ghost{background:none;color:var(--text-secondary)}
+.btn.ghost:hover{background:var(--control)}
+.btn:not(.ghost):not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--brand-deep)}
+.btn:disabled{background:var(--control);color:var(--text-tertiary)}
+.act{display:flex;flex-direction:column-reverse;gap:8px;margin-top:16px}
+textarea{display:block;width:100%;padding:11px 14px;border:1px solid var(--input);border-radius:10px;background:var(--card);color:var(--foreground);font-size:1rem;line-height:1.5;resize:vertical;field-sizing:content;min-height:3.125rem}
+textarea::placeholder{color:var(--text-tertiary);opacity:1}
+textarea:disabled{background:var(--control);color:var(--text-tertiary);opacity:1;-webkit-text-fill-color:currentColor}
+.bones{display:grid;gap:14px;margin-top:20px}
+.bones i{height:14px;border-radius:6px;background:var(--control)}
+.bones i:nth-child(2){width:72%}.bones i:nth-child(3){width:80%}.bones i:nth-child(4){width:64%}
+.err{display:flex;gap:12px}
+.err>svg{margin-top:3px;color:var(--danger)}
+.err>div{min-width:0;flex:1}
+.err .btn{margin-top:16px}
+.alert{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--danger-bg);color:var(--danger);font-size:.875rem;font-weight:600}
+.ok{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--brand-subtle);color:var(--brand-deep);font-weight:600}
+.memo .lab{display:block;margin:12px 0 6px;font-size:.875rem}
+.memo textarea{min-height:12rem}
+.work{display:grid;gap:24px;align-content:start}
+[data-state=memo] #res{padding:0 20px;background:none}
+[data-state=memo] .steps li{font-size:.9375rem;font-weight:400;padding-block:6px;border:0}
+[data-state=memo] .steps li:before{top:calc(6px + .75em - 3px)}
+[data-state=memo] .sum{font-size:.9375rem}
+.ask{display:grid;gap:20px;align-content:start}
+.lead{color:var(--text-secondary);font-size:.875rem}
+.sug ul{margin-top:10px}
+.sug button{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;color:var(--foreground);font-weight:600;line-height:1.45}
+.sug svg{color:var(--text-tertiary)}
+form.direct .lab{display:block;margin-bottom:10px}
+form.direct .btn{width:100%;margin-top:10px}
+[data-state=default] .sug ul{border-radius:16px;background:var(--card);overflow:hidden}
+[data-state=default] .sug li+li{border-top:1px solid var(--border)}
+[data-state=default] .sug button{width:100%;min-height:54px;padding:12px 16px;border:0;background:none;font-size:1rem}
+[data-state=default] .sug button:hover{background:var(--inset)}
+[data-state=default] .sug button:focus-visible{outline-offset:-3px;border-radius:16px}
+html:not([data-state=default]) .sug svg{display:none}
+html:not([data-state=default]) .ask :is(h2,.lab){font-size:.9375rem}
+html:not([data-state=default]) .sug ul{display:flex;flex-wrap:wrap;gap:8px}
+html:not([data-state=default]) .sug button{min-height:44px;padding:9px 14px;border:1px solid var(--input);border-radius:10px;background:var(--card);font-size:.875rem;font-weight:500}
+html:not([data-state=default]) .sug button:hover{background:var(--inset)}
+html:not([data-state=default]) .sug button:disabled{background:var(--control);border-color:var(--border);color:var(--text-tertiary)}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;font-size:.75rem;line-height:1.42;font-weight:500;color:var(--text-secondary);text-decoration:none;text-align:center}
+nav a[aria-current]{color:var(--brand-deep);font-weight:700}
+nav a[aria-current] svg{stroke-width:2.5}
+.bottom{position:sticky;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.bottom ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.bottom a span{display:grid;place-items:center;width:48px;height:28px;border-radius:6px}
+.bottom a[aria-current] span{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+.bottom a:focus-visible{outline-offset:-2px}
+.rail{display:none}
+@media(min-width:640px){
+.act{flex-direction:row;justify-content:flex-end}
+#res>.btn{width:auto}
+}
+@media(max-width:639px){#res>.btn,.err .btn{width:100%}}
+#res>.btn{margin-top:16px}
+@media(min-width:768px){
+html{scroll-padding-bottom:24px}
+.app{flex-direction:row}
+.bottom{display:none}
+.rail{display:block;position:sticky;top:0;flex:0 0 80px;width:80px;height:100vh;height:100dvh;align-self:flex-start;padding:16px 8px;background:var(--card);border-right:1px solid var(--border)}
+.rail ul{display:flex;flex-direction:column;gap:8px;height:100%}
+.rail li:last-child{margin-top:auto}
+.rail a{gap:4px;border-radius:10px}
+.rail a span{display:grid}
+.rail a:hover{background:var(--inset)}
+.rail a[aria-current]{background:var(--brand-subtle);box-shadow:inset 0 0 0 2px var(--primary)}
+main{padding-top:16px}
+.card{padding:24px}
+[data-state=memo] #res{padding:0 24px}
+}
+@media(min-width:1180px) and (orientation:landscape){
+.wrap{max-width:1024px;padding:0 32px}
+.cols{grid-template-columns:minmax(0,1fr) 340px;gap:40px}
+[data-state=default] .ask{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 340px;gap:16px 40px}
+[data-state=default] .lead{grid-column:1/-1}
+[data-state=default] .direct textarea{min-height:108px}
+[data-state=default] .sug button{min-height:60px;padding-inline:20px}
+}
+</style>
+</head>
+<body>
+<svg hidden>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+<div class="proto" role="region" aria-label="시안 안내">
+<b data-ds-slot="product-name">Carelog</b><span>시안 — 제품 반영 승인 아님</span><span>가상 데이터</span>
+<details><summary>보기 설정</summary>
+<div class="panel">
+<label>상태<select id="vState"><option value="default">처음 연 상태</option><option value="loading">기다리는 중</option><option value="result">답을 받음</option><option value="memo">메모 고치는 중</option><option value="error">답을 받지 못함</option></select></label>
+<label>화면 모드<select id="vMode"><option value="light">라이트</option><option value="dark">다크</option></select></label>
+<label class="chk"><input type="checkbox" id="vFail">메모 저장 실패로 보기</label>
+</div></details>
+<span id="note" role="status"></span>
+</div>
+<div class="app">
+<nav class="rail" aria-label="주요 탐색"></nav>
+<main>
+<div class="wrap">
+<header>
+<button class="back" type="button" aria-label="원래 화면으로 돌아가기" data-out><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<h1>Assistant</h1>
+</header>
+<section class="ctx" aria-labelledby="ctxT">
+<p id="ctxT">현재 보고 있는 맥락</p>
+<div><strong>한서윤</strong><span>고객</span></div>
+</section>
+<div class="cols">
+<div class="work" id="work">
+<section class="card" id="load" tabindex="-1">
+<p class="q"></p>
+<h2 role="status">내용을 정리하는 중이에요…</h2>
+<div class="bones" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="card err" id="err" role="alert" tabindex="-1">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5h.01"/></svg>
+<div>
+<p class="q"></p>
+<h2>정리하지 못했어요</h2>
+<p class="sum">현재 화면과 고객·일정 데이터는 변경되지 않았어요.</p>
+<button class="btn pri" type="button" id="retry">다시 시도</button>
+</div>
+</section>
+<form class="card memo" id="memo">
+<h2 id="memoT" tabindex="-1">메모에 추가하기 전 확인</h2>
+<label class="lab" for="memoI">고객 메모</label>
+<textarea id="memoI" rows="9" placeholder="저장하기 전에 내용을 확인하고 수정할 수 있어요."></textarea>
+<p class="fine">프로토타입용 예시 결과예요. 저장하기 전에 내용을 확인해 주세요.</p>
+<p class="alert" id="fail" role="alert" hidden>메모를 저장하지 못했어요. 다시 시도해 주세요.</p>
+<div class="act">
+<button class="btn ghost" type="button" id="cancel">추가 취소</button>
+<button class="btn pri" id="save">메모 저장</button>
+</div>
+</form>
+<section class="card" id="res" aria-labelledby="resT">
+<p class="q"></p>
+<h2 id="resT" tabindex="-1">정리 결과</h2>
+<p class="sum">최근 상담에서 일정 변경 이야기가 반복됐습니다.</p>
+<h3>다음에 할 일</h3>
+<ul class="steps"><li>일정 변경 이유 확인</li><li>다음 방문 가능 시간 확인</li><li>이전 요청사항 진행 여부 확인</li></ul>
+<p class="fine" id="fine">프로토타입용 예시 결과예요. 저장하기 전에 내용을 확인해 주세요.</p>
+<button class="btn pri" type="button" id="add">메모에 추가</button>
+<p class="ok" id="ok" role="status" tabindex="-1">고객 메모를 저장했어요.</p>
+</section>
+</div>
+<div class="ask">
+<p class="lead">추천 질문을 고르거나 직접 질문을 입력해 보세요.</p>
+<section class="sug" aria-labelledby="sugT">
+<h2 id="sugT">추천 질문</h2>
+<ul>
+<li><button type="button"><span>최근 흐름 정리</span><svg aria-hidden="true"><use href="#right"/></svg></button></li>
+<li><button type="button"><span>다음에 확인할 질문</span><svg aria-hidden="true"><use href="#right"/></svg></button></li>
+<li><button type="button"><span>다음 상담 준비</span><svg aria-hidden="true"><use href="#right"/></svg></button></li>
+<li><button type="button"><span>최근 기록에서 중요한 내용 보기</span><svg aria-hidden="true"><use href="#right"/></svg></button></li>
+</ul>
+</section>
+<form class="direct" id="direct">
+<label class="lab" for="qI">직접 질문</label>
+<textarea id="qI" rows="2" enterkeyhint="send" placeholder="이 고객이나 일정에 대해 궁금한 점을 적어 주세요."></textarea>
+<button class="btn" id="send">질문 보내기</button>
+</form>
+</div>
+</div>
+</div>
+</main>
+<nav class="bottom" aria-label="주요 탐색"><ul>
+<li><a href="#" data-out><span><svg aria-hidden="true"><use href="#cal"/></svg></span>일정</a></li>
+<li><a href="#" data-out aria-current="page"><span><svg aria-hidden="true"><use href="#users"/></svg></span>고객</a></li>
+<li><a href="#" data-out><span><svg aria-hidden="true"><use href="#user"/></svg></span>계정</a></li>
+</ul></nav>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var root=document.documentElement,STATES=['default','loading','result','memo','error'],MODES=['light','dark'];
+var FIRST='평일 저녁에 연락. 자료는 종이로 받는 편',ASKED='다음 상담 준비';
+var state,mode,asked,memo,saved,saving,timer;
+document.querySelector('.rail').innerHTML=document.querySelector('.bottom').innerHTML;
+function answer(){
+  return [document.querySelector('#res .sum').textContent].concat(all('.steps li').map(function(li){return '- '+li.textContent})).join('\n');
+}
+function fillMemo(){$('memoI').value=(memo?memo+'\n\n':'')+answer();$('fail').hidden=true}
+function syncSend(){
+  $('send').disabled=state==='loading'||!$('qI').value.trim();
+  $('send').classList.toggle('pri',state==='default');
+}
+function render(){
+  root.dataset.state=state;root.dataset.mode=mode;
+  var has=state==='result'||state==='memo';
+  $('work').hidden=state==='default';
+  $('load').hidden=state!=='loading';
+  $('err').hidden=state!=='error';
+  $('memo').hidden=state!=='memo';
+  $('res').hidden=!has;
+  $('fine').hidden=state==='memo';
+  $('add').hidden=state!=='result'||saved;
+  $('ok').hidden=state!=='result'||!saved;
+  all('.q').forEach(function(p){p.textContent=asked});
+  all('.sug button').forEach(function(b){b.disabled=state==='loading'});
+  $('qI').disabled=state==='loading';
+  $('save').disabled=saving;
+  root.querySelector('main').setAttribute('aria-busy',state==='loading');
+  $('vState').value=state;$('vMode').value=mode;
+  syncSend();
+}
+function open(next){
+  clearTimeout(timer);
+  state=next;saved=saving=false;memo=FIRST;
+  asked=state==='default'?'':ASKED;
+  $('qI').value=asked;
+  $('note').textContent='';
+  if(state==='memo')fillMemo();
+}
+function url(){history.replaceState(null,'','#state='+state+'&mode='+mode)}
+function read(){
+  var p=new URLSearchParams(location.hash.slice(1)),s=p.get('state'),m=p.get('mode');
+  s=STATES.indexOf(s)<0?STATES[0]:s;
+  mode=MODES.indexOf(m)<0?MODES[0]:m;
+  if(s!==state)open(s);
+  render();
+}
+function go(next,focusId,top){
+  state=next;render();url();
+  if(top)window.scrollTo(0,0);
+  if(focusId)$(focusId).focus({preventScroll:!!top});
+}
+function ask(text){
+  text=text.trim();
+  if(!text||state==='loading')return;
+  clearTimeout(timer);
+  asked=text;saved=saving=false;$('note').textContent='';
+  go('loading','load',true);
+  timer=setTimeout(function(){go('result','resT',true)},1400);
+}
+all('.sug button').forEach(function(b){b.onclick=function(){var t=b.textContent.trim();$('qI').value=t;ask(t)}});
+$('qI').oninput=syncSend;
+$('qI').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(this.value)}};
+$('direct').onsubmit=function(e){e.preventDefault();ask($('qI').value)};
+$('retry').onclick=function(){ask(asked)};
+$('add').onclick=function(){fillMemo();go('memo','memoT',true)};
+$('cancel').onclick=function(){clearTimeout(timer);saving=false;go('result','add')};
+$('memo').onsubmit=function(e){
+  e.preventDefault();
+  if(saving)return;
+  $('fail').hidden=true;saving=true;render();
+  timer=setTimeout(function(){
+    saving=false;
+    if($('vFail').checked){render();$('fail').hidden=false;$('save').focus();return}
+    memo=$('memoI').value.trim();saved=true;
+    go('result','ok');
+  },400);
+};
+all('[data-out]').forEach(function(el){el.onclick=function(e){e.preventDefault();$('note').textContent='이 시안에서는 Assistant 화면만 열려요.'}});
+$('vState').onchange=function(){open(this.value);render();url();window.scrollTo(0,0)};
+$('vMode').onchange=function(){mode=this.value;render();url()};
+window.addEventListener('hashchange',read);
+read();
+})();
+</script>
+</body>
+</html>

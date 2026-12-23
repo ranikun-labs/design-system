@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko" data-state="default" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>첫차 오늘 출고</title>
+<style>
+:root{color-scheme:light;--background:#f5f4f1;--foreground:#1d1b18;--card:#ffffff;--inset:#ebe9e4;--text-secondary:#57524a;--border:#dcd8d0;--input:#7d766b;--primary:#9a3412;--primary-foreground:#ffffff;--brand-subtle:#fbe9e0;--brand-deep:#7c2a0e;--success:#17653a;--success-bg:#e3f3e9;--warning:#855000;--warning-bg:#fdf0d5;--danger:#b3261e;--danger-bg:#fce8e6;--ring:#9a3412}
+[data-mode=dark]{color-scheme:dark;--background:#14130f;--foreground:#f4f2ed;--card:#1f1d18;--inset:#2a2822;--text-secondary:#bdb7ab;--border:#38352d;--input:#8f887b;--primary:#fb9a6a;--primary-foreground:#2a0f04;--brand-subtle:#43200f;--brand-deep:#ffc3a5;--success:#6fd39a;--success-bg:#12301f;--warning:#f0b95a;--warning-bg:#35270c;--danger:#ff9389;--danger-bg:#3d1613;--ring:#fb9a6a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding:4rem 0 12rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--foreground);font:1rem/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+:focus-visible,.opt:has(:focus-visible){outline:3px solid var(--ring);outline-offset:2px}
+[tabindex="-1"]:focus{outline:0}
+.sub{color:var(--text-secondary)}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.draft{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:0 1rem;padding:.25rem 1rem;background:var(--inset);color:var(--text-secondary);font-size:.8125rem}
+.brand{padding:.5rem 1rem 0;font-weight:700}
+main{flex:1;min-width:0;container-type:inline-size}
+.wrap{max-width:72rem;margin:0 auto;padding:.25rem 1rem 1.5rem}
+.nav{position:sticky;bottom:0;z-index:2;display:flex;background:var(--card);border-top:1px solid var(--border)}
+.nav button{flex:1 1 0;min-width:0;min-height:3.75rem;padding:.25rem;border:0;background:none;color:var(--text-secondary);font-size:.9375rem}
+.nav [aria-current]{color:var(--primary);font-weight:700;box-shadow:inset 0 3px var(--primary)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1rem;margin-bottom:.75rem}
+h1{font-size:1.625rem;line-height:1.3}
+#note{margin-bottom:.75rem;padding:.75rem 1rem;border-radius:.75rem;background:var(--success-bg);color:var(--success);font-weight:600}
+#note:empty{display:none}
+.card{background:var(--card);border-radius:1rem}
+h2{font-size:1.0625rem}
+.cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 1rem;margin:0 0 .5rem}
+.cap .sub{font-size:.875rem}
+#list .card+.cap{margin-top:1.5rem}
+.badge{display:inline-block;padding:.125rem .5rem;border-radius:.375rem;border:1px solid transparent;font-size:.875rem;font-weight:700;background:var(--inset);color:var(--text-secondary)}
+.doing{background:var(--warning-bg);color:var(--warning)}
+.fault{background:var(--danger-bg);color:var(--danger)}
+.ready{background:var(--success-bg);color:var(--success)}
+.out{background:none;border-color:var(--input)}
+li+li{border-top:1px solid var(--border)}
+.row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.125rem .75rem;width:100%;padding:.75rem 1rem;border:0;border-radius:1rem;background:none;text-align:left}
+button.row:hover{background:var(--inset)}
+.l{flex:1 1 9rem;min-width:0}
+.r{text-align:right}
+.l>span,.r>span,.more,.go{display:block}
+.id{display:flex!important;flex-wrap:wrap;align-items:center;gap:0 .625rem}
+.num{font-size:1.5rem;font-weight:750;line-height:1.35}
+.time{font-size:1.25rem;font-weight:650;line-height:1.6}
+.row .sub{font-size:.9375rem}
+.more{flex:1 1 100%;font-size:.9375rem}
+.late{color:var(--danger);font-weight:700}
+.go{display:none;flex:1 1 100%;margin-top:.625rem}
+.main{min-height:3.5rem;padding:.75rem 1rem;border:0;border-radius:.75rem;background:var(--primary);color:var(--primary-foreground);font-weight:700;font-size:1.0625rem;text-align:center}
+.main:disabled{background:var(--inset);color:var(--text-secondary)}
+.second{min-height:3.5rem;padding:.75rem 1rem;border:1px solid var(--input);border-radius:.75rem;background:var(--card);font-weight:600}
+.spare{margin-top:1rem;padding:0 1rem}
+.board{display:none}
+[data-state=default] #pane,[data-state=inspect] #list{display:none}
+[data-state=default] .first .num{font-size:2.5rem;line-height:1.2}
+[data-state=default] .first .time{font-size:1.625rem;line-height:1.7}
+[data-state=default] .first .go{display:block}
+[data-state=inspect] .head{display:none}
+.ph{padding:.5rem 1rem .625rem}
+.ph .num{font-size:2.25rem;line-height:1.2}
+.ph .line{display:flex;flex-wrap:wrap;gap:0 .75rem}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .75rem;padding:.375rem 1rem;border-top:1px solid var(--border)}
+.item h3{flex:1 1 4.75rem;font-size:1.0625rem}
+.opts{flex:3 1 12rem;display:flex;flex-wrap:wrap;gap:.625rem}
+.opt{position:relative;flex:1 1 5rem;display:flex;align-items:center;justify-content:center;min-height:3.375rem;padding:.25rem .5rem;border:1px solid var(--input);border-radius:.75rem;font-weight:600;cursor:pointer;touch-action:manipulation}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt:has(:checked){font-weight:750;box-shadow:inset 0 0 0 2px currentColor;border-color:currentColor;background:var(--success-bg);color:var(--success)}
+.opt.bad:has(:checked){background:var(--danger-bg);color:var(--danger)}
+.opt:has(:checked)::before{content:"✓";margin-right:.375rem}
+.opt.bad:has(:checked)::before{content:"!"}
+.memo{flex:1 1 100%;padding-bottom:.5rem}
+.memo label{display:block;font-weight:600;margin-bottom:.25rem}
+textarea{display:block;width:100%;min-height:3.5rem;padding:.75rem;border:1px solid var(--input);border-radius:.75rem;background:var(--card);resize:vertical;field-sizing:content}
+[aria-invalid=true]{border:2px solid var(--danger)}
+.err{color:var(--danger);font-weight:600}
+.bar{padding:.625rem 1rem .75rem;background:var(--card);border-top:1px solid var(--border);border-radius:0 0 1rem 1rem}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .75rem;margin-bottom:.5rem}
+.say b{font-size:1rem}
+.say span{font-size:.9375rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btns .second{flex:1 1 8rem}
+.btns .main{flex:1.4 1 9rem}
+@container (min-width:18rem){.bar{position:sticky;bottom:3.75rem;z-index:1}}
+.first-look{padding:1.5rem}
+.first-look .num{font-size:3.5rem;line-height:1.2}
+.first-look .main{width:100%;margin-top:1.5rem}
+.first-look .more{margin-top:.75rem;font-size:1rem}
+.msg{max-width:36rem;margin:0 auto;padding:2rem 1.25rem}
+.msg h2{font-size:1.375rem;line-height:1.4;margin-bottom:.5rem}
+.msg .main{width:100%;margin-top:1.5rem}
+.msg.bad{background:var(--danger-bg)}
+.msg.bad h2{color:var(--danger)}
+.sk{display:flex;justify-content:space-between;gap:1rem;padding:1.125rem 1rem}
+.sk i{width:45%;min-height:2.5rem;border-radius:.5rem;background:var(--inset)}
+.sk i+i{width:20%}
+@media (min-width:768px){
+  html{scroll-padding-bottom:9rem}
+  #app{display:grid;grid-template-columns:min(12rem,25vw) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+  .draft{grid-column:1/-1;padding-inline:1.5rem}
+  .brand{padding:1.5rem 1.5rem 1rem;font-size:1.25rem;background:var(--card)}
+  .nav{grid-area:3/1;flex-direction:column;position:static;border:0;padding:0 .75rem}
+  .nav button{flex:none;min-height:3rem;padding:.5rem .75rem;border-radius:.625rem;text-align:left;font-size:1rem}
+  .nav button:hover{background:var(--inset)}
+  .nav [aria-current]{background:var(--brand-subtle)!important;color:var(--brand-deep);box-shadow:none}
+  main{grid-area:2/2/4/3}
+  .wrap{padding:1.5rem}
+  .board{display:block;margin-bottom:2rem}
+  .board dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.5rem,100%),1fr));gap:1rem;padding:1rem}
+  .board dd{margin-top:.375rem;font-size:1.125rem;font-weight:650;display:flex;flex-wrap:wrap;gap:0 .75rem}
+  .bar{bottom:0!important}
+}
+@container (min-width:56rem){
+  .panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:2rem;align-items:start}
+  html .panes #list,html .panes #pane{display:block}
+  html .wrap .head{display:flex}
+  html .wrap .first .num{font-size:1.5rem;line-height:1.35}
+  html .wrap .first .time{font-size:1.25rem;line-height:1.6}
+  html .wrap .first .go{display:none}
+  .row[aria-current]{background:var(--brand-subtle)!important}
+  .ph{padding:1rem}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="draft"><b>시안 — 제품 반영 승인 아님</b><span>가상 데이터</span><span id="mock" role="status"></span></div>
+  <div class="brand"><span data-ds-slot="product-name">첫차</span></div>
+  <main><div class="wrap">
+    <div class="head"><h1 tabindex="-1">오늘 출고</h1><p class="sub">지금 <b>05:42</b></p></div>
+    <p id="note" role="status"></p>
+    <div id="body"></div>
+  </div></main>
+  <nav class="nav" aria-label="메뉴">
+    <button type="button" data-nav="today" aria-current="page">오늘 출고</button>
+    <button type="button" data-nav="지난 점검">지난 점검</button>
+    <button type="button" data-nav="설정">설정</button>
+  </nav>
+</div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},root=document.documentElement;
+var STATES=['default','inspect','empty','loading','error'],MODES=['light','dark'];
+var ITEMS=['타이어','등화장치','제동','문 열림','소화기','계기판'];
+var LABEL={before:'점검 전',doing:'점검 중',fault:'이상 있음',ready:'출고 가능',out:'출고함'};
+var NOW=342,SPARE='7150';
+var cars,spare,state,mode,sel,timer;
+function reset(){
+  function car(n,route,time,who,c,memo,out){return{n:n,route:route,time:time,who:who,c:c||[],memo:memo||[],out:!!out}}
+  var all=['ok','ok','ok','ok','ok','ok'];
+  cars=[
+    car('7121','1번 순환','05:20','문가람',all.slice(),[],1),
+    car('7108','3번 시장','05:30','서이안',[,,'bad'],[,,'밟으면 소리가 남']),
+    car('7134','2번 언덕','05:50','노하람',['ok','ok']),
+    car('7142','1번 순환','06:00','표은결',all.slice()),
+    car('7115','5번 강변','06:05','구다솜'),
+    car('7127','3번 시장','06:15','방새벽'),
+    car('7139','2번 언덕','06:20','마루한')];
+  spare=SPARE;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function left(c){return ITEMS.filter(function(_,i){return !c.c[i]}).length}
+function status(c){
+  if(c.out)return'out';
+  if(c.c.indexOf('bad')>-1)return'fault';
+  var n=left(c);return n===0?'ready':n===6?'before':'doing';
+}
+function gap(c){var p=c.time.split(':');return p[0]*60+ +p[1]-NOW}
+function gapText(c){var g=gap(c);return c.out?'':g<0?-g+'분 지남':g+'분 남음'}
+function isLate(c){return !c.out&&gap(c)<0}
+function badge(c){var s=status(c);return'<span class="badge '+s+'">'+LABEL[s]+'</span>'}
+function goText(c){return status(c)==='before'?'점검 시작':'이어서 점검'}
+function faults(c){return c.out?'':ITEMS.map(function(t,i){return c.c[i]==='bad'&&(c.memo[i]||'').trim()?'<span class="more">'+t+': '+esc(c.memo[i])+'</span>':''}).join('')}
+function lateLine(c){return isLate(c)?'<span class="more late">출고 시각이 지났어요</span>':''}
+function subs(c){return c.route+' · '+c.who+(c.of?' · '+c.of+' 대신 예비차':'')}
+function firstIndex(){for(var i=0;i<cars.length;i++)if(!cars[i].out)return i;return -1}
+function rowHtml(c,i,first){
+  var tag=c.out?'div':'button';
+  return'<li><'+tag+' class="row'+(first?' first':'')+'"'+(c.out?'':' type="button" data-car="'+i+'"')+(state==='inspect'&&sel===i?' aria-current="true"':'')+'>'+
+    '<span class="l"><span class="id"><span class="num">'+c.n+'</span>'+badge(c)+'</span><span class="sub">'+subs(c)+'</span></span>'+
+    '<span class="r"><span class="time">'+c.time+'</span><span class="sub">'+gapText(c)+'</span></span>'+
+    lateLine(c)+faults(c)+(first?'<span class="go main">'+goText(c)+'</span>':'')+'</'+tag+'></li>';
+}
+function drawList(){
+  var f=firstIndex(),todo='',done='',nd=0;
+  cars.forEach(function(c,i){if(c.out){done+=rowHtml(c,i);nd++}else todo+=rowHtml(c,i,i===f)});
+  $('#list').innerHTML='<div class="cap"><h2>출고할 차 '+(cars.length-nd)+'대</h2>'+(todo?'<span class="sub">출고 시각이 빠른 순서예요.</span>':'')+'</div>'+
+    '<div class="card">'+(todo?'<ul>'+todo+'</ul>':'<p class="row">오늘 차량이 모두 나갔어요.</p>')+'</div>'+
+    (done?'<div class="cap"><h2>출고함 '+nd+'대</h2></div><div class="card"><ul>'+done+'</ul></div>':'')+
+    '<p class="spare sub">'+(spare?'예비차 <b>'+spare+'</b>':'남은 예비차가 없어요.')+'</p>';
+  $('#board').innerHTML=Object.keys(LABEL).map(function(k){
+    var ns=cars.filter(function(c){return status(c)===k}).map(function(c){return'<span>'+c.n+'</span>'}).join('');
+    return'<div><dt><span class="badge '+k+'">'+LABEL[k]+'</span></dt><dd>'+(ns||'<span class="sub">없음</span>')+'</dd></div>'}).join('');
+}
+function drawPane(){
+  var p=$('#pane'),c;
+  if(state!=='inspect'){
+    var f=firstIndex();c=cars[f];
+    p.innerHTML=c?'<div class="cap"><h2>먼저 볼 차</h2></div><div class="card first-look"><div class="id"><span class="num">'+c.n+'</span>'+badge(c)+'</div><p class="sub">'+subs(c)+'</p><p><span class="time">'+c.time+' 출고</span> <span class="sub">'+gapText(c)+'</span></p>'+lateLine(c)+faults(c)+'<button type="button" class="main" data-car="'+f+'">'+goText(c)+'</button></div>':'';
+    return;
+  }
+  c=cars[sel];
+  p.innerHTML='<div class="card"><div class="ph"><h2 class="id" id="pt" tabindex="-1"><span class="num">'+c.n+'</span><span id="pb"></span></h2>'+
+    '<p class="sub">'+subs(c)+'</p><p class="line"><b>'+c.time+' 출고</b><span>'+gapText(c)+'</span>'+(isLate(c)?'<span class="late">출고 시각이 지났어요</span>':'')+'</p></div>'+
+    ITEMS.map(function(t,i){
+      function opt(v,l){return'<label class="opt '+v+'"><input type="radio" name="c'+i+'" value="'+v+'" data-i="'+i+'"'+(c.c[i]===v?' checked':'')+'>'+l+'</label>'}
+      return'<div class="item"><h3 id="h'+i+'">'+t+'</h3><div class="opts" role="radiogroup" aria-labelledby="h'+i+'">'+opt('ok','정상')+opt('bad','이상')+'</div>'+
+        '<div class="memo" id="m'+i+'"'+(c.c[i]==='bad'?'':' hidden')+'><label for="t'+i+'">어떤 이상인지 적어 주세요</label><textarea id="t'+i+'" rows="1" data-memo="'+i+'" aria-describedby="e'+i+'">'+esc(c.memo[i]||'')+'</textarea><p class="err" id="e'+i+'" role="alert"></p></div></div>'}).join('')+
+    '<div class="bar"><div class="say"><b id="say" aria-live="polite"></b><span class="sub" id="tip"></span></div><div class="btns"><button type="button" class="second" data-act="later">나중에 이어서</button><button type="button" class="main" id="act"></button></div></div></div>';
+  drawBar();
+}
+function drawBar(){
+  var c=cars[sel],s=status(c),n=left(c),bad=s==='fault',a=$('#act');
+  $('#pb').innerHTML=badge(c);
+  $('#say').textContent=(bad?'이상이 있어 출고할 수 없어요.'+(n?' ':''):'')+(n?n+'개 남았어요':bad?'':'모두 정상이에요');
+  $('#tip').textContent=bad?(spare?'예비차 '+spare:'남은 예비차가 없어요.'):'확정하면 되돌릴 수 없어요.';
+  a.textContent=bad?'예비차로 바꾸기':'출고 확정';
+  a.dataset.act=bad?'swap':'confirm';
+  a.disabled=bad?!spare:n>0;
+}
+function draw(){
+  clearTimeout(timer);
+  cars.forEach(function(c,i){if(!(state==='inspect'&&i===sel))c.c.forEach(function(v,k){if(v==='bad'&&!(c.memo[k]||'').trim())delete c.c[k]})});
+  root.dataset.state=state;root.dataset.mode=mode;
+  $('#note').textContent='';$('#mock').textContent='';
+  var b=$('#body');
+  if(state==='empty')b.innerHTML='<div class="card msg"><h2>오늘 출고할 차량이 없어요</h2><p class="sub">배차가 등록되면 여기에 보여요.</p></div>';
+  else if(state==='loading'){
+    var sk='<div class="sk"><i></i><i></i></div>';
+    b.innerHTML='<p role="status" style="margin-bottom:.75rem">오늘 출고할 차량을 불러오는 중이에요</p><div class="card" aria-hidden="true">'+sk+sk+sk+sk+sk+'</div>';
+  }
+  else if(state==='error')b.innerHTML='<div class="card msg bad" role="alert"><h2>차량을 불러오지 못했어요</h2><p>점검 상태를 확인할 수 없으니 출고하지 말고 다시 불러와 주세요.</p><button type="button" class="main" data-act="retry">다시 불러오기</button></div>';
+  else{
+    b.innerHTML='<section class="board" aria-labelledby="bt"><div class="cap"><h2 id="bt">전체 상황</h2></div><dl class="card" id="board"></dl></section><div class="panes"><section id="list" aria-label="차량 목록"></section><section id="pane" aria-label="차량 점검"></section></div>';
+    drawList();drawPane();
+  }
+}
+function hash(){return'#state='+state+'&mode='+mode}
+function go(s,i,msg){
+  state=s;sel=i;
+  try{history.pushState({car:i},'',hash())}catch(e){}
+  draw();
+  if(msg)$('#note').textContent=msg;
+  scrollTo(0,0);
+  ($('#pt')||$('h1')).focus({preventScroll:true});
+}
+function read(){
+  var q=new URLSearchParams(location.hash.slice(1)),h=history.state;
+  state=STATES.indexOf(q.get('state'))>-1?q.get('state'):STATES[0];
+  mode=MODES.indexOf(q.get('mode'))>-1?q.get('mode'):MODES[0];
+  if(!h||!cars)reset();
+  sel=h&&h.car!=null?h.car:2;
+  if(state==='inspect'&&cars[sel].out)state='default';
+  try{history.replaceState({car:sel},'')}catch(e){}
+  draw();
+}
+function blocked(){
+  if(state!=='inspect')return false;
+  var c=cars[sel];
+  for(var i=0;i<6;i++)if(c.c[i]==='bad'&&!(c.memo[i]||'').trim()){
+    $('#e'+i).textContent='내용을 적어야 저장돼요.';
+    $('#t'+i).setAttribute('aria-invalid','true');$('#t'+i).focus();return true;
+  }
+  return false;
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t||t.disabled)return;
+  var d=t.dataset,c=cars[sel];
+  if(d.nav){
+    if(d.nav!=='today')$('#mock').textContent=d.nav+' 화면은 이 시안에 없어요.';
+    else if(state==='inspect'&&!blocked())go('default',null);
+  }else if(d.car){
+    if(!(state==='inspect'&&+d.car===sel)&&!blocked())go('inspect',+d.car);
+  }else if(d.act==='later'){
+    if(!blocked())go('default',null,c.n+' 점검을 저장했어요.');
+  }else if(d.act==='confirm'){
+    if(status(c)==='ready'){c.out=true;go('default',null,c.n+' 출고를 확정했어요.')}
+  }else if(d.act==='swap'){
+    if(spare&&!blocked()){
+      c.of=c.n;c.n=spare;spare='';c.c=[];c.memo=[];
+      go('inspect',sel,'예비차 '+c.n+'으로 바꿨어요.');
+    }
+  }else if(d.act==='retry'){
+    go('loading',null);
+    timer=setTimeout(function(){reset();go('default',null)},900);
+  }
+});
+document.addEventListener('change',function(e){
+  var i=e.target.dataset.i;if(i==null)return;
+  cars[sel].c[i]=e.target.value;
+  $('#m'+i).hidden=e.target.value!=='bad';
+  drawBar();drawList();
+});
+document.addEventListener('input',function(e){
+  var i=e.target.dataset.memo;if(i==null)return;
+  cars[sel].memo[i]=e.target.value;
+  if(e.target.value.trim()){e.target.removeAttribute('aria-invalid');$('#e'+i).textContent=''}
+  drawList();
+});
+addEventListener('hashchange',read);
+read();
+})();
+</script>
+</body>
+</html>
