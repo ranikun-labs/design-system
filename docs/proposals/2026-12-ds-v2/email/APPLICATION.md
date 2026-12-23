@@ -33,7 +33,7 @@
 
 | 메일 | 유형 | 적용 대상(저장소·클래스) | 담당 | 적용 상태 | 검증 증거 | 비고 |
 |---|---|---|---|---|---|---|
-| 가입 이메일 인증번호 | `verify` | platform-services `SesVerificationCodeSender` | Dev AI 제품 담당 | 대기 | 시안 렌더·자동 검사만. 실제 수신 NOT_RUN | V0.1 공개 뒤 시작 |
+| 가입 이메일 인증번호 | `verify` | platform-services `SesVerificationCodeSender` | Dev AI 제품 담당 | 대기 | 시안 렌더·자동 검사만. 실제 수신 NOT_RUN | 시작 시점은 제품 담당이 정함 |
 | 비밀번호 재설정 코드 | `password-reset` | platform-services `SesPasswordResetMailer.sendCode` | 미정 | 담당 없음 | 시안 렌더·자동 검사만(`shots/types/`). 실제 수신 NOT_RUN | — |
 | 비밀번호 변경 알림 | `notice` | platform-services `SesPasswordResetMailer.sendChanged` | 미정 | 담당 없음 | 실제 문구를 `notice`에 넣은 자동 검사. 실제 수신 NOT_RUN | — |
 | Google 가입자 로그인 안내 | `notice` | platform-services `SesPasswordResetMailer.sendGoogleNotice` | 미정 | 담당 없음 | 위와 같음. 실제 수신 NOT_RUN | — |
