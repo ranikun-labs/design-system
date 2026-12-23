@@ -5,8 +5,9 @@
 // 실행: node scripts/measure-screen.mjs --config <설정.json> --out <출력 폴더>
 //   playwright는 이 저장소, NODE_PATH, `npm root -g` 순으로 찾는다. 저장소 의존성으로 넣지 않는다.
 // 설정: { schema: 1, file: "/절대/index.html",
-//         views: [{ id, width, height, textScale, hash, expectAttrs, allowedColors }],
+//         views: [{ id, width, height, textScale, hash, expectAttrs, allowedColors, expectTexts }],
 //         name: { expected: [], forbidden: [] }, requireLabels: { mockup, sampleData } }
+//   expectTexts(선택): [{ id, kind: "text"|"action", text }]. 화면에 있어야 할 문구와 조작. text의 {{이름}}은 바뀌는 값이다.
 // 출력: <출력 폴더>/result.json, <view id>.png. result.json은 끝까지 잰 경우에만 생긴다(시작할 때 이전 것을 지운다).
 // 요청: 측정 대상 파일 자신과 data:·blob:만 허용한다. 다른 로컬 파일, 외부 주소, 다른 문서로의 이동은 막고 blockedRequests에 남긴다.
 // 종료 코드: 0 = 불합격 0·못 잰 검사 0, 1 = 불합격 있음, 2 = 못 잰 검사(NOT_RUN) 있음 또는 실행 실패.
@@ -17,7 +18,8 @@
 //
 // 검출하는 것(fail): 페이지 가로 넘침(overflow-x:hidden이 가린 것 포함), 말줄임 없이 잘린 글자·조작 요소,
 //   JS 오류, 요청한 상태 속성 미반영, 제품 이름 자리·문서 제목의 틀린 이름, 금지한 이름, 시안·가상 데이터 표시 누락.
-// 알리기만 하는 것(notice): 말줄임, 스크롤 영역, 이름 자리 없음, 허용 목록 밖의 색, 정렬 축 차이, 겹침, 대비, 44px 미만 조작 요소.
+// 알리기만 하는 것(notice): 말줄임, 스크롤 영역, 이름 자리 없음, 허용 목록 밖의 색, 정렬 축 차이, 겹침, 대비, 44px 미만 조작 요소,
+//   expectTexts 중 보이지 않는 것(expected-text). 없다는 사실만 말하고, 일부러 바꿨는지 빠뜨렸는지는 판정하지 않는다.
 //   정렬·겹침·색은 의도한 디자인일 수 있어 판정하지 않는다.
 // 못 하는 것: 디자인 품질·카피, 이미지·canvas·SVG 안의 글자와 색, 그라데이션·이미지 위 글자의 대비,
 //   실제 조작(클릭·키보드), 화면 낭독기, 브라우저 확대(textScale은 글자만 키운다), Chromium 외 브라우저,
@@ -27,6 +29,11 @@
 // 조건: 실제 화면 높이와 전체 높이(촬영 조건) 양쪽에서 재고 결함을 합친다. 촬영 앞뒤 결과가 다르거나, 계속 바뀌는 화면이거나,
 //   200% 확대가 되돌려지면 NOT_RUN이다. 시계처럼 글자가 계속 바뀌는 화면도 여기에 든다.
 // 오탐 가능: overflow:hidden으로 만든 캐러셀의 화면 밖 카드는 잘림으로 나온다.
+// expected-text: 원래 화면 높이에서 실제로 보이는 글자와 비교한다(공백 무시, 자르지 않고 모두 남김). 스크롤하면 보이는 글자는 있는 것으로 본다.
+//   숨김·투명·화면 밖·잘리거나 말줄임으로 가려진 글자는 없는 것으로 본다. {{이름}} 자리는 200자까지 허용한다.
+//   action은 조작 요소의 이름 전체가 같아야 한다(앞뒤 기호는 무시). 이름에 개수 등이 붙으면 {{이름}}으로 적는다.
+//   요청한 화면에는 visibleText(보이는 글자, 최대 2만 자, 넘으면 visibleTextTruncated: true)를 함께 남긴다.
+//   놓칠 수 있음: 짧은 문구가 더 긴 다른 문장 안에 있거나 반대 뜻의 문장 안에 있어도 있음으로 본다.
 //
 // 계산 출처: 잘림·글자 확대 = docs/proposals/2026-12-ds-v2/content/mockups-v2/measure-v2.js,
 //   대비·JS 오류 = preview/shoot.js. 두 파일은 불러오면 바로 실행되는 형태라 계산만 옮겼고 원본은 바꾸지 않았다.
@@ -39,6 +46,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const MAX_FINDINGS = 20;
+const MAX_VISIBLE_TEXT = 20_000;
 const STEP_TIMEOUT_MS = 20_000;
 const PARALLEL_VIEWS = 4;
 const FIRST_SETTLE = { min: 2000, quiet: 300, max: 5000 }; // 늦게 그려지는 화면을 기다린다
@@ -47,9 +55,9 @@ const LEVELS = {
   'page-overflow': 'fail', 'text-clipped': 'fail', 'text-ellipsis': 'notice', 'scroll-region': 'notice',
   'js-error': 'fail', 'state-rendered': 'fail', 'product-name': 'fail', 'product-name-missing': 'notice',
   'mockup-label': 'fail', 'sample-data-label': 'fail', 'off-theme-color': 'notice', 'align-axis': 'notice',
-  overlap: 'notice', contrast: 'notice', 'touch-target': 'notice',
+  overlap: 'notice', contrast: 'notice', 'touch-target': 'notice', 'expected-text': 'notice',
 };
-const TEXT_CHECKS = ['text-clipped', 'text-ellipsis', 'product-name', 'product-name-missing', 'mockup-label', 'sample-data-label', 'contrast'];
+const TEXT_CHECKS = ['text-clipped', 'text-ellipsis', 'product-name', 'product-name-missing', 'mockup-label', 'sample-data-label', 'contrast', 'expected-text'];
 // iframe·shadow DOM 안을 못 재면 "문제 없음"이라고 말할 수 없는 검사
 const DOM_FAIL_CHECKS = ['page-overflow', 'text-clipped', 'product-name'];
 
@@ -78,6 +86,16 @@ function checkConfig(cfg) {
     for (const k of ['width', 'height']) if (!Number.isInteger(v[k]) || v[k] < 1) die(`${v.id}: ${k}는 양의 정수여야 한다`);
     if (v.textScale !== undefined && !(v.textScale >= 1 && v.textScale <= 4)) die(`${v.id}: textScale은 1~4여야 한다`);
     if (v.hash !== undefined && typeof v.hash !== 'string') die(`${v.id}: hash는 문자열이어야 한다`);
+    if (v.expectTexts !== undefined) {
+      if (!Array.isArray(v.expectTexts)) die(`${v.id}: expectTexts는 배열이어야 한다`);
+      const seen = new Set();
+      for (const t of v.expectTexts) {
+        if (typeof t?.id !== 'string' || !t.id.trim() || seen.has(t.id)) die(`${v.id}: expectTexts[].id가 없거나 중복이다: ${t?.id}`);
+        seen.add(t.id);
+        if (!['text', 'action'].includes(t.kind)) die(`${v.id}: expectTexts ${t.id}의 kind는 text 또는 action이어야 한다`);
+        if (typeof t.text !== 'string' || !t.text.replace(/\{\{[^{}]*\}\}/g, '').trim()) die(`${v.id}: expectTexts ${t.id}의 text에 고정된 글자가 없다`);
+      }
+    }
     if (!strings(v.allowedColors)) die(`${v.id}: allowedColors는 문자열 배열이어야 한다`);
   }
   if (!strings(cfg.name?.expected) || !strings(cfg.name?.forbidden)) die('name.expected·forbidden은 문자열 배열이어야 한다');
@@ -237,6 +255,7 @@ function collect(opts) {
   const CONTROL = 'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="link"], [role="tab"], [role="checkbox"], [role="switch"], [role="radio"], [role="menuitem"]';
   const texts = [];
   const textParts = [];
+  const clear = (c) => /^rgba\(.*, 0\)$|\/ 0\)$/.test(c); // 완전히 투명한 색. rgb(0, 0, 0)은 검정이다
   const blockOf = (el) => { let n = el; while (n !== body && S(n).display.startsWith('inline')) n = n.parentElement; return n; };
   const pseudo = (el, which) => { const cs = getComputedStyle(el, which); const m = /^"(.*)"$/.exec(cs.content); return m && cs.opacity !== '0' && cs.visibility === 'visible' && cs.display !== 'none' ? m[1] : ''; };
   for (const el of [body, ...all]) {
@@ -262,7 +281,7 @@ function collect(opts) {
       const rect = { l: q.left, r: q.right, t: mid - half, b: mid + half };
       return { rect, ...trace(el, rect) };
     });
-    if (lines.some((l) => l.shown) && size >= 6 && !/, 0\)$|\/ 0\)$/.test(S(el).color)) textParts.push({ block: blockOf(el), text: node.textContent });
+    if (lines.some((l) => l.shown) && size >= 6 && !clear(S(el).color)) textParts.push({ block: blockOf(el), text: node.textContent });
     const open = lines.filter((l) => !l.hidden);
     if (!open.length) continue;
     const item = byElement.get(el) ?? { el, lines: [] };
@@ -505,8 +524,92 @@ function collect(opts) {
     if (b.width < 43.5 || b.height < 43.5) add('touch-target', el, `${px(b.width)}×${px(b.height)}px (기준 44px)`, el.textContent || el.value || el.getAttribute('aria-label') || '');
   }
 
+  // ---- 있어야 할 문구와 조작 ----
+  let visibleText;
+  if (opts.expectTexts?.length) {
+    const inked = (el) => { const cs = S(el); return parseFloat(cs.fontSize) >= 1 && (!clear(cs.webkitTextFillColor) || cs.webkitBackgroundClip === 'text'); };
+    const onScreen = (el, rect) => {
+      const t = trace(el, rect);
+      return !t.hidden && !t.cuts.some((c) => c.gone && (c.node || c.axis === 'y' || rootHidesX || rect.r <= 0));
+    };
+    const ranged = document.createRange();
+    const rectOf = (q, size) => { const mid = (q.top + q.bottom) / 2; const half = Math.min(q.height / 2, size * 0.42); return { l: q.left, r: q.right, t: mid - half, b: mid + half }; };
+    // 잘린 글자가 있는 덩어리만 글자 하나씩 보고, 안 보이는 글자를 뺀다
+    function seenText(node, el) {
+      if (!inked(el)) return '';
+      const text = node.textContent; const size = parseFloat(S(el).fontSize);
+      ranged.selectNodeContents(node);
+      const lines = [...ranged.getClientRects()].filter((q) => q.width > 0).map((q) => trace(el, rectOf(q, size)));
+      if (!lines.length) return '';
+      if (lines.every((t) => !t.hidden && !t.cuts.length)) return text;
+      let out = '';
+      for (let i = 0; i < text.length; i++) {
+        if (/\s/.test(text[i])) { out += text[i]; continue; }
+        ranged.setStart(node, i); ranged.setEnd(node, i + 1);
+        const q = ranged.getClientRects()[0];
+        if (q && onScreen(el, rectOf(q, size))) out += text[i];
+      }
+      return out;
+    }
+    // 가로로 나란히 놓인 조각("3" + "건")은 한 줄로 읽히므로 한 덩어리로 본다
+    const lineBlock = (el) => { const b = blockOf(el); const up = b !== body && b.parentElement; return up && /flex/.test(S(up).display) && S(up).flexDirection.startsWith('row') ? up : b; };
+    function gather(scope, pick) {
+      let out = ''; let block = null;
+      const w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        if (!shownSet.has(n.parentElement)) continue;
+        const b = lineBlock(n.parentElement);
+        out += (block && b !== block ? '\n' : '') + pick(n, n.parentElement).replace(/\s+/g, ' '); block = b; // 줄바꿈은 덩어리 경계에만 쓴다
+      }
+      return out;
+    }
+    const pseudos = [body, ...all].flatMap((el) => ['::before', '::after'].map((w) => {
+      const text = pseudo(el, w); const b = el.getBoundingClientRect();
+      return text.trim() && !clear(getComputedStyle(el, w).color) && onScreen(el, { l: b.left, r: b.right, t: b.top, b: b.bottom }) ? text : '';
+    })).filter(Boolean);
+    const fieldText = (el) => {
+      if (el.tagName === 'SELECT') return el.selectedOptions[0]?.textContent ?? '';
+      if (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') return '';
+      return /^(checkbox|radio|range|color|file|image|password)$/.test(el.type) ? '' : el.value || el.placeholder || '';
+    };
+    const usable = controls.filter((c) => onScreen(c.el, c.rect));
+    const fields = usable.filter((c) => inked(c.el)).map((c) => fieldText(c.el)).filter((t) => t.trim());
+    const tidy = (t) => t.normalize('NFC').replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '');
+    const page = tidy([gather(body, seenText), ...pseudos, ...fields].join('\n'));
+    const whole = tidy([gather(body, (n) => n.textContent), ...fields].join('\n')); // 가려진 글자까지. 이유를 적을 때만 쓴다
+    visibleText = page.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+
+    const esc = (ch) => ch.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&');
+    // 낱말 안에서는 줄이 바뀌지 않아야 한다. 떨어진 두 덩어리의 끝과 처음이 우연히 이어지는 것을 막는다
+    const fixed = (piece) => piece.trim().split(/\s+/).map((word) => [...word].map(esc).join('[^\\S\\n]*')).join('\\s*');
+    const pattern = (text) => tidy(text).split(/\{\{[^{}]*\}\}/).map(fixed).join('[\\s\\S]{0,200}?');
+    const has = (hay, text) => new RegExp(pattern(text), 'u').test(hay);
+    const isName = (name, text) => {
+      if (!name?.trim()) return false;
+      const edge = '[^\\p{L}\\p{N}]*';
+      return new RegExp(`^${edge}${pattern(text)}${edge}$`, 'u').test(tidy(name).trim());
+    };
+    const ACTION = 'button, a[href], input:not([type="hidden"]), [role="button"], [role="link"], [role="tab"], [role="radio"]';
+    const labelText = (l) => (shownSet.has(l) ? gather(l, seenText) : '');
+    const names = (el) => [
+      gather(el, seenText), inked(el) ? fieldText(el) : '', el.getAttribute('aria-label') ?? '',
+      (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean).map((id) => document.getElementById(id)?.textContent ?? '').join(' '),
+      el.type === 'image' ? el.alt : '', ...[...(el.tagName === 'INPUT' ? el.labels ?? [] : [])].map(labelText),
+    ];
+    // 모양만 숨긴 checkbox·radio는 보이는 label이 조작 대상이다
+    const actions = [...new Set([...usable.map((c) => c.el), ...body.querySelectorAll('input[type="checkbox"], input[type="radio"]')])].filter((el) => el.matches(ACTION))
+      .filter((el) => usable.some((c) => c.el === el) || [...(el.labels ?? [])].some((l) => labelText(l).trim()));
+    const actionNames = actions.map(names);
+    for (const { id, kind, text } of opts.expectTexts) {
+      if (kind === 'text' ? has(page, text) : actionNames.some((list) => list.some((n) => isName(n, text)))) continue;
+      const detail = has(page, text) ? '글자는 보이지만 같은 이름의 조작 요소가 없음'
+        : has(whole, text) ? '글자는 있으나 잘림·말줄임·투명·화면 밖이라 보이지 않음' : '보이는 화면에 없음';
+      (found['expected-text'] ??= []).push({ id, kind, text, selector: '', detail });
+    }
+  }
+
   const opaque = all.filter((el) => /^(IFRAME|OBJECT|EMBED)$/.test(el.tagName) || el.shadowRoot);
-  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf), domText, fullHeight: root.scrollHeight };
+  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf), domText, visibleText, fullHeight: root.scrollHeight };
 }
 
 // ---- 실행 ----
@@ -516,6 +619,8 @@ const withTimeout = (promise, what, ms = STEP_TIMEOUT_MS) => {
   return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what} 시간 초과`)), ms); })]).finally(() => clearTimeout(timer));
 };
 
+const NO_EXPECT = '확인할 문구가 설정에 없음';
+
 function buildChecks(cfg, view, raw, errors) {
   const skipped = {
     'state-rendered': !Object.keys(view.expectAttrs ?? {}).length && '기대 속성이 설정에 없음',
@@ -524,16 +629,18 @@ function buildChecks(cfg, view, raw, errors) {
     'mockup-label': !cfg.requireLabels?.mockup && '설정이 요구하지 않음',
     'sample-data-label': !cfg.requireLabels?.sampleData && '설정이 요구하지 않음',
     'off-theme-color': !view.allowedColors?.length && '허용 색 목록이 없음',
+    'expected-text': !view.expectTexts?.length && NO_EXPECT,
   };
   const found = { ...raw.found, ...(errors.length ? { 'js-error': errors.map((e) => ({ selector: '', text: e.slice(0, 40), detail: e.slice(0, 300) })) } : {}) };
   return Object.entries(LEVELS).map(([id, level]) => {
     const all = found[id] ?? [];
-    const check = { id, level, status: all.length ? 'FAIL' : 'PASS', findings: all.slice(0, MAX_FINDINGS) };
-    if (all.length > MAX_FINDINGS) Object.assign(check, { truncated: true, total: all.length });
+    const check = { id, level, status: all.length ? 'FAIL' : 'PASS', findings: id === 'expected-text' ? all : all.slice(0, MAX_FINDINGS) };
+    if (all.length > check.findings.length) Object.assign(check, { truncated: true, total: all.length });
     if (raw.reasons[id]) check.reason = raw.reasons[id];
     const cannot = raw.notRun[id]
       ?? (raw.measured.textElements === 0 && TEXT_CHECKS.includes(id) ? '보이는 글자가 0개. 0개는 통과가 아니다' : null)
-      ?? (raw.opaque.length && DOM_FAIL_CHECKS.includes(id) && !all.length ? `안을 잴 수 없는 요소가 있음(iframe·shadow DOM): ${raw.opaque.slice(0, 3).join(', ')}` : null);
+      ?? (raw.opaque.length && DOM_FAIL_CHECKS.includes(id) && !all.length ? `안을 잴 수 없는 요소가 있음(iframe·shadow DOM): ${raw.opaque.slice(0, 3).join(', ')}` : null)
+      ?? (raw.opaque.length && id === 'expected-text' && all.length ? `찾지 못한 문구가 안을 잴 수 없는 요소에 있을 수 있음: ${raw.opaque.slice(0, 3).join(', ')}` : null);
     if (skipped[id]) return { id, level, status: 'SKIPPED', findings: [], reason: skipped[id] };
     if (cannot) return { ...check, status: 'NOT_RUN', reason: cannot };
     return check;
@@ -550,7 +657,16 @@ function mergeRuns(runs) {
     const extra = list.filter((f) => !known.has(key(f)));
     if (extra.length) found[id] = [...(found[id] ?? []), ...extra];
   }
+  // 있어야 할 문구는 이미지와 같은 글자임을 확인한 마지막 측정으로만 판단한다(스크롤 때 나타나는 글자를 없다고 하지 않게)
+  delete found['expected-text'];
+  if (runs.at(-1).found['expected-text']) found['expected-text'] = runs.at(-1).found['expected-text'];
   return { ...runs.at(-1), found, reasons: Object.assign({}, ...runs.map((x) => x.reasons)), notRun: Object.assign({}, ...runs.map((x) => x.notRun)), opaque: [...new Set(runs.flatMap((x) => x.opaque))] };
+}
+
+function textField(text) {
+  if (text === undefined) return {};
+  const chars = [...text];
+  return chars.length > MAX_VISIBLE_TEXT ? { visibleText: chars.slice(0, MAX_VISIBLE_TEXT).join(''), visibleTextTruncated: true } : { visibleText: text };
 }
 
 async function measureView(browser, cfg, view, out) {
@@ -589,7 +705,7 @@ async function measureView(browser, cfg, view, out) {
     const read = async () => {
       const lost = textScale === 1 ? 0 : await run(zoomLost);
       if (lost) throw new Error(`글자 ${textScale}배 확대가 유지되지 않은 요소가 ${lost}개 있다`);
-      return run(collect, { expectAttrs: view.expectAttrs, allowedColors: view.allowedColors, textScale, name: cfg.name, requireLabels: cfg.requireLabels });
+      return run(collect, { expectAttrs: view.expectAttrs, allowedColors: view.allowedColors, expectTexts: view.expectTexts, textScale, name: cfg.name, requireLabels: cfg.requireLabels });
     };
     await rest(FIRST_SETTLE);
     if (textScale !== 1) { await run(zoomText, textScale); await rest(NEXT_SETTLE); }
@@ -614,11 +730,11 @@ async function measureView(browser, cfg, view, out) {
     }
     if (page.url().split('#')[0] !== target) throw new Error('화면이 다른 주소로 이동했다');
     const raw = mergeRuns(runs);
-    return { blocked, result: { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, checks: buildChecks(cfg, view, raw, errors) } };
+    return { blocked, result: { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, ...textField(raw.visibleText), checks: buildChecks(cfg, view, raw, errors) } };
   } catch (e) {
     const reason = `측정 실패: ${String(e?.message ?? e).split('\n')[0]}`;
     rmSync(join(out, shot), { force: true });
-    return { blocked, result: { ...base, screenshot: null, screenshotSha256: null, measured: { elements: 0, textElements: 0 }, checks: Object.entries(LEVELS).map(([id, level]) => ({ id, level, status: 'NOT_RUN', findings: [], reason })) } };
+    return { blocked, result: { ...base, screenshot: null, screenshotSha256: null, measured: { elements: 0, textElements: 0 }, checks: Object.entries(LEVELS).map(([id, level]) => (id === 'expected-text' && !view.expectTexts?.length ? { id, level, status: 'SKIPPED', findings: [], reason: NO_EXPECT } : { id, level, status: 'NOT_RUN', findings: [], reason })) } };
   } finally {
     if (context) await withTimeout(context.close(), '닫기', 2000).catch(() => {});
   }
