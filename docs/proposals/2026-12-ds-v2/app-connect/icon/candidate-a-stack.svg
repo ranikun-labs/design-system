@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dev AI 앱 아이콘 후보 A, 겹친 판">
+<!-- 후보, 정식 브랜드 아님. 내부 제작. 색은 제품 후보색(green #216247, dark #162e25, lime #e0f4a5, paper #f6f6f1, line #dce3dc, ink #172520)과 그 명암만 쓴다. -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#216247"/><stop offset="1" stop-color="#162e25"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce3dc"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#172520" flood-opacity=".45"/></filter>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<!-- 아래 판 → 가운데 판 → 위 판. 각 판 밑의 어두운 면이 두께다. -->
+<g filter="url(#sh)"><g transform="translate(256 342) matrix(.866 .5 -.866 .5 0 0)"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="#172520"/></g><g transform="translate(256 330) matrix(.866 .5 -.866 .5 0 0)"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="#216247"/></g></g>
+<g filter="url(#sh)"><g transform="translate(256 280) matrix(.866 .5 -.866 .5 0 0)"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="#216247"/></g><g transform="translate(256 268) matrix(.866 .5 -.866 .5 0 0)"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="#c5d7cc"/></g></g>
+<g filter="url(#sh)"><g transform="translate(256 218) matrix(.866 .5 -.866 .5 0 0)"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="#c5d7cc"/></g><g transform="translate(256 206) matrix(.866 .5 -.866 .5 0 0)"><rect x="-108" y="-108" width="216" height="216" rx="40" fill="url(#paper)"/><rect x="-8" y="-8" width="76" height="76" rx="18" fill="#e0f4a5"/></g></g>
+</svg>

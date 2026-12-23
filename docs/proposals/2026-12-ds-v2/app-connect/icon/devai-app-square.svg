@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dev AI 앱 아이콘 후보 B, 정사각 원본">
+<!-- 후보, 정식 브랜드 아님. 내부 제작. 색은 제품 후보색(green #216247, dark #162e25, lime #e0f4a5, paper #f6f6f1, line #dce3dc, ink #172520)과 그 명암만 쓴다. -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#216247"/><stop offset="1" stop-color="#162e25"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce3dc"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#172520" flood-opacity=".45"/></filter>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<!-- 큰 블록(평소 쓰는 AI)의 빈자리에 라임 조각(Dev AI)이 끼워진다. -->
+<g transform="translate(0 -8)">
+<g filter="url(#sh)"><path transform="translate(0 20)" fill="#c5d7cc" d="M156 112H204A44 44 0 0 1 248 156V236A28 28 0 0 0 276 264H356A44 44 0 0 1 400 308V356A44 44 0 0 1 356 400H156A44 44 0 0 1 112 356V156A44 44 0 0 1 156 112Z"/><path fill="url(#paper)" d="M156 112H204A44 44 0 0 1 248 156V236A28 28 0 0 0 276 264H356A44 44 0 0 1 400 308V356A44 44 0 0 1 356 400H156A44 44 0 0 1 112 356V156A44 44 0 0 1 156 112Z"/></g>
+<g filter="url(#sh)"><rect x="272" y="124" width="128" height="124" rx="36" fill="#e0f4a5"/><rect x="272" y="124" width="128" height="124" rx="36" fill="#216247" fill-opacity=".4"/><rect x="272" y="100" width="128" height="128" rx="36" fill="#e0f4a5"/></g>
+</g>
+</svg>

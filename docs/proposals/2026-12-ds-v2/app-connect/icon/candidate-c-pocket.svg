@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Dev AI 앱 아이콘 후보 C, 꺼내 쓰는 카드">
+<!-- 후보, 정식 브랜드 아님. 내부 제작. 색은 제품 후보색(green #216247, dark #162e25, lime #e0f4a5, paper #f6f6f1, line #dce3dc, ink #172520)과 그 명암만 쓴다. -->
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#216247"/><stop offset="1" stop-color="#162e25"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce3dc"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#172520" flood-opacity=".45"/></filter>
+</defs>
+<rect width="512" height="512" rx="116" fill="url(#bg)"/>
+<!-- 주머니(모아 둔 절차)에서 필요한 카드 한 장이 올라온다. -->
+<g filter="url(#sh)"><rect x="136" y="88" width="240" height="250" rx="40" fill="#e0f4a5"/><rect x="180" y="134" width="152" height="24" rx="12" fill="#216247"/></g>
+<g filter="url(#sh)"><path transform="translate(0 18)" fill="#c5d7cc" d="M96 232A32 32 0 0 1 128 200H176C200 200 204 236 256 236C308 236 312 200 336 200H384A32 32 0 0 1 416 232V360A48 48 0 0 1 368 408H144A48 48 0 0 1 96 360Z"/><path fill="url(#paper)" d="M96 232A32 32 0 0 1 128 200H176C200 200 204 236 256 236C308 236 312 200 336 200H384A32 32 0 0 1 416 232V360A48 48 0 0 1 368 408H144A48 48 0 0 1 96 360Z"/></g>
+</svg>
