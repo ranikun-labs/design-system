@@ -220,6 +220,80 @@ test('인자가 틀려도 --out의 이전 결과를 지운다', () => {
   assert.ok(!existsSync(join(out, 'result.json')));
 });
 
+test('순수한 검정 글자를 투명한 글자로 잘못 보아 시안 표시가 없다고 하지 않는다', () => {
+  const r = measure('black', [view('m375', 375)], { file: screen('black', '<p>본문</p>', '', 'header { color: #000 !important; }') });
+  assert.equal(check(r, 'mockup-label').status, 'PASS'); assert.equal(r.status, 0);
+});
+
+const expecting = (texts, extra = {}) => view('m375', 375, { expectTexts: texts.map(([id, text, kind = 'text']) => ({ id, kind, text })), ...extra });
+const missingIds = (r, viewId) => check(r, 'expected-text', viewId).findings.map((f) => f.id);
+
+test('있어야 할 문구: 보이는 것만 있음으로 보고, 숨김·투명·화면 밖·잘린 글자는 없음으로 본다', () => {
+  const file = screen('expect-text', `<h2>아직 기록이 없어요</h2><p>첫 기록을   남기면
+      여기에 모여요</p><p>샘플님, <b>기록 3</b>건이 있어요</p><div class="row"><b>12</b><span>건 선택</span></div>
+    <p>끊어진 낱말 저</p><p>장 다음 문단</p><p class="none">숨긴 안내</p><p class="clear">투명한 안내</p><p class="off">화면 밖 안내</p><p class="sr">낭독기 전용 안내</p>
+    <p class="cut">앞부분은 보이지만 한참 길게 이어지는 문장의 마지막 약속</p><div class="scroll"><p>옆으로 밀면 보이는 긴 목록의 앞부분과 이어지는 여러 항목 그리고 스크롤 끝 항목</p></div>`, '',
+  `.none { display: none; } .clear { color: transparent; } .off { position: absolute; left: -9999px; } .row { display: flex; }
+   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; } .cut { width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+   .scroll { width: 200px; overflow-x: auto; white-space: nowrap; }`);
+  const r = measure('expect-text', [expecting([
+    ['있음', '아직 기록이 없어요'], ['공백', '첫 기록을 남기면 여기에모여요'], ['변수', '{{name}}님, 기록 {{count}}건이 있어요'], ['나뉨', '기록 3건이'], ['나란히', '12건 선택'],
+    ['스크롤', '스크롤 끝 항목'], ['앞부분', '앞부분은 보이지만'],
+    ['없음', '없는 문구'], ['변수 순서', '있어요{{x}}샘플님'], ['우연히 이어짐', '저장'], ['display none', '숨긴 안내'], ['투명', '투명한 안내'], ['화면 밖', '화면 밖 안내'], ['낭독기', '낭독기 전용 안내'], ['말줄임 뒤', '마지막 약속'],
+  ])], { file });
+  const c = check(r, 'expected-text');
+  assert.equal(c.level, 'notice'); assert.equal(c.status, 'FAIL'); assert.equal(r.status, 0, '알림이므로 종료 코드는 0');
+  assert.deepEqual(missingIds(r), ['없음', '변수 순서', '우연히 이어짐', 'display none', '투명', '화면 밖', '낭독기', '말줄임 뒤']);
+  assert.deepEqual(c.findings[0], { id: '없음', kind: 'text', text: '없는 문구', selector: '', detail: '보이는 화면에 없음' });
+  assert.match(c.findings.at(-1).detail, /가려|말줄임/);
+  const seen = r.result.views[0].visibleText;
+  assert.ok(seen.includes('아직 기록이 없어요') && seen.includes('첫 기록을 남기면 여기에 모여요'));
+  for (const s of ['숨긴 안내', '투명한 안내', '화면 밖 안내', '마지막 약속']) assert.ok(!seen.includes(s), s);
+});
+
+test('있어야 할 조작: 보이는 이름과 aria 이름으로 찾고, 글자만 있거나 숨긴 버튼은 없음으로 본다', () => {
+  const file = screen('expect-action', `<button type="button">+ 기록 <b>추가</b></button><button type="button" aria-label="닫기">×</button><span id="n">정렬 바꾸기</span><button type="button" aria-labelledby="n">↕</button>
+    <a href="#x">자세히 보기 →</a><a>주소 없는 링크</a><div role="tab" tabindex="0">전체 12</div><input type="submit" value="저장"><label><input type="radio" class="sr">매월</label>
+    <button type="button">삭제 취소</button><button type="button" class="none">숨긴 버튼</button><button type="button" class="off">밖에 둔 버튼</button><p>글자뿐인 이름</p>`, '',
+  '.none { display: none; } .off { position: absolute; left: -9999px; } .sr { position: absolute; width: 1px; height: 1px; opacity: 0; }');
+  const names = ['기록 추가', '닫기', '정렬 바꾸기', '자세히 보기', '전체 {{n}}', '저장', '매월', '주소 없는 링크', '삭제', '숨긴 버튼', '밖에 둔 버튼', '글자뿐인 이름'];
+  const r = measure('expect-action', [expecting(names.map((n) => [n, n, 'action']))], { file });
+  assert.deepEqual(missingIds(r), ['주소 없는 링크', '삭제', '숨긴 버튼', '밖에 둔 버튼', '글자뿐인 이름']);
+  assert.match(check(r, 'expected-text').findings.at(-1).detail, /조작 요소가 없음/);
+});
+
+test('모두 있으면 PASS, 요청하지 않으면 SKIPPED이고 visibleText도 없다', () => {
+  const r = measure('defect-color', [expecting([['버튼', '계속하기', 'action'], ['제목', '기록']]), view('plain', 375), view('empty', 375, { expectTexts: [] })]);
+  assert.equal(check(r, 'expected-text', 'm375').status, 'PASS');
+  for (const id of ['plain', 'empty']) {
+    assert.equal(check(r, 'expected-text', id).status, 'SKIPPED');
+    assert.ok(!('visibleText' in r.result.views.find((v) => v.id === id)));
+  }
+});
+
+test('긴 목록은 자르지 않고 순서대로 모두 남기고, visibleText는 2만 자에서 자르고 표시한다', () => {
+  const file = screen('expect-long', `<p>${'가나다라마바사아자차 '.repeat(2500)}</p><p>맨 끝 문장</p>`);
+  const many = Array.from({ length: 45 }, (_, i) => [`item.${i}`, `없는 문구 ${i}번`]);
+  const r = measure('expect-long', [expecting([...many, ['끝', '맨 끝 문장']])], { file });
+  const c = check(r, 'expected-text');
+  assert.deepEqual(missingIds(r), many.map(([id]) => id)); assert.ok(!('truncated' in c));
+  const v = r.result.views[0];
+  assert.equal([...v.visibleText].length, 20000); assert.equal(v.visibleTextTruncated, true);
+});
+
+test('문구를 잴 수 없으면 NOT_RUN: 글자 0개, iframe 안에 있을 수 있음', () => {
+  assert.equal(check(measure('unmeasurable-empty', [expecting([['a', '내용']])]), 'expected-text').status, 'NOT_RUN');
+  const r = measure('unmeasurable-frame', [expecting([['a', '안쪽 내용']])]);
+  assert.equal(check(r, 'expected-text').status, 'NOT_RUN'); assert.deepEqual(missingIds(r), ['a']);
+});
+
+test('expectTexts 형식이 틀리면 종료 2', () => {
+  for (const bad of [{}, [{ id: 'a', kind: 'link', text: 'x' }], [{ id: 'a', kind: 'text', text: '{{n}}' }], [{ id: 'a', kind: 'text', text: 'x' }, { id: 'a', kind: 'text', text: 'y' }]]) {
+    const r = measure('defect-color', [view('m375', 375, { expectTexts: bad })]);
+    assert.equal(r.status, 2); assert.equal(r.result, null);
+  }
+});
+
 test('허용 색이 없으면 색 검사는 통과가 아니라 생략(SKIPPED)이고, 읽을 수 없는 색만 있으면 NOT_RUN', () => {
   const r = measure('defect-color', [view('none', 375, { allowedColors: [] }), view('bad', 375, { allowedColors: ['var(--x)'] })]);
   assert.equal(check(r, 'off-theme-color', 'none').status, 'SKIPPED');
