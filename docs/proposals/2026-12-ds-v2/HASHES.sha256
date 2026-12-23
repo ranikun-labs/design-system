@@ -262,7 +262,7 @@ fbb77fd1ea880fed751532275dc2f1185840f36c6a3333b59a366710bae1815d  ./detail/html/
 4b0d06664fe1e91bebfda19a7c84fdcaebd24e3ecc5ff501e8b68efead538b91  ./detail/skill-validator-flow.png
 de20b58018fd6e1e5ee5001eea45551955a818168d9d20f573817f4e8b4a64ea  ./detail/token-flow.png
 4e9f2f3f974023e892331514b30f74f7cac2bd48e347378d0073257f768788fb  ./email/APPLICATION.md
-9cefd0ab3b7891781843363553e593a69b1161b012ca6f69d926253b6e94b9d9  ./email/DESIGN.md
+a4813059be9424a736da03b09ad829c89ebde785c1a7b66f57bce0ce93003d65  ./email/DESIGN.md
 976f2fda740fca4f7d2a1bde3393472236848f557e379ebfa2dcea24bc7a5cea  ./email/RESULTS.md
 18a12828c5d2f57e34be7d5a2192f00671e13184407ad74482df33a642bd390b  ./email/art/build-art.mjs
 52be98794d6740be1b3a9784dec486f9855c5db5ee5ceb110c620e79868d5fae  ./email/art/carelog-beta-invite.png
@@ -286,7 +286,7 @@ f85499628fc608732740e5abd61c9bc134ff78a5cd4d5a51a7ad6a30401db5f5  ./email/art/fi
 9ff172a58fbc2d5567b46c3abfd18868e6d6db87029e16e8848eac675a52cec9  ./email/brands.mjs
 4e810eb2a844c45f569719bc6fda450a2cc3f034a53013c43a2bece9179c09d5  ./email/build.mjs
 1466b1be21dca9399c234e75940b71fb529e8966950d6e07a21e44a08b66d657  ./email/compare.html
-617fa676bf398937417ca1ab4319401851c3b35613d6f0dfe9b32570c573a9a4  ./email/content.mjs
+dccccc9bf547829682127477c32628db072b6d132cca9c1869d2541a85ebcc09  ./email/content.mjs
 3e388c26769e2de5af255c00d13397db0bcd11884509bf615a68ff7a92a65aa5  ./email/index.html
 4100fe7d1dc4f0473db319d20bfd978228e0fc3ed312a46b70f34c965c073fa5  ./email/long-cases.mjs
 493da79b70aefefabffacf173b40293deb194ee29f832091a21c0233443d95b6  ./email/measure.mjs
@@ -549,14 +549,14 @@ a71231363c4d3993b1d0b81ef398a176482938f559dfffff13ef3dac8eaa970d  ./email/out/pr
 3e9f158772e29bd0b6af52e6d66b94b1fe03337b7c33d665ebe7e2d656852681  ./email/out/premium/finance/welcome-ko.txt
 d3c2dffe7f7a7495f1229eea06fe45649c960c9b0c820c2c4d50f87b2cefaead  ./email/out/premium/manifest.js
 9abc5d3aea8df9ee9e64978dee5d86de9ce9d7baf2c63b9a2b1ad6e47ddc26bd  ./email/render.mjs
-3953ce5b02f5646c18bd7a0f7d3ad6b4754e53ce0975db204c99db84ad2ce0fd  ./email/render.test.mjs
+b827f8f09f92b5806d465aa469ad1feed577ea3c5819e1dea71bdc47b503ed65  ./email/render.test.mjs
 4268514192efb644f4941e586b4a89b558c83da2113a3c72cc08e493f2a0e326  ./email/send/README.md
-d9054879c708c245b387acddd2e104cb05d1d26618f6c9e9c7efc41f05087bdb  ./email/send/devai/SHA256SUMS
+d09853b2d96d120b1856b53cd466dd01641c8a34effbf3033fa91a1eaa3076fa  ./email/send/devai/SHA256SUMS
 5611967e89acfd11e445ecc552e439303d6a019e334ccc7eee904a352c5097d3  ./email/send/devai/connect-code-ko.html
 0d6154d8833820e68ccf35953081e997268ca319de92a8cd4fc5a8ae239f3048  ./email/send/devai/connect-code-ko.txt
 71062f9dd44818329cbc0fcc8639eeba39fa2753f46a938932d4a5ef1a4681c3  ./email/send/devai/google-notice-ko.html
 cacce1e54e366c72b31aa74d22b8d7ca64685ff82a7146a8f0207fc8e62dd822  ./email/send/devai/google-notice-ko.txt
-464533bfe33ff0d5d78e715eceab580464e22e1e59a98a7d61c75f1843c2afd9  ./email/send/devai/password-changed-ko.html
+3fb94f5034e20c6545f7083801a9a858b234b04b995f77300c97afb8d2437d20  ./email/send/devai/password-changed-ko.html
 502d432f2b9046f0ce67487f7f922acfcecf6bd997631c931846354f365b191e  ./email/send/devai/password-changed-ko.txt
 699e9bbb66feb06be672bb26251d8fe6c952a80086e604eeae3c52a6fc30750b  ./email/send/devai/password-reset-ko.html
 ade5b87e3ec16870f96436fa76147e65c165f2f6cf9f76affdae5cffd68f855b  ./email/send/devai/password-reset-ko.txt
@@ -566,7 +566,7 @@ aff9e8cdce4d90789432ffc70568cf01d6a345f6cc586e135c7bb3916fd458de  ./email/send/d
 40a5a062104923eea8dae779be987d7807bad5a801d1ef76a7f2be1a2dfb8812  ./email/send/devai/verify-code-ko.txt
 34d6484b60fec6eae159f20fdd2a880c843d16bc1095f3eaa1eddec5c716e42a  ./email/send/make-send-templates.mjs
 d044d06c20fb56f0a0dab58b8707783eb49d68ef69d0b1b1b632ad0e91a7ae08  ./email/send/preview.png
-7451b47ef8f26de9598e13336cd37a0711384a82acb9d5c229bcc311aa843d8c  ./email/send/send-templates.test.mjs
+70cca22942a60d02bface80bbf07a7db81cf040de1b807f1d86058c924a49643  ./email/send/send-templates.test.mjs
 9bbdcea702bff3f8a2e044e227466e541d33a21ab312fadf59cdccefb0033f82  ./email/shots/compare-carelog-verify-code-ko-w375-light.png
 33188b500cd3f9496953408a69b4bb677ea5fc4f130396f2690f515f9112776c  ./email/shots/compare-devai-verify-code-ko-w375-light.png
 c2a1a32534423b067c96590156b481d91a88b6dd1d0ce78a86d26082055ed305  ./email/shots/compare-finance-verify-code-ko-w375-light.png

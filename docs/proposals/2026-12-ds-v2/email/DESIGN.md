@@ -82,7 +82,7 @@
 - 문맥별 escaping: 텍스트·속성 모두 `& < > " '` 이스케이프 (`escapeHtml`).
 - CTA URL: https만 허용(포트는 기본 443만). `javascript:`, `data:`, `http:`, 자격증명, 공백·따옴표·제어문자·비가시 문자 거부. 비가시 문자 범위는 Default_Ignorable 전체 + U+061C + U+FFF9–FFFB이고, 이모지 표시 선택자 U+FE00–FE0F는 단일 선택자만 허용한다. 연속 선택자(2개 이상)와 문자열 맨 앞 또는 공백류(`\s`) 바로 뒤에 오는 선택자는 숨은 데이터 운반 가능성 때문에 거부한다(문장부호나 `/` 뒤의 선택자는 허용). U+E0100–E01EF는 계속 거부한다. 경로의 선택자는 퍼센트 인코딩되고, 호스트의 선택자는 IDNA 매핑으로 지워지며 검사하는 hostname과 출력하는 href가 같다. 허용 호스트 목록 옵션 지원. 호스트 목록 미지정 시 제품 계약에서 받아야 한다.
 - 허용 호스트 계약: 실제 발송 호출자는 allowedHosts를 반드시 넘긴다. null(전체 허용)은 시안 build와 테스트 전용이다.
-- 제목·preheader: CR/LF·제어문자(U+2028, U+2029 포함) 거부, 길이 상한 (제목 120, preheader 160). 제목·preheader·변수에도 같은 비가시 문자 거부 범위(Default_Ignorable 전체 + U+061C + U+FFF9–FFFB, 선택자 규칙 포함)가 적용된다.
+- 제목·preheader: CR/LF·제어문자(U+2028, U+2029 포함) 거부, 길이 상한 (제목 120, preheader 160). notice의 preheader는 본문에서 120자 안에 끝나는 문장까지만 쓴다. 제목·preheader·변수에도 같은 비가시 문자 거부 범위(Default_Ignorable 전체 + U+061C + U+FFF9–FFFB, 선택자 규칙 포함)가 적용된다.
 - 필수 변수 누락: `EmailTemplateError`로 명확히 실패. 빈 값을 채우지 않는다.
 - 로그: 렌더러는 console을 쓰지 않는다. 테스트가 console 호출 0건을 확인한다.
 - 오류 메시지: 필드 이름만 담는다. 인증번호·토큰 값은 넣지 않는다 (테스트 확인).
