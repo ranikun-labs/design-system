@@ -190,7 +190,7 @@ ac3664b63f38df9e30b92a883976523da03a18e4d1c3451b9d9de642a950272f  ./reference/ca
 bd1fec5a1dde58c68cc2507c06c53a77520a041fa82ffca35eace1a63388091e  ./reference/canvas-v1.1/components/Navigation/README.md
 182f08de8d9b134b0892d64aad15a22bd4e80997d322d0ffc409fa1d826a849d  ./reference/canvas-v1.1/components/Notice/README.md
 b286bca8fade854ab4b33556debf61c3aac75df5b0e569ad2fa919d047103a70  ./reference/canvas-v1.1/components/StateViews/README.md
-d081263e6334b2440393be3a3c5783d9a77bf5a810531b3166ceab912ec2ebd0  ./tokens/README.md
+846bc3d878f59b09f1333a3f3cada62254b90f69b4955125fc686362d0cc6788  ./tokens/README.md
 7017110f8c3f80c097f4432d8a9a2ce88f7617bca6cd51307d6e0f31e62e636c  ./tokens/brand.carelog-a.dark.tokens.json
 3757bf5ea40b6bb9cac390b0ae587bbe7e3e877178989f9056871b0d8dacb556  ./tokens/brand.carelog-a.light.tokens.json
 1a2baebcdc9f5d5db45733b3aca8fd39ada2267d2d99b40a98d315e80c1292b7  ./tokens/brand.carelog-b.dark.tokens.json
@@ -231,4 +231,4 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 6d1bfc19441e0f7f2112e8adf564a9a8230bea3406d737adf98f6698f4c7306e  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
 e6d9d56553c07eb00047460f3c010c7561e9996dde449a7956960139f9a4ee52  ./AI_START_HERE.md
-c0838c80f59b5c2a6703962b277ed8547e14746eb972e498435f5aaf7d921d75  ./CHANGELOG.md
+ec1f3ef3c837992ffe8adcbda02b2218e6873dd28813bec1ffc73cc176b066b8  ./CHANGELOG.md
