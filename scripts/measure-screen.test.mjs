@@ -115,6 +115,35 @@ test('외부 요청은 막고 목록으로 남긴다', () => {
   assert.deepEqual(r.result.blockedRequests, [{ view: 'm375', url: 'https://example.invalid/a.png' }]);
 });
 
+test('옆에 있는 로컬 파일은 이미지·iframe·스타일·fetch·이동 어느 길로도 열지 못한다', () => {
+  const dir = mkdtempSync(join(WORK, 'local-'));
+  const file = join(dir, 'index.html');
+  const secret = '옆 파일의 비밀 내용';
+  writeFileSync(join(dir, 'frame.html'), `<p>${secret}</p>`);
+  writeFileSync(join(dir, 'moved.html'), `<p>${secret}</p>`);
+  writeFileSync(join(dir, 'pic.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"/>');
+  writeFileSync(join(dir, 'side.css'), 'main { display: none; }');
+  const base = readFileSync(join(FIXTURES, 'defect-color.html'), 'utf8');
+  const urls = (r) => r.result.blockedRequests.map((b) => b.url.split('/').pop()).sort();
+
+  // data: 이미지는 허용하고, 막힌 이미지는 자연 크기가 0이다(0이 아니면 화면 스크립트가 오류를 낸다)
+  writeFileSync(file, base.replace('</main>', `<img id="pic" src="pic.svg" alt=""><img id="own" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/%3E" alt="">
+<link rel="stylesheet" href="side.css"><script>fetch('frame.html').catch(() => {}); addEventListener('load', () => { if (document.getElementById('pic').naturalWidth) throw new Error('로컬 이미지가 열림'); if (!document.getElementById('own').naturalWidth) throw new Error('data 이미지가 막힘'); });</script></main>`));
+  const sub = measure('local', [view('m375', 375)], { file });
+  assert.equal(sub.status, 0, sub.stderr + JSON.stringify(failed(sub, 'fail')));
+  assert.ok(['pic.svg', 'side.css'].every((n) => urls(sub).includes(n)), String(urls(sub)));
+
+  writeFileSync(file, base.replace('</main>', '<iframe src="frame.html"></iframe></main>'));
+  const frame = measure('local', [view('m375', 375)], { file });
+  assert.deepEqual(urls(frame), ['frame.html']); assert.equal(frame.status, 2);
+
+  writeFileSync(file, base.replace('</main>', '<script>addEventListener("load", () => { location.href = "moved.html"; });</script></main>'));
+  const moved = measure('local', [view('m375', 375)], { file });
+  assert.deepEqual(urls(moved), ['moved.html']);
+  assert.ok(moved.status === 2 || moved.result.views[0].measured.textElements > 1);
+  for (const r of [sub, frame, moved]) assert.ok(!JSON.stringify(r.result).includes(secret));
+});
+
 test('허용 색이 없으면 색 검사는 통과가 아니라 생략(SKIPPED)이고, 읽을 수 없는 색만 있으면 NOT_RUN', () => {
   const r = measure('defect-color', [view('none', 375, { allowedColors: [] }), view('bad', 375, { allowedColors: ['var(--x)'] })]);
   assert.equal(check(r, 'off-theme-color', 'none').status, 'SKIPPED');

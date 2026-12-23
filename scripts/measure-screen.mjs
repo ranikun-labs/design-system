@@ -8,6 +8,7 @@
 //         views: [{ id, width, height, textScale, hash, expectAttrs, allowedColors }],
 //         name: { expected: [], forbidden: [] }, requireLabels: { mockup, sampleData } }
 // 출력: <출력 폴더>/result.json, <view id>.png. result.json은 끝까지 잰 경우에만 생긴다(시작할 때 이전 것을 지운다).
+// 요청: 측정 대상 파일 자신과 data:·blob:만 허용한다. 다른 로컬 파일, 외부 주소, 다른 문서로의 이동은 막고 blockedRequests에 남긴다.
 // 종료 코드: 0 = 불합격 0·못 잰 검사 0, 1 = 불합격 있음, 2 = 못 잰 검사(NOT_RUN) 있음 또는 실행 실패.
 //   불합격과 NOT_RUN이 함께 있으면 2다. 두 수는 summary에 따로 있다.
 // status: PASS | FAIL | NOT_RUN | SKIPPED(설정이 요구하지 않음). level: fail(불합격 사유) | notice(알림).
@@ -512,19 +513,20 @@ async function measureView(browser, cfg, view, out, blocked) {
   rmSync(join(out, shot), { force: true });
   const context = await browser.newContext({ viewport: { width: view.width, height: view.height }, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block', offline: true });
   try {
+    const target = pathToFileURL(cfg.file).href;
     const block = (url) => blocked.push({ view: view.id, url: url.slice(0, 300) });
     await context.route('**/*', (route) => {
       const url = route.request().url();
-      if (/^(file|data):/.test(url)) return route.continue();
+      // 측정 대상 파일 자신만 연다. 다른 로컬 파일이 화면과 스크린샷에 담기지 않게 한다
+      if (url.split('#')[0] === target || /^(data|blob):/.test(url)) return route.continue();
       block(url);
-      return route.abort();
+      return route.abort('aborted'); // 다른 문서로 이동하려 해도 지금 화면이 유지된다
     });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e?.message ?? e)));
     page.on('websocket', (ws) => block(ws.url()));
-    const url = pathToFileURL(cfg.file).href;
-    await page.goto(view.hash ? `${url}#${view.hash.replace(/^#/, '')}` : url, { timeout: STEP_TIMEOUT_MS });
+    await page.goto(view.hash ? `${target}#${view.hash.replace(/^#/, '')}` : target, { timeout: STEP_TIMEOUT_MS });
     // 화면의 스크립트가 측정 함수를 바꿔치기하지 못하도록 분리된 실행 공간에서 잰다
     const cdp = await context.newCDPSession(page);
     const { frameTree } = await cdp.send('Page.getFrameTree');
@@ -538,7 +540,7 @@ async function measureView(browser, cfg, view, out, blocked) {
     if (textScale !== 1) { await run(zoomText, textScale); await run(settle); }
     const raw = await run(collect, { expectAttrs: view.expectAttrs, allowedColors: view.allowedColors, textScale, name: cfg.name, requireLabels: cfg.requireLabels });
     const png = await page.screenshot({ path: join(out, shot), fullPage: true, timeout: STEP_TIMEOUT_MS });
-    if (page.url().split('#')[0] !== url) throw new Error('화면이 다른 주소로 이동했다');
+    if (page.url().split('#')[0] !== target) throw new Error('화면이 다른 주소로 이동했다');
     return { ...base, screenshot: shot, screenshotSha256: sha256(png), measured: raw.measured, checks: buildChecks(cfg, view, raw, errors) };
   } catch (e) {
     const reason = `측정 실패: ${String(e?.message ?? e).split('\n')[0]}`;
