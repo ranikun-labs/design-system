@@ -187,7 +187,7 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 | C12 | 후보 등록만. 발효는 Phase 5에서 D2와 함께 결정 |
 | D5 | Carelog Status Rail 현행 유지 |
 | D6 | 공통 Dialog 개발과 Dev AI 적용 분리 |
-| H1(하단 브랜드 밴드), H2(Hero 정보 패널·장식), H3(Hero 외 제목 크기·자간) | **보류.** Pilot 시안과 측정 후 결정. 승인 전에는 Foundation 준수로 쓰지 않음. H2 가운데 정보를 담은 브랜드 머리 면 하나는 2026-12-24 Owner 결정으로 `docs/rules/decoration.md` §1.2·§1.3이 정하고, 패널과 도형의 구성은 계속 보류 |
+| H1(하단 브랜드 밴드), H2(Hero 정보 패널·장식), H3(Hero 외 제목 크기·자간) | **보류.** Pilot 시안과 측정 후 결정. 승인 전에는 Foundation 준수로 쓰지 않음. H2 가운데 정보를 담은 브랜드 머리 면 하나는 2026-12-24 Owner 결정으로 `docs/rules/decoration.md` §1.2·§1.3이 정하고, 패널과 도형의 구성은 계속 보류. H3 가운데 적극 화면의 제목 크기는 `docs/02` §5 "더 큰 제목"을 따르고, 자간은 계속 보류 |
 | H4(Dev AI 팔레트·Art Direction) | D2에 흡수. 별도 승인 없음 |
 | Foundation 발효, Token 확정, Validator·CI 변경, 제품 적용·배포 | 이 문서 범위 밖. 별도 Owner 승인 |
 
