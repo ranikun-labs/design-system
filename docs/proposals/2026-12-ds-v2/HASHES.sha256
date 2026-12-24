@@ -1,4 +1,9 @@
 f2632465ae5d1ff1ea6f5b48721ea6208493b82ef260bc7203a875d98d908322  ./README.md
+7b16eb3eadec60a8346704a3a7ecfa0f8286d6b9d1cd446348fb7d3c19fd8e0f  ./brand-graphics/README.md
+d2ddbb986ba615f0c12b116bf3596befed73dddc7020960ff36b674338c4a570  ./brand-graphics/evidence/b1-16-corrected.png
+23ce4066ba4e8ad620e2736cdfe885a6d3e314f94aa010d9dda3284b395ec360  ./brand-graphics/evidence/b1-16-uncorrected.png
+97e6077568168e5997fdbc3926270cf0f838161f4c9507c3060c3595ce2ba6c4  ./brand-graphics/evidence/shadow-band-before-after.png
+bd85b9214ccc4fe638d1f67d9e3d962a7a30132a36e052f0070a4b1ddc200c6d  ./brand-graphics/measure-svg.mjs
 2e2a1c85c511848bdb827e2464fc6bf454e4049fd8d78e9a2a5b72f1a61ee372  ./content/composition/README.md
 c6ecdb37a13c9fe4bcf24ecc250f7229b0564dd8f0a42323d8069b5627856420  ./content/composition/cases/devai-landing-after-v2.html
 38b82479fcaf795002e8bc89b97afbfb807bce2ff168eb2b272770683be6b8e8  ./content/composition/cases/devai-landing-after-v3.html
