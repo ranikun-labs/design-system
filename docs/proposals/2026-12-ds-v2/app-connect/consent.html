@@ -68,8 +68,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem;l
 .links a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
 .msg{display:grid;gap:4px;border-radius:10px;padding:16px;background:var(--info-bg)}
 .msg.warn{background:var(--warn-bg);color:var(--warn)}
-/* 권한이 여럿이면 두 버튼을 한 줄에 둔다. 위아래 자리가 늘 같아 하나만 보이는 첫 화면이 생기지 않는다. */
-.acts.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair .btn{padding-inline:8px}
+/* 허용과 거부는 한 줄에 나란히 둔다. 글자가 한 줄로 들어가지 않을 때만 위아래로 바뀐다(폭 숫자가 아니라 글자 길이로 정해진다).
+   data-peer는 상대 버튼의 글자다. 보이지 않게 폭만 차지해 두 버튼의 최소 폭이 늘 같고, 그래서 나란할 때도 쌓일 때도 크기가 같다. */
+.acts.pair{display:flex;flex-wrap:wrap}
+.pair .btn{flex:1 1 0;width:auto;min-width:max-content;flex-direction:column;padding-inline:8px;white-space:nowrap}
+.pair .btn::after{content:attr(data-peer);height:0;overflow:hidden;visibility:hidden}
 /* 로그인 */
 .fields{display:grid;gap:16px}.field{display:grid;gap:8px}
 .field label{font-weight:600}
@@ -167,14 +170,14 @@ const QUIET=['sent','denied','notgranted','pending'];
 function consent(){
   const st=S.state, n=NOTICE()[st];
   if(n) return panel(head(n[0])+`<div class="msg ${st==='sent'?'':'warn'}" role="${QUIET.includes(st)?'status':'alert'}">${n[1].map(x=>`<p>${x}</p>`).join('')}</div>${n[2]?`<div class="acts">${n[2]}</div>`:''}${st==='sent'?'':st==='refused'?links(undo):links(undo,back)}`);
-  if(st==='loading') return panel(head('연결 허용 요청')+`<p class="msg" role="status">요청 정보를 불러오고 있어요. 처음에는 10초 넘게 걸릴 수 있어요.</p>${cannot}<div class="acts"><button class="btn main" disabled>허용하기</button><button class="btn second" disabled>거부하기</button></div>${links(undo,back)}`);
+  if(st==='loading') return panel(head('연결 허용 요청')+`<p class="msg" role="status">요청 정보를 불러오고 있어요. 처음에는 10초 넘게 걸릴 수 있어요.</p>${cannot}<div class="acts pair"><button class="btn main" data-peer="거부하기" disabled>허용하기</button><button class="btn second" data-peer="허용하기" disabled>거부하기</button></div>${links(undo,back)}`);
   if(st==='unverified') return panel(head('요청 정보를 확인할 수 없어요')+`<div class="msg warn" role="status"><p>요청 앱과 권한이 확인되기 전에는 허용할 수 없어요. 요청 권한도 표시하지 않아요.</p><p>다음 행동: 연결 안내로 돌아가 AI 연결을 다시 시작해 주세요.</p></div>${cannot}<div class="acts"><a class="btn second" href="#" data-stay>취소하고 연결 안내로 돌아가기</a></div>${links(undo)}`);
   // 서버가 mcp:read만 받는 설정이면 이 화면은 나오지 않는다. 허용할 수 있는 것처럼 보이지 않게 버튼을 두지 않는다.
   if(st==='example') return panel(`<div class="head"><p class="example">표시 예시, 실제 요청 화면 아님</p><h1 id="t" tabindex="-1">모르는 권한을 보이는 방법</h1></div>`+can(known,knownAfter+`<ul class="can also"><li>${check}<span><code>example:unknown</code><span class="raw">함께 요청한 권한이에요. 쉬운 설명이 아직 없어 원래 이름을 그대로 보여요.</span></span></li></ul>`)+`<p class="msg">서버가 mcp:read만 받는 설정이면 이런 요청은 거절되고 "요청 정보를 확인할 수 없어요" 화면이 나와요. 그래서 이 예시에는 허용 버튼이 없어요.</p>`);
   // 처리 중 안내는 버튼 아래 같은 한 줄 자리에서 바뀐다. 버튼 위치가 움직이지 않는다.
   const busy=st==='working',three=S.perm==='three';
   return panel(head(`${LONG()?RAW()+'\u2060':S.app}에 ${NB}를 연결할까요?`,who(),true)+(three?can(threeList(),threeAfter)+threeLimit:can(known,knownAfter)+limit)+period()+
-  `<div class="acts${three?' pair':''}"><button class="btn main" ${busy?'disabled aria-busy="true"':'data-to="working"'} aria-describedby="perm period only">허용하기</button><button class="btn second" ${busy?'disabled':'data-to="denied"'}>거부하기</button></div>
+  `<div class="acts pair"><button class="btn main" data-peer="거부하기" ${busy?'disabled aria-busy="true"':'data-to="working"'} aria-describedby="perm period only">허용하기</button><button class="btn second" data-peer="허용하기" ${busy?'disabled':'data-to="denied"'}>거부하기</button></div>
   <p class="note" id="only" ${busy?'role="status"':''}>${busy?'처리 중이에요. 잠시만 기다려 주세요.':'허용하면 이 요청 앱이 위 권한만 쓰게 돼요.'}</p>
   ${links(undo,back)}`,'ask');
 }
@@ -186,7 +189,11 @@ function login(){return panel(head(`Claude에 ${NB} 연결하기`,'로그인하�
  ${links('<a href="#" data-stay>비밀번호를 잊으셨나요?</a>','<a href="#" data-stay>회원가입</a>')}`,'login')}
 
 function read(){const q=new URLSearchParams(location.hash.slice(1));for(const k in S){const o=[...ctl[k].options].map(x=>x.value);if(o.includes(q.get(k)))S[k]=q.get(k)}}
-function draw(focus){for(const k in S){ctl[k].value=S[k];document.documentElement.dataset[k]=S[k]}ctl.state.disabled=S.screen==='login';$('#kitnote').hidden=S.perm!=='three'||S.screen==='login'||!['normal','working'].includes(S.state);app.innerHTML=S.screen==='login'?login():consent();if(focus)$('#t').focus()}
+function draw(focus){for(const k in S){ctl[k].value=S[k];document.documentElement.dataset[k]=S[k]}ctl.state.disabled=S.screen==='login';$('#kitnote').hidden=S.perm!=='three'||S.screen==='login'||!['normal','working'].includes(S.state);app.innerHTML=S.screen==='login'?login():consent();together();if(focus)$('#t').focus()}
+// 위아래로 쌓였을 때 첫 화면 끝에 하나만 걸리면 둘 다 다음 화면으로 내린다. 나란할 때는 자리가 같아 할 일이 없다.
+function together(){const g=$('.pair');if(!g)return;g.style.marginTop='';const [a,b]=[...g.children].map(e=>e.getBoundingClientRect()),top=a.top+scrollY,end=b.bottom+scrollY,H=innerHeight;if(b.top>=a.bottom&&top<H&&end>H)g.style.marginTop=Math.ceil(H-top)+'px'}
+// 주소창이 접히며 높이만 바뀔 때는 다시 재지 않는다. 버튼이 움직이면 잘못 누를 수 있다.
+let wide=innerWidth;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;together()}});document.fonts.ready.then(together);
 function go(p,focus){Object.assign(S,p);history.replaceState(null,'','#'+new URLSearchParams(S));draw(focus)}
 ctl.addEventListener('change',e=>go({[e.target.name]:e.target.value}));
 app.addEventListener('click',e=>{const el=e.target.closest('[data-stay],[data-to],[data-go]');if(!el)return;e.preventDefault();if(el.dataset.to)go({state:el.dataset.to},true);if(el.dataset.go)go({screen:'login'},true)});
