@@ -95,7 +95,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.875rem;l
 <label>값 길이<select name="len"><option value="short">보통</option><option value="name">긴 앱 이름(가상)</option><option value="mail">긴 이메일(가상)</option><option value="both">둘 다 긴 값(가상)</option></select></label>
 <label>밝기<select name="theme"><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
 </form></details>
-<p class="kit" id="kitnote" hidden>예시: 권한 세 개. 문서 권한의 쉬운 설명과 전달 안내는 제안 문구이며, 사실인지 아직 확인하지 않았습니다.</p>
+<p class="kit" id="kitnote" hidden>예시: 권한 세 개. 문서 권한의 쉬운 설명은 제안 문구입니다. "읽은 문서 내용은 요청 앱으로 전달돼요."는 제품 담당이 사실로 확인했습니다.</p>
 <div class="top">Dev AI</div>
 <main id="app"></main>
 
@@ -135,8 +135,8 @@ const period=()=>`<p class="raw" id="period">한 번 허용하면 최대 90일 �
 // 정상 화면의 범위 안내. "요청에 없는 권한은…"은 제품이 확인 전 화면에만 쓴다. 확인된 뒤에는 버튼 아래 only()가 같은 사실을 말한다.
 const limit=`<section class="group" aria-labelledby="no"><h2 id="no">허용해도 주지 않는 범위</h2><p class="raw">${NB}는 안내만 해요. 파일이나 코드를 바꾸지 못하고, 수정과 실행은 연결한 AI가 해요.</p></section>`;
 const cannot=`<section class="group" aria-labelledby="no"><h2 id="no">허용해도 주지 않는 범위</h2><ul class="cannot"><li><span>요청에 없는 권한은 포함되지 않아요.</span></li><li><span>${NB}는 안내만 해요. 파일이나 코드를 바꾸지 못하고, 수정과 실행은 연결한 AI가 해요.</span></li></ul></section>`;
-// 권한 세 개 예시. 문서 권한의 쉬운 설명과 전달 안내는 제안 문구다(제품 확인 전). 원래 이름은 뜻 바로 아래에 둔다.
-const THREE=[['mcp:read',PLAIN['mcp:read']],['documents:create',['내 문서 허브에 새 문서와 카테고리 만들기']],['documents:read',['내 문서 허브의 문서와 카테고리 찾고 읽기, 사용량 보기']]];
+// 권한 세 개 예시. 문서 권한의 쉬운 설명은 제안 문구다. 읽은 내용이 요청 앱으로 전달된다는 것은 제품 담당이 확인했다. 원래 이름은 뜻 바로 아래에 둔다.
+const THREE=[['mcp:read',PLAIN['mcp:read']],['documents:read',['내 문서 허브의 문서와 카테고리 찾고 읽기, 사용량 보기']],['documents:create',['내 문서 허브에 새 문서와 카테고리 만들기']]];
 const threeList=()=>THREE.map(([name,means])=>means.map((t,i)=>`<li>${check}<span>${t}${i===means.length-1?`<span class="raw">권한 이름 <code>${name}</code></span>`:''}</span></li>`).join('')).join('');
 const threeAfter=`<p class="raw after">절차를 찾거나 검사할 때 보낸 글은 ${NB} 서버로 전달돼요. 저장한 문서는 ${NB} 서버에 보관돼요. 읽은 문서 내용은 요청 앱으로 전달돼요.</p>`;
 const threeLimit=`<section class="group" aria-labelledby="no"><h2 id="no">허용해도 주지 않는 범위</h2><p class="raw">저장된 문서를 고치거나 지우지는 못해요. 코드나 내 컴퓨터의 파일을 바꾸지 못하고, 수정과 실행은 연결한 AI가 해요.</p></section>`;
