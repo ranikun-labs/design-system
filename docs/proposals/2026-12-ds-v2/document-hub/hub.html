@@ -135,7 +135,7 @@ dialog label{display:flex;align-items:center;gap:12px;min-height:48px}dialog inp
 .sheet .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 /* 알림: 제품의 안내 상자 색 */
 .alert{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:.9375rem;line-height:1.55;background:var(--warn-bg);color:var(--warn)}
-.alert:focus{outline:2px solid currentColor;outline-offset:-2px}#hv+#hp{margin-top:4px}
+.alert:focus{outline:2px solid currentColor;outline-offset:-2px}#hv+#hp{margin-top:4px}#hv{color:var(--ink)}
 .alert.bad{background:var(--bad-bg);color:var(--bad)}
 .alert .text{color:inherit}.alert .links{display:flex;flex-wrap:wrap;gap:0 20px}
 .bar>.err-box{display:block;min-height:0;padding-bottom:8px}.bar .alert{margin-top:0}
@@ -398,7 +398,7 @@ function documentRead(d){if(S.st==='notfound')return`<div class="page">${failure
 const HELP=()=>`<div id="hh"><p class="note" id="hv">비밀번호나 주민등록번호 같은 정보는 적지 마세요.</p>${draft.kept?'':'<p class="note" id="hp">#이나 * 같은 기호가 있어도 그대로 두세요. 저장하면 읽기 좋은 모양으로 보여요.</p>'}</div>`,PIC='<p class="note" id="hp2">그림과 파일은 저장되지 않아요.</p>';
 const documentFields=()=>`${titleIn()}${DB.cats.length&&!draft.kept?catPick():''}${HELP()}<p class="note" id="pn" hidden>저장하면 이렇게 보여요.</p>${writeIn()}<div id="pv" class="body" role="region" aria-label="미리보기" hidden></div>${PIC}`;
 const saveBtn=()=>'<button class="btn" id="sv" data-do="save">저장하기</button>';
-const documentEditor=()=>`<div class="bar edit-bar"><div><a class="back" href="#${draft.kept?L('list',{cat:'',q:''}):S.id?L('read/'+S.id):L('list')}">${draft.kept?'닫기':'취소'}</a><span class="sp"></span>${seg()}<span class="sp"></span>${draft.kept?'':saveBtn()}</div><div class="err-box" id="er" hidden></div></div><div class="page edit"><h1 class="sr">${S.id?'문서 수정':'새 문서'}</h1>${documentFields()}</div>`;
+const documentEditor=()=>`<div class="bar edit-bar"><div><a class="back" href="#${draft.kept?NEXT():S.id?L('read/'+S.id):L('list')}">${draft.kept?'닫기':'취소'}</a><span class="sp"></span>${seg()}<span class="sp"></span>${draft.kept?'':saveBtn()}</div><div class="err-box" id="er" hidden></div></div><div class="page edit"><h1 class="sr">${S.id?'문서 수정':'새 문서'}</h1>${documentFields()}</div>`;
 const firstDocument=()=>`<div class="page first"><h1>AI가 써 준 글,<br>여기에 모아 두세요</h1><p>붙여 넣고 저장하면 언제든 다시 꺼내 읽을 수 있어요.</p>${DB.cats.length?usageLine():''}<div class="sheet"><h2 class="sr">첫 문서</h2>${documentFields()}<div id="er" hidden></div><div class="end">${seg()}${saveBtn()}</div>${DB.cats.length?'':'<p class="note">저장하면 ‘내 문서’ 카테고리를 만들어 넣어 둘게요.</p>'}</div></div>`;
 // ================= 놓는 방법만 다르다 =================
 function draw(){document.documentElement.dataset.mode=S.mode;const E=S.v==='edit'||S.v==='new',F=['loadfail','signedout','forbidden','closed'].includes(S.st)&&S.v==='list';
@@ -420,7 +420,9 @@ function act(was){const s=S.st;if(S.v==='new'&&!s)$('#ti').focus({preventScroll:
 // ================= 창 =================
 const say=m=>{const p=$('#say');p.textContent=m;p.className='toast on';clearTimeout(say.t);say.t=setTimeout(()=>{p.className='toast';p.textContent=''},4000)};
 function box(title,html,acts){const d=document.createElement('dialog');d.setAttribute('aria-labelledby','dt');d.innerHTML=`<h2 id="dt">${title}</h2>${html}<div class="acts"></div>`;for(const[t,c,f]of acts){const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=()=>{if(f&&f(d)===false)return;d.close()};$('.acts',d).append(b)}d.onclose=()=>d.remove();document.body.append(d);d.showModal();return d}
-function leave(to){$('dialog.leave')?.close();if($('#pick'))$('#pick').value=S.cat;const x=box('쓰던 글을 버리고 나갈까요?','<p>'+(draft?.unsure?'이미 저장됐을 수도 있어요. 나간 뒤 목록을 확인해 주세요. 저장되지 않았다면 이 글은 사라져요.':'저장하지 않은 내용은 되돌릴 수 없어요.')+'</p>',[['버리고 나가기','off',()=>{draft=null;go(to)}],['계속 쓰기','']]);x.className='leave';$('.acts .btn:last-child',x).focus()}
+// 다른 계정으로 바뀐 화면을 떠나면 앞 계정의 글이 다시 보이지 않게 새 계정의 빈 허브로 간다
+const NEXT=()=>L('list',{cat:'',q:'',data:'empty'});
+function leave(to){if(draft?.kept){to=NEXT();fresh('empty')}$('dialog.leave')?.close();if($('#pick'))$('#pick').value=S.cat;const x=box('쓰던 글을 버리고 나갈까요?','<p>'+(draft?.unsure?'이미 저장됐을 수도 있어요. 나간 뒤 목록을 확인해 주세요. 저장되지 않았다면 이 글은 사라져요.':'저장하지 않은 내용은 되돌릴 수 없어요.')+'</p>',[['버리고 나가기','off',()=>{draft=null;go(to)}],['계속 쓰기','']]);x.className='leave';$('.acts .btn:last-child',x).focus()}
 function move(id){const d=doc(id),o=DB.cats.filter(c=>c.id!==d.cat);if(!o.length)return box('어디로 옮길까요?','<p>옮길 다른 카테고리가 없어요. 문서 목록에서 카테고리를 먼저 만들어 주세요.</p>',[['취소','off']]);
  const x=box('어디로 옮길까요?',`<fieldset class="pickcat"><legend class="sr">옮길 카테고리</legend>${o.map(c=>`<label><input type="radio" name="mv" value="${c.id}">${esc(c.name)}</label>`).join('')}</fieldset>`,[['취소','off'],['옮기기','',b=>{d.cat=$('input:checked',b).value;draw();say('문서를 옮겼어요.')}]]);const ok=$('.acts .btn:last-child',x);ok.disabled=true;x.onchange=()=>ok.disabled=false}
 function del(id){box('이 문서를 삭제할까요?',`<p><strong>${esc(doc(id).title)}</strong></p><p>삭제하면 되돌릴 수 없어요.</p>`,[['취소','off'],['삭제하기','danger',()=>{DB.docs=DB.docs.filter(d=>d.id!==id);last=null;location.hash==='#'+L('list')?route():go(L('list'));say('문서를 삭제했어요.')}]])}
