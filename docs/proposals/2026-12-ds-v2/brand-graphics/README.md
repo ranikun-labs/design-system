@@ -3,6 +3,7 @@
 > **상태: 제안, 비규범.** 정식 규칙도 확정 브랜드도 아니다. 이메일 그림 9개와 앱 아이콘 후보 3개를 만들며 배운 것을 다음 작업에 다시 쓰려고 정리했다.
 > 화면 안 장식은 [장식 그래픽 규칙](../../../rules/decoration.md)이 정본이고, 부딪히면 정본이 이긴다. 화면에 브랜드 표현을 얼마나 쓸지는 `docs/rules/decoration.md`의 "화면 목적별 브랜드 표현 강도"를 따른다(아직 main에 없다면 병합된 뒤부터).
 > 앱 아이콘은 **후보, 확정 아님**이다. 그래서 파일을 옮기지 않고 [후보 폴더의 커밋](https://github.com/ranikun-labs/design-system/tree/ad2adf11abbf7cd162bfe360083b4c64892a34d0/docs/proposals/2026-12-ds-v2/app-icon)을 가리킨다.
+> `evidence/`의 그림 3개는 내부에서 만든 아이콘 후보의 캡처이며 확정 브랜드가 아니다.
 
 **한 줄 요약:** 먼저 그림이 필요한지 묻는다. 필요하면 사실과 접근성은 엄격히 지키고, 수·크기·강약은 화면을 보고 판단한다.
 
@@ -48,10 +49,10 @@
 | 신호 | 고친 방법 | 확인한 방법 | 근거 |
 |---|---|---|---|
 | **16px에서 뜻이 바뀜.** "두 조각의 결합"을 그린 아이콘 후보가 한 덩어리로 붙었다 | 그냥 줄이지 않고 틈과 덩어리를 키운 16px용 원본을 따로 만들었다 | 보간 없이 확대해 이어진 덩어리 수를 셌다. 틈이 아주 또렷하지는 않다 | [보정 전](evidence/b1-16-uncorrected.png), [보정 후](evidence/b1-16-corrected.png), [후보 기록](https://github.com/ranikun-labs/design-system/blob/ad2adf11abbf7cd162bfe360083b4c64892a34d0/docs/proposals/2026-12-ds-v2/app-icon/README.md) |
-| **그림자 둘레에 청록색 띠.** 작은 미리보기에서는 안 보이고 1024px 원래 크기에서 보였다 | 그림자 필터에 `color-interpolation-filters="sRGB"`를 적었다. 기본 계산이 어두운 색의 단계를 거칠게 만들었다 | 같은 자리를 확대해 전후를 비교하고 픽셀 값을 읽었다 | [전후 비교](evidence/shadow-band-before-after.png), [수정 커밋](https://github.com/ranikun-labs/design-system/commit/43be00b) |
+| **그림자 둘레에 청록색 띠.** 1024px 원래 크기에서 보였다 | 그림자 필터에 `color-interpolation-filters="sRGB"`를 적었다. 기본 계산이 어두운 색의 단계를 거칠게 만들었다 | 같은 자리를 확대해 전후를 비교했다 | [전후 비교](evidence/shadow-band-before-after.png), [수정 커밋](https://github.com/ranikun-labs/design-system/commit/43be00b) |
 | **이메일 그림의 그림자 방향이 다름.** 원본 값은 셋 다 오른쪽 아래인데 Dev AI만 화면에서 왼쪽 아래로 간다 | **고치지 않았다.** 승인된 그림이다. 판을 기울이는 변환이 그림자에도 걸린 것이 원인이다. 새 그림은 그려진 방향으로 맞춘다 | 원본 값에 변환을 곱해 화면 방향을 계산했다([measure-svg.mjs](measure-svg.mjs)) | [Dev AI 원본](../email/art/devai-verify.svg), [Finance 원본](../email/art/finance-verify.svg) |
-| **안내 화면에 겹친 시트 그림을 옮김.** 메일용 그림이라 바탕 사각형이 딸려 있고, 휴대폰에서는 시작 순서를 아래로 밀었다 | 바탕만 빼고 PC의 가이드 맨 위 한 곳에만 썼다. 휴대폰에서는 뺐다 | 휴대폰 첫 화면에 시작 제목과 1번 단계가 보이는지 봤다 | [채택 시안 기록](https://github.com/ranikun-labs/design-system/blob/07307027ec07e30b96e11f47bbb3c1b3e5484a02/docs/proposals/2026-12-ds-v2/first-run-depth/README.md), [그림 원본](../email/art/devai-welcome.svg) |
-| **연결 그림이 확인되지 않은 앱을 믿게 함.** 로그인과 허용 화면에서 두 앱을 잇는 그림 아래에 받은 앱 이름을 그대로 적었다. 비슷한 이름으로 속일 수 있다 | 아는 앱이 아니면 그림에는 "AI 앱"이라고만 쓰고, 상대 로고 대신 중립 모양을 쓴다. 받은 이름은 "요청 앱" 줄에 글자로 보인다 | 시안에서 요청 앱을 바꾸면 표시가 "AI 앱"으로 바뀐다. **실제 신원 확인 방법은 UNKNOWN** | [고치기 전](https://github.com/ranikun-labs/design-system/blob/8e73f34/docs/proposals/2026-12-ds-v2/app-connect/consent.html), [고친 커밋](https://github.com/ranikun-labs/design-system/commit/b035c22), [연결 표시 규칙 제안](https://github.com/ranikun-labs/design-system/blob/c7843a01a2c3cc18f1a98b3064fd371c9ffa672a/docs/proposals/2026-12-ds-v2/app-connect/RULES.md) |
+| **안내 화면에 겹친 시트 그림을 옮김.** 메일용 그림이라 바탕 사각형이 딸려 있고, 휴대폰에서는 시작 순서를 아래로 밀었다 | 바탕만 빼고 PC의 가이드 맨 위 한 곳에만 썼다. 휴대폰에서는 뺐다 | 휴대폰 첫 화면에 시작 제목과 1번 단계가 보이는지 봤다. **채택된 시안의 기록이다.** 가이드에 이런 그림을 써도 되는지는 "화면 목적별 브랜드 표현 강도"(#131)가 정한다 | [채택 시안 기록](https://github.com/ranikun-labs/design-system/blob/07307027ec07e30b96e11f47bbb3c1b3e5484a02/docs/proposals/2026-12-ds-v2/first-run-depth/README.md), [그림 원본](../email/art/devai-welcome.svg) |
+| **연결 그림이 확인되지 않은 앱을 믿게 함.** 로그인과 허용 화면에서 두 앱을 잇는 그림 아래에 받은 앱 이름을 그대로 적었다. 비슷한 이름으로 속일 수 있다 | 아는 앱이 아니면 그림에는 "AI 앱"이라고만 쓰고, 상대 로고 대신 중립 모양을 쓴다. 받은 이름은 제목과 "요청 앱" 줄에 글자로 보인다. 그래서 비슷한 이름의 위험이 모두 없어진 것은 아니다 | 시안에서 요청 앱을 바꾸면 표시가 "AI 앱"으로 바뀐다. **실제 신원 확인 방법은 UNKNOWN** | [고치기 전](https://github.com/ranikun-labs/design-system/blob/8e73f34/docs/proposals/2026-12-ds-v2/app-connect/consent.html), [고친 커밋](https://github.com/ranikun-labs/design-system/commit/b035c22), [연결 표시 규칙 제안](https://github.com/ranikun-labs/design-system/blob/c7843a01a2c3cc18f1a98b3064fd371c9ffa672a/docs/proposals/2026-12-ds-v2/app-connect/RULES.md) |
 
 **배운 점**
 - 무엇으로 오인되는지는 색을 칠하기 전 단색 스케치에서 먼저 본다. 한 오인을 고치면 다른 오인이 생길 수 있어 처음부터 다시 본다.
@@ -62,7 +63,7 @@
 
 1. 1절로 필요를 확인하고, [Art Direction](../v2/brand-art-direction.md)에서 제품 색 상태를 본다. 미확정이면 "후보"로 적는다.
 2. 단색 스케치를 여러 개 그려 쓰일 가장 작은 크기로 줄여 본다. 오인되는 것을 적고 고른다.
-3. **스크래치 폴더**에서 만든다. 이메일 그림은 1200×560으로 그리고 [build-art.mjs](../email/art/build-art.mjs)와 **새 SVG만** 둔다.
+3. **스크래치 폴더**에서 만든다. 크기와 바탕은 놓일 자리를 보고 정한다. 이메일 그림이면 1200×560으로 그리고 [build-art.mjs](../email/art/build-art.mjs)와 **새 SVG만** 둔다. 이 스크립트는 1200×560 이메일용이라 다른 자리에는 그대로 쓰지 않는다. Node가 찾을 수 있는 Playwright(전역 설치면 `NODE_PATH` 지정)와 ImageMagick `convert`가 필요하다.
 4. 2절 필수를 확인하고, 실제 크기와 원래 크기로 직접 본다.
 5. 새 파일만 옮기고 출처, 승인 상태, 약점, 하지 않은 확인을 적는다. 상위 `HASHES.sha256`도 갱신한다.
 
@@ -72,8 +73,8 @@
 |---|---|
 | 앱 아이콘 | 뼈대 하나에서 입체형, 평면형, 단색형을 만든다. 작거나 어두운 바탕에는 평면형을 먼저 본다 |
 | 파비콘 | 평면형. 작은 크기는 따로 보정한다 |
-| 이메일 그림 | [이메일 문서](../email/DESIGN.md) 14·15절을 따른다. 정보는 글이 맡는다 |
-| 안내 화면의 일러스트 | 장식 규칙에서 자리와 허용 화면을 먼저 확인한다 |
+| 이메일 그림 | [이메일 문서](../email/DESIGN.md) 14절의 허용 유형과 15.1절의 금지 항목은 따른다. 15절의 그림자와 색 값은 출발점으로만 쓴다. 정보는 글이 맡는다 |
+| 안내 화면의 일러스트 | 장식 규칙에서 자리와 허용 화면을 먼저 확인한다. 거기에 없으면 만들지 말고 Owner에게 묻는다. 메일용 그림을 그대로 옮기지 않는다 |
 
 ## 5. 도구 고르기
 
@@ -89,7 +90,7 @@ SVG만 강제하지 않는다. 무엇으로 만들든 편집할 원본, 출력 �
 
 ## 6. 이메일 그림 9개의 실측 값
 
-출발점일 뿐 규칙이 아니다. 표와 SVG 원본이 다르면 원본이 맞다. `node measure-svg.mjs`로 다시 뽑는다(Playwright 필요). 이 스크립트는 값만 읽고 합격을 판정하지 않으며, 아이콘 후보 폴더가 없으면 건너뛴다.
+출발점일 뿐 규칙이 아니다. 표와 SVG 원본이 다르면 원본이 맞다. `node measure-svg.mjs`로 다시 뽑는다. Node가 Playwright를 찾을 수 있어야 한다(전역 설치면 `NODE_PATH` 지정). 이 스크립트는 값만 읽고 합격을 판정하지 않으며, 아이콘 후보 폴더가 없으면 건너뛴다.
 
 | 항목 | Dev AI | Finance | Carelog |
 |---|---|---|---|

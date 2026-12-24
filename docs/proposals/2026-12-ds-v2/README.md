@@ -14,6 +14,7 @@
 | `content/` | Content System(글·UX Writing) 보강 설계: 책임과 L1~L6 연결, 슬롯·반응형 길이, 문자열 소유권·i18n 계약, Dev AI 화면별 콘텐츠 계약, 비교 시안 | `content-system.md`, `content-compare.html`, `summary.md`, `png/`, `verify.js` |
 | `landing/` | Dev AI 랜딩 시각 방향 보강 시안(v3)과 현행 대비. 실제 기능·연결 성공을 꾸미지 않는 표현 검토 | `landing-v3.html`, `landing-notes.md`, `png/`, `verify.js` |
 | `detail/` | L1~L6 상세 설계, 구조도, Dev AI 상세 시안(C안) | `detailed-design.md`, `diagrams.html`, `arch-layers.png`, `token-flow.png`, `skill-validator-flow.png`, `html/dev-ai-detail.html` |
+| `brand-graphics/` | 브랜드 그래픽 제작 방법(제안, 비규범): 그림이 필요한지 묻는 질문, 필수와 판단의 구분, 실제 사례 | `README.md`, `measure-svg.mjs`, `evidence/` |
 
 `owner-decisions.md`는 Owner 결정(D1~D7, CT1~CT6)과 미확정 후보를 한 표로 모은 문서다(방향 승인 기록 포함, 발효 아님).
 
