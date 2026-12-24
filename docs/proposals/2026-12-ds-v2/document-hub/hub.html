@@ -135,6 +135,7 @@ dialog label{display:flex;align-items:center;gap:12px;min-height:48px}dialog inp
 .sheet .end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 /* 알림: 제품의 안내 상자 색 */
 .alert{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:.9375rem;line-height:1.55;background:var(--warn-bg);color:var(--warn)}
+.alert:focus{outline:2px solid currentColor;outline-offset:-2px}#hv+#hp{margin-top:4px}
 .alert.bad{background:var(--bad-bg);color:var(--bad)}
 .alert .text{color:inherit}.alert .links{display:flex;flex-wrap:wrap;gap:0 20px}
 .bar>.err-box{display:block;min-height:0;padding-bottom:8px}.bar .alert{margin-top:0}
@@ -351,7 +352,7 @@ const KEEP={cat:'category',q:'q',mode:'mode',data:'data'},BASE={mode:'light',dat
 function L(v,o={}){const p=new URLSearchParams(),s={...S,st:'',...o};for(const k in KEEP)if(s[k]&&s[k]!==BASE[k])p.set(KEEP[k],s[k]);if(s.st)p.set('state',s.st);const t=p.toString();return v+(t?'?'+t:'')}
 const go=h=>{location.hash=h};
 function parse(h){const[a,b]=h.split('?'),p=new URLSearchParams(b),[v,id]=a.split('/');return{v,id:id||null,cat:p.get('category')||'',q:p.get('q')||'',mode:p.get('mode')||'light',data:p.get('data')||'few',st:p.get('state')||''}}
-const wide=()=>PC.matches&&DB.docs.length>0,three=()=>wide()&&W3.matches&&DB.cats.length>1;
+const wide=()=>PC.matches&&DB.docs.length>0&&!draft?.kept,three=()=>wide()&&W3.matches&&DB.cats.length>1;
 const dirty=()=>draft&&(draft.title!==draft.t0||draft.text!==draft.x0||draft.id&&draft.cat!==draft.c0);
 const here=()=>S.v+(S.v!=='list'&&S.id?'/'+S.id:'');
 function route(){const h=location.hash.slice(1)||'list';if(h===last)return;
@@ -367,7 +368,9 @@ for(const m of[PC,W3])m.onchange=()=>draw();
 // ================= 제품 문구(copy.ts, parts.tsx, DocumentEditPage.tsx) =================
 const ERR={TEMPORARILY_UNAVAILABLE:'지금은 연결이 어려워요. 잠시 뒤 다시 해 주세요.',DOCUMENT_TOO_LARGE:'글이 너무 길어요. 둘로 나눠서 저장해 주세요.',UNAUTHENTICATED:'로그인이 필요해요.',DEV_AI_NOT_GRANTED:'로그인한 계정에 문서 허브 이용 권한이 없어요.',DOCUMENT_HUB_CLOSED:'지금은 문서 허브를 쓸 수 없어요.'};
 const FAIL={loadfail:['불러오지 못했어요',ERR.TEMPORARILY_UNAVAILABLE,'다시 불러오기'],signedout:['로그인하면 볼 수 있어요','문서는 내 계정에만 보여요.','로그인하기'],forbidden:['아직 쓸 수 없는 계정이에요',ERR.DEV_AI_NOT_GRANTED,'처음 화면으로'],closed:['문서 허브를 잠시 닫았어요',ERR.DOCUMENT_HUB_CLOSED,'처음 화면으로'],notfound:['문서를 찾을 수 없어요','삭제됐거나 주소가 잘못됐을 수 있어요.','문서 목록으로']};
-const SAVE={savefail:'TEMPORARILY_UNAVAILABLE',toolong:'DOCUMENT_TOO_LARGE',expired:'UNAUTHENTICATED',quota:'STORAGE_QUOTA_EXCEEDED',conflict:'VERSION_CONFLICT'};
+const SAVE={savefail:'TEMPORARILY_UNAVAILABLE',toolong:'DOCUMENT_TOO_LARGE',expired:'UNAUTHENTICATED',quota:'STORAGE_QUOTA_EXCEEDED',conflict:'VERSION_CONFLICT',unsure:'TEMPORARILY_UNAVAILABLE',kept:'KEPT'};
+// 여기서 다시 저장할 수 없는 까닭이면 글을 챙겨 갈 길을 준다(제품의 NO_RETRY)
+const NO_RETRY=['UNAUTHENTICATED','DEV_AI_NOT_GRANTED','DOCUMENT_HUB_CLOSED'];
 // ================= 부품. 휴대폰과 PC가 같은 함수를 부른다 =================
 const waiting=t=>`<div class="wait" role="status"><span class="sr">${t}</span><i></i><i></i><i></i></div>`;
 const failure=k=>{const[t,p,b]=FAIL[k];return`<section class="none" role="alert"><h2>${t}</h2><p>${p}</p><button class="btn" data-do="${k==='loadfail'||k==='notfound'?'retry':'demo'}">${b}</button></section>`};
@@ -379,7 +382,7 @@ const spaceNotice=()=>S.st==='full'?'<div class="alert bad" id="full"><strong>�
 const documentList=()=>`<div class="page list"><div class="top"><h1>문서 허브</h1>${S.st==='full'?'<button class="btn" disabled aria-describedby="full">새 문서</button>':`<a class="btn" href="#${L('new')}">새 문서</a>`}</div>${three()?'':usageLine()}${spaceNotice()}<div id="lead"></div><div class="tools"><input class="find" id="q" type="search" maxlength="100" aria-label="제목으로 찾기" placeholder="제목으로 찾기" value="${esc(S.q)}">${categorySelect()}</div><div id="rows"></div></div>`;
 const hit=d=>d.title.normalize('NFC').toLowerCase().includes(S.q.trim().normalize('NFC').toLowerCase());
 const found=()=>DB.docs.filter(d=>(!S.cat||d.cat===S.cat)&&hit(d)).sort((a,b)=>a.ago-b.ago);
-const group=a=>!a?'오늘':a<8?'지난 7일':ym(a);
+const group=a=>!a?'오늘':a<8?'지난 7일':'그 전';
 const row=d=>`<li><a class="row" href="#${L('read/'+d.id)}"${wide()&&d.id===S.id?' aria-current="page"':''}><b>${esc(d.title)}</b><span class="meta">${dayOf(d.ago)}</span><span class="meta">${esc(nameOf(d.cat))}${d.ai?' · AI가 저장':''}</span></a></li>`;
 const none=()=>S.q?'<div class="none"><h2>찾는 문서가 없어요</h2><p>제목에 들어간 낱말로 찾아요. 본문은 찾지 않아요.</p><button class="btn tone" data-do="clear">검색어 지우기</button></div>':'<div class="none"><h2>이 카테고리에는 문서가 없어요</h2><p>새 문서를 쓰거나 다른 문서를 옮겨 오세요.</p></div>';
 function rows(){if(!$('#rows'))return;if(S.st==='loading'){$('#rows').innerHTML=waiting('문서를 불러오고 있어요');return}if(S.st==='listfail'){$('#rows').innerHTML=failure('loadfail');return}
@@ -392,32 +395,32 @@ const documentBody=t=>S.st==='plain'?`<div class="body"><p class="meta">글이 �
 function documentRead(d){if(S.st==='notfound')return`<div class="page">${failure('notfound')}</div>`;if(S.st==='readloading')return`<div class="page read">${waiting('문서를 불러오고 있어요')}</div>`;if(S.st==='readfail')return`<div class="page">${failure('loadfail')}</div>`;if(!d)return'';
  return`<div class="bar read-bar"><div><a class="back" href="#${L('list')}">${BACK}문서 목록</a><span class="sp"></span>${documentMenu(d.id)}<button class="btn tone" data-do="edit" data-id="${d.id}">수정</button></div></div><article class="page read"><h1 class="doc-title" tabindex="-1">${esc(d.title)}</h1><p class="meta">${meta(d)}</p>${documentBody(d.text)}</article>`}
 // 쓰기: 새 문서, 수정, 처음 온 사람의 첫 글이 같은 칸을 쓴다
-const HELP='<p class="note" id="hp">#이나 * 같은 기호가 있어도 그대로 두세요. 저장하면 읽기 좋은 모양으로 보여요.</p>',PIC='<p class="note" id="hp2">그림과 파일은 저장되지 않아요.</p>';
-const documentFields=()=>`${titleIn()}${DB.cats.length?catPick():''}${HELP}<p class="note" id="pn" hidden>저장하면 이렇게 보여요.</p>${writeIn()}<div id="pv" class="body" role="region" aria-label="미리보기" hidden></div>${PIC}`;
+const HELP=()=>`<div id="hh"><p class="note" id="hv">비밀번호나 주민등록번호 같은 정보는 적지 마세요.</p>${draft.kept?'':'<p class="note" id="hp">#이나 * 같은 기호가 있어도 그대로 두세요. 저장하면 읽기 좋은 모양으로 보여요.</p>'}</div>`,PIC='<p class="note" id="hp2">그림과 파일은 저장되지 않아요.</p>';
+const documentFields=()=>`${titleIn()}${DB.cats.length&&!draft.kept?catPick():''}${HELP()}<p class="note" id="pn" hidden>저장하면 이렇게 보여요.</p>${writeIn()}<div id="pv" class="body" role="region" aria-label="미리보기" hidden></div>${PIC}`;
 const saveBtn=()=>'<button class="btn" id="sv" data-do="save">저장하기</button>';
-const documentEditor=()=>`<div class="bar edit-bar"><div><a class="back" href="#${S.id?L('read/'+S.id):L('list')}">취소</a><span class="sp"></span>${seg()}<span class="sp"></span>${saveBtn()}</div><div class="err-box" id="er" hidden></div></div><div class="page edit"><h1 class="sr">${S.id?'문서 수정':'새 문서'}</h1>${documentFields()}</div>`;
+const documentEditor=()=>`<div class="bar edit-bar"><div><a class="back" href="#${draft.kept?L('list',{cat:'',q:''}):S.id?L('read/'+S.id):L('list')}">${draft.kept?'닫기':'취소'}</a><span class="sp"></span>${seg()}<span class="sp"></span>${draft.kept?'':saveBtn()}</div><div class="err-box" id="er" hidden></div></div><div class="page edit"><h1 class="sr">${S.id?'문서 수정':'새 문서'}</h1>${documentFields()}</div>`;
 const firstDocument=()=>`<div class="page first"><h1>AI가 써 준 글,<br>여기에 모아 두세요</h1><p>붙여 넣고 저장하면 언제든 다시 꺼내 읽을 수 있어요.</p>${DB.cats.length?usageLine():''}<div class="sheet"><h2 class="sr">첫 문서</h2>${documentFields()}<div id="er" hidden></div><div class="end">${seg()}${saveBtn()}</div>${DB.cats.length?'':'<p class="note">저장하면 ‘내 문서’ 카테고리를 만들어 넣어 둘게요.</p>'}</div></div>`;
 // ================= 놓는 방법만 다르다 =================
 function draw(){document.documentElement.dataset.mode=S.mode;const E=S.v==='edit'||S.v==='new',F=['loadfail','signedout','forbidden','closed'].includes(S.st)&&S.v==='list';
  if((S.v==='edit'||S.v==='read')&&!doc(S.id))S.st='notfound';
- const first=S.v==='list'&&!DB.docs.length&&!F&&S.st!=='loading';if((E||first)&&!draft)start(E?S.id:null);if(draft)draft.mode='write';
+ const first=S.v==='list'&&!DB.docs.length&&!F&&S.st!=='loading';if((E||first)&&!draft)start(E?S.id:null);if(draft){draft.mode='write';if(E&&S.st==='kept')draft.kept=true}
  const w=wide()&&!F;document.body.className=E&&!w?'editing':'';
  if(w&&S.v==='list')S.id=['loading','listfail'].includes(S.st)?null:found()[0]?.id||null;
  const main=()=>S.st==='notfound'||!E?documentRead(doc(S.id)):documentEditor();
  app.innerHTML=F?`<div class="page"><h1 class="doc-title">문서 허브</h1>${failure(S.st)}</div>`:first?firstDocument()
   :w?`<div class="cols${three()?' three':''}"><button class="skip" data-do="skip">열린 글로 건너뛰기</button>${three()?`<aside>${categoryNav()}${usageLine()}</aside>`:''}<section class="mid" aria-label="문서 목록">${documentList()}</section><div class="pane">${S.st==='loading'?`<div class="page read">${waiting('문서를 불러오고 있어요')}</div>`:main()}</div></div>`
   :S.v==='list'?documentList():main();
- rows();grow();tables();if(busy&&$('#sv'))lock(true);// 창 폭이 바뀌어 다시 그려도 저장 중 잠금은 남는다
+ rows();grow();tables();if(busy&&$('#sv'))lock(true);if(draft?.kept)$('#ti').readOnly=$('#tx').readOnly=true;if(draft?.err&&$('#er'))fail(draft.err,true);// 창 폭이 바뀌어 다시 그려도 저장 중 잠금과 오류 안내는 남는다
  sync()}
 // 시안 상태를 바로 보이기
 function act(was){const s=S.st;if(S.v==='new'&&!s)$('#ti').focus({preventScroll:true});// 사람이 고른 글만 제목으로 초점을 옮긴다. PC에서 저절로 열린 첫 글은 옮기지 않는다
  if(S.v==='read'&&!s&&was.v&&!['edit','new'].includes(was.v)&&(was.v!=='read'||was.id!==S.id))$('.doc-title')?.focus({preventScroll:true});if(S.v==='list'&&was.v==='list'&&was.cat!==S.cat)($('.cats [aria-current]')||$('#pick'))?.focus({preventScroll:true});if(s==='delete')del(S.id);if(s==='cats')cats();
- if((s in SAVE||s==='saving'||s==='leave')&&$('#tx')){if(S.v==='edit'){draft.text='방금 고친 문장이에요. 저장하지 못해도 이 글은 그대로 남아 있어요.\n\n'+draft.text;$('#tx').value=draft.text;grow()}if(s==='saving')lock(true);else if(s==='leave')leave(L('list'));else fail(SAVE[s])}
+ if((s in SAVE||s==='saving'||s==='leave')&&$('#tx')){if(S.v==='edit'){draft.text='방금 고친 문장이에요. 저장하지 못해도 이 글은 그대로 남아 있어요.\n\n'+draft.text;$('#tx').value=draft.text;grow()}if(s==='saving')lock(true);else if(s==='leave')leave(L('list'));else{draft.unsure=s==='unsure';fail(SAVE[s])}}
  if(s==='notitle')save()}
 // ================= 창 =================
 const say=m=>{const p=$('#say');p.textContent=m;p.className='toast on';clearTimeout(say.t);say.t=setTimeout(()=>{p.className='toast';p.textContent=''},4000)};
 function box(title,html,acts){const d=document.createElement('dialog');d.setAttribute('aria-labelledby','dt');d.innerHTML=`<h2 id="dt">${title}</h2>${html}<div class="acts"></div>`;for(const[t,c,f]of acts){const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=()=>{if(f&&f(d)===false)return;d.close()};$('.acts',d).append(b)}d.onclose=()=>d.remove();document.body.append(d);d.showModal();return d}
-function leave(to){$('dialog.leave')?.close();if($('#pick'))$('#pick').value=S.cat;const x=box('쓰던 글을 버리고 나갈까요?','<p>저장하지 않은 내용은 되돌릴 수 없어요.</p>',[['버리고 나가기','off',()=>{draft=null;go(to)}],['계속 쓰기','']]);x.className='leave';$('.acts .btn:last-child',x).focus()}
+function leave(to){$('dialog.leave')?.close();if($('#pick'))$('#pick').value=S.cat;const x=box('쓰던 글을 버리고 나갈까요?','<p>'+(draft?.unsure?'이미 저장됐을 수도 있어요. 나간 뒤 목록을 확인해 주세요. 저장되지 않았다면 이 글은 사라져요.':'저장하지 않은 내용은 되돌릴 수 없어요.')+'</p>',[['버리고 나가기','off',()=>{draft=null;go(to)}],['계속 쓰기','']]);x.className='leave';$('.acts .btn:last-child',x).focus()}
 function move(id){const d=doc(id),o=DB.cats.filter(c=>c.id!==d.cat);if(!o.length)return box('어디로 옮길까요?','<p>옮길 다른 카테고리가 없어요. 문서 목록에서 카테고리를 먼저 만들어 주세요.</p>',[['취소','off']]);
  const x=box('어디로 옮길까요?',`<fieldset class="pickcat"><legend class="sr">옮길 카테고리</legend>${o.map(c=>`<label><input type="radio" name="mv" value="${c.id}">${esc(c.name)}</label>`).join('')}</fieldset>`,[['취소','off'],['옮기기','',b=>{d.cat=$('input:checked',b).value;draw();say('문서를 옮겼어요.')}]]);const ok=$('.acts .btn:last-child',x);ok.disabled=true;x.onchange=()=>ok.disabled=false}
 function del(id){box('이 문서를 삭제할까요?',`<p><strong>${esc(doc(id).title)}</strong></p><p>삭제하면 되돌릴 수 없어요.</p>`,[['취소','off'],['삭제하기','danger',()=>{DB.docs=DB.docs.filter(d=>d.id!==id);last=null;location.hash==='#'+L('list')?route():go(L('list'));say('문서를 삭제했어요.')}]])}
@@ -435,29 +438,32 @@ function start(id){const d=id&&doc(id)||{title:'',text:'',cat:S.cat||DB.cats[0]?
 const lost=()=>DB.cats.length>0&&!has(draft.cat);
 const catPick=()=>`<label class="cat">카테고리 <select id="cat" aria-describedby="xe"${lost()?' aria-invalid="true"':''}>${lost()?'<option value="" selected disabled>카테고리 고르기</option>':''}${DB.cats.map(c=>`<option value="${c.id}"${c.id===draft.cat?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label><p class="err" id="xe" role="alert"${lost()?'':' hidden'}>고른 카테고리가 삭제됐어요. 다른 카테고리를 골라 주세요.</p>`;
 const titleIn=()=>`<textarea class="title-in" id="ti" data-grow rows="1" maxlength="200" aria-label="제목" placeholder="제목" autocomplete="off">${esc(draft.title)}</textarea><p class="err" id="te" role="alert" hidden>제목을 입력해 주세요.</p>`;
-const writeIn=()=>`<textarea class="write" id="tx" data-grow aria-label="내용" aria-describedby="hp hp2" placeholder="AI가 써 준 답변을 그대로 붙여 넣어도 돼요.">${esc(draft.text)}</textarea>`;
+const writeIn=()=>`<textarea class="write" id="tx" data-grow aria-label="내용" aria-describedby="hv hp hp2" placeholder="AI가 써 준 답변을 그대로 붙여 넣어도 돼요.">${esc(draft.text)}</textarea>`;
 const seg=()=>`<div class="seg" role="group" aria-label="쓰기와 미리보기"><button data-do="write" aria-pressed="true">쓰기</button><button data-do="preview" aria-pressed="false">미리보기</button></div>`;
 function lock(on){busy=on;document.body.classList.toggle('busy',on);const b=$('#sv');b.disabled=on;b.textContent=on?'저장하고 있어요':'저장하기';$('#ti').readOnly=$('#tx').readOnly=on;if($('#cat'))$('#cat').disabled=on}
-function fail(code){const c='<button class="text" data-do="copy">내 글 복사하기</button>',e=$('#er');e.hidden=false;
- e.innerHTML=code==='STORAGE_QUOTA_EXCEEDED'?`<div class="alert bad" role="alert"><strong>저장 공간이 부족해서 저장하지 못했어요.</strong><p>쓴 글은 아직 이 화면에만 있어요. 글을 복사해 두고, 안 쓰는 문서를 삭제한 뒤 다시 저장해 주세요.</p>${c}</div>`
- :code==='VERSION_CONFLICT'?`<div class="alert" role="alert"><strong>다른 곳에서 먼저 수정됐어요.</strong><p>그 내용을 덮어쓰지 않으려고 저장을 멈췄어요. 내 글을 새 문서로 저장하거나, 최신 글을 불러와 다시 고쳐 주세요. 최신 글을 불러오면 지금 쓴 글은 사라져요.</p><div class="links"><button class="text" data-do="asnew">새 문서로 저장하기</button>${c}<button class="text" data-do="latest">최신 글 불러오기</button></div></div>`
- :`<div class="alert bad" role="alert"><strong>저장하지 못했어요.</strong> 쓴 글은 이 화면에 그대로 있어요.<p>${ERR[code]}</p>${code==='UNAUTHENTICATED'?`<div>${c}</div>`:''}</div>`;
+function fail(code,again){draft.err=code;const c='<button class="text" data-do="copy">내 글 복사하기</button>',e=$('#er');e.hidden=false;
+ const say2=`<strong>${draft.unsure?'저장됐는지 확인하지 못했어요.':'저장하지 못했어요.'} 쓴 글은 이 화면에 그대로 있어요.</strong>`;
+ e.innerHTML=code==='KEPT'?`<div class="alert bad" role="alert" tabindex="-1"><strong>다른 계정으로 바뀌어 저장할 수 없어요.</strong><p>쓰던 글은 이 화면에만 남아 있어요. 먼저 복사해 주세요. 닫으면 글이 사라지고, 지금 로그인한 계정의 문서 허브가 열려요.</p>${c}</div>`
+ :`<div class="alert${code==='VERSION_CONFLICT'?'':' bad'}" role="alert" tabindex="-1">${say2}`+(code==='VERSION_CONFLICT'?`<p>다른 곳에서 먼저 수정됐어요. 그 내용을 덮어쓰지 않으려고 저장을 멈췄어요. 내 글을 새 문서로 저장하거나, 최신 글을 불러와 다시 고쳐 주세요. 최신 글을 불러오면 지금 쓴 글은 사라져요.</p><div class="links"><button class="text" data-do="asnew">새 문서로 저장하기</button>${c}<button class="text" data-do="latest">최신 글 불러오기</button></div>`
+ :code==='STORAGE_QUOTA_EXCEEDED'?`<p>저장 공간이 부족해요. 글을 복사해 두고, 안 쓰는 문서를 삭제한 뒤 다시 저장해 주세요.</p>${c}`
+ :`<p>${draft.unsure&&code==='TEMPORARILY_UNAVAILABLE'?'잠시 뒤 이 화면에서 다시 저장해 주세요. 이미 저장됐는지는 Dev AI가 먼저 확인해요.':ERR[code]}</p>${NO_RETRY.includes(code)?`<div>${c}</div>`:''}`)+'</div>';
+ if(again)return;$('.alert',e).focus({preventScroll:true});// 저장하는 동안 단추가 잠겨 초점을 잃으므로 안내로 옮긴다
  const r=e.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)e.scrollIntoView({block:'center'})}
 const reselect=()=>{$('#xe').hidden=false;$('#cat').focus()};
-function save(asNew){if(busy)return;if(!draft.title.trim()){if(draft.mode!=='write')mode('write');$('#te').hidden=false;const t=$('#ti');t.setAttribute('aria-invalid','true');t.setAttribute('aria-describedby','te');t.focus();return}
+function save(asNew){if(busy||draft.kept)return;if(!draft.title.trim()){if(draft.mode!=='write')mode('write');$('#te').hidden=false;const t=$('#ti');t.setAttribute('aria-invalid','true');t.setAttribute('aria-describedby','te');t.focus();return}
  if(lost())return reselect();
- const t=$('#tx');back={line:caretLine(t),y:null};if(t.selectionStart===0||!t.dataset.used&&!draft.id)back=null;$('#er').hidden=true;$('#er').innerHTML='';lock(true);
+ const t=$('#tx');back={line:caretLine(t),y:null};if(t.selectionStart===0||!t.dataset.used&&!draft.id)back=null;$('#er').hidden=true;$('#er').innerHTML='';draft.err=null;lock(true);
  const code=SAVE[S.st],at=draft;setTimeout(()=>{if(draft!==at)return;lock(false);
   // 나갈지 묻는 사이 저장이 끝났다. 실패하면 창을 닫아 이유를 보이고 글을 남긴다. 성공하면 아래에서 저장된 글로 옮긴다
-  $('dialog.leave')?.close();if(lost()){back=null;return reselect()}if(code&&!(asNew&&code==='VERSION_CONFLICT')){back=null;return fail(code)}
+  $('dialog.leave')?.close();if(lost()){back=null;return reselect()}if(code&&!(asNew&&code==='VERSION_CONFLICT')){back=null;draft.unsure=S.st==='unsure';return fail(code)}
   let d=asNew?null:doc(draft.id);if(!d){if(!has(draft.cat)){DB.cats.push({id:'c'+Date.now(),name:'내 문서'});draft.cat=DB.cats.at(-1).id}d={id:'n'+Date.now(),ai:0};DB.docs.push(d)}
   Object.assign(d,{title:draft.title.trim(),text:draft.text,cat:draft.cat,ago:0});DB.docs=[d,...DB.docs.filter(x=>x!==d)];draft=null;go(L('read/'+d.id));say(asNew?'새 문서로 저장했어요.':'저장했어요.')},500)}
 let hold=null;
 function mode(m){const t=$('#tx'),pv=$('#pv');if(m===draft.mode)return;
  if(m==='preview'){const r=t.getBoundingClientRect(),cy=r.top+lineTop(t,caretLine(t)),vis=cy>barH()&&cy<innerHeight;hold={y:scrollY,a:t.selectionStart,b:t.selectionEnd,d:t.selectionDirection};
   let line=caretLine(t),y=cy;if(!vis){line=0;const n=t.value.split('\n').length;while(line<n-1&&r.top+lineTop(t,line+1)<=barH()+8)line++;y=barH()+16}
-  const top=scrollY<40&&!vis||line===0;draft.mode=m;pv.innerHTML=md(t.value)||'<p class="meta">아직 내용이 없어요.</p>';t.hidden=true;pv.hidden=false;$('#hp').hidden=true;$('#pn').hidden=false;tables(pv);const b=blockAt(pv,line);if(b&&!top)scrollBy(0,b.getBoundingClientRect().top-Math.min(y,innerHeight*.6))}
- else{draft.mode=m;pv.hidden=true;t.hidden=false;$('#hp').hidden=false;$('#pn').hidden=true;grow();scrollTo(0,hold.y);t.focus({preventScroll:true});t.setSelectionRange(hold.a,hold.b,hold.d)}
+  const top=scrollY<40&&!vis||line===0;draft.mode=m;pv.innerHTML=md(t.value)||'<p class="meta">아직 내용이 없어요.</p>';t.hidden=true;pv.hidden=false;$('#hh').hidden=true;$('#pn').hidden=!!draft.kept;tables(pv);const b=blockAt(pv,line);if(b&&!top)scrollBy(0,b.getBoundingClientRect().top-Math.min(y,innerHeight*.6))}
+ else{draft.mode=m;pv.hidden=true;t.hidden=false;$('#hh').hidden=false;$('#pn').hidden=true;grow();scrollTo(0,hold.y);t.focus({preventScroll:true});t.setSelectionRange(hold.a,hold.b,hold.d)}
  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.do==='write')===(m==='write')))}
 // 읽던 덩어리를 같은 높이에 두고 연다
 function place(k){grow();tables();if(!k)return;if(S.v==='edit'){const t=$('#tx');const c=lineStart(t,k.line);t.focus({preventScroll:true});t.setSelectionRange(c,c);if(t.dataset.grow!==undefined)scrollTo(0,scrollY+t.getBoundingClientRect().top+lineTop(t,k.line)-k.y);else t.scrollTop=lineTop(t,k.line)-24;t.dispatchEvent(new Event('scroll'))}
@@ -478,7 +484,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='ti'){draft.tit
 document.addEventListener('change',e=>{if(e.target.id==='pick')go(L('list',{cat:e.target.value}))});
 // ================= 시안 도구 막대(제품 화면이 아니다) =================
 const SCREENS=[['list','목록'],['read/d5','읽기'],['edit/d5','수정'],['new','새 문서'],['list?data=empty','처음 온 사람'],['list?data=many','글이 많을 때'],['read/d8?data=many','아주 긴 글'],['read/d7?data=many','표시 표본']];
-const STATES=[['list?state=loading','불러오는 중'],['list?state=loadfail','불러오기 실패'],['list?state=listfail','목록만 불러오기 실패'],['list?state=morefail&data=many','더 보기 실패'],['list?state=near','공간 거의 참'],['list?state=full','공간 가득 참'],['list?q=없는말','찾기 결과 없음'],['list?data=many&category=c14','빈 카테고리'],['list?state=cats','카테고리 관리'],['read/d5?state=delete','삭제 확인'],['read/d5?state=notfound','문서를 찾을 수 없음'],['read/d5?state=readloading','글 불러오는 중'],['read/d5?state=readfail','글 불러오기 실패'],['read/d5?state=plain','원문 그대로 보임'],['edit/d5?state=saving','저장 중'],['edit/d5?state=savefail','저장 실패'],['edit/d5?state=quota','공간 부족으로 저장 안 됨'],['edit/d5?state=conflict','다른 곳에서 먼저 바뀜'],['edit/d5?state=toolong','글이 너무 김'],['edit/d5?state=expired','쓰는 중 로그인 풀림'],['new?state=notitle','제목 없음'],['edit/d5?state=leave','저장 안 하고 나가기'],['list?state=signedout','로그인 안 함'],['list?state=forbidden','권한 없음'],['list?state=closed','문서 허브 닫힘']];
+const STATES=[['list?state=loading','불러오는 중'],['list?state=loadfail','불러오기 실패'],['list?state=listfail','목록만 불러오기 실패'],['list?state=morefail&data=many','더 보기 실패'],['list?state=near','공간 거의 참'],['list?state=full','공간 가득 참'],['list?q=없는말','찾기 결과 없음'],['list?data=many&category=c14','빈 카테고리'],['list?state=cats','카테고리 관리'],['read/d5?state=delete','삭제 확인'],['read/d5?state=notfound','문서를 찾을 수 없음'],['read/d5?state=readloading','글 불러오는 중'],['read/d5?state=readfail','글 불러오기 실패'],['read/d5?state=plain','원문 그대로 보임'],['edit/d5?state=saving','저장 중'],['edit/d5?state=savefail','저장 실패'],['edit/d5?state=unsure','저장됐는지 모름'],['edit/d5?state=kept','다른 계정으로 바뀜'],['edit/d5?state=quota','공간 부족으로 저장 안 됨'],['edit/d5?state=conflict','다른 곳에서 먼저 바뀜'],['edit/d5?state=toolong','글이 너무 김'],['edit/d5?state=expired','쓰는 중 로그인 풀림'],['new?state=notitle','제목 없음'],['edit/d5?state=leave','저장 안 하고 나가기'],['list?state=signedout','로그인 안 함'],['list?state=forbidden','권한 없음'],['list?state=closed','문서 허브 닫힘']];
 const opt=(l,t)=>`<option value="">${t}</option>`+l.map(([v,n])=>`<option value="${v}">${n}</option>`).join('');
 $('#k1').innerHTML=opt(SCREENS,'화면 고르기');$('#k2').innerHTML=opt(STATES,'상태 고르기');
 const jump=h=>{draft=null;last=null;location.hash===new URL('#'+h,location).hash?route():go(h)};
