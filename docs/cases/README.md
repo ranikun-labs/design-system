@@ -47,15 +47,23 @@
 
 ## 색인
 
-| 사례 | 분류 | 문제 유형 태그 | 제품 | 검증 상태 |
-|---|---|---|---|---|
-| [text-zoom-summary-clamp.md](text-zoom-summary-clamp.md) | Candidate | 글자 확대, 줄임(clamp), 정보 소실, WCAG 1.4.4 | Carelog | 제품 dev 반영(2026-12-10), 실제 화면 NOT_RUN |
-| [empty-state-decoration-graphic.md](empty-state-decoration-graphic.md) | Use Case | 빈 상태, 장식 그래픽, 장식 면 대비(1.4.11 참고), 측정 | Finance | 시안 검증, 제품 dev 반영(2026-12-10), 실제 화면 NOT_RUN |
-| [finance-direction-pilot-partial.md](finance-direction-pilot-partial.md) | Use Case | 방향 결정 절차, 계약 대조, 대안 비교, 판정 PARTIAL | Finance | 절차 1회 실행, 시각 우세 미입증 |
-| [comparison-condition-table.md](comparison-condition-table.md) | Candidate | 디자인 비교, 비교 조건 불일치, 평가 방법 | Finance | NOT_RUN(적용 사례 0) |
-| [source-asof-unbroken.md](source-asof-unbroken.md) | Use Case | 데이터 행 메타, 말줄임, 기준일, 결측·잠정 표기, 그래픽 대비(1.4.11 참고) | Finance | 시안 검증(제품 적용 미적용) |
-| [demo-fixture-disclosure.md](demo-fixture-disclosure.md) | Use Case | AI 결과, 시연·고정 예시 고지, 오인 방지 | Finance | 시안 검증(제품 적용 미적용) |
+| 사례 | 분류 | 문제 유형 태그 | 제품 | 검증 상태 | 나온 화면 |
+|---|---|---|---|---|---|
+| [text-zoom-summary-clamp.md](text-zoom-summary-clamp.md) | Candidate | 글자 확대, 줄임(clamp), 정보 소실, WCAG 1.4.4 | Carelog | 제품 dev 반영(2026-12-10), 실제 화면 NOT_RUN | Carelog/일정 목록, Carelog/고객 목록 |
+| [empty-state-decoration-graphic.md](empty-state-decoration-graphic.md) | Use Case | 빈 상태, 장식 그래픽, 장식 면 대비(1.4.11 참고), 측정 | Finance | 시안 검증, 제품 dev 반영(2026-12-10), 실제 화면 NOT_RUN | Finance/홈 |
+| [finance-direction-pilot-partial.md](finance-direction-pilot-partial.md) | Use Case | 방향 결정 절차, 계약 대조, 대안 비교, 판정 PARTIAL | Finance | 절차 1회 실행, 시각 우세 미입증 | Finance/검토 시작, Finance/app, Finance/검토 결과, Finance/ask |
+| [comparison-condition-table.md](comparison-condition-table.md) | Candidate | 디자인 비교, 비교 조건 불일치, 평가 방법 | Finance | NOT_RUN(적용 사례 0) | Finance/검토 결과, Finance/ask |
+| [source-asof-unbroken.md](source-asof-unbroken.md) | Use Case | 데이터 행 메타, 말줄임, 기준일, 결측·잠정 표기, 그래픽 대비(1.4.11 참고) | Finance | 시안 검증(제품 적용 미적용) | Finance/검토 결과, Finance/ask |
+| [demo-fixture-disclosure.md](demo-fixture-disclosure.md) | Use Case | AI 결과, 시연·고정 예시 고지, 오인 방지 | Finance | 시안 검증(제품 적용 미적용) | Finance/검토 결과, Finance/ask, Finance/검토 시작, Finance/app |
+| [guide-first-action-flow.md](guide-first-action-flow.md) | Use Case | 단계 안내, 온보딩, 첫 행동, 진행 순서, 중복 문구 | Dev AI | Owner 채택, 제품 운영 반영(2026-12-26), 사용자 평가 NOT_RUN | Dev AI/연결 안내, Dev AI/connect, Dev AI/사용 가이드, Dev AI/guide |
+| [one-role-per-color-surface.md](one-role-per-color-surface.md) | Use Case | 색 면 역할, 상태 표시, 경고색, 강조, 도움말 | Dev AI | Owner 채택, 제품 운영 반영(2026-12-26), 사용자 평가 NOT_RUN | Dev AI/연결 안내, Dev AI/connect, Dev AI/사용 가이드, Dev AI/guide |
 
 태그는 문제 유형과 WCAG 번호를 함께 쓴다(예: 1.4.4 글자 확대). 번호가 없으면 문제 유형만 쓴다.
+
+"나온 화면"은 그 사례의 답이 나온 화면이다. 같은 화면을 새로 만들어 보는 시험에서 답이 미리 새지 않게 빼는 데 쓴다.
+
+- `제품/화면`으로 적고, 여러 개면 쉼표로 나눈다. 화면 이름과 주소가 다르면 둘 다 적는다(예: `Dev AI/연결 안내, Dev AI/connect`). 주소는 마지막 부분만 적는다.
+- 모르면 `-`만 적는다. "모름" 같은 글자를 적으면 도구가 화면 이름으로 읽어 시험에서 빼지 못한다.
+- 태그는 사례의 성격에서 나온 말로 붙인다. 특정 요청에 걸리게 하려고 붙이지 않는다.
 
 읽는 법: 색인만 먼저 읽고, 태그가 맞는 사례만 연다.
