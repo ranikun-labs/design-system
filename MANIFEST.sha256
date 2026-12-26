@@ -4,7 +4,7 @@ eeaa3637fa0f61832a2bbab6772a56058a67057d05176ad63a116351702a4482  ./docs/02-foun
 85bcb2fb30d45a08bdf68628f8b9b9a8d53dc28fb99ba7aa0646440874be494d  ./docs/03-oklch-conversion.md
 4f0e58ae207c693cb7099739040b7cec108a14b7c0c1f0f0727ccad276c8d371  ./docs/04-guidelines.md
 20a17418615903a2adb8b147ef4d02122f54252790fa0cd2d108f38c36725acc  ./docs/05-specs.md
-c2f90b0250bd36600cb51999d5da5f4c68bf60de445fb31e6b7fec3806de8c5f  ./docs/06-qa-checklist.md
+5eed14d722bffc4078acbb50ff4be956a04f1f0a24b69cfa268073dd9b64ca19  ./docs/06-qa-checklist.md
 93c0e56d50f173042d204fc47229af5deac08ebcab02542c293207efb14b9362  ./docs/07-reference-trace.md
 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
@@ -231,4 +231,4 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 6d1bfc19441e0f7f2112e8adf564a9a8230bea3406d737adf98f6698f4c7306e  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
 125555a99f2f175b946e93a5c3b3f2c126118de0f7fa1454f47e5700f461ff12  ./AI_START_HERE.md
-e74217b678d17c560bd78ad2027fc59621eb9dcfdbb4deb9b5db808a55ff20dd  ./CHANGELOG.md
+f78fd95dd1137b66bdc84c3bebc0a7326a4aba531a69cc10b1381c82b2f5746d  ./CHANGELOG.md
