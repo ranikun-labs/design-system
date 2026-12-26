@@ -57,14 +57,14 @@ AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 �
 
 ## 소비 방식 (현재)
 
-- **임시 방식:** 제품이 이 정본의 토큰 값을 자기 코드에 수작업으로 옮겨 씁니다. Finance와 Carelog의 dev는 `@ranikun-labs/react-ui` 0.1.0 패키지도 설치해 씁니다(2026-12-22 확인).
+- **임시 방식:** 제품이 이 정본의 토큰 값을 자기 코드에 수작업으로 옮겨 씁니다. `@ranikun-labs/react-ui` 패키지도 설치해 씁니다. Carelog dev는 0.4.0, Finance dev는 0.1.0입니다(2026-12-26 확인).
 - **임시 참조 구현:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
   - finance-harness-fe PR #49의 병합 커밋입니다(2026-11-24).
   - 이 커밋은 임시 참조 구현으로 쓰입니다. 근거: Owner의 정본 등록 지시(2026-11-24), carelog-fe dev `963f173`의 `docs/design/carelog/README.md` "interim reference implementation is the Finance FE at `origin/dev` `7dd9590`".
   - `src/styles/globals.css` 머리 주석에 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있습니다.
   - 이 저장소의 토큰 값과 하나씩 대조하지는 않았습니다(NOT_RUN).
 - **Drift 검사 현황:**
-  - **이 정본 대비 토큰 차이 검사: 도구 있음, 제품 CI 미연결.** 토큰 차이 검사 도구는 이 저장소에 있습니다(`scripts/theme-equivalence.mjs --check`). 제품 CI에는 연결하지 않았습니다. 2026-12-22 Finance dev `0a731f8`, Carelog dev `26765da`에서 새 차이 0건, 미결정 차이 26건입니다. 브라우저에서 실제 적용된 값은 비교하지 않습니다(NOT_RUN). 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
+  - **이 정본 대비 토큰 차이 검사: Carelog는 PR 검사로 연결됨, Finance는 아직 병합되지 않음.** 토큰 차이 검사 도구는 이 저장소에 있습니다(`scripts/theme-equivalence.mjs --check`). Carelog의 검사는 필수가 아니라서 실패해도 병합이 막히지 않습니다. 2026-12-26 Finance dev `0a731f8`은 새 차이 0건에 미결정 11건, Carelog dev `831ea44`는 새 차이 0건에 미결정 15건입니다. 브라우저에서 실제 적용된 값은 비교하지 않습니다(NOT_RUN). 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
   - **제품 간 복사본 Drift 시험: carelog-fe에만 있음(2026-11-24 읽기 전용 확인).** carelog-fe dev `963f173`에는 Finance FE 복사본을 지키는 시험이 있습니다.
     - 시험 파일: `src/components/ui/design-foundation-drift.test.ts`
     - 기준 파일: 저장소 루트의 `design-foundation.lock.json`. 상류는 finance-harness-fe `origin/dev` `7dd9590`, foundationVersion `1.0.0`입니다.
