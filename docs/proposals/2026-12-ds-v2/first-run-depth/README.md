@@ -10,6 +10,7 @@
   - `shots/phone.png`: 휴대폰 375px
   - `shots/pc.png`: PC 1440px
   - `shots/connect-copy-first-view.png`, `shots/connect-copy-phone.png`: 연결 안내의 정리 전후, 휴대폰 375px. "문구와 모양 정리 전"은 병합 전 작업본입니다
+  - `shots/connect-check-pc.png`: 연결 확인 중 상태의 상단 메뉴를 고치기 전과 뒤, PC 1440px. 가입이 닫힌 상태라 회원가입 버튼 대신 "가입 준비 중"으로 보입니다
   - 앞의 세 그림에 있는 연결 안내는 문구를 정리하기 전 모습입니다.
 
 ## 왜 평면적으로 보였나
