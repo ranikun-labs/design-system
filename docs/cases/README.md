@@ -58,7 +58,7 @@
 | [source-asof-unbroken.md](source-asof-unbroken.md) | Use Case | 데이터 행 메타, 말줄임, 기준일, 결측·잠정 표기, 그래픽 대비(1.4.11 참고) | Finance | 시안 검증(제품 적용 미적용) | Finance/검토 결과, Finance/ask |
 | [demo-fixture-disclosure.md](demo-fixture-disclosure.md) | Use Case | AI 결과, 시연·고정 예시 고지, 오인 방지 | Finance | 시안 검증(제품 적용 미적용) | Finance/검토 결과, Finance/ask, Finance/검토 시작, Finance/app |
 | [guide-first-action-flow.md](guide-first-action-flow.md) | Use Case | 단계 안내, 온보딩, 첫 행동, 진행 순서, 중복 문구 | Dev AI | Owner 채택, 제품 운영 반영(2026-12-26), 사용자 평가 NOT_RUN | Dev AI/연결 안내, Dev AI/connect, Dev AI/사용 가이드, Dev AI/guide |
-| [telling-color-surfaces-apart.md](telling-color-surfaces-apart.md) | Use Case | 색 면 구분, 상태 표시, 경고색, 강조, 도움말 | Dev AI | Owner 채택, 제품 운영 반영(2026-12-26), 사용자 평가 NOT_RUN | Dev AI/연결 안내, Dev AI/connect, Dev AI/사용 가이드, Dev AI/guide |
+| [telling-color-surfaces-apart.md](telling-color-surfaces-apart.md) | Use Case | 색 면 혼동, 상태 표시, 경고색, 강조, 도움말 | Dev AI | Owner 채택, 제품 운영 반영(2026-12-26), 사용자 평가 NOT_RUN | Dev AI/연결 안내, Dev AI/connect, Dev AI/사용 가이드, Dev AI/guide |
 
 태그는 문제 유형과 WCAG 번호를 함께 쓴다(예: 1.4.4 글자 확대). 번호가 없으면 문제 유형만 쓴다.
 
