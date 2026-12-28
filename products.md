@@ -6,21 +6,21 @@
 - 표기: "미적용"은 해당 HEAD에서 v1.0.0을 적용한 흔적이 없다는 뜻입니다.
 - 정본 버전: **v1.1.8** (`VERSION`). v1.0.0 원본에 v1.1 규칙 층 `docs/rules/`(정식 규칙 7개 파일)과 움직임 시간 토큰 3개(`motion.duration.*`)를 더한 판입니다. 토큰 값·이름은 v1.0.0과 같습니다.
 - 소비 방식: 공통 React UI(`@ranikun-labs/react-ui`)는 GitHub Packages(비공개)에 게시되어 있고, 제품은 자기 `package.json` 의존으로 설치합니다. 토큰 차이 검사 도구는 이 저장소에 있습니다(`scripts/theme-equivalence.mjs --check`). Carelog dev는 이 비교를 PR 검사로 돌리고, Finance dev에는 아직 병합되지 않았습니다. 제품별 결과는 아래 "지금 상태"에 있습니다. carelog-fe에는 Finance 복사본 대비 Drift 시험이 있습니다. 공개 배포는 하지 않습니다. 자세한 내용은 `README.md` "소비 방식"을 보세요.
-- 확인 시점: "지금 상태"는 2026-12-26에 읽기 전용 `git fetch origin` 뒤 확인했습니다. "적용 기록" 표는 그 이전 기록입니다. 마지막 확인은 2026-12-08(제품 2곳 재확인, 읽기 전용 `git fetch origin` 후 `origin/dev`의 `src/styles/globals.css` 머리 주석과 HEAD). 2026-11-24 기록은 아래에 남겨 둡니다.
+- 확인 시점: "지금 상태"의 저장소 기준 SHA는 2026-12-28에 읽기 전용 `git fetch origin` 뒤 다시 확인했습니다. 차이 수는 2026-12-26 측정값입니다. "적용 기록" 표는 그 이전 기록입니다. 마지막 확인은 2026-12-08(제품 2곳 재확인, 읽기 전용 `git fetch origin` 후 `origin/dev`의 `src/styles/globals.css` 머리 주석과 HEAD). 2026-11-24 기록은 아래에 남겨 둡니다.
 
-## 지금 상태 (2026-12-26 확인)
+## 지금 상태 (2026-12-28 확인, 차이 수는 2026-12-26 측정)
 
 dev에 병합된 것과 운영에 나간 것은 다릅니다. 아래는 각 제품 `origin/dev` 기준입니다.
 
 | 제품 | 확인한 dev 커밋 | 공통 UI (`@ranikun-labs/react-ui`) | 디자인 값 비교를 PR 검사로 연결 | 디자인 값 차이 |
 |---|---|---|---|---|
-| Carelog | `831ea44b98d6167443ec7636d74060d44c7737ac` | 0.4.0 | 연결됨. 필수 검사는 아님 | 새 차이 0건, 미결정 15건(라이트 6, 다크 9) |
+| Carelog | `4adf002401d425239056a294062b11a2d7dfd360` | 0.4.0 | 연결됨. 필수 검사는 아님 | 2026-12-26 측정(`831ea44`): 새 차이 0건, 미결정 15건(라이트 6, 다크 9). 현재 dev는 재측정 NOT_RUN |
 | Finance | `0a731f87f5fc60d13a14b795cf047e246e6358bc` | 0.1.0 | 아직 병합되지 않음 | 새 차이 0건, 미결정 11건(라이트 4, 다크 7) |
-| Dev AI | oh-my-ai-fe `6d42d6f9b6151d854e256769278a29db88181771` | 의존 없음 | 없음 | 비교 대상 아님. 비교 도구가 Finance와 Carelog만 다룸 |
+| Dev AI | oh-my-ai-fe `a29f0a9223e440efb8430e4fd2613ba88015cde8` | 의존 없음 | 없음 | 비교 대상 아님. 비교 도구가 Finance와 Carelog만 다룸. dev는 main과 갈라져 있음(dev 1, main 8) |
 
 - **Carelog에서 적용된 곳:** 일정 화면에 고객이 한 명도 없을 때 나오는 안내가 공통 `StateView`를 씁니다. 카드 부품도 공통 `Card`를 씁니다. 일정 화면의 새 디자인은 적용되지 않았습니다.
 - **Carelog main:** main `836e768f33b0b1992dce52852021168e5ee968dd`에는 공통 UI 의존도, 디자인 값 비교도 없습니다. main에 없으므로 운영 적용으로 보지 않습니다. 배포 기록과 배포된 화면은 확인하지 않았습니다(NOT_RUN).
-- **Carelog의 PR 검사:** `design-tokens` 검사가 main과 dev로 가는 PR에서 돌고, 위 dev 커밋에서 통과했습니다. dev의 필수 검사는 `verify`와 `e2e`라서 `design-tokens`가 실패해도 병합이 막히지 않습니다. 비교 기준은 이 저장소의 고정 커밋 `662623c4`이고, 비교 규칙·허용 목록·토큰은 `5e1f74c9`와 같습니다.
+- **Carelog의 PR 검사:** `design-tokens` 검사가 main과 dev로 가는 PR에서 돌고, 2026-12-26 측정 커밋(`831ea44`)에서 통과했습니다. 현재 dev(`4adf002`)에서의 통과 여부는 확인하지 않았습니다(NOT_RUN). dev의 필수 검사는 `verify`와 `e2e`라서 `design-tokens`가 실패해도 병합이 막히지 않습니다. 비교 기준은 이 저장소의 고정 커밋 `662623c4`이고, 비교 규칙·허용 목록·토큰은 `5e1f74c9`와 같습니다.
 - **차이 수를 잰 방법:** 이 저장소 main `5e1f74c9`의 `scripts/theme-equivalence.mjs --check`로 두 제품의 `src/styles/globals.css` 선언값을 비교했습니다. 미결정 차이는 합쳐서 26건이며, 승인된 차이가 아니라 결정을 기다리는 차이입니다. 브라우저에서 실제 적용된 값은 비교하지 않았습니다(NOT_RUN).
 - 제품이 쓰는 버전의 정본은 각 제품의 `package.json`입니다.
 - **공통 React UI 게시 상태(`packages/react-ui`):** 0.3.0은 2026-12-22 private GitHub Packages에 게시되었습니다 [게시 run 50978969771, conclusion success, 원본 main `2492a59`. publish 단계 로그에 `+ @ranikun-labs/react-ui@0.3.0`. 레지스트리 재조회는 이 작업에서 NOT_RUN]. 0.3.0에 `StateView`가 들어 있습니다. 0.2.0은 2026-12-21 게시 [Owner 제공, 레지스트리 GET 200 기록, 게시 run ID 미기록]. 0.4.0은 2026-12-22 private GitHub Packages에 게시되었습니다 [게시 run 51093545063, conclusion success, 원본 main `6b8ce363`. publish 단계 로그에 `+ @ranikun-labs/react-ui@0.4.0`. 레지스트리 직접 조회는 NOT_RUN, 공개 범위는 UNKNOWN]. 다음 게시와 가시성 변경은 Owner Gate입니다.
