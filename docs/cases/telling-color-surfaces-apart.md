@@ -31,14 +31,15 @@
 
 ## 화면 자료
 
-- 나온 화면: Dev AI/연결 안내(`/connect`). 아래 두 그림은 이 화면이다.
+- 나온 화면: Dev AI/사용 가이드(`/guide`). 아래 두 그림은 이 화면의 첫 화면이다.
 - 캡처 기준: 승인 당시 버전 oh-my-ai-fe `e5961d4`를 정적 빌드로 로컬에서 열어 찍었다. 외부 호출은 모두 막았다. 현재 main은 같은 화면 파일이 바뀌어 있어 쓰지 않았고, 현재 main 캡처는 하지 않았다(NOT_RUN).
 - 출처·권리: 내부 제작(공개 저장소의 제품 화면 캡처). 외부 이미지와 실제 데이터, 계정 정보는 없다.
 
 | 파일 | sha256 | 화면 폭 | 데이터 | 구분 | AI 전달 |
 |---|---|---|---|---|---|
-| assets/telling-color-surfaces-apart/connect-375x812-2x.png | 97d8b33889218269780c6b9ded3abb5e60d99517d205587b8ec2f97c6f2c04aa | 375 | 가상 | 내부 승인 | 허용 |
-| assets/telling-color-surfaces-apart/connect-1440x900.png | fa7dfe3f1225d48d280fdeed9fb77a9b8da296eb3d58f46052df236a9e28b4da | 1440 | 가상 | 내부 승인 | 허용 |
+| assets/telling-color-surfaces-apart/guide-375x812-2x.png | b4cc0b042fb1f80f00bfcc549b4ae165d5e6efa71ffc47cbecdf743644545f8b | 375 | 가상 | 내부 승인 | 허용 |
+| assets/telling-color-surfaces-apart/guide-1440x900.png | 3868b296a5fddd3ad8a99d11b9bc2a7be34972ca8aaccea4290fbdb19b10682a | 1440 | 가상 | 내부 승인 | 허용 |
 
 - 375 그림은 2배 캡처(750×1624)다.
-- 그림에서 볼 것: 진한 머리 면, 연두색 표시 글("AI 연결"), 준비 중 표시(무채색). 노란 평소 안내 상자는 없다.
+- 그림에서 볼 것: 진한 머리 면 위에 연두 면이 있고, 연두 면에 복사할 첫 요청 문장과 "복사" 버튼이 있다. 머리의 "준비 중" 표시는 무채색이다. 노란 상자는 없다.
+- 375 캡처 확인: 진한 머리 면과 연두 복사 면이 첫 화면에 함께 보이는 것만 확인했다.
