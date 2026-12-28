@@ -503,3 +503,58 @@ test('20건을 넘는 지적은 잘렸다고 표시하고 전체 수를 남긴�
   const c = check(measure('many', [view('m375', 375)], { file }), 'text-clipped');
   assert.equal(c.findings.length, 20); assert.equal(c.truncated, true); assert.equal(c.total, 25);
 });
+
+// ---- 실제로 눌리는 크기 (touch-target): 보이는 상자가 아니라 elementFromPoint로 눌리는 범위를 잰다 ----
+const tv = (id, width, extra = {}) => ({ ...view(id, width, extra), expectAttrs: {} }); // 상태 속성이 없는 시안
+const noLabels = (cfg) => { cfg.requireLabels = { mockup: false, sampleData: false }; };
+const touch = (r, viewId = 'm375') => check(r, 'touch-target', viewId);
+const touchSel = (r) => touch(r).findings.map((f) => f.selector);
+
+test('눌리는 크기: 확장 영역으로 44px이 되는 36px 버튼은 알리지 않는다(위·아래 확장 모두)', () => {
+  const r = measure('touch-target', [tv('m375', 375)], { edit: noLabels });
+  assert.ok(!touchSel(r).includes('#ext36'), JSON.stringify(touch(r).findings));
+  assert.ok(!touchSel(r).includes('#low-ext36'), JSON.stringify(touch(r).findings));
+});
+
+test('눌리는 크기: 확장 없는 32px은 권장 44px 미만, 20px과 이웃에 가린 확장은 AA 24px 미만, 덮개에 가린 36px은 눌리는 곳 없음', () => {
+  const r = measure('touch-target', [tv('m375', 375)], { edit: noLabels });
+  const c = touch(r);
+  assert.equal(c.level, 'notice'); assert.equal(c.status, 'FAIL'); // 글자가 없는 시안이라 글자 검사는 NOT_RUN이 되므로 종료 코드는 보지 않는다
+  const by = (sel) => c.findings.find((f) => f.selector === sel);
+  assert.match(by('#plain32').detail, /권장 44px 미만/);
+  assert.match(by('#low32').detail, /권장 44px 미만/);
+  assert.match(by('#tiny20').detail, /AA 24px 미만/);
+  assert.match(by('#blocked20').detail, /AA 24px 미만/);
+  assert.match(by('#covered36').detail, /눌리는 곳 없음/);
+  assert.deepEqual(touchSel(r).sort(), ['#blocked20', '#covered36', '#h43', '#low32', '#plain32', '#tiny20'].sort()); // 44px 버튼(#h44)은 알리지 않는다
+  assert.match(by('#h43').detail, /눌리는 43×43px/);
+});
+
+test('눌리는 크기: 알림 글에 보이는 크기와 눌리는 크기를 함께 적는다', () => {
+  const r = measure('touch-target', [tv('m375', 375)], { edit: noLabels });
+  assert.match(touch(r).findings.find((f) => f.selector === '#plain32').detail, /눌리는 32×32px.*보이는 32×32px/);
+});
+
+test('눌리는 크기: 글자 200%에서도 최소 44px을 지키는 버튼은 통과한다', () => {
+  const r = measure('touch-text', [tv('x1', 375), tv('x2', 375, { textScale: 2 })], { edit: noLabels });
+  assert.equal(touch(r, 'x1').status, 'PASS'); assert.equal(touch(r, 'x2').status, 'PASS');
+  assert.equal(r.status, 0, r.stderr);
+});
+
+test('눌리는 크기: 화면 맨 위에 붙어 위쪽을 재지 못하면 못 잰 수를 적고, 이미 찾은 지적은 FAIL로 남긴다', () => {
+  const r = measure('touch-edge', [tv('m375', 375)], { edit: noLabels });
+  assert.equal(touch(r).status, 'FAIL'); assert.match(touch(r).reason, /가장자리.*1개/);
+  assert.deepEqual(touchSel(r), ['#low-tiny']);
+});
+
+test('눌리는 크기: 투명한 덮개가 화면을 덮으면 버튼이 눌리지 않으므로 알린다(회귀)', () => {
+  const r = measure('touch-veil', [tv('m375', 375)], { edit: noLabels });
+  assert.equal(touch(r).status, 'FAIL'); assert.deepEqual(touchSel(r), ['#veiled']);
+  assert.match(touch(r).findings[0].detail, /눌리는 곳 없음/);
+});
+
+test('눌리는 크기: 고정 막대 밑의 버튼은 스크롤하면 눌리므로 알리지 않고, 끝까지 스크롤해도 가려진 머리말 밑 버튼만 알린다', () => {
+  const r = measure('touch-sticky', [tv('m375', 375)], { edit: noLabels });
+  assert.deepEqual(touchSel(r), ['#top-under']);
+  assert.match(touch(r).findings[0].detail, /눌리는 곳 없음/);
+});

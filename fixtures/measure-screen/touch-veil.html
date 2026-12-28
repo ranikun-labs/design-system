@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- 투명 덮개 회귀: 화면 전체를 덮는 투명한 고정 요소가 있으면 버튼은 실제로 눌리지 않는다(알림 대상) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>샘플 앱 시안</title>
+<style>
+  body { margin: 0; height: 600px; position: relative; font: 14px/1.4 sans-serif; background: #f2f4f6; color: #191f28; }
+  button { position: absolute; left: 20px; top: 40px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 4px; background: #1d64d8; }
+  .veil { position: fixed; inset: 0; z-index: 50; background: transparent; }
+</style>
+</head>
+<body>
+<button id="veiled" aria-label="덮인 44"></button>
+<div class="veil"></div>
+</body>
+</html>
