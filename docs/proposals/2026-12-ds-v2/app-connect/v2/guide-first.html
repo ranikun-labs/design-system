@@ -97,6 +97,18 @@ a{color:var(--accent);text-underline-offset:4px}
 .links2 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
 .trail{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.9375rem;color:var(--muted)}
 
+
+.check a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
+.fact{display:grid;gap:2px}
+.fact b{display:block}
+@container (min-width:24rem){.facts-wrap{container-type:inline-size}.fact{grid-template-columns:7em minmax(0,1fr);gap:12px}}
+.facts-wrap{container-type:inline-size}
+.fact-grid{display:grid;gap:12px;font-size:.9375rem;color:var(--muted)}
+.fact-grid .fact b{color:var(--ink);font-weight:600}
+@container (min-width:24rem){.fact-grid .fact{grid-template-columns:7em minmax(0,1fr);align-items:baseline}}
+.foot2{display:grid;justify-items:center;gap:4px;padding-top:8px;font-size:.875rem;color:var(--muted);text-align:center}
+.foot2 a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.muted a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
 </style>
 <style id="tool">
 .kit{background:var(--soft);border-bottom:1px solid var(--line);padding:4px 16px;font-size:.875rem;color:var(--muted)}
@@ -111,23 +123,7 @@ a{color:var(--accent);text-underline-offset:4px}
 <details class="kit" id="kit"><summary><b>시안, 제품 반영 승인 아님 · 가상 데이터</b><span>상태 바꾸기</span></summary><form id="ctl" onsubmit="return false"><label>상태<select id="st"><option value="start">첫 화면</option></select></label><label>밝기<select id="th"><option value="light">밝게</option><option value="dark">어둡게</option></select></label></form></details>
 <div class="top">Dev AI</div>
 <main id="app">
-<div class="view" data-s="start" data-title="사용 가이드 · 첫 화면" hidden><section class="panel">
-<div class="head"><p class="muted">사용 가이드</p><h1 tabindex="-1">Dev AI와 일하는 방법</h1>
-<p class="lead">계정을 만들고 AI에 연결한 뒤 첫 요청을 보내는 순서예요.</p></div>
-<ol class="steps">
-<li>계정을 만들어요.</li>
-<li>이메일로 받은 인증번호를 입력해 인증을 마쳐요.</li>
-<li>Claude에 Dev AI를 등록하고 로그인해 허용해요.</li>
-<li>Claude 새 대화에서 첫 요청을 보내요.</li>
-</ol>
-<div class="reqbox"><b>연결을 마친 뒤 보낼 첫 요청</b><span>이 결정에 문제가 있는지 봐 줘.</span></div>
-<nav class="navcards" aria-label="가이드 항목">
-<a class="navcard" href="/guide#connect-ai"><span>AI별 연결 방법</span><span aria-hidden="true">→</span></a>
-<a class="navcard" href="/guide#support"><span>연결이 안 될 때</span><span aria-hidden="true">→</span></a>
-<a class="navcard" href="/guide#privacy"><span>개인정보·고객 지원</span><span aria-hidden="true">→</span></a>
-<a class="navcard" href="/connect"><span>AI 연결 관리 (연결 끊기)</span><span aria-hidden="true">→</span></a>
-</nav>
-</section></div>
+<div class="view" data-s="start" data-title="사용 가이드 · 첫 화면" hidden><section class="panel"><div class="head"><p class="muted">사용 가이드</p><h1 tabindex="-1">Dev AI와 일하는 방법</h1><p class="lead">계정을 만들고 AI에 연결한 뒤 첫 요청을 보내는 순서예요.</p></div><ol class="steps"><li>계정을 만들어요.</li><li>이메일로 받은 인증번호를 입력해 인증을 마쳐요.</li><li>Claude에 Dev AI를 등록하고 로그인해 허용해요.</li><li>Claude 새 대화에서 첫 요청을 보내요.</li></ol><div class="reqbox"><b>연결을 마친 뒤 보낼 첫 요청</b><span>이 결정에 문제가 있는지 봐 줘.</span></div><nav class="navcards" aria-label="가이드 항목"><a class="navcard" href="/guide#connect-ai"><span>AI별 연결 방법</span><span aria-hidden="true">→</span></a><a class="navcard" href="/guide#support"><span>연결이 안 될 때</span><span aria-hidden="true">→</span></a><a class="navcard" href="/guide#privacy"><span>개인정보·고객 지원</span><span aria-hidden="true">→</span></a><a class="navcard" href="/connect"><span>AI 연결 관리 (연결 끊기)</span><span aria-hidden="true">→</span></a></nav><nav class="foot2" aria-label="문의"><a href="mailto:support@ranikunlabs.com">문의 support@ranikunlabs.com</a></nav></section></div>
 
 </main>
 <script>

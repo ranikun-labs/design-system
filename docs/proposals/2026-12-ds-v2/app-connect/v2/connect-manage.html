@@ -97,6 +97,18 @@ a{color:var(--accent);text-underline-offset:4px}
 .links2 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
 .trail{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.9375rem;color:var(--muted)}
 
+
+.check a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
+.fact{display:grid;gap:2px}
+.fact b{display:block}
+@container (min-width:24rem){.facts-wrap{container-type:inline-size}.fact{grid-template-columns:7em minmax(0,1fr);gap:12px}}
+.facts-wrap{container-type:inline-size}
+.fact-grid{display:grid;gap:12px;font-size:.9375rem;color:var(--muted)}
+.fact-grid .fact b{color:var(--ink);font-weight:600}
+@container (min-width:24rem){.fact-grid .fact{grid-template-columns:7em minmax(0,1fr);align-items:baseline}}
+.foot2{display:grid;justify-items:center;gap:4px;padding-top:8px;font-size:.875rem;color:var(--muted);text-align:center}
+.foot2 a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
+.muted a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
 </style>
 <style id="tool">
 .kit{background:var(--soft);border-bottom:1px solid var(--line);padding:4px 16px;font-size:.875rem;color:var(--muted)}
@@ -111,21 +123,9 @@ a{color:var(--accent);text-underline-offset:4px}
 <details class="kit" id="kit"><summary><b>시안, 제품 반영 승인 아님 · 가상 데이터</b><span>상태 바꾸기</span></summary><form id="ctl" onsubmit="return false"><label>상태<select id="st"><option value="signedout">로그인 전</option><option value="signedin">로그인 뒤</option><option value="flagoff">해제 기능 꺼짐</option></select></label><label>밝기<select id="th"><option value="light">밝게</option><option value="dark">어둡게</option></select></label></form></details>
 <div class="top">Dev AI</div>
 <main id="app">
-<div class="view" data-s="signedout" data-title="AI 연결 관리 · 로그인 전" hidden><section class="panel"><div class="head"><p class="muted">Dev AI</p><h1 tabindex="-1">AI 연결 관리</h1><p class="lead">AI 앱과 Dev AI의 연결을 끊을 수 있어요. 이 화면은 연결이 남아 있는지 확인하지 않아요.</p></div><div class="sect"><h2>로그인하고 연결을 끊어요</h2><p class="muted">가입한 방법에 맞는 버튼을 눌러 주세요.</p><div class="pairwrap"><div class="pair"><button class="btn second" type="button">아이디로 가입했다면 로그인하고 연결 끊기</button><button class="btn second" type="button">Google로 가입했다면 Google로 로그인하고 연결 끊기</button></div></div></div><div class="sect"><h2>끊기 전에 알아 둘 것</h2>
-<div class="rule"><b>두 곳은 따로예요.</b>AI 앱에서 지우는 것과 Dev AI 권한을 끊는 것은 따로예요.</div>
-<div class="rule"><b>10분 안에 마쳐 주세요.</b>Google로 다시 확인한 뒤 10분 안에 끝내야 해요.</div>
-<div class="rule"><b>요청이 많으면 잠시 제한돼요.</b>같은 인터넷을 쓰는 다른 사람의 요청도 함께 세어져요.</div>
-<div class="rule"><b>약관에 동의하지 않아도 끊을 수 있어요.</b>Google 계정으로 가입해 약관에 동의하지 않은 경우에도 연결 끊기는 할 수 있어요.</div>
-<div class="rule"><b>오류가 나와도 끊긴 게 아니에요.</b>버튼을 누른 뒤 오류가 나오면 연결 끊기가 끝난 것이 아니에요. 허용한 권한이 그대로 남아 있어요.</div>
-</div><nav class="links2"><a href="/guide#connect-ai">AI 연결 방법 보기</a></nav></section></div>
-<div class="view" data-s="signedin" data-title="AI 연결 관리 · 로그인 뒤" hidden><section class="panel"><div class="head"><p class="muted">Dev AI</p><h1 tabindex="-1">AI 연결 관리</h1><p class="lead">AI 앱과 Dev AI의 연결을 끊을 수 있어요. 이 화면은 연결이 남아 있는지 확인하지 않아요.</p></div><p class="trail">로그인한 계정 <b>s***@example.test</b></p><div class="sect"><h2>가입한 방법에 맞는 버튼을 눌러 주세요</h2><div class="pairwrap"><div class="pair"><button class="btn second" type="button">아이디로 가입했다면 연결 끊기</button><button class="btn second" type="button">Google로 가입했다면 연결 끊기</button></div></div></div><div class="sect"><h2>끊기 전에 알아 둘 것</h2>
-<div class="rule"><b>두 곳은 따로예요.</b>AI 앱에서 지우는 것과 Dev AI 권한을 끊는 것은 따로예요.</div>
-<div class="rule"><b>10분 안에 마쳐 주세요.</b>Google로 다시 확인한 뒤 10분 안에 끝내야 해요.</div>
-<div class="rule"><b>요청이 많으면 잠시 제한돼요.</b>같은 인터넷을 쓰는 다른 사람의 요청도 함께 세어져요.</div>
-<div class="rule"><b>약관에 동의하지 않아도 끊을 수 있어요.</b>Google 계정으로 가입해 약관에 동의하지 않은 경우에도 연결 끊기는 할 수 있어요.</div>
-<div class="rule"><b>오류가 나와도 끊긴 게 아니에요.</b>버튼을 누른 뒤 오류가 나오면 연결 끊기가 끝난 것이 아니에요. 허용한 권한이 그대로 남아 있어요.</div>
-</div><nav class="links2"><a href="/guide#connect-ai">AI 연결 방법 보기</a></nav></section></div>
-<div class="view" data-s="flagoff" data-title="AI 연결 관리 · 해제 기능 꺼짐" hidden><section class="panel"><div class="head"><p class="muted">Dev AI</p><h1 tabindex="-1">AI 연결 관리</h1><p class="lead">AI 앱과 Dev AI의 연결을 끊을 수 있어요. 이 화면은 연결이 남아 있는지 확인하지 않아요.</p></div><div class="warnbox"><p><b>Dev AI 권한을 직접 끊는 기능은 준비 중이에요.</b></p><p>AI 앱(Claude)에서 지워도 Dev AI에 허용한 권한이 바로 없어지지는 않아요. 궁금한 점은 support@ranikunlabs.com으로 문의해 주세요.</p></div><p><a class="btn second" href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer">Claude 커넥터 설정 열기(새 탭)</a></p><nav class="links2"><a href="/guide#connect-ai">AI 연결 방법 보기</a></nav></section></div>
+<div class="view" data-s="signedout" data-title="AI 연결 관리 · 로그인 전" hidden><section class="panel"><div class="head"><h1 tabindex="-1">AI 연결 관리</h1><p class="lead">AI 앱과 Dev AI의 연결을 관리해요. 이 화면은 AI 연결이 있는지 확인하지 않아요. 연결 끊기를 누르면 확인 화면으로 가요.</p></div><div class="acts"><a class="btn main" href="/guide#connect-ai">AI 연결하기</a></div><div class="sect"><h2>연결 끊기</h2><p>가입한 방법에 맞는 버튼을 눌러 주세요.</p><div class="pairwrap"><div class="pair"><button class="btn second" type="button">아이디로 가입했다면 로그인하고 연결 끊기</button><button class="btn second" type="button">Google로 로그인하고 연결 끊기</button></div></div></div><div class="sect"><h2>끊기 전에 알아 둘 것 두 가지는 따로예요</h2><div class="rule"><b>AI 앱에서 지우는 것과 Dev AI 권한을 끊는 것은 따로예요.</b></div><div class="rule"><b>약관 안내</b>Google 계정으로 가입해 약관에 동의하지 않은 경우에도 연결 끊기는 할 수 있어요.</div></div><nav class="foot2" aria-label="문의"><a href="mailto:support@ranikunlabs.com">문의 support@ranikunlabs.com</a></nav></section></div>
+<div class="view" data-s="signedin" data-title="AI 연결 관리 · 로그인 뒤" hidden><section class="panel"><div class="head"><h1 tabindex="-1">AI 연결 관리</h1><p class="lead">AI 앱과 Dev AI의 연결을 관리해요. 이 화면은 AI 연결이 있는지 확인하지 않아요. 연결 끊기를 누르면 확인 화면으로 가요.</p></div><div class="acts"><a class="btn main" href="/guide#connect-ai">AI 연결하기</a></div><div class="sect"><h2>연결 끊기</h2><p>가입한 방법에 맞는 버튼을 눌러 주세요.</p><div class="pairwrap"><div class="pair"><button class="btn second" type="button">아이디로 가입했다면 연결 끊기</button><button class="btn second" type="button">Google로 가입했다면 연결 끊기</button></div></div><p class="trail">로그인한 계정 <b>s***@example.test</b></p></div><div class="sect"><h2>끊기 전에 알아 둘 것 두 가지는 따로예요</h2><div class="rule"><b>AI 앱에서 지우는 것과 Dev AI 권한을 끊는 것은 따로예요.</b></div><div class="rule"><b>약관 안내</b>Google 계정으로 가입해 약관에 동의하지 않은 경우에도 연결 끊기는 할 수 있어요.</div></div><nav class="foot2" aria-label="문의"><a href="mailto:support@ranikunlabs.com">문의 support@ranikunlabs.com</a></nav></section></div>
+<div class="view" data-s="flagoff" data-title="AI 연결 관리 · 해제 기능 꺼짐" hidden><section class="panel"><div class="head"><h1 tabindex="-1">AI 연결 관리</h1><p class="lead">AI 앱과 Dev AI의 연결을 관리해요. 이 화면은 AI 연결이 있는지 확인하지 않아요. 연결 끊기를 누르면 확인 화면으로 가요.</p></div><div class="acts"><a class="btn main" href="/guide#connect-ai">AI 연결하기</a></div><div class="warnbox"><p><b>Dev AI 권한을 직접 끊는 기능은 준비 중이에요.</b></p><p>AI 앱(Claude)에서 지워도 Dev AI에 허용한 권한이 바로 없어지지는 않아요. 궁금한 점은 support@ranikunlabs.com으로 문의해 주세요.</p></div><p><a class="btn second" href="https://claude.ai/customize/connectors" target="_blank" rel="noreferrer">Claude 커넥터 설정 열기(새 탭)</a></p><nav class="foot2" aria-label="문의"><a href="mailto:support@ranikunlabs.com">문의 support@ranikunlabs.com</a></nav></section></div>
 
 </main>
 <script>
