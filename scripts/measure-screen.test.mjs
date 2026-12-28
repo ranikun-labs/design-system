@@ -527,12 +527,12 @@ test('눌리는 크기: 확장 없는 32px은 권장 44px 미만, 20px과 이웃
   assert.match(by('#blocked20').detail, /AA 24px 미만/);
   assert.match(by('#covered36').detail, /눌리는 곳 없음/);
   assert.deepEqual(touchSel(r).sort(), ['#blocked20', '#covered36', '#h43', '#low32', '#plain32', '#tiny20'].sort()); // 44px 버튼(#h44)은 알리지 않는다
-  assert.match(by('#h43').detail, /눌리는 43×43px/);
+  assert.match(by('#h43').detail, /눌리는 정사각형 43px/);
 });
 
 test('눌리는 크기: 알림 글에 보이는 크기와 눌리는 크기를 함께 적는다', () => {
   const r = measure('touch-target', [tv('m375', 375)], { edit: noLabels });
-  assert.match(touch(r).findings.find((f) => f.selector === '#plain32').detail, /눌리는 32×32px.*보이는 32×32px/);
+  assert.match(touch(r).findings.find((f) => f.selector === '#plain32').detail, /눌리는 정사각형 32px.*보이는 32×32px/);
 });
 
 test('눌리는 크기: 글자 200%에서도 최소 44px을 지키는 버튼은 통과한다', () => {
@@ -541,10 +541,10 @@ test('눌리는 크기: 글자 200%에서도 최소 44px을 지키는 버튼은 
   assert.equal(r.status, 0, r.stderr);
 });
 
-test('눌리는 크기: 화면 맨 위에 붙어 위쪽을 재지 못하면 못 잰 수를 적고, 이미 찾은 지적은 FAIL로 남긴다', () => {
+test('눌리는 크기: 화면 맨 위에 붙은 버튼은 화면 안에서 재어 알린다', () => {
   const r = measure('touch-edge', [tv('m375', 375)], { edit: noLabels });
-  assert.equal(touch(r).status, 'FAIL'); assert.match(touch(r).reason, /가장자리.*1개/);
-  assert.deepEqual(touchSel(r), ['#low-tiny']);
+  assert.equal(touch(r).status, 'FAIL'); assert.equal(touch(r).reason, undefined);
+  assert.deepEqual(touchSel(r).sort(), ['#low-tiny', '#top20']); // 화면 맨 위의 버튼도 화면 안에서 잰다
 });
 
 test('눌리는 크기: 투명한 덮개가 화면을 덮으면 버튼이 눌리지 않으므로 알린다(회귀)', () => {
@@ -557,4 +557,29 @@ test('눌리는 크기: 고정 막대 밑의 버튼은 스크롤하면 눌리므
   const r = measure('touch-sticky', [tv('m375', 375)], { edit: noLabels });
   assert.deepEqual(touchSel(r), ['#top-under']);
   assert.match(touch(r).findings[0].detail, /눌리는 곳 없음/);
+});
+
+// ---- 2차 검수 지적: 스크롤이 다른 검사를 바꾸지 않고, 정사각형 기준으로 재며, 화면 끝의 버튼도 화면 안에서 잰다 ----
+const SCROLL_FIXTURES = ['touch-inner-smooth', 'touch-body-scroll', 'touch-scroll-text', 'touch-inner-event'];
+for (const name of SCROLL_FIXTURES) {
+  test(`스크롤 시험 ${name}: 다른 검사는 NOT_RUN이 없고, 누르는 크기는 스크롤 뒤에 잰다`, () => {
+    const r = measure(name, [tv('m375', 375)], { edit: noLabels });
+    const others = r.result.views[0].checks.filter((c) => c.id !== 'touch-target' && c.status === 'NOT_RUN').map((c) => c.id);
+    assert.deepEqual(others, [], JSON.stringify(others));
+    assert.deepEqual(touchSel(r), ['#low'], JSON.stringify(touch(r).findings));
+    assert.match(touch(r).findings[0].detail, /눌리는 정사각형 32px/);
+  });
+}
+
+test('정사각형 기준: 십자 장식과 튀어나온 배지는 눌리는 정사각형을 키우지 않는다', () => {
+  const r = measure('touch-cross', [tv('m375', 375)], { edit: noLabels });
+  assert.match(touch(r).findings.find((f) => f.selector === '#cross20').detail, /눌리는 정사각형 20px.*AA 24px 미만/);
+  const b = measure('touch-badges', [tv('m375', 375)], { edit: noLabels });
+  assert.match(touch(b).findings.find((f) => f.selector === '#b20b').detail, /눌리는 정사각형 20px/);
+  assert.match(touch(b).findings.find((f) => f.selector === '#b32').detail, /눌리는 정사각형 32px/);
+});
+
+test('화면 끝의 하단 고정 메뉴 32px 버튼은 화면 안에서 재어 알린다', () => {
+  const r = measure('touch-bottom-menu', [tv('m375', 375)], { edit: noLabels });
+  assert.deepEqual(touchSel(r), ['#menu-btn']);
 });
