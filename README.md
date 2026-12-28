@@ -1,105 +1,341 @@
 # Ranikun Labs Design System
 
-Ranikun Labs 제품이 함께 쓰는 **디자인 계약의 정본 저장소**입니다.
-현재 정본은 **Ranikun Labs Design Foundation v1.1.8**입니다(`VERSION`, 2026-12-08). v1.0.0(2026-11-24 Owner 확정)에 v1.1 규칙 층 `docs/rules/`와 움직임 시간 토큰 3개를 더한 판입니다.
+Ranikun Labs 제품들이 함께 쓰는 **디자인 기준의 정본 저장소**입니다.
+색·간격·글자·움직임·접근성·문구의 기준을 한곳에 두고, 제품마다 분위기와 화면 구성은 제품이 정하도록 합니다.
+> **이 문서는 지도이며, 규칙의 정본은 연결된 문서입니다.** 토큰 값과 규칙 문장은 여기에 복사하지 않습니다. 상태 기록은 [`docs/12`](docs/12-capability-status.md)(비규범 상세 현황표)에 있고, 정본과 다르면 정본이 우선합니다.
 
-- **정본 위치 결정:** 이 저장소를 Git 정본 위치로 정한 것은 Owner 결정입니다.
-  - 근거: Owner 승인 2026-11-24
-  - 원본에서 이 결정은 Owner 결정 항목으로 남아 있었습니다(`docs/10-followups.md` FD-4, `AI_START_HERE.md` §9).
-- **원본 보존:** 아래 등록용 관리 파일을 뺀 모든 파일은 `ranikun-ds-v1.0.0.zip`의 원본 구조와 내용을 그대로 옮긴 것입니다. v1.1.0에서 바뀐 원본 파일(`AI_START_HERE.md`, `VERSION`, `CHANGELOG.md`, `docs/02`·`docs/04`, `tokens/foundation.tokens.json`·`tokens/README.md`, `preview/tokens.css`, `verification/` 일부)은 `CHANGELOG.md` v1.1.0에 적었습니다.
-  - ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
-  - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet` (233개 파일: v1.0.0 원본 215개 + `docs/rules/` 12개(v1.1.0에서 11개, v1.1.8에서 `decoration.md` 1개 추가) + v1.1.3에서 넣은 1440 증거 3개 + 대비 예외 목록 `verification/contrast-exceptions.json` 1개 + 장식 승인 목록 `verification/decoration-assets.json`과 빈 상태 장식 허용 fixture `preview/screens/fin-home-empty-decor-light.html` 2개)
-- **등록용 관리 파일 (원본 밖):** `README.md`, `products.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`
-- **종료 게이트 (별도 추적):** v1.0.0 원격 태그 푸시는 아직 HTTP 403으로 막혀 있습니다 [Owner 제공]. 이 게이트는 원본 검증과 분리해 따로 추적합니다.
-- **구현 패키지 (원본 밖):** `packages/react-ui/`, 검증용 `fixtures/`·`scripts/`, CI `.github/workflows/`, workspace 설정 `package.json`·`pnpm-workspace.yaml`·`pnpm-lock.yaml`·`.gitignore`
-  - 원본 215개 파일과 `MANIFEST.sha256` 검증 대상은 바뀌지 않습니다.
+- 정본 버전: **Ranikun Labs Design Foundation v1.1.8** (`VERSION`)
+- 상태 기준일: **2026-12-28**
+- AI 세션은 작업 전에 [`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 읽습니다.
 
-AI 세션은 작업 전에 **[`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 읽으세요.**
+## 1. 현재 상태 요약
 
-## 정본 범위
+아래 말은 모두 "무엇이 어디까지 됐는지"를 뜻합니다. 상태 단어의 뜻과 근거는 [`docs/12-capability-status.md`](docs/12-capability-status.md)에 있습니다.
 
-| 영역 | 위치 | 비고 |
+- **구축 완료(병합 완료)**
+  - 토큰, Foundation 문서, v1.1 규칙 층(`docs/rules/`), 화면 시안(`preview/`)이 정본에 있습니다.
+  - PR 검사 `gate`와 원본 무결성 검사 `manifest`가 있고, 이 두 개가 필수 검사입니다.
+  - 공통 React UI 패키지는 0.4.0까지 비공개 저장소에 게시되었습니다.
+- **구현 중 · 검수 중 · 병합 전**
+  - 전문 제작 지식과 승인 화면 그림을 디자인 실행기에 연결하는 변경이 검수 중입니다. 새 화면 요청에만 적용되고, 부분 수정에는 적용되지 않습니다.
+  - 승인된 Dev AI 화면 그림 4장을 사례로 붙이는 변경이 검수와 검사를 통과했고, Owner의 병합 승인을 기다립니다.
+  - 자동 검사기의 오탐(누르는 크기 352건)은 수정 중입니다.
+- **런타임 적용 · 제품 적용 · 효과 검증 — 아직 아님**
+  - Design Agent 실행기는 직접 호출해야만 돌고, 자동으로 시작되지 않습니다.
+  - 제품 앱은 이 저장소의 시안을 직접 가져다 쓰지 않습니다. 토큰 값은 사람이 옮겨 씁니다.
+  - "디자인이 좋아졌다"는 입증은 아직 없습니다. AI 평가는 사람 평가가 아닙니다.
+- **막힌 것**
+  - 승인 사례 변경의 병합 승인(Owner 결정)
+  - 실제 AI 품질 검증과 공용 실행기 적용의 승인 범위 확인
+  - 사람 평가, 실기기·다른 브라우저·스크린리더 검증(모두 NOT_RUN)
+  - 제품 운영 버전(3개 제품 모두 UNKNOWN)
+- **다음 마일스톤** (날짜 없음, 세부 완료 조건은 [12. 로드맵](#12-로드맵))
+  1. 디자인 시스템 2차 목표 완료
+  2. Design Agent 안정화
+  3. 제품별 재설계
+
+## 2. 철학과 제품 목표
+
+- **목표:** 제품이 같은 기준을 공유해서 사용자가 여러 제품을 오가도 같은 질서를 느끼게 합니다. 제품마다 분위기, 정보의 양, 화면 구성, 흐름은 제품이 정합니다.
+- **품질 목표:** 시각 완성도는 높게, 접근성과 문구의 명료함은 필수로 지킵니다.
+- **공통이 정하는 것:** 접근성, 상태의 뜻, 토큰 이름과 값, 컴포넌트의 구조와 동작, 저장 결과와 중복 저장 방지, 필수 규칙(움직임·폭·문구·날짜·장식).
+- **제품이 정하는 것:** 한 화면에 둘 정보의 양과 순서, 화면 구성, 메뉴, 면의 나눔, 사용자 흐름, 분위기, 움직임을 어느 화면에 쓸지.
+- **하지 않는 것:** 외부 브랜드의 색·문구·화면을 복제하지 않습니다. 외부 서비스는 기능과 정보 구조를 참고하는 데서 멈춥니다.
+- **이 저장소가 가지지 않는 것:** 제품 화면, 인증, API 클라이언트, 상태 관리, 도메인 로직, 인프라 설정.
+
+## 3. 전체 구조
+
+### 3.1 논리 구조 (계층 L1~L6)
+
+계층은 L1에서 L6으로 한 방향으로 쓰입니다. 하위 계층이 상위 계층을 읽는 것은 허용하지만, 상위가 특정 제품을 아는 것은 금지합니다. 근거와 경계 시험은 [`docs/11-integration-architecture.md`](docs/11-integration-architecture.md) §1을 봅니다.
+
+```mermaid
+flowchart TB
+  L1["L1 철학·품질 기준<br/>docs/02, docs/04"]
+  L2["L2 Foundation<br/>tokens, docs/rules"]
+  L3["L3 Brand·Theme<br/>brand 토큰, themes"]
+  L4["L4 공통 React UI<br/>packages/react-ui"]
+  L5["L5 Patterns<br/>docs/02 §8, §10.5"]
+  L6["L6 제품 FE·경험<br/>각 제품 저장소"]
+  L1 --> L2 --> L3 --> L4 --> L5 --> L6
+```
+
+- 지원 체계(Design Agent, 검사기, CI)는 L1~L5를 읽거나 가리킬 뿐, 규범을 복사하지 않습니다.
+- 계층별 저장소나 자동 의존성 그래프는 만들지 않습니다.
+
+### 3.2 실제 폴더 지도
+
+논리 계층과 실제 폴더는 1:1로 맞지 않습니다. 폴더별 역할과 규범·비규범 구분은 [`docs/12`의 폴더 표](docs/12-capability-status.md#7-저장소-폴더-지도)에 있습니다.
+
+- 규범: `AI_START_HERE.md`, `docs/`(번호 문서), `docs/rules/`, `tokens/`, `themes/`, `packages/react-ui/`, `verification/`(스크립트·예외 목록), `MANIFEST.sha256`
+- 도구 또는 비규범: `scripts/`(판정 기준 아님), `preview/`·`images/`(검사 대상 시안), `docs/cases/`·`docs/proposals/`, `pilots/`·`reference/`·`handoff/`·`prompts/`·`sites/`
+
+## 4. Foundation · Token · Theme · 공통 React UI · 제품 정체성
+
+| 층 | 무엇이 있나 | 지금 상태 |
 |---|---|---|
-| 토큰 (v1.0.0 값 동결, v1.1.0 `motion.duration.*` 3개 추가) | `tokens/*.tokens.json`, `tokens/README.md` | DTCG Format 2025.10. 세부 형식은 규격 원문과 대조하지 않았습니다(`tokens/README.md` "형식 주의") |
-| Foundation · Guidelines | `docs/02-foundation.md`, `docs/04-guidelines.md` | |
-| Component · Interaction Spec | `docs/05-specs.md` | 아래 10개 컴포넌트는 아직 `docs/05`로 옮기지 않았습니다(FD-1): Badge, BottomSheet, Card, Choice, Field, InfoRow, ListItem, Navigation, Notice, StateViews. 지금은 비규범 참고 자료인 `reference/canvas-v1.1/`에만 있습니다 |
-| Pattern | `docs/02-foundation.md` §8 (정보 배치 패턴), §10.5 (Composition Patterns) | |
-| 대표 화면 · Preview | `preview/` (`ds.css`, `tokens.css`, `screens/`), `images/` | 규범 시안과 비규범 비교안의 구분은 `AI_START_HERE.md` §4를 따릅니다 |
-| QA 체크리스트 · 검증 도구 | `docs/06-qa-checklist.md`, `verification/` | |
-| AI 진입 문서 | `AI_START_HERE.md` | |
-| v1.1 규칙 층 | `docs/rules/` (`README.md`가 읽는 순서·우선순위) | v1.1부터 승격된 공통 규칙을 둡니다. v1.1.0부터 `AI_START_HERE.md` §2·§3에 연결되고 `MANIFEST.sha256` 대상입니다. 같은 주제에서 `docs/04`·`docs/05`보다 우선합니다. 변경 기록은 `docs/rules/CHANGELOG.md` |
+| Foundation (L2) | 철학, 색·간격·글자·면 기준, 컴포넌트 규범, QA 항목, 규칙 층 | 규칙·설계 완료, 병합 완료 (v1.1.8) |
+| Token (L2) | DTCG 형식 토큰. v1.0.0 값은 동결, 움직임 시간 토큰 3개(120·200·280ms) 추가 | 구현 완료. 형식 세부는 규격 원문과 대조하지 않음 |
+| Theme (L3) | 제품별 테마 CSS(Finance, Carelog 각각 light·dark), 계약 문서 | 구현 완료. 제품은 파일을 가져오지 않고 값을 손으로 옮김 |
+| 공통 React UI (L4) | 버튼, 카드, 입력, 배지, 알림, 대화상자, 상태 화면 등 | 구현 완료, 0.4.0 게시. 공개 범위는 UNKNOWN |
+| 제품 정체성 (L3·L6) | Carelog 브랜드 Teal(2026-12-09 Owner 확정), Finance 브랜드, Dev AI 후보 팔레트 | Carelog·Finance는 값을 손으로 옮김(2026-12-26 차이 비교 새 차이 0건, 미결정 있음). Dev AI는 후보(제품 미적용) |
 
-`AI_START_HERE.md`의 다음 절이 기준입니다.
-- §2: 규범 문서와 이력 문서의 구분
-- §3: 충돌 우선순위
-- §4: 화면 구분
+- 공통 UI 구성 목록과 설치 방법은 [`packages/react-ui/README.md`](packages/react-ui/README.md)에 있습니다.
+- 공통 UI 게시 기록은 0.1.0(2026-11-30), 0.2.0(2026-12-21), 0.3.0(2026-12-22), 0.4.0(2026-12-22) 순서입니다. 게시 run 번호와 확인 범위는 [`docs/12`](docs/12-capability-status.md)에 있습니다.
+- 공통 UI 게시본은 비공개 패키지 저장소에만 게시합니다. 공개 전환과 다음 게시는 Owner Gate입니다.
 
-변경 이력은 `CHANGELOG.md`에 있습니다.
+### 4.1 shadcn/ui 활용 범위
 
-## 책임 분리
+- 세 제품 모두 shadcn 설정 파일(`components.json`, new-york 스타일, 소스 복사 방식)과 `class-variance-authority`를 씁니다.
+- 제품 안의 shadcn 계열 부품은 복사된 자체 코드입니다. 세 제품 `package.json`에 Radix 의존성은 없습니다.
+- 공통 React UI(`packages/react-ui`)는 shadcn 구조(`data-slot`, `cn`)와 호환되게 씁니다. 다만 공통 UI 코드가 shadcn 소스에서 왔는지는 **UNKNOWN**입니다. 출처 기록이 없습니다.
+- 변수 대응(shadcn 변수 ↔ Foundation 토큰)은 `docs/10-followups.md` RE-1과 제안 문서(비규범)에 연결됩니다.
 
-아래 표는 내부 업무 기록의 "책임 분리" 표(2026-11-24 Owner 지시로 갱신된 판)에서 가져왔습니다. 원본 ZIP에는 없는 정보입니다.
+## 5. 전문 역량 지도
+
+각 역량이 어떤 기준으로 있고 실행기에 얼마나 닿는지 요약합니다. 역량별 정본 경로, 관련 Skill, 호출 조건은 [`docs/12`의 역량 표](docs/12-capability-status.md#1-전문-역량별-현황)에 있습니다.
+
+| 역량 | 기준이 있는 곳 | 지금 상태 |
+|---|---|---|
+| 제품·서비스 디자인 | `docs/02`, 제품 자유도(`docs/11` §1.3) | 규칙·설계 완료 |
+| UX 조사·정보 구조 | 조사 깊이 절차(oh-my-ai 디자인 Skill) | 연구 완료. 실행기는 조사하지 않음 |
+| 브랜드·아트 디렉션 | `docs/11` §8, Theme 계약, 브랜드 토큰 | 규칙·설계 완료. 브랜드 그래픽 정본 판정은 UNKNOWN |
+| 시각 표현 (장식·강조) | `docs/rules/decoration.md`, 표현 강도 규칙 | 규칙·설계 완료, 실행기 주입 연결. 효과 검증 없음 |
+| 콘텐츠·UX Writing | `docs/rules/ux-writing.md`, `docs/04` 문구 | 규칙 완료. 필수 문구 검사는 있으나 문구 품질은 사람 판정 |
+| 타이포·배치 | `docs/02` 글자 역할, 간격·면 기준, `docs/04` 숫자 | 규칙 완료. 줄바꿈 기준은 실행기에 병합됨 |
+| UI 디테일·광학 정렬 | 간격·면 기준만 있음 | 광학 정렬 기준 없음(관찰된 문제가 없어 보류) |
+| 모션·인터랙션 | `docs/rules/motion.md` §1.1~§1.11, 시간 토큰, 감소 모드 | 규칙·설계 완료, 병합 완료. 제품 적용은 제품별 확인 |
+| 스크롤 이야기 (고정 화면) | `docs/rules/motion.md` §1.12~§1.14, 비규범 시안 | 규칙·설계 완료, 병합 완료. 실행기 미주입, 제품 적용 없음 |
+| 그래픽·아이콘·3D | 장식 규칙, 장식 승인 목록, SVG 그림 | 장식 규칙 완료. 3D는 미지원으로 명시 |
+| 영상 | 기준 없음 | 확인 필요(UNKNOWN) |
+| 반응형·접근성 | `docs/06` 접근성 항목, 반응형·넓은 화면 규칙 | 규칙 완료. 자동 검사는 393px 한 폭 중심 |
+| 평가·보증 | 검사 게이트, AI 평가, 사람 평가 | 검사는 구현 완료. 사람 평가는 NOT_RUN |
+
+## 6. Design Agent 구조
+
+> **병합됨과 설치되어 쓸 수 있음은 다릅니다.** 디자인 실행기와 디자인 Skill은 oh-my-ai 기본 브랜치에 병합됐지만, 이 작업 환경의 공용 설치본(2026-12-04 버전)에는 디자인 Skill이 없습니다. 지금은 공용 설치본 적용 전입니다.
+
+Design Agent는 별도 서버나 독립 Agent 시스템이 아닙니다. **oh-my-ai 저장소의 디자인 실행기(명령 1개)와 디자인 Skill 묶음**입니다. 이 저장소는 실행기가 읽는 규칙, 토큰, 측정 도구, 검사 기준을 제공합니다.
+
+- **지침(Instruction):** 디자인 요청이 오면 직접 만들지 말고 실행기 명령을 먼저 쓰라는 지침. AI가 읽고 따르는 것이라 강제력은 약합니다.
+- **Skill:** 조사 깊이, 검수 관점, 사례 선택, 움직임 절차 같은 글. 필요할 때 AI가 골라 읽습니다.
+- **Knowledge(규칙 주입):** 실행기 코드가 정본 규칙 절을 잘라 제작·수정·평가 요청문에 넣습니다. 조건에 따라 일부만 넣습니다.
+- **Context(맥락):** 제품 정본, 색 표, 필수 문구, 콘텐츠 계약을 모읍니다. 실패하면 실행을 멈춥니다.
+- **Workflow(순서):** 제작 → (수정 1회) → 측정 → 자동 검사 → AI 평가 → 판 선택 → 전달 → 원본 불변 확인 → 결과 판정.
+- **Validator(검사):** 측정 결과, 필수 문구, 링크 목적지, 제작 AI 주장 대조, 전달 파일 확인, 기록 봉인 검증.
+- **Hook:** 디자인 전용 훅은 없습니다. 일반 훅만 디자인 실행을 부르는 명령에 걸립니다.
+- **CI:** 실행기 자체의 시험이 PR마다 돕니다. 시안의 품질은 CI가 판정하지 않습니다.
+
+## 7. 작업 생명주기
+
+### 7.1 실제로 구현된 흐름
+
+```mermaid
+flowchart LR
+  A["요청과 자료 확인<br/>context, 코드"] --> B["규칙 주입<br/>knowledge, 코드"]
+  B --> C["제작 AI 1회<br/>produce"]
+  C --> D{"고칠 결함이 있나"}
+  D -- "있음, 최대 1회" --> E["수정 AI 1회<br/>revise"]
+  D -- "없음" --> F["측정과 자동 검사<br/>render, checks"]
+  E --> F
+  F --> G["AI 평가 1회<br/>evaluate"]
+  G --> H["판 선택과 재검사"]
+  H --> I["전달과 결과 판정<br/>deliver"]
+```
+
+- 결과는 다섯 가지입니다. 완료(DELIVERED), 한계 있음(DELIVERED_WITH_LIMITS), 미완료(INCOMPLETE), 차단(BLOCKED), 실패(FAILED).
+- 한계가 남은 결과는 "검토용"으로 전달되며 완료로 표시되지 않습니다.
+- 결과 기록은 봉인되고, 사람이 `verify`로 해시를 다시 대조합니다.
+
+### 7.2 설계 목표 흐름과 실제의 차이
+
+| 단계 | 목표 | 실제 |
+|---|---|---|
+| 조사 | 제품 사용자·업무에 맞춰 조사 | 실행기는 조사하지 않음. 조사 결과는 입력으로만 받음 |
+| 규칙·사례 선택 | 필요한 지식만 선택 | 조건부 선택(규칙 6개 중 일부, 사례 색인 있을 때만) |
+| 제작 | 역할별 지식과 승인 그림을 받아 제작 | 전문 지식 연결은 검수 중(병합 전). 승인 그림은 같은 변경에 포함 |
+| 검사 | 측정·필수 항목 검사 | 구현 완료. 필수 항목 미실행 시 차단 |
+| 독립 검수 | 만든 쪽과 다른 검수자가 판단 | 실행기 안에 없음. 평가 AI는 같은 설정의 별도 호출 |
+| 제품 적용 | 제품 저장소에 반영 | 실행기는 "미실행(NOT_RUN)"만 기록 |
+| 효과 검증 | 사람 평가로 좋아졌는지 확인 | 없음. 사람 평가 미실행 |
+
+- **QUICK · STANDARD · DEEP**은 조사량을 나누는 문서상의 기준입니다. 실행기 코드는 STANDARD 하나뿐이고, 등급 옵션은 STANDARD만 받습니다.
+- 수정 단계와 사례 단계는 등급이 아니라 입력 조건에 따라 생략됩니다.
+
+## 8. 단계별 실행 수단과 강제력
+
+강제력 단어: **지침만 · AI가 골라 읽음 · 코드가 실행 · 훅 자동 실행 · 검사 후 알림 · 실패 시 차단 · 독립 검수자 판단 · Owner 승인**.
+
+| 단계 | 누가 시작하나 | 강제력 | 막히는 조건 |
+|---|---|---|---|
+| 실행기 시작 | 사람 또는 AI가 명령을 직접 호출 | 지침만 (자동 시작 없음) | 없음. 호출하지 않으면 실행되지 않음 |
+| 자료 확인·규칙 주입 | 실행기 코드 | 코드가 실행 | 자료 확인 실패 시 실행 중단 |
+| 제작·수정 | AI 1회씩 | 코드가 실행, 결과 형식 검사 | 권한 거부·실행 한도 부족·시간 초과 시 미완료 |
+| 측정·자동 검사 | 실행기 코드 | 실패 시 차단 (미실행은 차단), FAIL은 기록 후 계속 | 필수 검사 미실행 |
+| AI 평가 | 실행기 코드가 AI 1회 호출 | AI 판단(사람 평가 아님) | 답 형식 오류는 1회 재시도 |
+| 전달·기록 봉인 | 실행기 코드, `verify`는 사람 | 실패 시 차단, 불일치 시 무효 | 전달 파일이 검사 파일과 다르면 실패 |
+| 제품 반영 | 제품 저장소 | 기록 틀만(NOT_RUN) | 실행기는 막지 않음 |
+| 설계 저장소 PR | PR마다 자동 | **필수 검사**: `gate`(검사 묶음), `manifest`(원본 무결성) | 두 검사 중 하나라도 실패하면 병합 차단 |
+| 공통 UI 검사 | PR마다 자동(경로가 맞을 때) | 권장 검사. 필수 아님 | 실패해도 병합 차단 없음 |
+| 공통 UI 게시 | 수동 실행만 | Owner 승인 절차 | 기본은 시험 게시(dry run) |
+| 제품 디자인 값 비교 | 수동 실행 또는 제품 PR 검사 | 제품에 따라 권장 검사 | 제품 필수 설정은 확인 안 됨(UNKNOWN) |
+| 병합 승인 | Owner | 절차. GitHub 설정은 승인 수를 0으로 둠 | 설정으로 강제되지 않음 |
+
+- **자동:** PR 검사(`gate`, `manifest`), 공통 UI 검사, 실행기 시험.
+- **수동 호출:** Design Agent 실행, 측정 도구, 값 비교 도구, 공통 UI 게시, `verify`.
+- **필수 Gate:** 설계 저장소의 `gate`와 `manifest`뿐입니다.
+- **권장 검사:** 나머지 검사는 실패해도 병합을 막지 않습니다.
+
+## 9. 검수 체계와 한계
+
+검수는 도구마다 역할이 다릅니다. 도구 하나가 모든 것을 판정하지 않습니다.
+
+| 주체 | 하는 일 | 판정 주체 | 한계 |
+|---|---|---|---|
+| 자체 검사기 | 토큰·대비·금지어·리터럴·계약 문구·화면 구조·393px 상호작용 | 코드 (자동) | 정해 둔 항목만 봄. 오탐이 있음 |
+| 화면 측정 도구 | 넘침, 잘린 글자, 링크 목적지, 누르는 크기, 확대 조건 | 코드 (알림 중심) | CI에 연결되지 않음 |
+| 외부 검사 도구(axe, Impeccable) | 조사 비교용 | 격리 시험 중 | 정식 도입 결정 전 |
+| AI 평가 | 6개 판정, 필수 문구 답, 고칠 항목 답 | AI | 사람 전문가 평가가 아님. 같은 계열 모델의 맹점 가능 |
+| 독립 검수 | 변경 검토 | 사람 또는 별도 검수 절차 | 저장소 설정이 강제하지 않음 |
+| 사람 평가 | 제품다움, 디자인 효과 | 사람 | 아직 실행 안 함(NOT_RUN) |
+
+- **검사 도구 비교:** 심은 결함 15개를 AI 1명이 도구 이름을 가린 채 분류했습니다. 사람 평가가 아니며, 도구마다 조건이 달라 건수로 우열을 말하지 않습니다. 자세한 수치는 [`docs/12`의 검수 표](docs/12-capability-status.md#3-검수-항목별-현황)에 있습니다.
+- **자체 검사기 오탐 352건:** 모두 누르는 크기 항목입니다. 원인은 보이는 상자만 재고 투명하게 넓어진 누르기 영역을 세지 않는 것입니다. 수정 중입니다.
+- **알려진 한계:**
+  - 브라우저는 Chromium 한 종, 화면 폭은 393px 한 폭만 CI에서 봅니다.
+  - 200% 글자 확대, 스크린리더, 실기기, 키보드 대화상자 검사는 자동 검사가 없거나 NOT_RUN입니다.
+  - 320px 가로 넘침은 CI에서 다시 재지 않습니다.
+  - 카드 중첩 자동 검사 존재 여부는 UNKNOWN입니다.
+  - 제품의 실제 화면은 이 저장소 검사 대상이 아닙니다. 제품 쪽 검사는 제품 소유입니다.
+
+## 10. 외부 기술과 전문 지식 도입 현황
+
+외부 스킬을 설치한 것은 없습니다. 원본을 읽고 **우리 규칙과 실행기 기준으로 옮긴 것**만 들어왔습니다. 확인되지 않은 출처는 추정하지 않습니다.
+
+| 기술 | 가장 높은 도달 단계 | 한 줄 요약 |
+|---|---|---|
+| Impeccable | 병합 완료 (전문 지식 전달 연결은 검수 중) | 지킬 것 적기, 고침별 판정 방법을 병합. 검사 도구 비교는 격리 시험 중 |
+| deslop-ui | 병합 완료(일부 규칙) | 불러오는 화면 배치 규칙 1개만 병합. 나머지는 보류·거절 |
+| Unslop | 병합 완료 (제품다운 요소 고르기는 시험용 글) | 짧은 한국어 제목 줄 고르기 병합 |
+| Taste Skill | 연구 완료 (일부 시험용 글) | 구역마다 지배 요소, 축소해서 위계 보기. 병합 전 |
+| Jakub의 인터페이스 개선 기법 | 병합 완료 | 한국어 제목 줄 고르기를 같은 방법의 다른 출처로 확인. 광학 정렬·아이콘 굵기는 보류 |
+| Emil의 모션 전문 지식 | 병합 완료 (일부) | 나쁜 값으로 다시 재기 규칙 공유. 시간 상한은 기존 규칙과 같음. 손동작·중간 끊기 기준은 보류 |
+| Vercel Agent Skills | 병합 완료 | 나쁜 값으로 다시 재기 규칙. 코드 접근성 검사는 미도입 |
+| UI/UX 전문 연구 자료 | 연구 완료 (이름 미확인 1종 포함) | 조사 절차는 기존 충족. 오류 시점 규칙은 보류. 제품별 연구 결과는 실행기에 닿지 않음 |
+| Sticky Scrollytelling | 규칙·설계 완료 (병합) | 소개 화면 기준 §1.12~§1.14 병합. 실행기 미주입, 제품 적용 없음 |
+| 스크롤 연동 애니메이션 | 규칙·설계 완료 (병합) | 보조 그림과 `@supports` 안의 효과만 허용하는 기준. 구현 없음 |
+| 브랜드 그래픽·SVG | 규칙·설계 완료 | 장식 규칙과 승인 목록, 이메일 SVG 그림. 정본 판정 UNKNOWN |
+| 3D | 보류 | 실제 3D 도구 미도입. SVG로 낸 입체감만 사용 |
+| HyperFrames | 연구 완료 후 보류 | 영상 제작 수요가 없음 |
+| Apps in Toss Harness | 부분 도입 | 작업 무게를 먼저 가르는 방법만 실행기 분류 절차에 참고 |
+| Apple·Toss 디자인 연구 | 품질 기준으로만 반영 | 복제하지 않음. 원본 이미지는 보관하지 않음 |
+
+- 기술별 원본, 도입한 것과 안 한 것의 이유, Skill 반영, 실행 도구, 제품 적용, 효과 검증 상태는 [`docs/12`의 기술 표](docs/12-capability-status.md#4-외부-기술별-연결-상태)에 있습니다.
+- **효과 검증은 모든 기술에서 NOT_RUN입니다.** 사람 전문가 평가 전에는 "전문성이 좋아졌다"고 말할 수 없습니다.
+
+## 11. 제품별 적용 현황
+
+| 항목 | Dev AI | Finance | Carelog |
+|---|---|---|---|
+| 공통 React UI | 의존 없음 | 0.1.0 | 0.4.0 (dev) |
+| 토큰 적용 | 제품 자체 스타일(design-system 미사용) | 값을 손으로 옮김 | 값을 손으로 옮김 + 잠금 파일 |
+| 디자인 값 차이 검사 | 없음 | 아직 병합되지 않음 | PR 검사에 연결(필수 여부 UNKNOWN) |
+| 감소 모드 | 없음 | 있음 | 있음 |
+| 운영 버전 | UNKNOWN | UNKNOWN | UNKNOWN |
+| 최근 상태 | dev와 main이 갈라져 있음. 접근성 변경 병합 | dev 기준 빈 화면 장식과 화면 전환 있음 | 200% 글자 대응 병합. 접근성 변경은 검수 통과, 병합 대기 |
+
+- **운영 버전:** 3개 제품 모두 운영 버전을 저장소로 확인하지 못했습니다(UNKNOWN). Dev AI는 제품 팀 답변으로 운영 화면이 main 배포본이라고 들었지만, 배포 기록은 확인하지 못했습니다.
+- **Dev AI:** 별도 모션, 3D, 영상 구현은 없다고 답변받았습니다. 승인 화면 그림 사례는 제품 반영이 아니라 제작 참고 자료입니다.
+- 제품별 저장소 기준 SHA, 차이 수, 근거는 [`products.md`](products.md)와 [`docs/12`의 제품 표](docs/12-capability-status.md#5-제품별-적용-현황)에 있습니다.
+- 디자인 시스템 기준이 제품에 실제로 적용되었는지는 제품 화면을 브라우저로 비교하지 않았습니다(NOT_RUN).
+
+## 12. 로드맵
+
+세 마일스톤은 서로 다른 완료 조건을 가집니다. 날짜 없이 완료 조건만 적습니다.
+
+1. **디자인 시스템 2차 목표 완료**
+   - 완료 조건: `docs/11`의 Owner Gate 항목(C4·C6·C9·C12 등)이 각각 승인과 병합으로 닫힘. 승인 사례 변경 병합. 공통 대화상자 개발과 제품 적용을 분리해 관리.
+2. **Design Agent 안정화**
+   - 완료 조건: 전문 지식 연결 변경의 독립 검수와 병합. 실제 AI 품질 검증은 승인된 범위 안에서만 실행. 자동 검사기의 오탐 정리. 실행 기록 확인. 독립 검수 단계와 제품 적용 기록의 연결 방식 결정.
+3. **제품별 재설계**
+   - 완료 조건: 제품 Owner 결정, 제품 저장소 적용과 제품 검사, 사람 평가로 효과 확인. 이 저장소는 기준만 제공하고 제품 구현은 제품 세션이 진행.
+
+- 세부 항목과 막힌 이유는 [`docs/12`의 로드맵 절](docs/12-capability-status.md#6-로드맵과-차단-항목)에 있습니다.
+
+## 13. 사용 방법과 갱신 방법
+
+### 디자인 기준을 찾을 때
+
+1. [`AI_START_HERE.md`](AI_START_HERE.md)에서 읽는 순서와 충돌 우선순위를 확인합니다.
+2. 같은 주제는 `docs/rules/`가 `docs/04`·`docs/05`보다 우선합니다.
+3. 제품 기능 계약은 각 제품의 정본이 `AI_START_HERE.md` §3에 따라 우선합니다.
+
+### 제품에서 쓸 때
+
+- 공통 UI는 비공개 패키지 저장소에서 설치합니다. 설치 방법은 [`packages/react-ui/README.md`](packages/react-ui/README.md)입니다.
+- 토큰 값은 현재 수동으로 옮깁니다. 자동 연동은 아직 없습니다.
+
+### 검사 실행
+
+- PR을 열면 `gate`와 `manifest`가 자동으로 돕니다.
+- 로컬에서는 `bash verification/run-gate.sh`를 수동으로 실행합니다. Python, Node, Chromium 자동화 환경이 필요합니다.
+- 원본 무결성은 `sha256sum -c MANIFEST.sha256 --quiet`로 확인합니다.
+- 실행 결과 파일은 저장소에 함께 올라와 있을 수 있습니다. 실행하지 않은 값이므로 최신이라고 보지 않습니다.
+
+### 정본을 바꿀 때
+
+1. 정본 파일을 고칩니다. 생성물은 직접 고치지 않습니다.
+2. 변경 이력을 `CHANGELOG.md`(규칙이면 `docs/rules/CHANGELOG.md`)에 적습니다.
+3. 원본을 건드렸다면 `MANIFEST.sha256`을 다시 만듭니다.
+4. PR로 올리고 `gate`, `manifest`가 통과해야 합니다. 그 뒤 독립 검수와 Owner 병합 승인을 받습니다.
+5. 제품 적용 버전이 바뀌면 [`products.md`](products.md)도 함께 갱신합니다.
+
+## 14. 책임 분리와 정본 범위
 
 | 저장소 | 책임 |
 |---|---|
-| **design-system** (이 저장소) | 토큰 값과 의미, 컴포넌트 규범, 디자인 QA, 버전 이력, `AI_START_HERE.md`(디자인 계약 정본), 공통 React UI 구현체(`packages/react-ui`) |
-| react-product-foundation | React 개발 표준과 Starter Template. 폐기하거나 이 저장소로 흡수하지 않습니다(Owner 직접 지시, 2026-11-25 S1 승인) |
-| oh-my-ai | 개발 작업 흐름, Skill, Runtime Adapter, 검증 증거 연결 |
-| ai-instructions | 개인 정책과 AI 지시문. 디자인 계약은 이 저장소의 `AI_START_HERE.md`를 링크로만 참조합니다(복제 금지) |
-| 제품 (finance-harness-fe, carelog-fe 등) | 제품 요구, 업무 의미, 화면 동작. 이 정본은 소비만 합니다 |
+| **design-system** (이 저장소) | 토큰 값과 의미, 컴포넌트 규범, 디자인 검사, 버전 이력, `AI_START_HERE.md`, 공통 React UI 구현체(`packages/react-ui`) |
+| react-product-foundation | React 개발 표준과 Starter Template. 이 저장소로 흡수하지 않음(Owner 지시, 2026-11-25) |
+| oh-my-ai | 개발 작업 흐름, Skill, 디자인 실행기, Runtime Adapter, 검증 증거 연결 |
+| 개인 AI 지시문 저장소 | 개인 정책과 AI 지시문. 디자인 계약은 이 저장소를 링크로만 참조 |
+| 제품 저장소 | 제품 요구, 업무 의미, 화면 동작. 이 정본은 소비만 함 |
 
-- **시안을 공개하는 기준(Owner 결정 2026-12-23):** 제품 저장소의 공개 여부만으로 정하지 않고 시안의 내용으로 판단합니다. 제안·미출시·실험 상태를 분명히 표시하고, 합성 데이터만 씁니다. 실제 고객 정보, Secret, 내부 계약, 미공개 사업 전략, 보안상 민감한 정보는 넣지 않습니다. 미출시 기능의 공개가 제품 전략에 영향을 주면 Owner가 따로 결정합니다. 내부 업무 번호와 내부 문서 번호는 적지 않고 판단 이유와 공개 PR을 적습니다.
-- 이 저장소는 제품 화면을 갖지 않습니다. 인증, API Client, 상태 관리, 도메인 로직, 인프라 설정도 소유하지 않습니다.
-- 디자인 계약 정본은 복제하지 말고 링크로 참조하세요.
-- 공통 React UI는 `packages/react-ui`에 있습니다(0.3.0은 2026-12-22 private GitHub Packages 게시 완료 [게시 run 50978969771, 원본 main `2492a59`]: `Card`, `Button`, `Input`, `Badge`, `StatusNotice`, `Dialog`, `StateView`, `cn`. 0.2.0(2026-12-21)과 0.1.0(2026-11-30)도 게시됨, 현재 가시성 UNKNOWN). 0.4.0도 2026-12-22에 게시되었고 [게시 run 51093545063, 원본 main `6b8ce363`], 현재 main 소스와 같은 버전입니다. 레지스트리를 따로 조회하지는 않았고, 공개 범위도 확인하지 못했습니다. 자세한 내용은 [`packages/react-ui/README.md`](packages/react-ui/README.md).
-- 차이 기록: v1.0.0 원본 `AI_START_HERE.md` §5는 react-product-foundation을 "React 공통 컴포넌트(이관 단계)"로 적고 있습니다. 2026-11-25 Owner 지시로 공통 React UI 구현은 이 저장소의 `packages/react-ui`가 맡고, react-product-foundation은 개발 표준·Starter Template을 맡습니다. 원본은 고치지 않았습니다.
-- 제품 기능 계약은 각 제품의 정본이 우선합니다(`AI_START_HERE.md` §3).
+### 정본 범위
 
-## 소비 방식 (현재)
+| 영역 | 위치 | 비고 |
+|---|---|---|
+| 토큰 | `tokens/*.tokens.json`, `tokens/README.md` | DTCG 2025.10. 세부 형식은 규격 원문과 대조하지 않음 |
+| Foundation · Guidelines | `docs/02-foundation.md`, `docs/04-guidelines.md` | |
+| Component · Interaction Spec | `docs/05-specs.md` | 일부 컴포넌트는 아직 옮기지 않음(FD-1). 비규범 참고는 `reference/canvas-v1.1/` |
+| QA · 검증 도구 | `docs/06-qa-checklist.md`, `verification/` | |
+| v1.1 규칙 층 | `docs/rules/` | 같은 주제에서 `docs/04`·`docs/05`보다 우선 |
+| 공통 React UI | `packages/react-ui/` | 제품 이름과 제품 분기를 넣지 않음 |
+- 같은 주제에서는 `docs/rules/`가 `docs/04`·`docs/05`보다 우선합니다. 제품 기능 계약은 제품 정본이 우선합니다.
 
-- **임시 방식:** 제품이 이 정본의 토큰 값을 자기 코드에 수작업으로 옮겨 씁니다. `@ranikun-labs/react-ui` 패키지도 설치해 씁니다. Carelog dev는 0.4.0, Finance dev는 0.1.0입니다(2026-12-26 확인).
-- **임시 참조 구현:** `finance-harness-fe` dev `7dd95900e0ec1d549d90d915b8026d01d1469f55`
-  - finance-harness-fe PR #49의 병합 커밋입니다(2026-11-24).
-  - 이 커밋은 임시 참조 구현으로 쓰입니다. 근거: Owner의 정본 등록 지시(2026-11-24), carelog-fe dev `963f173`의 `docs/design/carelog/README.md` "interim reference implementation is the Finance FE at `origin/dev` `7dd9590`".
-  - `src/styles/globals.css` 머리 주석에 "Ranikun Labs Design Foundation v1.0.0 — Finance (Light/Dark · Comfortable)"이 적혀 있습니다.
-  - 이 저장소의 토큰 값과 하나씩 대조하지는 않았습니다(NOT_RUN).
-- **Drift 검사 현황:**
-  - **이 정본 대비 토큰 차이 검사: Carelog는 PR 검사로 연결됨, Finance는 아직 병합되지 않음.** 토큰 차이 검사 도구는 이 저장소에 있습니다(`scripts/theme-equivalence.mjs --check`). Carelog의 검사는 필수가 아니라서 실패해도 병합이 막히지 않습니다. 2026-12-26 Finance dev `0a731f8`은 새 차이 0건에 미결정 11건, Carelog dev `831ea44`는 새 차이 0건에 미결정 15건입니다. 브라우저에서 실제 적용된 값은 비교하지 않습니다(NOT_RUN). 관련 후속 항목은 `docs/10-followups.md` FD-4, RE-2입니다.
-  - **제품 간 복사본 Drift 시험: carelog-fe에만 있음(2026-11-24 읽기 전용 확인).** carelog-fe dev `963f173`에는 Finance FE 복사본을 지키는 시험이 있습니다.
-    - 시험 파일: `src/components/ui/design-foundation-drift.test.ts`
-    - 기준 파일: 저장소 루트의 `design-foundation.lock.json`. 상류는 finance-harness-fe `origin/dev` `7dd9590`, foundationVersion `1.0.0`입니다.
-    - 범위: `src/components/ui`의 공통 UI 컴포넌트 7개입니다. 5개(card, section-header, info-row, select-chip, error-state)는 본문이 상류와 같아야 합니다(verbatim). 2개(button, badge)는 로컬 패치 목록과 함께 고정합니다(derived).
-    - 이 시험은 Finance 복사본과 비교합니다. 이 정본의 토큰 값이나 `globals.css`의 토큰 값은 비교하지 않습니다.
-    - CI 실행 결과는 이 등록 세션에서 확인하지 않았습니다(NOT_VERIFIED).
-- **공개 배포는 하지 않습니다.** `@ranikun-labs/react-ui`는 비공개 GitHub Packages에만 게시합니다. 공개 전환과 다음 게시(버전 올림)는 Owner Gate입니다.
+### 시안을 공개하는 기준 (Owner 결정, 2026-12-23)
 
-제품별 적용 버전과 알려진 제한은 [`products.md`](products.md)에 적습니다.
+- 제품 저장소가 공개인지 여부로 정하지 않고, **시안의 내용**으로 판단합니다.
+- 제안·미출시·실험 상태를 분명히 표시하고, 합성 데이터만 씁니다.
+- 실제 고객 정보, 비밀 값, 내부 계약, 미공개 사업 전략, 보안상 민감한 정보는 넣지 않습니다.
+- 미출시 기능의 공개가 제품 전략에 영향을 주면 Owner가 따로 결정합니다.
+- 내부 업무 번호와 내부 문서 번호는 적지 않고, 판단 이유와 공개 PR을 적습니다.
 
-## 게시본(캔버스) 링크
+### 원본 보존과 등록용 파일
 
-- 원본 문서 4곳에 Claude 캔버스(Design System 게시본) 링크가 있었습니다. 공개 전환을 위해 현재 파일에서는 이 링크를 "비공개 정본 참조"로 대체했습니다(#57). 이전 값은 Git 이력에 남아 있습니다.
-  - `handoff/APPLY_RESULT_v1.0.0.md:5`
-  - `handoff/archive/SOL_REVIEW_before-rc1.md:89`
-  - `prompts/sonnet-apply.md:7`
-  - `verification/canvas-apply/HAIKU_CANVAS_CHECK_v1.0.0.md:4`
-- **공유 범위:** 원본 기록(`handoff/archive/SOL_REVIEW_before-rc1.md:117`)에는 이 캔버스가 "링크가 있는 사람 누구나 읽기 가능"으로 표시됐다고 적혀 있습니다. 2026-11-24 등록 세션의 첫 조회에서도 "shared with anyone with the link"였습니다.
-- 이후 Owner가 공유 범위를 변경했습니다. 2026-11-24 등록 세션에서 다시 조회한 결과는 **private**(소유자 전용)입니다. 이는 캔버스의 열람 범위(가시성)에 관한 기록입니다.
-- 저작권 정책은 가시성과 별개입니다. 공유 범위가 private이든 public이든 권리 범위는 [`LICENSE`](LICENSE)(All rights reserved)가 정합니다. 가시성을 바꿔도 사용·복제·수정·배포·상업적 이용 권리가 생기지 않습니다.
-- 앞으로 공유 범위를 넓히려면 Owner 승인이 필요합니다.
+- 아래 등록용 관리 파일을 뺀 모든 파일은 v1.0.0 원본 ZIP의 구조와 내용을 그대로 옮긴 것입니다. v1.1 이후 바뀐 원본 파일은 `CHANGELOG.md`에 적었습니다.
+- 등록용 관리 파일(원본 밖): `README.md`, `products.md`, `docs/12-capability-status.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`
+- 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet`. 목록은 `MANIFEST.sha256`의 234줄입니다.
+- v1.0.0 원격 태그 푸시는 아직 막혀 있어, 원본 검증과 분리해 따로 추적합니다.
+- 원본 문서 4곳에 있던 외부 게시본(캔버스) 링크는 공개 전환을 위해 "비공개 정본 참조"로 바꿨습니다. 이전 값은 Git 이력에 있습니다. 그 게시본의 공유 범위는 Owner 결정이며, 넓히려면 Owner 승인이 필요합니다.
 
-## 규칙 작성 원칙 (AI·기여자)
+### 규칙 작성 원칙
 
-- 규칙이 부딪히면 먼저 쓰임이 다른지 확인합니다. 다르면 기본/상세(변형)로 확장합니다. 예외는 한 곳에서만 필요할 때의 최후 수단입니다. (Owner 결정 2026-12-03. 적용 예: `docs/rules/date-display.md`)
+- 규칙이 부딪히면 먼저 쓰이는 상황이 다른지 봅니다. 다르면 기본과 상세(변형)로 나눕니다. 예외는 한 곳에서만 필요할 때의 최후 수단입니다. (Owner 결정, 2026-12-03)
 
-## 검증 도구 실행 시 주의
+## 15. 라이선스
 
-- `verification/run-gate.sh`, `verification/fault-inject.sh`는 원본에 포함된 스크립트입니다.
-- 정본 등록 세션에서는 실행하지 않았습니다(NOT_RUN).
-- 실행하려면 내용을 확인한 뒤 각자 환경에서 하세요.
-
-## 라이선스
-
-- **자체 자산:** 이 저장소의 Ranikun Labs 자체 디자인 자산은 **Ranikun Labs의 저작물이며 모든 권리를 보유합니다(All rights reserved)**. 저장소를 공개해도 **사용·복제·수정·배포·상업적 이용 권리를 부여하지 않습니다.** GitHub 이용약관이 허용하는 열람과 fork는 그 약관 범위로만 허용됩니다. 자세한 내용은 [`LICENSE`](LICENSE)에 있습니다.
-- **서드파티 자산:** 각 자산의 공식 라이선스를 따릅니다. 예: `preview/PretendardVariable.woff2`는 SIL Open Font License 1.1입니다. 목록과 고지는 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 있습니다.
-- **알려진 한계:** 기존 PNG 캡처 이미지(예: `images/`)의 출처 검증은 미완료입니다. 이 저장소의 시안에서 만든 캡처로 보이나 확인하지 않았습니다.
+- **자체 자산:** 이 저장소의 Ranikun Labs 자체 디자인 자산은 **Ranikun Labs의 저작물이며 모든 권리를 보유합니다(All rights reserved)**. 저장소를 공개해도 사용·복제·수정·배포·상업적 이용 권리를 주지 않습니다. GitHub 이용약관이 허용하는 열람과 fork만 그 약관 범위에서 허용됩니다. 자세한 내용은 [`LICENSE`](LICENSE)에 있습니다.
+- **공유 범위와 권리는 별개입니다.** 공유 범위를 바꿔도 권리가 생기지 않습니다.
+- **서드파티 자산:** 각 자산의 공식 라이선스를 따릅니다. 예: `preview/PretendardVariable.woff2`는 SIL Open Font License 1.1입니다. 목록은 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 있습니다.
+- **알려진 한계:** 기존 PNG 캡처(`images/`)의 출처 검증은 아직 끝나지 않았습니다. 이 저장소의 시안에서 만든 캡처로 보이지만 확인하지 않았습니다.
 - 원본 묶음 자체에는 라이선스 파일이 없습니다. 위 고지 파일은 원본 밖에 추가했습니다.
