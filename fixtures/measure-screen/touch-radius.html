@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- 둥근 모서리: 9999px 알약 버튼(정상·아래만 남음), 50% 원형 버튼 44px(통과)·32px(알림) -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>샘플 앱 시안</title>
+<style>
+  body { margin: 0; height: 600px; position: relative; font: 14px/1.4 sans-serif; background: #f2f4f6; color: #191f28; }
+  button { position: absolute; padding: 0; border: 0; background: #1d64d8; }
+  .veil { position: absolute; z-index: 5; background: #fff; }
+</style>
+</head>
+<body>
+<button id="pill" style="left:20px; top:20px; width:200px; height:48px; border-radius:9999px;" aria-label="알약"></button>
+<button id="pill-cut" style="left:20px; top:120px; width:200px; height:48px; border-radius:9999px;" aria-label="가려진 알약"></button>
+<div class="veil" style="left:20px; top:120px; width:200px; height:40px;"></div>
+<button id="circle44" style="left:20px; top:220px; width:44px; height:44px; border-radius:50%;" aria-label="원 44"></button>
+<button id="circle32" style="left:100px; top:220px; width:32px; height:32px; border-radius:50%;" aria-label="원 32"></button>
+</body>
+</html>
