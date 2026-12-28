@@ -197,7 +197,7 @@
 | Taste Skill | 제목만 읽어도 이어지는지 | 없음(시험용 글만 있음) | 연구·분석 완료 | — | — | 구역 이어짐 질문 | 질문으로 넣을지 결정 전 |
 | Taste Skill | 최소 구역 수, 번호 금지 | 없음 | 미도입 | — | — | — | 정본과 충돌 |
 | Jakub 인터페이스 개선(make-interfaces-feel-better) | 제목 줄바꿈 | Unslop과 같은 구현 | 실제 AI 활용 검증 완료 | `prompts.mjs`의 제목 규칙 | #794 | — | 같은 방법을 두 출처가 공유 |
-| Jakub 인터페이스 개선 | 광학 정렬, 아이콘 굵기, 겹친 모서리, 묶음 간격 | 마감 판단 질문 | dev 병합 완료 | `craft.md` 마감 절 | #822 | 실제 AI 활용 검증 없음 | 정본 수치 기준 없음. 관찰된 문제 없음 |
+| Jakub 인터페이스 개선 | 광학 정렬, 아이콘 굵기, 겹친 모서리 | 마감 판단 질문 | dev 병합 완료 | `craft.md` 마감 절 | #822 | 실제 AI 활용 검증 없음 | 정본 수치 기준 없음. 관찰된 문제 없음. 묶음 간격 질문은 Jakub이 아니라 우리 정본(docs/02)과 겹치는 질문 |
 | Jakub 인터페이스 개선 | 복사 성공 표시 | 없음 | 미도입 | — | — | — | 이를 필요로 하는 문제가 관찰되지 않음 |
 | Jakub 인터페이스 개선 | 카드 그림자 | 없음 | 미도입 | — | — | — | 정본 충돌(떠 있는 것만 그림자, `docs/02`) |
 | Vercel Agent Skills | 나쁜 값으로 다시 재기 | 긴 값·빈 값으로 측정 | dev 병합 완료 | `scripts/design-agent/measure.mjs`, `content.mjs` | #794 | 값 칸이 있는 실제 AI 화면 검증 없음 | — |
@@ -208,7 +208,7 @@
 | Emil 모션 | 손동작 | 없음 | 보류 | — | — | 쓰는 화면이 생긴 뒤 | 지금 쓰는 화면 없음 |
 | Emil 모션 | 원문의 시간 값 | 없음 | 미도입 | — | — | — | 정본 `motion.md` §1.1과 충돌 |
 | UI/UX Pro Max | 검색 코드, 업종별 추천과 색 | 없음 | 미도입 | — | — | — | 제품 브랜드와 충돌하고 추천 근거 대부분이 비어 있음(내부 조사 기록) |
-| UI/UX Pro Max | 폼 오류가 나타나고 지워지는 시점 | 없음 | 보류 | — | — | 원 출처 정리 | 원 출처끼리 시점이 다름 |
+| UI/UX Pro Max | 폼 오류가 나타나고 지워지는 시점 | 없음 | 보류 | — | — | 우리 정본 결정 | 우리 정본에 제출 전 오류 규칙이 없어 결정 필요 |
 | UI/UX Pro Max | 오류 뒤 입력 유지 | 기존 정본 규칙이 담당 | 미도입 | — | — | — | 이 기술이 새로 준 것 없음 |
 | UI/UX Pro Max | 연구 자체 | 연구 기록(세부 기록 없음) | 연구·분석 완료 | — | — | — | — |
 | UIZZE | 원본 확인 전 | 없음 | 보류 | — | — | 원본 확인 | 원본이 맞는지 확인 전, 약관 일부 불명확 |
@@ -227,6 +227,9 @@
 5. `external-sources.md`가 822 이전 내용이라 Taste는 "반영한 것 없음", 고유성·차이는 "비교 시험 대기"로 남아 있음. Unslop 출처 표기 행의 단계는 "dev 병합 완료(제목 줄바꿈만). 고유성 질문은 미기록". deslop-ui 나머지 규칙도 `external-sources.md`에는 전부 보류로 적혀 있어 이 표(보류 13, 미도입 26)와 다릅니다.
 6. 공용 설치본 적용 전(Runtime 미도입).
 7. UIZZE 원본 확인 전.
+8. 원본 전문 Skill 복구 미구현. 지금 들어와 있는 것은 원본을 참고해 우리말로 다시 쓴 요약입니다(4.4절).
+9. 움직임 코드가 있어도 요청문에 언급이 없으면 시간 기준(motion §1.1)이 전달되지 않습니다.
+10. deslop-ui 규칙 28번에서 빠진 두 조건: 뼈대를 잇달아 바꾸지 않기, 빈 상태 번쩍임 금지.
 
 ### 4.3 그 밖의 기술
 
@@ -248,6 +251,23 @@
 | Apps in Toss Harness | 플랫폼 플러그인 | 없음 | 미도입 | — | — | — | 토스 플랫폼 의존 |
 | Apple·Toss 디자인 연구 | 품질 목표 문장 | 품질 목표 | main 병합 완료 | `docs/11` §8 | design-system 정본 | — | 색, 화면, 부품 복제 안 함. 원본 이미지 미보관 |
 | A2UI | AI가 화면을 조립 | 없음 | 보류 | — | — | — | 제품 기능이 아직 없음 |
+
+### 4.4 원본 보존과 통합 방식
+
+지금 들어와 있는 것은 원본을 참고해 우리말로 다시 쓴 요약입니다. 원본 전문 Skill을 도입한 것과 같지 않습니다.
+원본 복구는 계획 단계이며 구현되지 않았습니다.
+
+| 기술명 | 원본 버전 | 전문 역량 | 원본 보존 범위 | 변경 범위 | 통합 방식 | 실제 구현 경로 | 검증 상태 | 남은 업무 |
+|---|---|---|---|---|---|---|---|---|
+| Impeccable | a80f0468 · Apache 2.0(NOTICE 포함) | 지킬 것 전달, 고침별 판정, 고치는 순서, 덜 때 조건 | 원문 0자 | 우리말 요약과 판정 4단계 | KEEP: 지킬 것 전달, 고침별 판정 / RESTORE: layout, polish, distill, clarify, harden, craft-floor, finish-reviewer의 Verdict Pass 절 / ADAPT: 명령·하위 AI·저장 지시 무효화 / DEFER: critique 점수표, live·generate, 자동 검사기 | `skills/design/references/craft.md`, `scripts/design-agent/prompts.mjs` | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 원문 층 복구, 연결 층 구현, 성능 시험 |
+| Unslop | 7b01aa91 · CC BY 4.0(저작자 표시 필요) | 짧은 한국어 제목 줄바꿈, 만들기 전 방향, 바꿀 정도 판단, 본문 한글 줄바꿈 | 원문 0자 | 제목 줄바꿈 한 규칙만 요약 | KEEP: 짧은 제목 줄바꿈 / RESTORE: SKILL.md, cjk, signs / ADAPT: 사용자 대기·이미지 생성·스크립트 무효화 / DEFER: 영상, rtl, 그림 자료 | `scripts/design-agent/prompts.mjs`의 제목 규칙 | 실제 AI 활용 검증 완료(요약 규칙 기준). 원본과 비교한 성능 시험 NOT_RUN | 원문 복구, 본문 줄바꿈 규칙 결정 |
+| Jakub 인터페이스 개선(MIFB) | 9aa32c09 · MIT | 제목 줄바꿈, 모서리 조건·예외, 누르는 영역 유지, 저장 버튼 상태 | 원문 0자 | 마감 질문 요약 | KEEP: 제목 줄바꿈 / RESTORE: SKILL, surfaces, icons, typography, feedback, interactions, animations / ADAPT: 수치 우선순위 표 / DEFER: performance, review | `skills/design/references/craft.md` 마감 절 | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 원문 복구, 모서리 조건 보강 |
+| Taste Skill | 033b4aa6 · MIT | 위계 질문, 작업 중 상태에서 시작, 대기·오래됨·0 구분, 구역 주인공, 제목 흐름 | 원문 0자 | 위계 질문 요약 | KEEP: 위계 질문 / RESTORE: workspace, operations(업무 화면), compose의 방법·순서 절(소개 화면) / ADAPT: 스크립트·kit 속성 무효화 / DEFER: story, copy 계열, 그림·3D | `skills/design/references/craft.md` 위계 절 | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 원문 복구, 제목 흐름 질문 결정 |
+| Emil 모션 | 82d613b2 · MIT | 나쁜 값 측정, 빈도별 움직임 판단, 키보드 동작 금지, 도중 되돌리기 | 원문 0자 | 움직임 판단 질문 요약 | KEEP: 나쁜 값 측정 / RESTORE: emil-design-eng의 움직임 판단 절, interrupt-ui, break-ui+CATALOG / ADAPT: 첫 인사 절·브라우저 녹화 지시 무효화 / DEFER: animate, choreograph, 손동작 | `skills/design/references/craft.md` 움직임 절, `scripts/design-agent/measure.mjs` | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 원문 복구, 값 목록 |
+| Vercel 지침 | 434b7f91 · MIT | 확대·초점 기준, 이름 붙이기, 폼, 터치, 금지 목록 | 원문 0자 | 긴 값·0건 질문 요약 | KEEP: 확대·초점 기준 / RESTORE: command.md 전체 / ADAPT: 출력 형식 / DEFER: 성능·Hydration 적용 안 함 | `skills/design/references/craft.md` 마감 절, `scripts/design-agent/measure.mjs` | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 원문 복구 |
+| UI/UX Pro Max | 6ee57c6a · MIT | 실패 뒤 입력 유지, 오류를 띄우고 지우는 시점, 저장 안 한 변경 경고 | 원문 0자 | 기존 정본 규칙 연결 | KEEP: 실패 뒤 입력 유지(기존 정본 규칙) / RESTORE: quick-reference, ux-guidelines.csv(폼·피드백 행만 읽힘) / ADAPT: 검색 명령 무효화 / DEFER: 색·업종 추천 표, 검색 코드 | 구현 없음(정본 규칙만) | 구현 없음. 원본과 비교한 성능 시험 NOT_RUN | 폼 행 복구, 오류 시점은 우리 정본 결정 필요 |
+| UIZZE | 92951233 · 폴더별 MIT·Apache 2.0(줄 단위 확인 못 함) | 확인 중 | 원문 0자 | 없음 | DEFER 전체(원본 확인 전, 약관 일부 불명확) | 없음 | 구현 없음 | 원본 확인 |
+| deslop-ui | cf18a312 · 허가 없음 | 불러오는 화면을 실제 배치에 맞춤(motion §1.11) | 원문 0자(복사 허가 없음) | §1.11에 우리 문장으로 두 조건 보강(정본 변경 승인 필요) | 불가: 원문 복사 안 함 / ADAPT: §1.11 우리 문장 보강 / DEFER: 원문 전체 | `docs/rules/motion.md` §1.11, `scripts/design-agent/context.mjs` loading-layout | main 병합 완료(우리 문장). 원본과 비교 불가 | 원문 허가 확인, 정본 변경 승인 |
 
 ## 5. 제품별 적용 현황 (products.md에 없는 항목만)
 
@@ -275,7 +295,7 @@
 
 ### 6.1 차단 항목과 Owner 결정
 
-PR 상태는 이 절에만 적습니다(README와 다른 표는 이 절을 링크합니다).
+PR 상태의 기준은 이 절입니다. 다른 곳의 요약과 다르면 이 절이 맞습니다.
 
 - **승인 사례 변경 (설계 저장소 PR 137)**: 검수와 검사 통과. 병합은 Owner 승인 대기. 제품 반영이 아니라 제작 참고 자료입니다.
 - **제작 지식 연결 (oh-my-ai PR 822)**: dev 병합 완료(병합 커밋 166174c5). 공용 설치본에는 없음. 부분 수정 요청에는 적용되지 않습니다. 822 이후 실제 AI 실행은 0회입니다.
