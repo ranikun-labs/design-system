@@ -583,3 +583,31 @@ test('화면 끝의 하단 고정 메뉴 32px 버튼은 화면 안에서 재어 
   const r = measure('touch-bottom-menu', [tv('m375', 375)], { edit: noLabels });
   assert.deepEqual(touchSel(r), ['#menu-btn']);
 });
+
+// ---- 3차 검수 지적: 캡처가 원래 위치 장면인지, 실제 모서리 모양, 화면보다 큰 버튼 ----
+const POS = { id: 'pos', kind: 'text', text: '위' };
+const posView = (id, width, text) => ({ ...tv(id, width), expectTexts: [{ id: 'pos', kind: 'text', text }] });
+for (const [name, text] of [['touch-inner-smooth', '위 글'], ['touch-body-scroll', '위 글'], ['touch-inner-event', '위 글'], ['touch-scroll-text', '머리']]) {
+  test(`스크롤 시험 ${name}: 캡처와 글자 확인은 스크롤하기 전 원래 위치 장면이다`, () => {
+    const r = measure(name, [posView('m375', 375, text)], { edit: noLabels });
+    assert.match(r.result.views[0].visibleText, new RegExp(text), 'visibleText는 캡처와 같은 시점(원래 위치)이어야 한다');
+  });
+}
+void POS;
+
+test('둥근 모서리: 9999px 알약은 전체가 눌리면 통과, 위가 가려지면 알림', () => {
+  const r = measure('touch-radius', [tv('m375', 375)], { edit: noLabels });
+  assert.ok(!touchSel(r).includes('#pill'), JSON.stringify(touch(r).findings));
+  assert.ok(touchSel(r).includes('#pill-cut'), JSON.stringify(touch(r).findings));
+});
+
+test('둥근 모서리: 50% 원형 44px은 통과, 50% 원형 32px은 알림(비율 %는 상자 크기 기준)', () => {
+  const r = measure('touch-radius', [tv('m375', 375)], { edit: noLabels });
+  assert.ok(!touchSel(r).includes('#circle44'), JSON.stringify(touch(r).findings));
+  assert.ok(touchSel(r).includes('#circle32'), JSON.stringify(touch(r).findings));
+});
+
+test('화면보다 큰 버튼: 높이 1000px 카드와 0.3px 넘친 버튼은 보이는 부분이 판정선 이상이면 통과, 못 잰 것이 되지 않는다', () => {
+  const r = measure('touch-oversize', [tv('m375', 375)], { edit: noLabels });
+  assert.equal(touch(r).status, 'PASS', JSON.stringify(touch(r)));
+});

@@ -767,11 +767,28 @@ function collect(opts) {
       return !!top && (el.contains(top) || target.contains(top));
     };
     // 모서리 둥금(border-radius) 바깥인지: 상자 안이고 모서리 원 바깥이면 true
-    const radiusOf = (target) => { const cs = getComputedStyle(target); const r = (v) => (v.endsWith('px') ? parseFloat(v) : 0); return { tl: r(cs.borderTopLeftRadius), tr: r(cs.borderTopRightRadius), br: r(cs.borderBottomRightRadius), bl: r(cs.borderBottomLeftRadius) }; };
+    // 실제로 그려지는 모서리 반지름(px). %는 상자 가로·세로 기준, 한 변의 두 반지름 합이 변보다 길면 CSS처럼 모두 같은 비율로 줄인다(9999px 포함)
+    const radiusOf = (target, b) => {
+      const cs = getComputedStyle(target);
+      const W = b.width; const H = b.height;
+      const one = (v, base) => (v.endsWith('%') ? (parseFloat(v) / 100) * base : v.endsWith('px') ? parseFloat(v) : 0);
+      const corner = (name) => { const t = cs[name].trim().split(/\s+/); return { rx: one(t[0], W), ry: one(t[1] ?? t[0], H) }; };
+      const c = { tl: corner('borderTopLeftRadius'), tr: corner('borderTopRightRadius'), br: corner('borderBottomRightRadius'), bl: corner('borderBottomLeftRadius') };
+      const fit = (sum, len) => (sum > 0 ? len / sum : Infinity);
+      const f = Math.min(1, fit(c.tl.rx + c.tr.rx, W), fit(c.bl.rx + c.br.rx, W), fit(c.tl.ry + c.bl.ry, H), fit(c.tr.ry + c.br.ry, H));
+      for (const k of Object.keys(c)) { c[k].rx *= f; c[k].ry *= f; }
+      return c;
+    };
+    // 상자 안이어도 모서리 바깥(반지름 밖의 원 바깥)은 브라우저가 눌리지 않는 곳이다
     const outsideRadius = (b, rr, x, y) => {
       if (x < b.left || x > b.right || y < b.top || y > b.bottom) return false;
-      const corners = [[rr.tl, b.left + rr.tl, b.top + rr.tl, x < b.left + rr.tl && y < b.top + rr.tl], [rr.tr, b.right - rr.tr, b.top + rr.tr, x > b.right - rr.tr && y < b.top + rr.tr], [rr.br, b.right - rr.br, b.bottom - rr.br, x > b.right - rr.br && y > b.bottom - rr.br], [rr.bl, b.left + rr.bl, b.bottom - rr.bl, x < b.left + rr.bl && y > b.bottom - rr.bl]];
-      return corners.some(([r, cx, cy, inCorner]) => r > 0 && inCorner && Math.hypot(x - cx, y - cy) > r);
+      const corners = [
+        [rr.tl, b.left + rr.tl.rx, b.top + rr.tl.ry, x < b.left + rr.tl.rx && y < b.top + rr.tl.ry],
+        [rr.tr, b.right - rr.tr.rx, b.top + rr.tr.ry, x > b.right - rr.tr.rx && y < b.top + rr.tr.ry],
+        [rr.br, b.right - rr.br.rx, b.bottom - rr.br.ry, x > b.right - rr.br.rx && y > b.bottom - rr.br.ry],
+        [rr.bl, b.left + rr.bl.rx, b.bottom - rr.bl.ry, x < b.left + rr.bl.rx && y > b.bottom - rr.bl.ry],
+      ];
+      return corners.some(([r, cx, cy, inCorner]) => r.rx > 0 && r.ry > 0 && inCorner && ((x - cx) / r.rx) ** 2 + ((y - cy) / r.ry) ** 2 > 1);
     };
     // step 간격 격자에서 눌리는 점으로 만든 가장 큰 정사각형의 한 변(px)을 찾는다
     const squareOf = (el, target, step, b, rr) => {
@@ -801,13 +818,14 @@ function collect(opts) {
     const pressOf = (el, target) => {
       const b = target.getBoundingClientRect();
       const inView = b.left >= 0 && b.right <= vw && b.top >= 0 && b.bottom <= vh;
-      const rr = radiusOf(target);
+      const rr = radiusOf(target, b);
       let g = squareOf(el, target, TOUCH_STEP_COARSE, b, rr);
       if (g.side >= 18 && g.side < 48) g = squareOf(el, target, 1, b, rr);
       const m = Math.min(b.width, b.height);
       let side = g.side;
       if (g.hit && Math.abs(side - m) <= 1.5) side = m; // 확장 없이 상자 전부가 눌림: 실수 값
-      return { box: { w: b.width, h: b.height }, side, hit: g.hit, unknown: !inView };
+      // 화면 밖으로 걸친 상자는 보이는 부분에서 정사각형이 판정선 이상이면 통과로 판정한다. 못 정하면 못 잰 것이다
+      return { box: { w: b.width, h: b.height }, side, hit: g.hit, unknown: !inView && side < TOUCH_REC };
     };
     const touchTarget = (el) => {
       const target = /^(checkbox|radio)$/.test(el.type) ? el.closest('label') ?? el.labels?.[0] ?? el : el;
