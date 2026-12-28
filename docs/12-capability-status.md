@@ -175,8 +175,8 @@
 | 전달 장치 | 소개 화면 기준(motion §1.12~§1.14) 주입 | 미도입 | 실행기 고정 목록에 없음 |
 | 전달 장치 | 공용 설치본에서 실제 Runtime 적용 | 미도입 | 공용 설치본은 적용 전(디자인 실행기·Skill 없음) |
 | 지식 자체 | craft.md 7절 | dev 병합 완료 | `skills/design/references/craft.md`, PR #822 |
-| 지식 자체 | `docs/rules/motion.md` §1.11 | main 병합 완료 | design-system 커밋 4544050a, `docs/rules/CHANGELOG.md` (이전 자료의 PR 119 기록은 제목이 달라 커밋으로 확인) |
-| 지식 자체 | `docs/rules/motion.md` §1.12~§1.14 | main 병합 완료 | design-system main(PR 번호 UNKNOWN, 커밋으로 확인) |
+| 지식 자체 | `docs/rules/motion.md` §1.11 | main 병합 완료 | design-system PR #119(커밋 633129b, 4544050a), `docs/rules/CHANGELOG.md` |
+| 지식 자체 | `docs/rules/motion.md` §1.12~§1.14 | main 병합 완료 | design-system PR #121(병합 40d53058) |
 | 지식 자체 | `docs/rules/decoration.md`, `docs/02` §10.3, `docs/06` | main 병합 완료 | design-system main 정본 |
 | 실제 AI 활용 | 이전 버전 실행기 소규모 시험 4회 | 실제 AI 활용 검증 완료(줄바꿈 등 일부 항목). 효과 검증 완료 0건 | 내부 시험 기록, 공개 근거 없음 |
 
@@ -191,27 +191,27 @@
 | Unslop | 짧은 한국어 제목 줄 | `text-wrap: balance`를 짧은 제목에만 씀 | 실제 AI 활용 검증 완료 | `prompts.mjs` 46~47행 | #794 | 현재 설치본에는 없음 | — |
 | Unslop | 고유성 질문(제품다운 요소) | 판단 질문 | dev 병합 완료 | `craft.md` "공통 판단" | #822 | — | — |
 | Unslop | 고유 요소를 먼저 고르고 적는 절차 | 없음(시험용 글만 있음) | 연구·분석 완료 | — | — | 절차 구현 | 승인 시안(회색 면, 가는 테두리)과 충돌하는 요소 제외 |
-| Unslop | 출처 표기(CC BY 4.0) | 출처 기록 | dev 병합 완료 | `skills/design/references/external-sources.md` | 커밋 823e5438 | 822 이후 craft 절별 출처 연결 기록 없음 | — |
+| Unslop | 출처 표기(CC BY 4.0) | 출처 기록 | dev 병합 완료(제목 줄바꿈만). 고유성 질문은 미기록 | `skills/design/references/external-sources.md` | 커밋 823e5438 | craft 절별 출처 기록 없음 | — |
 | Taste Skill | 차이의 크기, 흐리게 봐도 구분 | 판단 질문 | dev 병합 완료 | `craft.md` "공통 판단" | #822 | — | — |
 | Taste Skill | 위계와 배치 | 판단 질문 | dev 병합 완료 | `craft.md` "위계와 배치·글자와 정보 밀도" | #822 | — | — |
-| Taste Skill | 제목만 읽어도 이어지는지 | 없음(시험용 글만 있음) | 연구·분석 완료 | — | — | 구역 이어짐 질문 | 원 출처 정리 대기 |
+| Taste Skill | 제목만 읽어도 이어지는지 | 없음(시험용 글만 있음) | 연구·분석 완료 | — | — | 구역 이어짐 질문 | 질문으로 넣을지 결정 전 |
 | Taste Skill | 최소 구역 수, 번호 금지 | 없음 | 미도입 | — | — | — | 정본과 충돌 |
 | Jakub 인터페이스 개선(make-interfaces-feel-better) | 제목 줄바꿈 | Unslop과 같은 구현 | 실제 AI 활용 검증 완료 | `prompts.mjs` 46~47행 | #794 | — | 같은 방법을 두 출처가 공유 |
 | Jakub 인터페이스 개선 | 광학 정렬, 아이콘 굵기, 겹친 모서리, 묶음 간격 | 마감 판단 질문 | dev 병합 완료 | `craft.md` 마감 절 | #822 | 광학 기준(수치)은 없음 | 정본 수치 기준 없음. 관찰된 문제 없음 |
-| Jakub 인터페이스 개선 | 복사 성공 표시 | 없음 | 미도입 | — | — | — | 이유 기록 없음(UNKNOWN) |
+| Jakub 인터페이스 개선 | 복사 성공 표시 | 없음 | 미도입 | — | — | — | 이를 필요로 하는 문제가 관찰되지 않음 |
 | Jakub 인터페이스 개선 | 카드 그림자 | 없음 | 미도입 | — | — | — | 정본 충돌(떠 있는 것만 그림자, `docs/02`) |
 | Vercel Agent Skills | 나쁜 값으로 다시 재기 | 긴 값·빈 값으로 측정 | dev 병합 완료 | `scripts/design-agent/measure.mjs`, `content.mjs` | #794 | 값 칸이 있는 실제 AI 화면 검증 없음 | — |
 | Vercel Agent Skills | 긴 이름, 0건, 저장 실패 질문 | 판단 질문 | dev 병합 완료 | `craft.md` "마감: 글자를 담는 상자와 불리한 내용" | #822 | — | — |
-| Vercel Agent Skills | 이름 없는 버튼, 라벨 없는 입력 코드 검사 | 없음 | 보류 | — | — | Owner 결정 후 | axe 도입 Owner 결정 대기 |
+| Vercel Agent Skills | 이름 없는 버튼, 라벨 없는 입력 코드 검사 | 없음 | 미도입 | — | — | — | axe 도입 결정 대기 |
 | Emil 모션 | 나쁜 값으로 다시 재기(Vercel과 같은 구현) | 같은 측정 | dev 병합 완료 | `measure.mjs`, `content.mjs` | #794 | — | 원 출처 UNKNOWN |
 | Emil 모션 | 움직임이 필요한지, 중간에 끊기, 자리 밀림 | 판단 질문(움직임이 있을 때만) | dev 병합 완료 | `craft.md` "움직임과 상태 전환" | #822 | — | — |
 | Emil 모션 | 손동작 | 없음 | 보류 | — | — | 쓰는 화면이 생긴 뒤 | 지금 쓰는 화면 없음 |
 | Emil 모션 | 원문의 시간 값 | 없음 | 미도입 | — | — | — | 정본 `motion.md` §1.1과 충돌 |
-| UI/UX Pro Max | 검색 코드, 업종별 추천과 색 | 없음 | 미도입 | — | — | — | 이유 기록 없음(UNKNOWN) |
+| UI/UX Pro Max | 검색 코드, 업종별 추천과 색 | 없음 | 미도입 | — | — | — | 제품 브랜드와 충돌하고 추천 근거 대부분이 비어 있음(내부 조사 기록) |
 | UI/UX Pro Max | 폼 오류가 나타나고 지워지는 시점 | 없음 | 보류 | — | — | 원 출처 정리 | 원 출처끼리 시점이 다름 |
 | UI/UX Pro Max | 오류 뒤 입력 유지 | 기존 정본 규칙이 담당 | 미도입 | — | — | — | 이 기술이 새로 준 것 없음 |
 | UI/UX Pro Max | 연구 자체 | 연구 기록(세부 기록 없음) | 연구·분석 완료 | — | — | — | — |
-| UIZZE | 원본 확인 전 | 없음 | UNKNOWN | — | — | 원본 확인 | 원본 확인 전 |
+| UIZZE | 원본 확인 전 | 없음 | 보류 | — | — | 원본 확인 | 원본이 맞는지 확인 전, 약관 일부 불명확 |
 | deslop-ui | 불러오는 화면을 실제 배치에 맞춤(규칙 28) | `motion.md` §1.11 | main 병합 완료 | `docs/rules/motion.md` §1.11 | design-system 4544050a, `CHANGELOG` | 제품 적용은 제품 확인 대기 | — |
 | deslop-ui | 위 규칙을 실행기에 전달 | 불러오는 상태가 있을 때 규칙 주입 | dev 병합 완료 | `context.mjs` `loading-layout` | #796 | 이 조건의 화면으로 실제 AI 검증 | — |
 | deslop-ui | 덜어 내기 질문 | 판단 질문 | dev 병합 완료 | `craft.md` "덜어 내기" | #822 | — | — |
@@ -224,24 +224,23 @@
 2. 승인 화면 그림 4장은 PR 137 미병합이라 실제 전달 0장.
 3. 제목 이어짐과 고유 요소 고르고 적는 절차는 미구현.
 4. 822 이후 실제 AI 실행 0회. 현재 버전 실제 AI 활용 검증 없음.
-5. 출처 문서(`external-sources.md`)에 822 이후 craft 절별 출처 연결 기록 없음.
+5. `external-sources.md`가 822 이전 내용이라 Taste는 "반영한 것 없음", 고유성·차이는 "비교 시험 대기"로 남아 있음. Unslop 출처 표기 행의 단계는 "dev 병합 완료(제목 줄바꿈만). 고유성 질문은 미기록".
 6. 공용 설치본 적용 전(Runtime 미도입).
 7. UIZZE 원본 확인 전.
-8. §1.11 출처 확인: 커밋 4544050a로 확인. 이전 자료의 PR 119 번호는 제목이 달라 근거로 쓰지 않음.
 
 ### 4.3 그 밖의 기술
 
 | 기술명 | 가져오기로 한 역량 | 실제 구현한 내용 | 현재 단계 | 구현 파일·Skill·Knowledge 경로 | 관련 PR | 남은 구현 | 미도입 이유 |
 |---|---|---|---|---|---|---|---|
-| Sticky Scrollytelling | 이야기 설계, 장면 전환, 콘텐츠 보존, 감소 모드 | 소개 화면 기준 §1.12~§1.14 | main 병합 완료 | `docs/rules/motion.md` §1.12~§1.14 | PR 121(참고 기록) | 실행기 주입 조건 | — |
-| Sticky Scrollytelling | 절차 | 움직임 판단 절차 | dev 병합 완료 | `skills/design/references/motion.md` | PR 744(저장소 확인 필요) | — | — |
+| Sticky Scrollytelling | 이야기 설계, 장면 전환, 콘텐츠 보존, 감소 모드 | 소개 화면 기준 §1.12~§1.14 | main 병합 완료 | `docs/rules/motion.md` §1.12~§1.14 | PR #121(병합 40d53058) | 실행기 주입 조건 | — |
+| Sticky Scrollytelling | 절차 | 움직임 판단 절차 | dev 병합 완료 | `skills/design/references/motion.md` | oh-my-ai PR #744(dev 병합 9846d9bb) | — | — |
 | Sticky Scrollytelling | 비교 시안 | 비공개 시안 2종 | 구현 완료·미병합 | 저장소 위치 UNKNOWN(비공개 보관) | — | 제품 적용 | 비공개 보관. 공개 근거 없음 |
 | Sticky Scrollytelling | 실행기 주입 | 없음 | 미도입 | — | — | 소개 화면 조건 판정 | 실행기 목록에 없음 |
 | Sticky Scrollytelling | 자동 동작 검증 | 없음 | 미도입 | — | — | 스크롤 동작 측정 | 실행기 측정 대상이 아님 |
-| 스크롤 연동 애니메이션 | 보조 효과(CSS 웹 표준) | 기준만 있음 | main 병합 완료 | `motion.md` §1.12, §1.14 | PR 121(참고 기록) | 구현 | 고정 화면과 관찰 기반으로 충분 |
-| 브랜드 그래픽·SVG | 필요성 먼저 묻기 제작 방법 | 제안 문서(비규범) | main 병합 완료 | `docs/proposals/2026-12-ds-v2/brand-graphics/` | PR 번호 UNKNOWN | — | — |
-| 브랜드 그래픽·SVG | 장식 규칙, 장식 승인 목록 | 규칙과 목록 | main 병합 완료 | `docs/rules/decoration.md`, `verification/decoration-assets.json` | PR 번호 UNKNOWN | 정본 판정 | 브랜드 그래픽 정본 판정 UNKNOWN |
-| 브랜드 그래픽·SVG | 이메일 SVG 그림 | 그림 9종 | main 병합 완료 | `preview/` | PR 번호 UNKNOWN | — | — |
+| 스크롤 연동 애니메이션 | 보조 효과(CSS 웹 표준) | 기준만 있음 | main 병합 완료 | `motion.md` §1.12, §1.14 | PR #121(병합 40d53058) | 구현 | 고정 화면과 관찰 기반으로 충분 |
+| 브랜드 그래픽·SVG | 필요성 먼저 묻기 제작 방법 | 제안 문서(비규범) | main 병합 완료 | `docs/proposals/2026-12-ds-v2/brand-graphics/` | PR #132 | — | — |
+| 브랜드 그래픽·SVG | 장식 규칙, 장식 승인 목록 | 규칙과 목록 | main 병합 완료 | `docs/rules/decoration.md`, `verification/decoration-assets.json` | PR #131, #133(커밋 68cef38, a1f91ac, ea9e9f8) | 정본 판정 | 브랜드 그래픽 정본 판정 UNKNOWN |
+| 브랜드 그래픽·SVG | 이메일 SVG 그림 | 그림 9종 | main 병합 완료 | `docs/proposals/2026-12-ds-v2/email/art/`(제안·비규범) | PR #84 | — | — |
 | 브랜드 그래픽·SVG | 이미지 생성 도구 | 없음 | 미도입 | — | — | — | 권리와 정본 판정 미확정 |
 | 3D | 실제 3D 도구 | 없음(SVG 입체감만) | 보류 | — | — | 필요한 화면이 생기면 | 필요한 화면 없음 |
 | HyperFrames | 영상 제작 | 없음 | 보류 | — | — | — | 쓰는 화면 없음 |
@@ -279,7 +278,7 @@
 PR 상태는 이 절에만 적습니다(README와 다른 표는 이 절을 링크합니다).
 
 - **승인 사례 변경 (설계 저장소 PR 137)**: 검수와 검사 통과. 병합은 Owner 승인 대기. 제품 반영이 아니라 제작 참고 자료입니다.
-- **제작 지식 연결 (oh-my-ai PR 822)**: dev 병합 완료. 공용 설치본에는 없음. 부분 수정 요청에는 적용되지 않습니다. 822 이후 실제 AI 실행은 0회입니다.
+- **제작 지식 연결 (oh-my-ai PR 822)**: dev 병합 완료(병합 커밋 166174c5). 공용 설치본에는 없음. 부분 수정 요청에는 적용되지 않습니다. 822 이후 실제 AI 실행은 0회입니다.
 - **누르는 크기 측정 수정 (설계 저장소 PR 139)**: 열림. 측정 도구의 오탐을 고치는 중입니다.
 - **공용 설치본**: 공용 설치본에는 아직 적용 전입니다. 설치본 교체 전까지 "병합됨"은 "쓸 수 있음"이 아닙니다.
 - **실제 AI 품질 검증**: 기존 승인 범위 확인 필요. 추가 실행은 승인 없이 하지 않습니다.
