@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 고정 막대: 아래 고정 막대 밑의 44px 버튼은 스크롤하면 눌린다(알림 없음). 위 고정 머리말 밑의 버튼은 끝까지 스크롤해도 가려진다(알림).
+     스크롤 영역 안의 44px 버튼은 스크롤해서 눌린다(알림 없음). -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>샘플 앱 시안</title>
+<style>
+  body { margin: 0; height: 1800px; position: relative; font: 14px/1.4 sans-serif; background: #f2f4f6; color: #191f28; }
+  button { position: absolute; padding: 0; border: 0; border-radius: 4px; background: #1d64d8; width: 44px; height: 44px; }
+  .top { position: fixed; top: 0; left: 0; right: 0; height: 100px; background: #fff; z-index: 10; }
+  .bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 120px; background: #fff; z-index: 10; }
+  .scroller { position: absolute; left: 200px; top: 300px; width: 120px; height: 200px; overflow: auto; background: #fff; }
+  .scroller button { position: absolute; left: 20px; top: 300px; }
+</style>
+</head>
+<body>
+<button id="top-under" style="left:20px; top:40px;" aria-label="머리말 밑"></button>
+<button id="bar-under" style="left:20px; top:700px;" aria-label="막대 밑"></button>
+<div class="top"></div>
+<div class="bottom"></div>
+<div class="scroller"><button id="inner" aria-label="안쪽 스크롤"></button></div>
+</body>
+</html>

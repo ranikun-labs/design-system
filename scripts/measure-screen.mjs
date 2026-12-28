@@ -18,7 +18,8 @@
 //
 // 검출하는 것(fail): 페이지 가로 넘침(overflow-x:hidden이 가린 것 포함), 말줄임 없이 잘린 글자·조작 요소,
 //   JS 오류, 요청한 상태 속성 미반영, 제품 이름 자리·문서 제목의 틀린 이름, 금지한 이름, 시안·가상 데이터 표시 누락.
-// 알리기만 하는 것(notice): 말줄임, 스크롤 영역, 이름 자리 없음, 허용 목록 밖의 색, 정렬 축 차이, 겹침, 대비, 44px 미만 조작 요소,
+// 알리기만 하는 것(notice): 말줄임, 스크롤 영역, 이름 자리 없음, 허용 목록 밖의 색, 정렬 축 차이, 겹침, 대비,
+//   실제로 눌리는 크기가 24px 미만(WCAG 2.5.8 AA)이나 44px 미만(자체 권장)인 조작 요소(보이는 크기와 눌리는 크기를 함께 적는다),
 //   줄 사이에서 갈라진 날짜·시각(date-wrap),
 //   expectTexts 중 보이지 않는 것(expected-text). 없다는 사실만 말하고, 일부러 바꿨는지 빠뜨렸는지는 판정하지 않는다.
 //   정렬·겹침·색은 의도한 디자인일 수 있어 판정하지 않는다.
@@ -533,12 +534,6 @@ function collect(opts) {
     if (pairs.has(key)) continue; pairs.add(key);
     add('overlap', q.el, `${selectorOf(p.el)}와 ${px(w)}×${px(h)}px 겹침`, q.el.textContent || q.el.value || q.el.placeholder);
   }
-  for (const { el } of controls) {
-    if (S(el).display === 'inline') continue; // 문장 속 링크
-    const target = /^(checkbox|radio)$/.test(el.type) ? el.closest('label') ?? el.labels?.[0] ?? el : el;
-    const b = target.getBoundingClientRect();
-    if (b.width < 43.5 || b.height < 43.5) add('touch-target', el, `${px(b.width)}×${px(b.height)}px (기준 44px)`, el.textContent || el.value || el.getAttribute('aria-label') || '');
-  }
 
   // ---- 있어야 할 문구와 조작 ----
   let visibleText;
@@ -748,6 +743,83 @@ function collect(opts) {
         detail: `날짜·시각이 ${rows.length}줄로 갈라짐: ${lines.join(' / ')}${unavoidable ? `(한 줄에 ${neededPx}px가 필요한데 쓸 수 있는 폭이 ${roomPx}px라 피할 수 없음)` : ''}`,
       });
     }
+  }
+
+  // ---- 실제로 눌리는 크기 (touch-target) ----
+  // 보이는 상자 주변을 2px 간격으로 찍어 elementFromPoint가 이 조작 요소(체크칸이면 라벨)를 가리키는 점만 센다.
+  // 확장 영역(::after 등)으로 눌리는 곳은 세고, 이웃·덮개가 가린 곳은 뺀다. 가장자리는 1px 간격으로 다시 좁힌다(정수 픽셀).
+  // 판정선: 권장 44px(WCAG AAA 2.5.5 수준 자체 기준), 필수 24px(WCAG 2.5.8 AA). 기준을 완화하지 않는다.
+  // 화면 안이어도 고정 막대에 가렸거나 스크롤 영역 안에 있으면, 가운데로 스크롤해 한 번 더 재고 더 큰 쪽을 쓴다.
+  // 측정 뒤 모든 스크롤 위치(창과 안쪽 스크롤 영역)를 원래대로 되돌린다.
+  const TOUCH_STEP = 2;
+  const TOUCH_PAD = 22; // 44px보다 작은 축만 바깥을 본다. 축마다 최대 22px이면 44px 판정에 충분하다
+  const TOUCH_AA = 23.5; // WCAG 2.5.8 (AA) 24px, 측정 오차를 반 픽셀 둔 판정선
+  const TOUCH_REC = 43.5; // 자체 권장 44px, 측정 오차를 반 픽셀 둔 판정선
+  const scrollers = [...body.querySelectorAll('*')].filter((el) => el.scrollTop || el.scrollLeft || el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)
+    .map((el) => [el, el.scrollTop, el.scrollLeft]);
+  const windowScroll = [window.scrollX, window.scrollY];
+  const probe = (target, el, x, y) => {
+    if (x < 0 || y < 0 || x >= vw || y >= vh) return false;
+    const top = document.elementFromPoint(x, y);
+    return !!top && (el.contains(top) || target.contains(top));
+  };
+  // 눌리는 범위를 한 번 잰다. 격자 간격 2px로 찾고, 가장자리 바깥 0.5px 단위로 한 번 더 좁힌다.
+  const measurePress = (el, target) => {
+    const b = target.getBoundingClientRect();
+    const padX = b.width < TOUCH_REC ? TOUCH_PAD : 0;
+    const padY = b.height < TOUCH_REC ? TOUCH_PAD : 0;
+    let minX = Infinity; let maxX = -Infinity; let minY = Infinity; let maxY = -Infinity; let outside = 0;
+    for (let y = b.top - padY + TOUCH_STEP / 2; y < b.bottom + padY; y += TOUCH_STEP) {
+      for (let x = b.left - padX + TOUCH_STEP / 2; x < b.right + padX; x += TOUCH_STEP) {
+        if (x < 0 || y < 0 || x >= vw || y >= vh) { outside++; continue; }
+        if (!probe(target, el, x, y)) continue;
+        minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+      }
+    }
+    const hit = maxX !== -Infinity;
+    const inView = b.left >= 0 && b.right <= vw && b.top >= 0 && b.bottom <= vh;
+    if (!hit) return { box: { w: b.width, h: b.height }, eff: { w: 0, h: 0 }, hit, unknown: !inView, inView };
+    // 가장자리 좁히기: elementFromPoint는 좌표를 정수 픽셀로 반올림하므로 1px 단위로 바깥쪽부터 보고 처음 눌리는 점을 쓴다
+    const cy = (minY + maxY) / 2; const cx = (minX + maxX) / 2;
+    let left = minX; let right = maxX; let top = minY; let bottom = maxY;
+    for (const d of [2, 1]) if (probe(target, el, minX - d, cy)) { left = minX - d; break; }
+    for (const d of [2, 1]) if (probe(target, el, maxX + d, cy)) { right = maxX + d; break; }
+    for (const d of [2, 1]) if (probe(target, el, cx, minY - d)) { top = minY - d; break; }
+    for (const d of [2, 1]) if (probe(target, el, cx, maxY + d)) { bottom = maxY + d; break; }
+    const edge = outside > 0 && (minX <= TOUCH_STEP || minY <= TOUCH_STEP || maxX >= vw - TOUCH_STEP || maxY >= vh - TOUCH_STEP);
+    return { box: { w: b.width, h: b.height }, eff: { w: right - left + 1, h: bottom - top + 1 }, hit, unknown: !inView || edge, inView };
+  };
+  const minSide = (t) => Math.min(t.eff.w, t.eff.h);
+  const touchTarget = (el) => {
+    const target = /^(checkbox|radio)$/.test(el.type) ? el.closest('label') ?? el.labels?.[0] ?? el : el;
+    const first = measurePress(el, target);
+    if (minSide(first) >= TOUCH_REC && first.inView) return first;
+    // 작거나 가려졌으면 가운데로 스크롤해 다시 잰다. 화면 끝이라 못 움직이면 그 결과를 그대로 쓴다
+    target.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+    const second = measurePress(el, target);
+    return !second.unknown && (first.unknown || minSide(second) > minSide(first)) ? second : first;
+  };
+  const cannotMeasure = [];
+  for (const { el } of controls) {
+    if (S(el).display === 'inline') continue; // 문장 속 링크
+    const t = touchTarget(el);
+    const label = el.textContent || el.value || el.getAttribute('aria-label') || '';
+    if (t.unknown) { cannotMeasure.push(selectorOf(el)); continue; }
+    const shown = `보이는 ${px(t.box.w)}×${px(t.box.h)}px`;
+    const pressed = `눌리는 ${(Math.round(t.eff.w * 10) / 10)}×${(Math.round(t.eff.h * 10) / 10)}px`;
+    if (t.eff.w < TOUCH_AA || t.eff.h < TOUCH_AA) {
+      add('touch-target', el, `${t.hit ? pressed : '눌리는 곳 없음(다른 요소가 덮음)'}, ${shown} — WCAG 2.5.8 AA 24px 미만`, label);
+    } else if (t.eff.w < TOUCH_REC || t.eff.h < TOUCH_REC) {
+      add('touch-target', el, `${pressed}, ${shown} — 권장 44px 미만(AA 24px은 통과)`, label);
+    }
+  }
+  // 스크롤 위치를 모두 원래대로 되돌린다
+  for (const [el, top, left] of scrollers) { el.scrollTop = top; el.scrollLeft = left; }
+  window.scrollTo({ top: windowScroll[1], left: windowScroll[0], behavior: 'instant' });
+  if (cannotMeasure.length) {
+    const msg = `화면 가장자리에 걸려 눌리는 크기를 다 재지 못한 조작 요소 ${cannotMeasure.length}개: ${cannotMeasure.slice(0, 3).join(', ')}`;
+    // 지적이 이미 있으면 FAIL로 남기고 못 잰 수를 적는다. 지적이 없으면 통과가 아니라 NOT_RUN이다
+    if (found['touch-target']?.length) reasons['touch-target'] = msg; else notRun['touch-target'] = msg;
   }
 
   const opaque = all.filter((el) => /^(IFRAME|OBJECT|EMBED)$/.test(el.tagName) || el.shadowRoot);

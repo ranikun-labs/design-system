@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- 화면 맨 위에 붙은 20px 버튼: 위쪽 확장을 화면 밖에서 재지 못하므로 통과가 아니라 NOT_RUN이어야 한다 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>샘플 앱 시안</title>
+<style>
+  body { margin: 0; height: 900px; position: relative; font: 14px/1.4 sans-serif; background: #f2f4f6; color: #191f28; }
+  button { position: absolute; padding: 0; border: 0; border-radius: 4px; background: #1d64d8; }
+</style>
+</head>
+<body>
+<button id="top20" style="left:20px; top:0px; width:20px; height:20px;" aria-label="맨 위 20"></button>
+<button id="low-tiny" style="left:20px; top:200px; width:20px; height:20px;" aria-label="작은 20"></button>
+</body>
+</html>

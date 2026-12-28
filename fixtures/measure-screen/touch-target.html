@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- 실제로 눌리는 크기: 확장 영역이 있는 36px은 통과, 확장 없는 32px은 권장 미달, 20px은 AA 미달,
+     이웃에 가려진 확장 영역, 덮개에 가려진 36px, 화면 아래쪽의 32px과 확장 있는 36px -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>샘플 앱 시안</title>
+<style>
+  body { margin: 0; height: 1800px; position: relative; font: 14px/1.4 sans-serif; background: #f2f4f6; color: #191f28; }
+  button { position: absolute; padding: 0; border: 0; border-radius: 4px; background: #1d64d8; }
+  .ext::after { content: ""; position: absolute; inset: -4px; }
+  .cover { position: absolute; background: #fff; z-index: 5; }
+</style>
+</head>
+<body>
+<button id="ext36" class="ext" style="left:20px; top:20px; width:36px; height:36px;" aria-label="확장 36"></button>
+<button id="plain32" style="left:100px; top:20px; width:32px; height:32px;" aria-label="확장 없음 32"></button>
+<button id="tiny20" style="left:160px; top:20px; width:20px; height:20px;" aria-label="작은 20"></button>
+<button id="blocked20" class="blocked" style="left:20px; top:120px; width:20px; height:20px;" aria-label="가려진 확장"></button>
+<style>#blocked20::after { content: ""; position: absolute; left: 100%; top: 0; width: 30px; height: 20px; }</style>
+<div class="cover" style="left:40px; top:110px; width:40px; height:40px;"></div>
+<button id="covered36" style="left:20px; top:220px; width:36px; height:36px;" aria-label="덮인 36"></button>
+<div class="cover" style="left:20px; top:220px; width:36px; height:36px; z-index:6; opacity:0.01;"></div>
+<button id="h43" style="left:200px; top:20px; width:43px; height:43px;" aria-label="43"></button>
+<button id="h44" style="left:200px; top:100px; width:44px; height:44px;" aria-label="44"></button>
+<button id="low32" style="left:20px; top:1500px; width:32px; height:32px;" aria-label="아래 32"></button>
+<button id="low-ext36" class="ext" style="left:100px; top:1600px; width:36px; height:36px;" aria-label="아래 확장 36"></button>
+</body>
+</html>
