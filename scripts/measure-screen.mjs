@@ -35,6 +35,11 @@
 //   action은 조작 요소의 이름 전체가 같아야 한다(앞뒤 기호는 무시). 보이는 조작 요소라면 숨긴 이름(aria-label, 낭독기 전용 글자, alt, SVG title)도 인정한다. 이름에 개수 등이 붙으면 {{이름}}으로 적는다.
 //   요청한 화면에는 visibleText(보이는 글자, 최대 2만 자, 넘으면 visibleTextTruncated: true)와
 //   visibleActions(보이는 조작의 이름, 입력한 값 제외, 최대 300개, 넘으면 visibleActionsTruncated: true)를 함께 남긴다.
+//   visibleLinks(보이는 링크마다 { name, href }. 이름이 여럿이면 각각 한 줄, 이름이 없으면 name ""; href는 속성 원문, 없으면 null.
+//   a[href]·svg a의 xlink:href·role=link를 본다. 최대 300줄, 넘으면 visibleLinksTruncated: true).
+//   visibleTitle(보이는 h1의 글자, h1이 없으면 문서 순서에서 앞선 보이는 제목(h2~h6, role=heading), 없으면 null).
+//   보이는 h1이 둘 이상이면 visibleTitles에 모두 남긴다(최대 10개, 넘으면 visibleTitlesTruncated: true).
+//   제목은 보이는 글자가 있어야 센다. "보이는"은 위 검사들과 같은 기준이며 열린 대화상자에 가려진 요소는 가리는 것으로 판정하지 않는다.
 //   놓칠 수 있음: 짧은 문구가 더 긴 다른 문장 안에 있거나 반대 뜻의 문장 안에 있어도 있음으로 본다.
 // date-wrap: 한 덩어리로 읽는 날짜·시각(요일, 오전·오후, ~ 범위, 영어 표기 포함)이 글자 상자 기준으로 두 줄 이상에 놓이면 알린다.
 //   같은 글줄이나 가로 flex의 한 줄 안에서만 잇는다. 각자 블록, 표의 칸, 세로 flex, grid, <br>로 나눈 것은 의도한 배치로 본다.
@@ -55,6 +60,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const MAX_FINDINGS = 20;
 const MAX_VISIBLE_TEXT = 20_000;
 const MAX_VISIBLE_ACTIONS = 300;
+const MAX_VISIBLE_LINKS = 300;
+const MAX_VISIBLE_TITLES = 10;
 const STEP_TIMEOUT_MS = 20_000;
 const PARALLEL_VIEWS = 4;
 const FIRST_SETTLE = { min: 2000, quiet: 300, max: 5000 }; // 늦게 그려지는 화면을 기다린다
@@ -536,6 +543,9 @@ function collect(opts) {
   // ---- 있어야 할 문구와 조작 ----
   let visibleText;
   let visibleActions;
+  let visibleLinks;
+  let visibleTitle;
+  let visibleTitles;
   if (opts.expectTexts?.length) {
     const inked = (el) => { const cs = S(el); return parseFloat(cs.fontSize) >= 1 && (!clear(cs.webkitTextFillColor) || cs.webkitBackgroundClip === 'text'); };
     const onScreen = (el, rect) => {
@@ -649,6 +659,20 @@ function collect(opts) {
       .filter((el) => usable.some((c) => c.el === el) || [...(el.labels ?? [])].some((l) => labelText(l).trim()));
     const actionNames = actions.map(names);
     visibleActions = [...new Set(actionNames.flat().map((n) => tidy(n).replace(/\s+/g, ' ').trim()).filter(Boolean))];
+    // 보이는 링크와 제목. 판정은 위 조작 요소와 같다(hidden 아님, 가로세로 1px 초과, 화면 안에서 잘리지 않음)
+    const seenHere = (el) => { const b = el.getBoundingClientRect(); const rect = { l: b.left, r: b.right, t: b.top, b: b.bottom }; return rect.r - rect.l > 1 && onScreen(el, rect); };
+    const plain = (s) => tidy(s).replace(/\s+/g, ' ').trim();
+    const XLINK = 'http://www.w3.org/1999/xlink';
+    visibleLinks = all.filter((el) => el.matches('a[href], a[*|href], [role="link"]') && seenHere(el)).flatMap((el) => {
+      const href = el.getAttribute('href') ?? el.getAttributeNS(XLINK, 'href');
+      const labels = [...new Set(names(el).map(plain).filter(Boolean))];
+      return (labels.length ? labels : ['']).map((name) => ({ name, href }));
+    });
+    const titled = (el) => ({ el, text: plain(gather(el, seenText)) });
+    const h1s = all.filter((el) => el.matches('h1') && seenHere(el)).map(titled).filter((h) => h.text);
+    const headings = all.filter((el) => el.matches('h2, h3, h4, h5, h6, [role="heading"]') && seenHere(el)).map(titled).filter((h) => h.text);
+    visibleTitle = h1s.length ? h1s[0].text : (headings[0]?.text ?? null);
+    if (h1s.length >= 2) visibleTitles = h1s.map((h) => h.text);
     for (const { id, kind, text } of opts.expectTexts) {
       if (kind === 'text' ? has(page, text) : actionNames.some((list) => list.some((n) => isName(n, text)))) continue;
       const detail = has(page, text) ? '글자는 보이지만 같은 이름의 조작 요소가 없음'
@@ -727,7 +751,7 @@ function collect(opts) {
   }
 
   const opaque = all.filter((el) => /^(IFRAME|OBJECT|EMBED)$/.test(el.tagName) || el.shadowRoot);
-  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf), domText, visibleText, visibleActions, fullHeight: root.scrollHeight };
+  return { found, reasons, notRun, measured: { elements: all.length, textElements: texts.length }, opaque: opaque.map(selectorOf), domText, visibleText, visibleActions, visibleLinks, visibleTitle, visibleTitles, fullHeight: root.scrollHeight };
 }
 
 // ---- 실행 ----
@@ -781,12 +805,15 @@ function mergeRuns(runs) {
   return { ...runs.at(-1), found, reasons: Object.assign({}, ...runs.map((x) => x.reasons)), notRun: Object.assign({}, ...runs.map((x) => x.notRun)), opaque: [...new Set(runs.flatMap((x) => x.opaque))] };
 }
 
-function seenFields({ visibleText, visibleActions }) {
+function seenFields({ visibleText, visibleActions, visibleLinks, visibleTitle, visibleTitles }) {
   if (visibleText === undefined) return {};
   const chars = [...visibleText];
   return {
     visibleText: chars.slice(0, MAX_VISIBLE_TEXT).join(''), ...(chars.length > MAX_VISIBLE_TEXT ? { visibleTextTruncated: true } : {}),
     visibleActions: visibleActions.slice(0, MAX_VISIBLE_ACTIONS), ...(visibleActions.length > MAX_VISIBLE_ACTIONS ? { visibleActionsTruncated: true } : {}),
+    visibleLinks: visibleLinks.slice(0, MAX_VISIBLE_LINKS), ...(visibleLinks.length > MAX_VISIBLE_LINKS ? { visibleLinksTruncated: true } : {}),
+    visibleTitle,
+    ...(visibleTitles ? { visibleTitles: visibleTitles.slice(0, MAX_VISIBLE_TITLES), ...(visibleTitles.length > MAX_VISIBLE_TITLES ? { visibleTitlesTruncated: true } : {}) } : {}),
   };
 }
 
