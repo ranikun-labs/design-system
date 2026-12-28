@@ -324,6 +324,7 @@ flowchart LR
 
 - 아래 등록용 관리 파일을 뺀 모든 파일은 v1.0.0 원본 ZIP의 구조와 내용을 그대로 옮긴 것입니다. v1.1 이후 바뀐 원본 파일은 `CHANGELOG.md`에 적었습니다.
 - 등록용 관리 파일(원본 밖): `README.md`, `products.md`, `docs/12-capability-status.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`
+- v1.0.0 원본 ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
 - 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet`. 목록은 `MANIFEST.sha256`의 234줄입니다.
 - v1.0.0 원격 태그 푸시는 아직 막혀 있어, 원본 검증과 분리해 따로 추적합니다.
 - 원본 문서 4곳에 있던 외부 게시본(캔버스) 링크는 공개 전환을 위해 "비공개 정본 참조"로 바꿨습니다. 이전 값은 Git 이력에 있습니다. 그 게시본의 공유 범위는 Owner 결정이며, 넓히려면 Owner 승인이 필요합니다.
