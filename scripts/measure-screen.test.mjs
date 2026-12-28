@@ -342,6 +342,93 @@ test('visibleActions: 보이는 조작의 이름만 중복 없이 남기고 입�
   assert.equal(m.checks.find((c) => c.id === 'expected-text').status, 'PASS');
 });
 
+// 보이는 링크와 제목. 판정은 조작 요소와 같은 기준이다(숨김·1px·화면 밖 제외).
+const seenOf = (body, script = '', css = '') => measure(`seen-${++seq}`, [expecting([['있음', '있음']])], { file: screen(`seen-${seq}`, body, script, css) }).result.views[0];
+const SR = '.sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); }';
+const SEEN_KEYS = ['visibleActions', 'visibleLinks', 'visibleText', 'visibleTitle'];
+
+test('visibleLinks: 보이는 링크의 이름과 href 원문을 남긴다(같은 이름 둘, 다른 목적지도 각각)', () => {
+  const v = seenOf('<a href="/records/1">기록 상세</a><a href="./rel.html?x=1&amp;y=2">원문 보존</a><a href="/archive">홈</a><a href="/home">홈</a>');
+  assert.deepEqual(v.visibleLinks, [
+    { name: '기록 상세', href: '/records/1' }, { name: '원문 보존', href: './rel.html?x=1&y=2' },
+    { name: '홈', href: '/archive' }, { name: '홈', href: '/home' },
+  ]);
+  assert.ok(!('visibleLinksTruncated' in v));
+});
+
+test('visibleLinks: href가 없는 role=link는 href null로 남기고, href 없는 a 태그는 링크로 세지 않는다', () => {
+  const v = seenOf('<a role="link">카드 제목</a><span role="link" tabindex="0">칩</span><a name="anchor">그냥 앵커</a>');
+  assert.deepEqual(v.visibleLinks, [{ name: '카드 제목', href: null }, { name: '칩', href: null }]);
+});
+
+test('visibleLinks: 숨긴 링크, 화면 낭독기 전용 링크, 닫힌 대화상자 안의 링크는 뺀다', () => {
+  const v = seenOf(`<a href="/hidden1" style="display:none">숨긴 링크</a><a href="/sr" class="sr">낭독기 전용</a><div hidden><a href="/in-hidden">hidden 안</a></div>
+    <dialog><a href="/dlg">닫힌 대화상자</a></dialog><a href="/shown">보이는 링크</a>`, '', SR);
+  assert.deepEqual(v.visibleLinks, [{ name: '보이는 링크', href: '/shown' }]);
+});
+
+test('visibleLinks: 이미지 이름 링크는 alt를 이름으로, 이름 없는 링크는 빈 이름으로 남긴다', () => {
+  const gif = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  const v = seenOf(`<a href="/home"><img src="${gif}" width="24" height="24" alt="홈 화면"></a><a href="/nameless"><svg width="20" height="20"><circle cx="10" cy="10" r="5"/></svg></a>`);
+  assert.deepEqual(v.visibleLinks, [{ name: '홈 화면', href: '/home' }, { name: '', href: '/nameless' }]);
+});
+
+test('visibleLinks: 이름이 여럿이면 각각 한 줄이고, svg a는 xlink:href를 href로 남긴다', () => {
+  const v = seenOf('<a href="/close" aria-label="닫기">×</a><svg width="40" height="40"><a xlink:href="/svg-target" aria-label="SVG 링크"><circle cx="20" cy="20" r="10"/></a></svg>');
+  assert.deepEqual(v.visibleLinks, [{ name: '×', href: '/close' }, { name: '닫기', href: '/close' }, { name: 'SVG 링크', href: '/svg-target' }]);
+});
+
+test('visibleLinks: 스크립트로 그린 링크도 측정 시점에 보이면 남긴다', () => {
+  const v = seenOf('<div id="app"></div>', 'setTimeout(() => { document.getElementById("app").innerHTML = \'<a href="/loaded">더 보기</a>\'; }, 800);');
+  assert.deepEqual(v.visibleLinks, [{ name: '더 보기', href: '/loaded' }]);
+});
+
+test('visibleLinks: 300개를 넘으면 앞의 300줄만 남기고 잘렸다고 표시한다', () => {
+  const v = seenOf(Array.from({ length: 310 }, (_, i) => `<a href="/n/${i}">링크 ${i}</a>`).join(''));
+  assert.equal(v.visibleLinks.length, 300); assert.equal(v.visibleLinksTruncated, true);
+  assert.deepEqual(v.visibleLinks[299], { name: '링크 299', href: '/n/299' });
+});
+
+test('visibleTitle: h1이 있으면 그 글자, 보이는 h1이 하나면 visibleTitles는 없다', () => {
+  const v = seenOf('<h1>기록 목록</h1><h2>부제</h2>');
+  assert.equal(v.visibleTitle, '기록 목록'); assert.ok(!('visibleTitles' in v));
+});
+
+test('visibleTitle: h1이 없으면 문서 순서에서 앞선 보이는 제목(role=heading 포함), 없으면 null', () => {
+  assert.equal(seenOf('<div role="heading" aria-level="2">역할 제목</div><h2>뒤의 제목</h2>').visibleTitle, '역할 제목');
+  assert.equal(seenOf('<p>본문</p><h4>네 번째 제목</h4>').visibleTitle, '네 번째 제목');
+  const none = seenOf('<p>제목이 없는 화면</p>');
+  assert.equal(none.visibleTitle, null); assert.ok(!('visibleTitles' in none));
+});
+
+test('visibleTitles: 보이는 h1이 둘이면 모두 남기고, 열 개를 넘으면 자르고 표시한다', () => {
+  const v = seenOf('<h1>첫째 제목</h1><p>본문</p><h1>둘째 제목</h1>');
+  assert.equal(v.visibleTitle, '첫째 제목'); assert.deepEqual(v.visibleTitles, ['첫째 제목', '둘째 제목']); assert.ok(!('visibleTitlesTruncated' in v));
+  const many = seenOf(Array.from({ length: 12 }, (_, i) => `<h1>제목 ${i}</h1>`).join(''));
+  assert.equal(many.visibleTitles.length, 10); assert.equal(many.visibleTitlesTruncated, true);
+});
+
+test('visibleTitle: 숨긴 h1, 화면 낭독기 전용 h1, 글자 없는 h1은 제목으로 세지 않는다', () => {
+  const v = seenOf('<h1 style="display:none">숨긴 제목</h1><h1 class="sr">낭독기 전용 제목</h1><h1></h1><h3>보이는 부제</h3>', '', SR);
+  assert.equal(v.visibleTitle, '보이는 부제'); assert.ok(!('visibleTitles' in v));
+});
+
+test('visibleTitle: 스크립트로 그린 h1도 측정 시점에 보이면 남긴다', () => {
+  const v = seenOf('<div id="app"></div>', 'setTimeout(() => { document.getElementById("app").innerHTML = "<h1>불러온 기록</h1>"; }, 800);');
+  assert.equal(v.visibleTitle, '불러온 기록');
+});
+
+test('visibleLinks·visibleTitle은 있어야 할 문구를 요청한 화면에만 있고, 이전 필드는 그대로다', () => {
+  const body = '<h1>기록</h1><a href="/r">상세</a><button type="button">저장</button><p>본문 글</p>';
+  const withText = seenOf(body);
+  assert.deepEqual(Object.keys(withText).filter((k) => SEEN_KEYS.includes(k) || k.startsWith('visible')).sort(), ['visibleActions', 'visibleLinks', 'visibleText', 'visibleTitle']);
+  assert.deepEqual(withText.visibleActions, ['상세', '저장']);
+  assert.equal(withText.visibleText.includes('본문 글'), true);
+  const plain = measure('seen-plain', [view('m375', 375)], { file: screen(`seen-plain-${++seq}`, body) }).result.views[0];
+  assert.deepEqual(Object.keys(plain).filter((k) => k.startsWith('visible')), []);
+  assert.deepEqual(plain.checks.map((c) => c.id), withText.checks.map((c) => c.id));
+});
+
 test('모두 있으면 PASS, 요청하지 않으면 SKIPPED이고 visibleText도 없다', () => {
   const r = measure('defect-color', [expecting([['버튼', '계속하기', 'action'], ['제목', '기록']]), view('plain', 375), view('empty', 375, { expectTexts: [] })]);
   assert.equal(check(r, 'expected-text', 'm375').status, 'PASS');
