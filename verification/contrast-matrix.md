@@ -42,6 +42,11 @@ Known candidate gaps (verification/contrast-exceptions.json) keep the true ratio
 | `focus` on `surface.card` | 3:1 | 5.43 PASS | 5.70 PASS | 5.27 PASS | 6.89 PASS | 5.42 PASS | 6.37 PASS |
 | `focus` on `brand.subtle` | 3:1 | 4.74 PASS | 4.80 PASS | 4.46 PASS | 5.91 PASS | 4.55 PASS | 5.68 PASS |
 | `brand.strong` on `surface.card` | 3:1 | 5.43 PASS | 5.70 PASS | 5.27 PASS | 6.89 PASS | 5.42 PASS | 6.37 PASS |
+| `text.strong` on `bg.work` | 4.5:1 | 16.56 PASS | 17.15 PASS | 16.56 PASS | 17.15 PASS | 16.56 PASS | 17.15 PASS |
+| `text.body` on `bg.work` | 4.5:1 | 11.00 PASS | 12.92 PASS | 11.00 PASS | 12.92 PASS | 11.00 PASS | 12.92 PASS |
+| `text.secondary` on `bg.work` | 4.5:1 | 7.11 PASS | 9.85 PASS | 7.11 PASS | 9.85 PASS | 7.11 PASS | 9.85 PASS |
+| `text.tertiary` on `bg.work` | 4.5:1 | 5.84 PASS | 7.30 PASS | 5.84 PASS | 7.30 PASS | 5.84 PASS | 7.30 PASS |
+| `focus` on `bg.work` | 3:1 | 5.43 PASS | 6.37 PASS | 5.27 PASS | 7.70 PASS | 5.42 PASS | 7.12 PASS |
 
 ## Resolved hex per combo
 | token | finance/light/comfortable | finance/dark/comfortable | carelog-b/light/compact | carelog-b/dark/compact | carelog-a/light/compact (cmp) | carelog-a/dark/compact (cmp) |
