@@ -46,6 +46,10 @@ Known candidate gaps (verification/contrast-exceptions.json) keep the true ratio
 | `text.body` on `bg.work` | 4.5:1 | 11.00 PASS | 12.92 PASS | 11.00 PASS | 12.92 PASS | 11.00 PASS | 12.92 PASS |
 | `text.secondary` on `bg.work` | 4.5:1 | 7.11 PASS | 9.85 PASS | 7.11 PASS | 9.85 PASS | 7.11 PASS | 9.85 PASS |
 | `text.tertiary` on `bg.work` | 4.5:1 | 5.84 PASS | 7.30 PASS | 5.84 PASS | 7.30 PASS | 5.84 PASS | 7.30 PASS |
+| `brand.deep` on `bg.work` | 4.5:1 | 7.55 PASS | 10.42 PASS | 7.43 PASS | 12.43 PASS | 7.24 PASS | 11.86 PASS |
+| `brand.strong` on `bg.work` | 4.5:1 | 5.43 PASS | 6.37 PASS | 5.27 PASS | 7.70 PASS | 5.42 PASS | 7.12 PASS |
+| `status.danger.fg` on `bg.work` | 4.5:1 | 5.77 PASS | 8.39 PASS | 5.77 PASS | 8.39 PASS | 5.77 PASS | 8.39 PASS |
+| `line.control` on `bg.work` | 3:1 | 3.86 PASS | 5.33 PASS | 3.86 PASS | 5.33 PASS | 3.86 PASS | 5.33 PASS |
 | `focus` on `bg.work` | 3:1 | 5.43 PASS | 6.37 PASS | 5.27 PASS | 7.70 PASS | 5.42 PASS | 7.12 PASS |
 
 ## Resolved hex per combo

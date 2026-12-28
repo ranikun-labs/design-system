@@ -117,9 +117,9 @@ export function generate({ product, mode, density, tokensDir = join(ROOT, 'token
   const sha8 = hash.digest('hex').slice(0, 8);
   const R = (n) => resolveValue(map.get(n).value, map);
   const hexOf = (n) => { const v = R(n); if (!(v && v.hex)) fail(`${n} 가 색이 아니다`); return v.hex; };
-  // 대비 검사(§7.3-b): on-strong 4.5, focus 3.0(비텍스트, page·card·brand.subtle 위)
+  // 대비 검사(§7.3-b): on-strong 4.5, focus 3.0(비텍스트, page·work·card·brand.subtle 위)
   const checks = [['color.brand.on-strong', 'color.brand.strong', 4.5]]
-    .concat(['color.bg.page', 'color.surface.card', 'color.brand.subtle'].map((b) => ['color.focus', b, 3.0]));
+    .concat(['color.bg.page', 'color.bg.work', 'color.surface.card', 'color.brand.subtle'].map((b) => ['color.focus', b, 3.0]));
   for (const [fg, bg, min] of checks) {
     const r = contrast(hexOf(fg), hexOf(bg));
     if (r < min) fail(`대비 미달: ${fg} on ${bg} = ${r.toFixed(2)}:1 (최소 ${min}:1)`);
