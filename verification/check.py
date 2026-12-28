@@ -551,6 +551,9 @@ CONTRAST_PAIRS += [
     ('focus', 'brand.subtle', NONTEXT, 'non-text'),
     ('brand.strong', 'surface.card', NONTEXT, 'non-text'),
 ]
+# 작업 바탕(color.bg.work)은 글과 focus 대비만 확인한다. 구분선·테두리는 장식이 아니라 흰 바탕에서 별도 판단한다(docs/02 §3).
+CONTRAST_PAIRS += [(t, 'bg.work', TEXT, 'text') for t in ['text.strong', 'text.body', 'text.secondary', 'text.tertiary']]
+CONTRAST_PAIRS += [('focus', 'bg.work', NONTEXT, 'non-text')]
 
 
 def color_of(resolved, short):
@@ -1014,8 +1017,8 @@ def _value_fingerprint(path):
 # v1.0.0 동결 기준선 대조에서 "v1.1 추가분"으로 뺄 수 있는 경로. 코드에 고정한다(baseline JSON으로 넓힐 수 없다).
 V1_1_ALLOWED_STRIP = {
     'tokens/foundation.tokens.json': ('motion', 'palette.gray-dark.350'),
-    'tokens/semantic.light.tokens.json': ('color.decor.sheet.back', 'color.decor.sheet.mid', 'color.decor.sheet.front'),
-    'tokens/semantic.dark.tokens.json': ('color.decor.sheet.back', 'color.decor.sheet.mid', 'color.decor.sheet.front'),
+    'tokens/semantic.light.tokens.json': ('color.decor.sheet.back', 'color.decor.sheet.mid', 'color.decor.sheet.front', 'color.bg.work'),
+    'tokens/semantic.dark.tokens.json': ('color.decor.sheet.back', 'color.decor.sheet.mid', 'color.decor.sheet.front', 'color.bg.work'),
 }
 
 

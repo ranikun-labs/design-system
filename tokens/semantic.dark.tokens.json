@@ -6,6 +6,10 @@
    "page": {
     "$value": "{palette.gray-dark.0}",
     "$description": "Page background behind cards."
+   },
+   "work": {
+    "$value": "{palette.gray-dark.0}",
+    "$description": "Work surface for settings, function and document screens: white in light, neutral black in dark. No card on it; group with space and dividers, or use inset for a face. Do not use for decoration."
    }
   },
   "surface": {

@@ -1,4 +1,4 @@
-/* foundation: v1.1.8 · theme: carelog@d60465ef
+/* foundation: v1.1.9 · theme: carelog@5ffbbd6a
  * product=carelog mode=light density=compact
  * 생성물: scripts/theme-gen.mjs 가 유일한 쓰기 주체. 손으로 고치지 않는다. */
 [data-product="carelog"][data-mode="light"] {
@@ -45,6 +45,7 @@
   --motion-duration-long: 280ms;
   /* semantic + brand */
   --color-bg-page: #f2f4f6;
+  --color-bg-work: #ffffff;
   --color-surface-card: #ffffff;
   --color-surface-inset: #f2f4f6;
   --color-surface-control: #e9ecef;
