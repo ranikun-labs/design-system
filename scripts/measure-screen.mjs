@@ -15,6 +15,8 @@
 // status: PASS | FAIL | NOT_RUN | SKIPPED(설정이 요구하지 않음). level: fail(불합격 사유) | notice(알림).
 //   notice의 FAIL은 "살펴볼 것이 있음"이라는 뜻이고 종료 코드에 영향이 없다.
 //   summary.fail·notice·notRun은 (view × 검사) 수다. 건수는 각 검사의 findings, 20건을 넘으면 total에 있다.
+//   summary.skipped·skippedChecks: 설정이 요구하지 않아 안 한 검사의 수와 [{view, id, reason}] 목록. 불합격·종료 코드에 들어가지 않는다.
+//   summary.notRunChecks: 못 잰 검사([{view, id, reason}]). 측정 실패로 못 잰 화면은 reason이 "측정 실패:"로 시작한다.
 //
 // 검출하는 것(fail): 페이지 가로 넘침(overflow-x:hidden이 가린 것 포함), 말줄임 없이 잘린 글자·조작 요소,
 //   JS 오류, 요청한 상태 속성 미반영, 제품 이름 자리·문서 제목의 틀린 이름, 금지한 이름, 시안·가상 데이터 표시 누락.
@@ -1042,15 +1044,22 @@ async function main(argv) {
   const blockedRequests = measured.flatMap((m) => m.blocked);
   if (sha256(readFileSync(cfg.file)) !== inputSha256) die('재는 동안 파일이 바뀌었다. 결과를 남기지 않는다');
   const count = (test) => views.flatMap((v) => v.checks).filter(test).length;
+  const listChecks = (status) => views.flatMap((v) => v.checks.filter((c) => c.status === status).map((c) => ({ view: v.id, id: c.id, reason: c.reason ?? '' })));
   const summary = {
     fail: count((c) => c.level === 'fail' && c.status === 'FAIL'),
     notice: count((c) => c.level === 'notice' && c.status === 'FAIL'),
     notRun: count((c) => c.status === 'NOT_RUN'),
+    skipped: count((c) => c.status === 'SKIPPED'),
+    skippedChecks: listChecks('SKIPPED'),
+    notRunChecks: listChecks('NOT_RUN'),
   };
   const result = { schema: 1, tool: 'measure-screen', toolVersion: '1', toolSha256: sha256(readFileSync(join(HERE, 'measure-screen.mjs'))), browser: `chromium ${version}`, inputSha256, configSha256: sha256(configBytes), blockedRequests, views, summary };
   writeFileSync(`${target}.tmp`, `${JSON.stringify(result, null, 1)}\n`);
   renameSync(`${target}.tmp`, target);
   console.log(`measure-screen: 화면 ${views.length}개, 불합격 ${summary.fail}, 알림 ${summary.notice}, 못 잰 검사 ${summary.notRun}`);
+  console.log(`건너뜀(설정이 요구하지 않음) ${summary.skipped}건`);
+  for (const s of summary.skippedChecks) console.log(`  건너뜀 ${s.view}:${s.id} — ${s.reason}`);
+  for (const s of summary.notRunChecks) console.log(`  못 잰 검사 ${s.view}:${s.id} — ${s.reason}`);
   return summary.notRun ? 2 : summary.fail ? 1 : 0;
 }
 

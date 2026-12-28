@@ -31,7 +31,7 @@ function measure(name, views, { file = join(FIXTURES, `${name}.html`), env, edit
   writeFileSync(config, JSON.stringify(cfg));
   const r = spawnSync(process.execPath, [TOOL, '--config', config, '--out', out], { encoding: 'utf8', env: { ...process.env, ...env } });
   const path = join(out, 'result.json');
-  return { status: r.status, stderr: r.stderr, out, config, result: existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null };
+  return { status: r.status, stdout: r.stdout, stderr: r.stderr, out, config, result: existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : null };
 }
 const check = (r, id, viewId) => (viewId ? r.result.views.find((v) => v.id === viewId) : r.result.views[0]).checks.find((c) => c.id === id);
 const failed = (r, level) => r.result.views.flatMap((v) => v.checks.filter((c) => c.level === level && c.status === 'FAIL').map((c) => `${v.id}:${c.id}(${c.total ?? c.findings.length})`));
@@ -610,4 +610,43 @@ test('둥근 모서리: 50% 원형 44px은 통과, 50% 원형 32px은 알림(비
 test('화면보다 큰 버튼: 높이 1000px 카드와 0.3px 넘친 버튼은 보이는 부분이 판정선 이상이면 통과, 못 잰 것이 되지 않는다', () => {
   const r = measure('touch-oversize', [tv('m375', 375)], { edit: noLabels });
   assert.equal(touch(r).status, 'PASS', JSON.stringify(touch(r)));
+});
+
+// ---- 건너뛴 검사 요약: 요구 안 함(SKIPPED)과 못 잰 것(NOT_RUN)을 이름·이유와 함께 보인다. 건너뜀은 불합격이 아니다 ----
+const skippedNames = (r) => r.result.summary.skippedChecks.map((s) => `${s.view}:${s.id}`);
+const notRunNames = (r) => r.result.summary.notRunChecks.map((s) => `${s.view}:${s.id}`);
+
+test('건너뜀 0건: 설정이 모두 요구하면 skipped 0과 빈 목록, 종료 0', () => {
+  const r = measure('normal-form', [expecting([['제목', '로그인']])]);
+  assert.equal(r.result.summary.skipped, 0);
+  assert.deepEqual(r.result.summary.skippedChecks, []);
+  assert.deepEqual(r.result.summary.notRunChecks, []);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /건너뜀\(설정이 요구하지 않음\) 0건/);
+});
+
+test('건너뜀 여러 건: 이름·이유가 목록과 출력에 나오고, 건너뛴 것은 불합격·종료 코드를 바꾸지 않는다', () => {
+  const r = measure('normal-form', [view('a', 375, { expectTexts: [] })], { edit: (cfg) => { cfg.requireLabels = { mockup: false, sampleData: false }; cfg.name = { expected: [], forbidden: [] }; } });
+  const names = skippedNames(r);
+  for (const id of ['product-name', 'product-name-missing', 'mockup-label', 'sample-data-label', 'expected-text']) assert.ok(names.includes(`a:${id}`), `${id} 누락: ${names}`);
+  assert.equal(r.result.summary.skipped, names.length);
+  assert.equal(r.result.summary.skipped, r.result.views.flatMap((v) => v.checks).filter((c) => c.status === 'SKIPPED').length);
+  const item = r.result.summary.skippedChecks.find((s) => s.id === 'expected-text');
+  assert.equal(item.reason, '확인할 문구가 설정에 없음');
+  assert.equal(r.result.summary.fail, 0);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /건너뜀\(설정이 요구하지 않음\) \d+건/);
+  assert.match(r.stdout, /a:product-name .*제품 이름이 설정에 없음/);
+});
+
+test('요구 안 함과 못 잰 것을 구분: 못 잰 검사는 notRunChecks에 이유와 함께, 건너뜀과 섞이지 않는다', () => {
+  const r = measure('unmeasurable-empty', [expecting([['a', '내용']])]);
+  const skipped = skippedNames(r); const notRun = notRunNames(r);
+  assert.ok(notRun.includes('m375:text-clipped'), notRun.join(' '));
+  assert.equal(r.result.summary.notRun, notRun.length);
+  const nr = r.result.summary.notRunChecks.find((s) => s.id === 'text-clipped');
+  assert.match(nr.reason, /글자가 0개/);
+  for (const n of notRun) assert.ok(!skipped.includes(n), `${n}가 건너뜀과 겹침`);
+  assert.equal(r.status, 2);
+  assert.match(r.stdout, /못 잰 검사 .*m375:text-clipped/);
 });
