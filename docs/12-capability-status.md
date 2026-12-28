@@ -57,7 +57,7 @@
 |---|---|---|---|---|---|---|
 | 요청 접수 | 지침 | oh-my-ai `skills/design/SKILL.md` | AI 판단 | 지침만 | — | 병합 완료 |
 | 자료 확인 | 실행기 명령 | `cli.mjs run`, `context.mjs` | 수동 호출 | 실패 시 차단 | BLOCKED(종료 5). 화면이 설정에 없으면 `screen_missing` | dev 병합 완료 |
-| 규칙 주입 | 코드 | `context.mjs` 규칙 목록 | 자동(조건부) | 코드가 실행 | 정본 절이 없으면 NOT_RUN 기록 후 계속 | dev 병합 완료 |
+| 규칙 주입 | 코드 | `context.mjs` 규칙 목록 | 자동(조건부) | 코드가 실행 | 재설계의 필수 규칙 9개는 빠지거나 비면 BLOCKED. 그 밖의 조건부 규칙은 NOT_RUN 기록 후 계속 | dev 병합 완료 |
 | 제작 | AI 1회 | `design-steps.mjs` | 자동 | 결과 형식 검사 | 형식 오류 1회 재시도, 권한 거부는 BLOCKED | 병합 완료 |
 | 측정·자동 검사 | 도구·코드 | `measure-screen.mjs`(고정 커밋), `measure.mjs` | 자동 | 미실행은 차단, FAIL은 기록 후 계속 | 미실행이면 INCOMPLETE | 병합 완료 |
 | AI 평가 | AI 1회 | `prompts.mjs` 6개 판정, 고침별 판정(fixed·partial·unfixed) | 자동 | AI 판단(사람 평가 아님) | 답 형식 오류 1회 재시도 | 병합 완료 |
@@ -95,7 +95,9 @@
 | 감소 모드, 움직임 금지 | `docs/rules/motion.md` §1.2, §1.3 | 움직임 코드가 있거나 요청문에 움직임 언급이 있을 때 |
 | 시간과 이징 | `docs/rules/motion.md` §1.1 | 요청문에 움직임 언급이 있을 때 |
 | 숫자·금액·날짜 표기 | `docs/04` §3 | 숫자 칸이 있거나 요청문에 숫자 표기 언급이 있을 때 |
+| 필수 디자인 규칙 9개 | `docs/02` §6·§7·§10.3·§10.5, `docs/06` H1·A1·C1·D2·T1 | 새 화면·재설계일 때. 부분 수정에는 넣지 않음 |
 
+- 필수 규칙 중 작업 바탕 행(`docs/02` §4)은 있으면 싣고, 정본에 없으면 기록만 남기고 계속합니다.
 - 제작 뒤에 생긴 움직임은 평가 직전에 움직임 기준을 추가로 넣습니다(`addLateMotionRules`).
 - `ux-writing.md`(문구 규칙)는 이 고정 목록에 없습니다. 실행기는 문구 규칙 전체를 넣지 않습니다.
 - 소개 화면 규칙(`motion.md` §1.12~§1.14)은 목록에 없어 실행기에 들어가지 않습니다.
@@ -162,7 +164,7 @@
 
 상태 말은 아래 13개만 씁니다: 제안만 완료 / 연구·분석 완료 / 설계 완료 / 구현 중 / 구현 완료·미병합 / dev 병합 완료 / main 병합 완료 / 실제 Runtime 적용 완료 / 실제 AI 활용 검증 완료 / 효과 검증 완료 / 미도입 / 보류 / UNKNOWN.
 
-외부 디자인 Skill은 설치하지 않았습니다. 원본을 참고해 우리말로 다시 쓴 요약만 규칙과 실행기에 들어왔습니다. 확인 기준은 oh-my-ai `origin/dev`(166174c5)와 design-system `main`입니다.
+외부 디자인 Skill은 설치하지 않았습니다. 원본을 참고해 우리말로 다시 쓴 요약만 규칙과 실행기에 들어왔습니다. 확인 기준은 oh-my-ai 병합 커밋 166174c5(PR 822)와 design-system `main`입니다. 필수 디자인 규칙 목록(`context.mjs`의 REQUIRED_RULES)만 PR 857 병합 커밋 b8fb9a81에서 다시 확인했습니다. 나머지 절은 다시 확인하지 않았습니다.
 
 ### 4.0 전달 장치(실행기)와 지식 자체를 나눠 봅니다
 
@@ -271,7 +273,7 @@ KEEP: 우리 것 유지 · RESTORE: 원본 그대로 쓰는 항목(보관 여부
 | Taste Skill | 033b4aa6 · MIT | 있음: 위계 질문, 차이의 크기 질문 / 빠짐: 작업 중 상태에서 시작, 대기·오래됨·0 구분, 구역 주인공, 제목 흐름 | 보관 3개(compose·workspace·operations)와 LICENSE. 실행 지침 원문 0자 | 위계 질문과 차이의 크기 질문 요약 | KEEP: 위계 질문 / RESTORE: workspace, operations(업무 화면), compose(소개 화면)(보관됨) / ADAPT: 스크립트·kit 속성 무효화 / DEFER: story, copy 계열, 그림·3D | `skills/design/references/craft.md` 위계 절, "공통 판단" | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 제목 흐름 질문 결정. 공용 설치본 적용, 기능 켜기, 실제 전달 확인(6.1절), 성능 시험(NOT_RUN) |
 | Emil 모션 | 82d613b2 · MIT | 있음: 나쁜 값 측정, 되풀이 행동·도중 되돌리기·자리 밀림 질문(요약) / 빠짐: 빈도별 구체 기준, 키보드 동작 금지, 도중 되돌리기의 구체 절차, 값 목록 | 보관 2개(emil-design-eng SKILL·interrupt-ui SKILL)와 LICENSE. 보류 2개(break-ui SKILL·CATALOG)는 미보관. 실행 지침 원문 0자 | 움직임 판단 질문 요약 | KEEP: 나쁜 값 측정 / RESTORE: emil-design-eng, interrupt-ui(보관됨), break-ui SKILL·CATALOG(미보관) / ADAPT: 첫 인사 절·브라우저 녹화 지시 무효화 / DEFER: animate, choreograph, 손동작 | `skills/design/references/craft.md` 움직임 절, `scripts/design-agent/measure.mjs`, `scripts/design-agent/content.mjs` | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | break-ui SKILL·CATALOG 보관 판단, 값 목록 결정. 공용 설치본 적용, 기능 켜기, 실제 전달 확인(6.1절), 성능 시험(NOT_RUN) |
 | Vercel 지침 | web-interface-guidelines 434b7f91 · MIT | 있음: 나쁜 값으로 다시 재기와 글자 확대(측정), 긴 값·0건·저장 실패 질문(요약), 초점 표시(요청문 지침, 측정 없음) / 빠짐: 이름 붙이기, 폼, 터치, 금지 목록 | 보관 1개(command.md)와 LICENSE. 실행 지침 원문 0자 | 긴 값·0건·저장 실패 질문 요약 | KEEP: 나쁜 값으로 다시 재기, 확대·초점 기준 / RESTORE: command.md 전체(보관됨) / ADAPT: 출력 형식 / DEFER: 성능·Hydration 적용 안 함 | `skills/design/references/craft.md` 마감 절, `scripts/design-agent/measure.mjs`, `scripts/design-agent/content.mjs`, `scripts/design-agent/prompts.mjs` | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 공용 설치본 적용, 기능 켜기, 실제 전달 확인(6.1절), 성능 시험(NOT_RUN) |
-| UI/UX Pro Max | 6ee57c6a · MIT | 있음: 없음(실패 뒤 입력 유지는 기존 정본 규칙) / 빠짐: 폼 오류를 띄우고 지우는 시점과 예외, 저장 안 한 변경 경고, 폼·피드백 행 | 보관 1개(ux-guidelines.csv)와 LICENSE. 보류 1개(quick-reference.md)는 미보관. 실행 지침 원문 0자 | 기존 정본 규칙 연결 | KEEP: 실패 뒤 입력 유지(기존 정본 규칙) / RESTORE: ux-guidelines.csv(보관됨, 폼·피드백 행만 읽힘), quick-reference(미보관) / ADAPT: 검색 명령 무효화 / DEFER: 색·업종 추천 표, 검색 코드 | 요약 규칙 구현 없음. 원문 전달 연결은 dev 병합(기본 꺼짐): `scripts/design-agent/external.mjs`, `skills/design/references/external-selection.json` | 요약 규칙 구현 없음. 원문 전달 연결은 dev 병합(기본 꺼짐). 원본과 비교한 성능 시험 NOT_RUN | quick-reference 보관 판단, 폼 행 사용 결정, 오류 시점은 우리 정본 결정 필요. 공용 설치본 적용, 기능 켜기, 실제 전달 확인(6.1절) |
+| UI/UX Pro Max | 6ee57c6a · MIT | 있음: 없음(실패 뒤 입력 유지는 기존 정본 규칙) / 빠짐: 폼 오류를 띄우고 지우는 시점과 예외, 저장 안 한 변경 경고, 폼·피드백 행 | 보관 1개(ux-guidelines.csv)와 LICENSE. 보류 1개(quick-reference.md)는 미보관. 실행 지침 원문 0자 | 기존 정본 규칙 연결 | KEEP: 실패 뒤 입력 유지(기존 정본 규칙) / RESTORE: ux-guidelines.csv(보관됨, 폼·피드백 행만 읽힘), quick-reference(미보관) / ADAPT: 검색 명령 무효화 / DEFER: 색·업종 추천 표, 검색 코드 | 요약 규칙 구현 없음. 원문 전달 연결은 6.1절 | 요약 규칙 구현 없음. 원본과 비교한 성능 시험 NOT_RUN | quick-reference 보관 판단, 기능을 켤 때 폼 자료를 그대로 쓸지 결정, 오류 시점은 우리 정본 결정 필요. 공용 설치본 적용, 기능 켜기, 실제 전달 확인(6.1절) |
 | UIZZE | 92951233 · 폴더별 MIT·Apache 2.0(줄 단위 확인 못 함) | 원문을 줄 단위로 확인하지 못함(UNKNOWN) | 보관 0개(보류, 원본 확인 전). 실행 지침 원문 0자 | 없음 | DEFER 전체(원본 확인 전, 약관 일부 불명확) | 없음 | 구현 없음 | 원본 확인 |
 | deslop-ui | cf18a312 · 허가 없음(옛 버전, 보관 안 함) / 새 버전 0215c2b · MIT(oh-my-ai dev에 원문과 LICENSE 보관, 보관은 사용 승인이 아님) | 있음: 불러오는 화면 배치 정본 규칙 1개와 판단 질문, 덜어 내기 질문(요약) / 빠짐: 뼈대를 잇달아 바꾸지 않기, 빈 상태 번쩍임 금지 | 새 버전 원문은 oh-my-ai dev에 보관(PR 846). 실행 지침에 들어간 원문 0자 | 1개 규칙을 우리 문장으로 다시 씀(두 조건 빠짐) | 옛 버전 원문 복사 불가 / ADAPT: §1.11 우리 문장 재작성 / 새 버전: 보관만, 채택·전달 안 함 | `docs/rules/motion.md` §1.11, `scripts/design-agent/context.mjs` loading-layout, `skills/design/references/craft.md` "덜어 내기" | §1.11 규칙은 main 병합 완료(우리 문장). 실행기 전달과 덜어 내기 질문은 dev 병합 완료, 실제 AI 활용 검증 없음. 새 버전 원본과 비교한 시험 NOT_RUN | 새 MIT 버전 보관 확인됨. 실제 전달·실행은 꺼짐. 두 조건 보강(정본 변경 승인 필요) |
 
@@ -307,9 +309,9 @@ PR 상태의 기준은 이 절입니다. 다른 곳의 요약과 다르면 이 �
 - **제작 지식 연결 (oh-my-ai PR 822)**: dev 병합 완료(병합 커밋 166174c5). 공용 설치본에는 없음. 부분 수정 요청에는 적용되지 않습니다. 822 이후 실제 AI 실행은 0회입니다.
 - **누르는 크기 측정 수정 (설계 저장소 PR 139)**: main 병합 완료. 측정 도구의 오탐을 고쳤습니다.
 - **외부 원문 보관 (oh-my-ai PR 834·838·846)**: 공통 계약(834)과 고른 원문 파일 보관(838, 846) 모두 dev 병합 완료. 공용 설치본에는 미적용.
-- **시험용 실행 완료 표시 (oh-my-ai PR 855, merge f4525e1a)**: dev 병합 완료. 구현됨: 가짜 AI 실행은 "시험용 실행: 완료로 세지 않음"으로 나오고 완료 종료 코드를 내지 않음. 공용 설치본 미적용. 효과 미검증: 사람이 화면을 보고 확인한 결과 없음(NOT_RUN).
-- **필수 디자인 규칙 9개 전달 (oh-my-ai PR 857, merge b8fb9a81)**: dev 병합 완료. 구현됨: 필수 규칙 9개를 재설계 제작·평가 요청문에 원문 그대로 전달. 공용 설치본 미적용. 효과 미검증: 실제 AI로 확인하지 않음(NOT_RUN). 한계: 입력이 상한에 가까운 화면은 AI 호출 전에 멈출 수 있음(시험용 화면 요청문 +5,377자).
-- **원문 전달 연결 (oh-my-ai PR 851)**: dev 병합 완료(병합 커밋 a61c5730). 기본 꺼짐, 공용 설치본 미적용. 실제 AI 실행 0회라 실제 전달 기록 없음(NOT_RUN).
+- **시험용 실행 완료 표시 (oh-my-ai PR 855, merge f4525e1a)**: dev 병합 완료. 구현됨: 가짜 AI 실행은 "시험용 실행: 완료로 세지 않음"으로 나오고 완료 종료 코드를 내지 않음. 공용 설치본 미적용. 효과 미검증: 현재 버전의 실제 AI 실행으로 확인하지 않음(NOT_RUN). 사람이 화면을 보고 확인한 결과도 없음.
+- **필수 디자인 규칙 9개 전달 (oh-my-ai PR 857, merge b8fb9a81)**: dev 병합 완료. 구현됨: 필수 규칙 9개를 재설계 제작·평가 요청문에 원문 그대로 전달. 하나라도 빠지거나 본문이 비면 AI 호출 전에 멈춘다. 공용 설치본 미적용. 효과 미검증: 실제 AI로 확인하지 않음(NOT_RUN). 한계: 입력이 상한에 가까운 화면은 AI 호출 전에 멈출 수 있음(시험용 화면 요청문 +5,377자).
+- **원문 전달 연결 (oh-my-ai PR 851)**: dev 병합 완료(병합 커밋 a61c5730). 기본 꺼짐, 공용 설치본 미적용. 실제 AI 실행 0회라 실제 전달 기록 없음(NOT_RUN). 구현 파일: `scripts/design-agent/external.mjs`, `skills/design/references/external-selection.json`(oh-my-ai dev에서 확인).
 - **디자인 요청 진입·직접 제작 절차·설치 목록 (oh-my-ai PR 847)**: dev 병합 완료. 공용 설치본에는 미적용.
 - **흰 작업 바탕 토큰 (설계 저장소 PR 140)**: main 병합 완료. v1.2.0 판에 포함(`CHANGELOG.md`).
 - **건너뛴 검사 표시 (설계 저장소 PR 141)**: main 병합 완료. 측정 요약에 건너뜀과 못 잰 검사를 이름·이유와 함께 보여 줍니다(판정은 그대로).
