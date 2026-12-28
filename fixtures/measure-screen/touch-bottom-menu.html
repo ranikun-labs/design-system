@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- 화면 맨 아래 고정 메뉴의 32px 버튼: 스크롤이 끝까지 가도 화면 안에서 재어 알려야 한다 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>샘플 앱 시안</title>
+<style>
+  body { margin: 0; height: 1500px; position: relative; font: 14px/1.4 sans-serif; background: #f2f4f6; color: #191f28; }
+  .menu { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #fff; }
+  .menu button { position: absolute; left: 20px; top: 12px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: #1d64d8; }
+</style>
+</head>
+<body>
+<p>본문</p>
+<nav class="menu"><button id="menu-btn" aria-label="메뉴"></button></nav>
+</body>
+</html>
