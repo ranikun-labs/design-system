@@ -14,6 +14,7 @@
 html{font-size:16px}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 h1,p{margin:0;padding:0}
+[hidden]{display:none!important}
 button,a{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .top{display:flex;align-items:center;max-width:1120px;margin:auto;padding:8px 32px;min-height:52px;font-weight:700}
@@ -26,6 +27,8 @@ h1{font-size:1.5rem;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 h1:focus{outline:none}
 .lead{color:var(--muted);text-wrap:balance;max-width:28em}
 .acts{display:grid;gap:8px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;font-size:.9375rem}
+.links a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 20px;border:1px solid transparent;border-radius:999px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;white-space:normal}
 .main{background:var(--accent);color:var(--on-accent)}
 @media(max-width:480px){.top{padding:0 20px;min-height:44px}main{padding:0}.panel{min-height:calc(100dvh - 44px);align-content:start;border-radius:24px 24px 0 0;padding:40px 20px 24px}}
@@ -49,7 +52,7 @@ h1:focus{outline:none}
 </form></details>
 <div class="top">Dev AI</div>
 <main>
-<section class="panel" aria-labelledby="t">
+<section class="panel" id="live" aria-labelledby="t" hidden>
 <div class="head"><span id="icon"></span><h1 id="t" tabindex="-1">연결을 끊고 있어요</h1><p class="lead" id="msg" role="status">잠시만 기다려 주세요.</p></div>
 <div class="acts" id="acts"></div>
 </section>
@@ -84,6 +87,7 @@ function render(focus){
   $('#t').innerHTML=c.title;
   $('#msg').innerHTML=c.lead;
   $('#acts').innerHTML=c.acts;
+  $('#live').hidden=false;
   if(focus)$('#t').focus();
 }
 function read(){const q=new URLSearchParams(location.hash.slice(1));for(const k in S){if(q.has(k))S[k]=q.get(k)}}
@@ -92,6 +96,7 @@ ctl.addEventListener('change',e=>go({[e.target.name]:e.target.value},true));
 document.addEventListener('click',e=>{if(e.target.closest('[data-stay]'))e.preventDefault()});
 addEventListener('hashchange',()=>{read();render(false);ctl.state.value=S.state;ctl.theme.value=S.theme});
 read();render(false);ctl.state.value=S.state;ctl.theme.value=S.theme;
+$('#live').hidden=false;
 </script>
 </body>
 </html>
