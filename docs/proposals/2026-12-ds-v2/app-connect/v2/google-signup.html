@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google 가입 2차 시안</title>
+<!-- 시안, 제품 반영 승인 아님. 외부 요청 없음. 색·글꼴은 1차 승인 시안(consent.html)과 같은 토큰을 쓴다.
+     제품에 옮기는 것은 첫 번째 <style> 블록 하나뿐이다. 두 번째 <style id="tool">과 <script>는 시안 도구용이다. style 속성은 쓰지 않는다. -->
+<style>
+:root{--bg:#f6f6f1;--card:#fff;--ink:#172520;--muted:#53645c;--line:#dce3dc;--input-line:#7b8b82;--accent:#216247;--on-accent:#fff;--soft:#eef2ea;--off:#e9ecef;--off-ink:#53645c;--warn-bg:#fff1d6;--warn:#8a4a00;--deny:#fff;--deny-line:#53645c;--info-bg:#e9eff8;--tile-end:#162e25;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#162e25;--card:#1f3b30;--ink:#f1f7f2;--muted:#c6d9ce;--line:#2c4d40;--input-line:#7b8b82;--accent:#e0f4a5;--on-accent:#172520;--soft:#162e25;--off:#2c4d40;--off-ink:#c6d9ce;--warn-bg:#162e25;--warn:#fff1d6;--deny:#2c4d40;--deny-line:#c6d9ce;--info-bg:#162e25;--tile-end:#216247;color-scheme:dark}}
+[data-theme=dark]{--bg:#162e25;--card:#1f3b30;--ink:#f1f7f2;--muted:#c6d9ce;--line:#2c4d40;--input-line:#7b8b82;--accent:#e0f4a5;--on-accent:#172520;--soft:#162e25;--off:#2c4d40;--off-ink:#c6d9ce;--warn-bg:#162e25;--warn:#fff1d6;--deny:#2c4d40;--deny-line:#c6d9ce;--info-bg:#162e25;--tile-end:#216247;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+h1,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;max-width:1120px;margin:auto;padding:8px 32px;min-height:52px;font-weight:700}
+main{display:grid;width:100%;max-width:472px;margin:0 auto;padding:12px 16px 32px}
+.panel{display:grid;gap:20px;background:var(--card);border-radius:24px;padding:28px 28px 20px;align-content:start}
+.ico{display:block;width:56px;height:56px;overflow:visible;justify-self:center}
+.ico.spin{transform-origin:50% 50%}
+h1{font-size:1.5rem;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+h1:focus{outline:none}
+.lead{color:var(--muted);text-wrap:balance}
+.raw{font-size:.875rem;color:var(--muted);text-wrap:balance}
+.center{text-align:center}
+.who{display:flex;flex-wrap:wrap;gap:4px 8px;color:var(--muted);font-size:.9375rem}.who b{color:var(--ink);font-weight:600}
+.head{display:grid;gap:10px}
+.acts{display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:8px 20px;border:1px solid transparent;border-radius:999px;font-weight:700;text-align:center;text-decoration:none;cursor:pointer;white-space:normal}
+.main{background:var(--accent);color:var(--on-accent)}
+.second{background:var(--deny);color:var(--ink);border-color:var(--deny-line)}
+.btn[disabled]{background:var(--off);color:var(--off-ink);border-color:transparent;cursor:not-allowed}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;font-size:.9375rem}
+.links a{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
+.msg{display:grid;gap:6px;border-radius:10px;padding:14px 16px;background:var(--info-bg)}
+.msg.warn{background:var(--warn-bg);color:var(--warn)}
+.msg p{margin:0}
+.more{border-top:1px solid var(--line);padding-top:12px}
+.more summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);font-weight:600;text-underline-offset:4px}
+.more[open] summary{margin-bottom:8px}
+.facts{display:grid;gap:12px;font-size:.9375rem;color:var(--muted)}.facts b{display:block;color:var(--ink);font-weight:600}
+.steps{display:grid;gap:8px;counter-reset:s;font-size:.9375rem}.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}.steps li:before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:999px;background:var(--soft);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:.875rem}
+.checks{display:grid;gap:4px}
+.check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;min-height:44px;padding:8px 0;cursor:pointer}
+.check input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--accent)}
+.check.bad input{outline:2px solid var(--warn);outline-offset:2px}
+.check a{color:var(--accent);text-underline-offset:4px}
+.foot{display:grid;gap:8px;justify-items:center;font-size:.875rem;color:var(--muted);text-align:center;padding:16px 0 0}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px}
+.foot a{color:var(--accent);display:inline-flex;align-items:center;min-height:44px}
+@media(prefers-reduced-motion:no-preference){.btn{transition:background-color .12s}.ico.spin{animation:spin 1.1s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:480px){.top{padding:0 20px;min-height:44px}main{padding:0}.panel{min-height:calc(100dvh - 44px);border-radius:24px 24px 0 0;padding:24px 20px 20px}}
+
+a{color:var(--accent);text-underline-offset:4px}
+.res{text-align:center;justify-items:center}
+.res .head{justify-items:center;text-align:center}
+.res .msg{text-align:center}
+.res .who{justify-content:center}
+.sec{font-size:1rem;line-height:1.5;font-weight:700}
+.block{display:grid;gap:10px}
+.steps li{grid-template-columns:auto minmax(0,1fr)}
+.steps li:before{width:1.75em;height:1.75em;flex:none;min-width:1.75em}
+.check{grid-template-columns:auto minmax(0,1fr)}
+.check input{width:1.5em;height:1.5em;margin:.15em 0 0}
+.more summary{display:list-item;min-height:44px;align-items:center;cursor:pointer;color:var(--accent);font-weight:600}
+.pairwrap{container-type:inline-size}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@container (min-width:18.5rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.res .acts{justify-self:stretch;width:100%}
+.pair .btn{min-height:52px;padding-inline:10px;font-size:.9375rem}
+.field-err{color:var(--warn);font-size:.875rem;padding-left:2.2em;margin-top:-4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot a{color:var(--accent)}
+
+.btn{min-height:max(2.75em,44px);font-size:1rem}
+.pair .btn{min-height:max(3em,48px)}
+.lead{font-size:1rem}
+.navcards{display:grid;gap:8px}
+.navcard{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:max(3em,48px);padding:.75em 1em;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600}
+.navcard span:last-child{color:var(--accent);font-weight:700;flex:none}
+.reqbox{display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:.9375rem}
+.reqbox b{font-weight:600}
+.sect{display:grid;gap:10px}
+.sect h2{font-size:1rem;font-weight:700;margin:0}
+.rule{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.rule:first-of-type{border-top:0}
+.rule b{font-weight:600}
+.warnbox{display:grid;gap:6px;border-radius:12px;padding:14px 16px;background:var(--warn-bg);color:var(--warn);font-size:.9375rem}
+.warnbox p{margin:0}
+.muted{color:var(--muted);font-size:.875rem}
+.links2{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;font-size:.9375rem}
+.links2 a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
+.trail{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.9375rem;color:var(--muted)}
+
+</style>
+<style id="tool">
+.kit{background:var(--soft);border-bottom:1px solid var(--line);padding:4px 16px;font-size:.875rem;color:var(--muted)}
+.kit summary{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;cursor:pointer;color:var(--ink)}
+.kit summary b{font-weight:600}.kit summary span{text-decoration:underline;text-underline-offset:4px}
+.kit form{display:flex;flex-wrap:wrap;gap:12px;padding:4px 0 12px}
+.kit label{display:grid;gap:4px;flex:1 1 160px;max-width:300px}
+.kit select{min-height:44px;width:100%;border:1px solid var(--input-line);border-radius:10px;background:var(--card);padding:0 12px}
+</style>
+</head>
+<body>
+<details class="kit" id="kit"><summary><b>시안, 제품 반영 승인 아님 · 가상 데이터</b><span>상태 바꾸기</span></summary><form id="ctl" onsubmit="return false"><label>상태<select id="st"><option value="default">기본</option><option value="required">필수 미선택</option><option value="sending">보내는 중</option><option value="response-lost">응답을 받지 못함</option><option value="process-failed">처리 실패</option><option value="not-signed-up">가입 안 된 계정</option></select></label><label>밝기<select id="th"><option value="light">밝게</option><option value="dark">어둡게</option></select></label></form></details>
+<div class="top">Dev AI</div>
+<main id="app">
+<div class="view" data-s="default" data-title="Google 가입 · 기본" hidden><section class="panel"><div class="head"><p class="muted">Google로 계정 만들기</p><h1 tabindex="-1">가입 정보를 확인해 주세요</h1><p class="lead">본인 계정이 맞는지 확인해 주세요. 이 화면은 10분 안에 마쳐야 해요.</p></div><p class="trail">Google 계정 <b>s***@example.test</b></p><div class="sect"><h2>가입 전에 확인해 주세요</h2><div class="facts">
+<div><b>받는 정보</b>Google 계정의 이메일과 계정 식별값, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)</div>
+<div><b>쓰는 곳</b>가입, 로그인, 서비스 보호. 광고에는 쓰지 않아요.</div>
+<div><b>보관</b>가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요.</div>
+<div><b>삭제 요청</b>support@ranikunlabs.com</div>
+</div></div><div class="sect"><h2>필수 확인</h2><fieldset class="checks"><legend class="sr">필수 확인</legend><label class="check"><input type="checkbox" ><span>(필수) 만 14세 이상이에요.</span></label><label class="check"><input type="checkbox" ><span>(필수) 이용약관을 읽었고 동의해요.</span></label></fieldset></div><div class="acts"><button class="btn main" type="button" disabled>가입하기</button><p class="muted">본인 계정이 아니면 로그인 화면에서 다시 시작해 주세요.</p></div><nav class="links2"><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용약관</a></nav></section></div>
+<div class="view" data-s="required" data-title="Google 가입 · 필수 미선택" hidden><section class="panel"><div class="head"><p class="muted">Google로 계정 만들기</p><h1 tabindex="-1">가입 정보를 확인해 주세요</h1><p class="lead">필수 확인에 체크해 주세요.</p></div><div class="msg warn"><p>만 14세 이상인지 확인해 주세요.</p><p>이용약관을 확인하고 동의해 주세요.</p></div><p class="trail">Google 계정 <b>s***@example.test</b></p><div class="sect"><h2>가입 전에 확인해 주세요</h2><div class="facts">
+<div><b>받는 정보</b>Google 계정의 이메일과 계정 식별값, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)</div>
+<div><b>쓰는 곳</b>가입, 로그인, 서비스 보호. 광고에는 쓰지 않아요.</div>
+<div><b>보관</b>가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요.</div>
+<div><b>삭제 요청</b>support@ranikunlabs.com</div>
+</div></div><div class="sect"><h2>필수 확인</h2><fieldset class="checks"><legend class="sr">필수 확인</legend><label class="check"><input type="checkbox" ><span>(필수) 만 14세 이상이에요.</span></label><label class="check"><input type="checkbox" ><span>(필수) 이용약관을 읽었고 동의해요.</span></label></fieldset></div><div class="acts"><button class="btn main" type="button">가입하기</button><p class="muted">본인 계정이 아니면 로그인 화면에서 다시 시작해 주세요.</p></div><nav class="links2"><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용약관</a></nav></section></div>
+<div class="view" data-s="sending" data-title="Google 가입 · 보내는 중" hidden><section class="panel"><div class="head"><p class="muted">Google로 계정 만들기</p><h1 tabindex="-1">가입하고 있어요</h1><p class="lead">잠시만 기다려 주세요.</p></div><p class="trail">Google 계정 <b>s***@example.test</b></p><div class="sect"><h2>가입 전에 확인해 주세요</h2><div class="facts">
+<div><b>받는 정보</b>Google 계정의 이메일과 계정 식별값, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)</div>
+<div><b>쓰는 곳</b>가입, 로그인, 서비스 보호. 광고에는 쓰지 않아요.</div>
+<div><b>보관</b>가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요.</div>
+<div><b>삭제 요청</b>support@ranikunlabs.com</div>
+</div></div><div class="sect"><h2>필수 확인</h2><fieldset class="checks"><legend class="sr">필수 확인</legend><label class="check"><input type="checkbox" checked disabled><span>(필수) 만 14세 이상이에요.</span></label><label class="check"><input type="checkbox" checked disabled><span>(필수) 이용약관을 읽었고 동의해요.</span></label></fieldset></div><div class="acts"><button class="btn main" type="button" disabled>가입하는 중이에요</button><p class="muted">본인 계정이 아니면 로그인 화면에서 다시 시작해 주세요.</p></div><nav class="links2"><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용약관</a></nav></section></div>
+<div class="view" data-s="response-lost" data-title="Google 가입 · 응답을 받지 못함" hidden><section class="panel"><div class="head"><p class="muted">Google로 계정 만들기</p><h1 tabindex="-1">가입이 됐는지 확인하지 못했어요</h1><p class="lead">응답을 받지 못했어요. 이미 처리됐을 수 있어요.</p></div><div class="msg warn"><p>응답을 받지 못했어요. 이미 처리됐을 수 있어요. 다시 눌러 확인해 주세요.</p></div><p class="trail">Google 계정 <b>s***@example.test</b></p><div class="sect"><h2>가입 전에 확인해 주세요</h2><div class="facts">
+<div><b>받는 정보</b>Google 계정의 이메일과 계정 식별값, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)</div>
+<div><b>쓰는 곳</b>가입, 로그인, 서비스 보호. 광고에는 쓰지 않아요.</div>
+<div><b>보관</b>가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요.</div>
+<div><b>삭제 요청</b>support@ranikunlabs.com</div>
+</div></div><div class="sect"><h2>필수 확인</h2><fieldset class="checks"><legend class="sr">필수 확인</legend><label class="check"><input type="checkbox" checked><span>(필수) 만 14세 이상이에요.</span></label><label class="check"><input type="checkbox" checked><span>(필수) 이용약관을 읽었고 동의해요.</span></label></fieldset></div><div class="acts"><button class="btn main" type="button">다시 눌러 확인하기</button><p class="muted">본인 계정이 아니면 로그인 화면에서 다시 시작해 주세요.</p></div><nav class="links2"><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용약관</a></nav></section></div>
+<div class="view" data-s="process-failed" data-title="Google 가입 · 처리 실패" hidden><section class="panel"><div class="head"><p class="muted">Google로 계정 만들기</p><h1 tabindex="-1">Google 로그인을 마치지 못했어요</h1><p class="lead">처리하지 못했어요. 다시 시작해도 안 되면 문의해 주세요.</p></div><div class="msg warn"><p>처리하지 못했어요. 다시 시작해도 안 되면 support@ranikunlabs.com으로 문의해 주세요.</p></div><p class="trail">Google 계정 <b>s***@example.test</b></p><div class="sect"><h2>가입 전에 확인해 주세요</h2><div class="facts">
+<div><b>받는 정보</b>Google 계정의 이메일과 계정 식별값, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)</div>
+<div><b>쓰는 곳</b>가입, 로그인, 서비스 보호. 광고에는 쓰지 않아요.</div>
+<div><b>보관</b>가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요.</div>
+<div><b>삭제 요청</b>support@ranikunlabs.com</div>
+</div></div><div class="sect"><h2>필수 확인</h2><fieldset class="checks"><legend class="sr">필수 확인</legend><label class="check"><input type="checkbox" checked><span>(필수) 만 14세 이상이에요.</span></label><label class="check"><input type="checkbox" checked><span>(필수) 이용약관을 읽었고 동의해요.</span></label></fieldset></div><div class="acts"><button class="btn main" type="button">Google로 다시 시작하기</button><p class="muted">본인 계정이 아니면 로그인 화면에서 다시 시작해 주세요.</p></div><nav class="links2"><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용약관</a></nav></section></div>
+<div class="view" data-s="not-signed-up" data-title="Google 가입 · 가입 안 된 계정" hidden><section class="panel"><div class="head"><p class="muted">Google로 계정 만들기</p><h1 tabindex="-1">이 Google 계정으로는 아직 가입하지 않았어요</h1><p class="lead">연결은 끊기지 않았어요.</p></div><div class="msg"><p>연결은 끊기지 않았어요. 가입할 때 쓴 다른 계정이 있으면 가입하지 말고 다시 로그인해 주세요.</p></div><p class="trail">Google 계정 <b>s***@example.test</b></p><div class="sect"><h2>가입 전에 확인해 주세요</h2><div class="facts">
+<div><b>받는 정보</b>Google 계정의 이메일과 계정 식별값, 만 14세 확인과 약관 동의 기록, 접속 기록(IP, 브라우저 정보)</div>
+<div><b>쓰는 곳</b>가입, 로그인, 서비스 보호. 광고에는 쓰지 않아요.</div>
+<div><b>보관</b>가입 정보는 삭제를 요청할 때까지, 접속 기록은 최대 30일 보관해요.</div>
+<div><b>삭제 요청</b>support@ranikunlabs.com</div>
+</div></div><div class="sect"><h2>필수 확인</h2><fieldset class="checks"><legend class="sr">필수 확인</legend><label class="check"><input type="checkbox" checked><span>(필수) 만 14세 이상이에요.</span></label><label class="check"><input type="checkbox" checked><span>(필수) 이용약관을 읽었고 동의해요.</span></label></fieldset></div><div class="acts"><button class="btn main" type="button">가입하기</button><p class="muted">본인 계정이 아니면 로그인 화면에서 다시 시작해 주세요.</p></div><nav class="links2"><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용약관</a></nav></section></div>
+
+</main>
+<script>
+const app=document.querySelector('#app'),sel=document.querySelector('#st'),th=document.querySelector('#th');
+const views=[...document.querySelectorAll('.view')];
+function show(v,t,focus){
+  const cur=views.find(x=>x.dataset.s===v)||views[0];
+  views.forEach(x=>x.hidden=x!==cur);
+  sel.value=cur.dataset.s; th.value=t==='dark'?'dark':'light';
+  document.documentElement.dataset.theme=th.value; document.title=cur.dataset.title;
+  if(focus){const h=cur.querySelector('h1');if(h)h.focus()}
+}
+function fromHash(focus){const [s,t]=location.hash.slice(1).split('&');show(s||views[0].dataset.s,t||'light',focus)}
+sel.addEventListener('change',()=>{history.replaceState(null,'','#'+sel.value+'&'+th.value);show(sel.value,th.value,true)});
+th.addEventListener('change',()=>{history.replaceState(null,'','#'+sel.value+'&'+th.value);show(sel.value,th.value,false)});
+addEventListener('hashchange',()=>fromHash(false));
+document.addEventListener('click',e=>{if(e.target.closest('[data-stay]'))e.preventDefault()});
+fromHash(false);
+</script>
+</body>
+</html>
