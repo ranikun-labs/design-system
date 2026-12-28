@@ -2,7 +2,7 @@
 
 | part | exit | PASS | FAIL | ERROR | NOT_RUN | MISSING | WARN |
 |---|---|---|---|---|---|---|---|
-| check | 0 | 107 | 0 | 0 | 0 | 0 | 2 |
+| check | 0 | 112 | 0 | 0 | 0 | 0 | 2 |
 | qa_static | 0 | 96 | 0 | 0 | 0 | 0 | 0 |
 | interaction | 0 | 259 | 0 | 0 | 0 | 0 | 0 |
 

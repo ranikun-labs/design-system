@@ -551,9 +551,9 @@ CONTRAST_PAIRS += [
     ('focus', 'brand.subtle', NONTEXT, 'non-text'),
     ('brand.strong', 'surface.card', NONTEXT, 'non-text'),
 ]
-# 작업 바탕(color.bg.work)은 글과 focus 대비만 확인한다. 구분선·테두리는 장식이 아니라 흰 바탕에서 별도 판단한다(docs/02 §3).
-CONTRAST_PAIRS += [(t, 'bg.work', TEXT, 'text') for t in ['text.strong', 'text.body', 'text.secondary', 'text.tertiary']]
-CONTRAST_PAIRS += [('focus', 'bg.work', NONTEXT, 'non-text')]
+# 작업 바탕(color.bg.work): 글자 7쌍은 4.5:1, 입력칸 선과 focus는 3:1. 구분선(line.divider)은 대비 쌍이 아니라 여백과 함께 사람이 판단한다(docs/02 §4).
+CONTRAST_PAIRS += [(t, 'bg.work', TEXT, 'text') for t in ['text.strong', 'text.body', 'text.secondary', 'text.tertiary', 'brand.deep', 'brand.strong', 'status.danger.fg']]
+CONTRAST_PAIRS += [('line.control', 'bg.work', NONTEXT, 'non-text'), ('focus', 'bg.work', NONTEXT, 'non-text')]
 
 
 def color_of(resolved, short):
