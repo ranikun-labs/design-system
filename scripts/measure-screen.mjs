@@ -17,6 +17,7 @@
 //   summary.fail·notice·notRun은 (view × 검사) 수다. 건수는 각 검사의 findings, 20건을 넘으면 total에 있다.
 //   summary.skipped·skippedChecks: 설정이 요구하지 않아 안 한 검사의 수와 [{view, id, reason}] 목록. 불합격·종료 코드에 들어가지 않는다.
 //   summary.notRunChecks: 못 잰 검사([{view, id, reason}]). 측정 실패로 못 잰 화면은 reason이 "측정 실패:"로 시작한다.
+//   화면 측정이 통째로 실패하면 요구하지 않은 검사도 notRunChecks에 들어간다(expected-text 제외).
 //
 // 검출하는 것(fail): 페이지 가로 넘침(overflow-x:hidden이 가린 것 포함), 말줄임 없이 잘린 글자·조작 요소,
 //   JS 오류, 요청한 상태 속성 미반영, 제품 이름 자리·문서 제목의 틀린 이름, 금지한 이름, 시안·가상 데이터 표시 누락.
