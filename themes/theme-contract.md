@@ -34,7 +34,7 @@
 ## 3. 누락·미지원 처리 (§7.3) — 모두 비 0 종료
 
 1. `brand.<product>.<mode>` 5토큰(`strong·deep·subtle·on-strong·focus`) 중 하나라도 없으면 FAIL.
-2. 대비: `on-strong` on `strong` 4.5:1, `focus` 3.0:1(`bg.page`·`surface.card`·`brand.subtle` 위, `verification/check.py` 비텍스트 기준과 같음). 미달 FAIL.
+2. 대비: `on-strong` on `strong` 4.5:1, `focus` 3.0:1(`bg.page`·`bg.work`·`surface.card`·`brand.subtle` 위, `verification/check.py` 비텍스트 기준과 같음). 미달 FAIL.
 3. 지원 조합(`docs/02-foundation.md` §2) 밖 요청 FAIL: Finance Compact, Carelog Comfortable, **Dev AI Dark**, 알 수 없는 제품, 후보 플래그 없는 Dev AI.
 4. 런타임 폴백 없음.
    - 지금 있는 동작: 위 1~3 에서 생성기(`scripts/theme-gen.mjs`)가 오류 메시지와 함께 비 0 종료하고 출력 파일을 쓰지 않는다.
