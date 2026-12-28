@@ -1,4 +1,4 @@
-/* foundation: v1.1.8 · theme: finance@8492d5ae
+/* foundation: v1.1.9 · theme: finance@243ac6a8
  * product=finance mode=dark density=comfortable
  * 생성물: scripts/theme-gen.mjs 가 유일한 쓰기 주체. 손으로 고치지 않는다. */
 [data-product="finance"][data-mode="dark"] {
@@ -45,6 +45,7 @@
   --motion-duration-long: 280ms;
   /* semantic + brand */
   --color-bg-page: #0f1114;
+  --color-bg-work: #0f1114;
   --color-surface-card: #1a1d21;
   --color-surface-inset: #22262b;
   --color-surface-control: #2a2f35;

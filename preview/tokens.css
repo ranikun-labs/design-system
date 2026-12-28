@@ -19,6 +19,7 @@
 /* ---------- mode: light (neutral + status, shared by all products) ---------- */
 [data-mode="light"] {
   --color-bg-page: #f2f4f6;
+  --color-bg-work: #ffffff;
   --color-surface-card: #ffffff;
   --color-surface-inset: #f2f4f6;
   --color-surface-control: #e9ecef;
@@ -45,6 +46,7 @@
 /* ---------- mode: dark ---------- */
 [data-mode="dark"] {
   --color-bg-page: #0f1114;
+  --color-bg-work: #0f1114;
   --color-surface-card: #1a1d21;
   --color-surface-inset: #22262b;
   --color-surface-control: #2a2f35;
