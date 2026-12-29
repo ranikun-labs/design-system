@@ -16,6 +16,7 @@
 - 검사 근거: PR #39(main f74794a 병합). 승인 목록 `verification/decoration-assets.json`, 지문 정규화, 화면당 장식 1개, fault-inject 케이스 14~20. 현재 검사는 이 시안의 fixture(`preview/screens/fin-home-empty-decor-light.html`)만 통과시킨다.
 - 관련 규범: `docs/rules/decoration.md` §1(허용 화면), §1.1(화면당 1개, 높이 1/3), §4(에셋 5항목), §5(장식 마크업).
 - 시안 README: `pilots/rpl-445/round-2/README.md`
+- Before/After(저장소 경로 링크만, 그림은 복사하지 않음): 전 버전 stack v1 `pilots/rpl-445/round-2/cap-stack-v1-375-light.png` ↔ 추천 v2 `pilots/rpl-445/round-2/cap-stack-375-light.png`(같은 375 Light 기준 캡처). 정식 자산이 아닌 비규범 시안 그림이므로 AI 전달 대상이 아니다. 1라운드 원·호 형태의 그림은 이 저장소에서 찾지 못해 NOT_RUN이다.
 - PR #38: 시안 보존 병합(main 26e6a44, Owner 시안 보존 승인 2026-12-09).
 - 내부 기록: 1라운드 실패 기록과 2라운드 결과. 검사 구현은 PR #39.
 - 승인 상태: 시안 보존 승인 완료. 제품 사용 승인 절차(Design System 품질 판정 → Finance 채택 → Owner 최종 승인)의 완료 기록은 이 저장소에서 확인하지 못했다. dev 반영은 승인 근거가 아니다.
