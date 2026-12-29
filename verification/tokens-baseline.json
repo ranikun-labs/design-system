@@ -32,11 +32,11 @@
    "rc2_sha256": "cf413cfa13184435422a471a0e1ea03276f1d90864eac1fdb40d1712cb585b65"
   },
   "tokens/brand.devai.dark.tokens.json": {
-   "sha256": "94c0bcb08de7e5eb79233c5052e944c114af316a91a8cc22b11dec90b48529cc",
+   "sha256": "c8a7bbdcf449641464cb29171690a88062d29e669a2ca6de8777cc597aa8def3",
    "value_fingerprint": "3bcab698e4f66122279361c0072bda11c731bb92992544c969fa4eea941746e9"
   },
   "tokens/brand.devai.light.tokens.json": {
-   "sha256": "35cd217b18e14906a4d89ee3b3555ad7c91ae4fa4075c40658baab825d29179d",
+   "sha256": "b2a0077ec2ee5b8aaa1607c21ed1516502ad3595c1faaa4b53afd74c7b1d75f3",
    "value_fingerprint": "59538139e259fc59978eb782866114abf8dc0dfe2d8d7605e5c5fab101b7e5ed"
   },
   "tokens/density.comfortable.tokens.json": {
@@ -87,7 +87,7 @@
    ]
   },
   "tokens/README.md": {
-   "sha256": "846bc3d878f59b09f1333a3f3cada62254b90f69b4955125fc686362d0cc6788",
+   "sha256": "75d71dd1f1e5739a43793b4e750286dbc6fc4bcee58b49e4ebef7437a33f5631",
    "rc2_sha256": "0d5c26c3ddc4ff86dc40eaedd0f72aa7cb09209380017927a7e087603a47a8e4",
    "v1_0_0_sha256": "598627623ec089cba887ea28e709f80c9da2b8de48fd992f89ab9af52a50fd06"
   }

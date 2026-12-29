@@ -1,6 +1,6 @@
-d0b7f9bc4e9816e83e6e9ce0e0ac2ba330495c86b7903eb6e6b914c7eea34262  ./VERSION
+886d888b6aeffccd7b7a4dc2342eea5ffdb30bc869b6757d07ab149f9290a06b  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
-9208e2a3e78db529e4f680cc32de62c175b2ebfb2a3eb5c836cee8a73b9e6ba9  ./docs/02-foundation.md
+93c38e54c38ca6476b4ea8843a2201ad84ff97b898b43040023e4233353b4ed1  ./docs/02-foundation.md
 85bcb2fb30d45a08bdf68628f8b9b9a8d53dc28fb99ba7aa0646440874be494d  ./docs/03-oklch-conversion.md
 0109f14f886139a180f68b0e2f5db5e059c23eb514e64093226a3bfd5dca743f  ./docs/04-guidelines.md
 20a17418615903a2adb8b147ef4d02122f54252790fa0cd2d108f38c36725acc  ./docs/05-specs.md
@@ -8,7 +8,7 @@ d0b7f9bc4e9816e83e6e9ce0e0ac2ba330495c86b7903eb6e6b914c7eea34262  ./VERSION
 93c0e56d50f173042d204fc47229af5deac08ebcab02542c293207efb14b9362  ./docs/07-reference-trace.md
 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
-9ad948bd9af4c696db6729ba587e10c13cb238d27f0e0c396198f9ae9a31b242  ./docs/10-followups.md
+d0b0f9bd07bce8e94976a3177af75fda9ad530346bedd153459d216fe4f78473  ./docs/10-followups.md
 0b748ca00ebb5bf0b914b7ce199f586f46fa798e63fb0fb8cb00451cfd2f3c49  ./docs/rules/CHANGELOG.md
 f272f25fc945c841d85a7d6f81162e4afcb4df334ba8795bb232b8ce54ee1875  ./docs/rules/README.md
 93bb8454ccbac933fbe450e8074de5fdd0116f17df8c91fdb1ce35a49a49b669  ./docs/rules/assets/float-notice-375-dark.png
@@ -190,7 +190,7 @@ ac3664b63f38df9e30b92a883976523da03a18e4d1c3451b9d9de642a950272f  ./reference/ca
 bd1fec5a1dde58c68cc2507c06c53a77520a041fa82ffca35eace1a63388091e  ./reference/canvas-v1.1/components/Navigation/README.md
 182f08de8d9b134b0892d64aad15a22bd4e80997d322d0ffc409fa1d826a849d  ./reference/canvas-v1.1/components/Notice/README.md
 b286bca8fade854ab4b33556debf61c3aac75df5b0e569ad2fa919d047103a70  ./reference/canvas-v1.1/components/StateViews/README.md
-846bc3d878f59b09f1333a3f3cada62254b90f69b4955125fc686362d0cc6788  ./tokens/README.md
+75d71dd1f1e5739a43793b4e750286dbc6fc4bcee58b49e4ebef7437a33f5631  ./tokens/README.md
 7017110f8c3f80c097f4432d8a9a2ce88f7617bca6cd51307d6e0f31e62e636c  ./tokens/brand.carelog-a.dark.tokens.json
 3757bf5ea40b6bb9cac390b0ae587bbe7e3e877178989f9056871b0d8dacb556  ./tokens/brand.carelog-a.light.tokens.json
 1a2baebcdc9f5d5db45733b3aca8fd39ada2267d2d99b40a98d315e80c1292b7  ./tokens/brand.carelog-b.dark.tokens.json
@@ -228,7 +228,7 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 6d96eccc612783899ae39dcff3e8c931d3da4ed54d6395f78eaaa52158222790  ./verification/run-gate.sh
 43840c91001355cdc514de94051305739a1358b5564663e8b08699add6d77f9f  ./verification/run-output.txt
 6878c9d6fe0f5f27e0894d97aab58b9244e067cdf64f50e78fbe300fc0ab81a7  ./verification/token-compare.md
-a6375e8dbca978cb0098d60a925e276a7749eecf1c2faccd9ae74ac344816c5f  ./verification/tokens-baseline.json
+f38038427da2e215ca7b8f18bc7aaf4934c96d2a1a8306dee2af77ca6313a9d0  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
-e9c0e8f311f99e2b8582056181395d2fe973191acd777cbe4fe3647262f5e8b5  ./AI_START_HERE.md
-9f839742cdcf43279eeccb0f6067471ce48f5018ef9c570287d0fe6779b66e0f  ./CHANGELOG.md
+b2a622cee3b734b1c2c9355822ce73de263f314bd984a9e70b6573ef197f8c8c  ./AI_START_HERE.md
+e23d76e43038eb7e65f326d93b8f80607ca7f37a882a1af7e52e39461890a264  ./CHANGELOG.md

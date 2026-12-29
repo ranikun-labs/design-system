@@ -1,5 +1,5 @@
 {
-  "$description": "Brand · devai · light. Only these 5 tokens change between products. Dev AI 브랜드 초록 정식 등록(Owner 승인). 제품 화면 적용은 별도 PR. 값 근거: 시안 승인본 36b76b80…, 대비는 themes/theme-contract.md §5.",
+  "$description": "Brand · devai · light. Only these 5 tokens change between products. Dev AI 브랜드 초록을 v1.3.0에 정식 등록(라이트 #216247, 다크 #8fd3ac, 다크 옅은 면 #1c2b23). main 병합으로 확정. 제품 화면 적용은 별도 PR. 대비는 themes/theme-contract.md §5.",
   "color": {
     "$type": "color",
     "brand": {
