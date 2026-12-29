@@ -50,6 +50,8 @@ COMBOS = [
     ('carelog-b/dark/compact', 'dark', 'carelog-b', 'compact', True),
     ('carelog-a/light/compact (cmp)', 'light', 'carelog-a', 'compact', False),
     ('carelog-a/dark/compact (cmp)', 'dark', 'carelog-a', 'compact', False),
+    ('devai/light/comfortable', 'light', 'devai', 'comfortable', True),
+    ('devai/dark/comfortable', 'dark', 'devai', 'comfortable', True),
 ]
 
 
@@ -554,6 +556,8 @@ CONTRAST_PAIRS += [
 # 작업 바탕(color.bg.work): 글자 7쌍은 4.5:1, 입력칸 선과 focus는 3:1. 구분선(line.divider)은 대비 쌍이 아니라 여백과 함께 사람이 판단한다(docs/02 §4).
 CONTRAST_PAIRS += [(t, 'bg.work', TEXT, 'text') for t in ['text.strong', 'text.body', 'text.secondary', 'text.tertiary', 'brand.deep', 'brand.strong', 'status.danger.fg']]
 CONTRAST_PAIRS += [('line.control', 'bg.work', NONTEXT, 'non-text'), ('focus', 'bg.work', NONTEXT, 'non-text')]
+# 브랜드 글자·초점의 나머지 면(v1.3.0): bg.page·inset 위의 브랜드 글자와 inset 위 focus. 제품 값은 이 쌍을 이미 통과한다(Carelog 옅은 면 4.46 known gap은 기존 항목).
+CONTRAST_PAIRS += [('brand.deep', 'bg.page', TEXT, 'text'), ('brand.strong', 'bg.page', TEXT, 'text'), ('brand.deep', 'surface.inset', TEXT, 'text'), ('brand.strong', 'surface.inset', TEXT, 'text'), ('focus', 'surface.inset', NONTEXT, 'non-text')]
 
 
 def color_of(resolved, short):

@@ -70,7 +70,7 @@ flowchart TB
 | Token (L2) | DTCG 형식 토큰. v1.0.0 값 동결. 움직임 시간 토큰 3개(v1.1.0), 장식 시트 토큰 3개와 작업 바탕 토큰 1개(v1.2.0) 추가 | 구현 완료. 형식 세부는 규격 원문과 대조하지 않음 |
 | Theme (L3) | 제품별 테마 CSS(light·dark)와 계약 문서 | 구현 완료. 제품은 파일을 가져오지 않고 값을 손으로 옮김 |
 | 공통 React UI (L4) | 버튼, 카드, 입력, 배지, 알림, 대화상자, 상태 화면 등 | 구현 완료, 비공개 게시. 공개 범위 UNKNOWN |
-| 제품 정체성 (L3·L6) | Carelog 브랜드 Teal(2026-12-09 Owner 확정), Finance 브랜드, Dev AI 후보 팔레트 | Carelog·Finance는 값을 손으로 옮김. Dev AI는 후보(제품 미적용) |
+| 제품 정체성 (L3·L6) | Carelog 브랜드 Teal(2026-12-09 Owner 확정), Finance 브랜드, Dev AI 브랜드 초록(v1.3.0 정식 등록) | Carelog·Finance는 값을 손으로 옮김. Dev AI 초록은 정식 토큰이고 제품 화면 적용은 제품 PR 뒤
 
 - 공통 UI 버전과 게시 기록은 [`products.md`](products.md)가 정본입니다. 구성 목록과 설치 방법은 [`packages/react-ui/README.md`](packages/react-ui/README.md)에 있습니다.
 - 공통 UI 패키지는 비공개 패키지 저장소에만 게시합니다. 공개 전환과 다음 게시는 Owner Gate입니다.

@@ -1,0 +1,60 @@
+{
+  "$description": "Brand · devai · dark. Dev AI 다크 초록 정식 등록(Owner 승인: #8fd3ac). subtle 다크 값은 근거 기반 제안(Owner 확인 대상). 다크 바탕은 초록으로 물들이지 않는다.",
+  "color": {
+    "$type": "color",
+    "brand": {
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5608,
+            0.8275,
+            0.6745
+          ],
+          "hex": "#8fd3ac"
+        },
+        "$description": "Fill of the single strong action; selected state; current position; links. 다크 바탕 위 10.88:1."
+      },
+      "deep": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5608,
+            0.8275,
+            0.6745
+          ],
+          "hex": "#8fd3ac"
+        },
+        "$description": "Brand text on brand.subtle and on surface; text buttons. 옅은 면 위 8.51:1."
+      },
+      "subtle": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.1686,
+            0.1373
+          ],
+          "hex": "#1c2b23"
+        },
+        "$description": "Subtle action fill, selected row. 제안값(Owner 확인): 다크 바탕 #0f1114 위에서 면이 약간 보이고 글자 대비 8.51:1 유지."
+      },
+      "on-strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0431,
+            0.0745,
+            0.0588
+          ],
+          "hex": "#0b130f"
+        },
+        "$description": "Text/icon on brand.strong. 10.84:1."
+      }
+    },
+    "focus": {
+      "$value": "{color.brand.strong}",
+      "$description": "Focus ring 2px + 2px offset."
+    }
+  }
+}

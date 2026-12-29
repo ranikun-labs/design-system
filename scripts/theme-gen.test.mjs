@@ -10,7 +10,6 @@ import { generate, contrast } from './theme-gen.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const GEN = join(ROOT, 'scripts/theme-gen.mjs');
-const CAND = join(ROOT, 'pilots/devai-candidate/brand.devai.light.candidate.tokens.json');
 const run = (...a) => spawnSync(process.execPath, [GEN, ...a], { encoding: 'utf8' });
 const v = (css, name) => new RegExp(`^\\s*${name}: ([^;]+);`, 'm').exec(css)?.[1];
 function tmpTokens(edit) {
@@ -46,26 +45,25 @@ test('FAIL 규칙 2: on-strong 4.5 / focus 3.0 미달이면 비 0 종료', () =>
   assert.ok(contrast('#ffffff', '#000000') > 20); // 대비 계산 자체 점검
 });
 
-test('FAIL 규칙 3: 지원 조합 밖 요청(Dev AI Dark 포함)은 비 0 종료', () => {
+test('FAIL 규칙 3: 지원 조합 밖 요청은 비 0 종료(Dev AI는 comfortable만)', () => {
   for (const args of [
-    ['--product', 'devai', '--mode', 'dark', '--candidate', CAND],
-    ['--product', 'devai', '--mode', 'light'], // 후보 플래그 없이 요청
+    ['--product', 'devai', '--mode', 'light', '--density', 'compact'],
+    ['--product', 'devai', '--mode', 'dark', '--density', 'compact'],
+    ['--product', 'devai', '--mode', 'light', '--candidate', 'x.json'], // 후보 경로는 폐지됨
     ['--product', 'finance', '--mode', 'light', '--density', 'compact'],
     ['--product', 'carelog', '--mode', 'light', '--density', 'comfortable'],
     ['--product', 'unknown', '--mode', 'light'],
   ]) { const r = run(...args); assert.equal(r.status, 1, args.join(' ')); assert.match(r.stderr, /^FAIL: /); assert.equal(r.stdout, ''); }
 });
 
-test('Dev AI 후보: 명시 플래그로만 생성, 헤더에 미승인 표기, 출력은 pilots/devai-candidate/ 안만', () => {
-  const css = generate({ product: 'devai', mode: 'light', candidate: CAND });
-  assert.match(css, /^\/\* foundation: v\d+\.\d+\.\d+ · theme: devai-candidate@[0-9a-f]{8}/);
-  assert.match(css, /미승인 후보 — 정본 아님/);
-  const r = run('--product', 'devai', '--mode', 'light', '--candidate', CAND, '--out', join(tmpdir(), 'x.css'));
-  assert.equal(r.status, 1); assert.match(r.stderr, /pilots\/devai-candidate/);
-  assert.ok(!existsSync(join(tmpdir(), 'x.css')));
-  assert.match(readFileSync(CAND, 'utf8'), /미승인 후보 — 정본 아님/);
-  const f = run('--product', 'finance', '--mode', 'light', '--candidate', CAND); // 후보는 devai 전용
-  assert.equal(f.status, 1);
+test('Dev AI 정식: light·dark 모두 생성, 헤더는 theme: devai@, 후보 표기 없음', () => {
+  for (const mode of ['light', 'dark']) {
+    const css = generate({ product: 'devai', mode });
+    assert.match(css, /^\/\* foundation: v\d+\.\d+\.\d+ · theme: devai@[0-9a-f]{8}/);
+    assert.doesNotMatch(css, /후보|candidate/);
+  }
+  assert.equal(v(generate({ product: 'devai', mode: 'dark' }), '--color-brand-strong'), '#8fd3ac');
+  assert.equal(v(generate({ product: 'devai', mode: 'light' }), '--color-brand-strong'), '#216247');
 });
 
 test('헤더 형식과 결정성: foundation: v<VERSION> · theme: <product>@<sha8>', () => {
@@ -105,7 +103,7 @@ test('동등성(비교 도구 실행): 4조합 출력 + 브랜드·ring·타입 
   assert.doesNotMatch(out, /\| `--(primary|primary-foreground|brand-deep|brand-subtle|ring|type-[\w-]+)` \|/);
 });
 
-test('후보 CLI: --out 없이는 FAIL(stdout 출력 없음)', () => {
-  const r = run('--product', 'devai', '--mode', 'light', '--candidate', CAND);
-  assert.equal(r.status, 1); assert.match(r.stderr, /--out 이 필수/); assert.equal(r.stdout, '');
+test('--candidate 인자는 FAIL(stdout 출력 없음)', () => {
+  const r = run('--product', 'devai', '--mode', 'light', '--candidate', 'x.json');
+  assert.equal(r.status, 1); assert.match(r.stderr, /--candidate 는 더 이상 없다/); assert.equal(r.stdout, '');
 });
