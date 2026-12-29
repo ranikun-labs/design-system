@@ -231,7 +231,7 @@
 7. UIZZE 원본 확인 전.
 8. 원본 전문은 고른 파일만 보관되어 있습니다(4.4절). 실행 지침에 들어가는 것은 우리말 요약이고, 원문 전달 연결의 상태는 6.1절에 있습니다.
 9. 움직임 코드가 있어도 요청문에 언급이 없으면 시간 기준(motion §1.1)이 전달되지 않습니다.
-10. deslop-ui 규칙 28번에서 빠졌던 두 조건(뼈대를 다른 뼈대로 바꾸지 않기, 빈 상태 번쩍임 금지)은 설계 저장소 PR 144에서 `motion.md` §1.11에 문장으로 채움(병합 전, Owner 승인 후 정식). 효과와 제품 적용은 미검증.
+10. deslop-ui 규칙 28번에서 빠졌던 두 조건(뼈대를 다른 뼈대로 바꾸지 않기, 빈 상태 번쩍임 금지)은 설계 저장소 PR 144로 `motion.md` §1.11에 추가. 효과와 제품 적용은 미검증.
 
 ### 4.3 그 밖의 기술
 
@@ -275,7 +275,7 @@ KEEP: 우리 것 유지 · RESTORE: 원본 그대로 쓰는 항목(보관 여부
 | Vercel 지침 | web-interface-guidelines 434b7f91 · MIT | 있음: 나쁜 값으로 다시 재기와 글자 확대(측정), 긴 값·0건·저장 실패 질문(요약), 초점 표시(요청문 지침, 측정 없음) / 빠짐: 이름 붙이기, 폼, 터치, 금지 목록 | 보관 1개(command.md)와 LICENSE. 실행 지침 원문 0자 | 긴 값·0건·저장 실패 질문 요약 | KEEP: 나쁜 값으로 다시 재기, 확대·초점 기준 / RESTORE: command.md 전체(보관됨) / ADAPT: 출력 형식 / DEFER: 성능·Hydration 적용 안 함 | `skills/design/references/craft.md` 마감 절, `scripts/design-agent/measure.mjs`, `scripts/design-agent/content.mjs`, `scripts/design-agent/prompts.mjs` | 요약 규칙 dev 병합 완료. 원본과 비교한 성능 시험 NOT_RUN | 공용 설치본 적용, 기능 켜기, 실제 전달 확인(6.1절), 성능 시험(NOT_RUN) |
 | UI/UX Pro Max | 6ee57c6a · MIT | 있음: 없음(실패 뒤 입력 유지는 기존 정본 규칙) / 빠짐: 폼 오류를 띄우고 지우는 시점과 예외, 저장 안 한 변경 경고, 폼·피드백 행 | 보관 1개(ux-guidelines.csv)와 LICENSE. 보류 1개(quick-reference.md)는 미보관. 실행 지침 원문 0자 | 기존 정본 규칙 연결 | KEEP: 실패 뒤 입력 유지(기존 정본 규칙) / RESTORE: ux-guidelines.csv(보관됨, 폼·피드백 행만 읽힘), quick-reference(미보관) / ADAPT: 검색 명령 무효화 / DEFER: 색·업종 추천 표, 검색 코드 | 요약 규칙 구현 없음. 원문 전달 연결은 6.1절 | 요약 규칙 구현 없음. 원본과 비교한 성능 시험 NOT_RUN | quick-reference 보관 판단, 기능을 켤 때 폼 자료를 그대로 쓸지 결정, 오류 시점은 우리 정본 결정 필요. 공용 설치본 적용, 기능 켜기, 실제 전달 확인(6.1절) |
 | UIZZE | 92951233 · 폴더별 MIT·Apache 2.0(줄 단위 확인 못 함) | 원문을 줄 단위로 확인하지 못함(UNKNOWN) | 보관 0개(보류, 원본 확인 전). 실행 지침 원문 0자 | 없음 | DEFER 전체(원본 확인 전, 약관 일부 불명확) | 없음 | 구현 없음 | 원본 확인 |
-| deslop-ui | cf18a312 · 허가 없음(옛 버전, 보관 안 함) / 새 버전 0215c2b · MIT(oh-my-ai dev에 원문과 LICENSE 보관, 보관은 사용 승인이 아님) | 있음: 불러오는 화면 배치 정본 규칙 1개와 판단 질문, 덜어 내기 질문(요약) / 빠짐: 없음(두 조건은 PR 144에서 정본 문장으로 채움, 병합 전) | 새 버전 원문은 oh-my-ai dev에 보관(PR 846). 실행 지침에 들어간 원문 0자 | 1개 규칙을 우리 문장으로 다시 씀(두 조건 빠짐) | 옛 버전 원문 복사 불가 / ADAPT: §1.11 우리 문장 재작성 / 새 버전: 보관만, 채택·전달 안 함 | `docs/rules/motion.md` §1.11, `scripts/design-agent/context.mjs` loading-layout, `skills/design/references/craft.md` "덜어 내기" | §1.11 규칙은 main 병합 완료(우리 문장). 실행기 전달과 덜어 내기 질문은 dev 병합 완료, 실제 AI 활용 검증 없음. 새 버전 원본과 비교한 시험 NOT_RUN | 새 MIT 버전 보관 확인됨. 실제 전달·실행은 꺼짐. 두 조건 정본 문장 추가(PR 144, 병합 전). 실행기 전달·효과 검증 미완 |
+| deslop-ui | cf18a312 · 허가 없음(옛 버전, 보관 안 함) / 새 버전 0215c2b · MIT(oh-my-ai dev에 원문과 LICENSE 보관, 보관은 사용 승인이 아님) | 있음: 불러오는 화면 배치 정본 규칙 1개와 판단 질문, 덜어 내기 질문(요약) / 빠짐: 없음(두 조건은 PR 144로 `motion.md` §1.11에 추가. 효과와 제품 적용은 미검증) | 새 버전 원문은 oh-my-ai dev에 보관(PR 846). 실행 지침에 들어간 원문 0자 | 1개 규칙을 우리 문장으로 다시 씀(두 조건 빠짐) | 옛 버전 원문 복사 불가 / ADAPT: §1.11 우리 문장 재작성 / 새 버전: 보관만, 채택·전달 안 함 | `docs/rules/motion.md` §1.11, `scripts/design-agent/context.mjs` loading-layout, `skills/design/references/craft.md` "덜어 내기" | §1.11 규칙은 main 병합 완료(우리 문장). 실행기 전달과 덜어 내기 질문은 dev 병합 완료, 실제 AI 활용 검증 없음. 새 버전 원본과 비교한 시험 NOT_RUN | 새 MIT 버전 보관 확인됨. 실제 전달·실행은 꺼짐. 두 조건 정본 문장 추가(PR 144). 실행기 전달·효과 검증 미완 |
 
 ## 5. 제품별 적용 현황 (products.md에 없는 항목만)
 
