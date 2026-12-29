@@ -9,7 +9,7 @@
 624fc86dd3daaf9f3572ac804d5c365647cd16425b65d074288cb047d6f06cd7  ./docs/08-change-inventory.md
 5cce312dbe06b19666ed788aa925c2486df0469332cb1e1e611ecb9b042a81cf  ./docs/09-reuse-validation.md
 9ad948bd9af4c696db6729ba587e10c13cb238d27f0e0c396198f9ae9a31b242  ./docs/10-followups.md
-9fd3520709535266b6b5614d353f356876e53e97129192ecec872786249528b9  ./docs/rules/CHANGELOG.md
+2716916dcdfda2ca1554d5749964d8809ff01b974928e19aa8fb057f5ff635a4  ./docs/rules/CHANGELOG.md
 ed1e74c54ff9f68639b43426e28f33a60a3c366c8428acc83ebe0d34645bf57c  ./docs/rules/README.md
 93bb8454ccbac933fbe450e8074de5fdd0116f17df8c91fdb1ce35a49a49b669  ./docs/rules/assets/float-notice-375-dark.png
 fefea3ae6bcf8a96a82cde7ff10165e923bcde854a7878db7a828185d1977524  ./docs/rules/assets/float-notice-375-light.png
@@ -21,7 +21,7 @@ a529a33d8c84b2366b5e5662d8e0c00d3077bee6fe81630afdbb9f098a0a13ee  ./docs/rules/m
 433be1b40d47f92e5282594c8628788cf4bb57b0c4caead9101196e6e493d99f  ./docs/rules/responsive-layout.md
 8c24220bd1e62146e251b1a98a47c9d062c2251f05e637e77b3575de9b829031  ./docs/rules/save-outcome-and-next-action.md
 66065213a01a1824877da768e8de0c3c6a6e6b48b6996296f69249e2580d8004  ./docs/rules/screen-patterns.md
-dfa0e00574cf641b8720b8cda4458a410fb97d3b9d7452754e7d37fffe43b85d  ./docs/rules/ux-writing.md
+bb2428b32cf7b1d3e53ad82afedb477b3c87bb3ac2e9029e392ce71eadb9b982  ./docs/rules/ux-writing.md
 fe162087d415c069c8148665fe9ff0db46283081a2900f4331df6ca0c36ed497  ./docs/rules/wide-layout.md
 e0b0c5b0e024594298eec8f76a7fab3cdd60c2ea1ca4b9a550cdbf42747833c7  ./handoff/APPLY_AND_REVERIFY_rc2.md
 271efb30c9c7761d1c892203f40f89420625e3e8f0549210ad1698d75ffde033  ./handoff/APPLY_RESULT_v1.0.0.md
