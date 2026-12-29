@@ -2,6 +2,18 @@
 
 토큰 이름 변경은 major야. 값 변경은 minor, 문서·검증만 바뀌면 patch야.
 
+## v1.3.0 (2026-12-29): Dev AI 브랜드 초록을 정식 제품 테마로 등록 (minor, 새 브랜드 토큰 추가)
+
+- **해결할 문제:** Dev AI 초록(#216247)은 "후보"로만 있어 `theme-gen`이 `--candidate`로만 만들 수 있었다. 시안과 설정 화면 검토가 후보 경로를 우회해 쓰는 것을 막을 근거가 없었다.
+- **바꾼 것:** `tokens/brand.devai.light.tokens.json`과 `tokens/brand.devai.dark.tokens.json`을 더했다. Light는 strong·deep `#216247`, subtle `#e7ece3`, on-strong `#ffffff`. Dark는 strong·deep `#8fd3ac`, subtle `#1c2b23`(대비 기준으로 맞춘 값), on-strong `#0b130f`. `themes/theme.devai.light.css`와 `themes/theme.devai.dark.css`를 생성했다. v1.3.0에 정식 등록(라이트 #216247, 다크 #8fd3ac, 다크 옅은 면 #1c2b23). main 병합으로 확정된다.
+- **생성기:** `scripts/theme-gen.mjs`에서 Dev AI를 Light·Dark 지원 조합으로 올렸다. `--candidate` 경로와 `pilots/devai-candidate/`는 지웠다. 테스트 기대값도 같은 계약으로 바꿨다(Dev AI Dark를 지원 밖으로 보던 기대는 폐지, 후보 플래그는 FAIL).
+- **검사:** `verification/check.py`의 조합 목록에 Dev AI 2개를, 대비 쌍에 브랜드 글자·focus의 bg.page·inset 쌍 5개를 더했다. `preview/tokens.css`에 Dev AI 브랜드 두 블록을 더했다. `tokens-baseline.json`에 새 토큰 파일 두 개의 지문을 더했다. 기존 값·검사 기준은 바꾸지 않았다.
+- **문서:** `docs/02` §2 지원 조합 6개와 브랜드 색 쓰임(주요 행동·선택·현재 위치·링크·초점, 중립 바탕), `docs/11` §4.1·§6, `themes/theme-contract.md` §5, `products.md`, `AI_START_HERE.md`, `README.md`, `docs/rules/decoration.md` 승인 범위에 "이번 정식 등록은 이 범위를 바꾸지 않는다" 한 줄을 더했다. 기존 "main 병합 때 확정" 문장은 그대로 두었다.
+- **바꾸지 않은 것:** Finance·Carelog 토큰 값과 생성 테마 값, 기존 토큰 이름. 제품 화면(Dev AI 저장소)에는 아직 반영되지 않았다. 적극 화면의 승인 범위(진한 초록 면)는 그대로다.
+- **알려진 한계:** 다크 subtle `#1c2b23`은 대비 기준으로 맞춘 값이다(8.51:1). 주 버튼을 눌러도 색이 바뀌지 않는다(strong과 deep이 같음). 제품 적용 전에 눌림 색을 정해야 한다. 성공 상태색(`status.success` #0a6b3b)과 브랜드 초록은 색상 계열이 가까워 상태는 상태색과 아이콘·문구로만 알린다. 실화면 렌더 대비와 실제 제품 적용은 NOT_RUN이다. Carelog 옅은 면 4.46:1 known gap은 기존 검사 기록 그대로다.
+- **포함 범위:** 이 버전에는 아래 Unreleased 항목 1건(병합 뒤 낡은 문장과 외부 원문 보관 상태를 현재 사실에 맞춤)도 함께 든다. 제목은 그대로 두고 v1.3.0에 포함된 것으로 본다.
+- **파일 확인 목록:** MANIFEST.sha256에 Dev AI 브랜드 토큰 파일 2개(`tokens/brand.devai.light|dark.tokens.json`)의 해시 줄을 더했다.
+
 ## Unreleased: 병합 뒤 낡은 문장과 외부 원문 보관 상태를 현재 사실에 맞춤 (다음 patch 후보, 버전 표기는 릴리스 때)
 
 - **해결할 문제:** README·docs/12·AI_START_HERE에 병합 전 상태("승인 대기", "미병합", "실제 전달 0장")와 "원본 복구 미구현·설계 중"이 남아 있었다. 외부 원문은 dev에 고른 파일만 보관됐는데 문서에는 보관 사실이 빠져 있었다.

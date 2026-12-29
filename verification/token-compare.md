@@ -9,6 +9,8 @@
 | carelog-b/dark/compact | 165 | 86 | 0 | 0 | 0 |
 | carelog-a/light/compact (cmp) | 165 | 86 | 0 | 0 | 0 |
 | carelog-a/dark/compact (cmp) | 165 | 86 | 0 | 0 | 0 |
+| devai/light/comfortable | 165 | 86 | 0 | 0 | 0 |
+| devai/dark/comfortable | 165 | 86 | 0 | 0 | 0 |
 
 ## Unresolved aliases / cycles: 0
 
@@ -155,6 +157,10 @@
 - carelog-a/light/compact (cmp) bg: resolved={'colorSpace': 'srgb', 'components': [0.9137, 0.9255, 0.9373], 'hex': '#e9ecef'} target(color.surface.control)={'colorSpace': 'srgb', 'components': [0.9137, 0.9255, 0.9373], 'hex': '#e9ecef'} css=#e9ecef : OK
 - carelog-a/dark/compact (cmp) fg: resolved={'colorSpace': 'srgb', 'components': [0.7059, 0.7373, 0.7725], 'hex': '#b4bcc5'} target(color.text.secondary)={'colorSpace': 'srgb', 'components': [0.7059, 0.7373, 0.7725], 'hex': '#b4bcc5'} css=#b4bcc5 : OK
 - carelog-a/dark/compact (cmp) bg: resolved={'colorSpace': 'srgb', 'components': [0.1647, 0.1843, 0.2078], 'hex': '#2a2f35'} target(color.surface.control)={'colorSpace': 'srgb', 'components': [0.1647, 0.1843, 0.2078], 'hex': '#2a2f35'} css=#2a2f35 : OK
+- devai/light/comfortable fg: resolved={'colorSpace': 'srgb', 'components': [0.3059, 0.349, 0.4078], 'hex': '#4e5968'} target(color.text.secondary)={'colorSpace': 'srgb', 'components': [0.3059, 0.349, 0.4078], 'hex': '#4e5968'} css=#4e5968 : OK
+- devai/light/comfortable bg: resolved={'colorSpace': 'srgb', 'components': [0.9137, 0.9255, 0.9373], 'hex': '#e9ecef'} target(color.surface.control)={'colorSpace': 'srgb', 'components': [0.9137, 0.9255, 0.9373], 'hex': '#e9ecef'} css=#e9ecef : OK
+- devai/dark/comfortable fg: resolved={'colorSpace': 'srgb', 'components': [0.7059, 0.7373, 0.7725], 'hex': '#b4bcc5'} target(color.text.secondary)={'colorSpace': 'srgb', 'components': [0.7059, 0.7373, 0.7725], 'hex': '#b4bcc5'} css=#b4bcc5 : OK
+- devai/dark/comfortable bg: resolved={'colorSpace': 'srgb', 'components': [0.1647, 0.1843, 0.2078], 'hex': '#2a2f35'} target(color.surface.control)={'colorSpace': 'srgb', 'components': [0.1647, 0.1843, 0.2078], 'hex': '#2a2f35'} css=#2a2f35 : OK
 - alias result: PASS
 
 ## Typography weight / tracking (added: 9 roles x 6 combos)
@@ -215,6 +221,24 @@
 | carelog-a/dark/compact (cmp) | supporting | 400 | 400 | 0 px | 0px | PASS |
 | carelog-a/dark/compact (cmp) | meta | 400 | 400 | 0 px | 0px | PASS |
 | carelog-a/dark/compact (cmp) | label | 600 | 600 | 0 px | 0px | PASS |
+| devai/light/comfortable | page-title | 700 | 700 | -0.48 px | -0.48px | PASS |
+| devai/light/comfortable | section-title | 700 | 700 | -0.18 px | -0.18px | PASS |
+| devai/light/comfortable | content-title | 600 | 600 | 0 px | 0px | PASS |
+| devai/light/comfortable | key-value | 700 | 700 | -0.22 px | -0.22px | PASS |
+| devai/light/comfortable | body | 400 | 400 | 0 px | 0px | PASS |
+| devai/light/comfortable | reading | 400 | 400 | 0 px | 0px | PASS |
+| devai/light/comfortable | supporting | 400 | 400 | 0 px | 0px | PASS |
+| devai/light/comfortable | meta | 400 | 400 | 0 px | 0px | PASS |
+| devai/light/comfortable | label | 600 | 600 | 0 px | 0px | PASS |
+| devai/dark/comfortable | page-title | 700 | 700 | -0.48 px | -0.48px | PASS |
+| devai/dark/comfortable | section-title | 700 | 700 | -0.18 px | -0.18px | PASS |
+| devai/dark/comfortable | content-title | 600 | 600 | 0 px | 0px | PASS |
+| devai/dark/comfortable | key-value | 700 | 700 | -0.22 px | -0.22px | PASS |
+| devai/dark/comfortable | body | 400 | 400 | 0 px | 0px | PASS |
+| devai/dark/comfortable | reading | 400 | 400 | 0 px | 0px | PASS |
+| devai/dark/comfortable | supporting | 400 | 400 | 0 px | 0px | PASS |
+| devai/dark/comfortable | meta | 400 | 400 | 0 px | 0px | PASS |
+| devai/dark/comfortable | label | 600 | 600 | 0 px | 0px | PASS |
 
 ### letterSpacing unit scan (tokens/*.json)
 - letterSpacing nodes scanned: 18

@@ -9,8 +9,8 @@
 - 이름: 점을 하이픈으로(`color.text.secondary` → `--color-text-secondary`, `docs/02-foundation.md` §3). `typography.*` 는 `--typography-<role>-font-size|font-weight|line-height|letter-spacing|font-family` 로 풀어 쓴다. `palette.*`·`shadow.overlay-light|dark` 는 컴포넌트가 직접 읽지 않으므로 내보내지 않는다.
 - 선택자: `[data-product="<p>"][data-mode="<m>"]` 한 블록(밀도는 제품 고정이라 같은 블록). 제품 앱의 선택자 전환(`:root`/`.dark` → 속성)은 Phase 6 결정이며 이번 범위 밖.
 - 색 값은 hex, 알파는 `rgb(r g b / a)`. 줄 높이는 토큰 그대로 글자 크기 대비 비율(예 1.364).
-- 생성물: `themes/theme.<product>.<mode>.css` 4개(finance·carelog × light·dark). `node scripts/theme-gen.mjs --all` 로 쓰고 `--all --check` 로 JSON과 일치를 확인한다.
-- Dev AI: 공식 생성 대상이 아니다(§5).
+- 생성물: `themes/theme.<product>.<mode>.css` 6개(finance·carelog·devai × light·dark). `node scripts/theme-gen.mjs --all` 로 쓰고 `--all --check` 로 JSON과 일치를 확인한다.
+- Dev AI: 정식 생성 대상(Light·Dark, §5).
 
 ## 2. shadcn 매핑 (§7.2)
 
@@ -35,7 +35,7 @@
 
 1. `brand.<product>.<mode>` 5토큰(`strong·deep·subtle·on-strong·focus`) 중 하나라도 없으면 FAIL.
 2. 대비: `on-strong` on `strong` 4.5:1, `focus` 3.0:1(`bg.page`·`bg.work`·`surface.card`·`brand.subtle` 위, `verification/check.py` 비텍스트 기준과 같음). 미달 FAIL.
-3. 지원 조합(`docs/02-foundation.md` §2) 밖 요청 FAIL: Finance Compact, Carelog Comfortable, **Dev AI Dark**, 알 수 없는 제품, 후보 플래그 없는 Dev AI.
+3. 지원 조합(`docs/02-foundation.md` §2) 밖 요청 FAIL: Finance Compact, Carelog Comfortable, Dev AI Compact, 알 수 없는 제품, `--candidate` 인자(폐지).
 4. 런타임 폴백 없음.
    - 지금 있는 동작: 위 1~3 에서 생성기(`scripts/theme-gen.mjs`)가 오류 메시지와 함께 비 0 종료하고 출력 파일을 쓰지 않는다.
    - 앞으로의 계약(아직 연결 안 됨, NOT_RUN): 제품 앱 빌드가 이 생성기 실패 또는 `--all --check` 불일치에서 실패하도록 연결한다. 제품 빌드 연결은 이번 범위에 없다.
@@ -44,12 +44,13 @@
 
 생성물 첫 줄: `foundation: v<VERSION> · theme: <product>@<sha8>`. `<VERSION>` 은 저장소 `VERSION`, `<sha8>` 은 입력 4파일(이름+내용)의 sha256 앞 8자. 시각·경로가 들어가지 않아 같은 입력이면 같은 결과다. react-ui SemVer와는 별개 축이다.
 
-## 5. Dev AI 후보 (D2: 미승인 후보로만)
+## 5. Dev AI 브랜드 (정식 등록, v1.3.0)
 
-- 후보 브랜드 5토큰: `pilots/devai-candidate/brand.devai.light.candidate.tokens.json`. `tokens/` 에 넣지 않는다. 파일 설명과 생성물 헤더에 "미승인 후보 — 정본 아님".
-- 생성: `node scripts/theme-gen.mjs --product devai --mode light --candidate <후보 파일> --out pilots/devai-candidate/theme.devai.light.candidate.css`. 후보 CLI 는 `--out` 이 필수이고(없으면 FAIL, stdout 출력 없음) `pilots/devai-candidate/` 밖이면 FAIL. 라이브러리 `generate()` 는 문자열만 돌려주며 파일을 쓰지 않는다.
-- 값은 제안 폴더 §4.1 후보 팔레트의 Primary `#216247` 와 시안의 `--t-deep`·`--t-subtle` 에서 옮긴 것이며 Pilot 측정 전이다. Deep Green·Lime·Paper 는 브랜드 5토큰 밖이라 넣지 않았다(랜딩 한정 후보, H1~H3 보류).
-- 공식 지원 조합 표는 바뀌지 않는다. Dev AI Dark 는 계속 지원 밖이다.
+- 브랜드 5토큰: `tokens/brand.devai.light.tokens.json`(strong·deep `#216247`, subtle `#e7ece3`, on-strong `#ffffff`), `tokens/brand.devai.dark.tokens.json`(strong·deep `#8fd3ac`, subtle `#1c2b23`, on-strong `#0b130f`). Dev AI 브랜드 초록을 v1.3.0에 정식 등록(라이트 #216247, 다크 #8fd3ac, 다크 옅은 면 #1c2b23). main 병합으로 확정된다. 대비 값은 `verification/contrast-matrix.md`.
+- 생성: `node scripts/theme-gen.mjs --product devai --mode light|dark` → `themes/theme.devai.<mode>.css`. `--all --check`에 포함된다.
+- 대비(게이트 계산): on-strong 4.5:1 이상, focus 3:1 이상(page·work·card·brand.subtle 위). 실제 값은 `verification/contrast-matrix.md`.
+- 제품 화면 적용은 제품별 PR이다. 이 등록은 제품 화면이 이미 쓴다는 뜻이 아니다.
+- 정식 등록 전 후보 경로(`pilots/devai-candidate/`)는 삭제했다. 값의 원본은 `tokens/`다.
 
 ## 부록. 동등성 결과 (Finance·Carelog 현행 vs 생성물)
 

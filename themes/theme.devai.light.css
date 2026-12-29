@@ -1,6 +1,5 @@
-/* foundation: v1.1.8 · theme: devai-candidate@2e5f7269
+/* foundation: v1.3.0 · theme: devai@eef83048
  * product=devai mode=light density=comfortable
- * 미승인 후보 — 정본 아님. Owner 승인 전 제품 적용·지원 조합 발효 아님(D2).
  * 생성물: scripts/theme-gen.mjs 가 유일한 쓰기 주체. 손으로 고치지 않는다. */
 [data-product="devai"][data-mode="light"] {
   color-scheme: light;
@@ -46,6 +45,7 @@
   --motion-duration-long: 280ms;
   /* semantic + brand */
   --color-bg-page: #f2f4f6;
+  --color-bg-work: #ffffff;
   --color-surface-card: #ffffff;
   --color-surface-inset: #f2f4f6;
   --color-surface-control: #e9ecef;

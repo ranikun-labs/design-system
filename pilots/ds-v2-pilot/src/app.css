@@ -7,8 +7,8 @@
 @import '../../../themes/theme.finance.dark.css';
 @import '../../../themes/theme.carelog.light.css';
 @import '../../../themes/theme.carelog.dark.css';
-/* 미승인 후보 — 정본 아님. Preview 전용. */
-@import '../../devai-candidate/theme.devai.light.candidate.css';
+/* Dev AI 브랜드 초록 정식 토큰 적용 예시. 미출시 예시, Preview 전용. */
+@import '../../../themes/theme.devai.light.css';
 
 @font-face {
   font-family: 'Pretendard Variable';

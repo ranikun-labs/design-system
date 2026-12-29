@@ -78,6 +78,8 @@
 [data-product="carelog-a"][data-mode="dark"]  { --color-brand-strong: #4fa8d6; --color-brand-deep: #a6d3ee; --color-brand-subtle: #13283a; --color-brand-on-strong: #0b1220; }
 [data-product="carelog-b"][data-mode="light"] { --color-brand-strong: #007974; --color-brand-deep: #00605c; --color-brand-subtle: #d9f1ef; --color-brand-on-strong: #ffffff; }
 [data-product="carelog-b"][data-mode="dark"]  { --color-brand-strong: #3cb7ab; --color-brand-deep: #8fe0d6; --color-brand-subtle: #0f2e2c; --color-brand-on-strong: #0b1220; }
+[data-product="devai"][data-mode="light"]  { --color-brand-strong: #216247; --color-brand-deep: #216247; --color-brand-subtle: #e7ece3; --color-brand-on-strong: #ffffff; }
+[data-product="devai"][data-mode="dark"]   { --color-brand-strong: #8fd3ac; --color-brand-deep: #8fd3ac; --color-brand-subtle: #1c2b23; --color-brand-on-strong: #0b130f; }
 [data-product] { --color-focus: var(--color-brand-strong); }
 
 /* ---------- density (information amount & spacing; NOT responsive, NOT radius) ---------- */

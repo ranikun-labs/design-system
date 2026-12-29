@@ -4,7 +4,7 @@ Ranikun Labs 제품들이 함께 쓰는 **디자인 기준 저장소**입니다.
 
 > **이 문서는 지도이며, 규칙의 정본은 연결된 문서입니다.** 토큰 값과 규칙 문장은 여기에 복사하지 않습니다. 상태 기록은 [`docs/12`](docs/12-capability-status.md)(비규범 상세 현황표)에 있고, 정본과 다르면 정본이 우선합니다.
 
-- 정본 버전: **Ranikun Labs Design Foundation v1.2.0** (`VERSION`)
+- 정본 버전: **Ranikun Labs Design Foundation v1.3.0** (`VERSION`)
 - 상태 기준일: **2026-12-28**
 - AI 세션은 작업 전에 [`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 읽습니다.
 
@@ -66,11 +66,11 @@ flowchart TB
 
 | 층 | 무엇이 있나 | 지금 상태 |
 |---|---|---|
-| Foundation (L2) | 철학, 색·간격·글자·면 기준, 컴포넌트 규범, QA 항목, 규칙 층 | 규칙·설계 완료, 병합 완료 (v1.2.0) |
-| Token (L2) | DTCG 형식 토큰. v1.0.0 값 동결. 움직임 시간 토큰 3개(v1.1.0), 장식 시트 토큰 3개와 작업 바탕 토큰 1개(v1.2.0) 추가 | 구현 완료. 형식 세부는 규격 원문과 대조하지 않음 |
+| Foundation (L2) | 철학, 색·간격·글자·면 기준, 컴포넌트 규범, QA 항목, 규칙 층 | 규칙·설계 완료, 병합 완료 (v1.2.0 기준) |
+| Token (L2) | DTCG 형식 토큰. v1.0.0 값 동결. 움직임 시간 토큰 3개(v1.1.0), 장식 시트 토큰 3개와 작업 바탕 토큰 1개(v1.2.0) 추가, Dev AI 브랜드 토큰 2개 파일(v1.3.0) 추가 | 구현 완료. 형식 세부는 규격 원문과 대조하지 않음 |
 | Theme (L3) | 제품별 테마 CSS(light·dark)와 계약 문서 | 구현 완료. 제품은 파일을 가져오지 않고 값을 손으로 옮김 |
 | 공통 React UI (L4) | 버튼, 카드, 입력, 배지, 알림, 대화상자, 상태 화면 등 | 구현 완료, 비공개 게시. 공개 범위 UNKNOWN |
-| 제품 정체성 (L3·L6) | Carelog 브랜드 Teal(2026-12-09 Owner 확정), Finance 브랜드, Dev AI 후보 팔레트 | Carelog·Finance는 값을 손으로 옮김. Dev AI는 후보(제품 미적용) |
+| 제품 정체성 (L3·L6) | Carelog 브랜드 Teal(2026-12-09 Owner 확정), Finance 브랜드, Dev AI 브랜드 초록(v1.3.0 정식 등록) | Carelog·Finance는 값을 손으로 옮김. Dev AI 초록은 정식 토큰이고 제품 화면 적용은 제품 PR 뒤
 
 - 공통 UI 버전과 게시 기록은 [`products.md`](products.md)가 정본입니다. 구성 목록과 설치 방법은 [`packages/react-ui/README.md`](packages/react-ui/README.md)에 있습니다.
 - 공통 UI 패키지는 비공개 패키지 저장소에만 게시합니다. 공개 전환과 다음 게시는 Owner Gate입니다.
@@ -283,7 +283,7 @@ flowchart TB
 - MANIFEST.sha256에 적힌 파일이 보존 대상입니다. 구현, 제안, 사례 폴더는 원본 밖입니다.
 - 위 목록 밖 파일 중 등록용 관리 파일(`README.md`, `products.md`, `docs/12-capability-status.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`)은 원본 ZIP에 없던 파일입니다.
 - v1.0.0 원본 ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
-- 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet`(목록은 234줄).
+- 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet`(목록은 236줄).
 - v1.0.0 원격 태그 푸시는 아직 막혀 있어, 원본 검증과 분리해 따로 추적합니다.
 - 원본 문서 4곳에 있던 외부 게시본(캔버스) 링크는 공개 전환을 위해 "비공개 정본 참조"로 바꿨습니다. 이전 값은 Git 이력에 있습니다. 그 게시본의 공유 범위는 Owner 결정이며, 넓히려면 Owner 승인이 필요합니다.
 

@@ -10,10 +10,11 @@
 | brand.finance.{light,dark}.tokens.json | Finance 브랜드 4개 + focus |
 | brand.carelog-a.{light,dark}.tokens.json | Carelog A(현행 청색) 비교안 |
 | brand.carelog-b.{light,dark}.tokens.json | Carelog B(Teal) 비교안 |
+| brand.devai.{light,dark}.tokens.json | Dev AI 브랜드 초록 5개씩(v1.3.0 정식 등록). 제품 화면 적용 전 |
 | density.{comfortable,compact}.tokens.json | 타이포 역할 9개 + 레이아웃 간격 |
 
 **해석 순서:** foundation → semantic.<mode> → brand.<product>.<mode> → density.<density>
-**지원 조합(4개):** finance·light·comfortable, finance·dark·comfortable, carelog·light·compact, carelog·dark·compact. 자세한 규칙은 `docs/02-foundation.md` §2.
+**지원 조합(6개):** finance·light·comfortable, finance·dark·comfortable, carelog·light·compact, carelog·dark·compact, devai·light·comfortable, devai·dark·comfortable. 자세한 규칙은 `docs/02-foundation.md` §2.
 
 **형식 주의:** DTCG 2025.10 세부 형식(color 객체, dimension 객체, typography·shadow 복합 타입, 그룹 `$type` 상속)은 이 세션에서 원문을 확인하지 못했어(NOT_VERIFIABLE). 작성자가 아는 규격대로 썼으니 검수할 때 원문과 대조해 줘.
 

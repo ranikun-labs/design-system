@@ -11,7 +11,7 @@ export const THEMES: readonly ThemeOption[] = [
   { id: 'finance-dark', label: 'Finance Dark', product: 'finance', mode: 'dark' },
   { id: 'carelog-light', label: 'Carelog Light', product: 'carelog', mode: 'light' },
   { id: 'carelog-dark', label: 'Carelog Dark', product: 'carelog', mode: 'dark' },
-  { id: 'devai-light', label: 'Dev AI 후보 Light', product: 'devai', mode: 'light', candidate: true },
+  { id: 'devai-light', label: 'Dev AI Light (미출시 예시)', product: 'devai', mode: 'light', candidate: true },
 ];
 
 export function findTheme(id: string | null): ThemeOption {

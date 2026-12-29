@@ -1,10 +1,10 @@
-# AI_START_HERE: Ranikun Labs Design Foundation v1.2.0
+# AI_START_HERE: Ranikun Labs Design Foundation v1.3.0
 
 AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문서 하나만 먼저 읽어.** 여기 적힌 순서와 우선순위를 따르면 돼.
 
 ## 1. 버전 확인
 
-- `VERSION` = `v1.2.0`(2026-12-28, 새 토큰 추가는 minor). 이전 판 v1.1.8(2026-12-08)의 기록은 `CHANGELOG.md`에 있어. Owner가 2026-12-08에 진행을 결정했어(2026-12-07 "v1.1.0 일괄" 결정 실행). v1.1.0은 v1.0.0에 **v1.1 규칙 층 `docs/rules/`(정식 규칙 7개)** 와 **움직임 시간 토큰 3개**(`motion.duration.*`)를 더한 판이야. 기존 토큰 값·이름은 v1.0.0과 같아.
+- `VERSION` = `v1.3.0`(2026-12-29, 새 토큰 추가는 minor. v1.3.0은 Dev AI 브랜드 토큰 추가). 직전 판 v1.2.0(2026-12-28)의 기록도 `CHANGELOG.md`에 있어. 이전 판 v1.1.8(2026-12-08)의 기록은 `CHANGELOG.md`에 있어. Owner가 2026-12-08에 진행을 결정했어(2026-12-07 "v1.1.0 일괄" 결정 실행). v1.1.0은 v1.0.0에 **v1.1 규칙 층 `docs/rules/`(정식 규칙 7개)** 와 **움직임 시간 토큰 3개**(`motion.duration.*`)를 더한 판이야. 기존 토큰 값·이름은 v1.0.0과 같아.
 - v1.0.0은 Owner가 2026-11-24에 확정했어(Fable Delta Review PASS. Sol Delta Review는 Owner 결정으로 생략).
 - `MANIFEST.sha256`으로 파일을 확인해: `sha256sum -c MANIFEST.sha256 --quiet`. 불일치가 있으면 작업하지 말고 보고해.
 - rc1(ZIP `4df91a3a…d24fe`)과 rc2(ZIP `63957ec4…5e61c1`)는 따로 보존돼 있어. 이전 버전 파일을 고치지 마.
@@ -14,7 +14,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 
 | 순서 | 파일 | 무엇 |
 |---|---|---|
-| 1 | `tokens/*.tokens.json` + `tokens/README.md` | 값의 정본(DTCG 2025.10). **동결**(v1.1.0은 `motion.duration.*` 3개, v1.2.0은 `color.decor.sheet.*` 3개와 `color.bg.work` 1개 추가). 이후 추가분과 변경은 `CHANGELOG.md`에 있어. 바꾸려면 근거와 영향부터 Owner에게. 기준선 `verification/tokens-baseline.json` |
+| 1 | `tokens/*.tokens.json` + `tokens/README.md` | 값의 정본(DTCG 2025.10). **동결**(v1.1.0은 `motion.duration.*` 3개, v1.2.0은 `color.decor.sheet.*` 3개와 `color.bg.work` 1개 추가, v1.3.0은 `brand.devai.light|dark` 추가). 이후 추가분과 변경은 `CHANGELOG.md`에 있어. 바꾸려면 근거와 영향부터 Owner에게. 기준선 `verification/tokens-baseline.json` |
 | 2 | `docs/02-foundation.md` | 계층, 해석 순서, 네이밍, 레이어, 스케일, 타이포 역할, §7 행동 강도(세 질문), §10 표현 강도(B·C) |
 | 3 | `docs/rules/README.md` → `docs/rules/*.md` | **v1.1 정식 규칙 7개 파일(규칙 행 8개, `motion.md`에 2개 규칙):** 저장 결과와 다음 행동, 움직임(시간·감소 모드·화면 요소 전환·화면 이동, 업무 화면과 소개 화면 구분 §1.12, 패턴 고르기 §1.13), 반응형 레이아웃, UX 문구, 날짜 표기, 넓은 화면 두 칸 동작, 장식 그래픽과 화면 목적별 브랜드 표현 강도(`decoration.md`, 강도는 §1.3에서 먼저 정하고, 그 절의 "반드시 지킬 것"과 "전문적 판단"을 구분함. 장식은 빈 화면·온보딩·제품 소개·공개 안내·프로모션에만 허용). 각 문서의 "다음 단계 계획(비규범)" 절은 규칙이 아니야 |
 | 4 | `docs/05-specs.md` | Button, Modal, Checkbox·Status Display·Select Chip, 기록 흐름(§3b), Guest 복귀(§3c), 초안 충돌(§4), Carelog 상태·시간(§5) |
@@ -82,7 +82,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 **이 문�
 - **설치와 인증:** `packages/react-ui/README.md`(소비하는 법)와 `packages/react-ui/PUBLISHING.md` §5를 따라. 여기에 복사하지 않아.
 - **Theme:** `themes/theme.{finance,carelog}.{light,dark}.css`야. `scripts/theme-gen.mjs`가 토큰에서 생성하니 손으로 고치지 마. 선택자는 `[data-product][data-mode]`이고 규칙은 `themes/theme-contract.md`에 있어.
 - **Tailwind v4:** `packages/react-ui/theme-bridge.css`가 Theme 변수를 Tailwind 토큰 클래스로 이어 줘.
-- **후보는 정본이 아니야:** `pilots/devai-candidate/`는 Dev AI Theme 후보야. 승인 전에는 따라 쓰지 마.
+- **Dev AI 브랜드 색은 정식이야:** `tokens/brand.devai.light|dark.tokens.json`(v1.3.0, Owner 승인). 제품 화면에 아직 적용되지 않았어. 적용은 제품 PR 뒤에만 말해.
 - **제품이 이미 쓰는지:** 각 제품의 `package.json`이 정본이니 거기서 먼저 확인해. 2026-12-26에 본 제품 `origin/dev`에서는 Carelog가 react-ui 0.4.0, Finance가 0.1.0을 쓰고 Dev AI는 쓰지 않아. 게시 상태와 확인한 커밋은 `products.md`에 있어.
 - **작업 방법:** 외부 사용자용 AI 디자인 Skill은 **입출력 계약 초안 · 실행 경로 없음 · 공개·활성화 보류** 상태야. 내부용 디자인 Skill은 `ranikun-labs/oh-my-ai` dev의 `skills/design/`에 있어(2026-12-22 확인). Skill은 "어떻게 일할지"이고, 무엇이 맞는지는 이 저장소의 문서·토큰이 정본이야.
 - 공통 UI에 없는 요소가 필요하면 §7 기준으로 올려. 제품 안에 복사본을 새로 만들지 마.

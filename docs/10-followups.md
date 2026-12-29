@@ -37,7 +37,7 @@
 
 | # | 항목 | 완료 조건 |
 |---|---|---|
-| FG-1 | Variables (컬렉션: 모드·브랜드·밀도) | 4개 지원 조합의 값이 토큰 해석값과 일치 (자동 대조) |
+| FG-1 | Variables (컬렉션: 모드·브랜드·밀도) | 6개 지원 조합(Dev AI 2개 포함)의 값이 토큰 해석값과 일치 (자동 대조) |
 | FG-2 | 복합 토큰 변환 (typography, shadow) | Text Style·Effect Style로 변환하고 대조표 |
 | FG-3 | Alias·매핑 검증 | 별칭 유지 여부를 기록 |
 | FG-4 | Components·Variants, Auto Layout | Button(크기·강도), Choice(Checkbox, Select Chip), Status, Card, Modal, Timeline |
