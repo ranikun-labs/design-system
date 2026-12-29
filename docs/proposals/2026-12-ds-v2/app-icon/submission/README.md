@@ -1,6 +1,6 @@
 # Dev AI 앱 아이콘 제출용 파일 (B2 후보)
 
-**상태: 시안, Owner 확인 전.** 새 개념을 만들지 않았다. 이전 B안 가운데 B2 "완성되는 마름모"의 형태를 그대로 쓰고, 제출용 바탕만 정사각형으로 고쳤다. 정식 브랜드 아님. 최종 형태와 제출 여부는 Owner가 정한다.
+**상태: 앱 등록 제출용으로 확정 (2026-12-29 Owner). 영구 브랜드 정체성 확정은 아님.** 새 개념을 만들지 않았다. 이전 B안 가운데 B2 "완성되는 마름모"의 형태를 그대로 쓰고, 제출용 바탕만 정사각형으로 고쳤다. 정식 브랜드 아님. 최종 형태와 제출 여부는 Owner가 정한다.
 
 비교 화면: [compare.html](compare.html), [compare.png](compare.png) (2배 해상도)
 
@@ -11,7 +11,7 @@
 | 형식 | PNG, JPEG, WebP, SVG 허용 | OpenAI: [Submit apps / plugin deploy](https://developers.openai.com/apps-sdk/deploy/submission) "Supported image formats are PNG, JPEG, WebP, and SVG, at most 5 MiB each." |
 | 크기 | 정사각형, 최소 48×48px. 래스터는 한 변 최대 4096px. SVG는 정사각 viewBox 최소 48 | 같은 페이지 "Icons and logos must be square and at least 48 by 48 pixels." |
 | 라이트·다크 | 다크 변형은 선택 사항 | 같은 페이지 "Dark variants are optional." |
-| 필드 | `logo`(주 목록 아이콘), `composerIcon`(입력창 아이콘), 각각 다크 변형 `logoDark`, `composerIconDark` | 같은 페이지 필드 표 "`logo` is ‘Relative path to the primary listing icon.’", "`composerIcon` is ‘Relative path to the icon used in the composer.’" |
+| 필드 | `logo`(주 목록 아이콘), `composerIcon`(입력창 아이콘), 각각 다크 변형 `logoDark`, `composerIconDark` | 같은 페이지 필드 표: `logo` → “Relative path to the primary listing icon.”, `composerIcon` → “Relative path to the icon used in the composer.” |
 | 두 필드 모두 필요 | 패키지에 둘 다 넣으라고 함 | 같은 페이지 "Include `logo` and `composerIcon` in packages you prepare for distribution." / "Codex package validation requires both" |
 | 같은 파일을 두 필드에 쓸 수 있는지 | **확인 안 됨** (원문에 없음) | 같은 페이지 |
 | 바탕·모서리·파비콘·상표 | 원문에 없음 (확인 안 됨) | 같은 페이지 |
