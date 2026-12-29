@@ -1,6 +1,6 @@
 04fb32fdd5cc184b4ee06c5fa56430ab7a9913a95aa3b6de9c8ccb045be6fad7  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
-bd8449d300ddf68884f991bc807c7aaacb9bd169821e0bbf089ae9c486d9ca7c  ./docs/02-foundation.md
+a58cf420b26dcaea4ca92a3ff06682d1f0000202f5e090c665bd53ca6d7324f9  ./docs/02-foundation.md
 85bcb2fb30d45a08bdf68628f8b9b9a8d53dc28fb99ba7aa0646440874be494d  ./docs/03-oklch-conversion.md
 5cc9c4d0c17627250db8be5e956ea7f250c0661895ec66daec577b3482950f76  ./docs/04-guidelines.md
 20a17418615903a2adb8b147ef4d02122f54252790fa0cd2d108f38c36725acc  ./docs/05-specs.md
@@ -21,7 +21,7 @@ a529a33d8c84b2366b5e5662d8e0c00d3077bee6fe81630afdbb9f098a0a13ee  ./docs/rules/m
 433be1b40d47f92e5282594c8628788cf4bb57b0c4caead9101196e6e493d99f  ./docs/rules/responsive-layout.md
 8c24220bd1e62146e251b1a98a47c9d062c2251f05e637e77b3575de9b829031  ./docs/rules/save-outcome-and-next-action.md
 66065213a01a1824877da768e8de0c3c6a6e6b48b6996296f69249e2580d8004  ./docs/rules/screen-patterns.md
-224dd447772c71c8ebfac2baf1d08eeaa0e6fa3947d03e07e694c4f3ae5ac023  ./docs/rules/ux-writing.md
+a5c94426cd34162ddcc47e2da19cc19ed7f6ee6c85f5a148a1f625f7f7584de6  ./docs/rules/ux-writing.md
 fe162087d415c069c8148665fe9ff0db46283081a2900f4331df6ca0c36ed497  ./docs/rules/wide-layout.md
 e0b0c5b0e024594298eec8f76a7fab3cdd60c2ea1ca4b9a550cdbf42747833c7  ./handoff/APPLY_AND_REVERIFY_rc2.md
 271efb30c9c7761d1c892203f40f89420625e3e8f0549210ad1698d75ffde033  ./handoff/APPLY_RESULT_v1.0.0.md
