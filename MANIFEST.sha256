@@ -195,6 +195,8 @@ b286bca8fade854ab4b33556debf61c3aac75df5b0e569ad2fa919d047103a70  ./reference/ca
 3757bf5ea40b6bb9cac390b0ae587bbe7e3e877178989f9056871b0d8dacb556  ./tokens/brand.carelog-a.light.tokens.json
 1a2baebcdc9f5d5db45733b3aca8fd39ada2267d2d99b40a98d315e80c1292b7  ./tokens/brand.carelog-b.dark.tokens.json
 d29020fdfa19e9b57c980e64a3e5a45ff41ff0097110ac762aa0a1451ccd8848  ./tokens/brand.carelog-b.light.tokens.json
+c8a7bbdcf449641464cb29171690a88062d29e669a2ca6de8777cc597aa8def3  ./tokens/brand.devai.dark.tokens.json
+b2a0077ec2ee5b8aaa1607c21ed1516502ad3595c1faaa4b53afd74c7b1d75f3  ./tokens/brand.devai.light.tokens.json
 bf3114b02743d62b1d2e1d1289a243bf75282cdf570a9e1aa314a58dc18f1267  ./tokens/brand.finance.dark.tokens.json
 abac0fa286784cbbe69c10719ec281cc7a03fdc954dafa21914154ebf394c325  ./tokens/brand.finance.light.tokens.json
 fa3ef4700f68922b6dd29af76c73da570be62e38731a48c418b6ca62f3d07257  ./tokens/density.comfortable.tokens.json
@@ -231,4 +233,4 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 f38038427da2e215ca7b8f18bc7aaf4934c96d2a1a8306dee2af77ca6313a9d0  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
 b2a622cee3b734b1c2c9355822ce73de263f314bd984a9e70b6573ef197f8c8c  ./AI_START_HERE.md
-e23d76e43038eb7e65f326d93b8f80607ca7f37a882a1af7e52e39461890a264  ./CHANGELOG.md
+45287960349fc5624c00c686fdefd3e00387a881e88bbc692c4b20eadce8de86  ./CHANGELOG.md

@@ -283,7 +283,7 @@ flowchart TB
 - MANIFEST.sha256에 적힌 파일이 보존 대상입니다. 구현, 제안, 사례 폴더는 원본 밖입니다.
 - 위 목록 밖 파일 중 등록용 관리 파일(`README.md`, `products.md`, `docs/12-capability-status.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `licenses/`)은 원본 ZIP에 없던 파일입니다.
 - v1.0.0 원본 ZIP SHA-256: `fcc88ea2a468d6bf928bd433814a33283d552fb16a8cee1ee28b06c67f0b7850`
-- 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet`(목록은 234줄).
+- 원본 확인: `sha256sum -c MANIFEST.sha256 --quiet`(목록은 236줄).
 - v1.0.0 원격 태그 푸시는 아직 막혀 있어, 원본 검증과 분리해 따로 추적합니다.
 - 원본 문서 4곳에 있던 외부 게시본(캔버스) 링크는 공개 전환을 위해 "비공개 정본 참조"로 바꿨습니다. 이전 값은 Git 이력에 있습니다. 그 게시본의 공유 범위는 Owner 결정이며, 넓히려면 Owner 승인이 필요합니다.
 
