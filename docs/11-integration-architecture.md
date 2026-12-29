@@ -20,7 +20,7 @@ V1(Foundation v1.2.0)을 폐기하거나 메이저 버전을 정하지 않는다
 |---|---|
 | 지금 가능 | 기존 Foundation 문서·토큰·DS 내부 게이트, 공통 Dialog(구현됨, `react-ui` 0.3.0부터 게시본에 포함) |
 | 이번 변경 | 이 계약 문서 1개 추가(문서만) |
-| 아직 안 됨 | Foundation C6·C12 개정, C9 가운데 제목 크기 말고 나머지, Dev AI 토큰(후보), 공통 Dialog의 제품 적용, 콘텐츠 검사, 제품 Theme 전환(미착수) |
+| 아직 안 됨 | Foundation C6·C12 개정, C9 가운데 제목 크기 말고 나머지, Dev AI 제품 화면 적용(브랜드 토큰은 v1.3.0에 정식 등록), 공통 Dialog의 제품 적용, 콘텐츠 검사, 제품 Theme 전환(미착수) |
 
 ## 1. L1~L6 계층과 의존 방향
 
@@ -130,21 +130,18 @@ CT1~CT6은 Content 결정이며, Foundation 개정 후보 C4·C6·C9·C12와 ID�
 
 - 개정 대상은 C4·C6·C9·C12 네 건의 문구뿐이다. 토큰 값은 바꾸지 않는다.
 - **C4(브랜드 면), C6(상태 아이콘), C9(랜딩 큰 글자 예외)는 각각 별도 개정 PR, 독립 검수, Owner Gate를 거친다.** 한 건의 승인이 다른 건을 승인하지 않는다. C9 가운데 제목 크기는 2026-12-24 Owner 지시로 `docs/02` §5에 반영되고 main 병합 때 확정된다.
-- 이 문서는 정본 규칙을 바꾸지 않는다. 승인 전 후보는 Foundation 준수 또는 제품 적용 승인으로 읽지 않는다.
+- 이 문서는 정본 규칙을 바꾸지 않는다. 등록 승인이 제품 화면 적용 승인으로 읽히지 않는다.
 - C4·C6·C9 중 게이트 데이터(`verification/*`)를 건드리는 변경은 게이트 변경이므로 독립 검수를 끝까지 반복한다.
 - 신규 범용 Registry·Hook·검사 엔진은 만들지 않는다.
 
-### 4.1 C12 후보 등록 (지원 조합)
+### 4.1 C12 정식 등록 (지원 조합)
 
-C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합 4개 제한"은 그대로다.
+v1.3.0에서 Dev AI 조합(Light·Dark, Comfortable)을 지원 조합에 넣었다. `docs/02-foundation.md` §2의 지원 조합은 6개다.
 
 | mode | product | density | 상태 |
 |---|---|---|---|
-| light | Dev AI | comfortable | **후보(미승인)**. 정본 지원 조합 아님 |
-
-- Phase 2에서는 후보 상태로 Brand Token·조합을 검증한다.
-- Phase 5(Pilot)에서 D2(Dev AI 후보 팔레트)와 **같은 변경 단위**로 발효 여부를 Owner가 결정한다.
-- 발효 시에만 `docs/02-foundation.md:23`의 4개 제한, `docs/10-followups.md`의 FG-1, 관련 검사·조합 목록을 함께 갱신한다. 그 전에는 갱신하지 않는다.
+| light | Dev AI | comfortable | 정식 등록(v1.3.0). 제품 화면 미적용 |
+| dark | Dev AI | comfortable | 정식 등록(v1.3.0). 다크 subtle은 제안 값(Owner 확인) |
 
 ## 5. Token·Theme 연결 방향 (D4)
 
@@ -156,11 +153,11 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 - 상세 계약은 [`themes/theme-contract.md`](../themes/theme-contract.md)에 둔다. 이 문서는 내용을 복제하지 않는다.
 - 제품 Theme의 실제 전환과 화면 적용은 Phase 6 이후이며 이번 승인 범위 밖이다. Finance·Carelog 기존 적용값은 보존한다.
 
-## 6. Dev AI 후보 팔레트 (D2)
+## 6. Dev AI 브랜드 팔레트 (D2)
 
-- Dev AI의 Forest Green 계열 팔레트와 Art Direction은 **미승인 후보**다.
+- Dev AI의 초록 브랜드 팔레트는 Owner 승인으로 정식 등록됐다(v1.3.0). Forest Green 계열의 나머지 색과 Art Direction은 등록 범위 밖이다.
 - 공통 Foundation 규칙과 공통 React UI(L4)에 결합하지 않는다. 제품 Brand Token으로만 검증한다.
-- 정본 병합은 Phase 5(Pilot) 이후 Owner 승인으로만 한다. Dev AI V0.1 범위는 바뀌지 않는다.
+- 정본 등록은 Owner 승인으로 했다. 제품 화면 적용은 제품별 PR로 따로 한다. Dev AI V0.1 범위는 바뀌지 않는다.
 - Finance·Carelog 브랜드 색은 재선정하지 않는다. Carelog Status Rail 현행 계약은 유지한다(D5).
 
 ## 7. Dialog 순서 (D6)
@@ -201,7 +198,7 @@ C12는 **후보 등록만** 한다. `docs/02-foundation.md:23`의 "지원 조합
 | `@ranikun-labs/react-ui` 게시본 실제 조회, 인증 설치, Smoke | NOT_RUN. 게시 자체는 확인됨(0.3.0 게시 run 50978969771, 0.4.0 게시 run 51093545063, 모두 2026-12-22 성공) |
 | 랜딩 후보의 자동 검사, 390px, 200% 확대, Reflow, 비텍스트 대비, 스크린리더 | NOT_RUN(실행 전까지 유지) |
 | Hero 장식 개수·높이 1/3 측정 | NOT_RUN |
-| Dev AI 다크 모드 | 공식 미지원, 탐색용 시안. 대비 미검증 |
+| Dev AI 다크 모드 | 브랜드 토큰 정식 등록(v1.3.0). 제품 화면 미적용, 실화면 렌더 대비는 NOT_RUN |
 | 한쪽 테두리 출처(`docs/rules/decoration.md` §9) | UNKNOWN |
 | `omai-bplus`와 `oh-my-ai-fe`의 관계(이름 변경 여부) | UNKNOWN. 접근 불가(HTTP 403), 추정하지 않음 |
 | design-system 브랜치 보호·필수 체크, CODEOWNERS 부재 의미 | UNKNOWN |

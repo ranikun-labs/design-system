@@ -1,0 +1,60 @@
+{
+  "$description": "Brand · devai · light. Only these 5 tokens change between products. Dev AI 브랜드 초록 정식 등록(Owner 승인). 제품 화면 적용은 별도 PR. 값 근거: 시안 승인본 36b76b80…, 대비는 themes/theme-contract.md §5.",
+  "color": {
+    "$type": "color",
+    "brand": {
+      "strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1294,
+            0.3843,
+            0.2784
+          ],
+          "hex": "#216247"
+        },
+        "$description": "Fill of the single strong action; selected state; current position; links. Light 흰 글자 7.23:1."
+      },
+      "deep": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1294,
+            0.3843,
+            0.2784
+          ],
+          "hex": "#216247"
+        },
+        "$description": "Brand text on brand.subtle and on surface; text buttons. 같은 초록. 옅은 면 위 6.03:1."
+      },
+      "subtle": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9059,
+            0.9255,
+            0.8902
+          ],
+          "hex": "#e7ece3"
+        },
+        "$description": "Subtle action fill, selected row. 중립 바탕 위 옅은 초록 면."
+      },
+      "on-strong": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "hex": "#ffffff"
+        },
+        "$description": "Text/icon on brand.strong."
+      }
+    },
+    "focus": {
+      "$value": "{color.brand.strong}",
+      "$description": "Focus ring 2px + 2px offset."
+    }
+  }
+}

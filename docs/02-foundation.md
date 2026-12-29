@@ -20,7 +20,7 @@
 
 ## 2. 해석 규칙 (Resolver 문서, 엔진 아님)
 
-해석 순서는 `foundation → semantic.<mode> → brand.<product>.<mode> → density.<density>`야. 지원 조합은 4개로 제한해(D2).
+해석 순서는 `foundation → semantic.<mode> → brand.<product>.<mode> → density.<density>`야. 지원 조합은 6개로 제한해. Finance 2·Carelog 2·Dev AI 2(Light·Dark, 각 Comfortable 또는 제품 고정 밀도)야.
 
 | # | 조합 | mode | product | density | 상태 |
 |---|---|---|---|---|---|
@@ -28,8 +28,11 @@
 | 2 | Finance Dark Comfortable | dark | finance | comfortable | 설계 완료 |
 | 3 | Carelog Light Compact | light | carelog-b (비교: carelog-a) | compact | **Teal 확정**(Owner 2026-12-09, Carelog 계약 canon `carelog-architecture` 4e777ac `contracts/carelog-brand-color.md`). Compact·카드16/컨트롤10 적용 상태는 `products.md` 참조. 디자인 LOCK 해제(2026-11-24 Owner 승인, 시각 계약만, 반경 16/10 적용 승인). 제품 의미 계약은 유지(canon `carelog-architecture` 4e777ac `docs/design-engineering/2026-11-carelog-design-system-application/README.md`) |
 | 4 | Carelog Dark Compact | dark | carelog-b (비교: carelog-a) | compact | 설계 대상(다크 브랜드 값은 신규 후보) |
+| 5 | Dev AI Light Comfortable | light | devai | comfortable | 정식 등록(v1.3.0, Owner 승인 초록 #216247). 제품 화면 미적용 |
+| 6 | Dev AI Dark Comfortable | dark | devai | comfortable | 정식 등록(v1.3.0, 다크 초록 #8fd3ac). 다크 subtle #1c2b23은 제안(Owner 확인). 제품 화면 미적용 |
 
-- 지원하지 않는 조합(Finance Compact, Carelog Comfortable)은 만들지 않아. 사용자 밀도 전환 기능도 없어.
+- 지원하지 않는 조합(Finance Compact, Carelog Comfortable, Dev AI Compact)은 만들지 않아. 사용자 밀도 전환 기능도 없어.
+- **브랜드 색 쓰임(모든 제품 공통):** 주요 행동, 선택, 현재 위치, 링크, 초점에만 써. 설정·문서·일반 기능 화면의 바탕은 중립(`bg.work`·`bg.page`)이고, 다크 바탕도 브랜드 색으로 물들이지 않아. 성공 상태(`status.success`)는 브랜드 초록과 값이 가까우니 상태색과 아이콘·문구로만 알리고, 버튼·선택·링크에는 쓰지 않아. 소개·랜딩의 적극 표현은 기존 승인 범위 그대로야.
 - Carelog 3·4의 미확정 값이 1·2를 막지 않아. 1·2는 `brand.finance.*` 파일만 있으면 해석이 끝나.
 - Carelog 사용 제약(계약 원문 요지): 연한 Teal 면(`brand.subtle`) 위 글자는 `brand.deep`만 써. `brand.strong` 글자 on `brand.subtle`은 금지(라이트 4.46:1). 다크 기본 버튼은 `#3cb7ab`(`brand.strong`) 배경과 `#0b1220`(`brand.on-strong`) 글자만 써.
 - 미리보기에서는 `data-product`, `data-mode`, `data-density` 세 속성으로 같은 순서를 재현했어(`preview/tokens.css`, 수작업 매핑이며 변환 도구 아님).

@@ -31,6 +31,14 @@
    "value_fingerprint": "616c31228290d88905b2f66ac7af7478e6032524096a70dd65e3c9380e9b997b",
    "rc2_sha256": "cf413cfa13184435422a471a0e1ea03276f1d90864eac1fdb40d1712cb585b65"
   },
+  "tokens/brand.devai.dark.tokens.json": {
+   "sha256": "94c0bcb08de7e5eb79233c5052e944c114af316a91a8cc22b11dec90b48529cc",
+   "value_fingerprint": "3bcab698e4f66122279361c0072bda11c731bb92992544c969fa4eea941746e9"
+  },
+  "tokens/brand.devai.light.tokens.json": {
+   "sha256": "35cd217b18e14906a4d89ee3b3555ad7c91ae4fa4075c40658baab825d29179d",
+   "value_fingerprint": "59538139e259fc59978eb782866114abf8dc0dfe2d8d7605e5c5fab101b7e5ed"
+  },
   "tokens/density.comfortable.tokens.json": {
    "sha256": "fa3ef4700f68922b6dd29af76c73da570be62e38731a48c418b6ca62f3d07257",
    "value_fingerprint": "d26763aa76a2e4c4714982141fd412831d15510dd4c760005afb90eabf60e993",

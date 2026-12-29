@@ -25,7 +25,7 @@ const THEMES = [
   { id: 'finance-dark', css: 'themes/theme.finance.dark.css', sel: 'finance', mode: 'dark' },
   { id: 'carelog-light', css: 'themes/theme.carelog.light.css', sel: 'carelog', mode: 'light' },
   { id: 'carelog-dark', css: 'themes/theme.carelog.dark.css', sel: 'carelog', mode: 'dark' },
-  { id: 'devai-light', css: 'pilots/devai-candidate/theme.devai.light.candidate.css', sel: 'devai', mode: 'light' },
+  { id: 'devai-light', css: 'themes/theme.devai.light.css', sel: 'devai', mode: 'light' },
 ];
 const SCREENS = ['landing', 'connections'];
 const SIZES = [
