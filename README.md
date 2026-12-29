@@ -6,7 +6,7 @@ Ranikun Labs 제품들이 함께 쓰는 **디자인 기준 저장소**입니다.
 
 - 정본 버전: **Ranikun Labs Design Foundation v1.2.0** (`VERSION`)
 - 상태 기준일: **2026-12-28**
-- AI 세션은 작업 전에 [`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 읽습니다.
+- AI 세션은 작업 전에 [`INTENT.md`](INTENT.md)(디자인 의도)와 [`AI_START_HERE.md`](AI_START_HERE.md)를 먼저 읽습니다.
 
 ## 1. 현재 상태 요약
 
@@ -31,7 +31,8 @@ Ranikun Labs 제품들이 함께 쓰는 **디자인 기준 저장소**입니다.
 
 ## 2. 철학과 제품 목표
 
-- **목표:** 제품들이 같은 기준을 공유해서 사용자가 여러 제품을 오가도 같은 질서를 느끼게 합니다. 제품마다 분위기, 정보의 양, 화면 구성, 흐름은 제품이 정합니다.
+- **디자인 의도**(무엇을 우선하는지, 판단 원칙, 사람과 AI의 몫)는 [`INTENT.md`](INTENT.md)가 정합니다. 아래에는 그 문서에 없는 뜻만 둡니다.
+- **목표:** 제품들이 같은 기준을 공유해서 사용자가 여러 제품을 오가도 같은 질서를 느끼게 합니다.
 - **품질 목표:** 시각 완성도는 높게, 접근성과 문구의 명료함은 필수로 지킵니다. 외부 브랜드의 색·문구·화면은 복제하지 않습니다.
 - **공통이 정하는 것:** 접근성, 상태의 뜻, 토큰 이름과 값, 컴포넌트의 구조와 동작, 저장 결과와 중복 저장 방지, 필수 규칙.
 - **제품이 정하는 것:** 한 화면의 정보 양과 순서, 화면 구성, 메뉴, 사용자 흐름, 분위기, 움직임을 어느 화면에 쓸지.
@@ -45,7 +46,7 @@ Ranikun Labs 제품들이 함께 쓰는 **디자인 기준 저장소**입니다.
 
 ```mermaid
 flowchart TB
-  L1["L1 철학·품질 기준<br/>docs/02, docs/04"]
+  L1["L1 철학·품질 기준<br/>INTENT.md, docs/02, docs/04"]
   L2["L2 Foundation<br/>tokens, docs/rules"]
   L3["L3 Brand·Theme<br/>brand 토큰, themes"]
   L4["L4 공통 React UI<br/>packages/react-ui"]
@@ -61,6 +62,7 @@ flowchart TB
 - **규범 구분은 `AI_START_HERE.md` §2·§4를 그대로 따릅니다.** §2는 규범 문서와 이력 문서를, §4는 화면 구분(규범 시안, 이전 비교안, 비규범 데스크톱 참고)을 정합니다.
 - 규범: `docs/`의 번호 문서(`docs/12` 제외), `docs/rules/`, `tokens/`, `themes/`, `packages/react-ui/`, `verification/`(스크립트·예외 목록), `preview/screens/`의 규범 시안, `MANIFEST.sha256`.
 - 이력·비규범: `docs/01`, `03`, `07`, `08`, `09`, `docs/12`(상세 현황표), `handoff/`, `reference/`, `docs/cases/`, `docs/proposals/`, `pilots/`, `prompts/`, `sites/`, `scripts/`(도구).
+- 방향 문서(값과 규칙을 정하지 않음): [`INTENT.md`](INTENT.md)(디자인 의도). 값·규칙·제품 계약과 부딪히면 `AI_START_HERE.md` §3이 이긴다.
 
 ## 4. Foundation · Token · Theme · 공통 React UI · 제품 정체성
 
