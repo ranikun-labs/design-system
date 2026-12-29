@@ -141,7 +141,7 @@ v1.3.0에서 Dev AI 조합(Light·Dark, Comfortable)을 지원 조합에 넣었�
 | mode | product | density | 상태 |
 |---|---|---|---|
 | light | Dev AI | comfortable | 정식 등록(v1.3.0). 제품 화면 미적용 |
-| dark | Dev AI | comfortable | 정식 등록(v1.3.0). 다크 subtle은 제안 값(Owner 확인) |
+| dark | Dev AI | comfortable | 정식 등록(v1.3.0). 다크 subtle #1c2b23은 대비 기준으로 맞춘 값 |
 
 ## 5. Token·Theme 연결 방향 (D4)
 

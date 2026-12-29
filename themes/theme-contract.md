@@ -46,7 +46,7 @@
 
 ## 5. Dev AI 브랜드 (정식 등록, v1.3.0)
 
-- 브랜드 5토큰: `tokens/brand.devai.light.tokens.json`(strong·deep `#216247`, subtle `#e7ece3`, on-strong `#ffffff`), `tokens/brand.devai.dark.tokens.json`(strong·deep `#8fd3ac`, subtle `#1c2b23`, on-strong `#0b130f`). Owner가 초록 색을 정식 등록하기로 승인했다. 다크 subtle `#1c2b23`은 근거 기반 제안이며 Owner 확인 대상이다.
+- 브랜드 5토큰: `tokens/brand.devai.light.tokens.json`(strong·deep `#216247`, subtle `#e7ece3`, on-strong `#ffffff`), `tokens/brand.devai.dark.tokens.json`(strong·deep `#8fd3ac`, subtle `#1c2b23`, on-strong `#0b130f`). Owner가 초록 색을 정식 등록하기로 승인했다. 다크 subtle `#1c2b23`은 대비 기준으로 맞춘 값이다(8.51:1, `verification/contrast-matrix.md`).
 - 생성: `node scripts/theme-gen.mjs --product devai --mode light|dark` → `themes/theme.devai.<mode>.css`. `--all --check`에 포함된다.
 - 대비(게이트 계산): on-strong 4.5:1 이상, focus 3:1 이상(page·work·card·brand.subtle 위). 실제 값은 `verification/contrast-matrix.md`.
 - 제품 화면 적용은 제품별 PR이다. 이 등록은 제품 화면이 이미 쓴다는 뜻이 아니다.

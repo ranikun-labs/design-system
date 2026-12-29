@@ -10,7 +10,7 @@
 - **검사:** `verification/check.py`의 조합 목록에 Dev AI 2개를, 대비 쌍에 브랜드 글자·focus의 bg.page·inset 쌍 5개를 더했다. `preview/tokens.css`에 Dev AI 브랜드 두 블록을 더했다. `tokens-baseline.json`에 새 토큰 파일 두 개의 지문을 더했다. 기존 값·검사 기준은 바꾸지 않았다.
 - **문서:** `docs/02` §2 지원 조합 6개와 브랜드 색 쓰임(주요 행동·선택·현재 위치·링크·초점, 중립 바탕), `docs/11` §4.1·§6, `themes/theme-contract.md` §5, `products.md`, `AI_START_HERE.md`, `README.md`, `docs/rules/decoration.md`의 "후보·main 병합 때 확정" 문장을 정식 상태에 맞췄다.
 - **바꾸지 않은 것:** Finance·Carelog 토큰 값과 생성 테마 값, 기존 토큰 이름. 제품 화면(Dev AI 저장소)에는 아직 반영되지 않았다. 적극 화면의 승인 범위(진한 초록 면)는 그대로다.
-- **알려진 한계:** 다크 subtle `#1c2b23`은 근거 기반 제안이다. 성공 상태색(`status.success` #0a6b3b)과 브랜드 초록은 색상 계열이 가까워 상태는 상태색과 아이콘·문구로만 알린다. 실화면 렌더 대비와 실제 제품 적용은 NOT_RUN이다. Carelog 옅은 면 4.46:1 known gap(RPL-463)은 그대로다.
+- **알려진 한계:** 다크 subtle `#1c2b23`은 대비 기준으로 맞춘 값이다(8.51:1). 성공 상태색(`status.success` #0a6b3b)과 브랜드 초록은 색상 계열이 가까워 상태는 상태색과 아이콘·문구로만 알린다. 실화면 렌더 대비와 실제 제품 적용은 NOT_RUN이다. Carelog 옅은 면 4.46:1 known gap(RPL-463)은 그대로다.
 
 ## Unreleased: 병합 뒤 낡은 문장과 외부 원문 보관 상태를 현재 사실에 맞춤 (다음 patch 후보, 버전 표기는 릴리스 때)
 
