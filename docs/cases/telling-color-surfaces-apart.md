@@ -38,7 +38,12 @@
 
 | 파일 | sha256 | 화면 폭 | 데이터 | 구분 | AI 전달 |
 |---|---|---|---|---|---|
+| assets/telling-color-surfaces-apart/before-guide-375x812-2x.png | baf90cd2642ed19065a6d4c24376e9a012dac35a11493c60ebe918883e4b25f5 | 375 | 가상 | 내부 비교 | 불가 |
 | assets/telling-color-surfaces-apart/guide-375x812-2x.png | b4cc0b042fb1f80f00bfcc549b4ae165d5e6efa71ffc47cbecdf743644545f8b | 375 | 가상 | 내부 승인 | 허용 |
 | assets/telling-color-surfaces-apart/guide-1440x900.png | 3868b296a5fddd3ad8a99d11b9bc2a7be34972ca8aaccea4290fbdb19b10682a | 1440 | 가상 | 내부 승인 | 허용 |
 
 - 375 그림은 2배 캡처(750×1624)다.
+- 전 그림(표의 첫 행 `before-guide-375x812-2x.png`): 전 버전 oh-my-ai-fe `bd6521b`(`7c6ba59`의 바로 앞 커밋)를 같은 방식(정적 빌드, 375×812 2배, 같은 로그아웃 상태)으로 찍었다. 제목 면이 본문과 같은 바탕인 상태(첫 행의 문제)를 보여 준다.
+  - 전 그림에서 확인되지 않는 것: 노란 평소 안내 상자(`b1de6dd` 이전 행). 이 상자는 전 그림의 첫 화면에 보이지 않아 이 그림만으로는 드러나지 않는다.
+  - AI 전달은 불가다. 고치기 전 모습이라 제작 AI가 따라 하면 안 된다. 이 행은 `내부 비교`·`불가`로 둔다. 실행기 규칙이 이 행을 빼는지는 코드 조건으로 확인했다(검사 결과는 PR 설명에 적는다).
+  - 사례의 기본 그림은 2장이다. 이 전 그림은 전후 비교를 위해 한 장을 더한 것이며 전달되지 않는다.
