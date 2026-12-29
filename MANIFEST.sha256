@@ -1,6 +1,6 @@
 d0b7f9bc4e9816e83e6e9ce0e0ac2ba330495c86b7903eb6e6b914c7eea34262  ./VERSION
 464341e1b401be6d7e813c09de41236408d7da32fc13b1f4c12e9b00f55c375a  ./docs/01-visual-critique-and-candidates.md
-a5b4c6ad2698e9c533abe8f600ce163acc47f120556f37ae02476bc40d78cb30  ./docs/02-foundation.md
+9208e2a3e78db529e4f680cc32de62c175b2ebfb2a3eb5c836cee8a73b9e6ba9  ./docs/02-foundation.md
 85bcb2fb30d45a08bdf68628f8b9b9a8d53dc28fb99ba7aa0646440874be494d  ./docs/03-oklch-conversion.md
 0109f14f886139a180f68b0e2f5db5e059c23eb514e64093226a3bfd5dca743f  ./docs/04-guidelines.md
 20a17418615903a2adb8b147ef4d02122f54252790fa0cd2d108f38c36725acc  ./docs/05-specs.md
@@ -15,7 +15,7 @@ f272f25fc945c841d85a7d6f81162e4afcb4df334ba8795bb232b8ce54ee1875  ./docs/rules/R
 fefea3ae6bcf8a96a82cde7ff10165e923bcde854a7878db7a828185d1977524  ./docs/rules/assets/float-notice-375-light.png
 51775ba8b8b405941e7661e41b9a2ac312f34b5b26243d7a25e4ab21d24695c6  ./docs/rules/assets/float-notice-preview.html
 b851354c1fee792b35bc2b17d83116b711ee9d85c14d9f19b203a790e1fcde1d  ./docs/rules/date-display.md
-e4a7978fba4307e51b54e01650974a847104c5b7b2b3556a9ec6bf8870ef0d48  ./docs/rules/decoration.md
+431c05cb618723eaaed79ca933f4f2f450019cd280c7830c33b82936b343c0f3  ./docs/rules/decoration.md
 db29793c5320180c0635fe8dde492ef4ca8230dbfcf7b818381daf89de82bd30  ./docs/rules/glossary-template.md
 bed04ae43e0930bb3bc50b1b23e38b18dd8fe5a30a5e2772a6a3d961fa591970  ./docs/rules/motion.md
 433be1b40d47f92e5282594c8628788cf4bb57b0c4caead9101196e6e493d99f  ./docs/rules/responsive-layout.md
@@ -214,12 +214,12 @@ c35aab33c6590a8df23870d721614aa26063afc84f7882bf739fd161a230ed95  ./tokens/seman
 d17a8770d5b00e3fa9817ad4a96d6ed735a39701f7ae639643e0b1f2aaf305a0  ./verification/fault-inject.sh
 31ac7c4ebebffed2062a41025a37a6fc7e6a3dd1b68c5ff718c5d23167b0374a  ./verification/fault-injection.md
 71fd0d3445fdba6ec0eb51a7d5db8e2ed47c1030fb4abf5442067c8a8f1f7882  ./verification/forbidden-words.md
-4f77bbe9210fceefa20e1eac224c3b23efffb91ef36dbb3c9b2472079150aabe  ./verification/gate-summary.md
+48c3d98509aad2f50d14e99746027cb74f92f987491cb6748c8f54d4c5b502ed  ./verification/gate-summary.md
 57b8abf2a92e5e529b24e7ebf43e20cfb3483af5692360f1dd8dd2b2ed7afbfb  ./verification/interaction-fact-select.json
 05c76b23fcd2aa2760b97b1f3b223b9f9d21837a7b607cb4f696b2a7cb6e66d0  ./verification/interaction-fact-select.md
 1d8b8ce347b223747635e91a3851c9a4ad6f3b563963af71f71ea9d989123388  ./verification/interaction-test.js
 85094b8419ae5611af1998e0477af9bfaad3359538cb8821400cb89608af8a4f  ./verification/literal-exceptions.json
-ac188c95f58a2ae5e982a7b5a28e8d58ccb5677eeaa4674b857fb956393b79c4  ./verification/literal-values.md
+0108d5b67e1b021dd43afe1385c455a86b3f4455a046b167a5a06455df67ca05  ./verification/literal-values.md
 7dfa1a3e834de82dc3d8c9340f1180823609e3dc1c4bc8273777c822bc34242a  ./verification/out/check.json
 7b72e479f043a5fcd319f0ae5cc919240cf320ff2cef80227a7ff54db93600cd  ./verification/out/interaction.json
 bd3efa13eedce31aebc5de4e59fc751047a20c8da183767de7b052a976dadd08  ./verification/out/qa_static.json
@@ -231,4 +231,4 @@ a98e9ad2a0bb3c92982baabd413de1254b9ce59e80d45551e1c3823d51efcea8  ./verification
 a6375e8dbca978cb0098d60a925e276a7749eecf1c2faccd9ae74ac344816c5f  ./verification/tokens-baseline.json
 bb07f0b41d5b5fc9c005261f63881e4fc3224335ead234b0748a89cf045c22fc  ./verification/tokens-baseline.md
 e9c0e8f311f99e2b8582056181395d2fe973191acd777cbe4fe3647262f5e8b5  ./AI_START_HERE.md
-0176c0bdba9a6546cf393a3e4b656161cc1290e03bf3c7f9abfeccf66b3105d5  ./CHANGELOG.md
+9f839742cdcf43279eeccb0f6067471ce48f5018ef9c570287d0fe6779b66e0f  ./CHANGELOG.md
