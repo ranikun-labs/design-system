@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dev AI 앱 아이콘 제출 후보 비교 (시안, Owner 확인 전)</title>
+<style>
+body{margin:0;padding:28px;background:#eceef0;color:#1d2521;font:14px/1.5 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:22px 0 8px;color:#3d4a44}p.n{margin:0;color:#56635d;font-size:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:16px;border:1px solid #d6dbd8}
+.dk{background:#15261f;border-color:#15261f;color:#f2f5f3}
+.card{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #d6dbd8;min-width:220px}
+.dk .card{background:#1f2f28;border-color:#2b3d35}
+.chat{display:flex;align-items:center;gap:8px;font-size:13px}
+.lbl{font-size:11px;color:#56635d;margin-top:4px}
+.px{image-rendering:pixelated}img{display:block}
+.clip-c{border-radius:50%;overflow:hidden}.clip-r{border-radius:22%;overflow:hidden}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.g{grid-template-columns:1fr}}
+</style></head><body>
+<h1>Dev AI 앱 아이콘 제출 후보 B2: 비교 화면</h1>
+<p class="n">시안, 정식 브랜드 아님. Owner 확인 전. 다른 회사의 로고나 화면은 쓰지 않았다. 틀은 중립 회색이다.</p>
+
+<h2>1. 목록 카드 크기 (64px, 48px)</h2>
+<div class="g">
+<div class="row"><div class="card"><img src="png/b2-light-64.png" width="64" height="64" alt=""><div><b>Dev AI</b><div class="lbl">목록 카드 64px, 라이트 바탕</div></div></div>
+<div class="card"><img src="png/b2-light-48.png" width="48" height="48" alt=""><div><b>Dev AI</b><div class="lbl">48px</div></div></div></div>
+<div class="row dk"><div class="card"><img src="png/b2-light-64.png" width="64" height="64" alt=""><div><b>Dev AI</b><div class="lbl">목록 카드 64px, 다크 바탕 (라이트 타일 사용)</div></div></div>
+<div class="card"><img src="b2-dark.svg" width="64" height="64" alt=""><div><b>Dev AI</b><div class="lbl">다크 타일 64px</div></div></div></div>
+</div>
+
+<h2>2. 대화창 작은 크기 (16px, 32px)</h2>
+<div class="g">
+<div class="row"><div class="chat"><img src="png/b2-light-32.png" width="32" height="32" alt=""><span>Dev AI가 답했습니다</span></div>
+<div class="chat"><img src="png/b2-light-16.png" width="16" height="16" alt=""><span>Dev AI가 답했습니다 (16px)</span></div></div>
+<div class="row dk"><div class="chat"><img src="png/b2-light-32.png" width="32" height="32" alt=""><span>Dev AI가 답했습니다</span></div>
+<div class="chat"><img src="png/b2-light-16.png" width="16" height="16" alt=""><span>Dev AI가 답했습니다 (16px)</span></div></div>
+</div>
+
+<h2>3. 라이트·다크 바탕: 단색 흑·백 포함</h2>
+<div class="g">
+<div class="row"><img src="b2-mono-black.svg" width="96" height="96" alt=""><img src="png/b2-light-128.png" width="96" height="96" alt=""><img src="b2-dark.svg" width="96" height="96" alt=""></div>
+<div class="row dk"><img src="b2-mono-white.svg" width="96" height="96" alt=""><img src="png/b2-light-128.png" width="96" height="96" alt=""><img src="b2-dark.svg" width="96" height="96" alt=""></div>
+</div>
+<p class="lbl">왼쪽부터: 단색 검정, 라이트 타일, 다크 타일. 단색 흰색은 다크 바탕에서만 쓴다.</p>
+
+<h2>4. 원형·둥근 사각 잘림 (128px 원본을 잘라 본 결과)</h2>
+<div class="row"><div class="clip-c"><img src="png/b2-light-128.png" width="128" height="128" alt=""></div>
+<div class="clip-r"><img src="png/b2-light-128.png" width="128" height="128" alt=""></div>
+<div class="lbl">원형 잘림 (왼쪽), 둥근 사각 잘림 22% (오른쪽). 두 잘림 모두 가장자리 흰 덩어리가 끊기지 않는지 봐야 한다.</div></div>
+
+<h2>5. 16px 확대 (8배, 보간 없음)</h2>
+<div class="row"><img class="px" src="png/b2-light-16.png" width="128" height="128" alt=""><div class="lbl">16px 라이트 원본을 8배로 확대. 흰 덩어리와 라임 덩어리 사이 틈이 보이는지 본다.</div></div>
+
+</body></html>
