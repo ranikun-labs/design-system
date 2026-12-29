@@ -4,7 +4,7 @@
 적용 버전을 바꾸면 이 표도 함께 갱신하세요.
 
 - 표기: "미적용"은 해당 HEAD에서 v1.0.0을 적용한 흔적이 없다는 뜻입니다.
-- 정본 버전: **v1.2.0** (`VERSION`). v1.0.0 원본에 v1.1 규칙 층 `docs/rules/`(정식 규칙 7개 파일)과 움직임 시간 토큰 3개(`motion.duration.*`)를 더하고, v1.2.0에서 흰 작업 바탕 토큰 `color.bg.work`와 장식 시트 토큰 `color.decor.sheet.*`를 더한 판입니다. 기존 토큰 값·이름은 v1.0.0과 같습니다.
+- 정본 버전: **v1.3.0** (`VERSION`). v1.0.0 원본에 v1.1 규칙 층 `docs/rules/`(정식 규칙 7개 파일)과 움직임 시간 토큰 3개(`motion.duration.*`)를 더하고, v1.2.0에서 흰 작업 바탕 토큰 `color.bg.work`와 장식 시트 토큰 `color.decor.sheet.*`를 더한 판이고, v1.3.0에서 Dev AI 브랜드 토큰(라이트·다크)을 더했습니다. 기존 토큰 값·이름은 v1.0.0과 같습니다.
 - 소비 방식: 공통 React UI(`@ranikun-labs/react-ui`)는 GitHub Packages(비공개)에 게시되어 있고, 제품은 자기 `package.json` 의존으로 설치합니다. 토큰 차이 검사 도구는 이 저장소에 있습니다(`scripts/theme-equivalence.mjs --check`). Carelog dev는 이 비교를 PR 검사로 돌리고, Finance dev에는 아직 병합되지 않았습니다. 제품별 결과는 아래 "지금 상태"에 있습니다. carelog-fe에는 Finance 복사본 대비 Drift 시험이 있습니다. 공개 배포는 하지 않습니다. 자세한 내용은 `README.md` 11절과 `docs/12-capability-status.md` 5절을 보세요.
 - 확인 시점: "지금 상태"의 저장소 기준 SHA는 2026-12-28에 읽기 전용 `git fetch origin` 뒤 다시 확인했습니다. 차이 수는 2026-12-26 측정값입니다. "적용 기록" 표는 그 이전 기록입니다. 마지막 확인은 2026-12-08(제품 2곳 재확인, 읽기 전용 `git fetch origin` 후 `origin/dev`의 `src/styles/globals.css` 머리 주석과 HEAD). 2026-11-24 기록은 아래에 남겨 둡니다.
 

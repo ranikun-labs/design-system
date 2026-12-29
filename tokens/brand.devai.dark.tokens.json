@@ -1,5 +1,5 @@
 {
-  "$description": "Brand · devai · dark. Dev AI 다크 초록 정식 등록(Owner 승인: #8fd3ac). subtle 다크 값은 근거 기반 제안(Owner 확인 대상). 다크 바탕은 초록으로 물들이지 않는다.",
+  "$description": "Brand · devai · dark. Dev AI 브랜드 초록을 v1.3.0에 정식 등록(라이트 #216247, 다크 #8fd3ac, 다크 옅은 면 #1c2b23). main 병합으로 확정. 다크 바탕은 초록으로 물들이지 않는다.",
   "color": {
     "$type": "color",
     "brand": {
@@ -37,7 +37,7 @@
           ],
           "hex": "#1c2b23"
         },
-        "$description": "Subtle action fill, selected row. 제안값(Owner 확인): 다크 바탕 #0f1114 위에서 면이 약간 보이고 글자 대비 8.51:1 유지."
+        "$description": "Subtle action fill, selected row. 다크 바탕 #0f1114 위에서 면이 약간 보이고 글자 대비 8.51:1 유지."
       },
       "on-strong": {
         "$value": {

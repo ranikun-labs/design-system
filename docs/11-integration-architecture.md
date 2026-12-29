@@ -12,7 +12,7 @@
 Foundation(규칙·토큰·게이트)은 있지만 철학에서 제품 코드까지 이어지는 길이 끊겨 있다.
 같은 Button·Badge·EmptyState가 제품마다 따로 있고, 제품 CSS 변수를 사람이 복사한다.
 이 문서는 그 길의 **계층, 의존 방향, 책임 경계, 개정 방식**을 한 곳에 정한다.
-V1(Foundation v1.2.0)을 폐기하거나 메이저 버전을 정하지 않는다.
+V1(Foundation v1.3.0)을 폐기하거나 메이저 버전을 정하지 않는다.
 
 지금 가능한 일, 이번 변경, 아직 안 되는 일은 다음과 같다.
 
@@ -20,7 +20,7 @@ V1(Foundation v1.2.0)을 폐기하거나 메이저 버전을 정하지 않는다
 |---|---|
 | 지금 가능 | 기존 Foundation 문서·토큰·DS 내부 게이트, 공통 Dialog(구현됨, `react-ui` 0.3.0부터 게시본에 포함) |
 | 이번 변경 | 이 계약 문서 1개 추가(문서만) |
-| 아직 안 됨 | Foundation C6·C12 개정, C9 가운데 제목 크기 말고 나머지, Dev AI 제품 화면 적용(브랜드 토큰은 v1.3.0에 정식 등록), 공통 Dialog의 제품 적용, 콘텐츠 검사, 제품 Theme 전환(미착수) |
+| 아직 안 됨 | Foundation C6 개정, C9 가운데 제목 크기 말고 나머지, Dev AI 제품 화면 적용(브랜드 토큰은 v1.3.0에 정식 등록), 공통 Dialog의 제품 적용, 콘텐츠 검사, 제품 Theme 전환(미착수) |
 
 ## 1. L1~L6 계층과 의존 방향
 
@@ -113,7 +113,7 @@ V1(Foundation v1.2.0)을 폐기하거나 메이저 버전을 정하지 않는다
 
 [출처] `owner-decisions.md` §2, `content/content-system.md` §16
 
-CT1~CT6은 Content 결정이며, Foundation 개정 후보 C4·C6·C9·C12와 ID가 다르다.
+CT1~CT6은 Content 결정이며, Foundation 개정 후보 C4·C6·C9와 ID가 다르다. C12는 v1.3.0에서 지원 조합 등록으로 처리됐다.
 
 | ID | 승인된 방향 | 비고 |
 |---|---|---|
@@ -128,7 +128,7 @@ CT1~CT6은 Content 결정이며, Foundation 개정 후보 C4·C6·C9·C12와 ID�
 
 [출처] `detail/detailed-design.md` §6.3
 
-- 개정 대상은 C4·C6·C9·C12 네 건의 문구뿐이다. 토큰 값은 바꾸지 않는다.
+- 개정 대상은 C4·C6·C9 세 건의 문구뿐이다. 토큰 값은 바꾸지 않는다.
 - **C4(브랜드 면), C6(상태 아이콘), C9(랜딩 큰 글자 예외)는 각각 별도 개정 PR, 독립 검수, Owner Gate를 거친다.** 한 건의 승인이 다른 건을 승인하지 않는다. C9 가운데 제목 크기는 2026-12-24 Owner 지시로 `docs/02` §5에 반영되고 main 병합 때 확정된다.
 - 이 문서는 정본 규칙을 바꾸지 않는다. 등록 승인이 제품 화면 적용 승인으로 읽히지 않는다.
 - C4·C6·C9 중 게이트 데이터(`verification/*`)를 건드리는 변경은 게이트 변경이므로 독립 검수를 끝까지 반복한다.
@@ -140,8 +140,8 @@ v1.3.0에서 Dev AI 조합(Light·Dark, Comfortable)을 지원 조합에 넣었�
 
 | mode | product | density | 상태 |
 |---|---|---|---|
-| light | Dev AI | comfortable | 정식 등록(v1.3.0). 제품 화면 미적용 |
-| dark | Dev AI | comfortable | 정식 등록(v1.3.0). 다크 subtle #1c2b23은 대비 기준으로 맞춘 값 |
+| light | Dev AI | comfortable | v1.3.0에 정식 등록(라이트 #216247). main 병합으로 확정. 제품 화면 미적용 |
+| dark | Dev AI | comfortable | v1.3.0에 정식 등록(다크 #8fd3ac, 다크 옅은 면 #1c2b23). main 병합으로 확정 |
 
 ## 5. Token·Theme 연결 방향 (D4)
 
@@ -181,7 +181,7 @@ v1.3.0에서 Dev AI 조합(Light·Dark, Comfortable)을 지원 조합에 넣었�
 | CT1~CT6 | 방향 승인. 규칙 개정은 별도 PR |
 | 제품별 설계 자유도(§1.3) | Owner 승인(2026-12-23). 제품의 현행 메뉴·화면 계약을 바꾸는 승인이 아님 |
 | C4·C6·C9 | 각각 별도 PR·독립 검수·Owner Gate 필요. C9 가운데 제목 크기는 2026-12-24 Owner 지시로 `docs/02` §5에 반영되고 main 병합 때 확정 |
-| C12 | 후보 등록만. 발효는 Phase 5에서 D2와 함께 결정 |
+| C12 | 정식 등록(v1.3.0, 지원 조합 Dev AI 2개). 제품 화면 적용은 제품별 PR |
 | D5 | Carelog Status Rail 현행 유지 |
 | D6 | 공통 Dialog 개발과 Dev AI 적용 분리 |
 | H1(하단 브랜드 밴드), H2(Hero 정보 패널·장식), H3(Hero 외 제목 크기·자간) | **보류.** Pilot 시안과 측정 후 결정. 승인 전에는 Foundation 준수로 쓰지 않음. H2 가운데 정보를 담은 브랜드 머리 면 하나는 2026-12-24 Owner 결정으로 `docs/rules/decoration.md` §1.2·§1.3이 정하고, 패널과 도형의 구성은 계속 보류. H3 가운데 제목 크기는 2026-12-24 Owner 지시로 `docs/02` §5 "더 큰 제목"이 정하고 main 병합 때 확정되며, 자간은 계속 보류 |
