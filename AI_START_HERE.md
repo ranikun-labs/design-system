@@ -43,7 +43,7 @@ AI 세션이 이 묶음으로 화면을 만들거나 고치기 전에 [`INTENT.m
 
 | 구분 | 파일 (`preview/screens/`) | 쓰는 법 |
 |---|---|---|
-| **v1.0.0 규범 시안** | `fin-start-*`, `fin-result-d-*`(사실 4개 이상이면 `fin-result-d6q-light` 패턴), `fin-journal-d-*`, `fin-journal-d-empty-*`, `care-list-*`, `care-customer-d-*`, `care-event-*` | 새 화면의 기준 |
+| **v1.0.0 규범 시안** | `fin-start-*`, `fin-result-d-*`(사실 4개 이상이면 `fin-result-d6q-light` 패턴), `fin-journal-d-*`, `fin-journal-d-empty-*`, `care-list-*`, `care-customer-d-*`, `care-event-*` | 새 화면의 기준. 바탕과 묶음 방식은 docs/02 §4가 우선 |
 | 이전 비교안 | `fin-result-{light,dark}`, `care-customer-{light,dark}`, `care-customer-carelogA-light`, `preview/candidates/*`, `fin-result-d6-light` | 비교용. 따라 만들지 마 |
 | **비규범 데스크톱 참고** | `fin-journal-desktop-light`, `care-customer-desktop-light` | rc1 규칙 이전 구성. 따라 만들지 마 |
 | 후속 제작 대상 (없음) | 판단 기록 작성, 학습 노트 상세·편집, 온보딩, 로그인·Guest 복귀, 설정, 숨긴 기록 | `docs/10-followups.md` |
