@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공통 버튼 사용 가이드 (제안, 정본 아님)</title>
+<!--
+  제안 문서. 정본 아님. 외부 요청 없음(글꼴·이미지·스크립트 모두 없음).
+  색과 크기 값 출처(라이트, 예시 테마 = Finance 라이트):
+    themes/theme.finance.light.css
+  버튼 상태 값 출처: packages/react-ui/src/lib/button-classes.ts, docs/05-specs.md §2, docs/02-foundation.md §7
+  브랜드 색은 제품마다 다르다. 이 파일은 예시 테마로만 그린다.
+-->
+<style>
+:root {
+  /* themes/theme.finance.light.css (예시 테마, 라이트) */
+  --color-bg-work: #ffffff;
+  --color-line-divider: #e5e8eb;
+  --color-line-control: #78838f;
+  --color-text-strong: #191f28;
+  --color-text-body: #333d4b;
+  --color-text-secondary: #4e5968;
+  --color-text-tertiary: #5b6673;
+  --color-text-disabled: #8b95a1;
+  --color-surface-control: #e9ecef;
+  --color-surface-inset: #f2f4f6;
+  --color-brand-strong: #1d64d8;
+  --color-brand-deep: #174fb0;
+  --color-brand-subtle: #e8f0fd;
+  --color-brand-on-strong: #ffffff;
+  --color-focus: #1d64d8;
+  --color-status-danger-fg: #c42336;
+  --color-status-danger-solid: #c42336;
+  --color-status-danger-on-solid: #ffffff;
+  --shadow-overlay: 0 8px 28px 0 rgb(15 17 20 / 0.16);
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --size-control-small: 36px;
+  --size-touch-min: 44px;
+  --layout-control-height: 48px;
+  --layout-item-gap: 8px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--color-bg-work);
+  color: var(--color-text-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 28px; line-height: 1.3; color: var(--color-text-strong); margin: 0 0 8px; }
+h2 { font-size: 20px; line-height: 1.4; color: var(--color-text-strong); margin: 0 0 8px; }
+h3 { font-size: 16px; line-height: 1.5; color: var(--color-text-strong); margin: 0 0 4px; }
+p { margin: 0; }
+.desc { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
+.lead { margin-top: 8px; }
+section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; }
+.sec-intro { font-size: 14px; color: var(--color-text-secondary); margin: 0 0 16px; }
+
+/* ---------- 버튼 (공통 모양) ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--layout-item-gap);
+  min-height: var(--layout-control-height);
+  min-width: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+  text-align: center;
+  background: transparent;
+  color: var(--color-text-strong);
+  cursor: pointer;
+  transition: background-color 120ms, filter 120ms;
+}
+.btn:focus-visible,
+.btn.is-focus { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn--sm {
+  min-height: var(--size-control-small);
+  padding: 6px 12px;
+  font-size: 14px;
+  line-height: 20px;
+  position: relative;
+}
+/* 보이는 높이는 36px 그대로. 눌리는 영역만 위아래로 44px까지 넓힌다. 좌우는 넓히지 않는다. */
+.btn--sm::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: max(100%, var(--size-touch-min));
+  transform: translateY(-50%);
+}
+.btn .icon { width: 18px; height: 18px; flex: none; }
+
+/* Primary: 핵심 행동 */
+.btn--primary { background: var(--color-brand-strong); color: var(--color-brand-on-strong); }
+.btn--primary:hover, .btn--primary.is-hover { filter: brightness(0.9); }
+.btn--primary:active, .btn--primary.is-press { background: var(--color-brand-deep); filter: none; }
+
+/* Subtle(Soft): 브랜드 주 행동 */
+.btn--subtle { background: var(--color-brand-subtle); color: var(--color-brand-deep); }
+.btn--subtle:hover, .btn--subtle.is-hover { filter: brightness(0.9); }
+
+/* Neutral(Secondary): 주요 보조 행동 */
+.btn--neutral { background: var(--color-surface-control); color: var(--color-text-strong); }
+.btn--neutral:hover, .btn--neutral.is-hover { filter: brightness(0.9); }
+
+/* Ghost / Text: 일반 행동, 이동, 글자 행동 */
+.btn--ghost { color: var(--color-brand-strong); }
+.btn--ghost:hover, .btn--ghost.is-hover { background: var(--color-surface-inset); }
+
+/* Text-neutral: 글자 보조 행동 */
+.btn--text-neutral { color: var(--color-text-secondary); }
+.btn--text-neutral:hover, .btn--text-neutral.is-hover { background: var(--color-surface-inset); }
+
+/* Danger-text: 화면에서 위험 행동 */
+.btn--danger-text { color: var(--color-status-danger-fg); }
+.btn--danger-text:hover, .btn--danger-text.is-hover { background: var(--color-surface-inset); }
+
+/* Danger-strong: 확인 창의 확정 */
+.btn--danger-strong { background: var(--color-status-danger-solid); color: var(--color-status-danger-on-solid); }
+.btn--danger-strong:hover, .btn--danger-strong.is-hover { filter: brightness(0.9); }
+
+/* Outline: 제안 예시 전용. 정본 variant 아님. */
+.btn--outline { background: transparent; color: var(--color-text-strong); box-shadow: inset 0 0 0 1px var(--color-line-control); }
+
+/* 비활성: 면 있는 버튼은 면 유지 + 글자 text.tertiary, 면 없는 글자 버튼은 text.disabled */
+.btn--primary:disabled, .btn--primary.is-disabled,
+.btn--subtle:disabled, .btn--subtle.is-disabled,
+.btn--neutral:disabled, .btn--neutral.is-disabled,
+.btn--danger-strong:disabled, .btn--danger-strong.is-disabled {
+  background: var(--color-surface-control);
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+  filter: none;
+}
+.btn--ghost:disabled, .btn--ghost.is-disabled,
+.btn--text-neutral:disabled, .btn--text-neutral.is-disabled,
+.btn--danger-text:disabled, .btn--danger-text.is-disabled {
+  background: transparent;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 진행 중: 라벨 유지 + 스피너 + 폭 고정 */
+.spin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+  flex: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+.btn.is-loading { cursor: progress; }
+
+/* ---------- 1. 표현 6가지 ---------- */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line-divider);
+}
+.row .name p { font-size: 14px; color: var(--color-text-secondary); }
+.states {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px 16px;
+  margin: 0;
+  min-width: 0;
+}
+.st { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.st figcaption { font-size: 14px; color: var(--color-text-tertiary); }
+.st .none { font-size: 14px; color: var(--color-text-tertiary); min-height: 48px; display: flex; align-items: center; }
+.proposal-tag { font-size: 14px; color: var(--color-text-secondary); }
+@media (min-width: 720px) {
+  .row { grid-template-columns: 240px minmax(0, 1fr); gap: 24px; }
+}
+
+/* ---------- 2. 사례 ---------- */
+.case { padding: 20px 0; border-top: 1px solid var(--color-line-divider); }
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+.box {
+  margin: 0;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--color-line-divider);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 160px;
+}
+.box figcaption { font-size: 14px; font-weight: 600; color: var(--color-text-strong); }
+.box.bad figcaption { color: var(--color-text-secondary); }
+.box .row-inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-line-control);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-text-strong);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill.danger { color: var(--color-status-danger-fg); border-color: var(--color-status-danger-fg); }
+.pill .icon { width: 18px; height: 18px; flex: none; }
+.why { font-size: 14px; color: var(--color-text-secondary); margin-top: 12px; }
+@media (max-width: 639px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 사례용 그림 요소 */
+.nav-bar, .tabbar, .toolbar-panel {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+}
+.nav-bar { justify-content: space-between; }
+.tabbar { justify-content: space-around; }
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-text-secondary);
+  padding: 4px 6px;
+}
+.tab.on { color: var(--color-brand-strong); font-weight: 600; }
+.tab .icon { width: 22px; height: 22px; }
+.toolbar-panel {
+  width: auto;
+  align-self: flex-start;
+  padding: 8px;
+  gap: 4px;
+  background: #ffffff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-overlay);
+}
+.toolbar-panel .btn--ghost { color: var(--color-text-secondary); padding: 8px; min-width: 40px; }
+.toolbar-bad { display: flex; flex-wrap: wrap; gap: 8px; }
+.toolbar-bad .pill { box-shadow: 0 2px 6px rgb(15 17 20 / 0.12); }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+.icon-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.icon-btn .icon { width: 22px; height: 22px; }
+.bad-circle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--color-line-control); color: var(--color-text-strong); background: #fff;
+}
+.bad-circle .icon { width: 20px; height: 20px; }
+.note-end { font-size: 14px; color: var(--color-text-tertiary); margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>공통 버튼 사용 가이드</h1>
+    <p class="desc lead">제안 문서입니다. 정본이 아닙니다. 화면은 예시 테마(Finance 라이트 값)로 그렸고, 제품의 브랜드 색과 모양은 제품이 정합니다. 고르는 기준은 README.md에 있습니다.</p>
+  </header>
+
+  <!-- 1. 표현 6가지 -->
+  <section aria-labelledby="sec-variants">
+    <h2 id="sec-variants">표현 6가지</h2>
+    <p class="sec-intro">왼쪽은 이름과 언제 쓰는지, 오른쪽은 실제 버튼과 상태입니다. 쉴 때만 직접 누를 수 있습니다. 나머지 상태는 설명용 그림이라 키보드로 가지 않습니다.</p>
+
+    <div class="row">
+      <div class="name">
+        <h3>Primary / Filled</h3>
+        <p>화면의 핵심 행동. 화면당 0~1개입니다.</p>
+      </div>
+      <div class="states">
+        <figure class="st"><button class="btn btn--primary" type="button">저장하기</button><figcaption>쉴 때</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--primary is-hover">저장하기</span><figcaption>올림</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--primary is-press">저장하기</span><figcaption>누름</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--primary is-focus">저장하기</span><figcaption>포커스</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--primary is-disabled">저장하기</span><figcaption>비활성</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--primary is-loading"><span class="spin"></span>저장하기</span><figcaption>진행 중</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="name">
+        <h3>Soft (브랜드 Subtle)</h3>
+        <p>읽는 화면의 주 행동. 보통 1~2개입니다.</p>
+      </div>
+      <div class="states">
+        <figure class="st"><button class="btn btn--subtle" type="button">자세히 보기</button><figcaption>쉴 때</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--subtle is-hover">자세히 보기</span><figcaption>올림</figcaption></figure>
+        <figure class="st"><p class="none">정해지지 않음</p><figcaption>누름</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--subtle is-focus">자세히 보기</span><figcaption>포커스</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--subtle is-disabled">자세히 보기</span><figcaption>비활성</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--subtle is-loading"><span class="spin"></span>자세히 보기</span><figcaption>진행 중</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="name">
+        <h3>Secondary (중립 Neutral)</h3>
+        <p>주요 보조 행동. 테두리 없이 옅은 면으로 씁니다.</p>
+      </div>
+      <div class="states">
+        <figure class="st"><button class="btn btn--neutral" type="button">필터</button><figcaption>쉴 때</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--neutral is-hover">필터</span><figcaption>올림</figcaption></figure>
+        <figure class="st"><p class="none">정해지지 않음</p><figcaption>누름</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--neutral is-focus">필터</span><figcaption>포커스</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--neutral is-disabled">필터</span><figcaption>비활성</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--neutral is-loading"><span class="spin"></span>필터</span><figcaption>진행 중</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="name">
+        <h3>Ghost / Text</h3>
+        <p>일반 행동, 이동, 수정·복사 같은 글자 행동. 면이 없습니다.</p>
+      </div>
+      <div class="states">
+        <figure class="st"><button class="btn btn--ghost" type="button">수정</button><figcaption>쉴 때</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--ghost is-hover">수정</span><figcaption>올림</figcaption></figure>
+        <figure class="st"><p class="none">정해지지 않음</p><figcaption>누름</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--ghost is-focus">수정</span><figcaption>포커스</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--ghost is-disabled">수정</span><figcaption>비활성</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--ghost is-loading"><span class="spin"></span>수정</span><figcaption>진행 중</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="name">
+        <h3>Destructive (화면 · 확정)</h3>
+        <p>화면에서는 글자로 낮추고(Danger-text), 되돌릴 수 없는 확정은 확인 창에서 Danger-strong으로 합니다. 라벨이 결과를 말해야 합니다.</p>
+      </div>
+      <div class="states">
+        <figure class="st"><button class="btn btn--danger-text" type="button">삭제</button><figcaption>화면: 쉴 때</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--danger-text is-hover">삭제</span><figcaption>화면: 올림</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--danger-text is-disabled">삭제</span><figcaption>화면: 비활성</figcaption></figure>
+        <figure class="st"><button class="btn btn--danger-strong" type="button">삭제하기</button><figcaption>확정: 쉴 때</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--danger-strong is-hover">삭제하기</span><figcaption>확정: 올림</figcaption></figure>
+        <figure class="st"><p class="none">정해지지 않음</p><figcaption>확정: 누름</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="name">
+        <h3>Outline <span class="proposal-tag">(제안 · 정본 variant 아님)</span></h3>
+        <p>입력칸이나 외부 계정 로그인처럼 경계가 꼭 필요한 곳에서만. 지금은 쓰지 않습니다. 예시용입니다.</p>
+      </div>
+      <div class="states">
+        <figure class="st" aria-hidden="true"><span class="btn btn--outline">취소</span><figcaption>쉴 때</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--outline is-hover">취소</span><figcaption>올림</figcaption></figure>
+        <figure class="st"><p class="none">정해지지 않음</p><figcaption>누름</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--outline is-focus">취소</span><figcaption>포커스</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--outline is-disabled">취소</span><figcaption>비활성</figcaption></figure>
+        <figure class="st" aria-hidden="true"><span class="btn btn--outline is-loading"><span class="spin"></span>취소</span><figcaption>진행 중</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 사례 8개 -->
+  <section aria-labelledby="sec-cases">
+    <h2 id="sec-cases">사용 사례 8개</h2>
+    <p class="sec-intro">왼쪽 "이렇게"와 오른쪽 "피하기"는 같은 크기입니다. 좁은 화면에서는 위아래로 놓입니다. "피하기"는 모두 테두리 알약으로 그린 모습입니다.</p>
+
+    <article class="case" aria-labelledby="case-1">
+      <h3 id="case-1">1. 공개 홈페이지 내비게이션</h3>
+      <div class="pair">
+        <figure class="box good" aria-label="이렇게 예시">
+          <figcaption>이렇게</figcaption>
+          <div class="nav-bar">
+            <span class="row-inline">
+              <button class="btn btn--ghost" type="button">기능</button>
+              <button class="btn btn--ghost" type="button">문서</button>
+              <button class="btn btn--ghost" type="button">가격</button>
+            </span>
+            <span class="row-inline">
+              <button class="btn btn--ghost" type="button">로그인</button>
+              <button class="btn btn--primary btn--sm" type="button">시작하기</button>
+            </span>
+          </div>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <div class="row-inline">
+            <span class="pill">기능</span><span class="pill">문서</span><span class="pill">가격</span><span class="pill">로그인</span><span class="pill">시작하기</span>
+          </div>
+        </figure>
+      </div>
+      <p class="why">이동 행동은 글자로 충분합니다. 테두리 알약을 나란히 두면 어느 것이 중요한지 알 수 없습니다.</p>
+    </article>
+
+    <article class="case" aria-labelledby="case-2">
+      <h3 id="case-2">2. 로그인과 가입</h3>
+      <div class="pair">
+        <figure class="box good">
+          <figcaption>이렇게</figcaption>
+          <div class="row-inline">
+            <button class="btn btn--ghost" type="button">로그인</button>
+            <button class="btn btn--primary" type="button">가입하기</button>
+          </div>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <div class="row-inline"><span class="pill">로그인</span><span class="pill">가입하기</span></div>
+        </figure>
+      </div>
+      <p class="why">로그인은 이동에 가깝습니다. 가입은 이 화면이 하려는 일이라 한 번만 강조합니다.</p>
+    </article>
+
+    <article class="case" aria-labelledby="case-3">
+      <h3 id="case-3">3. Primary CTA (화면의 핵심 행동)</h3>
+      <div class="pair">
+        <figure class="box good">
+          <figcaption>이렇게</figcaption>
+          <div class="row-inline">
+            <button class="btn btn--ghost" type="button">이전</button>
+            <button class="btn btn--primary" type="button">다음</button>
+          </div>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <div class="row-inline"><span class="pill">이전</span><span class="pill">저장</span><span class="pill">다음</span></div>
+        </figure>
+      </div>
+      <p class="why">Primary는 화면에 하나입니다. 두 개가 나란히 채워지면 사용자는 어디를 눌러야 할지 멈춰 생각합니다.</p>
+    </article>
+
+    <article class="case" aria-labelledby="case-4">
+      <h3 id="case-4">4. 문서의 수정·복사·삭제</h3>
+      <div class="pair">
+        <figure class="box good">
+          <figcaption>이렇게</figcaption>
+          <div class="row-inline">
+            <button class="btn btn--ghost btn--sm" type="button">수정</button>
+            <button class="btn btn--text-neutral btn--sm" type="button">복사</button>
+            <button class="btn btn--danger-text btn--sm" type="button">삭제</button>
+          </div>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <div class="row-inline"><span class="pill">수정</span><span class="pill">복사</span><span class="pill danger">삭제</span></div>
+        </figure>
+      </div>
+      <p class="why">자주 하는 글자 행동은 가볍게 둡니다. 삭제는 위험이 보이게 두고, 실제 확정은 확인 창의 Danger-strong에서 합니다.</p>
+    </article>
+
+    <article class="case" aria-labelledby="case-5">
+      <h3 id="case-5">5. 프로필과 메뉴</h3>
+      <div class="pair">
+        <figure class="box good">
+          <figcaption>이렇게</figcaption>
+          <div class="row-inline">
+            <button class="icon-btn" type="button" aria-label="프로필">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="더 보기">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+            </button>
+          </div>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <div class="row-inline">
+            <span class="bad-circle" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+            <span class="pill">메뉴</span>
+          </div>
+        </figure>
+      </div>
+      <p class="why">프로필과 메뉴는 아이콘으로 찾을 수 있습니다. 아이콘 버튼은 이름(aria-label)을 꼭 붙입니다. 테두리 원을 두르면 버튼이 많아 보입니다.</p>
+    </article>
+
+    <article class="case" aria-labelledby="case-6">
+      <h3 id="case-6">6. 설정의 보조 행동</h3>
+      <div class="pair">
+        <figure class="box good">
+          <figcaption>이렇게</figcaption>
+          <div class="row-inline">
+            <button class="btn btn--neutral" type="button">미리 보기</button>
+            <button class="btn btn--primary" type="button">변경 저장</button>
+          </div>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <div class="row-inline"><span class="pill">미리 보기</span><span class="pill">초기화</span><span class="pill">변경 저장</span></div>
+        </figure>
+      </div>
+      <p class="why">보조 행동은 옅은 면으로 낮추고, 저장 한 개만 강조합니다. 초기화처럼 위험한 행동은 따로 떼어 둡니다.</p>
+    </article>
+
+    <article class="case" aria-labelledby="case-7">
+      <h3 id="case-7">7. 모바일 하단 내비게이션</h3>
+      <div class="pair">
+        <figure class="box good">
+          <figcaption>이렇게</figcaption>
+          <nav class="tabbar" aria-label="예시 하단 메뉴">
+            <span class="tab on"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>홈</span>
+            <span class="tab"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>검색</span>
+            <span class="tab"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6M9 17h6"/></svg>문서</span>
+            <span class="tab"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>마이</span>
+          </nav>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <nav class="tabbar" aria-label="예시 하단 메뉴(피하기)">
+            <span class="pill">홈</span><span class="pill">검색</span><span class="pill">문서</span><span class="pill">마이</span>
+          </nav>
+        </figure>
+      </div>
+      <p class="why">하단 메뉴는 늘 보이는 이동입니다. 아이콘과 글자로 충분하고, 테두리 알약은 아래를 무겁게 만듭니다.</p>
+    </article>
+
+    <article class="case" aria-labelledby="case-8">
+      <h3 id="case-8">8. Floating Toolbar와 Popover</h3>
+      <div class="pair">
+        <figure class="box good">
+          <figcaption>이렇게</figcaption>
+          <div class="toolbar-panel" role="group" aria-label="예시 도구 모음">
+            <button class="icon-btn" type="button" aria-label="복사">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="수정">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+            </button>
+            <button class="icon-btn" type="button" aria-label="더 보기">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+            </button>
+          </div>
+        </figure>
+        <figure class="box bad">
+          <figcaption>피하기</figcaption>
+          <div class="toolbar-bad">
+            <span class="pill" style="box-shadow:0 2px 6px rgb(15 17 20 / 0.12)">복사</span>
+            <span class="pill" style="box-shadow:0 2px 6px rgb(15 17 20 / 0.12)">수정</span>
+            <span class="pill" style="box-shadow:0 2px 6px rgb(15 17 20 / 0.12)">더 보기</span>
+          </div>
+        </figure>
+      </div>
+      <p class="why">떠 있는 것은 버튼이 아니라 판입니다. 그림자는 판에 한 번만 두고, 안의 버튼은 평평하게 둡니다. 버튼마다 그림자를 주면 떠 있는 것이 여러 개가 됩니다.</p>
+    </article>
+  </section>
+
+  <p class="note-end">이 파일은 정적 예시입니다. 실제 제품 화면이 아니며 정본을 바꾸지 않습니다. 실제 기기, 화면 낭독기, 다크 모드, 200% 확대는 확인하지 않았습니다.</p>
+</main>
+</body>
+</html>
