@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>공통 버튼 사용 가이드 (제안, 정본 아님)</title>
 <!--
-  제안 문서. 정본 아님. 외부 요청 없음(글꼴·이미지·스크립트 없음).
+  제안 문서. 정본 아님. 외부 요청 없음(외부 글꼴·이미지·스크립트 없음).
   색과 크기 값 출처(라이트, 예시 테마 = Finance 라이트): themes/theme.finance.light.css
   버튼 상태 값 출처: packages/react-ui/src/lib/button-classes.ts, docs/05-specs.md §2, docs/02-foundation.md §7
   브랜드 색은 제품마다 다르다. 이 파일은 예시 테마로만 그린다.
@@ -157,7 +157,7 @@ section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; 
 .col { min-width: 0; }
 .label { font-size: 14px; font-weight: 600; color: var(--color-text-strong); margin: 0 0 8px; }
 .label.bad-label { color: var(--color-text-secondary); }
-.frame { border: 1px solid var(--color-line-divider); border-radius: 12px; padding: 20px; min-width: 0; background: #ffffff; }
+.frame { border: 1px solid var(--color-line-divider); border-radius: 12px; padding: 20px; min-width: 0; background: var(--color-bg-work); }
 .why { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); margin-top: 12px; }
 @media (max-width: 639px) { .pair { grid-template-columns: minmax(0, 1fr); } }
 
@@ -185,7 +185,7 @@ section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; 
 .spacer { flex: 1; }
 .menu-pop {
   margin-top: 8px; margin-left: auto; width: 200px; padding: 8px;
-  background: #ffffff; border-radius: var(--radius-card); box-shadow: var(--shadow-overlay);
+  background: var(--color-bg-work); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay);
   display: flex; flex-direction: column; gap: 2px;
 }
 .doc-title { font-size: 20px; line-height: 1.4; font-weight: 700; color: var(--color-text-strong); margin-top: 16px; }
@@ -199,14 +199,14 @@ section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; 
 .float-wrap { display: flex; flex-direction: column; gap: 8px; }
 .toolbar-panel {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; padding: 6px;
-  background: #ffffff; border-radius: var(--radius-card); box-shadow: var(--shadow-overlay);
+  background: var(--color-bg-work); border-radius: var(--radius-card); box-shadow: var(--shadow-overlay);
 }
 .sel { background: var(--color-brand-subtle); color: var(--color-text-strong); border-radius: 4px; padding: 0 2px; }
 
 /* 피하기: 같은 조각의 버튼을 모두 테두리 알약으로 그린다 */
 .frame.bad .btn {
   flex-direction: row; min-height: 40px; padding: 8px 14px; font-size: 15px; line-height: 22px; font-weight: 600;
-  border: 1px solid var(--color-line-control); border-radius: 999px; background: #ffffff;
+  border: 1px solid var(--color-line-control); border-radius: 999px; background: var(--color-bg-work);
   color: var(--color-text-strong); box-shadow: 0 2px 6px rgb(15 17 20 / 0.12); filter: none;
 }
 .frame.bad .btn.tab { font-size: 15px; color: var(--color-text-strong); padding: 8px 14px; }
@@ -236,6 +236,36 @@ section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; 
   .cell .spin { width: 12px; height: 12px; border-width: 2px; }
 }
 
+
+html:has(#dark-preview:checked) {
+  color-scheme: dark;
+  --color-bg-work: #0f1114;
+  --color-line-divider: #2a2f35;
+  --color-line-control: #7f8995;
+  --color-text-strong: #f2f4f6;
+  --color-text-body: #d1d6db;
+  --color-text-secondary: #b4bcc5;
+  --color-text-tertiary: #98a2ad;
+  --color-text-disabled: #6b7580;
+  --color-surface-control: #2a2f35;
+  --color-surface-inset: #22262b;
+  --color-brand-strong: #4f95ff;
+  --color-brand-deep: #9cc2ff;
+  --color-brand-subtle: #172a4d;
+  --color-brand-on-strong: #0b1220;
+  --color-focus: #4f95ff;
+  --color-status-danger-fg: #ff8a95;
+  --color-status-danger-solid: #ff7a87;
+  --color-status-danger-on-solid: #1a0508;
+}
+.preview-options { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.press-samples { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.press-control { --pressed-preview: var(--color-surface-control); }
+.press-divider { --pressed-preview: var(--color-line-divider); }
+.press-samples button:active,
+.press-samples button[aria-pressed="true"] { background: var(--pressed-preview); filter: none; }
+.case-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
 </style>
 </head>
 <body>
@@ -243,8 +273,9 @@ section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; 
   <header>
     <h1>공통 버튼 사용 가이드</h1>
     <p class="desc lead">제안 문서입니다. 정본이 아닙니다. 화면은 예시 테마(Finance 라이트 값)로 그렸고, 제품의 브랜드 색과 모양은 제품이 정합니다. 고르는 기준은 README.md에 있습니다.</p>
+    <label class="preview-options"><input type="checkbox" id="dark-preview"> 다크 테마로 보기</label>
   </header>
-  
+
 <section aria-labelledby="sec-variants">
   <h2 id="sec-variants">표현 6가지</h2>
   <p class="sec-intro">쉴 때 버튼만 직접 누를 수 있습니다. 나머지 상태는 설명용 그림이라 키보드로 가지 않습니다.</p>
@@ -278,8 +309,36 @@ section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; 
   <div class="cells"><div class="cell"><span class="cap">쉴 때</span><button class="btn btn--outline" type="button">취소</button></div><div class="cell"><span class="cap">올림</span><span class="btn btn--outline is-hover" aria-hidden="true">취소</span></div><div class="cell"><span class="cap">누름</span><span class="mi">미정</span></div><div class="cell"><span class="cap">포커스</span><span class="btn btn--outline is-focus" aria-hidden="true">취소</span></div><div class="cell"><span class="cap">비활성</span><span class="btn btn--outline is-disabled" aria-hidden="true">취소</span></div><div class="cell"><span class="cap">진행 중</span><span class="btn btn--outline is-loading" aria-hidden="true"><span class="spin"></span>취소</span></div></div>
 </div>
 </section>
+
+<section aria-labelledby="sec-press">
+  <h2 id="sec-press">Neutral과 Text 누름 후보</h2>
+  <p>버튼을 클릭하거나 Tab으로 이동한 뒤 Space 또는 Enter를 누르면 후보 색을 고정할 수 있습니다. 한 번 더 누르면 기본 상태로 돌아갑니다.</p>
+  <div class="pair">
+    <div class="frame">
+      <p class="label">후보 A · surface.control</p>
+      <div class="press-samples">
+        <button class="btn btn--neutral press-control" type="button" aria-pressed="false">필터</button>
+        <button class="btn btn--text-neutral press-control" type="button" aria-pressed="false">수정</button>
+      </div>
+    </div>
+    <div class="frame">
+      <p class="label">후보 B · line.divider</p>
+      <div class="press-samples">
+        <button class="btn btn--neutral press-divider" type="button" aria-pressed="false">필터</button>
+        <button class="btn btn--text-neutral press-divider" type="button" aria-pressed="false">수정</button>
+      </div>
+    </div>
+  </div>
+  <div class="press-samples">
+    <span>비활성 비교</span>
+    <button class="btn btn--neutral" type="button" disabled>필터</button>
+    <button class="btn btn--text-neutral" type="button" disabled>수정</button>
+  </div>
+  <p class="why">Finance·Carelog 토큰으로 계산한 글자 대비입니다. 라이트 A는 Neutral 13.97:1, Text 6.00:1, B는 13.47:1과 5.78:1입니다. 다크는 두 후보가 같은 색이며 각각 12.24:1과 7.03:1입니다.</p>
+  <p class="why">Neutral은 기본 면과 비활성 면에 모두 surface.control을 씁니다. 후보 A는 같은 면이고, B와의 대비도 라이트 1.04:1·다크 1.00:1입니다. 이 면 변화만으로는 누름을 구분하기 어렵습니다.</p>
+</section>
   <section aria-labelledby="sec-cases">
-  <h2 id="sec-cases">사용 사례 8개</h2>
+  <h2 id="sec-cases">사용 사례 9개</h2>
   <p class="sec-intro">왼쪽 "이렇게"와 오른쪽 "피하기"는 같은 화면 조각입니다. 같은 버튼 개수, 같은 문구, 같은 자리에 있고, 버튼 모양만 다릅니다. "피하기"는 모두 테두리 알약입니다.</p>
 <article class="case" aria-labelledby="case-1">
   <h3 id="case-1">1. 공개 홈페이지 내비게이션</h3>
@@ -569,8 +628,54 @@ section { border-top: 1px solid var(--color-line-divider); padding: 32px 0 8px; 
   </div>
   <p class="why">떠 있는 것은 버튼이 아니라 판입니다. 그림자는 판에만 두고, 안의 버튼은 평평하게 둡니다. 버튼마다 그림자를 주면 떠 있는 것이 여러 개가 됩니다.</p>
 </article>
+
+<article class="case" aria-labelledby="case-9">
+  <h3 id="case-9">9. 확인·취소와 삭제 확정</h3>
+  <p>기존 가이드의 동작 강도를 확인창에 적용한 비교 예시입니다.</p>
+  <div class="pair">
+    <div class="col">
+      <p class="label">제안 적용</p>
+      <div class="frame good">
+        <p>변경 내용을 저장할까요?</p>
+        <div class="case-actions">
+          <button class="btn btn--neutral" type="button">취소</button>
+          <button class="btn btn--primary" type="button">저장하기</button>
+        </div>
+        <hr class="divider">
+        <p>문서를 삭제할까요?</p>
+        <div class="case-actions">
+          <button class="btn btn--neutral" type="button">취소</button>
+          <button class="btn btn--danger-strong" type="button">삭제하기</button>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <p class="label bad-label">피해야 할 예 · 모든 행동에 같은 강조</p>
+      <div class="frame">
+        <p>변경 내용을 저장할까요?</p>
+        <div class="case-actions">
+          <button class="btn btn--outline" type="button">취소</button>
+          <button class="btn btn--outline" type="button">저장하기</button>
+        </div>
+        <hr class="divider">
+        <p>문서를 삭제할까요?</p>
+        <div class="case-actions">
+          <button class="btn btn--outline" type="button">취소</button>
+          <button class="btn btn--outline" type="button">삭제하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
 </section>
-  <p class="note-end">이 파일은 정적 예시입니다. 실제 제품 화면이 아니며 정본을 바꾸지 않습니다. 실제 기기, 화면 낭독기, 다크 모드, 200% 확대는 확인하지 않았습니다.</p>
+  <p class="note-end">가이드의 예시는 제품 화면의 실제 캡처와 구분됩니다. 누름 후보는 제안 상태입니다.</p>
 </main>
+<script>
+  for (const button of document.querySelectorAll('.press-samples button[aria-pressed]')) {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    });
+  }
+</script>
 </body>
 </html>
